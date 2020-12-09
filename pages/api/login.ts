@@ -11,7 +11,7 @@ export default withSession(async (req, res) => {
     }
 
     const loginRes: { secret: string } = await serverClient.query(
-      q.Login(q.Match(q.Index('users_by_email'), username), {
+      q.Login(q.Match(q.Index('user_by_email'), username), {
         password,
       })
     )
