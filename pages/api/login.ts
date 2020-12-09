@@ -3,15 +3,15 @@ import { serverClient } from '../../lib/faunaClient'
 import withSession from "../../lib/session";
 
 export default withSession(async (req, res) => {
-  const { email, password } = await req.body;
+  const { username, password } = await req.body;
 
   try {
-    if (!email || !password) {
+    if (!username || !password) {
       throw new Error('Email and password must be provided.')
     }
 
     const loginRes: { secret: string } = await serverClient.query(
-      q.Login(q.Match(q.Index('users_by_email'), email), {
+      q.Login(q.Match(q.Index('users_by_email'), username), {
         password,
       })
     )
