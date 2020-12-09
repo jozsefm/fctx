@@ -1,0 +1,8 @@
+{
+  "build": {
+    "env": {
+      "FAUNA_SERVER_KEY": "@fauna-secret-key",
+      "CLOUDFLARE_TOKEN": "@cloudflare-token"
+    }
+  }
+}
