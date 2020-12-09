@@ -1,8 +1,10 @@
 {
   "build": {
     "env": {
-      "FAUNA_SERVER_KEY": "@fauna-secret-key",
-      "CLOUDFLARE_TOKEN": "@cloudflare-token"
+      "FAUNA_SERVER_KEY": "@fauna-server-key",
+      "CLOUDFLARE_TOKEN": "@cloudflare-token",
+      "MAILGUN_API_KEY": "@mailgun-api-key",
+      "IRON_COOKIE_PASSWORD": "@iron-cookie-password"
     }
   }
 }
