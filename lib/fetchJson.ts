@@ -2,9 +2,14 @@ type FetchError = typeof Error & {
   response?: any
   data?: any
 }
-export default async function fetchJson(...args: any[]) {
+// TODO workaround for handling unrelated error, remove when error is resolved
+type FatchAny = (args?: any[]) => Promise<any>
+
+const fetchAny = fetch as unknown as FatchAny;
+
+export default async function fetchJson(...args) {
   try {
-    const response = await fetch(...args);
+    const response = await fetchAny(...args);
 
     // if the server replies, there's always some data in json
     // if there's a network error, it will throw at the previous line
