@@ -34,7 +34,7 @@ export default withSession( async (req, res) => {
             })
           )
 
-          sendSignUpConfirmation(email, 'Jake', confirmLink)
+          await sendSignUpConfirmation(email, 'Jake', confirmLink)
 
         } catch (error) {
           console.error('Fauna error at signup while creating unconfirmed user account: ', error)
