@@ -4,8 +4,8 @@ import PropTypes from "prop-types";
 const Form = ({ errorMessage, onSubmit }) => (
   <form onSubmit={onSubmit}>
     <label>
-      <span>Type your username and password</span>
-      <input type="text" name="username" required />
+      <span>Type your email address and password</span>
+      <input type="text" name="email" required />
       <input type="password" name="password" required />
     </label>
 
