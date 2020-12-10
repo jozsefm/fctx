@@ -4,17 +4,17 @@ import { sessionClient } from '../../lib/faunaClient'
 
 export default withSession(async (req, res) => {
   const user = req.session?.get("user");
-  if (!user) {
+  if (!user?.secret) {
     // Already logged out.
     return res.status(200).end()
   }
-  if (!user.secret) {
-    // Already logged out.
-    return res.status(200).end()
+  try {
+    await sessionClient(user.secret).query(q.Logout(false))
+
+    req.session.destroy();
+    res.json({ isLoggedIn: false });
+  } catch (error) {
+    res.status(400).send(JSON.stringify(error))
   }
 
-  await sessionClient(user.secret).query(q.Logout(false))
-
-  req.session.destroy();
-  res.json({ isLoggedIn: false });
 });
