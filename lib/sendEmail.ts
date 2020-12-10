@@ -36,6 +36,7 @@ export const sendSignUpConfirmation = async (to: string, firstName: string, link
     })
   } catch (error) {
     console.error('Error at sending confirmation email: ', error)
+    // TODO probably I should let the users know about this somehow and let them retry.
     throw error
   }
  
