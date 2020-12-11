@@ -4,6 +4,7 @@ import { serverClient } from '../../../lib/faunaClient'
 import withSession from "../../../lib/session";
 
 export default withSession(async (req: NowRequest, res: NowResponse) => {
-  const pathSegment = req.query?.auth
+  const confirmId = req.query?.confirmId
+  console.log(confirmId)
   res.redirect('../../confirmed')
 });

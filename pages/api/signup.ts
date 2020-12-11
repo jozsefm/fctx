@@ -6,7 +6,7 @@ import { UNCONFIRMED } from '../../constants/registrationStatus';
 import { sendSignUpConfirmation } from '../../lib/sendEmail';
 
 export default withSession( async (req, res) => {
-  const { email, password } = await req.body
+  const { email, password, repeatPassword } = await req.body
 
   try {
     if (!email || !password) {
@@ -24,13 +24,15 @@ export default withSession( async (req, res) => {
 
       if (error?.requestResult?.statusCode == 404) {
         console.log(`User with email ${email} is not yet registered`)
-        const confirmLink = `https://${process.env.VERCEL_URL}/api/auth?confirm=${uuidv4()}`
+        const appEnvironment = process.env.VERCEL_URL
+        const confirmId = uuidv4()
+        const confirmLink = `https://${appEnvironment}/api/auth?confirm=${confirmId}`
 
         try {
           user = await serverClient.query(
             q.Create(q.Collection('User'), {
               credentials: { password },
-              data: { email, status: UNCONFIRMED, confirmLink},
+              data: { email, status: UNCONFIRMED, confirmId, appEnvironment, registeredAt: Date.now()},
             })
           )
 

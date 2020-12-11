@@ -6,10 +6,20 @@ const SgProfile = () => {
 
   return (
     <Layout>
-      <h1>Account Confirmed</h1>
-      <h2>Now you can log in</h2>
+      <div className="wrapper">
+        <h1>Account Confirmed</h1>
+        <h2>Now you can log in</h2>
+      </div>
 
       <Login />
+      <style jsx>{`
+        .wrapper {
+          max-width: 21rem;
+          margin: 0 auto;
+          padding: 1rem;
+          text-align: center;
+        }
+      `}</style>
     </Layout>
   );
 };
