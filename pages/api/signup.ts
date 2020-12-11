@@ -18,13 +18,13 @@ export default withSession( async (req, res) => {
 
     try {
       user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), email)))
-      console.error('Sign up error user already exists')
-      throw new Error('User already exists.')
+      console.log(`User with email ${email} is already registered`)
+      // TODO handleg this case.
     } catch (error) {
 
       if (error?.requestResult?.statusCode == 404) {
-        console.log('success detecting non existent user')
-        const confirmLink = `https://${process.env.VERCEL_URL}/api/confirm/${uuidv4()}`
+        console.log(`User with email ${email} is not yet registered`)
+        const confirmLink = `https://${process.env.VERCEL_URL}/api/auth/confirm/${uuidv4()}`
 
         try {
           user = await serverClient.query(
