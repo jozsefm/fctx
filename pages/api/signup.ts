@@ -24,7 +24,7 @@ export default withSession( async (req, res) => {
 
       if (error?.requestResult?.statusCode == 404) {
         console.log(`User with email ${email} is not yet registered`)
-        const confirmLink = `https://${process.env.VERCEL_URL}/api/auth/?confirm=${uuidv4()}`
+        const confirmLink = `https://${process.env.VERCEL_URL}/api/auth?confirm=${uuidv4()}`
 
         try {
           user = await serverClient.query(
