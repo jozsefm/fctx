@@ -2,6 +2,8 @@ import { useState, useCallback, useEffect } from 'react'
 import Router from 'next/router'
 import { motion, AnimatePresence } from 'framer-motion';
 import Layout from '../components/Layout'
+import styled from 'styled-components'
+import { CheckboxDescription } from '../components/signup/CheckboxDescription';
 
 // TODO anti spam measures
 // I. two step registration UI displaying email and then separately password with 2 honypots
@@ -129,28 +131,6 @@ function Signup() {
               />
               <button onClick={handlePasswordVisibility} type="button">O</button>
             </motion.div>
-          )}
-
-          {currentStep === 2 && (
-              <motion.div
-                key={3}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.2 }}
-              >
-                <label htmlFor="checkmark">Click: </label>
-                <input
-                  type="checkbox"
-                  id="checkbox"
-                  name="checkbox"
-                  checked={userData.checked}
-                  onChange={(event) =>
-                    setUserData(
-                      Object.assign({}, userData, { checked: event.target.value })
-                    )
-                  }
-                />
-              </motion.div>
           )}
 
           {currentStep === 1 && (
