@@ -19,7 +19,8 @@ export async function getStaticPaths(context) {
       params: {
         id
       }
-    }))
+    })),
+    fallback: false
   };
 }
 
