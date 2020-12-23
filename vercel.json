@@ -27,6 +27,10 @@
         {
           "key" : "Strict-Transport-Security",
           "value" : "max-age=15768000"
+        },
+        {
+          "key" : "Cache-Control",
+          "value" : "s-maxage=0"
         }
       ]
     }
