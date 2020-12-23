@@ -1,4 +1,5 @@
 {
+  "version": 2,
   "build": {
     "env": {
       "FAUNA_SERVER_KEY": "@fauna-server-key",
@@ -6,5 +7,36 @@
       "IRON_COOKIE_PASSWORD": "@iron-cookie-password",
       "SENDGRID_API_KEY": "@sendgrid-api-key-2"
     }
-  }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers" : [
+        {
+          "key" : "X-Robots-Tag",
+          "value" : "noindex"
+        },
+        {
+          "key" : "X-Content-Type-Options",
+          "value" : "nosniff"
+        },
+        {
+          "key" : "X-Frame-Options",
+          "value" : "DENY"
+        },
+        {
+          "key" : "X-XSS-Protection",
+          "value" : "1; mode=block"
+        },
+        {
+          "key" : "Referrer-Policy",
+          "value" : "no-referrer"
+        },
+        {
+          "key" : "Strict-Transport-Security",
+          "value" : "max-age=15768000"
+        }
+      ]
+    }
+  ]
 }
