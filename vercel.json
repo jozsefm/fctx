@@ -5,7 +5,9 @@
       "FAUNA_SERVER_KEY": "@fauna-server-key",
       "CLOUDFLARE_TOKEN": "@cloudflare-token",
       "IRON_COOKIE_PASSWORD": "@iron-cookie-password",
-      "SENDGRID_API_KEY": "@sendgrid-api-key-2"
+      "AWS_ACCESS_KEY_ID": "@aws-access-key-id",
+      "AWS_SECRET_ACCESS_KEY": "aws-secret-access-key",
+      "AWS_REGION": "@aws-region"
     }
   },
   "headers": [
@@ -39,6 +41,10 @@
         {
           "key" : "Content-Security-Policy",
           "value" : "upgrade-insecure-requests"
+        },
+        {
+          "key" : "s-maxage",
+          "value" : "0"
         }
       ]
     }

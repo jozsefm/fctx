@@ -1,6 +1,0 @@
-name = "security"
-type = "javascript"
-account_id = "47bcf1fe71abd31e76064e59377b1901"
-workers_dev = true
-route = ""
-zone_id = ""
