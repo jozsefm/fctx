@@ -1,43 +1,57 @@
-import React from "react";
-import Head from "next/head";
-import Header from "./Header";
-import PropTypes from "prop-types";
+import { Flex } from '@chakra-ui/react'
+import styled from '@emotion/styled'
+import Header from './Header'
 
-const Layout = ({ children }) => (
-  <>
-    <Head>
-      <title>With Iron Session</title>
-    </Head>
-    <style jsx global>{`
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
+const WaveContainer = styled.div`
+  .custom-shape-divider-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    transform: rotate(180deg);
+  }
 
-      body {
-        margin: 0;
-        color: #333;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          "Helvetica Neue", Arial, Noto Sans, sans-serif, "Apple Color Emoji",
-          "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-      }
+  .custom-shape-divider-bottom svg {
+    position: relative;
+    display: block;
+    width: calc(103% + 1.3px);
+    height: 161px;
+  }
 
-      .container {
-        max-width: 65rem;
-        margin: 1.5rem auto;
-        padding-left: 1rem;
-        padding-right: 1rem;
-      }
-    `}</style>
-    <Header />
+  .custom-shape-divider-bottom .shape-fill {
+    fill: #FFFFFF;
+  }
+`
 
-    <main>
-      <div className="container">{children}</div>
-    </main>
-  </>
-);
-export default Layout;
-Layout.propTypes = {
-  children: PropTypes.node,
-};
+export default function Layout(props) {
+  return (
+    <Flex
+      direction='column'
+      align='center'
+      maxW='100%'
+      h='90vh'
+      m='0 auto'
+      bg='linear-gradient(130deg,#000,#242424 41.07%,#0f0f0f 76.05%);'
+    >
+      <Header />
+      <Flex
+        direction='column'
+        align='center'
+        maxW={{ xl: '1200px' }}
+        m='0 auto'
+        {...props}
+      >
+        {props.children}
+      </Flex>
+      <WaveContainer>
+        <div className="custom-shape-divider-bottom">
+          <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+              <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" className="shape-fill"></path>
+          </svg>
+        </div>
+      </WaveContainer>
+    </Flex>
+  )
+}

@@ -1,84 +1,85 @@
+import { NextApiRequest, NextApiResponse } from 'next'
+import isAuthorized from '../../lib/devAuthorizer'
+import { sendLog } from '../../lib/logger'
 import { query as q } from 'faunadb'
 import { serverClient } from '../../lib/faunaClient'
-import withSession from "../../lib/session";
-import { v4 as uuidv4 } from 'uuid';
-import { UNCONFIRMED } from '../../constants/registrationStatus';
-import { sendSignUpConfirmation } from '../../lib/sendEmail';
+import { v4 as uuidv4 } from 'uuid'
+import { UNCONFIRMED } from '../../constants/registrationStatus'
+import { sendSignUpConfirmation } from '../../lib/sendEmail'
 
-export default withSession( async (req, res) => {
-  const { email, password, repeatPassword } = await req.body
-
-  try {
-    if (!email || !password) {
-      throw new Error('Email and password must be provided.')
-    }
-    console.log(`email: ${email} trying to create user.`)
-
-    let user
-
-    try {
-      user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), email)))
-      console.log(`User with email ${email} is already registered`)
-      // TODO handleg this case.
-    } catch (error) {
-
-      if (error?.requestResult?.statusCode == 404) {
-        console.log(`User with email ${email} is not yet registered`)
-        const appEnvironment = process.env.VERCEL_URL
-        const confirmId = uuidv4()
-        const confirmLink = `https://${appEnvironment}/api/auth?confirm=${confirmId}`
-
-        try {
-          user = await serverClient.query(
-            q.Create(q.Collection('User'), {
-              credentials: { password },
-              data: { email, status: UNCONFIRMED, confirmId, appEnvironment, registeredAt: Date.now()},
-            })
-          )
-
-          await sendSignUpConfirmation(email, 'Jake', confirmLink)
-
-        } catch (error) {
-          console.error('Fauna error at signup while creating unconfirmed user account: ', error)
-          throw error
-        }
-      } else {
-        console.log('Fauna error at signup while checking for existing account: ', error)
-        throw error
-      }
-    }
-/* 
-    try {
-      user = await serverClient.query(
-        q.Create(q.Collection('User'), {
-          credentials: { password },
-          data: { email },
-        })
-      )
-    } catch (error) {
-      console.error('Fauna create user error:', error)
-      throw new Error('User already exists.')
-    }
-
-    if (!user.ref) {
-      throw new Error('No ref present in create query response.')
-    }
-
-    const loginRes: { secret: string } = await serverClient.query(
-      q.Login(user.ref, {
-        password,
-      })
-    )
-
-    if (!loginRes.secret) {
-      throw new Error('No secret present in login query response.')
-    }
-
-    const newUser = { isLoggedIn: true, secret: loginRes.secret };
-    req.session.set("user", newUser);
-    await req.session.save(); */
-    res.json(user);
-  } catch (error) {
-    res.status(400).send(error.message)
+export default async (req: NextApiRequest, res: NextApiResponse) => {
+  if (!isAuthorized(req)) {
+    await sendLog({ worker: 'SIGNUP', message: `Unauthorized access attempt`, type: 'event' })
+    return res.status(403).send('Unauthorized')
   }
-})
+
+  if (req.method !== 'POST') {
+    await sendLog({worker: 'SIGNUP', message: `Wrong method access attempt: ${req.method}`, type: 'event'})
+    return res.status(405).send('Method Not Allowed')
+  }
+
+  let email, name, password, user = {}
+  try {
+    const { data } = JSON.parse(req.body)
+
+    if (!data) {
+      await sendLog({worker: 'SIGNUP', message: `Missing the data`, type: 'event'})
+      return res.status(400).send('Missing request data')
+    }
+
+    email = data.email
+    name = data.name || 'Test Person'
+    password = data.password
+
+    if (!email || !password) {
+      await sendLog({worker: 'SIGNUP', message: `Missing address: ${email} and/or password: ${password}`, type: 'event'})
+      res.status(400).send(`Missing req parameter. EMAIL: ${email ? 'OK' : 'MISSING'}, PASSWORD ${password ? 'OK' : 'MISSING'}`)
+    }
+
+    user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), email)))
+    await sendLog({worker: 'SIGNUP', message: `Tried to re-register email address: ${email}`, type: 'event'})
+
+    // TODO handle this case.
+    return res.status(200).send('Email address is already in use')
+  } catch (error) {
+    // The error type shows if the email is not existing yet, it once was changed already.
+    // console.log(JSON.stringify(Object.keys(error)))
+
+    if (error && error.name === 'NotFound') {
+      // console.log(`User with email ${email} is not yet registered`)
+      const appEnvironment = process.env.VERCEL_URL
+      const confirmId = uuidv4()
+      const confirmLink = `${appEnvironment}/api/confirm?id=${confirmId}`
+
+      try {
+        user = await serverClient.query(
+          q.Create(q.Collection('User'), {
+            credentials: { password },
+            data: { email, status: UNCONFIRMED, confirmId, appEnvironment, registeredAt: Date.now()},
+          })
+        )
+        await sendLog({worker: 'SIGNUP', message: `Success creating a new account for: ${email}`, type: 'event'})
+        try {
+          await sendSignUpConfirmation(email, name, confirmLink)
+          await sendLog({worker: 'SIGNUP', message: `Confirm email successfully sent to: ${email}, name: ${name}`, type: 'event'})
+          return res.status(200).send('Success')
+        } catch (error) {
+          await sendLog({worker: 'SIGNUP', message: `Error while sending signup confirmation email to: ${email} - ${name}`, type: 'event', error})
+          // TODO roll back user from DB
+          try {
+            // Remove user
+          } catch (error) {
+            // Panic
+          }
+          return res.status(500).send(`Failed to send confirm email to: ${email}`)
+        }
+      } catch (error) {
+        await sendLog({ worker: 'SIGNUP', message: `Failed to create a new account for: ${email}`, type: 'event', error })
+        return res.status(500).send('Account creation failed' + JSON.stringify(error))
+      }
+    } else {
+      await sendLog({ worker: 'SIGNUP', message: `DB error at signup while checking for existing account: ${email}`, type: 'event', error })
+      return res.status(500).send('Database error at signup' + JSON.stringify(error))
+    }
+  }
+}

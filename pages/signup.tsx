@@ -1,230 +1,283 @@
-import { useState, useCallback, useEffect } from 'react'
-import Router from 'next/router'
-import { motion, AnimatePresence } from 'framer-motion';
-import Layout from '../components/Layout'
-import styled from 'styled-components'
-import { CheckboxDescription } from '../components/signup/CheckboxDescription';
+import {useState, useCallback, useRef} from 'react'
+import {
+  FormControl,
+  FormLabel,
+  FormErrorMessage,
+  FormHelperText,
+  Input,
+  InputGroup,
+  InputRightElement,
+  Button,
+  Stack,
+  useDisclosure,
+  Modal,
+  ModalOverlay,
+  ModalContent,
+  ModalHeader,
+  ModalFooter,
+  ModalBody,
+  ModalCloseButton,
+  Text,
+  Heading,
+  Box,
+  Link,
+  Spinner,
+  Center,
+  Fade,
+  Alert,
+  AlertTitle,
+  AlertDescription,
+  AlertIcon
+} from '@chakra-ui/react'
+import { ExternalLinkIcon } from '@chakra-ui/icons'
+import styled from '@emotion/styled'
+import { useRouter } from 'next/router'
+import { getQuestion, sendAnswer } from '../lib/clientCaptcha'
 
-// TODO anti spam measures
-// I. two step registration UI displaying email and then separately password with 2 honypots
-// I. 1. a password field on first step
-// I. 2. a repeatPassword field on step two
-// II. Fake submitt buttons on both screens
-// II. 1. an invisible submitt button before the next button
-// II. 2. an invisible extra submit button before the real one
-// III. A checkbox on the second step to randomly indicate if they are A human or NOT human
-// the variable text should be living elsewhere in the dom using a React.Portal to put it in place
-// it should be posted along with the final request
-// IV. A 3 second timer with on the final submit button and on the login page as well
-// and a description that says you login attempt will be rejected as an anti spam measure if submitted sooner
-// It should be animated and display a checkmark at the end of the countdown.
+const SignupButton = styled(Button)`
+  width: 100px;
+`
 
-function Signup() {
-  const [userData, setUserData] = useState({
-    email: '',
-    password: '',
-    repeatPassword: '',
-    checked: false,
-    error: '',
-    pageLoadTime: Date.now()
-  })
-  const [currentStep, setCurrentStep] = useState(1)
-  const [passwordVisible, setPasswordVisible] = useState(false)
-  const [checkInstruction] = useState((Math.round(Math.random() * 100)) % 2 === 0 ? 'yes' : 'no')
+const QuestionText = styled(Text)`
+  ${({question}) => (`${question.status === 'ERROR' ? 'color: #387bfb; font-style: initial;' : null}`)}
+`
 
-  const handlePrev = useCallback((event) => {
-    if (event.hasOwnProperty('key') || event.hasOwnProperty('keyCode')) {
-      if (event.key === 'Enter' || event.keyCode === 13) {
-        setCurrentStep(1)
-      }
-    } else {
-      setCurrentStep(1)
+const StyledModalContent = styled(ModalContent)`
+  background-color: #EEE;
+`
+
+const captchaInit = { question: '', tip: '', link: '', status: '', number: -1}
+
+export default function Signup(props) {
+  const [show, setShow] = useState(false)
+  const [isEmailValid, setIsEmailValid] = useState(true)
+  const [isPasswordValid, setIsPasswordValid] = useState(true)
+  const [isAnswerFilled, setIsAnswerFilled] = useState(false)
+  const [captchaQuestion, setCaptchaQuestion]: [{ question: string, tip: string, link: string, status: string, number: number}, Function] = useState(captchaInit)
+  const [answerState, setAnswerState] = useState('INITIAL')
+  const [captchaError, setCaptchaError] = useState(false)
+  const emailRef: { current: any } = useRef()
+  const passwordRef: { current: any } = useRef()
+  const answerRef: { current: any } = useRef()
+  const handleShowPasswordClick = useCallback(() => setShow(!show), [show])
+  const { isOpen, onOpen, onClose } = useDisclosure()
+  const router = useRouter()
+
+  const resetModal = useCallback(() => {
+    setCaptchaQuestion({})
+    setCaptchaError(false)
+    if (answerRef.current) {
+      answerRef.current.value = ''
     }
-  },[])
+    setIsAnswerFilled(false)
+    setAnswerState('INITIAL')
+  }, [setCaptchaError, setCaptchaQuestion, setIsAnswerFilled, answerRef, setAnswerState])
 
-  const handleNext = useCallback((event) => {
-    if (event.hasOwnProperty('key') || event.hasOwnProperty('keyCode')) {
-      if (event.key === 'Enter' || event.keyCode === 13) {
-        setCurrentStep(2)
-      }
-    } else {
-      setCurrentStep(2)
+  const onModalClose = useCallback(() => {
+    if (answerState === 'CORRECT') {
+      router.push('/')
     }
-  }, [])
-  
-  const handlePasswordVisibility = useCallback(() => {
-    setPasswordVisible(!passwordVisible)
-  },[passwordVisible])
+    resetModal()
+    onClose()
+  }, [onClose, resetModal, answerState, router])
 
-  const submitHandler = useCallback(async function handleSubmit(event) {
-    event.preventDefault()
-    setUserData({ ...userData, error: '' })
+  const setEmailValidity = useCallback(() => {
+    const emailValid = emailRef.current.validity.valid
+    setIsEmailValid(emailValid)
+  }, [emailRef, setIsEmailValid])
 
-    const email = userData.email
-    const password = userData.password
-    const repeatPassword = userData.repeatPassword
-    const checked = userData.checked
-    const pageLoadTime = userData.pageLoadTime
+  const setPasswordValidity = useCallback(() => {
+    const pwValid = passwordRef.current.validity.valid
+    setIsPasswordValid(pwValid)
+  }, [passwordRef, setIsPasswordValid])
 
-    try {
-      const response = await fetch('/api/signup', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password, repeatPassword, checkInstruction, checked, currentStep, pageLoadTime }),
+  const setAnswerValidity = useCallback(() => {
+    const answer = answerRef.current.value
+    setIsAnswerFilled(Boolean(answer.length))
+  }, [answerRef, setIsAnswerFilled])
+
+
+  const onSignup = useCallback(() => {
+    if (isEmailValid && isPasswordValid && emailRef.current.value && passwordRef.current.value) {
+      Promise.all([new Promise((resolve) => {
+        setTimeout(resolve, 400)
+      }), getQuestion()]).then(([_, result]) =>{
+        if(result === 'ERROR') {
+          setCaptchaError(true)
+          setCaptchaQuestion({ question: `I'm really sorry, and error occured on the backend. Please try again!`, status: 'ERROR' })
+        } else {
+          setCaptchaQuestion(result)
+        }
       })
-
-      if (response.status !== 200) {
-        throw new Error(await response.text())
-      }
-
-      Router.push('/profile-sg')
-    } catch (error) {
-      console.error(error)
-      setUserData({ ...userData, error: error.message })
+      onOpen()
+    } else {
+      setEmailValidity()
+      setPasswordValidity()
     }
-  },[userData])
+  }, [emailRef, passwordRef, onOpen, setEmailValidity, setPasswordValidity])
+
+  const onAnswerSend = useCallback(async () => {
+    setAnswerState('SUBMITTING')
+    // TODO normalize the string
+    const answer = answerRef.current.value
+    const email = emailRef.current.value
+    const password = passwordRef.current.value
+    const response = await sendAnswer(captchaQuestion.number, answer, 'SIGNUP', {email, password})
+    setAnswerState(response.result)
+
+  }, [answerRef, setAnswerState, captchaQuestion, emailRef, passwordRef])
+
+  const onAnswerFocus = useCallback(() => {
+    setAnswerState('INITIAL')
+  }, [setAnswerState])
 
   return (
-    <Layout>
-      <div className="signup">
-        <form onSubmit={submitHandler}>
-          {currentStep === 1 && (
-            <motion.div
-              key={1}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.2 }}
-            >
-              <label htmlFor="email">Email: </label>
-              <input
-                type="text"
-                id="email"
-                name="email"
-                value={userData.email}
-                onChange={(event) =>
-                  setUserData(
-                    Object.assign({}, userData, { email: event.target.value })
-                  )
-                }
-                />
-            </motion.div>
-          )}
+    <Stack direction='column' spacing='24px' align='center'>
+      <FormControl id="email" isRequired isInvalid={!isEmailValid}>
+        <FormLabel color='white'>Email</FormLabel>
+        <Input
+          pr="4.5rem"
+          type='email'
+          placeholder="Email address"
+          color='white'
+          required
+          ref={emailRef}
+          onBlur={setEmailValidity}
+        />
+        <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
+        <FormHelperText>I won't share it with anyone</FormHelperText>
+      </FormControl>
+      <FormControl id="password" isRequired isInvalid={!isPasswordValid}>
+        <FormLabel color='white'>Password</FormLabel>
+        <InputGroup>
+          <Input
+            pr="4.5rem"
+            type={show ? "text" : "password"}
+            placeholder="Enter password"
+            color='white'
+            required
+            ref={passwordRef}
+            onChange={setPasswordValidity}
+          />
+          <InputRightElement width="4.5rem">
+            <Button h="1.75rem" size="sm" onClick={handleShowPasswordClick}>
+              {show ? "Hide" : "Show"}
+            </Button>
+          </InputRightElement>
+        </InputGroup>
+        <FormErrorMessage>The password is missing or invalid</FormErrorMessage>
+        <FormHelperText>Make sure it's safe</FormHelperText>
+      </FormControl>
+      <SignupButton colorScheme="teal" variant="solid" onClick={onSignup}>
+        Signup
+      </SignupButton>
 
-          {currentStep === 2 && (
-            <motion.div
-              key={2}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.2 }}
-            >
-              <label htmlFor="password">Password: </label>
-              <input
-                type={passwordVisible ? "text" : "password"}
-                id="password"
-                name="password"
-                value={userData.password}
-                onChange={(event) =>
-                  setUserData(
-                    Object.assign({}, userData, { password: event.target.value })
-                  )
-                }
-              />
-              <button onClick={handlePasswordVisibility} type="button">O</button>
-            </motion.div>
-          )}
+      <Modal isOpen={isOpen} onClose={onModalClose} isCentered size='xl'>
+        <ModalOverlay />
+        <StyledModalContent>
+          <ModalHeader>Captcha Question</ModalHeader>
+          <ModalCloseButton />
+          <ModalBody mt='-15px'>
+            {answerState !== 'CORRECT' && (
+              <Text fontSize='0.75rem'>
+                Preventing bots from spamming is hard. The current solutions are easy to circumvent and not too keen on privacy.
+                This is why I decided to take things into my own hand. I apologize if it causes you inconvenience.<Text color='#052b9dbf' textDecoration='underline' as='span' ml='5px' _hover={{cursor: 'pointer'}}>Click here to learn more</Text>
+              </Text>
+            )}
+            {captchaQuestion.question && answerState !== 'CORRECT' ? (
+              <Fade in={true}>
+                <Box padding="6" boxShadow="lg" bg="white" mt='20px'>
+                  <QuestionText question={captchaQuestion} fontWeight="bold" fontStyle="italic" fontSize='1.1rem'>{captchaQuestion.question}</QuestionText>
+                </Box>
+                {captchaQuestion.status !== 'ERROR' && (
+                  <>
+                    <Heading as="h4" size="sm" mt='30px' mr="5px" display="inline-block">
+                      Hint:
+                    </Heading>
+                    <Text as="span">Follow the link to find the answer. {captchaQuestion.tip}.</Text>
+                    <br />
+                    <Heading as="span" size="sm" mt='10px' mr="5px" display="inline-block">
+                      Source: 
+                    </Heading>
+                    <Link href={captchaQuestion.link} isExternal fontSize="14px">{captchaQuestion.link}<ExternalLinkIcon mx="2px" /></Link>
+                    <FormControl id="answer" isInvalid={answerState === 'WRONG'}>
+                      <FormLabel color='black'>
+                        <Heading as="h4" size="md" mt='30px'>
+                          Your Answer:
+                        </Heading>
+                      </FormLabel>
+                      <InputGroup size="md">
+                        <Input
+                          bg='white'
+                          pr="4.5rem"
+                          type="text"
+                          placeholder="Write it here"
+                          color='black'
+                          onChange={setAnswerValidity}
+                          ref={answerRef}
+                          autoFocus
+                          onFocus={onAnswerFocus}
+                        />
+                      </InputGroup>
+                      <FormErrorMessage>That is not the correct answer, please try again!</FormErrorMessage>
+                      <FormHelperText>Capitalization and white spaces doesn't matter</FormHelperText>
+                    </FormControl>
+                  </>
+                )}
+              </Fade>
+            ) : answerState === 'CORRECT' ? (
+                <Fade in={true} >
+                  <Alert
+                    status="success"
+                    variant="subtle"
+                    flexDirection="column"
+                    alignItems="center"
+                    justifyContent="center"
+                    textAlign="center"
+                    height="200px"
+                    mt='20px'
+                  >
+                    <AlertIcon boxSize="40px" mr={0} />
+                    <AlertTitle mt={4} mb={1} fontSize="lg">
+                      Correct, You are verified!
+                    </AlertTitle>
+                    <AlertDescription maxWidth="sm">
+                      Thanks for signing up, please check your inbox to confirm your new account!
+                      I also hope you learned something fun!
+                    </AlertDescription>
+                  </Alert>
+                </Fade>
+              ) : (
+                <Center h='90px' mt='60px'>
+                  <Spinner
+                    thickness="4px"
+                    speed="0.65s"
+                    emptyColor="gray.200"
+                    color="blue.500"
+                    size="xl"
+                  />
+                </Center>
+            )}
+          </ModalBody>
 
-          {currentStep === 1 && (
-            <div
-              className="sign-up"
-            >
-              <label htmlFor="password">Password</label>
-              <input
-                type="password"
-                id="password"
-                name="password"
-                value={userData.password}
-                onChange={(event) =>
-                  setUserData(
-                    Object.assign({}, userData, { password: event.target.value })
-                  )
-                }
-                tabIndex={-1}
-                autoComplete="false"
-              />
-            </div>
-          )}
-          
-          {currentStep === 2 && (
-            <div
-              className="sign-up"
-            >
-              <label htmlFor="password-repeat">Repeat password</label>
-              <input
-                type="password"
-                id="password-repeat"
-                name="password-repeat"
-                value={userData.repeatPassword}
-                onChange={(event) =>
-                  setUserData(
-                    Object.assign({}, userData, { repeatPassword: event.target.value })
-                  )
-                }
-                tabIndex={-1}
-                autoComplete="false"
-              />
-            </div>
-          )}
-          
-          {currentStep === 1 && <button type="submit" className="sign-up" tabIndex={-1}>Sign up</button>}
-          {currentStep === 2 && <span className="nav-link" onClick={handlePrev} onKeyPress={handlePrev} tabIndex={0}>&lt;- Previous</span>}
-          {currentStep === 1 && <span className="nav-link" onClick={handleNext} onKeyPress={handleNext} tabIndex={0}>Next -&gt;</span>}
-          {currentStep === 2 && <button type="submit">Sign up</button>}
-
-          {userData.error && <p className="error">Error: {userData.error}</p>}
-        </form>
-      </div>
-      <style jsx>{`
-        .signup {
-          max-width: 340px;
-          margin: 0 auto;
-          padding: 1rem;
-          border: 1px solid #ccc;
-          border-radius: 4px;
-        }
-        form {
-          display: flex;
-          flex-flow: column;
-        }
-        label {
-          font-weight: 600;
-        }
-        input {
-          padding: 8px;
-          margin: 0.3rem 0 1rem;
-          border: 1px solid #ccc;
-          border-radius: 4px;
-        }
-        .error {
-          margin: 0.5rem 0 0;
-          color: brown;
-        }
-        .sign-up {
-          position: fixed;
-          top: -500px;
-          left: -500px;
-        }
-        }
-        .nav-link {
-          color: blue;
-          text-decoration: underline;
-          margin: 10px 0;
-        }
-        .nav-link:hover {
-          cursor: pointer;
-        }
-      `}</style>
-    </Layout>
+          <ModalFooter>
+            <Button mr={3} onClick={onModalClose} variant="ghost">
+              Close
+            </Button>
+            {captchaQuestion.question && captchaQuestion.status !== 'ERROR' && answerState !== 'CORRECT' && (
+              <Button
+                variant="solid"
+                colorScheme="green"
+                disabled={!isAnswerFilled}
+                onClick={onAnswerSend}
+                isLoading={answerState === 'SUBMITTING'}
+                loadingText="Checking Answer">
+                  Send Answer
+                </Button>
+            )}
+          </ModalFooter>
+        </StyledModalContent>
+      </Modal>
+    </Stack>
   )
 }
-
-export default Signup

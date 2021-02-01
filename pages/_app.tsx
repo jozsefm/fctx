@@ -1,10 +1,10 @@
-import "react-notion/src/styles.css";
-import "prismjs/themes/prism-tomorrow.css";
 import React from "react";
-import { SWRConfig } from "swr";
-import fetch from "../lib/fetchJson";
+import { ChakraProvider, theme } from '@chakra-ui/react'
+import { SWRConfig } from "swr"
+import Layout from '../components/Layout'
+import fetch from "../lib/fetchJson"
 
-export default function App({ Component, pageProps }) {
+function FullContextDevelopment({ Component, pageProps }) {
   return (
     <SWRConfig
       value={{
@@ -14,7 +14,13 @@ export default function App({ Component, pageProps }) {
         },
       }}
     >
-      <Component {...pageProps} />
+      <ChakraProvider theme={theme}>
+        <Layout>
+          <Component {...pageProps} />
+        </Layout>
+      </ChakraProvider>
     </SWRConfig>
-  );
+  )
 }
+
+export default FullContextDevelopment

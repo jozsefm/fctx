@@ -1,45 +1,25 @@
-import sendGrid from '@sendgrid/mail'
-import { EMAIL_FROM_NAME, EMAIL_FROM_ADDRESS } from '../constants/generic'
-sendGrid.setApiKey(process.env.SENDGRID_API_KEY)
+import { SESClient, SendTemplatedEmailCommand } from '@aws-sdk/client-ses'
+import { EMAIL_FROM } from '../constants/generic'
+import { sendLog } from './logger'
 
-export const sendSignUpConfirmation = async (to: string, firstName: string, link: string) => {
-  try {
-    await sendGrid.send({
-      to,
-      from: {
-        name: EMAIL_FROM_NAME,
-        email: EMAIL_FROM_ADDRESS
-      },
-      templateId: 'd-6be389b18c954390b38976594b01e3d6',
-      dynamicTemplateData: {
-        firstName,
-        link
-      },
-      trackingSettings: {
-        clickTracking: {
-          enable: false
-        },
-        openTracking: {
-          enable: false
-        },
-        subscriptionTracking: {
-          enable: false
-        },
-        ganalytics: {
-          enable: false
-        }
-      }
+const ses = new SESClient({
+  credentials: {
+    accessKeyId: process.env.OWN_AWS_ACCESS_KEY_ID,
+    secretAccessKey: process.env.OWN_AWS_SECRET_ACCESS_KEY
+  },
+  region: process.env.OWN_AWS_REGION
+})
+
+export const sendSignUpConfirmation = async (address, name, confirmUrl) => {
+  const email = new SendTemplatedEmailCommand({
+    Template: 'Confirm',
+    Destination: {
+      ToAddresses: [address]
     },
-      false,
-      (err, result) => {
-      console.log('email sent without error: ', result)
-    })
-  } catch (error) {
-    console.error('Error at sending confirmation email: ', error)
-    // TODO probably I should let the users know about this somehow and let them retry.
-    throw error
-  }
- 
+    Source: EMAIL_FROM,
+    ConfigurationSetName: 'fullcontextdevelopment',
+    TemplateData: JSON.stringify({name, confirmUrl})
+  })
+  
+  return ses.send(email)
 }
-
-
