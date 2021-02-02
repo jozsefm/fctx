@@ -27,12 +27,14 @@ import {
   Alert,
   AlertTitle,
   AlertDescription,
-  AlertIcon
+  AlertIcon,
+  useToast
 } from '@chakra-ui/react'
 import { ExternalLinkIcon } from '@chakra-ui/icons'
 import styled from '@emotion/styled'
 import { useRouter } from 'next/router'
 import { getQuestion, sendAnswer } from '../lib/clientCaptcha'
+import mapAnswer from '../lib/mapAnswer'
 
 const SignupButton = styled(Button)`
   width: 100px;
@@ -62,6 +64,7 @@ export default function Signup(props) {
   const handleShowPasswordClick = useCallback(() => setShow(!show), [show])
   const { isOpen, onOpen, onClose } = useDisclosure()
   const router = useRouter()
+  const toast = useToast()
 
   const resetModal = useCallback(() => {
     setCaptchaQuestion({})
@@ -122,8 +125,17 @@ export default function Signup(props) {
     const answer = answerRef.current.value
     const email = emailRef.current.value
     const password = passwordRef.current.value
-    const response = await sendAnswer(captchaQuestion.number, answer, 'SIGNUP', {email, password})
-    setAnswerState(response.result)
+    const response = await sendAnswer(captchaQuestion.number, answer, 'SIGNUP', { email, password })
+    // TODO store the error state and display the different issues accordingly - in use email most prominent
+    const x = mapAnswer(response)
+    toast({
+      title: `${response.status} - response status`,
+      description: `${JSON.stringify(response)} - response result`,
+      status: "success",
+      duration: 300000,
+      isClosable: true,
+    })
+    // setAnswerState(mapAnswerStatus(response.result))
 
   }, [answerRef, setAnswerState, captchaQuestion, emailRef, passwordRef])
 

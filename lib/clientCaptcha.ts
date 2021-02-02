@@ -18,9 +18,12 @@ export const sendAnswer = async (number, answer, action, data) => {
       'x-dev-authorized': 'f60827dc-3043-4b13-9276-e19101c914c7'
     }})
     const json = await result.json()
-    return json
+    return {
+      status: result.status,
+      ...json
+    }
   } catch (error) {
-    console.error(error)
-    return { status: 'ERROR' }
+    console.error('Error sending answer: ', error)
+    return { status: 999, result: 'ERROR' }
   }
 }
