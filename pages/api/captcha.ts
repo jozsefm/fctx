@@ -61,7 +61,6 @@ export default async function (req: NextApiRequest, res: NextApiResponse) {
             return res.status(400).send(br('Missing signup data'))
           }
           try {
-            console.log(`${process.env.VERCEL_URL}/api/signup`)
             const result = await fetch(`https://${process.env.VERCEL_URL}/api/signup`, { body: JSON.stringify({
               number, answer, action, data
             }), method: 'POST', headers: {

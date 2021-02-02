@@ -78,7 +78,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
         return res.status(500).send('Account creation failed' + JSON.stringify(error))
       }
     } else {
-      await sendLog({ worker: 'SIGNUP', message: `DB error at signup while checking for existing account: ${email}`, type: 'event', error })
+      await sendLog({ worker: 'SIGNUP', message: `DB error at signup while checking if an account exists for: ${email}`, type: 'event', error })
       return res.status(500).send('Database error at signup' + JSON.stringify(error))
     }
   }
