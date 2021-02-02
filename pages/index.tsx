@@ -32,8 +32,8 @@ const Sub = styled(Text)`
 export default function Index() {
   return (
     <Dummy>
-      <h1>Full Context Software Development Training</h1>
-      <Sub>Learn the best way to build software in the 21<sup>th</sup> century</Sub>
+      <h1>Learn Full Context Software Development</h1>
+      <Sub>The best way to build software in the 21<sup>th</sup> century</Sub>
     </Dummy>
   )
 }
