@@ -62,7 +62,7 @@ export default async function (req: NextApiRequest, res: NextApiResponse) {
           }
           try {
             console.log(`${process.env.VERCEL_URL}/api/signup`)
-            const result = await fetch(`${process.env.VERCEL_URL}/api/signup`, { body: JSON.stringify({
+            const result = await fetch(`https://${process.env.VERCEL_URL}/api/signup`, { body: JSON.stringify({
               number, answer, action, data
             }), method: 'POST', headers: {
               'x-dev-authorized': 'f60827dc-3043-4b13-9276-e19101c914c7'
