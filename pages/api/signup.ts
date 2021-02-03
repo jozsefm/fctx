@@ -34,7 +34,6 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       await logger.send({ message: `Unauthorized access attempt` })
       return res.status(403).send('002 -- Unauthorized')
     }
-  
 
     if (!data) {
       await logger.send({message: `Bad req - missing the data parameter` })

@@ -26,11 +26,11 @@ export function getLogger(config) {
   let _config = { ...config }
 
   const logger = {
-    send: (params) => sendLog({
+    send: params => sendLog({
       ..._config,
       ...params
     }),
-    config: (newConfig) => {
+    config: newConfig => {
       _config = {
         ..._config,
         ...newConfig
