@@ -1,4 +1,4 @@
-import {useState, useCallback, useRef} from 'react'
+import {useState, useCallback, useRef, Ref} from 'react'
 import {
   FormControl,
   FormLabel,
@@ -34,33 +34,34 @@ import { ExternalLinkIcon } from '@chakra-ui/icons'
 import styled from '@emotion/styled'
 import { useRouter } from 'next/router'
 import { getQuestion, sendAnswer } from '../lib/clientCaptcha'
-import mapAnswer from '../lib/mapAnswer'
+import { statusMap, resultMap, mapAnswer } from '../lib/mapAnswer'
 
 const SignupButton = styled(Button)`
   width: 100px;
 `
 
 const QuestionText = styled(Text)`
-  ${({question}) => (`${question.status === 'ERROR' ? 'color: #387bfb; font-style: initial;' : null}`)}
+  ${({question}) => (`${question.status === 'ERROR' ? 'color: #000; font-style: initial;' : null}`)}
 `
 
 const StyledModalContent = styled(ModalContent)`
   background-color: #EEE;
 `
 
-const captchaInit = { question: '', tip: '', link: '', status: '', number: -1}
+const captchaInit = { question: '', tip: '', link: '', status: '', number: -1 }
+const answerInit = { status: statusMap.INITIAL, message: '', result: ''}
 
 export default function Signup(props) {
   const [show, setShow] = useState(false)
   const [isEmailValid, setIsEmailValid] = useState(true)
   const [isPasswordValid, setIsPasswordValid] = useState(true)
   const [isAnswerFilled, setIsAnswerFilled] = useState(false)
-  const [captchaQuestion, setCaptchaQuestion]: [{ question: string, tip: string, link: string, status: string, number: number}, Function] = useState(captchaInit)
-  const [answerState, setAnswerState] = useState('INITIAL')
+  const [captchaQuestion, setCaptchaQuestion]: [typeof captchaInit, Function] = useState(captchaInit)
+  const [answerState, setAnswerState] = useState(answerInit)
   const [captchaError, setCaptchaError] = useState(false)
-  const emailRef: { current: any } = useRef()
-  const passwordRef: { current: any } = useRef()
-  const answerRef: { current: any } = useRef()
+  const emailRef: Ref<HTMLInputElement> = useRef()
+  const passwordRef: Ref<HTMLInputElement> = useRef()
+  const answerRef: Ref<HTMLInputElement> = useRef()
   const handleShowPasswordClick = useCallback(() => setShow(!show), [show])
   const { isOpen, onOpen, onClose } = useDisclosure()
   const router = useRouter()
@@ -73,11 +74,11 @@ export default function Signup(props) {
       answerRef.current.value = ''
     }
     setIsAnswerFilled(false)
-    setAnswerState('INITIAL')
+    setAnswerState(answerInit)
   }, [setCaptchaError, setCaptchaQuestion, setIsAnswerFilled, answerRef, setAnswerState])
 
   const onModalClose = useCallback(() => {
-    if (answerState === 'CORRECT') {
+    if (answerState.result === resultMap.CORRECT) {
       router.push('/')
     }
     resetModal()
@@ -117,30 +118,33 @@ export default function Signup(props) {
       setEmailValidity()
       setPasswordValidity()
     }
-  }, [emailRef, passwordRef, onOpen, setEmailValidity, setPasswordValidity])
+  }, [isEmailValid, isPasswordValid, emailRef, passwordRef, onOpen, setEmailValidity, setPasswordValidity])
 
   const onAnswerSend = useCallback(async () => {
-    setAnswerState('SUBMITTING')
+    setAnswerState({
+      ...answerInit,
+      status: statusMap.SUBMITTING
+    })
     // TODO normalize the string
     const answer = answerRef.current.value
     const email = emailRef.current.value
     const password = passwordRef.current.value
     const response = await sendAnswer(captchaQuestion.number, answer, 'SIGNUP', { email, password })
     // TODO store the error state and display the different issues accordingly - in use email most prominent
-    const x = mapAnswer(response)
+    const responseData = mapAnswer(response)
     toast({
-      title: `${response.status} - response status`,
-      description: `${JSON.stringify(response)} - response result`,
+      title: `${response.status}`,
+      description: `${JSON.stringify(responseData)}`,
       status: "success",
       duration: 300000,
       isClosable: true,
     })
-    // setAnswerState(mapAnswerStatus(response.result))
+    setAnswerState(responseData)
 
   }, [answerRef, setAnswerState, captchaQuestion, emailRef, passwordRef])
 
   const onAnswerFocus = useCallback(() => {
-    setAnswerState('INITIAL')
+    setAnswerState(answerInit)
   }, [setAnswerState])
 
   return (
@@ -190,13 +194,13 @@ export default function Signup(props) {
           <ModalHeader>Captcha Question</ModalHeader>
           <ModalCloseButton />
           <ModalBody mt='-15px'>
-            {answerState !== 'CORRECT' && (
+            {answerState.result !== resultMap.CORRECT && (
               <Text fontSize='0.75rem'>
                 Preventing bots from spamming is hard. The current solutions are easy to circumvent and not too keen on privacy.
                 This is why I decided to take things into my own hand. I apologize if it causes you inconvenience.<Text color='#052b9dbf' textDecoration='underline' as='span' ml='5px' _hover={{cursor: 'pointer'}}>Click here to learn more</Text>
               </Text>
             )}
-            {captchaQuestion.question && answerState !== 'CORRECT' ? (
+            {captchaQuestion.question && answerState.result !== resultMap.CORRECT ? (
               <Fade in={true}>
                 <Box padding="6" boxShadow="lg" bg="white" mt='20px'>
                   <QuestionText question={captchaQuestion} fontWeight="bold" fontStyle="italic" fontSize='1.1rem'>{captchaQuestion.question}</QuestionText>
@@ -212,7 +216,7 @@ export default function Signup(props) {
                       Source: 
                     </Heading>
                     <Link href={captchaQuestion.link} isExternal fontSize="14px">{captchaQuestion.link}<ExternalLinkIcon mx="2px" /></Link>
-                    <FormControl id="answer" isInvalid={answerState === 'WRONG'}>
+                    <FormControl id="answer" isInvalid={answerState.result === resultMap.WRONG}>
                       <FormLabel color='black'>
                         <Heading as="h4" size="md" mt='30px'>
                           Your Answer:
@@ -237,7 +241,7 @@ export default function Signup(props) {
                   </>
                 )}
               </Fade>
-            ) : answerState === 'CORRECT' ? (
+            ) : answerState.result === resultMap.CORRECT ? (
                 <Fade in={true} >
                   <Alert
                     status="success"
@@ -276,13 +280,13 @@ export default function Signup(props) {
             <Button mr={3} onClick={onModalClose} variant="ghost">
               Close
             </Button>
-            {captchaQuestion.question && captchaQuestion.status !== 'ERROR' && answerState !== 'CORRECT' && (
+            {captchaQuestion.question && captchaQuestion.status !== 'ERROR' && answerState.result !== resultMap.CORRECT && (
               <Button
                 variant="solid"
                 colorScheme="green"
                 disabled={!isAnswerFilled}
                 onClick={onAnswerSend}
-                isLoading={answerState === 'SUBMITTING'}
+                isLoading={answerState.status === statusMap.SUBMITTING}
                 loadingText="Checking Answer">
                   Send Answer
                 </Button>

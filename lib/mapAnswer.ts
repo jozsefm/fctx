@@ -5,27 +5,32 @@ export const resultMap = {
   'WRONG': 'WRONG'
 }
 
-export const messageMap = {
+export const statusMap = {
   'SUCCESS': 'SUCCESS',
   'INUSE': 'INUSE',
-  'ERROR': 'ERROR'
+  'ERROR': 'ERROR',
+  'INITIAL': 'INITIAL',
+  'SUBMITTING': 'SUBMITTING'
 }
 
+const CLIENT_ERROR = `Something happened that shouldn't be possible. Please contact support if the problem persist.`
+const SERVER_ERROR = `An unexpected issue happened on the backend system. Please contact support if the problem persist.`
 export const errorMap = {
-  '001': '',
-  '002': '',
-  '003': '',
-  '004': '',
-  '005': '',
-  '006': '',
-  '007': '',
-  '008': '',
-  '009': '',
-  '010': '',
-  '011': '',
-  '012': '',
-  '013': '',
-  '014': ''
+  '001': CLIENT_ERROR,
+  '002': CLIENT_ERROR,
+  '003': CLIENT_ERROR,
+  '004': CLIENT_ERROR,
+  '005': CLIENT_ERROR,
+  '006': CLIENT_ERROR,
+  '007': CLIENT_ERROR,
+  '008': SERVER_ERROR,
+  '009': CLIENT_ERROR,
+  '010': SERVER_ERROR,
+  '011': 'This email address is already registered with an account.',
+  '012': SERVER_ERROR,
+  '013': SERVER_ERROR,
+  '014': SERVER_ERROR,
+  '015': CLIENT_ERROR
 }
 
 
@@ -35,17 +40,27 @@ function mapAnswerResult (serverResult) {
 }
 
 function mapAnswerMessage (serverMessage) {
-  const clientMessage = messageMap[serverMessage]
+  const clientMessage = statusMap[serverMessage]
   return clientMessage || INVALID
 }
 
-export default function mapAnswer ({status, result, message}) {
+export function mapAnswer({ status, result, message }: { status: number; result: string; message: string}) {
   if (status !== 200) {
-    return true
+    const errorCode = message.split(' -- ')[0]
+    const errorMessage = errorMap[errorCode]
+    if (!errorMessage) {
+      console.error(`Unknown error received from the backend, OMG! - ${message}`)
+    }
+    return {
+      status: statusMap.ERROR,
+      result: mapAnswerResult(result),
+      message: errorMessage || CLIENT_ERROR
+    }
   } else {
     return {
+      status: mapAnswerMessage(message),
       result: mapAnswerResult(result),
-      status: mapAnswerMessage(message)
+      message: null
     }
   }
 }
