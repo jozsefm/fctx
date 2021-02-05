@@ -1,3 +1,5 @@
+import { mapAnswer, statusMap, SERVER_ERROR } from './captchaResponseHelper'
+
 export const getQuestion = async () => {
   try {
     const result = await fetch(`/api/captcha`, { method: 'GET', headers: {
@@ -6,7 +8,10 @@ export const getQuestion = async () => {
     return await result.json()
   } catch (error) {
     console.error(error)
-    return 'ERROR'
+    return {
+      status: statusMap.ERROR,
+      message: SERVER_ERROR
+    }
   }
 }
 
@@ -18,12 +23,16 @@ export const sendAnswer = async (number, answer, action, data) => {
       'x-dev-authorized': 'f60827dc-3043-4b13-9276-e19101c914c7'
     }})
     const json = await result.json()
-    return {
+    const serverAnswer = {
       status: result.status,
       ...json
     }
+    return mapAnswer(serverAnswer)
   } catch (error) {
     console.error('Error sending answer: ', error)
-    return { status: 999, result: 'ERROR' }
+    return {
+      status: statusMap.ERROR,
+      message: SERVER_ERROR
+    }
   }
 }

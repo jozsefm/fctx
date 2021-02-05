@@ -13,8 +13,8 @@ export const statusMap = {
   'SUBMITTING': 'SUBMITTING'
 }
 
-const CLIENT_ERROR = `Something happened that shouldn't be possible. Please contact support if the problem persist.`
-const SERVER_ERROR = `An unexpected issue happened on the backend system. Please contact support if the problem persist.`
+export const CLIENT_ERROR = `Something happened that shouldn't be possible! Please contact support if the problem persist.`
+export const SERVER_ERROR = `An unexpected issue happened on the backend system! Please contact support if the problem persist.`
 export const errorMap = {
   '001': CLIENT_ERROR,
   '002': CLIENT_ERROR,
@@ -26,7 +26,7 @@ export const errorMap = {
   '008': SERVER_ERROR,
   '009': CLIENT_ERROR,
   '010': SERVER_ERROR,
-  '011': 'This email address is already registered with an account.',
+  '011': 'This email address is already in use. Please choose a different one.',
   '012': SERVER_ERROR,
   '013': SERVER_ERROR,
   '014': SERVER_ERROR,

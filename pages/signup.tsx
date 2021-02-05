@@ -1,4 +1,4 @@
-import {useState, useCallback, useRef, Ref} from 'react'
+import {useState, useCallback, useRef, Ref, useMemo} from 'react'
 import {
   FormControl,
   FormLabel,
@@ -30,35 +30,41 @@ import {
   AlertIcon,
   useToast
 } from '@chakra-ui/react'
-import { ExternalLinkIcon } from '@chakra-ui/icons'
+import { ExternalLinkIcon, WarningTwoIcon, CheckIcon, ChevronDownIcon } from '@chakra-ui/icons'
 import styled from '@emotion/styled'
 import { useRouter } from 'next/router'
-import { getQuestion, sendAnswer } from '../lib/clientCaptcha'
-import { statusMap, resultMap, mapAnswer } from '../lib/mapAnswer'
+import { getQuestion, sendAnswer } from '../lib/captchaClientService'
+import { statusMap, resultMap } from '../lib/captchaResponseHelper'
+import { normalize } from '../lib/normalizeAnswer'
+import { validEmail } from '../lib/emailValidator'
+import { validPassword } from '../lib/passwordValidator'
 
 const SignupButton = styled(Button)`
   width: 100px;
-`
-
-const QuestionText = styled(Text)`
-  ${({question}) => (`${question.status === 'ERROR' ? 'color: #000; font-style: initial;' : null}`)}
 `
 
 const StyledModalContent = styled(ModalContent)`
   background-color: #EEE;
 `
 
-const captchaInit = { question: '', tip: '', link: '', status: '', number: -1 }
-const answerInit = { status: statusMap.INITIAL, message: '', result: ''}
+const Error = styled(Box)`
+  display: flex;
+`
+const modalCloseHoverStyles = { backgroundColor: '#CCC' }
+const inputPlaceholderStyles = { color: 'white' }
+
+const questionInit = { status: '', message: '', question: '', tip: '', link: '', number: -1 }
+const answerInit: { status: string; message: string; result?: string } = { status: statusMap.INITIAL, message: '', result: '' }
 
 export default function Signup(props) {
   const [show, setShow] = useState(false)
   const [isEmailValid, setIsEmailValid] = useState(true)
+  const [isEmailValidated, setIsEmailValidated] = useState(false)
   const [isPasswordValid, setIsPasswordValid] = useState(true)
+  const [isPasswordValidated, setIsPasswordValidated] = useState(false)
   const [isAnswerFilled, setIsAnswerFilled] = useState(false)
-  const [captchaQuestion, setCaptchaQuestion]: [typeof captchaInit, Function] = useState(captchaInit)
+  const [questionState, setQuestionState]: [typeof questionInit, Function] = useState(questionInit)
   const [answerState, setAnswerState] = useState(answerInit)
-  const [captchaError, setCaptchaError] = useState(false)
   const emailRef: Ref<HTMLInputElement> = useRef()
   const passwordRef: Ref<HTMLInputElement> = useRef()
   const answerRef: Ref<HTMLInputElement> = useRef()
@@ -66,19 +72,21 @@ export default function Signup(props) {
   const { isOpen, onOpen, onClose } = useDisclosure()
   const router = useRouter()
   const toast = useToast()
+  const captchaError = useMemo(() => {
+    return questionState.status === statusMap.ERROR || answerState.status === statusMap.ERROR
+  },[questionState.status, answerState.status])
 
   const resetModal = useCallback(() => {
-    setCaptchaQuestion({})
-    setCaptchaError(false)
+    setQuestionState(questionInit)
     if (answerRef.current) {
       answerRef.current.value = ''
     }
     setIsAnswerFilled(false)
     setAnswerState(answerInit)
-  }, [setCaptchaError, setCaptchaQuestion, setIsAnswerFilled, answerRef, setAnswerState])
+  }, [setQuestionState, setIsAnswerFilled, answerRef, setAnswerState])
 
   const onModalClose = useCallback(() => {
-    if (answerState.result === resultMap.CORRECT) {
+    if (answerState.result === resultMap.CORRECT && !captchaError) {
       router.push('/')
     }
     resetModal()
@@ -86,13 +94,18 @@ export default function Signup(props) {
   }, [onClose, resetModal, answerState, router])
 
   const setEmailValidity = useCallback(() => {
-    const emailValid = emailRef.current.validity.valid
+    // const emailValid = emailRef.current.validity.valid
+    const emailValid = validEmail(emailRef.current.value)
     setIsEmailValid(emailValid)
-  }, [emailRef, setIsEmailValid])
+    setIsEmailValidated(true)
+  }, [emailRef, setIsEmailValid, setIsEmailValidated])
 
   const setPasswordValidity = useCallback(() => {
-    const pwValid = passwordRef.current.validity.valid
-    setIsPasswordValid(pwValid)
+    // const pwValid = passwordRef.current.validity.valid
+    const pwValid = validPassword(passwordRef.current.value)
+    console.log(pwValid)
+    setIsPasswordValidated(true)
+    setIsPasswordValid(!pwValid?.errors?.length)
   }, [passwordRef, setIsPasswordValid])
 
   const setAnswerValidity = useCallback(() => {
@@ -105,13 +118,8 @@ export default function Signup(props) {
     if (isEmailValid && isPasswordValid && emailRef.current.value && passwordRef.current.value) {
       Promise.all([new Promise((resolve) => {
         setTimeout(resolve, 400)
-      }), getQuestion()]).then(([_, result]) =>{
-        if(result === 'ERROR') {
-          setCaptchaError(true)
-          setCaptchaQuestion({ question: `I'm really sorry, and error occured on the backend. Please try again!`, status: 'ERROR' })
-        } else {
-          setCaptchaQuestion(result)
-        }
+      }), getQuestion()]).then(([ _, result ]) =>{
+        setQuestionState(result)
       })
       onOpen()
     } else {
@@ -125,64 +133,63 @@ export default function Signup(props) {
       ...answerInit,
       status: statusMap.SUBMITTING
     })
-    // TODO normalize the string
-    const answer = answerRef.current.value
+    const answer = normalize(answerRef.current.value)
     const email = emailRef.current.value
     const password = passwordRef.current.value
-    const response = await sendAnswer(captchaQuestion.number, answer, 'SIGNUP', { email, password })
-    // TODO store the error state and display the different issues accordingly - in use email most prominent
-    const responseData = mapAnswer(response)
-    toast({
-      title: `${response.status}`,
-      description: `${JSON.stringify(responseData)}`,
-      status: "success",
-      duration: 300000,
-      isClosable: true,
-    })
+    const responseData = await sendAnswer(questionState.number, answer, 'SIGNUP', { email, password })
     setAnswerState(responseData)
 
-  }, [answerRef, setAnswerState, captchaQuestion, emailRef, passwordRef])
+  }, [answerRef, setAnswerState, questionState, emailRef, passwordRef])
 
   const onAnswerFocus = useCallback(() => {
     setAnswerState(answerInit)
   }, [setAnswerState])
 
   return (
-    <Stack direction='column' spacing='24px' align='center'>
+    <Stack direction='column' spacing='24px' align='center' backgroundColor='#5635ca' p='20px' borderRadius='10px'>
       <FormControl id="email" isRequired isInvalid={!isEmailValid}>
         <FormLabel color='white'>Email</FormLabel>
-        <Input
-          pr="4.5rem"
-          type='email'
-          placeholder="Email address"
-          color='white'
-          required
-          ref={emailRef}
-          onBlur={setEmailValidity}
-        />
+        <InputGroup>
+          <Input
+            pr="4.5rem"
+            type='email'
+            placeholder="Email address"
+            color='white'
+            borderColor={isEmailValidated && isEmailValid ? '#31FF91' : 'white'}
+            required
+            ref={emailRef}
+            onBlur={setEmailValidity}
+            _placeholder={inputPlaceholderStyles}
+          />
+          {isEmailValidated && isEmailValid && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
+        </InputGroup>
         <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
-        <FormHelperText>I won't share it with anyone</FormHelperText>
+        <FormHelperText color='white'>I won't share it with anyone</FormHelperText>
       </FormControl>
       <FormControl id="password" isRequired isInvalid={!isPasswordValid}>
         <FormLabel color='white'>Password</FormLabel>
         <InputGroup>
           <Input
-            pr="4.5rem"
+            colorScheme='white'
+            pr="5.8rem"
             type={show ? "text" : "password"}
             placeholder="Enter password"
             color='white'
+            borderColor={isEmailValidated && isEmailValid ? '#31FF91' : 'white'}
             required
             ref={passwordRef}
             onChange={setPasswordValidity}
+            _placeholder={inputPlaceholderStyles}
           />
-          <InputRightElement width="4.5rem">
+          <InputRightElement width={isPasswordValidated && isPasswordValid ? '5.8rem' : '4.5rem'}>
+            {isPasswordValidated && isPasswordValid && <CheckIcon color="#31FF91" mr='5px'/>}
             <Button h="1.75rem" size="sm" onClick={handleShowPasswordClick}>
               {show ? "Hide" : "Show"}
             </Button>
           </InputRightElement>
         </InputGroup>
         <FormErrorMessage>The password is missing or invalid</FormErrorMessage>
-        <FormHelperText>Make sure it's safe</FormHelperText>
+        <FormHelperText color='white'><p>Show requirements <ChevronDownIcon fontSize='1.4rem' border='1px solid white' borderRadius='5px' w='0.8em' h='0.8em'/></p></FormHelperText>
       </FormControl>
       <SignupButton colorScheme="teal" variant="solid" onClick={onSignup}>
         Signup
@@ -194,54 +201,72 @@ export default function Signup(props) {
           <ModalHeader>Captcha Question</ModalHeader>
           <ModalCloseButton />
           <ModalBody mt='-15px'>
-            {answerState.result !== resultMap.CORRECT && (
+            {answerState.result !== resultMap.CORRECT && !captchaError && (
               <Text fontSize='0.75rem'>
                 Preventing bots from spamming is hard. The current solutions are easy to circumvent and not too keen on privacy.
-                This is why I decided to take things into my own hand. I apologize if it causes you inconvenience.<Text color='#052b9dbf' textDecoration='underline' as='span' ml='5px' _hover={{cursor: 'pointer'}}>Click here to learn more</Text>
+                This is why I decided to take things into my own hand. I apologize if it causes you inconvenience.
+                <Text color='#052b9dbf' textDecoration='underline' as='span' ml='5px' _hover={{ cursor: 'pointer' }}>Click here to learn more</Text>
               </Text>
             )}
-            {captchaQuestion.question && answerState.result !== resultMap.CORRECT ? (
+            {captchaError && (
               <Fade in={true}>
-                <Box padding="6" boxShadow="lg" bg="white" mt='20px'>
-                  <QuestionText question={captchaQuestion} fontWeight="bold" fontStyle="italic" fontSize='1.1rem'>{captchaQuestion.question}</QuestionText>
-                </Box>
-                {captchaQuestion.status !== 'ERROR' && (
-                  <>
-                    <Heading as="h4" size="sm" mt='30px' mr="5px" display="inline-block">
-                      Hint:
-                    </Heading>
-                    <Text as="span">Follow the link to find the answer. {captchaQuestion.tip}.</Text>
-                    <br />
-                    <Heading as="span" size="sm" mt='10px' mr="5px" display="inline-block">
-                      Source: 
-                    </Heading>
-                    <Link href={captchaQuestion.link} isExternal fontSize="14px">{captchaQuestion.link}<ExternalLinkIcon mx="2px" /></Link>
-                    <FormControl id="answer" isInvalid={answerState.result === resultMap.WRONG}>
-                      <FormLabel color='black'>
-                        <Heading as="h4" size="md" mt='30px'>
-                          Your Answer:
-                        </Heading>
-                      </FormLabel>
-                      <InputGroup size="md">
-                        <Input
-                          bg='white'
-                          pr="4.5rem"
-                          type="text"
-                          placeholder="Write it here"
-                          color='black'
-                          onChange={setAnswerValidity}
-                          ref={answerRef}
-                          autoFocus
-                          onFocus={onAnswerFocus}
-                        />
-                      </InputGroup>
-                      <FormErrorMessage>That is not the correct answer, please try again!</FormErrorMessage>
-                      <FormHelperText>Capitalization and white spaces doesn't matter</FormHelperText>
-                    </FormControl>
-                  </>
-                )}
+                <Error padding="6" boxShadow="lg" bg="white" mt='20px'>
+                  <WarningTwoIcon color='#d73232' fontSize='1.8rem' mt='6px'/>
+                  <Text fontSize='1rem' ml='30px' color='black'>
+                    {questionState.status === statusMap.ERROR ? questionState.message : null}
+                    {answerState.status === statusMap.ERROR
+                      ? answerState.result === resultMap.CORRECT
+                        ? 'The answer is correct but: ' + answerState.message
+                        : answerState.message
+                      : null
+                    }
+                  </Text>
+                </Error>
               </Fade>
-            ) : answerState.result === resultMap.CORRECT ? (
+            )}
+            {!captchaError && (
+              questionState.question && answerState.result !== resultMap.CORRECT ? (
+                <Fade in={true}>
+                  <Box padding="6" boxShadow="lg" bg="white" mt='20px'>
+                    <Text fontWeight="bold" fontStyle="italic" fontSize='1.1rem'>{questionState.question}</Text>
+                  </Box>
+                  {questionState.status !== statusMap.ERROR && answerState.status !== statusMap.ERROR && (
+                    <>
+                      <Heading as="h4" size="sm" mt='30px' mr="5px" display="inline-block">
+                        Hint:
+                      </Heading>
+                      <Text as="span">Follow the link to find the answer. {questionState.tip}.</Text>
+                      <br />
+                      <Heading as="span" size="sm" mt='10px' mr="5px" display="inline-block">
+                        Source: 
+                      </Heading>
+                      <Link href={questionState.link} isExternal fontSize="14px">{questionState.link}<ExternalLinkIcon mx="2px" /></Link>
+                      <FormControl id="answer" isInvalid={answerState.result === resultMap.WRONG}>
+                        <FormLabel color='black'>
+                          <Heading as="h4" size="md" mt='30px'>
+                            Your Answer:
+                          </Heading>
+                        </FormLabel>
+                        <InputGroup size="md">
+                          <Input
+                            bg='white'
+                            pr="4.5rem"
+                            type="text"
+                            placeholder="Write it here"
+                            color='black'
+                            onChange={setAnswerValidity}
+                            ref={answerRef}
+                            autoFocus
+                            onFocus={onAnswerFocus}
+                          />
+                        </InputGroup>
+                        <FormErrorMessage>That is not the correct answer, please try again!</FormErrorMessage>
+                        <FormHelperText>Capitalization and white spaces don't matter</FormHelperText>
+                      </FormControl>
+                    </>
+                  )}
+                </Fade>
+              ) : answerState.result === resultMap.CORRECT ? (
                 <Fade in={true} >
                   <Alert
                     status="success"
@@ -273,14 +298,15 @@ export default function Signup(props) {
                     size="xl"
                   />
                 </Center>
+              )
             )}
           </ModalBody>
 
           <ModalFooter>
-            <Button mr={3} onClick={onModalClose} variant="ghost">
+            <Button mr={3} onClick={onModalClose} variant="ghost" _hover={modalCloseHoverStyles}>
               Close
             </Button>
-            {captchaQuestion.question && captchaQuestion.status !== 'ERROR' && answerState.result !== resultMap.CORRECT && (
+            {questionState.question && !captchaError && answerState.result !== resultMap.CORRECT && (
               <Button
                 variant="solid"
                 colorScheme="green"

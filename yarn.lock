@@ -1847,6 +1847,10 @@ builtin-status-codes@^3.0.0:
   version "3.0.0"
   resolved "https://registry.yarnpkg.com/builtin-status-codes/-/builtin-status-codes-3.0.0.tgz#85982878e21b98e1c66425e03d0174788f569ee8"
 
+burner-email-providers@^1.0.38:
+  version "1.0.38"
+  resolved "https://registry.yarnpkg.com/burner-email-providers/-/burner-email-providers-1.0.38.tgz#a08a9c464d0c74f31a699f6dad874d5f66d0851d"
+
 bytes@3.1.0:
   version "3.1.0"
   resolved "https://registry.yarnpkg.com/bytes/-/bytes-3.1.0.tgz#f6cf7933a360e0588fa9fde85651cdc7f805d1f6"
@@ -2502,6 +2506,10 @@ elliptic@^6.5.3:
     inherits "^2.0.1"
     minimalistic-assert "^1.0.0"
     minimalistic-crypto-utils "^1.0.0"
+
+email-validator-pro@^1.0.1:
+  version "1.0.1"
+  resolved "https://registry.yarnpkg.com/email-validator-pro/-/email-validator-pro-1.0.1.tgz#5caa369b00126b25c9ab145f839e349409ca941e"
 
 emojis-list@^2.0.0:
   version "2.1.0"
@@ -3841,6 +3849,10 @@ once@^1.3.0, once@^1.3.1, once@^1.4.0:
 os-browserify@^0.3.0:
   version "0.3.0"
   resolved "https://registry.yarnpkg.com/os-browserify/-/os-browserify-0.3.0.tgz#854373c7f5c2315914fc9bfc6bd8238fdda1ec27"
+
+owasp-password-strength-test@^1.3.0:
+  version "1.3.0"
+  resolved "https://registry.yarnpkg.com/owasp-password-strength-test/-/owasp-password-strength-test-1.3.0.tgz#4f629e42903e8f6d279b230d657ab61e58e44b12"
 
 p-limit@^2.0.0, p-limit@^2.2.0:
   version "2.3.0"

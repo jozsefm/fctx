@@ -48,6 +48,7 @@ const Header = (props) => {
       p={8}
       bg='transparent'
       color='white'
+      zIndex='2'
       {...props}
     >
       <Flex align='center'>
@@ -80,7 +81,7 @@ const Header = (props) => {
               size='sm'
               rounded='md'
               color={['white', 'white', 'white', 'white']}
-              bg={['blue.500', 'blue.500', 'blue.500', 'blue.500']}
+              bg='#5635ca'
               _hover={{
                 bg: [
                   'blue.100',

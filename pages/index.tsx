@@ -3,7 +3,7 @@ import { Text } from '@chakra-ui/react'
 import styled from '@emotion/styled'
 
 const Dummy = styled.main`
-  height: 2000px;
+  height: calc(100vh - 146px);;
   max-width: 100%;
   background-color: transparent;
   text-align: center;
@@ -33,7 +33,6 @@ export default function Index() {
   return (
     <Dummy>
       <h1>Learn Full Context Software Development</h1>
-      <Sub>The best way to build software in the 21<sup>th</sup> century</Sub>
     </Dummy>
   )
 }

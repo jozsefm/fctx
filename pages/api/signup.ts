@@ -12,11 +12,10 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   let email, name, password, user = {}
   const userType = req.cookies['userType']
   const identity = req.cookies['identity']
-
   const logger = getLogger({ worker: 'SIGNUP', userType, identity })
 
   if (!identity || !userType) {
-    await logger.send({ message: `Access attempt without identity` })
+    logger.send({ message: `Access attempt without identity` })
     return res.status(403).send('015 -- Stop right there criminal scum!')
   }
   
@@ -26,17 +25,17 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     const { data } = JSON.parse(req.body)
    
     if (req.method !== 'POST') {
-      await logger.send({message: `Wrong method access attempt: ${req.method}` })
+      logger.send({message: `Wrong method access attempt: ${req.method}` })
       return res.status(405).send('001 -- Method Not Allowed')
     }
   
     if (!isAuthorized(req)) {
-      await logger.send({ message: `Unauthorized access attempt` })
+      logger.send({ message: `Unauthorized access attempt` })
       return res.status(403).send('002 -- Unauthorized')
     }
 
     if (!data) {
-      await logger.send({message: `Bad req - missing the data parameter` })
+      logger.send({message: `Bad req - missing the data parameter` })
       return res.status(400).send(br('003', 'Missing parameters'))
     }
 
@@ -45,12 +44,12 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     password = data.password
 
     if (!email || !password) {
-      await logger.send({message: `Bad req - missing address: ${email} and/or password: ${password}` })
+      logger.send({message: `Bad req - missing address: ${email} and/or password: ${password}` })
       res.status(400).send((br('003', 'Missing parameters')))
     }
 
     user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), email)))
-    await logger.send({message: `Tried to re-register email address: ${email}` })
+    logger.send({message: `Tried to re-register email address: ${email}` })
 
     // TODO handle this case.
     return res.status(422).send('011 -- The email address is already in use')
@@ -71,13 +70,13 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
             data: { email, status: UNCONFIRMED, confirmId, appEnvironment, registeredAt: Date.now()},
           })
         )
-        await logger.send({message: `Success creating a new account for: ${email}` })
+        logger.send({message: `Success creating a new account for: ${email}` })
         try {
           await sendSignUpConfirmation(email, name, confirmLink)
-          await logger.send({message: `Confirm email successfully sent to: ${email}, name: ${name}` })
+          logger.send({message: `Confirm email successfully sent to: ${email}, name: ${name}` })
           return res.status(200).send('SUCCESS')
         } catch (error) {
-          await logger.send({message: `Error while sending signup confirmation email to: ${email} - ${name}` , error})
+          logger.send({message: `Error while sending signup confirmation email to: ${email} - ${name}` , error})
           // TODO roll back user from DB
           try {
             // Remove user
@@ -87,11 +86,11 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
           return res.status(500).send(`012 -- Failed to send confirm email to: ${email}`)
         }
       } catch (error) {
-        await logger.send({ message: `DB error at signup while creating the new user for: ${email}` , error })
+        logger.send({ message: `DB error at signup while creating the new user for: ${email}` , error })
         return res.status(500).send('013 -- Account creation failed. ' + JSON.stringify(error))
       }
     } else {
-      await logger.send({ message: `DB error at signup while checking if an account exists for: ${email}` , error })
+      logger.send({ message: `DB error at signup while checking if an account exists for: ${email}` , error })
       return res.status(500).send('014 -- Database error at signup. ' + JSON.stringify(error))
     }
   }

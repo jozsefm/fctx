@@ -1,8 +1,11 @@
+import { useEffect } from 'react'
 import { Flex } from '@chakra-ui/react'
 import styled from '@emotion/styled'
 import Header from './Header'
 
 const WaveContainer = styled.div`
+  pointer-events: none;
+
   .custom-shape-divider-bottom {
     position: absolute;
     bottom: 0;
@@ -30,10 +33,10 @@ export default function Layout(props) {
     <Flex
       direction='column'
       align='center'
-      maxW='100%'
-      h='90vh'
+      w='100%'
+      h='49vh'
       m='0 auto'
-      bg='linear-gradient(130deg,#000,#242424 41.07%,#0f0f0f 76.05%);'
+      bg='black'
     >
       <Header />
       <Flex
