@@ -1,11 +1,14 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { ChakraProvider, theme } from '@chakra-ui/react'
 import { SWRConfig } from "swr"
 import Layout from '../components/Layout'
 import fetch from "../lib/fetchJson"
-import '../lib/anonimusSession'
+import setSession from '../lib/anonimusSession'
 
 function FullContextDevelopment({ Component, pageProps }) {
+  useEffect(() => {
+    setSession()
+  }, [])
   return (
     <SWRConfig
       value={{

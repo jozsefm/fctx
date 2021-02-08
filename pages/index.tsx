@@ -1,4 +1,4 @@
-import Head from 'next/head'
+import Head from '../components/Head'
 import { Text } from '@chakra-ui/react'
 import styled from '@emotion/styled'
 
@@ -31,9 +31,12 @@ const Sub = styled(Text)`
 
 export default function Index() {
   return (
-    <Dummy>
-      <h1>Learn Full Context Software Development</h1>
-    </Dummy>
+    <>
+      <Head />
+      <Dummy>
+        <h1>Learn Full Context Software Development</h1>
+      </Dummy>
+    </>
   )
 }
 

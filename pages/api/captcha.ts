@@ -82,7 +82,7 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
           }
 
           if (!validEmail(email)) {
-            logger.send({ message: `Invalid email address was sent - likely a bot or attacker` })
+            logger.send({ message: `Invalid email address was sent: ${email} - likely a bot or attacker` })
             return res.status(403).send('015 -- Stop right there criminal scum!')
           }
 

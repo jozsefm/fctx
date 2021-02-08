@@ -28,11 +28,12 @@ import {
   AlertTitle,
   AlertDescription,
   AlertIcon,
-  useToast
+  Container
 } from '@chakra-ui/react'
-import { ExternalLinkIcon, WarningTwoIcon, CheckIcon, ChevronDownIcon } from '@chakra-ui/icons'
+import { ExternalLinkIcon, WarningTwoIcon, CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
 import styled from '@emotion/styled'
 import { useRouter } from 'next/router'
+import Head from '../components/Head'
 import { getQuestion, sendAnswer } from '../lib/captchaClientService'
 import { statusMap, resultMap } from '../lib/captchaResponseHelper'
 import { normalize } from '../lib/normalizeAnswer'
@@ -50,6 +51,20 @@ const StyledModalContent = styled(ModalContent)`
 const Error = styled(Box)`
   display: flex;
 `
+
+const PasswordRequirementsText = styled.details`
+  display: inline-block;
+  &:hover {
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  &:focus {
+    outline: none;
+    text-decoration: underline;
+  }
+`
+
+
 const modalCloseHoverStyles = { backgroundColor: '#CCC' }
 const inputPlaceholderStyles = { color: 'white' }
 
@@ -63,6 +78,8 @@ export default function Signup(props) {
   const [isPasswordValid, setIsPasswordValid] = useState(true)
   const [isPasswordValidated, setIsPasswordValidated] = useState(false)
   const [isAnswerFilled, setIsAnswerFilled] = useState(false)
+  const [showPwRequirements, setShowPwRequirements] = useState(false)
+  const [pwReqFocus, setPwReqFocus] = useState(false)
   const [questionState, setQuestionState]: [typeof questionInit, Function] = useState(questionInit)
   const [answerState, setAnswerState] = useState(answerInit)
   const emailRef: Ref<HTMLInputElement> = useRef()
@@ -71,7 +88,6 @@ export default function Signup(props) {
   const handleShowPasswordClick = useCallback(() => setShow(!show), [show])
   const { isOpen, onOpen, onClose } = useDisclosure()
   const router = useRouter()
-  const toast = useToast()
   const captchaError = useMemo(() => {
     return questionState.status === statusMap.ERROR || answerState.status === statusMap.ERROR
   },[questionState.status, answerState.status])
@@ -144,182 +160,213 @@ export default function Signup(props) {
   const onAnswerFocus = useCallback(() => {
     setAnswerState(answerInit)
   }, [setAnswerState])
+  
+  const togglePwReqHighlight = useCallback(() => {
+    setPwReqFocus(!pwReqFocus)
+  }, [pwReqFocus])
+  
+  const togglePwRequirementsList = useCallback(() => {
+    togglePwReqHighlight()
+    setShowPwRequirements(!showPwRequirements)
+  }, [showPwRequirements, togglePwReqHighlight])
 
   return (
-    <Stack direction='column' spacing='24px' align='center' backgroundColor='#5635ca' p='20px' borderRadius='10px'>
-      <FormControl id="email" isRequired isInvalid={!isEmailValid}>
-        <FormLabel color='white'>Email</FormLabel>
-        <InputGroup>
-          <Input
-            pr="4.5rem"
-            type='email'
-            placeholder="Email address"
-            color='white'
-            borderColor={isEmailValidated && isEmailValid ? '#31FF91' : 'white'}
-            required
-            ref={emailRef}
-            onBlur={setEmailValidity}
-            _placeholder={inputPlaceholderStyles}
-          />
-          {isEmailValidated && isEmailValid && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
-        </InputGroup>
-        <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
-        <FormHelperText color='white'>I won't share it with anyone</FormHelperText>
-      </FormControl>
-      <FormControl id="password" isRequired isInvalid={!isPasswordValid}>
-        <FormLabel color='white'>Password</FormLabel>
-        <InputGroup>
-          <Input
-            colorScheme='white'
-            pr="5.8rem"
-            type={show ? "text" : "password"}
-            placeholder="Enter password"
-            color='white'
-            borderColor={isEmailValidated && isEmailValid ? '#31FF91' : 'white'}
-            required
-            ref={passwordRef}
-            onChange={setPasswordValidity}
-            _placeholder={inputPlaceholderStyles}
-          />
-          <InputRightElement width={isPasswordValidated && isPasswordValid ? '5.8rem' : '4.5rem'}>
-            {isPasswordValidated && isPasswordValid && <CheckIcon color="#31FF91" mr='5px'/>}
-            <Button h="1.75rem" size="sm" onClick={handleShowPasswordClick}>
-              {show ? "Hide" : "Show"}
-            </Button>
-          </InputRightElement>
-        </InputGroup>
-        <FormErrorMessage>The password is missing or invalid</FormErrorMessage>
-        <FormHelperText color='white'><p>Show requirements <ChevronDownIcon fontSize='1.4rem' border='1px solid white' borderRadius='5px' w='0.8em' h='0.8em'/></p></FormHelperText>
-      </FormControl>
-      <SignupButton colorScheme="teal" variant="solid" onClick={onSignup}>
-        Signup
-      </SignupButton>
+    <>
+      <Head title='Signup - Full Context Development' />
+      <Stack direction='column' spacing='24px' align='center' backgroundColor='#5635ca' p='20px' borderRadius='10px' zIndex={1}>
+        <FormControl id="email" isRequired isInvalid={!isEmailValid}>
+          <FormLabel color='white'>Email</FormLabel>
+          <InputGroup>
+            <Input
+              pr="4.5rem"
+              type='email'
+              placeholder="Email address"
+              color='white'
+              borderColor={isEmailValidated && isEmailValid ? '#31FF91' : 'white'}
+              required
+              ref={emailRef}
+              onBlur={setEmailValidity}
+              _placeholder={inputPlaceholderStyles}
+            />
+            {isEmailValidated && isEmailValid && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
+          </InputGroup>
+          <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
+          <FormHelperText color='white'>I won't share it with anyone</FormHelperText>
+        </FormControl>
+        <FormControl id="password" isRequired isInvalid={!isPasswordValid}>
+          <FormLabel color='white'>Password</FormLabel>
+          <InputGroup>
+            <Input
+              colorScheme='white'
+              pr="5.8rem"
+              type={show ? "text" : "password"}
+              placeholder="Enter password"
+              color='white'
+              borderColor={isEmailValidated && isEmailValid ? '#31FF91' : 'white'}
+              required
+              ref={passwordRef}
+              onChange={setPasswordValidity}
+              _placeholder={inputPlaceholderStyles}
+            />
+            <InputRightElement width={isPasswordValidated && isPasswordValid ? '5.4rem' : '4.5rem'}>
+              <Button h="1.75rem" size="sm" onClick={handleShowPasswordClick} _hover={{color: 'black'}}>
+                {show ? <ViewOffIcon w={5} h={5}/> : <ViewIcon w={5} h={5}/>}
+              </Button>
+              {isPasswordValidated && isPasswordValid && <CheckIcon color="#31FF91"  ml='5px'/>}
+            </InputRightElement>
+          </InputGroup>
+          <FormErrorMessage>The password is missing or invalid</FormErrorMessage>
+          <FormHelperText color='white'>
+            <PasswordRequirementsText
+              onToggle={togglePwRequirementsList}
+            >
+            <summary>Show requirements</summary>
+            </PasswordRequirementsText>
+            {showPwRequirements && (
+              <Container pl='1.7rem' mt='20px' bg='#00000057' pt='10px' pb='10px' mw='284px'>
+                <Text pos='relative' left='-1.1rem' mt='5px' fontWeight='600' maxW='264px' mb='10px'>You can use passphrase, that only has to be at least 20 characters long</Text>
+                <Text pos='relative' left='-1.1rem' mb='3px' fontWeight='600'>or a password that must:</Text>
+                <ul>
+                  <li>Be at least 10 characters long.</li>
+                  <li>Contain at least one lowercase letter.</li>
+                  <li>Contain at least one uppercase letter.</li>
+                  <li>Contain at least one number.</li>
+                  <li>Contain at least one special character.</li>
+                </ul>
+              </Container>
+            )}
+          </FormHelperText>
+        </FormControl>
+        <SignupButton colorScheme="teal" variant="solid" onClick={onSignup}>
+          Signup
+        </SignupButton>
 
-      <Modal isOpen={isOpen} onClose={onModalClose} isCentered size='xl'>
-        <ModalOverlay />
-        <StyledModalContent>
-          <ModalHeader>Captcha Question</ModalHeader>
-          <ModalCloseButton />
-          <ModalBody mt='-15px'>
-            {answerState.result !== resultMap.CORRECT && !captchaError && (
-              <Text fontSize='0.75rem'>
-                Preventing bots from spamming is hard. The current solutions are easy to circumvent and not too keen on privacy.
-                This is why I decided to take things into my own hand. I apologize if it causes you inconvenience.
-                <Text color='#052b9dbf' textDecoration='underline' as='span' ml='5px' _hover={{ cursor: 'pointer' }}>Click here to learn more</Text>
-              </Text>
-            )}
-            {captchaError && (
-              <Fade in={true}>
-                <Error padding="6" boxShadow="lg" bg="white" mt='20px'>
-                  <WarningTwoIcon color='#d73232' fontSize='1.8rem' mt='6px'/>
-                  <Text fontSize='1rem' ml='30px' color='black'>
-                    {questionState.status === statusMap.ERROR ? questionState.message : null}
-                    {answerState.status === statusMap.ERROR
-                      ? answerState.result === resultMap.CORRECT
-                        ? 'The answer is correct but: ' + answerState.message
-                        : answerState.message
-                      : null
-                    }
-                  </Text>
-                </Error>
-              </Fade>
-            )}
-            {!captchaError && (
-              questionState.question && answerState.result !== resultMap.CORRECT ? (
+        <Modal isOpen={isOpen} onClose={onModalClose} isCentered size='xl'>
+          <ModalOverlay />
+          <StyledModalContent>
+            <ModalHeader>Captcha Question</ModalHeader>
+            <ModalCloseButton />
+            <ModalBody mt='-15px'>
+              {answerState.result !== resultMap.CORRECT && !captchaError && (
+                <Text fontSize='0.75rem'>
+                  Preventing bots from spamming is hard. The current solutions are easy to circumvent and not too keen on privacy.
+                  This is why I decided to take things into my own hand. I apologize if it causes you inconvenience.
+                  <Text color='#052b9dbf' textDecoration='underline' as='span' ml='5px' _hover={{ cursor: 'pointer' }}>Click here to learn more</Text>
+                </Text>
+              )}
+              {captchaError && (
                 <Fade in={true}>
-                  <Box padding="6" boxShadow="lg" bg="white" mt='20px'>
-                    <Text fontWeight="bold" fontStyle="italic" fontSize='1.1rem'>{questionState.question}</Text>
-                  </Box>
-                  {questionState.status !== statusMap.ERROR && answerState.status !== statusMap.ERROR && (
-                    <>
-                      <Heading as="h4" size="sm" mt='30px' mr="5px" display="inline-block">
-                        Hint:
-                      </Heading>
-                      <Text as="span">Follow the link to find the answer. {questionState.tip}.</Text>
-                      <br />
-                      <Heading as="span" size="sm" mt='10px' mr="5px" display="inline-block">
-                        Source: 
-                      </Heading>
-                      <Link href={questionState.link} isExternal fontSize="14px">{questionState.link}<ExternalLinkIcon mx="2px" /></Link>
-                      <FormControl id="answer" isInvalid={answerState.result === resultMap.WRONG}>
-                        <FormLabel color='black'>
-                          <Heading as="h4" size="md" mt='30px'>
-                            Your Answer:
-                          </Heading>
-                        </FormLabel>
-                        <InputGroup size="md">
-                          <Input
-                            bg='white'
-                            pr="4.5rem"
-                            type="text"
-                            placeholder="Write it here"
-                            color='black'
-                            onChange={setAnswerValidity}
-                            ref={answerRef}
-                            autoFocus
-                            onFocus={onAnswerFocus}
-                          />
-                        </InputGroup>
-                        <FormErrorMessage>That is not the correct answer, please try again!</FormErrorMessage>
-                        <FormHelperText>Capitalization and white spaces don't matter</FormHelperText>
-                      </FormControl>
-                    </>
-                  )}
+                  <Error padding="6" boxShadow="lg" bg="white" mt='20px'>
+                    <WarningTwoIcon color='#d73232' fontSize='1.8rem' mt='6px'/>
+                    <Text fontSize='1rem' ml='30px' color='black'>
+                      {questionState.status === statusMap.ERROR ? questionState.message : null}
+                      {answerState.status === statusMap.ERROR
+                        ? answerState.result === resultMap.CORRECT
+                          ? 'The answer is correct but... ' + answerState.message
+                          : answerState.message
+                        : null
+                      }
+                    </Text>
+                  </Error>
                 </Fade>
-              ) : answerState.result === resultMap.CORRECT ? (
-                <Fade in={true} >
-                  <Alert
-                    status="success"
-                    variant="subtle"
-                    flexDirection="column"
-                    alignItems="center"
-                    justifyContent="center"
-                    textAlign="center"
-                    height="200px"
-                    mt='20px'
-                  >
-                    <AlertIcon boxSize="40px" mr={0} />
-                    <AlertTitle mt={4} mb={1} fontSize="lg">
-                      Correct, You are verified!
-                    </AlertTitle>
-                    <AlertDescription maxWidth="sm">
-                      Thanks for signing up, please check your inbox to confirm your new account!
-                      I also hope you learned something fun!
-                    </AlertDescription>
-                  </Alert>
-                </Fade>
-              ) : (
-                <Center h='90px' mt='60px'>
-                  <Spinner
-                    thickness="4px"
-                    speed="0.65s"
-                    emptyColor="gray.200"
-                    color="blue.500"
-                    size="xl"
-                  />
-                </Center>
-              )
-            )}
-          </ModalBody>
+              )}
+              {!captchaError && (
+                questionState.question && answerState.result !== resultMap.CORRECT ? (
+                  <Fade in={true}>
+                    <Box padding="6" boxShadow="lg" bg="white" mt='20px'>
+                      <Text fontWeight="bold" fontStyle="italic" fontSize='1.1rem'>{questionState.question}</Text>
+                    </Box>
+                    {questionState.status !== statusMap.ERROR && answerState.status !== statusMap.ERROR && (
+                      <>
+                        <Heading as="h4" size="sm" mt='30px' mr="5px" display="inline-block">
+                          Hint:
+                        </Heading>
+                        <Text as="span">Follow the link to find the answer. {questionState.tip}.</Text>
+                        <br />
+                        <Heading as="span" size="sm" mt='10px' mr="5px" display="inline-block">
+                          Source: 
+                        </Heading>
+                        <Link href={questionState.link} isExternal fontSize="14px">{questionState.link}<ExternalLinkIcon mx="2px" /></Link>
+                        <FormControl id="answer" isInvalid={answerState.result === resultMap.WRONG}>
+                          <FormLabel color='black'>
+                            <Heading as="h4" size="md" mt='30px'>
+                              Your Answer:
+                            </Heading>
+                          </FormLabel>
+                          <InputGroup size="md">
+                            <Input
+                              bg='white'
+                              pr="4.5rem"
+                              type="text"
+                              placeholder="Write it here"
+                              color='black'
+                              onChange={setAnswerValidity}
+                              ref={answerRef}
+                              autoFocus
+                              onFocus={onAnswerFocus}
+                            />
+                          </InputGroup>
+                          <FormErrorMessage>That is not the correct answer, please try again!</FormErrorMessage>
+                          <FormHelperText>Capitalization and white spaces don't matter</FormHelperText>
+                        </FormControl>
+                      </>
+                    )}
+                  </Fade>
+                ) : answerState.result === resultMap.CORRECT ? (
+                  <Fade in={true} >
+                    <Alert
+                      status="success"
+                      variant="subtle"
+                      flexDirection="column"
+                      alignItems="center"
+                      justifyContent="center"
+                      textAlign="center"
+                      height="200px"
+                      mt='20px'
+                    >
+                      <AlertIcon boxSize="40px" mr={0} />
+                      <AlertTitle mt={4} mb={1} fontSize="lg">
+                        Correct, You are verified!
+                      </AlertTitle>
+                      <AlertDescription maxWidth="sm">
+                        Thanks for signing up, please check your inbox to confirm your new account!
+                        I also hope you learned something fun!
+                      </AlertDescription>
+                    </Alert>
+                  </Fade>
+                ) : (
+                  <Center h='90px' mt='60px'>
+                    <Spinner
+                      thickness="4px"
+                      speed="0.65s"
+                      emptyColor="gray.200"
+                      color="blue.500"
+                      size="xl"
+                    />
+                  </Center>
+                )
+              )}
+            </ModalBody>
 
-          <ModalFooter>
-            <Button mr={3} onClick={onModalClose} variant="ghost" _hover={modalCloseHoverStyles}>
-              Close
-            </Button>
-            {questionState.question && !captchaError && answerState.result !== resultMap.CORRECT && (
-              <Button
-                variant="solid"
-                colorScheme="green"
-                disabled={!isAnswerFilled}
-                onClick={onAnswerSend}
-                isLoading={answerState.status === statusMap.SUBMITTING}
-                loadingText="Checking Answer">
-                  Send Answer
-                </Button>
-            )}
-          </ModalFooter>
-        </StyledModalContent>
-      </Modal>
-    </Stack>
+            <ModalFooter>
+              <Button mr={3} onClick={onModalClose} variant="ghost" _hover={modalCloseHoverStyles}>
+                Close
+              </Button>
+              {questionState.question && !captchaError && answerState.result !== resultMap.CORRECT && (
+                <Button
+                  variant="solid"
+                  colorScheme="green"
+                  disabled={!isAnswerFilled}
+                  onClick={onAnswerSend}
+                  isLoading={answerState.status === statusMap.SUBMITTING}
+                  loadingText="Checking Answer">
+                    Send Answer
+                  </Button>
+              )}
+            </ModalFooter>
+          </StyledModalContent>
+        </Modal>
+      </Stack>
+    </>
   )
 }
