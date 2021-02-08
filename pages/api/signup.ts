@@ -14,6 +14,16 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   const identity = req.cookies['identity']
   const logger = getLogger({ worker: 'SIGNUP', userType, identity })
 
+  if (req.method !== 'POST') {
+    logger.send({message: `Wrong method access attempt: ${req.method}` })
+    return res.status(405).send('001 -- Method Not Allowed')
+  }
+
+  if (!isAuthorized(req)) {
+    logger.send({ message: `Unauthorized access attempt` })
+    return res.status(403).send('002 -- Unauthorized')
+  }
+
   if (!identity || !userType) {
     logger.send({ message: `Access attempt without identity` })
     return res.status(403).send('015 -- Stop right there criminal scum!')
@@ -23,16 +33,6 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     // TODO extract it to a separate try-catch and handle it accordingly because
     // it's together with the DB call now
     const { data } = JSON.parse(req.body)
-   
-    if (req.method !== 'POST') {
-      logger.send({message: `Wrong method access attempt: ${req.method}` })
-      return res.status(405).send('001 -- Method Not Allowed')
-    }
-  
-    if (!isAuthorized(req)) {
-      logger.send({ message: `Unauthorized access attempt` })
-      return res.status(403).send('002 -- Unauthorized')
-    }
 
     if (!data) {
       logger.send({message: `Bad req - missing the data parameter` })

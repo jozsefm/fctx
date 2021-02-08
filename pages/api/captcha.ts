@@ -7,6 +7,8 @@ import { qa } from '../../constants/QandA'
 import withSession from '../../lib/session'
 import { normalize } from '../../lib/normalizeAnswer'
 import { validEmail } from '../../lib/emailValidator'
+import { validPassword } from '../../lib/passwordValidator'
+import { isEmailBurner } from 'burner-email-providers'
 
 const allowedRequestTypes = ['GET', 'POST']
 const actionTypes = ['SIGNUP']
@@ -41,7 +43,11 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
     })
   } else {
     try {
-      const { number, answer, action, data } = JSON.parse(req.body)
+      const { number, answer, action, data }: {
+        number: number; answer: string; action: string; data?: {
+          email?: string;
+          password?: string;
+      } } = JSON.parse(req.body)
   
       if (typeof number === 'undefined' || typeof answer === 'undefined') {
         logger.send({ message: 'Bad req - missing parameters' })
@@ -63,9 +69,14 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
         return res.status(400).json({ message: br('006', 'Wrong question') })
       }
 
+      if (answer.length > 30) {
+        logger.send({ message: `Bad req - out of bounds answer length. Fist 30 characters: ${answer.slice(0, 30)}` })
+        return res.status(400).json({ message: br('017', 'Wrong answer') })
+      }
+
       if (answer !== normalize(answer)) {
         logger.send({ message: `Answer sent was not normalized - likely a bot or attacker` })
-        return res.status(403).send('015 -- Stop right there criminal scum!')
+        return res.status(403).json({ message: '015 -- Stop right there criminal scum!' })
       }
 
       const question = qa[number]
@@ -82,8 +93,19 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
           }
 
           if (!validEmail(email)) {
-            logger.send({ message: `Invalid email address was sent: ${email} - likely a bot or attacker` })
-            return res.status(403).send('015 -- Stop right there criminal scum!')
+            logger.send({ message: `Invalid email address was use to sign up: ${email} - likely coming from a bot or attacker` })
+            return res.status(403).send({ message: '015 -- Stop right there criminal scum!' })
+          }
+
+          if (isEmailBurner(email)) {
+            logger.send({ message: `One time email address was use to sign up: ${email}` })
+            return res.status(400).json({ result: 'CORRECT', message: '016 -- Burner email address detected' })
+          }
+
+          const passwordTestResult = validPassword(password)
+          if (passwordTestResult?.errors?.length) {
+            logger.send({ message: `Invalid password was use to sign up: ${password} - likely coming from a bot or attacker` })
+            return res.status(403).json({ message: '015 -- Stop right there criminal scum!' })
           }
 
           try {
@@ -98,6 +120,7 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
             })
             const message = await result.text()
             return res.status(result.status).json({ result: 'CORRECT', message })
+            return res.status(200).json({ result: 'CORRECT', message: 'test' })
 
           } catch (error) {
 

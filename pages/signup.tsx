@@ -119,7 +119,6 @@ export default function Signup(props) {
   const setPasswordValidity = useCallback(() => {
     // const pwValid = passwordRef.current.validity.valid
     const pwValid = validPassword(passwordRef.current.value)
-    console.log(pwValid)
     setIsPasswordValidated(true)
     setIsPasswordValid(!pwValid?.errors?.length)
   }, [passwordRef, setIsPasswordValid])
@@ -172,7 +171,7 @@ export default function Signup(props) {
 
   return (
     <>
-      <Head title='Signup - Full Context Development' />
+      <Head title='Full Context Development - Signup' />
       <Stack direction='column' spacing='24px' align='center' backgroundColor='#5635ca' p='20px' borderRadius='10px' zIndex={1}>
         <FormControl id="email" isRequired isInvalid={!isEmailValid}>
           <FormLabel color='white'>Email</FormLabel>

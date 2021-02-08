@@ -30,7 +30,9 @@ export const errorMap = {
   '012': SERVER_ERROR,
   '013': SERVER_ERROR,
   '014': SERVER_ERROR,
-  '015': CLIENT_ERROR
+  '015': CLIENT_ERROR,
+  '016': `You can't use a burner email address to sign up.`,
+  '017': CLIENT_ERROR,
 }
 
 
