@@ -1,12 +1,13 @@
 import { useState, useCallback } from 'react'
 import NextLink from 'next/link'
-import { Box, Flex, Text, Button, Link } from '@chakra-ui/react'
+import { Box, Flex, Text, Button, Link, Icon } from '@chakra-ui/react'
 import { CloseIcon, HamburgerIcon } from '@chakra-ui/icons'
 import styled from '@emotion/styled'
 import Logo from './Logo'
+import { BsPeopleCircle } from 'react-icons/bs'
 
 const menuItem = (props) => {
-  const { children, isLast, to = '/', ...rest } = props
+  const { children, isLast, to = '/', icon, ...rest } = props
   return (
       <Text
         mb={{ base: isLast ? 0 : 8, sm: 0 }}
@@ -14,7 +15,7 @@ const menuItem = (props) => {
         display='block'
         {...rest}
       >
-        <Link href={to} as={NextLink}>{children}</Link>
+      <Link href={to} as={NextLink}>{children}</Link>
       </Text>
   )
 }
@@ -72,10 +73,29 @@ const Header = (props) => {
           pt={[4, 4, 0, 0]}
         >
           <MenuItem to='/'>Home</MenuItem>
-          <MenuItem to='/training'>Overview </MenuItem>
+          <MenuItem to='/features'>Features </MenuItem>
           <MenuItem to='/pricing'>Pricing </MenuItem>
           <MenuItem to='/contributors'>Contributors </MenuItem>
           <MenuItem to='/blog'>Blog </MenuItem>
+          <MenuItem to='/signin'>
+            <Button
+              size='sm'
+              variant='outline'
+                rounded='md'
+                color={['white', 'white', 'white', 'white']}
+                
+                _hover={{
+                  bg: [
+                    'blue.100',
+                    'blue.100',
+                    'blue.600',
+                    'blue.600',
+                  ],
+                }}
+              >
+              Sign In <Icon as={BsPeopleCircle} w='1.2rem' h='1.2rem' ml='5px'  />
+            </Button>
+          </MenuItem>
           <MenuItem to='/signup' isLast>
             <Button
               size='sm'

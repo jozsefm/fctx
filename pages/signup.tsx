@@ -64,7 +64,6 @@ const PasswordRequirementsText = styled.details`
   }
 `
 
-
 const modalCloseHoverStyles = { backgroundColor: '#CCC' }
 const inputPlaceholderStyles = { color: 'white' }
 
@@ -223,7 +222,7 @@ export default function Signup(props) {
             </PasswordRequirementsText>
             {showPwRequirements && (
               <Container pl='1.7rem' mt='20px' bg='#00000057' pt='10px' pb='10px' mw='284px'>
-                <Text pos='relative' left='-1.1rem' mt='5px' fontWeight='600' maxW='264px' mb='10px'>You can use passphrase, that only has to be at least 20 characters long</Text>
+                <Text pos='relative' left='-1.1rem' mt='5px' fontWeight='600' maxW='264px' mb='10px'>You can use a passphrase, that only has to be at least 20 characters long</Text>
                 <Text pos='relative' left='-1.1rem' mb='3px' fontWeight='600'>or a password that must:</Text>
                 <ul>
                   <li>Be at least 10 characters long.</li>

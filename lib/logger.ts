@@ -5,7 +5,8 @@ export async function sendLog({ worker, message, type = 'event', error, userType
     message,
     worker,
     userType,
-    id: identity
+    id: identity,
+    '@timestamp': new Date(Date.now()).toISOString()
   }
   
   if (error) {

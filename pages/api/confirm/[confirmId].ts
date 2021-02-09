@@ -4,5 +4,5 @@ import { serverClient } from '../../../lib/faunaClient'
 export default async (req, res) => {
   const confirmId = req.query?.confirmId
   console.log(confirmId)
-  res.redirect('../../confirmed')
+  res.redirect('../../signin?action=confirmed')
 }

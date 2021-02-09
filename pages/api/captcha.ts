@@ -50,27 +50,27 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
       } } = JSON.parse(req.body)
   
       if (typeof number === 'undefined' || typeof answer === 'undefined') {
-        logger.send({ message: 'Bad req - missing parameters' })
+        logger.send({ message: 'Bad request - missing parameters' })
         return res.status(400).json({ message: br('003', 'Missing parameters') })
       }
 
       if (typeof action !== 'undefined' && !actionTypes.includes(action)) {
-        logger.send({ message: 'Bad req - wrong action' })
+        logger.send({ message: 'Bad request - wrong action' })
         return res.status(400).json({ message: br('004', 'Wrong action') })
       }
 
       if (typeof action !== 'undefined' && typeof data === 'undefined') {
-        logger.send({ message: 'Bad req - missing action data' })
+        logger.send({ message: 'Bad request - missing action data' })
         return res.status(400).json({ message: br('005', 'Missing action data') })
       }
 
       if (typeof number !== 'undefined' && (number < 0 || number >= qa.length)) {
-        logger.send({ message: 'Bad req - out of bounds question number' })
+        logger.send({ message: 'Bad request - out of bounds question number' })
         return res.status(400).json({ message: br('006', 'Wrong question') })
       }
 
       if (answer.length > 30) {
-        logger.send({ message: `Bad req - out of bounds answer length. Fist 30 characters: ${answer.slice(0, 30)}` })
+        logger.send({ message: `Bad request - out of bounds answer length. Fist 30 characters: ${answer.slice(0, 30)}` })
         return res.status(400).json({ message: br('017', 'Wrong answer') })
       }
 
@@ -88,7 +88,7 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
           const { email, password } = data
 
           if (!email || !password) {
-            logger.send({ message: `Bad req - missing signup data - Action: ${action}` })
+            logger.send({ message: `Bad request - missing signup data - Action: ${action}` })
             return res.status(400).json({ message: br('007', 'Missing signup data') })
           }
 
