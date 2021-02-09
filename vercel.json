@@ -2,12 +2,13 @@
   "version": 2,
   "build": {
     "env": {
-      "FAUNA_SERVER_KEY": "@fauna-server-key",
-      "CLOUDFLARE_TOKEN": "@cloudflare-token",
+      "FAUNA_SERVER_KEY": "@fauna-server-key-2",
       "IRON_COOKIE_PASSWORD": "@iron-cookie-password",
-      "AWS_ACCESS_KEY_ID": "@aws-access-key-id",
-      "AWS_SECRET_ACCESS_KEY": "aws-secret-access-key",
-      "AWS_REGION": "@aws-region"
+      "OWN_AWS_ACCESS_KEY_ID": "@aws-access-key-id",
+      "OWN_AWS_SECRET_ACCESS_KEY": "aws-secret-access-key",
+      "OWN_AWS_REGION": "@aws-region",
+      "SEMATEXT_LOG": "@sematext-log",
+      "NEXT_PUBLIC_DEV": false
     }
   },
   "headers": [

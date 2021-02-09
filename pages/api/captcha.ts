@@ -15,22 +15,22 @@ const actionTypes = ['SIGNUP']
 export default withSession(async function (req: NextApiRequest & { session?: Session }, res: NextApiResponse) {
   const userId = req.session?.get('user')?.id
   const userType = userId ? 'registered' : 'anonim'
-  const identity = userId || req.cookies['anonim-identity']
+  const identity = userId || req.cookies['fcd-session-id']
   const logger = getLogger({ worker: 'CAPTCHA', identity, userType })
   
   if (!identity) {
     logger.send({ message: `Access attempt without identity` })
-    return res.status(403).send('015 -- Stop right there criminal scum!')
+    return res.end()
   }
   
   if (!allowedRequestTypes.includes(req.method)) {
     logger.send({ message: `Wrong method access attempt: ${req.method}` })
-    return res.status(405).send('001 -- Method Not Allowed')
+    return res.end()
   }
 
   if (!isAuthorized(req)) {
     logger.send({ message: 'Unauthorized access attempt' })
-    return res.status(403).send('002 -- Unauthorized')
+    return res.end()
   }
 
   if (req.method === 'GET') {

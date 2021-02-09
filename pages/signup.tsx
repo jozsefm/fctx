@@ -28,7 +28,8 @@ import {
   AlertTitle,
   AlertDescription,
   AlertIcon,
-  Container
+  Container,
+  Checkbox
 } from '@chakra-ui/react'
 import { ExternalLinkIcon, WarningTwoIcon, CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
 import styled from '@emotion/styled'
@@ -235,6 +236,9 @@ export default function Signup(props) {
             )}
           </FormHelperText>
         </FormControl>
+        <Box marginTop='10px !important' marginBottom='-10px !important'>
+        <Checkbox><Text color='white' fontSize='0.8rem'>I agree to the legal stuff</Text></Checkbox>
+        </Box>
         <SignupButton colorScheme="teal" variant="solid" onClick={onSignup}>
           Signup
         </SignupButton>

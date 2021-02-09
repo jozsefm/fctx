@@ -16,8 +16,13 @@ const Dummy = styled.main`
     // text-shadow: 0px 0px 15px #00ffffc9;;
     margin: 10px 0;
     text-decoration: none;
-    color: #e1e1e1;
-    text-shadow: 0 2px 2px rgba(0,0,0,.5);
+    background: -webkit-linear-gradient(-70deg,#a2facf,#64acff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-box-decoration-break: clone;
+    // color: #e1e1e1;
+    // text-shadow: 0 2px 2px rgba(0,0,0,.5);
     // background-image: linear-gradient(60deg, #ffffffb3, #ffffff9c);
     // background-clip: text;
     // text-fill-color: transparent;

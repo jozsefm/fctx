@@ -16,17 +16,17 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
   if (req.method !== 'POST') {
     logger.send({message: `Wrong method access attempt: ${req.method}` })
-    return res.status(405).send('001 -- Method Not Allowed')
+    return res.end()
   }
 
   if (!isAuthorized(req)) {
     logger.send({ message: `Unauthorized access attempt` })
-    return res.status(403).send('002 -- Unauthorized')
+    return res.end()
   }
 
   if (!identity || !userType) {
     logger.send({ message: `Access attempt without identity` })
-    return res.status(403).send('015 -- Stop right there criminal scum!')
+    return res.end()
   }
 
   let data: any
@@ -43,10 +43,8 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     return res.status(400).send(br('003', 'Missing parameters'))
   }
 
-  console.log(data)
-
   email = data.email
-  name = data.name || 'Test Person'
+  name = data.name || ''
   password = data.password
 
   if (!email || !password) {

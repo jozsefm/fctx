@@ -91,6 +91,7 @@ const Header = (props) => {
                     'blue.600',
                     'blue.600',
                   ],
+                  borderColor: 'transparent'
                 }}
               >
               Sign In <Icon as={BsPeopleCircle} w='1.2rem' h='1.2rem' ml='5px'  />
@@ -101,7 +102,7 @@ const Header = (props) => {
               size='sm'
               rounded='md'
               color={['white', 'white', 'white', 'white']}
-              bg='#5635ca'
+              bg='#64acff'
               _hover={{
                 bg: [
                   'blue.100',
