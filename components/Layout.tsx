@@ -34,7 +34,7 @@ export default function Layout(props) {
       direction='column'
       align='center'
       w='100%'
-      h='49vh'
+      h='42vh'
       m='0 auto'
       bg='black'
     >

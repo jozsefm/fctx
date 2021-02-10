@@ -8,7 +8,7 @@ const Dummy = styled.main`
   background-color: transparent;
   text-align: center;
   color: white;
-  margin-top: 50px;
+  margin-top: 30px;
   letter-spacing: 1px;
 
   h1 {

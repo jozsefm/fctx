@@ -29,7 +29,8 @@ import {
   AlertDescription,
   AlertIcon,
   Container,
-  Checkbox
+  Checkbox,
+  Flex
 } from '@chakra-ui/react'
 import { ExternalLinkIcon, WarningTwoIcon, CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
 import styled from '@emotion/styled'
@@ -73,6 +74,7 @@ const answerInit: { status: string; message: string; result?: string } = { statu
 
 export default function Signup(props) {
   const [show, setShow] = useState(false)
+  const [isAgreed, setIsAgreed] = useState(false)
   const [isEmailValid, setIsEmailValid] = useState(true)
   const [isEmailValidated, setIsEmailValidated] = useState(false)
   const [isPasswordValid, setIsPasswordValid] = useState(true)
@@ -86,6 +88,7 @@ export default function Signup(props) {
   const passwordRef: Ref<HTMLInputElement> = useRef()
   const answerRef: Ref<HTMLInputElement> = useRef()
   const handleShowPasswordClick = useCallback(() => setShow(!show), [show])
+  const handleAgreedClick = useCallback(() => setIsAgreed(!isAgreed), [isAgreed])
   const { isOpen, onOpen, onClose } = useDisclosure()
   const router = useRouter()
   const captchaError = useMemo(() => {
@@ -172,6 +175,7 @@ export default function Signup(props) {
   return (
     <>
       <Head title='Full Context Development - Signup' />
+     
       <Stack direction='column' spacing='24px' align='center' backgroundColor='#5635ca' p='20px' borderRadius='10px' zIndex={1}>
         <FormControl id="email" isRequired isInvalid={!isEmailValid}>
           <FormLabel color='white'>Email</FormLabel>
@@ -223,8 +227,8 @@ export default function Signup(props) {
             </PasswordRequirementsText>
             {showPwRequirements && (
               <Container pl='1.7rem' mt='20px' bg='#00000057' pt='10px' pb='10px' mw='284px'>
-                <Text pos='relative' left='-1.1rem' mt='5px' fontWeight='600' maxW='264px' mb='10px'>You can use a passphrase, that only has to be at least 20 characters long</Text>
-                <Text pos='relative' left='-1.1rem' mb='3px' fontWeight='600'>or a password that must:</Text>
+                <Text pos='relative' left='-1.1rem' mt='5px' fontWeight='600' maxW='264px' mb='10px'>You can use a passphrase, that is at least 20 characters long but there is no other requirement.</Text>
+                <Text pos='relative' left='-1.1rem' mb='3px' fontWeight='600'>Or a password that must:</Text>
                 <ul>
                   <li>Be at least 10 characters long.</li>
                   <li>Contain at least one lowercase letter.</li>
@@ -236,10 +240,11 @@ export default function Signup(props) {
             )}
           </FormHelperText>
         </FormControl>
-        <Box marginTop='10px !important' marginBottom='-10px !important'>
-        <Checkbox><Text color='white' fontSize='0.8rem'>I agree to the legal stuff</Text></Checkbox>
-        </Box>
-        <SignupButton colorScheme="teal" variant="solid" onClick={onSignup}>
+        <Flex direction='row'>
+          <Checkbox size='md' mr='6px' onChange={handleAgreedClick}/>
+          <Text color='white' fontSize='0.7rem'>I agree to the legal stuff</Text>
+        </Flex>
+        <SignupButton colorScheme="teal" variant="solid" onClick={onSignup} disabled={!isAgreed}>
           Signup
         </SignupButton>
 
