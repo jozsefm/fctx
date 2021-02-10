@@ -4,6 +4,7 @@ import { SWRConfig } from "swr"
 import Layout from '../components/Layout'
 import fetch from "../lib/fetchJson"
 import setSession from '../lib/anonimusSession'
+import '../global.css'
 
 function FullContextDevelopment({ Component, pageProps }) {
   useEffect(() => {

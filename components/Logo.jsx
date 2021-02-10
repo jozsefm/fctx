@@ -9,7 +9,11 @@ export default function Logo(props) {
       m='0 auto'
       {...props}
     > <Box w='30px' mr='10px'><img src='icon.svg' alt='The logo of full context development. A frame that represents the context sorrounding development.'/></Box>
-      <Text fontSize="xl">Full Context Development</Text>
+      <Text
+      fontSize="1rem"
+      fontFamily='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif'
+      fontWeight='bold'
+      >FULL CONTEXT DEVELOPMENT</Text>
     </Flex>
   )
 }

@@ -8,7 +8,9 @@
       "OWN_AWS_SECRET_ACCESS_KEY": "aws-secret-access-key",
       "OWN_AWS_REGION": "@aws-region",
       "SEMATEXT_LOG": "@sematext-log",
-      "NEXT_PUBLIC_DEV": false
+      "NEXT_PUBLIC_DEV": "false",
+      "NEXT_PUBLIC_DEV_API_KEY": "invalid",
+      "VALID_DEV_API_KEY": "@valid-dev-api-key"
     }
   },
   "headers": [

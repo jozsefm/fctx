@@ -14,7 +14,6 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
   const userType = userId ? 'registered' : 'anonim'
   const identity = userId || req.cookies['fcd-session-id']
   const logger = getLogger({ worker: 'CAPTCHA', identity, userType })
-  console.log(req.headers)
   
   if (!identity) {
     logger.send({ message: `Access attempt without identity` })

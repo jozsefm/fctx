@@ -212,8 +212,7 @@ export default function Signup(props) {
 
   return (
     <>
-      <Head title='Full Context Development - Signup' />
-     
+      <Head title='Signup • Full Context Development' />
       <Stack direction='column' spacing='24px' align='center' backgroundColor='#5635ca' p='20px' borderRadius='10px' zIndex={1}>
         <FormControl id="email" isRequired isInvalid={!isEmailValid}>
           <FormLabel color='white'>Email</FormLabel>
@@ -221,7 +220,7 @@ export default function Signup(props) {
             <Input
               pr="4.5rem"
               type='email'
-              placeholder="Email address"
+              placeholder="Enter email address"
               color='white'
               borderColor={isEmailValidated && isEmailValid ? '#31FF91' : 'white'}
               required
