@@ -3,7 +3,7 @@ import { mapAnswer, statusMap, SERVER_ERROR } from './captchaResponseHelper'
 export const getQuestion = async () => {
   try {
     const result = await fetch(`/api/captcha`, { method: 'GET', headers: {
-      'x-dev-authorized': 'f60827dc-3043-4b13-9276-e19101c914c7'
+      'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
     }})
     return await result.json()
   } catch (error) {
@@ -20,7 +20,7 @@ export const sendAnswer = async (number, answer, action, data) => {
     const result = await fetch(`/api/captcha`, { body: JSON.stringify({
       number, answer, action, data
     }), method: 'POST', headers: {
-      'x-dev-authorized': 'f60827dc-3043-4b13-9276-e19101c914c7'
+      'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
     }})
     const json = await result.json()
     const serverAnswer = {

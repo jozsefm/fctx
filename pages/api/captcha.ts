@@ -6,9 +6,6 @@ import br from '../../lib/badRequest'
 import { qa } from '../../constants/QandA'
 import withSession from '../../lib/session'
 import { normalize } from '../../lib/normalizeAnswer'
-import { validEmail } from '../../lib/emailValidator'
-import { validPassword } from '../../lib/passwordValidator'
-import { isEmailBurner } from 'burner-email-providers'
 
 const allowedRequestTypes = ['GET', 'POST']
 const actionTypes = ['SIGNUP']
@@ -86,42 +83,18 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
         logger.send({ message: `Correct answer identified for question: ${number} as: ${answer} - Action: ${action}` })
 
         if (action === 'SIGNUP') {
-          const { email, password } = data
-
-          if (!email || !password) {
-            logger.send({ message: `Bad request - missing signup data - Action: ${action}` })
-            return res.status(400).json({ message: br('007', 'Missing signup data') })
-          }
-
-          if (!validEmail(email)) {
-            logger.send({ message: `Invalid email address was use to sign up: ${email} - likely coming from a bot or attacker` })
-            return res.status(403).send({ message: '015 -- Stop right there criminal scum!' })
-          }
-
-          if (isEmailBurner(email)) {
-            logger.send({ message: `One time email address was use to sign up: ${email}` })
-            return res.status(400).json({ result: 'CORRECT', message: '016 -- Burner email address detected' })
-          }
-
-          const passwordTestResult = validPassword(password)
-          if (passwordTestResult?.errors?.length) {
-            logger.send({ message: `Invalid password was use to sign up: ${password} - likely coming from a bot or attacker` })
-            return res.status(403).json({ message: '015 -- Stop right there criminal scum!' })
-          }
-
           try {
             const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/signup`, {
               body: JSON.stringify({
                 number, answer, action, data, userType, identity
               }), method: 'POST', headers: {
-                'x-dev-authorized': 'f60827dc-3043-4b13-9276-e19101c914c7',
+                'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY,
                 'Cookie': `userType=${userType}; identity=${identity}`
               },
               credentials: 'include'
             })
             const message = await result.text()
             return res.status(result.status).json({ result: 'CORRECT', message })
-            return res.status(200).json({ result: 'CORRECT', message: 'test' })
 
           } catch (error) {
 

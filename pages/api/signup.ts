@@ -7,6 +7,9 @@ import { v4 as uuidv4 } from 'uuid'
 import { UNCONFIRMED } from '../../constants/registrationStatus'
 import { sendSignUpConfirmation } from '../../lib/sendEmail'
 import br from '../../lib/badRequest'
+import { validEmail } from '../../lib/emailValidator'
+import { validPassword } from '../../lib/passwordValidator'
+import { isEmailBurner } from 'burner-email-providers'
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
   let email, name, password, user: any = {}
@@ -49,7 +52,33 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
   if (!email || !password) {
     logger.send({message: `Bad request - missing address: ${!email} and/or password: ${!password}` })
-    return res.status(400).send((br('003', 'Missing parameters')))
+    return res.status(400).send((br('003', 'Missing signup data')))
+  }
+
+  if (!email.length || email.length > 100) {
+    logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length} - likely a bot or attacker` })
+    return res.status(400).send((br('019', 'Wrong email')))
+  }
+
+  if (!password.length || password.length > 100) {
+    logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length} - likely a bot or attacker` })
+    return res.status(400).send((br('020', 'Wrong password')))
+  }
+
+  if (!validEmail(email)) {
+    logger.send({ message: `Invalid email address was use to sign up: ${email} - likely a bot or attacker` })
+    return res.status(403).send('015 -- Stop right there criminal scum!')
+  }
+
+  if (isEmailBurner(email)) {
+    logger.send({ message: `One time email address was use to sign up: ${email}` })
+    return res.status(400).send('016 -- Burner email address detected')
+  }
+
+  const passwordTestResult = validPassword(password)
+  if (passwordTestResult?.errors?.length) {
+    logger.send({ message: `Invalid password was use to sign up: ${password} - likely a bot or attacker` })
+    return res.status(403).send('015 -- Stop right there criminal scum!' )
   }
   
   try {

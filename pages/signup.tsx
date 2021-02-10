@@ -35,6 +35,7 @@ import {
 import { ExternalLinkIcon, WarningTwoIcon, CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
 import styled from '@emotion/styled'
 import { useRouter } from 'next/router'
+import NextLink from 'next/link'
 import Head from '../components/Head'
 import { getQuestion, sendAnswer } from '../lib/captchaClientService'
 import { statusMap, resultMap } from '../lib/captchaResponseHelper'
@@ -56,6 +57,12 @@ const Error = styled(Box)`
 
 const PasswordRequirementsText = styled.details`
   display: inline-block;
+  -webkit-touch-callout: none; /* iOS Safari */
+    -webkit-user-select: none; /* Safari */
+     -khtml-user-select: none; /* Konqueror HTML */
+       -moz-user-select: none; /* Old versions of Firefox */
+        -ms-user-select: none; /* Internet Explorer/Edge */
+            user-select: none; /* Non-prefixed version, currently supported by Chrome, Edge, Opera and Firefox */
   &:hover {
     cursor: pointer;
     text-decoration: underline;
@@ -64,6 +71,37 @@ const PasswordRequirementsText = styled.details`
     outline: none;
     text-decoration: underline;
   }
+
+  summary:focus {
+    outline: none;
+    text-decoration: underline;
+  }
+`
+
+const LegalLink = styled.a`
+position: relative;
+
+  &::after{
+    content: '';
+    display: block;
+    width: 100%;
+    position: absolute;
+    right: 0;
+    bottom: 1px;
+    border-bottom: 4px solid #3182ce;
+    z-index: -1;
+  }
+  &:hover {
+    &::after {
+      border-bottom-width: 12px;
+    }
+    cursor: pointer;
+  }
+`
+
+const PassphraseUl = styled.ul`
+  margin-top: -8px;
+  margin-bottom: 8px;
 `
 
 const modalCloseHoverStyles = { backgroundColor: '#CCC' }
@@ -227,7 +265,13 @@ export default function Signup(props) {
             </PasswordRequirementsText>
             {showPwRequirements && (
               <Container pl='1.7rem' mt='20px' bg='#00000057' pt='10px' pb='10px' mw='284px'>
-                <Text pos='relative' left='-1.1rem' mt='5px' fontWeight='600' maxW='264px' mb='10px'>You can use a passphrase, that is at least 20 characters long but there is no other requirement.</Text>
+                <Text pos='relative' left='-1.1rem' mt='5px' fontWeight='600' maxW='264px' mb='10px'>
+                  You can use a passphrase:<br />
+                </Text>
+                <PassphraseUl>
+                  <li>A sequence of at least 20 characters.</li>
+                  <li>Without any other specific requirement.</li>
+                </PassphraseUl>
                 <Text pos='relative' left='-1.1rem' mb='3px' fontWeight='600'>Or a password that must:</Text>
                 <ul>
                   <li>Be at least 10 characters long.</li>
@@ -242,7 +286,7 @@ export default function Signup(props) {
         </FormControl>
         <Flex direction='row'>
           <Checkbox size='md' mr='6px' onChange={handleAgreedClick}/>
-          <Text color='white' fontSize='0.7rem'>I agree to the legal stuff</Text>
+          <Text color='white' fontSize='0.7rem'>I agree to the <Link href='/legal' as={NextLink}><LegalLink>legal stuff</LegalLink></Link></Text>
         </Flex>
         <SignupButton colorScheme="teal" variant="solid" onClick={onSignup} disabled={!isAgreed}>
           Signup
