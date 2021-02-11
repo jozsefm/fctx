@@ -10,7 +10,8 @@
       "SEMATEXT_LOG": "@sematext-log",
       "NEXT_PUBLIC_DEV": "false",
       "NEXT_PUBLIC_DEV_API_KEY": "invalid",
-      "VALID_DEV_API_KEY": "@valid-dev-api-key"
+      "VALID_DEV_API_KEY": "@valid-dev-api-key",
+      "EMAIL_TOKEN": "@email-token"
     }
   },
   "headers": [

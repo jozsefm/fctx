@@ -1,12 +1,18 @@
-export async function sendLog({ worker, message, type = 'event', error, userType, identity}: any) {
-  console.log(`log: ${message} - in: ${worker} API, user type: ${userType}, id: ${identity} ${error ? '. Error: ' + error : ''}`)
+export async function sendLog({ worker, message, type = 'event', error, userType, identity }: any) {
+  console.log(`log: ${message} - in: ${worker} API${userType ? ', user type: ' + userType : ''}${identity ? ', id: ' + identity : ''}${error ? '. Error: ' + error : ''}`)
   
   const log: any = {
     message,
     worker,
-    userType,
-    id: identity,
     '@timestamp': new Date(Date.now()).toISOString()
+  }
+
+  if (userType) {
+    log.userType = userType
+  }
+
+  if (identity) {
+    log.id = identity
   }
   
   if (error) {

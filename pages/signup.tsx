@@ -33,6 +33,7 @@ import {
   Flex
 } from '@chakra-ui/react'
 import { ExternalLinkIcon, WarningTwoIcon, CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
+import { css } from '@emotion/react'
 import styled from '@emotion/styled'
 import { useRouter } from 'next/router'
 import NextLink from 'next/link'
@@ -42,6 +43,15 @@ import { statusMap, resultMap } from '../lib/captchaResponseHelper'
 import { normalize } from '../lib/normalizeAnswer'
 import { validEmail } from '../lib/emailValidator'
 import { validPassword } from '../lib/passwordValidator'
+
+const unselectable = css`
+  -webkit-touch-callout: none; /* iOS Safari */
+  -webkit-user-select: none; /* Safari */
+  -khtml-user-select: none; /* Konqueror HTML */
+  -moz-user-select: none; /* Old versions of Firefox */
+  -ms-user-select: none; /* Internet Explorer/Edge */
+  user-select: none; /* Non-prefixed version, currently supported by Chrome, Edge, Opera and Firefox */
+`
 
 const SignupButton = styled(Button)`
   width: 100px;
@@ -57,12 +67,8 @@ const Error = styled(Box)`
 
 const PasswordRequirementsText = styled.details`
   display: inline-block;
-  -webkit-touch-callout: none; /* iOS Safari */
-    -webkit-user-select: none; /* Safari */
-     -khtml-user-select: none; /* Konqueror HTML */
-       -moz-user-select: none; /* Old versions of Firefox */
-        -ms-user-select: none; /* Internet Explorer/Edge */
-            user-select: none; /* Non-prefixed version, currently supported by Chrome, Edge, Opera and Firefox */
+  ${unselectable}
+
   &:hover {
     cursor: pointer;
     text-decoration: underline;
@@ -79,7 +85,7 @@ const PasswordRequirementsText = styled.details`
 `
 
 const LegalLink = styled.a`
-position: relative;
+  position: relative;
 
   &::after{
     content: '';
@@ -104,6 +110,10 @@ const PassphraseUl = styled.ul`
   margin-bottom: 8px;
 `
 
+const Agreement = styled(Text)`
+  ${unselectable}
+`
+
 const modalCloseHoverStyles = { backgroundColor: '#CCC' }
 const inputPlaceholderStyles = { color: 'white' }
 
@@ -113,6 +123,8 @@ const answerInit: { status: string; message: string; result?: string } = { statu
 export default function Signup(props) {
   const [show, setShow] = useState(false)
   const [isAgreed, setIsAgreed] = useState(false)
+  const [isNameValid, setIsNameValid] = useState(true)
+  const [isNameValidated, setIsNameValidated] = useState(false)
   const [isEmailValid, setIsEmailValid] = useState(true)
   const [isEmailValidated, setIsEmailValidated] = useState(false)
   const [isPasswordValid, setIsPasswordValid] = useState(true)
@@ -122,6 +134,7 @@ export default function Signup(props) {
   const [pwReqFocus, setPwReqFocus] = useState(false)
   const [questionState, setQuestionState]: [typeof questionInit, Function] = useState(questionInit)
   const [answerState, setAnswerState] = useState(answerInit)
+  const nameRef: Ref<HTMLInputElement> = useRef()
   const emailRef: Ref<HTMLInputElement> = useRef()
   const passwordRef: Ref<HTMLInputElement> = useRef()
   const answerRef: Ref<HTMLInputElement> = useRef()
@@ -150,18 +163,35 @@ export default function Signup(props) {
     onClose()
   }, [onClose, resetModal, answerState, router])
 
+  const setNameValidity = useCallback(() => {
+    const name = nameRef.current?.value
+    if (!name || name.length > 100) {
+      setIsNameValid(false)
+    } else {
+      setIsNameValid(true)
+    }
+    setIsNameValidated(true)
+  }, [nameRef, setIsNameValid, setIsNameValidated])
+
   const setEmailValidity = useCallback(() => {
-    // const emailValid = emailRef.current.validity.valid
-    const emailValid = validEmail(emailRef.current.value)
-    setIsEmailValid(emailValid)
+    const email = emailRef.current?.value
+    if (email?.length > 100) {
+      setIsEmailValid(false)
+    } else {
+      setIsEmailValid(validEmail(email))
+    }
     setIsEmailValidated(true)
   }, [emailRef, setIsEmailValid, setIsEmailValidated])
 
   const setPasswordValidity = useCallback(() => {
-    // const pwValid = passwordRef.current.validity.valid
-    const pwValid = validPassword(passwordRef.current.value)
+    const password = passwordRef.current?.value
+    if (password?.length > 100) {
+      setIsPasswordValid(false)
+    } else {
+      const validationResult = validPassword(password)
+      setIsPasswordValid(!validationResult?.errors?.length)
+    }
     setIsPasswordValidated(true)
-    setIsPasswordValid(!pwValid?.errors?.length)
   }, [passwordRef, setIsPasswordValid])
 
   const setAnswerValidity = useCallback(() => {
@@ -171,7 +201,7 @@ export default function Signup(props) {
 
 
   const onSignup = useCallback(() => {
-    if (isEmailValid && isPasswordValid && emailRef.current.value && passwordRef.current.value) {
+    if (isNameValid && isEmailValid && isPasswordValid && nameRef.current.value && emailRef.current.value && passwordRef.current.value) {
       Promise.all([new Promise((resolve) => {
         setTimeout(resolve, 400)
       }), getQuestion()]).then(([ _, result ]) =>{
@@ -179,10 +209,11 @@ export default function Signup(props) {
       })
       onOpen()
     } else {
+      setNameValidity()
       setEmailValidity()
       setPasswordValidity()
     }
-  }, [isEmailValid, isPasswordValid, emailRef, passwordRef, onOpen, setEmailValidity, setPasswordValidity])
+  }, [isNameValid, isEmailValid, isPasswordValid, nameRef, emailRef, passwordRef, onOpen, setNameValidity, setEmailValidity, setPasswordValidity])
 
   const onAnswerSend = useCallback(async () => {
     setAnswerState({
@@ -190,9 +221,10 @@ export default function Signup(props) {
       status: statusMap.SUBMITTING
     })
     const answer = normalize(answerRef.current.value)
+    const name = nameRef.current.value
     const email = emailRef.current.value
     const password = passwordRef.current.value
-    const responseData = await sendAnswer(questionState.number, answer, 'SIGNUP', { email, password })
+    const responseData = await sendAnswer(questionState.number, answer, 'SIGNUP', { email, password, name })
     setAnswerState(responseData)
 
   }, [answerRef, setAnswerState, questionState, emailRef, passwordRef])
@@ -214,6 +246,25 @@ export default function Signup(props) {
     <>
       <Head title='Signup • Full Context Development' />
       <Stack direction='column' spacing='24px' align='center' backgroundColor='#5635ca' p='20px' borderRadius='10px' zIndex={1}>
+        <FormControl id="name" isRequired isInvalid={!isNameValid}>
+          <FormLabel color='white'>First name</FormLabel>
+          <InputGroup>
+            <Input
+              pr="4.5rem"
+              type='text'
+              placeholder="Enter your name"
+              color='white'
+              borderColor={isNameValidated && isNameValid ? '#31FF91' : 'white'}
+              required
+              ref={nameRef}
+              onBlur={setNameValidity}
+              _placeholder={inputPlaceholderStyles}
+            />
+            {isNameValidated && isNameValid && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
+          </InputGroup>
+          <FormErrorMessage>The name is missing or invalid</FormErrorMessage>
+          <FormHelperText color='white'>This is how you will be called in correspondence</FormHelperText>
+        </FormControl>
         <FormControl id="email" isRequired isInvalid={!isEmailValid}>
           <FormLabel color='white'>Email</FormLabel>
           <InputGroup>
@@ -285,7 +336,7 @@ export default function Signup(props) {
         </FormControl>
         <Flex direction='row'>
           <Checkbox size='md' mr='6px' onChange={handleAgreedClick}/>
-          <Text color='white' fontSize='0.7rem'>I agree to the <Link href='/legal' as={NextLink}><LegalLink>legal stuff</LegalLink></Link></Text>
+          <Agreement color='white' fontSize='0.7rem'>I read and agree to the <Link href='/legal' as={NextLink} isExternal passHref><LegalLink target='_blank'>legal stuff</LegalLink></Link></Agreement>
         </Flex>
         <SignupButton colorScheme="teal" variant="solid" onClick={onSignup} disabled={!isAgreed}>
           Signup

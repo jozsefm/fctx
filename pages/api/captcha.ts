@@ -42,6 +42,7 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
     try {
       const { number, answer, action, data }: {
         number: number; answer: string; action: string; data?: {
+          name?: string;
           email?: string;
           password?: string;
       } } = JSON.parse(req.body)
@@ -84,9 +85,7 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
         if (action === 'SIGNUP') {
           try {
             const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/signup`, {
-              body: JSON.stringify({
-                number, answer, action, data, userType, identity
-              }), method: 'POST', headers: {
+              body: JSON.stringify({data, userType, identity}), method: 'POST', headers: {
                 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY,
                 'Cookie': `userType=${userType}; identity=${identity}`
               },

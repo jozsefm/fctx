@@ -36,7 +36,7 @@ export default function Layout(props) {
       w='100%'
       h='42vh'
       m='0 auto'
-      bg='black'
+      background='linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 40%, rgba(51,51,51,1) 100%)'
     >
       <Header />
       <Flex

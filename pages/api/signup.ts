@@ -47,12 +47,17 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   }
 
   email = data.email
-  name = data.name || ''
+  name = data.name
   password = data.password
 
-  if (!email || !password) {
-    logger.send({message: `Bad request - missing address: ${!email} and/or password: ${!password}` })
+  if (!name || !email || !password) {
+    logger.send({message: `Bad request - missing name: ${!name} and/or address: ${!email} and/or password: ${!password}` })
     return res.status(400).send((br('003', 'Missing signup data')))
+  }
+
+  if (!name.length || name.length > 100) {
+    logger.send({ message: `Bad request - out of bounds name length. Length: ${name.length} - likely a bot or attacker` })
+    return res.status(400).send((br('021', 'Wrong name')))
   }
 
   if (!email.length || email.length > 100) {
@@ -102,13 +107,14 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     if (error && error.name === 'NotFound') {
       const appEnvironment = process.env.VERCEL_URL
       const confirmId = uuidv4()
-      const confirmLink = `${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${appEnvironment}/api/confirm/${confirmId}`
+      const confirmLink = `${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${appEnvironment}/api/confirm/${confirmId}?token=${process.env.EMAIL_TOKEN}`
 
       try {
+        const now = Date.now()
         user = await serverClient.query(
           q.Create(q.Collection('User'), {
             credentials: { password },
-            data: { email, status: UNCONFIRMED, confirmId, appEnvironment, registeredAt: Date.now()},
+            data: { email, name, status: UNCONFIRMED, confirmId, appEnvironment, registeredAt: now, confirmExpiryStart: now},
           })
         )
         logger.send({message: `Success creating a new account for: ${email}` })
