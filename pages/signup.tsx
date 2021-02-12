@@ -33,7 +33,6 @@ import {
   Flex
 } from '@chakra-ui/react'
 import { ExternalLinkIcon, WarningTwoIcon, CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
-import { css } from '@emotion/react'
 import styled from '@emotion/styled'
 import { useRouter } from 'next/router'
 import NextLink from 'next/link'
@@ -43,15 +42,7 @@ import { statusMap, resultMap } from '../lib/captchaResponseHelper'
 import { normalize } from '../lib/normalizeAnswer'
 import { validEmail } from '../lib/emailValidator'
 import { validPassword } from '../lib/passwordValidator'
-
-const unselectable = css`
-  -webkit-touch-callout: none; /* iOS Safari */
-  -webkit-user-select: none; /* Safari */
-  -khtml-user-select: none; /* Konqueror HTML */
-  -moz-user-select: none; /* Old versions of Firefox */
-  -ms-user-select: none; /* Internet Explorer/Edge */
-  user-select: none; /* Non-prefixed version, currently supported by Chrome, Edge, Opera and Firefox */
-`
+import { unselectable } from '../styles/util'
 
 const SignupButton = styled(Button)`
   width: 100px;
@@ -105,6 +96,15 @@ const LegalLink = styled.a`
   }
 `
 
+const SignInLink = styled.a`
+  color: #0000c7;
+  
+  &:hover {
+    text-decoration: underline;
+    cursor: pointer;
+  }
+`
+
 const PassphraseUl = styled.ul`
   margin-top: -8px;
   margin-bottom: 8px;
@@ -116,6 +116,7 @@ const Agreement = styled(Text)`
 
 const modalCloseHoverStyles = { backgroundColor: '#CCC' }
 const inputPlaceholderStyles = { color: 'white' }
+const showPasswordIconHoverStyles = { color: '#319795' }
 
 const questionInit = { status: '', message: '', question: '', tip: '', link: '', number: -1 }
 const answerInit: { status: string; message: string; result?: string } = { status: statusMap.INITIAL, message: '', result: '' }
@@ -245,7 +246,7 @@ export default function Signup(props) {
   return (
     <>
       <Head title='Signup • Full Context Development' />
-      <Stack direction='column' spacing='24px' align='center' backgroundColor='#5635ca' p='20px' borderRadius='10px' zIndex={1}>
+      <Stack direction='column' spacing='24px' align='center' backgroundColor='#5635ca' p='20px' borderRadius='10px' zIndex={1} boxShadow='5px 5px 30px black'>
         <FormControl id="name" isRequired isInvalid={!isNameValid}>
           <FormLabel color='white'>First name</FormLabel>
           <InputGroup>
@@ -300,7 +301,7 @@ export default function Signup(props) {
               _placeholder={inputPlaceholderStyles}
             />
             <InputRightElement width={isPasswordValidated && isPasswordValid ? '5.4rem' : '4.5rem'}>
-              <Button h="1.75rem" size="sm" onClick={handleShowPasswordClick} _hover={{color: 'black'}}>
+              <Button h="1.75rem" size="sm" onClick={handleShowPasswordClick} _hover={showPasswordIconHoverStyles}>
                 {show ? <ViewOffIcon w={5} h={5}/> : <ViewIcon w={5} h={5}/>}
               </Button>
               {isPasswordValidated && isPasswordValid && <CheckIcon color="#31FF91"  ml='5px'/>}
@@ -422,16 +423,20 @@ export default function Signup(props) {
                       alignItems="center"
                       justifyContent="center"
                       textAlign="center"
-                      height="200px"
+                      height="210px"
                       mt='20px'
                     >
                       <AlertIcon boxSize="40px" mr={0} />
                       <AlertTitle mt={4} mb={1} fontSize="lg">
-                        Correct, You are verified!
+                        Thank you for signing up!
                       </AlertTitle>
-                      <AlertDescription maxWidth="sm">
-                        Thanks for signing up, please check your inbox to confirm your new account!
-                        I also hope you learned something fun!
+                      <AlertDescription>
+                        Please check your inbox to confirm your new account in 24 hours.
+                        <br />
+                        If you won't receive it or it expires, go to <Link href='/signin' as={NextLink} isExternal passHref><SignInLink >Sign in</SignInLink></Link> and request another.
+                        <br />
+                        <br />
+                        <i>I also hope you learned something fun!</i>
                       </AlertDescription>
                     </Alert>
                   </Fade>
