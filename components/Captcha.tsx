@@ -28,7 +28,7 @@ import {
 import { resultMap, statusMap } from '../lib/captchaResponseHelper'
 import styled from '@emotion/styled'
 import { useMemo, useContext, useCallback, Ref, useRef, useState, useEffect } from 'react'
-import { answerInit, CaptchaContext, questionInit } from '../contexts/CaptchaContext'
+import { CaptchaContext, defaultCaptchaState, answerInit } from '../contexts/CaptchaProvider'
 import { ExternalLinkIcon, WarningTwoIcon } from '@chakra-ui/icons'
 import NextLink from 'next/link'
 import { normalize } from '../lib/normalizeAnswer'
@@ -52,22 +52,16 @@ const SignInLink = styled.a`
 const modalCloseHoverStyles = { backgroundColor: '#CCC' }
 
 export function Captcha({ isOpen, onClose, onAnswerSend }) {
-  const captcha = useContext(CaptchaContext)
+  const { captchaState, updateCaptchaState } = useContext(CaptchaContext)
+  
   const questionState = useMemo(() => {
-    console.log('memo question')
-    return { ...captcha.questionState }
-  }, [captcha])
-  const answerState = useMemo(() => {
-    console.log('memo answer')
-    return { ...captcha.answerState }
-  }, [captcha])
+    return captchaState.question || {}
+  }, [captchaState])
 
-  const updateCaptchaState = useMemo(() => {
-    return (param) => {
-      console.log('update captcha state', param)
-      return captcha.updateCaptchaState(param)
-    }
-  }, [captcha])
+  const answerState = useMemo(() => {
+    return captchaState.answer || {}
+  }, [captchaState])
+
   const answerRef: Ref<HTMLInputElement> = useRef()
   const [isAnswerFilled, setIsAnswerFilled] = useState(false)
   
@@ -81,7 +75,7 @@ export function Captcha({ isOpen, onClose, onAnswerSend }) {
   }, [answerRef, setIsAnswerFilled])
 
   const onAnswerFocus = useCallback(() => {
-    updateCaptchaState({ answer: answerInit })
+    // updateCaptchaState({ answer: answerInit })
   }, [])
 
   const handleSubmit = useCallback(() => {
@@ -90,7 +84,7 @@ export function Captcha({ isOpen, onClose, onAnswerSend }) {
   }, [answerRef])
 
   const resetModal = useCallback(() => {
-    updateCaptchaState({ question: questionInit, answer: answerInit })
+    updateCaptchaState(defaultCaptchaState)
     if (answerRef.current) {
       answerRef.current.value = ''
     }
@@ -103,14 +97,15 @@ export function Captcha({ isOpen, onClose, onAnswerSend }) {
   }, [resetModal])
 
   useEffect(() => {
-    if (isOpen) {      
+    if (isOpen) {
+      console.log('captcha opened')
       Promise.all([new Promise((resolve) => {
         setTimeout(resolve, 400)
       }), getQuestion()]).then(([_, result]) => {
-        console.log(result)
         updateCaptchaState({ question: result})
       })
     } else {
+      console.log('captcha closed')
       resetModal()
     }
   }, [isOpen])

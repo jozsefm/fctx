@@ -1,10 +1,10 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { ChakraProvider, theme } from '@chakra-ui/react'
 import { SWRConfig } from "swr"
 import Layout from '../components/Layout'
 import fetch from "../lib/fetchJson"
 import setSession from '../lib/anonimusSession'
-import { CaptchaContext, captchaState } from '../contexts/CaptchaContext'
+import { CaptchaProvider, defaultCaptchaState } from '../contexts/CaptchaProvider'
 import '../global.css'
 
 const swrConfig = {
@@ -18,14 +18,15 @@ function FullContextDevelopment({ Component, pageProps }) {
   useEffect(() => {
     setSession()
   }, [])
+
   return (
     <SWRConfig value={swrConfig}>
       <ChakraProvider theme={theme}>
-        <CaptchaContext.Provider value={captchaState}>
+        <CaptchaProvider>
           <Layout>
             <Component {...pageProps} />
           </Layout>
-      </CaptchaContext.Provider>
+      </CaptchaProvider>
       </ChakraProvider>
     </SWRConfig>
   )

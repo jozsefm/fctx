@@ -148,22 +148,12 @@ export default function Signup(props) {
     return questionState.status === statusMap.ERROR || answerState.status === statusMap.ERROR
   },[questionState.status, answerState.status])
 
-  const resetModal = useCallback(() => {
-    setQuestionState(questionInit)
-    if (answerRef.current) {
-      answerRef.current.value = ''
-    }
-    setIsAnswerFilled(false)
-    setAnswerState(answerInit)
-  }, [setQuestionState, setIsAnswerFilled, answerRef, setAnswerState])
-
   const onModalClose = useCallback(() => {
     if (answerState.result === resultMap.CORRECT && !captchaError) {
       router.push('/')
     }
-    resetModal()
     onClose()
-  }, [onClose, resetModal, answerState, router])
+  }, [onClose, answerState, router])
 
   const setNameValidity = useCallback(() => {
     const name = nameRef.current?.value
