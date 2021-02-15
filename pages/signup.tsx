@@ -43,6 +43,7 @@ import { normalize } from '../lib/normalizeAnswer'
 import { validEmail } from '../lib/emailValidator'
 import { validPassword } from '../lib/passwordValidator'
 import { unselectable } from '../styles/util'
+import { useEmailValidation } from '../hooks/useEmailValidation'
 
 const SignupButton = styled(Button)`
   width: 100px;
@@ -122,12 +123,15 @@ const questionInit = { status: '', message: '', question: '', tip: '', link: '',
 const answerInit: { status: string; message: string; result?: string } = { status: statusMap.INITIAL, message: '', result: '' }
 
 export default function Signup(props) {
+  const nameRef: Ref<HTMLInputElement> = useRef()
+  const emailRef: Ref<HTMLInputElement> = useRef()
+  const passwordRef: Ref<HTMLInputElement> = useRef()
+  const answerRef: Ref<HTMLInputElement> = useRef()
   const [show, setShow] = useState(false)
   const [isAgreed, setIsAgreed] = useState(false)
   const [isNameValid, setIsNameValid] = useState(true)
   const [isNameValidated, setIsNameValidated] = useState(false)
-  const [isEmailValid, setIsEmailValid] = useState(true)
-  const [isEmailValidated, setIsEmailValidated] = useState(false)
+  const [isEmailValid, isEmailValidated, setEmailValidity] = useEmailValidation(emailRef)
   const [isPasswordValid, setIsPasswordValid] = useState(true)
   const [isPasswordValidated, setIsPasswordValidated] = useState(false)
   const [isAnswerFilled, setIsAnswerFilled] = useState(false)
@@ -135,10 +139,6 @@ export default function Signup(props) {
   const [pwReqFocus, setPwReqFocus] = useState(false)
   const [questionState, setQuestionState]: [typeof questionInit, Function] = useState(questionInit)
   const [answerState, setAnswerState] = useState(answerInit)
-  const nameRef: Ref<HTMLInputElement> = useRef()
-  const emailRef: Ref<HTMLInputElement> = useRef()
-  const passwordRef: Ref<HTMLInputElement> = useRef()
-  const answerRef: Ref<HTMLInputElement> = useRef()
   const handleShowPasswordClick = useCallback(() => setShow(!show), [show])
   const handleAgreedClick = useCallback(() => setIsAgreed(!isAgreed), [isAgreed])
   const { isOpen, onOpen, onClose } = useDisclosure()
@@ -173,16 +173,6 @@ export default function Signup(props) {
     }
     setIsNameValidated(true)
   }, [nameRef, setIsNameValid, setIsNameValidated])
-
-  const setEmailValidity = useCallback(() => {
-    const email = emailRef.current?.value
-    if (email?.length > 100) {
-      setIsEmailValid(false)
-    } else {
-      setIsEmailValid(validEmail(email))
-    }
-    setIsEmailValidated(true)
-  }, [emailRef, setIsEmailValid, setIsEmailValidated])
 
   const setPasswordValidity = useCallback(() => {
     const password = passwordRef.current?.value
@@ -246,6 +236,7 @@ export default function Signup(props) {
   return (
     <>
       <Head title='Signup • Full Context Development' />
+      <Heading as="h1" size="lg" color='white' mb='60px' mt='20px'>CREATE NEW ACCOUNT</Heading>
       <Stack direction='column' spacing='24px' align='center' backgroundColor='#5635ca' p='20px' borderRadius='10px' zIndex={1} boxShadow='5px 5px 30px black'>
         <FormControl id="name" isRequired isInvalid={!isNameValid}>
           <FormLabel color='white'>First name</FormLabel>

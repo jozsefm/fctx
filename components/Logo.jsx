@@ -9,11 +9,15 @@ export default function Logo(props) {
       maxW={{ sm: '300px' }}
       m='0 auto'
       {...props}
-    > <Box w='30px' mr='10px'><Image src='/icon.svg' alt='The logo of full context development. A frame that represents the context sorrounding development.' width={30} height={30}/></Box>
+    >
+      <Box w='30px' mr='10px' pos='relative' bottom='-1px'>
+        <Image src='/icon.svg' width={30} height={30} alt='The logo of full context development. A frame that represents the context sorrounding development.'/>
+      </Box>
       <Text
       fontSize="20px"
-      fontWeight='600'
+      fontWeight='500'
       fontFamily='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif'
+      letterSpacing='-.015em'
       >Full Context Development</Text>
     </Flex>
   )

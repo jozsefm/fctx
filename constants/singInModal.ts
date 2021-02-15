@@ -1,0 +1,7 @@
+export enum ModalViews {
+  CONFIRM_VIEW = 'CONFIRM_VIEW',
+  SIGNIN_VIEW = 'SIGNIN_VIEW',
+  FORGOT_VIEW = 'FORGOT_VIEW',
+
+}
+  
