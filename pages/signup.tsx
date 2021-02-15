@@ -44,6 +44,7 @@ import { validEmail } from '../lib/emailValidator'
 import { validPassword } from '../lib/passwordValidator'
 import { unselectable } from '../styles/util'
 import { useEmailValidation } from '../hooks/useEmailValidation'
+import { Captcha } from '../components/Captcha'
 
 const SignupButton = styled(Button)`
   width: 100px;
@@ -193,11 +194,6 @@ export default function Signup(props) {
 
   const onSignup = useCallback(() => {
     if (isNameValid && isEmailValid && isPasswordValid && nameRef.current.value && emailRef.current.value && passwordRef.current.value) {
-      Promise.all([new Promise((resolve) => {
-        setTimeout(resolve, 400)
-      }), getQuestion()]).then(([ _, result ]) =>{
-        setQuestionState(result)
-      })
       onOpen()
     } else {
       setNameValidity()
@@ -206,12 +202,11 @@ export default function Signup(props) {
     }
   }, [isNameValid, isEmailValid, isPasswordValid, nameRef, emailRef, passwordRef, onOpen, setNameValidity, setEmailValidity, setPasswordValidity])
 
-  const onAnswerSend = useCallback(async () => {
+  const onAnswerSend = useCallback(async (answer) => {
     setAnswerState({
       ...answerInit,
       status: statusMap.SUBMITTING
     })
-    const answer = normalize(answerRef.current.value)
     const name = nameRef.current.value
     const email = emailRef.current.value
     const password = passwordRef.current.value
@@ -333,136 +328,7 @@ export default function Signup(props) {
         <SignupButton colorScheme="teal" variant="solid" onClick={onSignup} disabled={!isAgreed}>
           Signup
         </SignupButton>
-
-        <Modal isOpen={isOpen} onClose={onModalClose} isCentered size='xl'>
-          <ModalOverlay />
-          <StyledModalContent>
-            <ModalHeader>Captcha Question</ModalHeader>
-            <ModalCloseButton />
-            <ModalBody mt='-15px'>
-              {answerState.result !== resultMap.CORRECT && !captchaError && (
-                <Text fontSize='0.75rem'>
-                  Preventing bots from spamming is hard. The current solutions are easy to circumvent and not too keen on privacy.
-                  This is why I decided to take things into my own hand. I apologize if it causes you inconvenience.
-                  <Text color='#052b9dbf' textDecoration='underline' as='span' ml='5px' _hover={{ cursor: 'pointer' }}>Click here to learn more</Text>
-                </Text>
-              )}
-              {captchaError && (
-                <Fade in={true}>
-                  <Error padding="6" boxShadow="lg" bg="white" mt='20px'>
-                    <WarningTwoIcon color='#d73232' fontSize='1.8rem' mt='6px'/>
-                    <Text fontSize='1rem' ml='30px' color='black'>
-                      {questionState.status === statusMap.ERROR ? questionState.message : null}
-                      {answerState.status === statusMap.ERROR
-                        ? answerState.result === resultMap.CORRECT
-                          ? 'The answer is correct but... ' + answerState.message
-                          : answerState.message
-                        : null
-                      }
-                    </Text>
-                  </Error>
-                </Fade>
-              )}
-              {!captchaError && (
-                questionState.question && answerState.result !== resultMap.CORRECT ? (
-                  <Fade in={true}>
-                    <Box padding="6" boxShadow="lg" bg="white" mt='20px'>
-                      <Text fontWeight="bold" fontStyle="italic" fontSize='1.1rem'>{questionState.question}</Text>
-                    </Box>
-                    {questionState.status !== statusMap.ERROR && answerState.status !== statusMap.ERROR && (
-                      <>
-                        <Heading as="h4" size="sm" mt='30px' mr="5px" display="inline-block">
-                          Hint:
-                        </Heading>
-                        <Text as="span">Follow the link to find the answer. {questionState.tip}.</Text>
-                        <br />
-                        <Heading as="span" size="sm" mt='10px' mr="5px" display="inline-block">
-                          Source: 
-                        </Heading>
-                        <Link href={questionState.link} isExternal fontSize="14px">{questionState.link}<ExternalLinkIcon mx="2px" /></Link>
-                        <FormControl id="answer" isInvalid={answerState.result === resultMap.WRONG}>
-                          <FormLabel color='black'>
-                            <Heading as="h4" size="md" mt='30px'>
-                              Your Answer:
-                            </Heading>
-                          </FormLabel>
-                          <InputGroup size="md">
-                            <Input
-                              bg='white'
-                              pr="4.5rem"
-                              type="text"
-                              placeholder="Write it here"
-                              color='black'
-                              onChange={setAnswerValidity}
-                              ref={answerRef}
-                              autoFocus
-                              onFocus={onAnswerFocus}
-                            />
-                          </InputGroup>
-                          <FormErrorMessage>That is not the correct answer, please try again!</FormErrorMessage>
-                          <FormHelperText>Capitalization and white spaces don't matter</FormHelperText>
-                        </FormControl>
-                      </>
-                    )}
-                  </Fade>
-                ) : answerState.result === resultMap.CORRECT ? (
-                  <Fade in={true} >
-                    <Alert
-                      status="success"
-                      variant="subtle"
-                      flexDirection="column"
-                      alignItems="center"
-                      justifyContent="center"
-                      textAlign="center"
-                      height="210px"
-                      mt='20px'
-                    >
-                      <AlertIcon boxSize="40px" mr={0} />
-                      <AlertTitle mt={4} mb={1} fontSize="lg">
-                        Thank you for signing up!
-                      </AlertTitle>
-                      <AlertDescription>
-                        Please check your inbox to confirm your new account in 24 hours.
-                        <br />
-                        If you won't receive it or it expires, go to <Link href='/signin' as={NextLink} isExternal passHref><SignInLink >Sign in</SignInLink></Link> and request another.
-                        <br />
-                        <br />
-                        <i>I also hope you learned something fun!</i>
-                      </AlertDescription>
-                    </Alert>
-                  </Fade>
-                ) : (
-                  <Center h='90px' mt='60px'>
-                    <Spinner
-                      thickness="4px"
-                      speed="0.65s"
-                      emptyColor="gray.200"
-                      color="blue.500"
-                      size="xl"
-                    />
-                  </Center>
-                )
-              )}
-            </ModalBody>
-
-            <ModalFooter>
-              <Button mr={3} onClick={onModalClose} variant="ghost" _hover={modalCloseHoverStyles}>
-                Close
-              </Button>
-              {questionState.question && !captchaError && answerState.result !== resultMap.CORRECT && (
-                <Button
-                  variant="solid"
-                  colorScheme="green"
-                  disabled={!isAnswerFilled}
-                  onClick={onAnswerSend}
-                  isLoading={answerState.status === statusMap.SUBMITTING}
-                  loadingText="Checking Answer">
-                    Send Answer
-                  </Button>
-              )}
-            </ModalFooter>
-          </StyledModalContent>
-        </Modal>
+        <Captcha isOpen={isOpen} onClose={onModalClose} onAnswerSend={onAnswerSend} />
       </Stack>
     </>
   )
