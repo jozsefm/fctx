@@ -19,6 +19,10 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
     logger.send({ message: `Access attempt without identity` })
     return res.end()
   }
+
+  // -----------------------------------------------------------------------------------
+  // TODO implement rate limiting using the identity to prevent brute forcing the answer
+  // -----------------------------------------------------------------------------------
   
   if (!allowedRequestTypes.includes(req.method)) {
     logger.send({ message: `Wrong method access attempt: ${req.method}` })

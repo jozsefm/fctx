@@ -4,7 +4,7 @@ import { SWRConfig } from "swr"
 import Layout from '../components/Layout'
 import fetch from "../lib/fetchJson"
 import setSession from '../lib/anonimusSession'
-import { CaptchaProvider, defaultCaptchaState } from '../contexts/CaptchaProvider'
+import { CaptchaProvider } from '../contexts/CaptchaProvider'
 import '../global.css'
 
 const swrConfig = {
@@ -26,7 +26,7 @@ function FullContextDevelopment({ Component, pageProps }) {
           <Layout>
             <Component {...pageProps} />
           </Layout>
-      </CaptchaProvider>
+        </CaptchaProvider>
       </ChakraProvider>
     </SWRConfig>
   )

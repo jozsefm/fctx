@@ -1,4 +1,4 @@
-import {useState, useCallback, useRef, Ref, useMemo} from 'react'
+import {useState, useCallback, useRef, Ref, useMemo, useContext, useEffect} from 'react'
 import {
   FormControl,
   FormLabel,
@@ -45,6 +45,7 @@ import { validPassword } from '../lib/passwordValidator'
 import { unselectable } from '../styles/util'
 import { useEmailValidation } from '../hooks/useEmailValidation'
 import { Captcha } from '../components/Captcha'
+import { CaptchaContext } from '../contexts/CaptchaProvider'
 
 const SignupButton = styled(Button)`
   width: 100px;
@@ -138,22 +139,17 @@ export default function Signup(props) {
   const [isAnswerFilled, setIsAnswerFilled] = useState(false)
   const [showPwRequirements, setShowPwRequirements] = useState(false)
   const [pwReqFocus, setPwReqFocus] = useState(false)
-  const [questionState, setQuestionState]: [typeof questionInit, Function] = useState(questionInit)
-  const [answerState, setAnswerState] = useState(answerInit)
   const handleShowPasswordClick = useCallback(() => setShow(!show), [show])
   const handleAgreedClick = useCallback(() => setIsAgreed(!isAgreed), [isAgreed])
   const { isOpen, onOpen, onClose } = useDisclosure()
   const router = useRouter()
-  const captchaError = useMemo(() => {
-    return questionState.status === statusMap.ERROR || answerState.status === statusMap.ERROR
-  },[questionState.status, answerState.status])
 
-  const onModalClose = useCallback(() => {
+  const onModalClose = useCallback((answerState, captchaError) => {
     if (answerState.result === resultMap.CORRECT && !captchaError) {
       router.push('/')
     }
     onClose()
-  }, [onClose, answerState, router])
+  }, [onClose, router])
 
   const setNameValidity = useCallback(() => {
     const name = nameRef.current?.value
@@ -176,12 +172,6 @@ export default function Signup(props) {
     setIsPasswordValidated(true)
   }, [passwordRef, setIsPasswordValid])
 
-  const setAnswerValidity = useCallback(() => {
-    const answer = answerRef.current.value
-    setIsAnswerFilled(Boolean(answer.length))
-  }, [answerRef, setIsAnswerFilled])
-
-
   const onSignup = useCallback(() => {
     if (isNameValid && isEmailValid && isPasswordValid && nameRef.current.value && emailRef.current.value && passwordRef.current.value) {
       onOpen()
@@ -192,22 +182,17 @@ export default function Signup(props) {
     }
   }, [isNameValid, isEmailValid, isPasswordValid, nameRef, emailRef, passwordRef, onOpen, setNameValidity, setEmailValidity, setPasswordValidity])
 
-  const onAnswerSend = useCallback(async (answer) => {
-    setAnswerState({
-      ...answerInit,
-      status: statusMap.SUBMITTING
-    })
+  const getAnswerData = useCallback(() => {
     const name = nameRef.current.value
     const email = emailRef.current.value
     const password = passwordRef.current.value
-    const responseData = await sendAnswer(questionState.number, answer, 'SIGNUP', { email, password, name })
-    setAnswerState(responseData)
-
-  }, [answerRef, setAnswerState, questionState, emailRef, passwordRef])
-
-  const onAnswerFocus = useCallback(() => {
-    setAnswerState(answerInit)
-  }, [setAnswerState])
+    return {
+      action: 'SIGNUP',
+      name,
+      email,
+      password
+    }
+  }, [nameRef.current, emailRef.current, passwordRef.current])
   
   const togglePwReqHighlight = useCallback(() => {
     setPwReqFocus(!pwReqFocus)
@@ -318,7 +303,7 @@ export default function Signup(props) {
         <SignupButton colorScheme="teal" variant="solid" onClick={onSignup} disabled={!isAgreed}>
           Signup
         </SignupButton>
-        <Captcha isOpen={isOpen} onClose={onModalClose} onAnswerSend={onAnswerSend} />
+        <Captcha isOpen={isOpen} onClose={onModalClose} getAnswerData={getAnswerData} />
       </Stack>
     </>
   )
