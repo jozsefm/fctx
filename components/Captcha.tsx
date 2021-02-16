@@ -1,30 +1,4 @@
-import {
-  FormControl,
-  FormLabel,
-  FormErrorMessage,
-  FormHelperText,
-  Input,
-  InputGroup,
-  Button,
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
-  ModalFooter,
-  ModalBody,
-  ModalCloseButton,
-  Text,
-  Heading,
-  Box,
-  Link,
-  Spinner,
-  Center,
-  Fade,
-  Alert,
-  AlertTitle,
-  AlertDescription,
-  AlertIcon,
-} from '@chakra-ui/react'
+import { Modal, ModalOverlay, ModalContent } from '@chakra-ui/react'
 import { getQuestion } from '../lib/captchaClientService'
 import styled from '@emotion/styled'
 import { useMemo, useContext, useCallback, useEffect } from 'react'

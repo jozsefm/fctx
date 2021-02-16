@@ -121,7 +121,7 @@ const Header = (props) => {
   }, [])
 
   const getAnswerData = useCallback(() => {
-    return {email}
+    return { email }
   }, [email])
  
   return (

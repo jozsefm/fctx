@@ -14,7 +14,7 @@ export const qa = [
   [
     'What was the registration number of the first patent Nikola Tesla filed in the US?',
     'https://interestingengineering.com/10-of-the-most-important-inventions-of-nikola-tesla#p-18',
-    'You can find it mentioned a number of times in the ,inked paragraph and the closest image',
+    'You can find it mentioned a number of times in the linked paragraph and the closest image',
     // '334823' // strip everything that is not a number from the answer
     '1'
   ]
