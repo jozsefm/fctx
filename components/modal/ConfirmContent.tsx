@@ -65,14 +65,17 @@ const ConfirmModalContent = ({onNavigation}) => {
   }, [onNavigation])
 
   const onSendConfirmationRequest = useCallback(() => {
-    console.log('new setEmailValidity')
+    const email = emailRef.current.value
     setEmailValidity()
-  }, [setEmailValidity])
+    if (isEmailValid) {
+      onNavigation(ModalViews.CAPTCHA_VIEW, email)
+    }
+  }, [emailRef, isEmailValid, setEmailValidity, onNavigation])
   
   return (
     <>
       <ModalHeader>
-      <ModalCloseButton />
+        <ModalCloseButton />
         <HStack justify='center' >
           <Image src='/favicon-small3.png'
             alt='The logo of full context development. A frame that represents the context sorrounding development.'
@@ -82,45 +85,46 @@ const ConfirmModalContent = ({onNavigation}) => {
           <Text fontFamily='Inter' letterSpacing='-.015em'>Full Context Development</Text>
         </HStack>
       </ModalHeader>
+
       <ModalBody mt='-15px'>
-      <Fade in={true} >
-        <VStack justify='center'  mb='-5px'>
-          <Heading as='h3' size='sm' mb='10px'>CONFIRM ADDRESS</Heading>
-          <Text fontSize='.81rem' textAlign='center' mb='10px'>If you didn't receive a confirmation email after registration or the link has expired you can request a new one here.</Text>
-          <FormControl id="email" isRequired isInvalid={!isEmailValid}>
-            <InputGroup mb='10px'>
-              <InputLeftElement
-                pointerEvents="none"
-                children={<Icon as={BsAt} w='1.2rem' h='1.2rem' color='gray.400' />}
-              />
-              <Input
-                backgroundColor='white'
-                pr="4.5rem"
-                type='email'
-                placeholder="Email address"
-                color='black'
-                required
-                ref={emailRef}
-                onBlur={setEmailValidity}
-              />
-            </InputGroup>
-            <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
-          </FormControl>
-          <Button
-            size='sm'
-            fontSize='1.1rem'
-            w='100%'
-            h='40px'
-            rounded='md'
-            color={['white', 'white', 'white', 'white']}
-            bg='#64acff'
-            _hover={SendButtonHoverStyles}
-            onClick={onSendConfirmationRequest}
-          >
-            SEND
-          </Button>
-        </VStack>
-      </Fade>
+        <Fade in={true} >
+          <VStack justify='center'  mb='-5px'>
+            <Heading as='h3' size='sm' mb='10px'>CONFIRM ADDRESS</Heading>
+            <Text fontSize='.81rem' textAlign='center' mb='10px'>If you didn't receive a confirmation email after registration or the link has expired you can request a new one here.</Text>
+            <FormControl id="email" isRequired isInvalid={!isEmailValid}>
+              <InputGroup mb='10px'>
+                <InputLeftElement
+                  pointerEvents="none"
+                  children={<Icon as={BsAt} w='1.2rem' h='1.2rem' color='gray.400' />}
+                />
+                <Input
+                  backgroundColor='white'
+                  pr="4.5rem"
+                  type='email'
+                  placeholder="Email address"
+                  color='black'
+                  required
+                  ref={emailRef}
+                  onBlur={setEmailValidity}
+                />
+              </InputGroup>
+              <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
+            </FormControl>
+            <Button
+              size='sm'
+              fontSize='1.1rem'
+              w='100%'
+              h='40px'
+              rounded='md'
+              color={['white', 'white', 'white', 'white']}
+              bg='#64acff'
+              _hover={SendButtonHoverStyles}
+              onClick={onSendConfirmationRequest}
+            >
+              SEND
+            </Button>
+          </VStack>
+        </Fade>
       </ModalBody>
 
       <ModalFooter mb='5px'>

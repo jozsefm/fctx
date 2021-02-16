@@ -1,4 +1,4 @@
-import { useState, useCallback, SetStateAction, Dispatch } from 'react'
+import { useState, useCallback, SetStateAction, Dispatch, useEffect } from 'react'
 import NextLink from 'next/link'
 import Image from 'next/image'
 import {
@@ -36,6 +36,7 @@ import { unselectable } from '../styles/util'
 import SignupModalContent from './modal/SingupContent'
 import { ModalViews } from '../constants/singInModal'
 import ConfirmModalContent from './modal/ConfirmContent'
+import { CaptchaModalContent } from './modal/CaptchaContent'
 
 const menuItem = (props) => {
   const { children, isLast, to = '/', icon, noNav, ...rest } = props
@@ -98,16 +99,30 @@ type ModalViewValues = keyof typeof ModalViews
 
 const Header = (props) => {
   const [show, setShow] = useState(false)
+  const [email, setEmail] = useState('')
   const [modalContent, setModalContent] : [ModalViewValues, Dispatch<SetStateAction<ModalViewValues>>] = useState(ModalViews.SIGNIN_VIEW as ModalViewValues)
   const toggleMenu = useCallback(() => setShow(!show), [show])
   const { isOpen, onOpen, onClose } = useDisclosure()
+
   const onModalClose = useCallback(() => {
     setModalContent(ModalViews.SIGNIN_VIEW)
     onClose()
   }, [onClose])
-  const setModalContentOnNavigation = useCallback((view: ModalViewValues) => {
+
+  useEffect(() => {
+    isOpen && setModalContent(ModalViews.SIGNIN_VIEW)
+  }, [isOpen])
+
+  const setModalContentOnNavigation = useCallback((view: ModalViewValues, email?: string) => {
+    if (email) {
+      setEmail(email)
+    }
     setModalContent(view)
-  }, [setModalContent])
+  }, [])
+
+  const getAnswerData = useCallback(() => {
+    return {email}
+  }, [email])
  
   return (
     <Flex
@@ -172,11 +187,12 @@ const Header = (props) => {
           </MenuItem>
         </MenuFlexContainer>
       </Box>
-      <Modal isOpen={isOpen} onClose={onModalClose} isCentered size='sm' >
+      <Modal isOpen={isOpen} onClose={onClose} isCentered size={modalContent === ModalViews.CAPTCHA_VIEW ? 'xl' : 'sm'} >
         <ModalOverlay />
         <StyledModalContent>
-        {(modalContent === ModalViews.SIGNIN_VIEW) && <SignupModalContent onNavigation={setModalContent} />}
-        {(modalContent === ModalViews.CONFIRM_VIEW) && <ConfirmModalContent onNavigation={setModalContent} />}
+          {(modalContent === ModalViews.SIGNIN_VIEW) && <SignupModalContent onNavigation={setModalContent} />}
+          {(modalContent === ModalViews.CONFIRM_VIEW) && <ConfirmModalContent onNavigation={setModalContentOnNavigation} />}
+          {(modalContent === ModalViews.CAPTCHA_VIEW) && <CaptchaModalContent isOpen={isOpen} handleClose={onClose} getAnswerData={getAnswerData} />}
         </StyledModalContent>
       </Modal>
     </Flex>

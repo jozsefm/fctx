@@ -62,9 +62,8 @@ const SignupModalContent = ({onNavigation}) => {
   
   return (
     <>
-      
       <ModalHeader>
-      <ModalCloseButton />
+        <ModalCloseButton />
         <HStack justify='center' >
           <Image src='/favicon-small3.png'
             alt='The logo of full context development. A frame that represents the context sorrounding development.'
@@ -74,78 +73,79 @@ const SignupModalContent = ({onNavigation}) => {
           <Text fontFamily='Inter' letterSpacing='-.015em'>Full Context Development</Text>
         </HStack>
       </ModalHeader>
+
       <ModalBody mt='-15px'>
-      <Fade in={true} >
-        <VStack justify='center'  mb='-5px'>
-          <Heading as='h3' size='sm' >SIGN IN</Heading>
-          <FormControl id="email" isRequired isInvalid={!isEmailValid}>
-            <InputGroup mt='10px'>
-              <InputLeftElement
-                pointerEvents="none"
-                children={<Icon as={BsAt} w='1.2rem' h='1.2rem' color='gray.400' />}
-              />
-              <Input
-                backgroundColor='white'
-                pr="4.5rem"
-                type='email'
-                placeholder="Email address"
-                color='black'
-                //borderColor='black'
-                required
-                // ref={emailRef}
-                // onBlur={setEmailValidity}
-                // _placeholder={inputPlaceholderStyles}
-              />
-            </InputGroup>
-            <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
-          </FormControl>
-          <FormControl id="password" isRequired isInvalid={!isPasswordValid}>
-            <InputGroup mt='10px' mb='10px'>
-              <InputLeftElement
-                pointerEvents="none"
-                children={<Icon as={BsShieldLock} w='1.2rem' h='1.2rem' color='gray.400' />}
-              />
-              <Input
-                backgroundColor='white'
-                colorScheme='white'
-                pr="5.8rem"
-                type={showPw ? "text" : "password"}
-                placeholder="Password"
-                color='black'
-                //borderColor='black'
-                //borderColor={isEmailValidated && isEmailValid ? '#31FF91' : 'white'}
-                required
-                //ref={passwordRef}
-                //onChange={setPasswordValidity}
-                //_placeholder={inputPlaceholderStyles}
-              />
-              <InputRightElement width={isPasswordValidated && isPasswordValid ? '5.4rem' : '4.5rem'}>
-                <Button
-                  h="1.75rem"
-                  size="sm"
-                  // onClick={handleShowPasswordClick}
-                  _hover={{ color: 'black' }}>
-                  {showPw ? <ViewOffIcon w={5} h={5}/> : <ViewIcon w={5} h={5}/>}
-                </Button>
-                {isPasswordValidated && isPasswordValid && <CheckIcon color="#31FF91"  ml='5px'/>}
-              </InputRightElement>
-            </InputGroup>
-            <FormErrorMessage>The password is missing or invalid</FormErrorMessage>
-          </FormControl>
-          <Button
-            size='sm'
-            fontSize='1.1rem'
-            w='100%'
-            h='40px'
-            rounded='md'
-            color={['white', 'white', 'white', 'white']}
-            bg='#64acff'
-            _hover={SendButtonHoverStyles}
-          >
-            SEND
-          </Button>
-        </VStack>
-      </Fade>
+        <Fade in={true} >
+          <VStack justify='center'  mb='-5px'>
+            <Heading as='h3' size='sm' >SIGN IN</Heading>
+            <FormControl id="email" isRequired isInvalid={!isEmailValid}>
+              <InputGroup mt='10px'>
+                <InputLeftElement
+                  pointerEvents="none"
+                  children={<Icon as={BsAt} w='1.2rem' h='1.2rem' color='gray.400' />}
+                />
+                <Input
+                  backgroundColor='white'
+                  pr="4.5rem"
+                  type='email'
+                  placeholder="Email address"
+                  color='black'
+                  //borderColor='black'
+                  required
+                  // ref={emailRef}
+                  // onBlur={setEmailValidity}
+                  // _placeholder={inputPlaceholderStyles}
+                />
+              </InputGroup>
+              <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
+            </FormControl>
+            <FormControl id="password" isRequired isInvalid={!isPasswordValid}>
+              <InputGroup mt='10px' mb='10px'>
+                <InputLeftElement
+                  pointerEvents="none"
+                  children={<Icon as={BsShieldLock} w='1.2rem' h='1.2rem' color='gray.400' />}
+                />
+                <Input
+                  backgroundColor='white'
+                  colorScheme='white'
+                  pr="5.8rem"
+                  type={showPw ? "text" : "password"}
+                  placeholder="Password"
+                  color='black'
+                  //borderColor='black'
+                  //borderColor={isEmailValidated && isEmailValid ? '#31FF91' : 'white'}
+                  required
+                  //ref={passwordRef}
+                  //onChange={setPasswordValidity}
+                  //_placeholder={inputPlaceholderStyles}
+                />
+                <InputRightElement width={isPasswordValidated && isPasswordValid ? '5.4rem' : '4.5rem'}>
+                  <Button
+                    h="1.75rem"
+                    size="sm"
+                    // onClick={handleShowPasswordClick}
+                    _hover={{ color: 'black' }}>
+                    {showPw ? <ViewOffIcon w={5} h={5}/> : <ViewIcon w={5} h={5}/>}
+                  </Button>
+                  {isPasswordValidated && isPasswordValid && <CheckIcon color="#31FF91"  ml='5px'/>}
+                </InputRightElement>
+              </InputGroup>
+              <FormErrorMessage>The password is missing or invalid</FormErrorMessage>
+            </FormControl>
+            <Button
+              size='sm'
+              fontSize='1.1rem'
+              w='100%'
+              h='40px'
+              rounded='md'
+              color={['white', 'white', 'white', 'white']}
+              bg='#64acff'
+              _hover={SendButtonHoverStyles}
+            >
+              SEND
+            </Button>
+          </VStack>
+        </Fade>
       </ModalBody>
 
       <ModalFooter mb='5px'>
