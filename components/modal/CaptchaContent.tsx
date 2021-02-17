@@ -180,7 +180,7 @@ export function CaptchaModalContent({ isOpen, handleClose, getAnswerData }) {
                 <AlertDescription>
                   Please check your inbox to confirm your new account in 24 hours.
                   <br />
-                  If you won't receive it or it expires, go to <Link href='/signin' as={NextLink} isExternal passHref><SignInLink >Sign in</SignInLink></Link> and request another.
+                  If you won't receive it or the link expires, open Sign in and use the 'Resend confimation' to request a new one.
                   <br />
                   <br />
                   <i>I also hope you learned something fun!</i>

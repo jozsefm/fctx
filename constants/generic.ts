@@ -1,1 +1,1 @@
-export const EMAIL_FROM = '"Full Context Dev" <info@fullcontextdevelopment.com>'
+export const EMAIL_FROM = '"Full Ctx Dev" <info@fullcontextdevelopment.com>'

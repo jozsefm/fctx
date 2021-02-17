@@ -121,7 +121,7 @@ const Header = (props) => {
   }, [])
 
   const getAnswerData = useCallback(() => {
-    return { email }
+    return { action: 'CONFIRM_RESEND', email }
   }, [email])
  
   return (
@@ -162,6 +162,7 @@ const Header = (props) => {
           <MenuItem to='/pricing'>Pricing </MenuItem>
           <MenuItem to='/contributors'>Contributors </MenuItem>
           <MenuItem to='/blog'>Blog </MenuItem>
+          <MenuItem to='/training'>Training </MenuItem>
           <MenuItem noNav>
             <Button
               size='sm'
