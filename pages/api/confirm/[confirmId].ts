@@ -42,8 +42,11 @@ export default async (req, res) => {
           {
             data: {
               status: CONFIRMED,
+              confirmId: null,
+              confirmBanned: null,
               confirmExpiryStart: null,
-              confirmId: null
+              confirmResendNumber: null,
+              confirmResendRequestDelayLevel: null
             }
           }
         )

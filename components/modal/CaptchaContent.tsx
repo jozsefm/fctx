@@ -19,11 +19,7 @@ import {
   Link,
   Spinner,
   Center,
-  Fade,
-  Alert,
-  AlertTitle,
-  AlertDescription,
-  AlertIcon,
+  Fade
 } from '@chakra-ui/react'
 import { getQuestion, sendAnswer } from '../../lib/captchaClientService'
 import { resultMap, statusMap } from '../../lib/captchaResponseHelper'
@@ -48,7 +44,7 @@ const SignInLink = styled.a`
 
 const modalCloseHoverStyles = { backgroundColor: '#CCC' }
 
-export function CaptchaModalContent({ isOpen, handleClose, getAnswerData }) {
+export function CaptchaModalContent({ isOpen, handleClose, getAnswerData, successMessage: SuccessMessage }) {
   const { questionState, answerState, updateQuestionState, updateAnswerState, updateCaptchaState, captchaError } = useContext(CaptchaContext)
 
   const answerRef: Ref<HTMLInputElement> = useRef()
@@ -162,30 +158,8 @@ export function CaptchaModalContent({ isOpen, handleClose, getAnswerData }) {
               )}
             </Fade>
           ) : answerState.result === resultMap.CORRECT ? (
-            <Fade in={true} >
-              <Alert
-                status="success"
-                variant="subtle"
-                flexDirection="column"
-                alignItems="center"
-                justifyContent="center"
-                textAlign="center"
-                height="210px"
-                mt='20px'
-              >
-                <AlertIcon boxSize="40px" mr={0} />
-                <AlertTitle mt={4} mb={1} fontSize="lg">
-                  Thank you for signing up!
-                </AlertTitle>
-                <AlertDescription>
-                  Please check your inbox to confirm your new account in 24 hours.
-                  <br />
-                  If you won't receive it or the link expires, open Sign in and use the 'Resend confimation' to request a new one.
-                  <br />
-                  <br />
-                  <i>I also hope you learned something fun!</i>
-                </AlertDescription>
-              </Alert>
+              <Fade in={true} >
+                <SuccessMessage />
             </Fade>
           ) : (
             <Center h='90px' mt='60px'>

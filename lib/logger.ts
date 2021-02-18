@@ -1,5 +1,5 @@
-export async function sendLog({ worker, message, type = 'event', error, userType, identity, action }: any) {
-  console.log(`log: ${message} - in: ${worker} API${userType ? ', user type: ' + userType : ''}${identity ? ', id: ' + identity : ''}${error ? '. Error: ' + error : ''}`)
+export async function sendLog({ worker, message, type = 'event', error, userType, identity, action, severity }: any) {
+  console.log(`log: ${message} - in: ${worker} API${action ? ', action: ' + action : ''}${userType ? ', user type: ' + userType : ''}${identity ? ', id: ' + identity : ''}${error ? '. Error: ' + error : ''}`)
   
   const log: any = {
     message,
@@ -12,15 +12,20 @@ export async function sendLog({ worker, message, type = 'event', error, userType
   }
 
   if (identity) {
-    log.id = identity
+    log.sessionId = identity
   }
   
   if (error) {
     log.error = error.message
+    log.severity = 'ERROR'
   }
 
   if (action) {
     log.message = `${log.message} - Action: ${action}`
+  }
+
+  if (severity) {
+    log.severity = severity
   }
 
   return fetch(`https://logsene-receiver.eu.sematext.com:443/${process.env.SEMATEXT_LOG}/${type}`, {

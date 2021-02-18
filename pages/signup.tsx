@@ -46,6 +46,7 @@ import { unselectable } from '../styles/util'
 import { useEmailValidation } from '../hooks/useEmailValidation'
 import { Captcha } from '../components/Captcha'
 import { CaptchaContext } from '../contexts/CaptchaProvider'
+import { CaptchaSuccess } from '../components/signup/CaptchaSuccess'
 
 const SignupButton = styled(Button)`
   width: 100px;
@@ -303,7 +304,7 @@ export default function Signup(props) {
         <SignupButton colorScheme="teal" variant="solid" onClick={onSignup} disabled={!isAgreed}>
           Signup
         </SignupButton>
-        <Captcha isOpen={isOpen} onClose={onModalClose} getAnswerData={getAnswerData} />
+        <Captcha isOpen={isOpen} onClose={onModalClose} getAnswerData={getAnswerData} successMessage={CaptchaSuccess}/>
       </Stack>
     </>
   )

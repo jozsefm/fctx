@@ -37,6 +37,7 @@ import SignupModalContent from './modal/SingupContent'
 import { ModalViews } from '../constants/singInModal'
 import ConfirmModalContent from './modal/ConfirmContent'
 import { CaptchaModalContent } from './modal/CaptchaContent'
+import { CaptchaSuccess } from './signin/CaptchaSuccess'
 
 const menuItem = (props) => {
   const { children, isLast, to = '/', icon, noNav, ...rest } = props
@@ -193,7 +194,7 @@ const Header = (props) => {
         <StyledModalContent>
           {(modalContent === ModalViews.SIGNIN_VIEW) && <SignupModalContent onNavigation={setModalContent} />}
           {(modalContent === ModalViews.CONFIRM_VIEW) && <ConfirmModalContent onNavigation={setModalContentOnNavigation} />}
-          {(modalContent === ModalViews.CAPTCHA_VIEW) && <CaptchaModalContent isOpen={isOpen} handleClose={onClose} getAnswerData={getAnswerData} />}
+          {(modalContent === ModalViews.CAPTCHA_VIEW) && <CaptchaModalContent isOpen={isOpen} handleClose={onClose} getAnswerData={getAnswerData} successMessage={CaptchaSuccess} />}
         </StyledModalContent>
       </Modal>
     </Flex>
