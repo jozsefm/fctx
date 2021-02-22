@@ -4,7 +4,7 @@ import { isEmailBurner } from 'burner-email-providers'
 import withSession from "../../../lib/session";
 import isAuthorized from '../../../lib/devAuthorizer'
 import { getLogger } from '../../../lib/logger'
-import { serverClient } from '../../../lib/faunaClient'
+import { serverClient, sessionClient } from '../../../lib/faunaClient'
 import { UNCONFIRMED } from '../../../constants/registrationStatus'
 import { sendSignUpConfirmation } from '../../../lib/sendEmail'
 import br from '../../../lib/badRequest'
@@ -12,13 +12,6 @@ import { validEmail } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
 
 const actionTypes = ['login', 'logout']
-const MIN_IN_MS = 60000
-const MAX_RESEND_REQUESTS = 3
-const resendRequestLevelLimitMap = {
-  1: 5 * MIN_IN_MS,
-  2: 60 * MIN_IN_MS,
-  3: 24 * 60 * MIN_IN_MS
-}
 
 export default withSession(async (req, res) => {
   const action = req.query?.action as string // It can be a string[] as well per official type declaration
@@ -77,7 +70,7 @@ export default withSession(async (req, res) => {
     }
   
     if (!email.length || email.length > 100) {
-      logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length} - likely a bot or attacker` })
+      logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars: ${email.slice(0, 30)} - likely a bot or attacker` })
       return res.end()
     }
   
@@ -92,7 +85,7 @@ export default withSession(async (req, res) => {
     }
   
     if (!password.length || password.length > 100) {
-      logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length} - likely a bot or attacker` })
+      logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length}. First 30 chars: ${password.slice(0, 30)} - likely a bot or attacker` })
       return res.status(400).send((br('020', 'Wrong password')))
     }
   
@@ -128,7 +121,23 @@ export default withSession(async (req, res) => {
       const user = { isLoggedIn: true, secret: loginRes.secret };
       req.session.set("user", user);
       await req.session.save();
+      logger.send({ message: `User: ${email} logged in` })
       return res.status(200).send('Logged in')
+    }
+  } else if (action === 'logout') {
+    if (!user?.secret) {
+      // Already logged out.
+      return res.status(200).end()
+    }
+    try {
+      await sessionClient(user.secret).query(q.Logout(false))
+
+      req.session.destroy();
+      logger.send({ message: `User: ${email} logged out` })
+      return res.status(200).send('Logged out')
+    } catch (error) {
+      logger.send({ message: `DB error while trying to log out the user for: ${email}`, error })
+      return res.status(500).send(`022 -- Database error while logging out`)
     }
   }
 })

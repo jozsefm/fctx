@@ -11,7 +11,7 @@ import br from '../../../lib/badRequest'
 import { validEmail } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
 
-const actionTypes = ['signup', 'resend']
+const actionTypes = ['signup', 'resend', 'reset']
 const MIN_IN_MS = 60000
 const MAX_RESEND_REQUESTS = 3
 const resendRequestLevelLimitMap = {
@@ -38,7 +38,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   }
 
   if (!actionTypes.includes(action)) {
-    logger.send({ message: `Bad request - wrong action: ${action.slice(0, 30)}` })
+    logger.send({ message: `Bad request - wrong action. First 30 characters: ${action.slice(0, 30)}` })
     return res.status(400).send(br('004', 'Wrong action'))
   }
 
@@ -77,17 +77,17 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
   
     if (!name.length || name.length > 100) {
-      logger.send({ message: `Bad request - out of bounds name length. Length: ${name.length} - likely a bot or attacker` })
+      logger.send({ message: `Bad request - out of bounds name length. Length: ${name.length}. First 30 chars: ${name.slice(0, 30)} - likely a bot or attacker` })
       return res.status(400).send((br('021', 'Wrong name')))
     }
   
     if (!email.length || email.length > 100) {
-      logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length} - likely a bot or attacker` })
+      logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars: ${email.slice(0, 30)} - likely a bot or attacker` })
       return res.status(400).send((br('019', 'Wrong email')))
     }
   
     if (!password.length || password.length > 100) {
-      logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length} - likely a bot or attacker` })
+      logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length}. First 30 chars: ${password.slice(0, 30)} - likely a bot or attacker` })
       return res.status(400).send((br('020', 'Wrong password')))
     }
   
@@ -204,7 +204,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
   
     if (!email.length || email.length > 100) {
-      logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length} - likely a bot or attacker` })
+      logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars: ${email.slice(0, 30)} - likely a bot or attacker` })
       return res.end()
     }
   
