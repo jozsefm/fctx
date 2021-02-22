@@ -1,7 +1,7 @@
 import { query as q } from 'faunadb'
 import { v4 as uuidv4 } from 'uuid'
 import { isEmailBurner } from 'burner-email-providers'
-import withSession from "../../../lib/session";
+import withSession from "../../../lib/session"
 import isAuthorized from '../../../lib/devAuthorizer'
 import { getLogger } from '../../../lib/logger'
 import { serverClient, sessionClient } from '../../../lib/faunaClient'
@@ -95,7 +95,7 @@ export default withSession(async (req, res) => {
       return res.status(400).send((br('020', 'Wrong password')))
     }
   
-    let loginRes: { secret: string }
+    let loginRes: { secret: string, instance: string }
   
     try {
       loginRes = await serverClient.query(
@@ -118,9 +118,11 @@ export default withSession(async (req, res) => {
       logger.send({ message: `No secret found while logging in the user: ${email}` })
       return res.status(400).send(`024 -- I don't understand yet`)
     } else {
-      const user = { isLoggedIn: true, secret: loginRes.secret };
-      req.session.set("user", user);
-      await req.session.save();
+      // https://docs.fauna.com/fauna/current/api/fql/functions/login?lang=javascript
+      // needed to later look up the logged in user from the DB
+      const user = { isLoggedIn: true, secret: loginRes.secret, ref: loginRes.instance }
+      req.session.set("user", user)
+      await req.session.save()
       logger.send({ message: `User: ${email} logged in` })
       return res.status(200).send('Logged in')
     }
@@ -132,7 +134,7 @@ export default withSession(async (req, res) => {
     try {
       await sessionClient(user.secret).query(q.Logout(false))
 
-      req.session.destroy();
+      req.session.destroy()
       logger.send({ message: `User: ${email} logged out` })
       return res.status(200).send('Logged out')
     } catch (error) {
