@@ -38,7 +38,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   }
 
   if (!actionTypes.includes(action)) {
-    logger.send({ message: 'Bad request - wrong action' })
+    logger.send({ message: `Bad request - wrong action: ${action.slice(0, 30)}` })
     return res.status(400).send(br('004', 'Wrong action'))
   }
 
@@ -225,9 +225,9 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     } catch (error) {
       // This error type shows that no record with this email is existing yet
       if (error && error.name === 'NotFound') {
-        logger.send({ message: `Tried to resend confirmation for an unregistered email address: ${email}` })
+        logger.send({ message: `Tried to use an unregistered email address: ${email}` })
       } else {
-        logger.send({ message: `DB error at while querying the user for: ${email}`, error })
+        logger.send({ message: `DB error while querying the user for: ${email}`, error })
       }
       return res.end()
     }

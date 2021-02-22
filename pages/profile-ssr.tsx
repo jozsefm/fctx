@@ -1,11 +1,10 @@
 import React from "react";
-import Layout from "../components/Layout";
-import withSession from "../lib/session";
+import withSession, { SSRHandlerWithSession } from "../lib/session";
 import PropTypes from "prop-types";
 
 const SsrProfile = ({ user }) => {
   return (
-    <Layout>
+    <div style={{color: 'white'}}>
       <h1>Your GitHub profile</h1>
       <h2>
         This page uses{" "}
@@ -20,19 +19,18 @@ const SsrProfile = ({ user }) => {
 
       {user?.isLoggedIn && (
         <>
-          <p style={{ fontStyle: "italic" }}>
-            Public data, from{" "}
-            <a href={githubUrl(user.login)}>{githubUrl(user.login)}</a>, reduced
-            to `login` and `avatar_url`.
-          </p>
+          <h1>
+            User:
+          </h1>
           <pre>{JSON.stringify(user, undefined, 2)}</pre>
         </>
       )}
-    </Layout>
+    </div>
   );
 };
 
-export const getServerSideProps = withSession(async function ({ req, res }) {
+export const getServerSideProps = withSession(async function (props) {
+  const { req, res } = props
   const user = req.session.get("user");
 
   if (user === undefined) {
@@ -45,7 +43,7 @@ export const getServerSideProps = withSession(async function ({ req, res }) {
   return {
     props: { user: req.session.get("user") },
   };
-});
+} as SSRHandlerWithSession);
 
 export default SsrProfile;
 
@@ -56,7 +54,6 @@ function githubUrl(login) {
 SsrProfile.propTypes = {
   user: PropTypes.shape({
     isLoggedIn: PropTypes.bool,
-    login: PropTypes.string,
-    avatarUrl: PropTypes.string,
+    login: PropTypes.string
   }),
 };

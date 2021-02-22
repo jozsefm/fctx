@@ -9,6 +9,7 @@ import { normalize } from '../../lib/normalizeAnswer'
 
 const allowedRequestTypes = ['GET', 'POST']
 const actionTypes = ['SIGNUP', 'CONFIRM_RESEND']
+// TODO signed in users should not be asked captcha questions, so it might be unnecessary ---- RETHINK
 export default withSession(async function (req: NextApiRequest & { session?: Session }, res: NextApiResponse) {
   const userId = req.session?.get('user')?.id
   const userType = userId ? 'registered' : 'anonim'
@@ -104,15 +105,20 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
             return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
           }
         } else if (action === 'CONFIRM_RESEND') { // TODO extract these two blocks to a single function
-          fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/account/resend`, {
-            body: JSON.stringify({ data, userType, identity }), method: 'POST', headers: {
-              'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY,
-              'Cookie': `userType=${userType}; identity=${identity}`
-            },
-            credentials: 'include'
-          }).catch((error) => {
+          try {
+            const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/account/resend`, {
+              body: JSON.stringify({ data, userType, identity }), method: 'POST', headers: {
+                'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY,
+                'Cookie': `userType=${userType}; identity=${identity}`
+              },
+              credentials: 'include'
+            })
+            const message = await result.text()
+            return res.status(result.status).json({ result: 'CORRECT', message })
+          } catch (error) {
             logger.send({ message: `Error calling the Signup API.`, error })
-          })
+            return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
+          }
           return res.status(200).json({ result: 'CORRECT' })
         } else {
           logger.send({ message: `Correct answer was sent with an unknown action` })

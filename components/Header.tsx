@@ -33,7 +33,7 @@ import { BsPeopleCircle } from 'react-icons/bs'
 import styled from '@emotion/styled'
 import Logo from './Logo'
 import { unselectable } from '../styles/util'
-import SignupModalContent from './modal/SingupContent'
+import SigninModalContent from './modal/SingupContent'
 import { ModalViews } from '../constants/singInModal'
 import ConfirmModalContent from './modal/ConfirmContent'
 import { CaptchaModalContent } from './modal/CaptchaContent'
@@ -192,7 +192,7 @@ const Header = (props) => {
       <Modal isOpen={isOpen} onClose={onClose} isCentered size={modalContent === ModalViews.CAPTCHA_VIEW ? 'xl' : 'sm'} >
         <ModalOverlay />
         <StyledModalContent>
-          {(modalContent === ModalViews.SIGNIN_VIEW) && <SignupModalContent onNavigation={setModalContent} />}
+          {(modalContent === ModalViews.SIGNIN_VIEW) && <SigninModalContent onNavigation={setModalContent} />}
           {(modalContent === ModalViews.CONFIRM_VIEW) && <ConfirmModalContent onNavigation={setModalContentOnNavigation} />}
           {(modalContent === ModalViews.CAPTCHA_VIEW) && <CaptchaModalContent isOpen={isOpen} handleClose={onClose} getAnswerData={getAnswerData} successMessage={CaptchaSuccess} />}
         </StyledModalContent>

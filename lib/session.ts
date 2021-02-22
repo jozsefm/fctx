@@ -1,7 +1,12 @@
 // this file is a wrapper with defaults to be used in both API routes and `getServerSideProps` functions
-import { withIronSession } from "next-iron-session";
+import { withIronSession, Session } from "next-iron-session";
+import { NextApiRequest, NextApiResponse } from 'next'
 
-export default function withSession(handler) {
+type WithSession<T> = T & {session?: Session}
+type HandlerWithSession = (req: WithSession<NextApiRequest>, res: WithSession<NextApiResponse>) => Promise<void>
+type SSRHandlerParam = { req: WithSession<NextApiRequest>, res: WithSession<NextApiResponse> }
+export type SSRHandlerWithSession = (props: SSRHandlerParam) => Promise<{props: any}>
+export default function withSession(handler: HandlerWithSession | SSRHandlerWithSession) : HandlerWithSession | SSRHandlerWithSession {
   return withIronSession(handler, {
     password: process.env.IRON_COOKIE_PASSWORD,
     cookieName: "metal-session",

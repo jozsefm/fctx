@@ -35,7 +35,8 @@ export const errorMap = {
   '017': CLIENT_ERROR,
   '018': CLIENT_ERROR,
   '019': CLIENT_ERROR,
-  '020': CLIENT_ERROR
+  '020': CLIENT_ERROR,
+  '021': CLIENT_ERROR
 }
 
 

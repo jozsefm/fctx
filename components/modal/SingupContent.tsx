@@ -23,8 +23,9 @@ import {
 import Image from 'next/image'
 import { BsAt, BsShieldLock } from 'react-icons/bs'
 import { CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
-import { useCallback, useState } from 'react'
+import { Ref, useCallback, useRef, useState } from 'react'
 import { ModalViews } from '../../constants/singInModal'
+import { login } from '../../lib/sessionClientService'
 
 const SendButtonHoverStyles = {
   bg: [
@@ -50,15 +51,24 @@ const BottomButtonsActiveStyles = {
   bottom: '-1px'
 }
 
-const SignupModalContent = ({onNavigation}) => {
+const SigninModalContent = ({onNavigation}) => {
   const [showPw, setShowPw] = useState(false)
   const [isEmailValid, setIsEmailValid] = useState(true)
   const [isEmailValidated, setIsEmailValidated] = useState(false)
   const [isPasswordValid, setIsPasswordValid] = useState(true)
   const [isPasswordValidated, setIsPasswordValidated] = useState(false)
+  const emailRef: Ref<HTMLInputElement> = useRef()
+  const passwordRef: Ref<HTMLInputElement> = useRef()
+
   const onConfirmationNavigation = useCallback(() => {
     onNavigation(ModalViews.CONFIRM_VIEW)
   }, [onNavigation])
+  
+  const onSend = useCallback(async () => {
+    const email = emailRef.current.value
+    const password = passwordRef.current.value
+    const result = await login({email, password})
+  }, [emailRef, passwordRef])
   
   return (
     <>
@@ -92,7 +102,7 @@ const SignupModalContent = ({onNavigation}) => {
                   color='black'
                   //borderColor='black'
                   required
-                  // ref={emailRef}
+                  ref={emailRef}
                   // onBlur={setEmailValidity}
                   // _placeholder={inputPlaceholderStyles}
                 />
@@ -115,7 +125,7 @@ const SignupModalContent = ({onNavigation}) => {
                   //borderColor='black'
                   //borderColor={isEmailValidated && isEmailValid ? '#31FF91' : 'white'}
                   required
-                  //ref={passwordRef}
+                  ref={passwordRef}
                   //onChange={setPasswordValidity}
                   //_placeholder={inputPlaceholderStyles}
                 />
@@ -141,6 +151,7 @@ const SignupModalContent = ({onNavigation}) => {
               color={['white', 'white', 'white', 'white']}
               bg='#64acff'
               _hover={SendButtonHoverStyles}
+              onClick={onSend}
             >
               SEND
             </Button>
@@ -173,4 +184,4 @@ const SignupModalContent = ({onNavigation}) => {
   )
 }
 
-export default SignupModalContent
+export default SigninModalContent
