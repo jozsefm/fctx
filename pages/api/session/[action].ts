@@ -12,6 +12,7 @@ import { validEmail } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
 
 const actionTypes = ['login', 'logout']
+const allowedMethods = ['POST', 'GET']
 
 export default withSession(async (req, res) => {
   const action = req.query?.action as string // It can be a string[] as well per official type declaration
@@ -21,7 +22,7 @@ export default withSession(async (req, res) => {
   const logger = getLogger({ worker: 'SESSION', userType, identity, action })
   let email, password, user: any = {}
 
-  if (req.method !== 'POST') {
+  if (!allowedMethods.includes(req.method)) {
     logger.send({message: `Wrong method access attempt: ${req.method}` })
     return res.end()
   }
