@@ -1,5 +1,5 @@
 
-import { createContext, useCallback, useState } from 'react'
+import { createContext, useCallback, useState, useEffect } from 'react'
 
 export const loggedIn = { loggedIn: true }
 export const loggedOut = { loggedIn: false }
@@ -22,11 +22,17 @@ export const UserProvider = ({ children }) => {
       error: false,
       name: userName
     })
+    // TODO store in local storage as well
   }, [user])
 
   const loggedOut = useCallback(() => {
     setUser(init)
+    // TODO update the local storage as well
   }, [user])
+
+  useEffect(() => {
+    // TODO store it in localStorage and check there on page load.
+  }, [])
 
   return (
     <UserContext.Provider value={{ user, loggedIn, loggedOut }}>

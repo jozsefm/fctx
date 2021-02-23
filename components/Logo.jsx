@@ -11,7 +11,7 @@ export default function Logo(props) {
       {...props}
     >
       <Box w='30px' mr='10px' pos='relative' bottom='-1px'>
-        <Image src='/icon.svg' width={30} height={30} alt='The logo of full context development. A frame that represents the context sorrounding development.'/>
+        <Image priority src='/icon.svg' width={30} height={30} alt='The logo of full context development. A frame that represents the context sorrounding development.'/>
       </Box>
       <Text
       fontSize="20px"

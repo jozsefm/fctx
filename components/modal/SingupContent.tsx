@@ -86,13 +86,14 @@ const SigninModalContent = ({ onNavigation, onModalClose }) => {
             alt='The logo of full context development. A frame that represents the context sorrounding development.'
             width={32}
             height={32}
+            priority
           />
           <Text fontFamily='Inter' letterSpacing='-.015em'>Full Context Development</Text>
         </HStack>
       </ModalHeader>
 
       <ModalBody mt='-15px'>
-        <Fade in={true} >
+        
           <VStack justify='center'  mb='-5px'>
             <Heading as='h3' size='sm' >SIGN IN</Heading>
             <FormControl id="email" isRequired isInvalid={!isEmailValid}>
@@ -163,7 +164,7 @@ const SigninModalContent = ({ onNavigation, onModalClose }) => {
               SEND
             </Button>
           </VStack>
-        </Fade>
+        
       </ModalBody>
 
       <ModalFooter mb='5px'>

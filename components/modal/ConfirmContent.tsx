@@ -81,13 +81,14 @@ const ConfirmModalContent = ({onNavigation}) => {
             alt='The logo of full context development. A frame that represents the context sorrounding development.'
             width={32}
             height={32}
+            priority
           />
           <Text fontFamily='Inter' letterSpacing='-.015em'>Full Context Development</Text>
         </HStack>
       </ModalHeader>
 
       <ModalBody mt='-15px'>
-        <Fade in={true} >
+        
           <VStack justify='center'  mb='-5px'>
             <Heading as='h3' size='sm' mb='10px'>CONFIRM ADDRESS</Heading>
             <Text fontSize='.81rem' textAlign='center' mb='10px'>If you didn't receive a confirmation email after registration or the link has expired you can request a new one here.</Text>
@@ -124,7 +125,7 @@ const ConfirmModalContent = ({onNavigation}) => {
               SEND
             </Button>
           </VStack>
-        </Fade>
+        
       </ModalBody>
 
       <ModalFooter mb='5px'>
