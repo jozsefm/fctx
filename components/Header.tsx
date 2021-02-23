@@ -1,4 +1,4 @@
-import { useState, useCallback, SetStateAction, Dispatch, useEffect } from 'react'
+import { useState, useCallback, SetStateAction, Dispatch, useEffect, useContext } from 'react'
 import NextLink from 'next/link'
 import Image from 'next/image'
 import {
@@ -27,9 +27,16 @@ import {
   FormErrorMessage,
   InputRightElement,
   InputLeftElement,
+  Menu,
+  MenuButton,
+  MenuItem,
+  MenuGroup,
+  MenuDivider,
+  MenuList,
 } from '@chakra-ui/react'
 import { CheckIcon, CloseIcon, EmailIcon, HamburgerIcon } from '@chakra-ui/icons'
 import { BsPeopleCircle } from 'react-icons/bs'
+import { IoLogOutOutline } from 'react-icons/io5'
 import styled from '@emotion/styled'
 import Logo from './Logo'
 import { unselectable } from '../styles/util'
@@ -38,6 +45,9 @@ import { ModalViews } from '../constants/singInModal'
 import ConfirmModalContent from './modal/ConfirmContent'
 import { CaptchaModalContent } from './modal/CaptchaContent'
 import { CaptchaSuccess } from './signin/CaptchaSuccess'
+import { UserContext } from '../contexts/UserProvider'
+import { logout } from '../lib/sessionClientService'
+import { statusMap } from '../lib/sessionResponseHelper'
 
 const menuItem = (props) => {
   const { children, isLast, to = '/', icon, noNav, ...rest } = props
@@ -52,7 +62,7 @@ const menuItem = (props) => {
   )
 }
 
-const MenuItem = styled(menuItem)`
+const HeaderMenuItem = styled(menuItem)`
   a:focus {
     outline: none;
   }
@@ -98,12 +108,88 @@ const CreateAccountButtonHoverStyles = {
 
 type ModalViewValues = keyof typeof ModalViews
 
+const MenuWithoutSession = ({onOpen}) => (
+  <>
+    <HeaderMenuItem to='/'>Home</HeaderMenuItem>
+    <HeaderMenuItem to='/features'>Features </HeaderMenuItem>
+    <HeaderMenuItem to='/pricing'>Pricing </HeaderMenuItem>
+    <HeaderMenuItem to='/contributors'>Contributors </HeaderMenuItem>
+    <HeaderMenuItem to='/blog'>Blog </HeaderMenuItem>
+    <HeaderMenuItem noNav>
+      <Button
+        size='sm'
+        variant='outline'
+          rounded='md'
+          color={['white', 'white', 'white', 'white']}
+          onClick={onOpen}
+          _hover={SignInButtonHoverStyles}
+        >
+        Sign In <Icon as={BsPeopleCircle} w='1.2rem' h='1.2rem' ml='5px' />
+      </Button>
+    </HeaderMenuItem>
+    <HeaderMenuItem to='/signup' isLast>
+      <Button
+        size='sm'
+        rounded='md'
+        color={['white', 'white', 'white', 'white']}
+        bg='#64acff'
+        _hover={CreateAccountButtonHoverStyles}
+      >
+        Create Account
+      </Button>
+    </HeaderMenuItem>
+  </>
+)
+
+const MenuWithSession = ({onLogout, userName}) => (
+  <>
+    <HeaderMenuItem to='/read'>Read </HeaderMenuItem>
+    <HeaderMenuItem to='/map'>Map </HeaderMenuItem>
+    <HeaderMenuItem to='/contributors'>Contributors </HeaderMenuItem>
+    <HeaderMenuItem to='/blog'>Blog </HeaderMenuItem>
+    <HeaderMenuItem to='/blog'>Forum </HeaderMenuItem>
+    <HeaderMenuItem noNav>
+      <Menu placement='bottom-start'>
+        <MenuButton
+          as={Button}
+          size='sm'
+          variant='outline'
+          rounded='md'
+          color={['white', 'white', 'white', 'white']}
+          _hover={SignInButtonHoverStyles}
+          _active={SignInButtonHoverStyles}>
+           <Icon as={BsPeopleCircle} w='1.2rem' h='1.2rem' mr='5px' /> {userName}
+        </MenuButton>
+        <MenuList color='black'>
+          <MenuGroup title="Profile">
+            <MenuItem>My Account</MenuItem>
+            <MenuItem onClick={onLogout} >Sign out <Icon as={IoLogOutOutline} w='1.2rem' h='1.2rem' ml='5px' /></MenuItem>
+          </MenuGroup>
+          <MenuDivider />
+          <MenuGroup title="Help">
+            <MenuItem>Support</MenuItem>
+            <MenuItem>FAQ</MenuItem>
+          </MenuGroup>
+        </MenuList>
+      </Menu>
+    </HeaderMenuItem>
+  </>
+)
+
 const Header = (props) => {
+  const { user, loggedOut } = useContext(UserContext)
   const [show, setShow] = useState(false)
   const [email, setEmail] = useState('')
   const [modalContent, setModalContent] : [ModalViewValues, Dispatch<SetStateAction<ModalViewValues>>] = useState(ModalViews.SIGNIN_VIEW as ModalViewValues)
   const toggleMenu = useCallback(() => setShow(!show), [show])
   const { isOpen, onOpen, onClose } = useDisclosure()
+
+  const onLogout = useCallback(async () => {
+    const result = await logout()
+    if (result.status === statusMap.LOGGEDOUT) {
+      loggedOut()
+    }
+  }, [])
 
   const onModalClose = useCallback(() => {
     setModalContent(ModalViews.SIGNIN_VIEW)
@@ -158,41 +244,13 @@ const Header = (props) => {
           direction={['column', 'row', 'row', 'row']}
           pt={[4, 4, 0, 0]}
         >
-          <MenuItem to='/'>Home</MenuItem>
-          <MenuItem to='/features'>Features </MenuItem>
-          <MenuItem to='/pricing'>Pricing </MenuItem>
-          <MenuItem to='/contributors'>Contributors </MenuItem>
-          <MenuItem to='/blog'>Blog </MenuItem>
-          <MenuItem to='/training'>Training </MenuItem>
-          <MenuItem noNav>
-            <Button
-              size='sm'
-              variant='outline'
-                rounded='md'
-                color={['white', 'white', 'white', 'white']}
-                onClick={onOpen}
-                _hover={SignInButtonHoverStyles}
-              >
-              Sign In <Icon as={BsPeopleCircle} w='1.2rem' h='1.2rem' ml='5px'  />
-            </Button>
-          </MenuItem>
-          <MenuItem to='/signup' isLast>
-            <Button
-              size='sm'
-              rounded='md'
-              color={['white', 'white', 'white', 'white']}
-              bg='#64acff'
-              _hover={CreateAccountButtonHoverStyles}
-            >
-              Create Account
-            </Button>
-          </MenuItem>
+          {!user.loggedIn ? (<MenuWithoutSession onOpen={onOpen} />) : (<MenuWithSession onLogout={onLogout} userName={user.name}/>) }
         </MenuFlexContainer>
       </Box>
       <Modal isOpen={isOpen} onClose={onClose} isCentered size={modalContent === ModalViews.CAPTCHA_VIEW ? 'xl' : 'sm'} >
         <ModalOverlay />
         <StyledModalContent>
-          {(modalContent === ModalViews.SIGNIN_VIEW) && <SigninModalContent onNavigation={setModalContent} />}
+          {(modalContent === ModalViews.SIGNIN_VIEW) && <SigninModalContent onNavigation={setModalContent} onModalClose={onModalClose} />}
           {(modalContent === ModalViews.CONFIRM_VIEW) && <ConfirmModalContent onNavigation={setModalContentOnNavigation} />}
           {(modalContent === ModalViews.CAPTCHA_VIEW) && <CaptchaModalContent isOpen={isOpen} handleClose={onClose} getAnswerData={getAnswerData} successMessage={CaptchaSuccess} />}
         </StyledModalContent>

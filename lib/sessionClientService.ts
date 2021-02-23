@@ -1,4 +1,4 @@
-import { mapAnswer, statusMap, SERVER_ERROR } from './captchaResponseHelper'
+import { mapSessionResponse, statusMap, SERVER_ERROR } from './sessionResponseHelper'
 
 type LoginParams = { email: string, password: string }
 export const login = async ({ email, password } : LoginParams ) => {
@@ -8,13 +8,14 @@ export const login = async ({ email, password } : LoginParams ) => {
     }), method: 'POST', headers: {
       'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
     }})
-    const text = await result.text()
+    const response = await result.json()
     const serverAnswer = {
       status: result.status,
-      text
+      message: response.message,
+      userName: response.name
     }
-    console.log(serverAnswer)
-    return serverAnswer
+
+    return mapSessionResponse(serverAnswer)
   } catch (error) {
     console.error(error)
     return {
@@ -31,13 +32,13 @@ export const logout = async () => {
         'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
       }
     })
-    const text = await result.text()
+    const message = await result.text()
     const serverAnswer = {
       status: result.status,
-      text
+      message
     }
-    console.log(serverAnswer)
-    return serverAnswer
+
+    return mapSessionResponse(serverAnswer)
   } catch (error) {
     console.error(error)
     return {

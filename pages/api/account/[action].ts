@@ -28,27 +28,27 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   const logger = getLogger({ worker: 'ACCOUNT', userType, identity, action })
 
   if (req.method !== 'POST') {
-    logger.send({message: `Wrong method access attempt: ${req.method}` })
+    logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
     return res.end()
   }
 
   if (!action) {
-    logger.send({message: `Access attempt without action` })
+    logger.send({message: `Access attempt without action`, severity: 'WARNING' })
     return res.end()
   }
 
   if (!actionTypes.includes(action)) {
-    logger.send({ message: `Bad request - wrong action. First 30 characters: ${action.slice(0, 30)}` })
+    logger.send({ message: `Bad request - wrong action. First 30 characters: ${action.slice(0, 30)}`, severity: 'WARNING' })
     return res.status(400).send(br('004', 'Wrong action'))
   }
 
   if (!isAuthorized(req)) {
-    logger.send({ message: `Unauthorized access attempt` })
+    logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
     return res.end()
   }
 
   if (!identity || !userType) {
-    logger.send({ message: `Access attempt without identity` })
+    logger.send({ message: `Access attempt without identity`, severity: 'WARNING' })
     return res.end()
   }
 
@@ -57,12 +57,12 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   try {
     data = JSON.parse(req.body).data
   } catch (error) {
-    logger.send({ message: 'Bad request - malformed action data', error })
+    logger.send({ message: 'Bad request - malformed action data', error, severity: 'WARNING' })
     return res.status(400).send(br('018', 'Malformed action data'))
   }
 
   if (!data) {
-    logger.send({message: `Bad request - missing the data parameter` })
+    logger.send({message: `Bad request - missing the data parameter`, severity: 'WARNING' })
     return res.status(400).send(br('003', 'Missing parameters'))
   }
 
@@ -72,38 +72,38 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
   if (action === 'signup') {
     if (!name || !email || !password) {
-      logger.send({ message: `Bad request - missing name: ${!name} and/or address: ${!email} and/or password: ${!password}` })
+      logger.send({ message: `Bad request - missing name: ${!name} and/or address: ${!email} and/or password: ${!password}`, severity: 'WARNING' })
       return res.status(400).send((br('003', 'Missing signup data')))
     }
   
     if (!name.length || name.length > 100) {
-      logger.send({ message: `Bad request - out of bounds name length. Length: ${name.length}. First 30 chars: ${name.slice(0, 30)} - likely a bot or attacker` })
+      logger.send({ message: `Bad request - out of bounds name length. Length: ${name.length}. First 30 chars: ${name.slice(0, 30)} - likely a bot or attacker`, severity: 'WARNING' })
       return res.status(400).send((br('021', 'Wrong name')))
     }
   
     if (!email.length || email.length > 100) {
-      logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars: ${email.slice(0, 30)} - likely a bot or attacker` })
+      logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars: ${email.slice(0, 30)} - likely a bot or attacker`, severity: 'WARNING' })
       return res.status(400).send((br('019', 'Wrong email')))
     }
   
     if (!password.length || password.length > 100) {
-      logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length}. First 30 chars: ${password.slice(0, 30)} - likely a bot or attacker` })
+      logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length} - likely a bot or attacker`, severity: 'WARNING' })
       return res.status(400).send((br('020', 'Wrong password')))
     }
   
     if (!validEmail(email)) {
-      logger.send({ message: `Invalid email address was use to sign up: ${email} - likely a bot or attacker` })
+      logger.send({ message: `Invalid email address was use to sign up: ${email} - likely a bot or attacker`, severity: 'WARNING' })
       return res.status(403).send('015 -- Stop right there criminal scum!')
     }
   
     if (isEmailBurner(email)) {
-      logger.send({ message: `One time email address was used to sign up: ${email}` })
+      logger.send({ message: `One time email address was used to sign up: ${email}`, severity: 'WARNING' })
       return res.status(400).send('016 -- Burner email address detected')
     }
   
     const passwordTestResult = validPassword(password)
     if (passwordTestResult?.errors?.length) {
-      logger.send({ message: `Invalid password was use to sign up: ${password} - likely a bot or attacker` })
+      logger.send({ message: `Invalid password was use to sign up - likely a bot or attacker`, severity: 'WARNING' })
       return res.status(403).send('015 -- Stop right there criminal scum!')
     }
     
@@ -199,22 +199,22 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     // for security reasons and they don't need to know either.
     // They will either receive a confirmation email or need to request a new one after a while.
     if (!email) {
-      logger.send({ message: `Bad request - missing address: ${!email}` })
+      logger.send({ message: `Bad request - missing address: ${!email}`, severity: 'WARNING' })
       return res.end()
     }
   
     if (!email.length || email.length > 100) {
-      logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars: ${email.slice(0, 30)} - likely a bot or attacker` })
+      logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars: ${email.slice(0, 30)} - likely a bot or attacker`, severity: 'WARNING' })
       return res.end()
     }
   
     if (!validEmail(email)) {
-      logger.send({ message: `Invalid email address was used: ${email} - likely a bot or attacker` })
+      logger.send({ message: `Invalid email address was used: ${email} - likely a bot or attacker`, severity: 'WARNING' })
       return res.end()
     }
   
     if (isEmailBurner(email)) {
-      logger.send({ message: `One time email address was used: ${email}` })
+      logger.send({ message: `One time email address was used: ${email}`, severity: 'WARNING' })
       return res.end()
     }
 

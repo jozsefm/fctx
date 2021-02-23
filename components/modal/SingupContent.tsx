@@ -23,9 +23,11 @@ import {
 import Image from 'next/image'
 import { BsAt, BsShieldLock } from 'react-icons/bs'
 import { CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
-import { Ref, useCallback, useRef, useState } from 'react'
+import { Ref, useCallback, useRef, useState, useContext } from 'react'
 import { ModalViews } from '../../constants/singInModal'
 import { login } from '../../lib/sessionClientService'
+import { UserContext } from '../../contexts/UserProvider'
+import { statusMap } from '../../lib/sessionResponseHelper'
 
 const SendButtonHoverStyles = {
   bg: [
@@ -51,7 +53,8 @@ const BottomButtonsActiveStyles = {
   bottom: '-1px'
 }
 
-const SigninModalContent = ({onNavigation}) => {
+const SigninModalContent = ({ onNavigation, onModalClose }) => {
+  const { user, loggedIn, loggedOut } = useContext(UserContext)
   const [showPw, setShowPw] = useState(false)
   const [isEmailValid, setIsEmailValid] = useState(true)
   const [isEmailValidated, setIsEmailValidated] = useState(false)
@@ -67,8 +70,12 @@ const SigninModalContent = ({onNavigation}) => {
   const onSend = useCallback(async () => {
     const email = emailRef.current.value
     const password = passwordRef.current.value
-    const result = await login({email, password})
-  }, [emailRef, passwordRef])
+    const result = await login({ email, password })
+    if (result.status === statusMap.LOGGEDIN) {
+      loggedIn(result.userName)
+      onModalClose()
+    }
+  }, [emailRef, passwordRef, onModalClose])
   
   return (
     <>

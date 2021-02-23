@@ -9,17 +9,17 @@ export default async (req, res) => {
   const logger = getLogger({ worker: 'CONFIRM' })
 
   if (!confirmId || !token) {
-    logger.send({ message: `Confirm attempt without confirmId: ${!confirmId} and/or token: ${!token}`})
+    logger.send({ message: `Confirm attempt without confirmId: ${!confirmId} and/or token: ${!token}`, severity: 'WARNING'})
     return res.end()
   }
 
   if (!confirmId.length || confirmId.length > 36) {
-    logger.send({ message: `Confirm attempt with invalid confirmId. First 30 characters: ${confirmId.slice(0, 30)}`})
+    logger.send({ message: `Confirm attempt with invalid confirmId. First 30 characters: ${confirmId.slice(0, 30)}`, severity: 'WARNING'})
     return res.end()
   }
 
   if (token !== process.env.EMAIL_TOKEN) {
-    logger.send({ message: `Confirm attempt with wrong token`})
+    logger.send({ message: `Confirm attempt with wrong token`, severity: 'WARNING'})
     return res.end()
   }
 

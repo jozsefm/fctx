@@ -1,0 +1,39 @@
+export const INVALID = 'INVALID'
+export const statusMap = {
+  'ERROR': 'ERROR',
+  'LOGGEDIN': 'LOGGEDIN',
+  'LOGGEDOUT': 'LOGGEDOUT'
+}
+
+export const CLIENT_ERROR = `The email address or password is wrong. Please try again!`
+export const SERVER_ERROR = `An unexpected issue happened on the backend system! Please contact support if the problem persist.`
+export const errorMap = {
+  '022': SERVER_ERROR,
+  '023': CLIENT_ERROR,
+  '024': SERVER_ERROR,
+}
+
+function mapSessionMessage (serverMessage) {
+  const clientMessage = statusMap[serverMessage]
+  return clientMessage || INVALID
+}
+
+export function mapSessionResponse({ status, message, userName }: { status: number; message: string; userName?: string}) {
+  if (status !== 200) {
+    const errorCode = message.split(' -- ')[0]
+    const errorMessage = errorMap[errorCode]
+    if (!errorMessage) {
+      console.error(`Unknown error received from the backend, OMG! - ${message}`)
+    }
+    return {
+      status: statusMap.ERROR,
+      message: errorMessage || CLIENT_ERROR
+    }
+  } else {
+    return {
+      status: mapSessionMessage(message),
+      message: null,
+      userName,
+    }
+  }
+}

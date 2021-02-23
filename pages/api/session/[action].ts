@@ -11,7 +11,7 @@ import br from '../../../lib/badRequest'
 import { validEmail } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
 
-const actionTypes = ['login', 'logout']
+const actionTypes = ['login', 'logout', 'details']
 const allowedMethods = ['POST', 'GET']
 
 export default withSession(async (req, res) => {
@@ -23,91 +23,95 @@ export default withSession(async (req, res) => {
   let email, password, user: any = {}
 
   if (!allowedMethods.includes(req.method)) {
-    logger.send({message: `Wrong method access attempt: ${req.method}` })
+    logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
     return res.end()
   }
 
   if (!action) {
-    logger.send({message: `Access attempt without action` })
+    logger.send({message: `Access attempt without action`, severity: 'WARNING' })
     return res.end()
   }
 
   if (!actionTypes.includes(action)) {
-    logger.send({ message: `Bad request - wrong action: ${action.slice(0, 30)}` })
+    logger.send({ message: `Bad request - wrong action: ${action.slice(0, 30)}`, severity: 'WARNING' })
     return res.status(400).send(br('004', 'Wrong action'))
   }
 
   if (!isAuthorized(req)) {
-    logger.send({ message: `Unauthorized access attempt` })
+    logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
     return res.end()
   }
 
   if (!identity || !userType) {
-    logger.send({ message: `Access attempt without identity` })
+    logger.send({ message: `Access attempt without identity`, severity: 'WARNING' })
     return res.end()
   }
 
-  let data: any
-
-  try {
-    data = JSON.parse(req.body)
-  } catch (error) {
-    logger.send({ message: 'Bad request - malformed session data', error })
-    return res.status(400).send(br('018', 'Malformed session data'))
-  }
-
-  if (!data) {
-    logger.send({message: `Bad request - missing the data parameter` })
-    return res.status(400).send(br('003', 'Missing parameters'))
-  }
-
-  email = data.email
-  password = data.password
-
   if (action === 'login') {
+    let data: any
+
+    try {
+      data = JSON.parse(req.body)
+    } catch (error) {
+      logger.send({ message: 'Bad request - malformed session data', error, severity: 'WARNING' })
+      return res.status(400).send(br('018', 'Malformed session data'))
+    }
+
+    if (!data) {
+      logger.send({message: `Bad request - missing the data parameter`, severity: 'WARNING' })
+      return res.status(400).send(br('003', 'Missing parameters'))
+    }
+
+    email = data.email
+    password = data.password
+    
     if (!email) {
-      logger.send({ message: `Bad request - missing address: ${!email}` })
+      logger.send({ message: `Bad request - missing address: ${!email}`, severity: 'WARNING' })
       return res.end()
     }
   
     if (!email.length || email.length > 100) {
-      logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars: ${email.slice(0, 30)} - likely a bot or attacker` })
+      logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars: ${email.slice(0, 30)} - likely a bot or attacker`, severity: 'WARNING' })
       return res.end()
     }
   
     if (!validEmail(email)) {
-      logger.send({ message: `Invalid email address was used: ${email} - likely a bot or attacker` })
+      logger.send({ message: `Invalid email address was used: ${email} - likely a bot or attacker`, severity: 'WARNING' })
       return res.end()
     }
   
     if (isEmailBurner(email)) {
-      logger.send({ message: `One time email address was used: ${email}` })
+      logger.send({ message: `One time email address was used: ${email}`, severity: 'WARNING' })
       return res.end()
     }
   
     if (!password.length || password.length > 100) {
-      logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length}. First 30 chars: ${password.slice(0, 30)} - likely a bot or attacker` })
+      logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length}. - likely a bot or attacker`, severity: 'WARNING' })
       return res.status(400).send((br('020', 'Wrong password')))
     }
   
     const passwordTestResult = validPassword(password)
     if (passwordTestResult?.errors?.length) {
-      logger.send({ message: `Invalid password was used: ${password} - hopefully a typo` })
+      logger.send({ message: `Invalid password was used, hopefully a typo`, severity: 'WARNING' })
       return res.status(400).send((br('020', 'Wrong password')))
     }
   
     let loginRes: { secret: string, instance: string }
   
     try {
+      user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), email)))
       loginRes = await serverClient.query(
-        q.Login(q.Match(q.Index('user_by_email'), email), {
+        q.Login(user.ref, {
           password,
         })
       )
     } catch (error) {
-      // This error type shows that no record with this email is existing yet
-      if (error && error.name === 'NotFound') {
+      if (error.name === 'NotFound') {
+        // This error type shows that no record with this email is existing yet
         logger.send({ message: `Tried to use an unregistered email address: ${email}` })
+        return res.status(400).send(`023 -- Failed to log in`)
+      } else if (error.name === 'BadRequest' && error.message === 'authentication failed') {
+        logger.send({ message: `Attempt to log in to account: ${email} with a wrong password` })
         return res.status(400).send(`023 -- Failed to log in`)
       } else {
         logger.send({ message: `DB error while trying to log in the user for: ${email}`, error })
@@ -116,31 +120,38 @@ export default withSession(async (req, res) => {
     }
   
     if (!loginRes.secret) {
-      logger.send({ message: `No secret found while logging in the user: ${email}` })
+      logger.send({ message: `No secret returned from Fauna while logging in the user: ${email}` })
       return res.status(400).send(`024 -- I don't understand yet`)
     } else {
       // https://docs.fauna.com/fauna/current/api/fql/functions/login?lang=javascript
-      // needed to later look up the logged in user from the DB
-      const user = { isLoggedIn: true, secret: loginRes.secret, ref: loginRes.instance }
-      req.session.set("user", user)
+      // needed to later authorize and look up the logged in user from the DB
+      const sessionUser = { secret: loginRes.secret, ref: loginRes.instance }
+      req.session.set("user", sessionUser)
       await req.session.save()
-      logger.send({ message: `User: ${email} logged in` })
-      return res.status(200).send('Logged in')
+      logger.send({ message: `Logged in user: ${email}` })
+      return res.status(200).json({ message: 'LOGGEDIN', name: user?.data?.name})
     }
   } else if (action === 'logout') {
+    user = req.session?.get('user')
     if (!user?.secret) {
-      // Already logged out.
+      logger.send({ message: `Attempt to log out while already logged out from user: ${user?.ref['@ref']?.id}`, severity: 'WARNING' })
       return res.status(200).end()
     }
     try {
       await sessionClient(user.secret).query(q.Logout(false))
-
       req.session.destroy()
-      logger.send({ message: `User: ${email} logged out` })
-      return res.status(200).send('Logged out')
+      logger.send({ message: `Logged out user with id: ${user?.ref['@ref']?.id}` })
+      return res.status(200).send('LOGGEDOUT')
     } catch (error) {
       logger.send({ message: `DB error while trying to log out the user for: ${email}`, error })
       return res.status(500).send(`022 -- Database error while logging out`)
     }
+  } else if (action === 'details') {
+    user = req.session?.get('user')
+    if (!user) {
+      logger.send({ message: `Tried to get userDetails without a logged in session`, severity: 'WARNING' })
+      return res.status(400).end()
+    }
+    // TODO
   }
 })
