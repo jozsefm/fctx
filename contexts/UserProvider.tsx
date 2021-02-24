@@ -1,11 +1,8 @@
-
 import { createContext, useCallback, useState, useEffect } from 'react'
-
-export const loggedIn = { loggedIn: true }
-export const loggedOut = { loggedIn: false }
+const DAY_IN_MS = 86400000
 
 const init = {
-  ...loggedOut,
+  loggedIn: false,
   inProgress: false,
   error: false,
   name: ''
@@ -15,23 +12,61 @@ export const UserContext = createContext(init as any)
 export const UserProvider = ({ children }) => {
   const [user, setUser] = useState(init)
 
-  const loggedIn = useCallback((userName) => {
+  const loggedIn = useCallback((userName, skipStorage) => {
     setUser({
       loggedIn: true,
       inProgress: false,
       error: false,
       name: userName
     })
-    // TODO store in local storage as well
-  }, [user])
 
-  const loggedOut = useCallback(() => {
-    setUser(init)
-    // TODO update the local storage as well
-  }, [user])
+    if (!skipStorage && typeof window !== 'undefined') {
+      window.localStorage.setItem('loggedin', 'true')
+      window.localStorage.setItem('loggedinStart', `${Date.now()}`)
+      window.localStorage.setItem('loggedinUser', `${userName}`)
+    }
+  }, [])
+
+  const loggedOut = useCallback((skipStorage) => {
+    setUser({...init})
+
+    if (!skipStorage && typeof window !== 'undefined') {
+      window.localStorage.setItem('loggedin', 'false')
+      window.localStorage.removeItem('loggedinStart')
+      window.localStorage.removeItem('loggedinUser')
+    }
+  }, [])
 
   useEffect(() => {
-    // TODO store it in localStorage and check there on page load.
+    if (typeof window !== 'undefined') {
+      const loggedin = window.localStorage.getItem('loggedin') === 'true'
+      const loggedinUser = window.localStorage.getItem('loggedinUser')
+      const loggedinStart = parseInt(window.localStorage.getItem('loggedinStart'))
+      if (loggedin && loggedinStart) {
+        if ((Date.now() - loggedinStart > 14 * DAY_IN_MS)) {
+          // TODO also notify the user in a popup or something
+          loggedOut(true)
+        } else if (!user.loggedIn) {
+          loggedIn(loggedinUser, true)
+        }
+      } else {
+        if (user.loggedIn) {
+          loggedOut(true)
+        }
+      }
+
+      window.addEventListener('storage', (event) => {
+        if (event.storageArea !== localStorage) return
+        if (event.key === 'loggedinUser') {
+          const userName = event.newValue
+          if (userName) {
+            loggedIn(userName, true)
+          } else {
+            loggedOut(true)
+          }
+        }
+       });
+    }
   }, [])
 
   return (

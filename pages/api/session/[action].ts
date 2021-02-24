@@ -103,6 +103,7 @@ export default withSession(async (req, res) => {
       loginRes = await serverClient.query(
         q.Login(user.ref, {
           password,
+          ttl: q.TimeAdd(q.Now(), 14, 'day') // 14 because that's the defailt iron-session ttl
         })
       )
     } catch (error) {

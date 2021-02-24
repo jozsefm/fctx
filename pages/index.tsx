@@ -1,6 +1,8 @@
 import Head from '../components/Head'
 import { Text } from '@chakra-ui/react'
 import styled from '@emotion/styled'
+import { useContext } from 'react'
+import { UserContext } from '../contexts/UserProvider'
 
 const Dummy = styled.main`
   height: calc(100vh - 146px);;
@@ -29,12 +31,20 @@ const Sub = styled(Text)`
 `
 
 export default function Index() {
+  const { user } = useContext(UserContext)
   return (
     <>
       <Head />
-      <Dummy>
-        <h1>Full Context Software Development</h1>
-      </Dummy>
+      {!user.loggedIn && (
+        <Dummy>
+          <h1>Full Context Software Development</h1>
+        </Dummy>
+      )}
+      {user.loggedIn && (
+        <Dummy>
+          <h1>Welcome to your dashboard</h1>
+        </Dummy>
+      )}
     </>
   )
 }
