@@ -40,7 +40,7 @@ import { IoLogOutOutline } from 'react-icons/io5'
 import styled from '@emotion/styled'
 import Logo from './Logo'
 import { unselectable } from '../styles/util'
-import SigninModalContent from './modal/SingupContent'
+import LogInModalContent from './modal/LogInContent'
 import { ModalViews } from '../constants/singInModal'
 import ConfirmModalContent from './modal/ConfirmContent'
 import { CaptchaModalContent } from './modal/CaptchaContent'
@@ -124,7 +124,7 @@ const MenuWithoutSession = ({onOpen}) => (
           onClick={onOpen}
           _hover={SignInButtonHoverStyles}
         >
-        Sign In <Icon as={BsPeopleCircle} w='1.2rem' h='1.2rem' ml='5px' />
+        Log In <Icon as={BsPeopleCircle} w='1.2rem' h='1.2rem' ml='5px' />
       </Button>
     </HeaderMenuItem>
     <HeaderMenuItem to='/signup' isLast>
@@ -135,7 +135,7 @@ const MenuWithoutSession = ({onOpen}) => (
         bg='#64acff'
         _hover={CreateAccountButtonHoverStyles}
       >
-        Create Account
+        Sign Up
       </Button>
     </HeaderMenuItem>
   </>
@@ -251,7 +251,7 @@ const Header = (props) => {
       <Modal isOpen={isOpen} onClose={onClose} isCentered size={modalContent === ModalViews.CAPTCHA_VIEW ? 'xl' : 'sm'} >
         <ModalOverlay />
         <StyledModalContent>
-          {(modalContent === ModalViews.SIGNIN_VIEW) && <SigninModalContent onNavigation={setModalContent} onModalClose={onModalClose} />}
+          {(modalContent === ModalViews.SIGNIN_VIEW) && <LogInModalContent onNavigation={setModalContent} onModalClose={onModalClose} />}
           {(modalContent === ModalViews.CONFIRM_VIEW) && <ConfirmModalContent onNavigation={setModalContentOnNavigation} />}
           {(modalContent === ModalViews.CAPTCHA_VIEW) && <CaptchaModalContent isOpen={isOpen} handleClose={onClose} getAnswerData={getAnswerData} successMessage={CaptchaSuccess} />}
         </StyledModalContent>

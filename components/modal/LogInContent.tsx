@@ -95,7 +95,7 @@ const SigninModalContent = ({ onNavigation, onModalClose }) => {
       <ModalBody mt='-15px'>
         
           <VStack justify='center'  mb='-5px'>
-            <Heading as='h3' size='sm' >SIGN IN</Heading>
+            <Heading as='h3' size='sm' >LOG IN</Heading>
             <FormControl id="email" isRequired isInvalid={!isEmailValid}>
               <InputGroup mt='10px'>
                 <InputLeftElement
