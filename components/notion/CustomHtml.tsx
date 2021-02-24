@@ -1,5 +1,5 @@
 import InnerHTML from 'dangerously-set-html-content'
-import * as types from '../../lib/notion/types'
+import * as types from 'lib/notion/types'
 
 export const CustomHtml: React.FC<{ site: types.Site }> = ({ site }) => {
   if (!site.html) {
