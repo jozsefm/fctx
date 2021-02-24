@@ -143,7 +143,8 @@ const MenuWithoutSession = ({onOpen}) => (
 
 const MenuWithSession = ({onLogout, userName}) => (
   <>
-    <HeaderMenuItem to='/read'>Read </HeaderMenuItem>
+    <HeaderMenuItem to='/'>Home </HeaderMenuItem>
+    <HeaderMenuItem to='/training'>Training </HeaderMenuItem>
     <HeaderMenuItem to='/map'>Map </HeaderMenuItem>
     <HeaderMenuItem to='/contributors'>Contributors </HeaderMenuItem>
     <HeaderMenuItem to='/blog'>Blog </HeaderMenuItem>
