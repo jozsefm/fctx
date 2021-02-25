@@ -11,33 +11,13 @@ import { getCanonicalPageId } from './get-canonical-page-id'
 const uuid = false
 
 export const mapPageUrl = (
-  site: Site,
   recordMap: ExtendedRecordMap,
   searchParams: URLSearchParams
 ) => (pageId = '') => {
-  if (uuidToId(pageId) === site.rootNotionPageId) {
-    return createUrl('/', searchParams)
-  } else {
-    return createUrl(
-      `/${getCanonicalPageId(pageId, recordMap, { uuid })}`,
-      searchParams
-    )
-  }
-}
-
-export const getCanonicalPageUrl = (
-  site: Site,
-  recordMap: ExtendedRecordMap
-) => (pageId = '') => {
-  const pageUuid = parsePageId(pageId, { uuid: true })
-
-  if (uuidToId(pageId) === site.rootNotionPageId) {
-    return `https://${site.domain}`
-  } else {
-    return `https://${site.domain}/${getCanonicalPageId(pageUuid, recordMap, {
-      uuid
-    })}`
-  }
+  return createUrl(
+    `/${getCanonicalPageId(pageId, recordMap, { uuid })}`,
+    searchParams
+  )
 }
 
 function createUrl(path: string, searchParams: URLSearchParams) {

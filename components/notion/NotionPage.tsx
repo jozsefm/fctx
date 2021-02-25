@@ -13,7 +13,7 @@ import { NotionRenderer, Code, Collection, CollectionRow } from 'react-notion-x'
 
 // utils
 import { getBlockTitle } from 'notion-utils'
-import { mapPageUrl, getCanonicalPageUrl } from 'lib/notion/map-page-url'
+import { mapPageUrl } from 'lib/notion/map-page-url'
 import { mapNotionImageUrl } from 'lib/notion/map-image-url'
 import * as types from 'lib/notion/types'
 import * as config from 'lib/notion/config'
@@ -48,10 +48,10 @@ const Modal = dynamic(
 )
 
 export const NotionPage: React.FC<types.PageProps> = ({
-  site,
   recordMap,
   error,
-  pageId
+  pageId,
+  html
 }) => {
   const router = useRouter()
   const lite = useSearchParam('lite')
@@ -72,11 +72,11 @@ export const NotionPage: React.FC<types.PageProps> = ({
   const keys = Object.keys(recordMap?.block || {})
   const block = recordMap?.block?.[keys[0]]?.value
 
-  if (error || !site || !keys.length || !block) {
-    return <Page404 site={site} pageId={pageId} error={error} />
+  if (error || !keys.length || !block) {
+    return <Page404 pageId={pageId} error={error} />
   }
 
-  const title = getBlockTitle(block, recordMap) || site.name
+  const title = getBlockTitle(block, recordMap)
 
   if (!config.isServer && config.isDev) {
     // add important objects to the window global for easy debugging
@@ -86,10 +86,7 @@ export const NotionPage: React.FC<types.PageProps> = ({
     g.block = block
   }
 
-  const siteMapPageUrl = mapPageUrl(site, recordMap, searchParams)
-
-  const canonicalPageUrl =
-    !config.isDev && getCanonicalPageUrl(site, recordMap)(pageId)
+  const siteMapPageUrl = mapPageUrl(recordMap, searchParams)
 
   // const isRootPage =
   //   parsePageId(block.id) === parsePageId(site.rootNotionPageId)
@@ -98,15 +95,8 @@ export const NotionPage: React.FC<types.PageProps> = ({
 
   return (
     <>
-      <PageHead site={site} />
 
       <Head>
-        {canonicalPageUrl && (
-          <>
-            <link rel='canonical' href={canonicalPageUrl} />
-          </>
-        )}
-
         <title>{title} • Full Context Development</title>
       </Head>
 
@@ -114,8 +104,7 @@ export const NotionPage: React.FC<types.PageProps> = ({
 
       <NotionRenderer
         bodyClassName={cs(
-          styles.notion,
-          pageId === site.rootNotionPageId && 'index-page'
+          styles.notion
         )}
         components={{
           pageLink: ({
@@ -148,10 +137,9 @@ export const NotionPage: React.FC<types.PageProps> = ({
           modal: Modal
         }}
         recordMap={recordMap}
-        rootPageId={site.rootNotionPageId}
         fullPage={!isLiteMode}
         darkMode={darkMode.value}
-        previewImages={site.previewImages !== false}
+        previewImages={false}
         showCollectionViewDropdown={false}
         showTableOfContents={showTableOfContents}
         minTableOfContentsItems={minTableOfContentsItems}
@@ -168,7 +156,7 @@ export const NotionPage: React.FC<types.PageProps> = ({
         }
       />
 
-      <CustomHtml site={site} />
+      <CustomHtml html={html} />
     </>
   )
 }

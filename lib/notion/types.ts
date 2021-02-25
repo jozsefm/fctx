@@ -12,6 +12,7 @@ export interface PageProps {
   recordMap?: ExtendedRecordMap
   pageId?: string
   error?: PageError
+  html?: string
 }
 
 export interface Model {

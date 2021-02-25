@@ -1,11 +1,14 @@
-import { domain } from 'lib/notion/config'
 import { resolveNotionPage } from 'lib/notion/resolve-notion-page'
 import { NotionPage } from 'components/notion/NotionPage'
-import withSession from 'lib/session'
+import withSession, { SSRHandlerWithSession } from 'lib/session'
+import { pageIds } from 'constants/pageIds'
 
 export const getServerSideProps = withSession(async function (props) {
   const { req, res } = props
   const user = req.session.get('user')
+  const page = (req.url as string).replace('/training/', '')
+  console.log(`training page: ${JSON.stringify(page)}`)
+
 
   if (user === undefined) {
     res.setHeader('location', '/')
@@ -13,8 +16,11 @@ export const getServerSideProps = withSession(async function (props) {
     res.end()
     return { props: {} }
   }
+
+  // TODO check if page exists and redirect user to a warning page or something
   
-  const clientProps = await resolveNotionPage(domain)
+  const clientProps = await resolveNotionPage(pageIds[page])
+  
   return { props: clientProps }
   
 } as SSRHandlerWithSession)

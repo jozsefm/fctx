@@ -1,4 +1,6 @@
 import { createContext, useCallback, useState, useEffect } from 'react'
+import { useRouter } from 'next/router'
+
 const DAY_IN_MS = 86400000
 
 const init = {
@@ -11,6 +13,7 @@ const init = {
 export const UserContext = createContext(init as any)
 export const UserProvider = ({ children }) => {
   const [user, setUser] = useState(init)
+  const router = useRouter()
 
   const loggedIn = useCallback((userName, skipStorage) => {
     setUser({
@@ -35,7 +38,8 @@ export const UserProvider = ({ children }) => {
       window.localStorage.removeItem('loggedinStart')
       window.localStorage.removeItem('loggedinUser')
     }
-  }, [])
+    router.push('/')
+  }, [router])
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -43,6 +47,7 @@ export const UserProvider = ({ children }) => {
       const loggedinUser = window.localStorage.getItem('loggedinUser')
       const loggedinStart = parseInt(window.localStorage.getItem('loggedinStart'))
       if (loggedin && loggedinStart) {
+        // TODO TEST IF EXPIRY HANDLING REALLY WORKS THIS WAY
         if ((Date.now() - loggedinStart > 14 * DAY_IN_MS)) {
           // TODO also notify the user in a popup or something
           loggedOut(true)

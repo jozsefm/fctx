@@ -1,21 +1,15 @@
 import Head from 'next/head'
 import * as React from 'react'
 import * as types from 'lib/notion/types'
-import { PageHead } from './PageHead'
 
 import styles from './styles.module.css'
 
-export const Page404: React.FC<types.PageProps> = ({ site, pageId, error }) => {
-  const title = site?.name || 'Notion Page Not Found'
+export const Page404: React.FC<types.PageProps> = ({ pageId, error }) => {
+  const title = 'Full Context Development'
 
   return (
     <>
-      <PageHead site={site} />
-
       <Head>
-        <meta property='og:site_name' content={title} />
-        <meta property='og:title' content={title} />
-
         <title>{title}</title>
       </Head>
 
