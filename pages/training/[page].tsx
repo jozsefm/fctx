@@ -7,7 +7,6 @@ export const getServerSideProps = withSession(async function (props) {
   const { req, res } = props
   const user = req.session.get('user')
   const page = (req.url as string).replace('/training/', '')
-  console.log(`training page: ${JSON.stringify(page)}`)
 
 
   if (user === undefined) {

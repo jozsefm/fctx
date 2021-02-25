@@ -1,7 +1,10 @@
 export const pageIds = {
-  intro: '6a9d29f15f3540e199f3ee9cf2346d1d',
-  'chapter-1': 'd7b1b4fc400a4a9da75c131ab8626e4b',
-  'chapter-2': 'c7fd5a29902e435eb1c7c17bec1d5cb7',
-  'chapter-3' : 'b6d26cfaa34e48f68862f6e007f7ec8a'
+  intro: '9afc59b986ac49658e02e56405b9b035',
+  'chapter-1': 'd44576e232104f91a50b438819e87585',
+  'chapter-2': 'fb7d614dabd24a36ab65419ad74ca2fe',
+  'chapter-3' : '579fac42491643ecacde002ef89a0a64',
+  'chapter-5' : '5d51b2eb2de441dd9117800d83ea2f5d',
+  'chapter-8' : 'a09d1161a1344643b72b38f7bd53d760',
+  'chapter-10' : '4e43ae8873b843edab6bc72c04f747e2',
 
 }
