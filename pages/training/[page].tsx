@@ -7,7 +7,7 @@ export const getServerSideProps = withSession(async function (props) {
   const { req, res } = props
   const user = req.session.get('user')
   const page = (req.url as string).replace('/training/', '')
-
+  console.log(req.url)
 
   if (user === undefined) {
     res.setHeader('location', '/')
@@ -15,13 +15,19 @@ export const getServerSideProps = withSession(async function (props) {
     res.end()
     return { props: {} }
   }
+  
+  // TODO check if page exists and redirect user to a warning page if not or something
+  const notionPageId = pageIds[page]
+  if (!notionPageId) {
+    res.setHeader('location', '/')
+    res.statusCode = 302
+    res.end()
+    return { props: {} }
+  } else {
+    const clientProps = await resolveNotionPage(notionPageId)
+    return { props: clientProps }
+  }
 
-  // TODO check if page exists and redirect user to a warning page or something
-  
-  const clientProps = await resolveNotionPage(pageIds[page])
-  
-  return { props: clientProps }
-  
 } as SSRHandlerWithSession)
 
 export default function NotionDomainPage(props) {

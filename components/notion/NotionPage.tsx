@@ -9,7 +9,7 @@ import useDarkMode from 'use-dark-mode'
 import { PageBlock } from 'notion-types'
 
 // core notion renderer
-import { NotionRenderer, Code, Collection, CollectionRow } from 'react-notion-x'
+import { NotionRenderer } from 'react-notion-x'
 
 // utils
 import { getBlockTitle } from 'notion-utils'
@@ -22,29 +22,19 @@ import * as config from 'lib/notion/config'
 import { CustomHtml } from './CustomHtml'
 import { Loading } from './Loading'
 import { Page404 } from './Page404'
-import { PageHead } from './PageHead'
 import { Footer } from './Footer'
 
 import styles from './styles.module.css'
 
-// const Code = dynamic(() =>
-//   import('react-notion-x').then((notion) => notion.Code)
-// )
-//
-// const Collection = dynamic(() =>
-//   import('react-notion-x').then((notion) => notion.Collection)
-// )
-//
-// const CollectionRow = dynamic(
-//   () => import('react-notion-x').then((notion) => notion.CollectionRow),
-//   {
-//     ssr: false
-//   }
-// )
+const Collection = dynamic(() =>
+  import('react-notion-x').then((notion) => notion.Collection)
+)
 
-const Modal = dynamic(
-  () => import('react-notion-x').then((notion) => notion.Modal),
-  { ssr: typeof window === 'undefined' }
+const CollectionRow = dynamic(
+  () => import('react-notion-x').then((notion) => notion.CollectionRow),
+  {
+    ssr: false
+  }
 )
 
 export const NotionPage: React.FC<types.PageProps> = ({
@@ -90,12 +80,11 @@ export const NotionPage: React.FC<types.PageProps> = ({
 
   // const isRootPage =
   //   parsePageId(block.id) === parsePageId(site.rootNotionPageId)
-  const showTableOfContents = block.type === 'page' && block.parent_table === 'collection'
+  // const showTableOfContents = block.type === 'page'
   const minTableOfContentsItems = 3
 
   return (
     <>
-
       <Head>
         <title>{title} • Full Context Development</title>
       </Head>
@@ -131,17 +120,15 @@ export const NotionPage: React.FC<types.PageProps> = ({
               <a {...props} />
             </Link>
           ),
-          code: Code,
           collection: Collection,
           collectionRow: CollectionRow,
-          modal: Modal
         }}
         recordMap={recordMap}
         fullPage={!isLiteMode}
         darkMode={darkMode.value}
         previewImages={false}
-        showCollectionViewDropdown={false}
-        showTableOfContents={showTableOfContents}
+        showCollectionViewDropdown={true}
+        showTableOfContents={false}
         minTableOfContentsItems={minTableOfContentsItems}
         defaultPageIcon={config.defaultPageIcon}
         defaultPageCover={config.defaultPageCover}

@@ -38,7 +38,7 @@ const defaultHeaderBackground = {
   background: 'black'
 }
 
-export default function Layout(props) {
+export default function SiteLayout(props) {
   const router = useRouter()
   const isWavy = useMemo(() => {
     return wavyPaths.includes(router.pathname)
@@ -59,7 +59,6 @@ export default function Layout(props) {
         align='center'
         maxW={{ xl: '1200px' }}
         m='0 auto'
-        id='page-wrapper'
         {...props}
       >
         {props.children}

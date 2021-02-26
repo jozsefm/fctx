@@ -178,6 +178,7 @@ const MenuWithSession = ({onLogout, userName}) => (
 )
 
 const Header = (props) => {
+  const { background, padding } = props
   const { user, loggedOut } = useContext(UserContext)
   const [show, setShow] = useState(false)
   const [email, setEmail] = useState('')
@@ -219,8 +220,8 @@ const Header = (props) => {
       justify='space-between'
       wrap='wrap'
       w='100%'
-      p={8}
-      bg='transparent'
+      p={padding || 8}
+      bg={background || 'transparent'}
       color='white'
       zIndex='2'
       {...props}

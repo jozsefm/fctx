@@ -10,13 +10,44 @@
  #page-wrapper .notion {
   --notion-max-width: 720px;
   --notion-header-height: 54px;
+  width: 100%;
+}
+
+#page-wrapper .notion-page-icon-wrapper {
+  position: relative;
+  padding-bottom: 40px
+}
+
+#page-wrapper .notion-page-icon-wrapper,
+#page-wrapper .notion-title {
+  width: var(--notion-max-width);
+  margin: 0 auto;
 }
 
 #page-wrapper .notion-page {
-  margin: 0 12px;
-  width: var(--notion-max-width);
-  padding-bottom: calc(max(5vh, 32px)) !important;
+  width: 100%;
+  padding-bottom: calc(max(5vh, 32px)) !important;;
   line-height: 1.65;
+  padding-top: 0;
+}
+
+
+#page-wrapper .notion-page-content {
+  width: 100%;
+}
+
+#page-wrapper .notion-page-content-inner {
+  margin: 0 auto;
+  width: var(--notion-max-width);
+}
+
+#page-wrapper .notion-viewport {
+  top: 60px;
+  left: 15vw;
+}
+
+#page-wrapper .notion-header {
+  display: none;
 }
 
 #page-wrapper .notion-text {
@@ -167,6 +198,7 @@
   max-width: 1200px;
   border-radius: 24px;
   box-shadow: 2px 2px 8px 4px rgba(15, 15, 15, 0.1);
+  margin-top: 50px;
 }
 
 @media only screen and (max-width: 1200px) {

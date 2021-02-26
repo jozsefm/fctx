@@ -17,7 +17,7 @@ const Dummy = styled.main`
     font: bold 80px Poppins, sans-serif;
     margin: 10px 0;
     text-decoration: none;
-    background: -webkit-linear-gradient(-70deg,#a2facf,#64acff);
+    background: linear-gradient(-70deg,#a2facf,#64acff);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;

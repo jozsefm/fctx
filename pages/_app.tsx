@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useRouter } from 'next/router'
 import { ChakraProvider, theme } from '@chakra-ui/react'
-import Layout from 'components/Layout'
+import SiteLayout from 'components/SiteLayout'
+import TrainingLayout from 'components/TrainingLayout'
 import setSession from 'lib/anonimusSession'
 import { CaptchaProvider } from 'contexts/CaptchaProvider'
 import { UserProvider } from 'contexts/UserProvider'
@@ -12,6 +14,9 @@ function FullContextDevelopment({ Component, pageProps }) {
   useEffect(() => {
     setSession()
   }, [])
+  const router = useRouter()
+  const isTraining = router.pathname.startsWith('/training')
+  const Layout = useMemo(() => isTraining ? TrainingLayout : SiteLayout, [isTraining])
 
   return (
     <ChakraProvider theme={theme}>
