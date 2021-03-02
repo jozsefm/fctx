@@ -24,6 +24,10 @@
   margin: 0 auto;
 }
 
+#page-wrapper .notion-title {
+  margin-bottom: 4rem;
+}
+
 #page-wrapper .notion-page {
   width: 100%;
   padding-bottom: calc(max(5vh, 32px)) !important;;

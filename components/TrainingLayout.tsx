@@ -1,4 +1,4 @@
-import { useMemo, useRef, memo } from 'react'
+import { useMemo, useRef, memo, useEffect } from 'react'
 import {
   Flex,
   Button,
@@ -18,6 +18,12 @@ import { CgPushChevronLeft, CgPushChevronRight } from 'react-icons/cg'
 import NextLink from 'next/link'
 import Header from './Header'
 import styled from '@emotion/styled'
+import { Scrollbars } from 'rc-scrollbars'
+
+const scrollerSize = {
+  width: '15vw',
+  height: '100vh'
+}
 
 const noBg = {
   backgroundColor: 'transparent'
@@ -52,7 +58,7 @@ const navConfig = [
   
 const NavTable = memo(({ route }) => {
   return (
-    <Table size="sm" ml='0.5vw' w='calc(100% - 0.5vw)'>
+    <Table size="sm" ml='0.5vw' w='calc(100% - 0.5vw)' mb='20px' mt='10px'>
       {navConfig.map((entry) => {
         const path = `/training/${entry.path}`
         const isGroup = entry.type === 'group'
@@ -60,7 +66,7 @@ const NavTable = memo(({ route }) => {
         const LineWrapper = isGroup ? Th : Td
         const linkClass = path === route ? {className: 'active'} : null
         return (
-          <Tr key={path}>
+          <Tr key={entry.title}>
             <LineWrapper paddingTop='0.8rem'>{isGroup ? entry.title : (
               <a href={path} {...linkClass}><Text as='span' fontWeight='bold'>{entry.title}</Text>{hasSub && (<><br/><Text as='span' color='gray'>{entry.sub}</Text></>)}</a>
             )}</LineWrapper>
@@ -71,7 +77,8 @@ const NavTable = memo(({ route }) => {
 })
 
 const Aside = styled.aside`
-  position: sticky;
+  pointer-events: auto;
+  position: fixed;
   top: 0;
   width: 15vw;
   height: 100vh;
@@ -79,7 +86,7 @@ const Aside = styled.aside`
   align-self: flex-start;
   box-shadow: 0 2px 3px rgb(0 0 0 / 6%);
   border-right: 1px solid rgba(150,150,150,0.3);
-  z-index: 1;
+  z-index: 2;
 
   &.closed {
     width: 30px;
@@ -91,6 +98,15 @@ const Aside = styled.aside`
     font-weight: bold;
   }
 `
+
+const AsideWrapper = styled.div`
+  position: sticky;
+  top: 0;
+  width: 15vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+`
 export default function SiteLayout(props) {
   let route = ''
   if (typeof window !== 'undefined') {
@@ -99,6 +115,37 @@ export default function SiteLayout(props) {
       return url.pathname
     }, [window.location.href])
   }
+  const buttonRef = useRef()
+
+  useEffect(() => {
+    buttonRef.current.setAttribute(
+      'style',
+      `margin-top: 60px`
+    )
+    let done = false
+    const onScroll = function() {
+      const deltaY = window.pageYOffset
+      if (deltaY < 60) {
+        const marginTop = 60 - deltaY
+        buttonRef.current.setAttribute(
+          'style',
+          `margin-top: ${marginTop}px`
+        )
+        done = false
+      } else if (!done) {
+        buttonRef.current.setAttribute(
+          'style',
+          `margin-top: 0`
+        )
+        done = true
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
   
   return (
     <>
@@ -111,82 +158,18 @@ export default function SiteLayout(props) {
         id='page-wrapper'
         {...props}
       >
-        <Aside>
-          <Flex direction='row' justifyContent='flex-end' w='100%'>  
-            <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline}>
-              <Icon as={CgPushChevronLeft} w='1.5rem' h='1.5rem' color='gray' mr='-10px'/>
-            </Button>
-          </Flex>
-          {/* <Table size="sm" ml='0.5vw' w='calc(100% - 0.5vw)'>
-            <Thead>
-              <Tr>
-                <Th>Training</Th>
-              </Tr>
-            </Thead>
-            <Tbody>
-              <Tr>
-                <Td><a href='/training/intro'>Introduction</a></Td>
-              </Tr>
-              <Tr>
-                <Td><a href='/training/chapter-1'>Chapter 1<br/><i>Redefine Software</i></a></Td>
-              </Tr>
-              <Tr>
-                <Td><a href='/training/chapter-2'>Chapter 2<br/><i>Our Unique Inight</i></a></Td>
-              </Tr>
-              <Tr>
-                <Td><a href='/training/chapter-3'>Chapter 3<br/><i>Defining Business Value</i></a></Td>
-              </Tr>
-              <Tr>
-                <Td><a href='/training/chapter-4'>Chapter 4<br/><i>Business & Development</i></a></Td>
-              </Tr>
-              <Tr>
-                <Td><a href='/training/chapter-5'>Chapter 5<br/><i>Influencing Business Value</i></a></Td>
-              </Tr>
-              <Tr>
-                <Td><a href='/training/chapter-6'>Chapter 6<br/><i>Defining User Value</i></a></Td>
-              </Tr>
-              <Tr>
-                <Td><a href='/training/chapter-7'>Chapter 7<br/><i>Users & Development</i></a></Td>
-              </Tr>
-              <Tr>
-                <Td><a href='/training/chapter-8'>Chapter 8<br/><i>Influencing User Value</i></a></Td>
-              </Tr>
-              <Tr>
-                <Td><a href='/training/chapter-9'>Chapter 9<br/><i>Defining Organization Value</i></a></Td>
-              </Tr>
-              <Tr>
-                <Td><a href='/training/chapter-10'>Chapter 10<br/><i>Organization & Development</i></a></Td>
-              </Tr>
-              <Tr>
-                <Td><a href='/training/chapter-11'>Chapter 11<br/><i>Influencing Organization Value</i></a></Td>
-              </Tr>
-              <Tr>
-                <Td><a href='/training/chapter-12'>Chapter 12<br/><i>Tech Evaluation</i></a></Td>
-              </Tr>
-              <Tr>
-                <Td><a href='/training/chapter-13'>Chapter 13<br/><i>Work Methodology</i></a></Td>
-              </Tr>
-            </Tbody>
-            <Tfoot>
-              <Tr>
-                <Th>Extras</Th>
-              </Tr>
-              <Tr>
-                <Td>Guide 1</Td>
-              </Tr>
-              <Tr>
-                <Td>Guide 2</Td>
-              </Tr>
-              <Tr>
-                <Td>Guide 3</Td>
-              </Tr>
-              <Tr>
-                <Td>Guide 4</Td>
-              </Tr>
-            </Tfoot>
-          </Table> */}
-          <NavTable route={route}/>
-        </Aside>
+        <AsideWrapper>
+          <Aside>
+            <Scrollbars style={scrollerSize} universal autoHide hideTracksWhenNotNeeded>
+              <Flex direction='row' justifyContent='flex-end' w='100%' ref={buttonRef}>  
+                <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} position='fixed'>
+                  <Icon as={CgPushChevronLeft} w='1.5rem' h='1.5rem' color='gray' mr='-10px'/>
+                </Button>
+              </Flex>
+              <NavTable route={route} />
+            </Scrollbars>
+          </Aside>
+        </AsideWrapper>
         {props.children}
       </Flex>
     </>

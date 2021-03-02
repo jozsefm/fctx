@@ -224,6 +224,7 @@ const Header = (props) => {
       bg={background || 'transparent'}
       color='white'
       zIndex='2'
+      pos='relative'
       {...props}
     >
       <Flex align='center'>
