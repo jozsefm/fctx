@@ -56,19 +56,29 @@ const navConfig = [
   { type: 'element', path: 'guide-4', title: 'Guide 4', sub: 'Development Context Definition' }
 ]
   
-const NavTable = memo(({ route }) => {
+const NavTable = memo(({ route }: {route: string}) => {
   return (
     <Table size="sm" ml='0.5vw' w='calc(100% - 0.5vw)' mb='20px' mt='10px'>
       {navConfig.map((entry) => {
         const path = `/training/${entry.path}`
         const isGroup = entry.type === 'group'
         const hasSub = entry.sub
-        const LineWrapper = isGroup ? Th : Td
+        const LineWrapper = ({ children, paddingTop }) => {
+          if (isGroup) {
+            return (
+              <Th>{children}</Th>
+            )
+          } else {
+            return (
+              <Td>{children}</Td>
+            )
+          }
+        } 
         const linkClass = path === route ? {className: 'active'} : null
         return (
           <Tr key={entry.title}>
             <LineWrapper paddingTop='0.8rem'>{isGroup ? entry.title : (
-              <a href={path} {...linkClass}><Text as='span' fontWeight='bold'>{entry.title}</Text>{hasSub && (<><br/><Text as='span' color='gray'>{entry.sub}</Text></>)}</a>
+              <NextLink passHref href={path} {...linkClass}><a><Text as='span' fontWeight='bold'>{entry.title}</Text>{hasSub && (<><br/><Text as='span' color='gray'>{entry.sub}</Text></>)}</a></NextLink>
             )}</LineWrapper>
           </Tr>)
       })}
@@ -97,12 +107,16 @@ const Aside = styled.aside`
   a.active {
     font-weight: bold;
   }
+  
+  a.done {
+    color: #2ea647;
+  }
 `
 
 const AsideWrapper = styled.div`
   position: sticky;
   top: 0;
-  width: 15vw;
+  width: 18vw;
   height: 100vh;
   pointer-events: none;
   z-index: 1;
@@ -115,7 +129,7 @@ export default function SiteLayout(props) {
       return url.pathname
     }, [window.location.href])
   }
-  const buttonRef = useRef()
+  let buttonRef: any = useRef()
 
   useEffect(() => {
     buttonRef.current.setAttribute(
