@@ -6,8 +6,12 @@ import { pageIds } from 'constants/pageIds'
 export const getServerSideProps = withSession(async function (props) {
   const { req, res } = props
   const user = req.session.get('user')
-  const page = (req.url as string).replace('/training/', '')
-  console.log(req.url)
+  let page = (req.url as string).replace('/training/', '')
+  // See: https://www.joshwcomeau.com/nextjs/refreshing-server-side-props/
+  // It's for handling the client side refresh of SSR'ed pages
+  if (page.includes('.json?page=')) {
+    page = page.split('.json?page=')[1]
+  }
 
   if (user === undefined) {
     res.setHeader('location', '/')
@@ -21,7 +25,6 @@ export const getServerSideProps = withSession(async function (props) {
   if (!notionPageId) {
     res.setHeader('location', '/')
     res.statusCode = 302
-    res.end()
     return { props: {} }
   } else {
     const clientProps = await resolveNotionPage(notionPageId)
