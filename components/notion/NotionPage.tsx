@@ -1,4 +1,3 @@
-import Head from 'next/head'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import cs from 'classnames'
@@ -23,6 +22,7 @@ import { CustomHtml } from './CustomHtml'
 import { Loading } from './Loading'
 import { Page404 } from './Page404'
 import { Footer } from './Footer'
+import Head from 'components/Head'
 
 import styles from './styles.module.css'
 
@@ -85,9 +85,7 @@ export const NotionPage: React.FC<types.PageProps> = ({
 
   return (
     <>
-      <Head>
-        <title>{title} • Full Context Development</title>
-      </Head>
+      <Head title={`${title} • Full Context Development`}/>
 
       {isLiteMode && <BodyClassName className='notion-lite' />}
 

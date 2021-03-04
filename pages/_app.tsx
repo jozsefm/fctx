@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import Router, { useRouter } from 'next/router'
+import { useRouter } from 'next/router'
 import { ChakraProvider, theme } from '@chakra-ui/react'
 import SiteLayout from 'components/SiteLayout'
 import TrainingLayout from 'components/TrainingLayout'
@@ -18,32 +18,6 @@ function FullContextDevelopment({ Component, pageProps }) {
 
   useEffect(() => {
     setSession()
-
-    const handleRouteChangeStart = (url, { shallow }) => {
-      console.log(
-        `App is changing to ${url} ${
-          shallow ? 'with' : 'without'
-        } shallow routing`
-      )
-      //setIsLoading(true)
-    }
-
-    const handleRouteChangeComplete = (url, { shallow }) => {
-      console.log(
-        `App has changed to ${url} ${
-          shallow ? 'with' : 'without'
-        } shallow routing`
-      )
-      //setIsLoading(false)
-    }
-
-    router.events.on('routeChangeStart', handleRouteChangeStart)
-    router.events.on('routeChangeComplete', handleRouteChangeComplete)
-
-    return () => {
-      router.events.off('routeChangeStart', handleRouteChangeStart)
-      router.events.off('routeChangeComplete', handleRouteChangeComplete)
-    }
   }, [])
 
   return (

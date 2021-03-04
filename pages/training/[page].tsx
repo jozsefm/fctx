@@ -6,6 +6,13 @@ import { pageIds } from 'constants/pageIds'
 export const getServerSideProps = withSession(async function (props) {
   const { req, res } = props
   const user = req.session.get('user')
+  if (user === undefined) {
+    res.setHeader('location', '/')
+    res.statusCode = 302
+    res.end()
+    return { props: {} }
+  }
+
   let page = (req.url as string).replace('/training/', '')
   // See: https://www.joshwcomeau.com/nextjs/refreshing-server-side-props/
   // It's for handling the client side refresh of SSR'ed pages
@@ -13,17 +20,9 @@ export const getServerSideProps = withSession(async function (props) {
     page = page.split('.json?page=')[1]
   }
 
-  if (user === undefined) {
-    res.setHeader('location', '/')
-    res.statusCode = 302
-    res.end()
-    return { props: {} }
-  }
-  
-  // TODO check if page exists and redirect user to a warning page if not or something
   const notionPageId = pageIds[page]
   if (!notionPageId) {
-    res.setHeader('location', '/')
+    res.setHeader('location', '/') // maybe a 404 redirect would be better
     res.statusCode = 302
     return { props: {} }
   } else {

@@ -1,4 +1,4 @@
-import { useMemo, useRef, memo, useEffect } from 'react'
+import { useMemo, useRef, memo, useEffect, useState } from 'react'
 import {
   Flex,
   Button,
@@ -13,15 +13,18 @@ import {
   TableCaption,
   Link,
   Text,
+  Box,
 } from '@chakra-ui/react'
 import { CgPushChevronLeft, CgPushChevronRight } from 'react-icons/cg'
 import NextLink from 'next/link'
 import Header from './Header'
 import styled from '@emotion/styled'
+import { Global, css } from '@emotion/react'
 import { Scrollbars } from 'rc-scrollbars'
+import { useRouter } from 'next/router'
 
 const scrollerSize = {
-  width: '15vw',
+  width: '14vw',
   height: '100vh'
 }
 
@@ -56,10 +59,71 @@ const navConfig = [
   { type: 'element', path: 'guide-4', title: 'Guide 4', sub: 'Development Context Definition' }
 ]
   
-const NavTable = memo(({ route }: {route: string}) => {
+const smoothScroll = css`
+  html {
+    scroll-behavior: smooth;
+  }
+`
+
+const Aside = styled.aside`
+  pointer-events: auto;
+  position: fixed;
+  top: 0;
+  width: 14vw;
+  height: 100vh;
+  background-color: #e8e8e84d;
+  align-self: flex-start;
+  box-shadow: 0 2px 3px rgb(0 0 0 / 6%);
+  border-right: 1px solid rgba(150,150,150,0.3);
+  z-index: 2;
+
+  &.closed {
+    width: 30px;
+    height: auto;
+    background-color: transparent;
+  }
+
+  tr.active {
+    background-color: #ececec;
+    border-right: 1px solid #ccc;
+  }
+  
+  a.done {
+    color: #2ea647;
+  }
+
+  #toc-content {
+    list-style-type: none;
+    font-size: 0.8rem;
+    line-height: 1rem;
+    li {
+      margin-bottom: 0.6rem;
+      padding-left: 2.3rem;
+      padding-right: 0.5rem;
+
+      &.current {
+        font-weight: bold;
+        color: blue;
+      }
+    }
+  }
+`
+
+const AsideWrapper = styled.div`
+  position: sticky;
+  top: 0;
+  width: 17vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+`
+  
+const NavTable = memo(({ route, addRef }: { route: string, addRef: (string) => void }) => {
   return (
-    <Table size="sm" ml='0.5vw' w='calc(100% - 0.5vw)' mb='20px' mt='10px'>
+    <Table size="sm" w='100%' mb='20px' mt='10px'>
       {navConfig.map((entry) => {
+        const rowRef = useRef()
+        addRef(rowRef)
         const path = `/training/${entry.path}`
         const isGroup = entry.type === 'group'
         const hasSub = entry.sub
@@ -74,62 +138,70 @@ const NavTable = memo(({ route }: {route: string}) => {
             )
           }
         } 
-        const linkClass = path === route ? {className: 'active'} : null
+        const rowClass = path === route ? { className: 'active' } : null
+        const clickHandler = path === route ? {
+          onClick: (event) => {
+            console.log('self link click')
+            event.preventDefault()
+            // TODO implement toggle TOC
+        }} : null
         return (
-          <Tr key={entry.title}>
-            <LineWrapper paddingTop='0.8rem'>{isGroup ? entry.title : (
-              <NextLink passHref href={path} {...linkClass}><a><Text as='span' fontWeight='bold'>{entry.title}</Text>{hasSub && (<><br/><Text as='span' color='gray'>{entry.sub}</Text></>)}</a></NextLink>
-            )}</LineWrapper>
+          <Tr key={entry.title} {...rowClass} ref={rowRef}>
+            <Box ml='0.5vw'>
+              <LineWrapper paddingTop='0.8rem'>{isGroup ? entry.title : (
+                <NextLink passHref href={path}>
+                  <a {...clickHandler}>
+                    <Text as='span' fontWeight='bold'>{entry.title}</Text>
+                    {hasSub && (<><br /><Text as='span' color='gray'>{entry.sub}</Text></>)}
+                  </a>
+                </NextLink>
+              )}</LineWrapper>
+            </Box>
           </Tr>)
       })}
     </Table>
   )
 })
-
-const Aside = styled.aside`
-  pointer-events: auto;
-  position: fixed;
-  top: 0;
-  width: 15vw;
-  height: 100vh;
-  background-color: #e8e8e84d;
-  align-self: flex-start;
-  box-shadow: 0 2px 3px rgb(0 0 0 / 6%);
-  border-right: 1px solid rgba(150,150,150,0.3);
-  z-index: 2;
-
-  &.closed {
-    width: 30px;
-    height: auto;
-    background-color: transparent;
-  }
-
-  a.active {
-    font-weight: bold;
-  }
-  
-  a.done {
-    color: #2ea647;
-  }
-`
-
-const AsideWrapper = styled.div`
-  position: sticky;
-  top: 0;
-  width: 18vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 1;
-`
-export default function SiteLayout(props) {
+export default function TrainingLayout(props) {
+  const TOC = useRef([])
+  const router = useRouter()
   let route = ''
-  if (typeof window !== 'undefined') {
+  if (process.browser) {
     route = useMemo(() => {
       const url = new URL(window.location.href)
       return url.pathname
     }, [window.location.href])
   }
   let buttonRef: any = useRef()
+  const contentRef: any = useRef()
+  const observer = useMemo(() => {
+    if (process.browser) {
+      return new IntersectionObserver((entries) => {
+        const currentEntry = TOC.current.find((entry) => entry?.current?.actual)
+        const chapterTOC = currentEntry.current.children['toc-content']
+        entries.forEach(({ isIntersecting, target, boundingClientRect, }) => {
+          const { y } = boundingClientRect
+          const leaving = y < 0
+          if (leaving) { // literally leaving the viewport at the top as we scroll down
+            const id = target.parentNode.children[0].id
+            const query = `a[href~=\\#${id}]`
+            const currentTOCItem = chapterTOC.querySelector(query)
+            Array.from(chapterTOC.children).forEach(li => li.classList.remove('current'))
+            currentTOCItem.parentNode.classList.add('current')
+          } else if (y < 250){ // they enter at the top as we scroll up
+            const TOCChildrens = Array.from(chapterTOC.children)
+            const currentIndex = TOCChildrens.findIndex(node => node.classList.contains('current'))
+            if (currentIndex > 0) {
+              TOCChildrens.forEach(li => li.classList.remove('current'))
+              TOCChildrens[currentIndex - 1].classList.add('current')
+            }
+          }
+        })
+      }, {
+          threshold: 1
+      })
+    }
+  }, [])
 
   useEffect(() => {
     buttonRef.current.setAttribute(
@@ -137,7 +209,7 @@ export default function SiteLayout(props) {
       `margin-top: 60px`
     )
     let done = false
-    const onScroll = function() {
+    const onScroll = function () {
       const deltaY = window.pageYOffset
       if (deltaY < 60) {
         const marginTop = 60 - deltaY
@@ -160,9 +232,49 @@ export default function SiteLayout(props) {
       window.removeEventListener('scroll', onScroll)
     }
   }, [])
+
+  // to set up TOC even on direct page loads
+  useEffect(() => {
+    const url = router.query.page
+    createContentTOC(contentRef, url, navConfig, TOC, observer)
+    return () => observer.disconnect()
+  }, [])
+
+  // to set up TOC on normal navigation
+  useEffect(() => {
+    const handleRouteChangeComplete = (url) => {
+      createContentTOC(contentRef, url, navConfig, TOC, observer)
+    }
+    router.events.on('routeChangeComplete', handleRouteChangeComplete)
+
+    const handleRouteChangeStart = (url) => {
+      const toLeave = router.query.page
+      const TOCIndex = navConfig.findIndex(entry => {
+        return entry.path === toLeave
+      })
+      const currentEntry = TOC.current[TOCIndex]?.current
+      currentEntry.actual = false
+      const chapterTOC = currentEntry.children['toc-content']
+      if (chapterTOC) {
+        chapterTOC.remove()
+      }
+      observer.disconnect()
+    }
+    router.events.on('routeChangeStart', handleRouteChangeStart)
+
+    return () => {
+      router.events.off('routeChangeComplete', handleRouteChangeComplete)
+      router.events.off('routeChangeStart', handleRouteChangeStart)
+    }
+  }, [TOC, router])
+
+  const addRef = useMemo(() => {
+    return ref => TOC.current.length < navConfig.length && TOC.current.push(ref)
+  }, [TOC])
   
   return (
     <>
+      <Global styles={smoothScroll} />
       <Header background='linear-gradient(-70deg,#5635ca,#64acff)' padding={3} />
       <Flex
         direction='row'
@@ -180,12 +292,44 @@ export default function SiteLayout(props) {
                   <Icon as={CgPushChevronLeft} w='1.5rem' h='1.5rem' color='gray' mr='-10px'/>
                 </Button>
               </Flex>
-              <NavTable route={route} />
+              <NavTable route={route} addRef={addRef}/>
             </Scrollbars>
           </Aside>
         </AsideWrapper>
-        {props.children}
+        <Box ref={contentRef} w='100%' id='content'>
+          {props.children}
+        </Box>
       </Flex>
     </>
   )
+}
+
+function createContentTOC(contentRef, url, navConfig, TOC, observer) {
+  const headings = contentRef?.current?.querySelectorAll('[id]')
+  const route = url.replace('/training/', '')
+  const TOCIndex = navConfig.findIndex(entry => {
+    return entry.path === route
+  })
+  const currentEntry = TOC.current[TOCIndex].current
+  if (currentEntry) {    
+    const fragment = document.createDocumentFragment()
+    const ul = document.createElement('ul')
+    ul.id = 'toc-content'
+
+    Array.from(headings).forEach(node => {
+      const notionTitle = node.parentNode.children[2]
+      observer.observe(notionTitle)
+      currentEntry.actual = true
+
+      const title = notionTitle.textContent
+      const li = document.createElement('li')
+      const a = document.createElement('a')
+      a.textContent = title
+      a.href = `#${node.id}`
+      li.appendChild(a)
+      ul.appendChild(li)
+    })
+    fragment.appendChild(ul)
+    currentEntry.appendChild(fragment)
+  }
 }
