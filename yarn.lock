@@ -2866,24 +2866,24 @@ normalize-url@^4.1.0:
   version "4.5.0"
   resolved "https://registry.yarnpkg.com/normalize-url/-/normalize-url-4.5.0.tgz#453354087e6ca96957bd8f5baf753f5982142129"
 
-notion-client@^4.2.20:
-  version "4.2.20"
-  resolved "https://registry.yarnpkg.com/notion-client/-/notion-client-4.2.20.tgz#41bda8e60281e2d71ae9bf32d9ec02acd86d6670"
+notion-client@^4.3.2:
+  version "4.3.2"
+  resolved "https://registry.yarnpkg.com/notion-client/-/notion-client-4.3.2.tgz#1fa99b1ab1fdf9045e582cb2086e6fb2f0ba7f6d"
   dependencies:
     got "^11.8.1"
-    notion-types "^4.2.20"
-    notion-utils "^4.2.20"
+    notion-types "^4.3.0"
+    notion-utils "^4.3.0"
     p-map "^4.0.0"
 
-notion-types@^4.2.20:
-  version "4.2.20"
-  resolved "https://registry.yarnpkg.com/notion-types/-/notion-types-4.2.20.tgz#d408009883f8bbd324006da4a27f0c634314a055"
+notion-types@^4.3.0:
+  version "4.3.0"
+  resolved "https://registry.yarnpkg.com/notion-types/-/notion-types-4.3.0.tgz#f69f968a82a15bfcb219ea9067e0f377f3e29a16"
 
-notion-utils@^4.2.20:
-  version "4.2.20"
-  resolved "https://registry.yarnpkg.com/notion-utils/-/notion-utils-4.2.20.tgz#b6746347019a3bdb6f71d8e25c2cd12409da4a73"
+notion-utils@^4.3.0:
+  version "4.3.0"
+  resolved "https://registry.yarnpkg.com/notion-utils/-/notion-utils-4.3.0.tgz#b815dd98120c9a2fd04a176eb2998005debe2012"
   dependencies:
-    notion-types "^4.2.20"
+    notion-types "^4.3.0"
     p-queue "^6.6.1"
 
 npmlog@^4.0.1, npmlog@^4.1.2:
@@ -3394,9 +3394,9 @@ react-native-get-random-values@^1.4.0:
   dependencies:
     fast-base64-decode "^1.0.0"
 
-react-notion-x@^4.2.23:
-  version "4.2.23"
-  resolved "https://registry.yarnpkg.com/react-notion-x/-/react-notion-x-4.2.23.tgz#4465f0de00def0c90624c255f796cbd4a1e8d5be"
+react-notion-x@^4.3.3:
+  version "4.3.3"
+  resolved "https://registry.yarnpkg.com/react-notion-x/-/react-notion-x-4.3.3.tgz#35be17f82b1708c86fd6ab00aea16a1d197ad694"
   dependencies:
     "@matejmazur/react-katex" "^3.1.3"
     date-fns "^2.15.0"
@@ -3405,8 +3405,8 @@ react-notion-x@^4.2.23:
     katex "^0.12.0"
     lodash.throttle "^4.1.1"
     medium-zoom "^1.0.6"
-    notion-types "^4.2.20"
-    notion-utils "^4.2.20"
+    notion-types "^4.3.0"
+    notion-utils "^4.3.0"
     prismjs "^1.20.0"
     rc-dropdown "^3.1.2"
     rc-menu "^8.5.2"

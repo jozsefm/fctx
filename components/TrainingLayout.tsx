@@ -23,6 +23,17 @@ import { Global, css } from '@emotion/react'
 import { Scrollbars } from 'rc-scrollbars'
 import { useRouter } from 'next/router'
 
+let lastScroll = Date.now()
+let manualContentNavigation = false
+const trackScrollEnd = () => {
+  lastScroll = Date.now()
+  setTimeout(() => {
+    if (Date.now() - lastScroll >= 200) {
+      manualContentNavigation = false
+    }
+  }, 200)
+}
+
 const scrollerSize = {
   width: '14vw',
   height: '100vh'
@@ -52,7 +63,7 @@ const navConfig = [
   { type: 'element', path: 'chapter-11', title: 'Chapter 11', sub: 'Influencing Organization Value' },
   { type: 'element', path: 'chapter-12', title: 'Chapter 12', sub: 'Tech Evaluation' },
   { type: 'element', path: 'chapter-13', title: 'Chapter 13', sub: 'Work Methodology' },
-  { type: 'group', title: 'Extras' },
+  { type: 'group', title: 'How to' },
   { type: 'element', path: 'guide-1', title: 'Guide 1', sub: 'Business Context Definition' },
   { type: 'element', path: 'guide-2', title: 'Guide 2', sub: 'User Context Definition' },
   { type: 'element', path: 'guide-3', title: 'Guide 3', sub: 'Organization Context Definition' },
@@ -62,6 +73,17 @@ const navConfig = [
 const smoothScroll = css`
   html {
     scroll-behavior: smooth;
+  }
+
+  #page-wrapper::before {
+    content: '';
+    display: block;
+    width: 100%;
+    position: absolute;
+    height: 64px;
+    top: 0;
+    background: linear-gradient(-70deg,#64acff, #5635ca);
+    z-index: 2;
   }
 `
 
@@ -100,10 +122,24 @@ const Aside = styled.aside`
       margin-bottom: 0.6rem;
       padding-left: 2.3rem;
       padding-right: 0.5rem;
+      transition: left;
+      position: relative;
 
       &.current {
-        font-weight: bold;
         color: blue;
+      }
+
+      &:hover {
+        left: -2px;
+        
+        &::before {
+          content: '›';
+          display: block;
+          position: absolute;
+          left: 15px;
+          top: -4px;
+          font-size: 2rem;
+        }
       }
     }
   }
@@ -112,34 +148,39 @@ const Aside = styled.aside`
 const AsideWrapper = styled.div`
   position: sticky;
   top: 0;
-  width: 17vw;
+  width: 16.3vw;
   height: 100vh;
   pointer-events: none;
   z-index: 1;
 `
+
+const TOCLineWrapper = ({ children, paddingTop, isGroup }) => {
+  if (isGroup) {
+    return (
+      <Th>{children}</Th>
+    )
+  } else {
+    return (
+      <Td>{children}</Td>
+    )
+  }
+} 
   
 const NavTable = memo(({ route, addRef }: { route: string, addRef: (string) => void }) => {
   return (
     <Table size="sm" w='100%' mb='20px' mt='10px'>
       {navConfig.map((entry) => {
-        const rowRef = useRef()
-        addRef(rowRef)
         const path = `/training/${entry.path}`
         const isGroup = entry.type === 'group'
         const hasSub = entry.sub
-        const LineWrapper = ({ children, paddingTop }) => {
-          if (isGroup) {
-            return (
-              <Th>{children}</Th>
-            )
-          } else {
-            return (
-              <Td>{children}</Td>
-            )
-          }
-        } 
-        const rowClass = path === route ? { className: 'active' } : null
-        const clickHandler = path === route ? {
+        const isCurrent = path === route
+        const [expanded, setExpanded] = useState(isCurrent)
+
+        const rowRef = useRef()
+        addRef(rowRef)
+        
+        const rowClass = isCurrent ? { className: 'active' } : null
+        const clickHandler = isCurrent ? {
           onClick: (event) => {
             console.log('self link click')
             event.preventDefault()
@@ -148,14 +189,14 @@ const NavTable = memo(({ route, addRef }: { route: string, addRef: (string) => v
         return (
           <Tr key={entry.title} {...rowClass} ref={rowRef}>
             <Box ml='0.5vw'>
-              <LineWrapper paddingTop='0.8rem'>{isGroup ? entry.title : (
+              <TOCLineWrapper paddingTop='0.8rem' isGroup={isGroup}>{isGroup ? entry.title : (
                 <NextLink passHref href={path}>
                   <a {...clickHandler}>
                     <Text as='span' fontWeight='bold'>{entry.title}</Text>
                     {hasSub && (<><br /><Text as='span' color='gray'>{entry.sub}</Text></>)}
                   </a>
                 </NextLink>
-              )}</LineWrapper>
+              )}</TOCLineWrapper>
             </Box>
           </Tr>)
       })}
@@ -177,23 +218,25 @@ export default function TrainingLayout(props) {
   const observer = useMemo(() => {
     if (process.browser) {
       return new IntersectionObserver((entries) => {
-        const currentEntry = TOC.current.find((entry) => entry?.current?.actual)
-        const chapterTOC = currentEntry.current.children['toc-content']
+        const currentChapter = TOC.current.find((entry) => entry?.current?.actual)
+        const chapterTOC = currentChapter.current.children['toc-content']
         entries.forEach(({ isIntersecting, target, boundingClientRect, }) => {
-          const { y } = boundingClientRect
-          const leaving = y < 0
-          if (leaving) { // literally leaving the viewport at the top as we scroll down
-            const id = target.parentNode.children[0].id
-            const query = `a[href~=\\#${id}]`
-            const currentTOCItem = chapterTOC.querySelector(query)
-            Array.from(chapterTOC.children).forEach(li => li.classList.remove('current'))
-            currentTOCItem.parentNode.classList.add('current')
-          } else if (y < 250){ // they enter at the top as we scroll up
-            const TOCChildrens = Array.from(chapterTOC.children)
-            const currentIndex = TOCChildrens.findIndex(node => node.classList.contains('current'))
-            if (currentIndex > 0) {
-              TOCChildrens.forEach(li => li.classList.remove('current'))
-              TOCChildrens[currentIndex - 1].classList.add('current')
+          if (!manualContentNavigation) {
+            const { y } = boundingClientRect
+            const leaving = y < 0
+            if (leaving) { // literally leaving the viewport at the top as we scroll down
+              const id = target.parentNode.children[0].id
+              const query = `a[href~=\\#${id}]`
+              const currentTOCItem = chapterTOC.querySelector(query)
+              Array.from(chapterTOC.children).forEach(li => li.classList.remove('current'))
+              currentTOCItem.parentNode.classList.add('current')
+            } else if (y < 250){ // they enter at the top as we scroll up
+              const TOCChildrens = Array.from(chapterTOC.children)
+              const currentIndex = TOCChildrens.findIndex(node => node.classList.contains('current'))
+              if (currentIndex > 0) {
+                TOCChildrens.forEach(li => li.classList.remove('current'))
+                TOCChildrens[currentIndex - 1].classList.add('current')
+              }
             }
           }
         })
@@ -225,6 +268,7 @@ export default function TrainingLayout(props) {
         )
         done = true
       }
+      trackScrollEnd()
     }
     window.addEventListener('scroll', onScroll, { passive: true })
 
@@ -252,9 +296,9 @@ export default function TrainingLayout(props) {
       const TOCIndex = navConfig.findIndex(entry => {
         return entry.path === toLeave
       })
-      const currentEntry = TOC.current[TOCIndex]?.current
-      currentEntry.actual = false
-      const chapterTOC = currentEntry.children['toc-content']
+      const currentChapter = TOC.current[TOCIndex]?.current
+      currentChapter.actual = false
+      const chapterTOC = currentChapter.children['toc-content']
       if (chapterTOC) {
         chapterTOC.remove()
       }
@@ -263,6 +307,7 @@ export default function TrainingLayout(props) {
     router.events.on('routeChangeStart', handleRouteChangeStart)
 
     return () => {
+      observer.disconnect()
       router.events.off('routeChangeComplete', handleRouteChangeComplete)
       router.events.off('routeChangeStart', handleRouteChangeStart)
     }
@@ -275,7 +320,7 @@ export default function TrainingLayout(props) {
   return (
     <>
       <Global styles={smoothScroll} />
-      <Header background='linear-gradient(-70deg,#5635ca,#64acff)' padding={3} />
+      <Header background='black' padding={3} />
       <Flex
         direction='row'
         align='center'
@@ -310,26 +355,36 @@ function createContentTOC(contentRef, url, navConfig, TOC, observer) {
   const TOCIndex = navConfig.findIndex(entry => {
     return entry.path === route
   })
-  const currentEntry = TOC.current[TOCIndex].current
-  if (currentEntry) {    
+  const currentChapter = TOC.current[TOCIndex]?.current
+  if (currentChapter) {    
     const fragment = document.createDocumentFragment()
     const ul = document.createElement('ul')
     ul.id = 'toc-content'
 
-    Array.from(headings).forEach(node => {
-      const notionTitle = node.parentNode.children[2]
-      observer.observe(notionTitle)
-      currentEntry.actual = true
+    Array.from(headings).forEach(notionHeading => {
+      const notionTitle = notionHeading.parentNode.children[2]
+      const target = document.createElement('div')
+      target.setAttribute('style', 'position: relative; top: -250px;')
+      notionTitle.parentNode.appendChild(target)
+      observer.observe(target)
+      currentChapter.actual = true
 
       const title = notionTitle.textContent
       const li = document.createElement('li')
       const a = document.createElement('a')
       a.textContent = title
-      a.href = `#${node.id}`
+      a.href = `#${notionHeading.id}`
+      a.onclick = (event) => {
+        manualContentNavigation = true
+        const chapterTOC = currentChapter.children['toc-content']
+        const TOCChildrens = Array.from(chapterTOC.children)
+        TOCChildrens.forEach(li => li.classList.remove('current'))
+        event.target.parentNode.classList.add('current')
+      }
       li.appendChild(a)
       ul.appendChild(li)
     })
     fragment.appendChild(ul)
-    currentEntry.appendChild(fragment)
+    currentChapter.appendChild(fragment)
   }
 }

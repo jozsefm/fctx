@@ -26,8 +26,15 @@ export const getServerSideProps = withSession(async function (props) {
     res.statusCode = 302
     return { props: {} }
   } else {
-    const clientProps = await resolveNotionPage(notionPageId)
-    return { props: clientProps }
+    try {
+      const clientProps = await resolveNotionPage(notionPageId)
+      return { props: clientProps }
+    } catch (error) {
+      // TODO implement handling this on the client
+      console.error('Failed to fetch from Notion: ', error)
+      res.statusCode = 500
+      return { props: { error: 'cms'} }
+    }
   }
 
 } as SSRHandlerWithSession)

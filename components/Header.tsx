@@ -223,7 +223,7 @@ const Header = (props) => {
       p={padding || 8}
       bg={background || 'transparent'}
       color='white'
-      zIndex='2'
+      zIndex='3'
       pos='relative'
       {...props}
     >
