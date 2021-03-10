@@ -16,6 +16,7 @@ import {
   Box,
 } from '@chakra-ui/react'
 import { CgPushChevronLeft, CgPushChevronRight } from 'react-icons/cg'
+import { ChevronDownIcon, ChevronUpIcon } from '@chakra-ui/icons'
 import NextLink from 'next/link'
 import Header from './Header'
 import styled from '@emotion/styled'
@@ -108,7 +109,17 @@ const Aside = styled.aside`
   tr.active {
     background-color: #ececec;
     border-right: 1px solid #ccc;
+    user-select: none;
+
+    &.collapsed ul {
+      display: none;
+    }
+
+    & div:hover {
+      cursor: pointer;
+    }
   }
+
   
   a.done {
     color: #2ea647;
@@ -126,7 +137,7 @@ const Aside = styled.aside`
       position: relative;
 
       &.current {
-        color: blue;
+        color: #0040ff;
       }
 
       &:hover {
@@ -154,6 +165,12 @@ const AsideWrapper = styled.div`
   z-index: 1;
 `
 
+const TOCLink = styled.a`
+  &:focus, &:active {
+    outline: none;
+  }
+`
+
 const TOCLineWrapper = ({ children, paddingTop, isGroup }) => {
   if (isGroup) {
     return (
@@ -174,28 +191,46 @@ const NavTable = memo(({ route, addRef }: { route: string, addRef: (string) => v
         const isGroup = entry.type === 'group'
         const hasSub = entry.sub
         const isCurrent = path === route
-        const [expanded, setExpanded] = useState(isCurrent)
-
+        const [expanded, setExpanded] = useState(true)
         const rowRef = useRef()
         addRef(rowRef)
+        const rowClass = isCurrent ? expanded ? { className: 'active' } : { className: 'active collapsed' } : null
         
-        const rowClass = isCurrent ? { className: 'active' } : null
-        const clickHandler = isCurrent ? {
+        const titleClickHandler = isCurrent ? {
           onClick: (event) => {
-            console.log('self link click')
             event.preventDefault()
             // TODO implement toggle TOC
-        }} : null
+            setExpanded(!expanded)
+          }
+        } : null
+        
+        const linkBlocker = isCurrent ? {
+          onClick: (event) => {
+            event.preventDefault()
+          }
+        } : null
+        
         return (
           <Tr key={entry.title} {...rowClass} ref={rowRef}>
-            <Box ml='0.5vw'>
+            <Box ml='0.5vw' pos='relative' {...titleClickHandler}>
               <TOCLineWrapper paddingTop='0.8rem' isGroup={isGroup}>{isGroup ? entry.title : (
-                <NextLink passHref href={path}>
-                  <a {...clickHandler}>
-                    <Text as='span' fontWeight='bold'>{entry.title}</Text>
-                    {hasSub && (<><br /><Text as='span' color='gray'>{entry.sub}</Text></>)}
-                  </a>
-                </NextLink>
+                <>
+                  <NextLink passHref href={path}>
+                    <TOCLink {...linkBlocker}>
+                      <Text as='span' fontWeight='bold'>{entry.title}</Text>
+                      {hasSub && (<><br /><Text as='span' color='#4f4f4f'>{entry.sub}</Text></>)}
+                    </TOCLink>
+                  </NextLink>
+                  {isCurrent && hasSub && (
+                    <Box
+                      pos='absolute'
+                      right='20px'
+                      top='12px'
+                      fontSize='1.4rem'>
+                      {expanded ? <ChevronUpIcon /> : <ChevronDownIcon />}
+                    </Box>
+                  )}
+                </>
               )}</TOCLineWrapper>
             </Box>
           </Tr>)
@@ -279,7 +314,7 @@ export default function TrainingLayout(props) {
 
   // to set up TOC even on direct page loads
   useEffect(() => {
-    const url = router.query.page
+    const url = router.asPath
     createContentTOC(contentRef, url, navConfig, TOC, observer)
     return () => observer.disconnect()
   }, [])
