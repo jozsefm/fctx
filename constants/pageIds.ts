@@ -9,3 +9,26 @@ export const pageIds = {
   'chapter-10' : '4e43ae8873b843edab6bc72c04f747e2',
 
 }
+
+export const footerConfig = {
+  intro: {
+    prev: null,
+    next: {
+      title: 'Chapter 1 - Redefine Software',
+      desc: 'Where you will learn about the axioms of Full Context Development',
+      link: 'chapter-1'
+    }
+  },
+  'chapter-1':{
+    prev: {
+      title: 'Introduction',
+      desc: 'The general goals of the training',
+      link: 'intro'
+    },
+    next: {
+      title: 'Chapter 2 - Our Unique Insight',
+      desc: 'Where you will learn about the classic situation of developers',
+      link: 'chapter-2'
+    }
+  },
+}

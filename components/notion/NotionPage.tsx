@@ -4,7 +4,7 @@ import cs from 'classnames'
 import { useRouter } from 'next/router'
 import { useSearchParam } from 'react-use'
 import BodyClassName from 'react-body-classname'
-import useDarkMode from 'use-dark-mode'
+
 import { PageBlock } from 'notion-types'
 
 // core notion renderer
@@ -41,7 +41,9 @@ export const NotionPage: React.FC<types.PageProps> = ({
   recordMap,
   error,
   pageId,
-  html
+  html,
+  footerData,
+  darkMode
 }) => {
   const router = useRouter()
   const lite = useSearchParam('lite')
@@ -49,11 +51,9 @@ export const NotionPage: React.FC<types.PageProps> = ({
   const params: any = {}
   if (lite) params.lite = lite
 
-  // lite mode is for oembed
-  const isLiteMode = lite === 'true'
   const searchParams = new URLSearchParams(params)
 
-  const darkMode = useDarkMode(false, { classNameDark: 'dark-mode' })
+
 
   if (router.isFallback) {
     return <Loading />
@@ -78,16 +78,9 @@ export const NotionPage: React.FC<types.PageProps> = ({
 
   const siteMapPageUrl = mapPageUrl(recordMap, searchParams)
 
-  // const isRootPage =
-  //   parsePageId(block.id) === parsePageId(site.rootNotionPageId)
-  // const showTableOfContents = block.type === 'page'
-  const minTableOfContentsItems = 3
-
   return (
     <>
       <Head title={`${title} • Full Context Development`}/>
-
-      {isLiteMode && <BodyClassName className='notion-lite' />}
 
       <NotionRenderer
         bodyClassName={cs(
@@ -122,12 +115,11 @@ export const NotionPage: React.FC<types.PageProps> = ({
           collectionRow: CollectionRow,
         }}
         recordMap={recordMap}
-        fullPage={!isLiteMode}
-        darkMode={darkMode.value}
+        fullPage={true}
+        darkMode={darkMode}
         previewImages={false}
         showCollectionViewDropdown={true}
         showTableOfContents={false}
-        minTableOfContentsItems={minTableOfContentsItems}
         defaultPageIcon={config.defaultPageIcon}
         defaultPageCover={config.defaultPageCover}
         defaultPageCoverPosition={config.defaultPageCoverPosition}
@@ -135,13 +127,10 @@ export const NotionPage: React.FC<types.PageProps> = ({
         mapImageUrl={mapNotionImageUrl}
         footer={
           <Footer
-            isDarkMode={darkMode.value}
-            toggleDarkMode={darkMode.toggle}
+            navigation={footerData}
           />
         }
       />
-
-      <CustomHtml html={html} />
     </>
   )
 }

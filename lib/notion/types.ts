@@ -13,6 +13,18 @@ export interface PageProps {
   pageId?: string
   error?: PageError
   html?: string
+  footerData?: {
+    next?: {
+      title: string
+      desc: string
+      link: string
+    }
+    prev?: {
+      title: string
+      desc: string
+      link: string
+    }
+  }
 }
 
 export interface Model {

@@ -1,7 +1,7 @@
 import { resolveNotionPage } from 'lib/notion/resolve-notion-page'
 import { NotionPage } from 'components/notion/NotionPage'
 import withSession, { SSRHandlerWithSession } from 'lib/session'
-import { pageIds } from 'constants/pageIds'
+import { pageIds, footerConfig } from 'constants/pageIds'
 
 export const getServerSideProps = withSession(async function (props) {
   const { req, res } = props
@@ -20,6 +20,8 @@ export const getServerSideProps = withSession(async function (props) {
     page = page.split('.json?page=')[1]
   }
 
+  const footerData = footerConfig[page]
+
   const notionPageId = pageIds[page]
   if (!notionPageId) {
     res.setHeader('location', '/') // maybe a 404 redirect would be better
@@ -28,7 +30,12 @@ export const getServerSideProps = withSession(async function (props) {
   } else {
     try {
       const clientProps = await resolveNotionPage(notionPageId)
-      return { props: clientProps }
+      return {
+        props: {
+          ...clientProps,
+          footerData: footerData || null
+        }
+      }
     } catch (error) {
       // TODO implement handling this on the client
       console.error('Failed to fetch from Notion: ', error)

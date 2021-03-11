@@ -1,4 +1,4 @@
-import { useMemo, useRef, memo, useEffect, useState } from 'react'
+import { useMemo, useRef, memo, useEffect, useState, cloneElement, useCallback } from 'react'
 import {
   Flex,
   Button,
@@ -16,6 +16,8 @@ import {
   Box,
 } from '@chakra-ui/react'
 import { CgPushChevronLeft, CgPushChevronRight } from 'react-icons/cg'
+import { IoSunnyOutline, IoMoonSharp } from 'react-icons/io5'
+import { BsPeopleCircle } from 'react-icons/bs'
 import { ChevronDownIcon, ChevronUpIcon } from '@chakra-ui/icons'
 import NextLink from 'next/link'
 import Header from './Header'
@@ -23,6 +25,7 @@ import styled from '@emotion/styled'
 import { Global, css } from '@emotion/react'
 import { Scrollbars } from 'rc-scrollbars'
 import { useRouter } from 'next/router'
+import useDarkMode from 'use-dark-mode'
 
 let lastScroll = Date.now()
 let manualContentNavigation = false
@@ -85,6 +88,31 @@ const smoothScroll = css`
     top: 0;
     background: linear-gradient(-70deg,#64acff, #5635ca);
     z-index: 2;
+  }
+
+  #page-header {
+    width: 100%;
+    height: 3rem;
+    background-color: white;
+    border-bottom: 1px solid rgba(150,150,150,0.3);
+    position: sticky;
+    top: -1px;
+    z-index: 1;
+
+    display: flex;
+    justify-content: flex-end;
+
+    #secondary-user {
+      transition-property: opacity;
+      transition-duration: 300ms;
+      opacity: 1;
+    }
+
+    .top-visible {
+      #secondary-user {
+        opacity: 0;
+      }
+    }
   }
 `
 
@@ -241,6 +269,7 @@ const NavTable = memo(({ route, addRef }: { route: string, addRef: (string) => v
 export default function TrainingLayout(props) {
   const TOC = useRef([])
   const router = useRouter()
+  const darkMode = useDarkMode(false, { classNameDark: 'dark-mode' })
   let route = ''
   if (process.browser) {
     route = useMemo(() => {
@@ -250,6 +279,8 @@ export default function TrainingLayout(props) {
   }
   let buttonRef: any = useRef()
   const contentRef: any = useRef()
+  const headerRef: any = useRef()
+
   const observer = useMemo(() => {
     if (process.browser) {
       return new IntersectionObserver((entries) => {
@@ -263,11 +294,11 @@ export default function TrainingLayout(props) {
               const id = target.parentNode.children[0].id
               const query = `a[href~=\\#${id}]`
               const currentTOCItem = chapterTOC.querySelector(query)
-              Array.from(chapterTOC.children).forEach(li => li.classList.remove('current'))
+              Array.from(chapterTOC.children).forEach((li: HTMLElement) => li.classList.remove('current'))
               currentTOCItem.parentNode.classList.add('current')
-            } else if (y < 250){ // they enter at the top as we scroll up
-              const TOCChildrens = Array.from(chapterTOC.children)
-              const currentIndex = TOCChildrens.findIndex(node => node.classList.contains('current'))
+            } else if (y < 250) { // they enter at the top as we scroll up
+              const TOCChildrens: HTMLElement[] = Array.from(chapterTOC.children)
+              const currentIndex = TOCChildrens.findIndex((node: HTMLElement) => node.classList.contains('current'))
               if (currentIndex > 0) {
                 TOCChildrens.forEach(li => li.classList.remove('current'))
                 TOCChildrens[currentIndex - 1].classList.add('current')
@@ -276,7 +307,7 @@ export default function TrainingLayout(props) {
           }
         })
       }, {
-          threshold: 1
+        threshold: 1
       })
     }
   }, [])
@@ -289,34 +320,35 @@ export default function TrainingLayout(props) {
     let done = false
     const onScroll = function () {
       const deltaY = window.pageYOffset
-      if (deltaY < 60) {
+      if (deltaY < 60) { // didn't pass the height of the nav bar
         const marginTop = 60 - deltaY
         buttonRef.current.setAttribute(
           'style',
           `margin-top: ${marginTop}px`
         )
         done = false
-      } else if (!done) {
+        headerRef?.current?.classList.add('top-visible')
+      } else if (!done) { // passed it for the first time while scrolling
         buttonRef.current.setAttribute(
           'style',
           `margin-top: 0`
         )
         done = true
+        headerRef?.current?.classList.remove('top-visible')
       }
+
       trackScrollEnd()
     }
     window.addEventListener('scroll', onScroll, { passive: true })
 
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-    }
-  }, [])
-
-  // to set up TOC even on direct page loads
-  useEffect(() => {
+    // to set up TOC even on direct page loads
     const url = router.asPath
     createContentTOC(contentRef, url, navConfig, TOC, observer)
-    return () => observer.disconnect()
+
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      observer.disconnect()
+    }
   }, [])
 
   // to set up TOC on normal navigation
@@ -341,6 +373,10 @@ export default function TrainingLayout(props) {
     }
     router.events.on('routeChangeStart', handleRouteChangeStart)
 
+    if (process.browser) {
+      createContentHeader(contentRef, headerRef)
+    }
+
     return () => {
       observer.disconnect()
       router.events.off('routeChangeComplete', handleRouteChangeComplete)
@@ -351,6 +387,18 @@ export default function TrainingLayout(props) {
   const addRef = useMemo(() => {
     return ref => TOC.current.length < navConfig.length && TOC.current.push(ref)
   }, [TOC])
+
+  const toggleDarkModeCb = useCallback(
+    (e) => {
+      e.preventDefault()
+      darkMode.toggle()
+    },
+    [darkMode.toggle]
+  )
+
+  const propsChildren = useMemo(() => {
+    return cloneElement(props.children, { darkMode: darkMode.value })
+  }, [props.children, darkMode.value])
   
   return (
     <>
@@ -362,7 +410,6 @@ export default function TrainingLayout(props) {
         w='100%'
         m='0 auto'
         id='page-wrapper'
-        {...props}
       >
         <AsideWrapper>
           <Aside>
@@ -377,8 +424,16 @@ export default function TrainingLayout(props) {
           </Aside>
         </AsideWrapper>
         <Box ref={contentRef} w='100%' id='content'>
-          {props.children}
+          {propsChildren}
         </Box>
+        {router.asPath !== '/training' && (
+          <Box ref={headerRef} className='top-visible'>
+            <Icon as={BsPeopleCircle} w='1.5rem' h='1.5rem' mt='10px' id='secondary-user'/>
+            <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleDarkModeCb}>
+              <Icon as={darkMode.value ? IoSunnyOutline : IoMoonSharp} w='1.5rem' h='1.5rem' color='gray' mt='10px'/>
+            </Button>
+          </Box>
+        )}
       </Flex>
     </>
   )
@@ -386,6 +441,7 @@ export default function TrainingLayout(props) {
 
 function createContentTOC(contentRef, url, navConfig, TOC, observer) {
   const headings = contentRef?.current?.querySelectorAll('[id]')
+  url = url.split('#')[0] // reload after contentTOC navigation would fail otherwise
   const route = url.replace('/training/', '')
   const TOCIndex = navConfig.findIndex(entry => {
     return entry.path === route
@@ -396,30 +452,51 @@ function createContentTOC(contentRef, url, navConfig, TOC, observer) {
     const ul = document.createElement('ul')
     ul.id = 'toc-content'
 
-    Array.from(headings).forEach(notionHeading => {
+    Array.from(headings).forEach((notionHeading: HTMLElement) => {
       const notionTitle = notionHeading.parentNode.children[2]
-      const target = document.createElement('div')
-      target.setAttribute('style', 'position: relative; top: -250px;')
-      notionTitle.parentNode.appendChild(target)
-      observer.observe(target)
-      currentChapter.actual = true
-
-      const title = notionTitle.textContent
-      const li = document.createElement('li')
-      const a = document.createElement('a')
-      a.textContent = title
-      a.href = `#${notionHeading.id}`
-      a.onclick = (event) => {
-        manualContentNavigation = true
-        const chapterTOC = currentChapter.children['toc-content']
-        const TOCChildrens = Array.from(chapterTOC.children)
-        TOCChildrens.forEach(li => li.classList.remove('current'))
-        event.target.parentNode.classList.add('current')
+      if (notionTitle) {
+        const target = document.createElement('div')
+        target.setAttribute('style', 'position: relative; top: -250px;')
+        notionTitle.parentNode.appendChild(target)
+        observer.observe(target)
+        currentChapter.actual = true
+  
+        const title = notionTitle.textContent
+        const li = document.createElement('li')
+        const a = document.createElement('a')
+        a.textContent = title
+        a.href = `#${notionHeading.id}`
+        a.onclick = (event) => {
+          manualContentNavigation = true
+          const chapterTOC = currentChapter.children['toc-content']
+          const TOCChildrens = Array.from(chapterTOC.children)
+          TOCChildrens.forEach((li: HTMLElement) => li.classList.remove('current'))
+          event.target.parentNode.classList.add('current')
+        }
+        li.appendChild(a)
+        ul.appendChild(li)
       }
-      li.appendChild(a)
-      ul.appendChild(li)
     })
     fragment.appendChild(ul)
     currentChapter.appendChild(fragment)
+  }
+}
+
+function createContentHeader(contentRef, headerRef) {
+  const notionPage: HTMLElement = contentRef?.current?.querySelector('.notion-page-scroller')
+  if (notionPage) { // on root /training it's not there
+    // const notionHeader = contentRef?.current?.querySelector('.notion-header')
+    
+    const pageHeader = document.createElement('div')
+    pageHeader.id = 'page-header'
+    
+    const headerContent = headerRef?.current
+    console.log(headerContent)
+    if (headerContent) {
+      headerContent?.parentNode?.removeChild(headerContent)
+      pageHeader.appendChild(headerContent)
+    }
+  
+    notionPage.insertBefore(pageHeader, notionPage.firstChild)
   }
 }
