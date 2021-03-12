@@ -23,7 +23,7 @@ export const UserProvider = ({ children }) => {
       name: userName
     })
 
-    if (!skipStorage && typeof window !== 'undefined') {
+    if (!skipStorage && process.browser) {
       window.localStorage.setItem('loggedin', 'true')
       window.localStorage.setItem('loggedinStart', `${Date.now()}`)
       window.localStorage.setItem('loggedinUser', `${userName}`)
@@ -33,7 +33,7 @@ export const UserProvider = ({ children }) => {
   const loggedOut = useCallback((skipStorage) => {
     setUser({...init})
 
-    if (!skipStorage && typeof window !== 'undefined') {
+    if (!skipStorage && process.browser) {
       window.localStorage.setItem('loggedin', 'false')
       window.localStorage.removeItem('loggedinStart')
       window.localStorage.removeItem('loggedinUser')
@@ -42,7 +42,7 @@ export const UserProvider = ({ children }) => {
   }, [router])
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
+    if (process.browser) {
       const loggedin = window.localStorage.getItem('loggedin') === 'true'
       const loggedinUser = window.localStorage.getItem('loggedinUser')
       const loggedinStart = parseInt(window.localStorage.getItem('loggedinStart'))

@@ -69,7 +69,7 @@ const HeaderMenuItem = styled(menuItem)`
   a:after {
     display:block;
     content: '';
-    border-bottom: solid 4px #64acff;  
+    border-bottom: solid 3px #64acff;  
     transform: scaleX(0);  
     transition: transform 250ms ease-in-out;
     // transform-origin:  0% 50%;
@@ -81,6 +81,8 @@ const MenuFlexContainer = styled(Flex)`
   > * {
     ${unselectable}
   }
+
+  ${({ fontStyles }) => fontStyles}
 `
 
 const StyledModalContent = styled(ModalContent)`
@@ -178,7 +180,7 @@ const MenuWithSession = ({onLogout, userName}) => (
 )
 
 const Header = (props) => {
-  const { background, padding } = props
+  const { background, padding, fontStyles } = props
   const { user, loggedOut } = useContext(UserContext)
   const [show, setShow] = useState(false)
   const [email, setEmail] = useState('')
@@ -246,6 +248,7 @@ const Header = (props) => {
           justify={['center', 'space-between', 'flex-end', 'flex-end']}
           direction={['column', 'row', 'row', 'row']}
           pt={[4, 4, 0, 0]}
+          fontStyles={fontStyles} //custom stuff used in the styled component
         >
           {!user.loggedIn ? (<MenuWithoutSession onOpen={onOpen} />) : (<MenuWithSession onLogout={onLogout} userName={user.name}/>) }
         </MenuFlexContainer>

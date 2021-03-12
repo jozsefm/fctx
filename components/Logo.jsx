@@ -10,11 +10,11 @@ export default function Logo(props) {
       m='0 auto'
       {...props}
     >
-      <Box w='30px' mr='10px' pos='relative' bottom='-1px'>
+      <Box w='24px' mr='15px' ml='10px' pos='relative' bottom='-2px'>
         <Image priority src='/icon.svg' width={30} height={30} alt='The logo of full context development. A frame that represents the context sorrounding development.'/>
       </Box>
       <Text
-      fontSize="20px"
+      fontSize="1rem"
       fontWeight='500'
       fontFamily='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif'
       letterSpacing='-.015em'

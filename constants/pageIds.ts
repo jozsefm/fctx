@@ -7,28 +7,59 @@ export const pageIds = {
   'chapter-7': 'd834b61a72fe4240b4e22f0d2bf714d3',
   'chapter-8' : 'a09d1161a1344643b72b38f7bd53d760',
   'chapter-10' : '4e43ae8873b843edab6bc72c04f747e2',
-
 }
 
-export const footerConfig = {
-  intro: {
-    prev: null,
-    next: {
-      title: 'Chapter 1 - Redefine Software',
-      desc: 'Where you will learn about the axioms of Full Context Development',
-      link: 'chapter-1'
+export const navConfig = [
+  { type: 'group', title: 'Training' },
+  { type: 'element', path: 'intro', title: 'Introduction' },
+  { type: 'element', path: 'chapter-1', title: 'Chapter 1', sub: 'Redefine Software' },
+  { type: 'element', path: 'chapter-2', title: 'Chapter 2', sub: 'Our Unique Inight' },
+  { type: 'element', path: 'chapter-3', title: 'Chapter 3', sub: 'Defining Business Value' },
+  { type: 'element', path: 'chapter-4', title: 'Chapter 4', sub: 'Business & Development' },
+  { type: 'element', path: 'chapter-5', title: 'Chapter 5', sub: 'Influencing Business Value' },
+  { type: 'element', path: 'chapter-6', title: 'Chapter 6', sub: 'Defining User Value' },
+  { type: 'element', path: 'chapter-7', title: 'Chapter 7', sub: 'Users & Development' },
+  { type: 'element', path: 'chapter-8', title: 'Chapter 8', sub: 'Influencing User Value' },
+  { type: 'element', path: 'chapter-9', title: 'Chapter 9', sub: 'Defining Organization Value' },
+  { type: 'element', path: 'chapter-10', title: 'Chapter 10', sub: 'Organization & Development' },
+  { type: 'element', path: 'chapter-11', title: 'Chapter 11', sub: 'Influencing Organization Value' },
+  { type: 'element', path: 'chapter-12', title: 'Chapter 12', sub: 'Tech Evaluation' },
+  { type: 'element', path: 'chapter-13', title: 'Chapter 13', sub: 'Work Methodology' },
+  { type: 'group', title: 'How to' },
+  { type: 'element', path: 'guide-1', title: 'Guide 1', sub: 'Business Context Definition' },
+  { type: 'element', path: 'guide-2', title: 'Guide 2', sub: 'User Context Definition' },
+  { type: 'element', path: 'guide-3', title: 'Guide 3', sub: 'Organization Context Definition' },
+  { type: 'element', path: 'guide-4', title: 'Guide 4', sub: 'Development Context Definition' }
+]
+
+export const footerConfig = navConfig.reduce((acc, curr, idx, nav) => {
+  if (curr.type === 'element') {
+    let prev = nav[idx - 1]
+    let next = nav[idx + 1]
+    prev = prev?.type === 'group' ? nav[idx - 2] : prev
+    next = next?.type === 'group' ? nav[idx + 2] : next
+    const config = {
+      prev: prev ? {
+        title: prev.sub || prev.title,
+        link: prev.path,
+        type: prev.path.split('-')[0]
+      } : null,
+      next: next ? {
+        title: next.sub,
+        link: next.path,
+        type: next.path.split('-')[0]
+      } : null
     }
-  },
-  'chapter-1':{
-    prev: {
-      title: 'Introduction',
-      desc: 'The general goals of the training',
-      link: 'intro'
-    },
-    next: {
-      title: 'Chapter 2 - Our Unique Insight',
-      desc: 'Where you will learn about the classic situation of developers',
-      link: 'chapter-2'
+
+    if (curr.path === 'chapter-13') {
+      config.next.message = 'Read the first guide'
     }
-  },
-}
+
+    if (curr.path === 'guide-1') {
+      config.prev.message = 'Read the last chapter'
+    }
+
+    acc[curr.path] = config
+  }
+  return acc
+}, {})

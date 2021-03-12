@@ -16,13 +16,15 @@ export interface PageProps {
   footerData?: {
     next?: {
       title: string
-      desc: string
       link: string
+      message?: string
+      type: 'chapter' | 'guide'
     }
     prev?: {
       title: string
-      desc: string
       link: string
+      message?: string
+      type: 'chapter' | 'guide'
     }
   }
 }

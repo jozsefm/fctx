@@ -1,18 +1,74 @@
-import { useCallback } from 'react'
-import * as config from 'lib/notion/config'
 import { PageProps } from 'lib/notion/types'
+import { ChevronRightIcon, ChevronLeftIcon } from '@chakra-ui/icons'
+import styled from '@emotion/styled'
+import NextLink from 'next/link'
 
-import styles from './styles.module.css'
+const StyledFooter = styled.footer`
+  width: var(--notion-max-width);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  margin-bottom: 80px;
+`
 
-// TODO: merge the data and icons from PageSocial with the social links in Footer
+const NavigationBox: any = styled.a`
+  padding: ${({ pd }) => pd};
+  border-radius: 10px;
+  display: flex;
+  border: 2px solid transparent;
+
+  &.next {
+    border-color: #aaa;
+  }
+
+  .chapter {
+    font-size: 1.3rem;
+  }
+
+  .nav {
+    font-size: 0.95rem;
+    color: gray;
+  }
+
+  &:hover {
+    border-color: #64acff;
+    color: #64acff;
+
+    .nav {
+      color: #64acff;
+    }
+  }
+`
+
+const onNavigation = (event) => {
+  if (!event.keyCode || event.keyCode === 13) {
+    window.localStorage.setItem('footerNav', 'true')
+  }
+}
 
 export const Footer: React.FC<{
   navigation: PageProps["footerData"]
 }> = ({ navigation }) => {
   return (
-    <footer className={styles.footer}>
-      {!!navigation && <div>{navigation.prev?.title}</div>}
-      {!!navigation && <div>{navigation.next?.title}</div>}
-    </footer>
+    <StyledFooter>
+      {navigation?.prev && <NextLink passHref href={navigation.prev.link}>
+        <NavigationBox pd='10px 20px 10px 10px' onClick={onNavigation} onKeyPress={onNavigation}>
+          <ChevronLeftIcon h='100%' mr='11px' fontSize='2rem'/>
+          <div>
+            <div className='nav'>{navigation.prev.message || `Read the previous ${navigation.prev.type}`}</div>
+            <div className='chapter'>{navigation.prev.title}</div>
+          </div>
+        </NavigationBox>
+      </NextLink>}
+      {navigation?.next && <NextLink passHref href={navigation.next.link}>
+        <NavigationBox pd='10px 10px 10px 20px' className='next' onClick={onNavigation} onKeyPress={onNavigation}>
+          <div>
+            <div className='nav'>{navigation.next.message || `Read the next ${navigation.next.type}`}</div>
+            <div className='chapter'>{navigation.next.title}</div>
+          </div>
+          <ChevronRightIcon h='100%' ml='10px' fontSize='2rem'/>
+        </NavigationBox>
+      </NextLink>}
+    </StyledFooter>
   )
 }

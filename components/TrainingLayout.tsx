@@ -18,6 +18,7 @@ import {
 import { CgPushChevronLeft, CgPushChevronRight } from 'react-icons/cg'
 import { IoSunnyOutline, IoMoonSharp } from 'react-icons/io5'
 import { BsPeopleCircle } from 'react-icons/bs'
+import { FaBook, FaBookReader } from 'react-icons/fa'
 import { ChevronDownIcon, ChevronUpIcon } from '@chakra-ui/icons'
 import NextLink from 'next/link'
 import Header from './Header'
@@ -26,6 +27,7 @@ import { Global, css } from '@emotion/react'
 import { Scrollbars } from 'rc-scrollbars'
 import { useRouter } from 'next/router'
 import useDarkMode from 'use-dark-mode'
+import { navConfig } from 'constants/pageIds'
 
 let lastScroll = Date.now()
 let manualContentNavigation = false
@@ -43,6 +45,11 @@ const scrollerSize = {
   height: '100vh'
 }
 
+const readModeScrollerSize = {
+  width: '0',
+  height: '100vh'
+}
+
 const noBg = {
   backgroundColor: 'transparent'
 }
@@ -51,28 +58,12 @@ const noOutline = {
   outline: 'none'
 }
 
-const navConfig = [
-  { type: 'group', title: 'Training' },
-  { type: 'element', path: 'intro', title: 'Introduction' },
-  { type: 'element', path: 'chapter-1', title: 'Chapter 1', sub: 'Redefine Software' },
-  { type: 'element', path: 'chapter-2', title: 'Chapter 2', sub: 'Our Unique Inight' },
-  { type: 'element', path: 'chapter-3', title: 'Chapter 3', sub: 'Defining Business Value' },
-  { type: 'element', path: 'chapter-4', title: 'Chapter 4', sub: 'Business & Development' },
-  { type: 'element', path: 'chapter-5', title: 'Chapter 5', sub: 'Influencing Business Value' },
-  { type: 'element', path: 'chapter-6', title: 'Chapter 6', sub: 'Defining User Value' },
-  { type: 'element', path: 'chapter-7', title: 'Chapter 7', sub: 'Users & Development' },
-  { type: 'element', path: 'chapter-8', title: 'Chapter 8', sub: 'Influencing User Value' },
-  { type: 'element', path: 'chapter-9', title: 'Chapter 9', sub: 'Defining Organization Value' },
-  { type: 'element', path: 'chapter-10', title: 'Chapter 10', sub: 'Organization & Development' },
-  { type: 'element', path: 'chapter-11', title: 'Chapter 11', sub: 'Influencing Organization Value' },
-  { type: 'element', path: 'chapter-12', title: 'Chapter 12', sub: 'Tech Evaluation' },
-  { type: 'element', path: 'chapter-13', title: 'Chapter 13', sub: 'Work Methodology' },
-  { type: 'group', title: 'How to' },
-  { type: 'element', path: 'guide-1', title: 'Guide 1', sub: 'Business Context Definition' },
-  { type: 'element', path: 'guide-2', title: 'Guide 2', sub: 'User Context Definition' },
-  { type: 'element', path: 'guide-3', title: 'Guide 3', sub: 'Organization Context Definition' },
-  { type: 'element', path: 'guide-4', title: 'Guide 4', sub: 'Development Context Definition' }
-]
+const headingFontStyles = `
+  a {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+`
   
 const smoothScroll = css`
   html {
@@ -86,7 +77,7 @@ const smoothScroll = css`
     position: absolute;
     height: 64px;
     top: 0;
-    background: linear-gradient(-70deg,#64acff, #5635ca);
+    background: linear-gradient(-70deg,#64acffbf, #5635cab3);
     z-index: 2;
   }
 
@@ -102,14 +93,14 @@ const smoothScroll = css`
     display: flex;
     justify-content: flex-end;
 
-    #secondary-user {
+    .to-hide {
       transition-property: opacity;
       transition-duration: 300ms;
       opacity: 1;
     }
 
     .top-visible {
-      #secondary-user {
+      .to-hide {
         opacity: 0;
       }
     }
@@ -127,6 +118,7 @@ const Aside = styled.aside`
   box-shadow: 0 2px 3px rgb(0 0 0 / 6%);
   border-right: 1px solid rgba(150,150,150,0.3);
   z-index: 2;
+  color: #777;
 
   &.closed {
     width: 30px;
@@ -148,6 +140,9 @@ const Aside = styled.aside`
     }
   }
 
+  th, td {
+    border-bottom: none;
+  }
   
   a.done {
     color: #2ea647;
@@ -165,7 +160,7 @@ const Aside = styled.aside`
       position: relative;
 
       &.current {
-        color: #0040ff;
+        color: #64acff;
       }
 
       &:hover {
@@ -190,7 +185,17 @@ const AsideWrapper = styled.div`
   width: 16.3vw;
   height: 100vh;
   pointer-events: none;
-  z-index: 1;
+  z-index: 2;
+  transition-property: width;
+  transition-duration: 200ms;
+
+  &.readMode {
+    width: 0;
+
+    aside {
+      width: 0;
+    }
+  }
 `
 
 const TOCLink = styled.a`
@@ -202,7 +207,7 @@ const TOCLink = styled.a`
 const TOCLineWrapper = ({ children, paddingTop, isGroup }) => {
   if (isGroup) {
     return (
-      <Th>{children}</Th>
+      <Th color='black'>{children}</Th>
     )
   } else {
     return (
@@ -267,6 +272,7 @@ const NavTable = memo(({ route, addRef }: { route: string, addRef: (string) => v
   )
 })
 export default function TrainingLayout(props) {
+  const [readMode, setReadMode] = useState(false)
   const TOC = useRef([])
   const router = useRouter()
   const darkMode = useDarkMode(false, { classNameDark: 'dark-mode' })
@@ -355,6 +361,14 @@ export default function TrainingLayout(props) {
   useEffect(() => {
     const handleRouteChangeComplete = (url) => {
       createContentTOC(contentRef, url, navConfig, TOC, observer)
+      const footerNavEvent = window.localStorage.getItem('footerNav') === 'true'
+      if (footerNavEvent) {
+        setTimeout(() => {
+          window.scrollTo(0, 0)
+        }, 100)
+        console.log('go to top')
+        window.localStorage.removeItem('footerNav')
+      }
     }
     router.events.on('routeChangeComplete', handleRouteChangeComplete)
 
@@ -373,9 +387,7 @@ export default function TrainingLayout(props) {
     }
     router.events.on('routeChangeStart', handleRouteChangeStart)
 
-    if (process.browser) {
-      createContentHeader(contentRef, headerRef)
-    }
+    createContentHeader(contentRef, headerRef)
 
     return () => {
       observer.disconnect()
@@ -399,11 +411,15 @@ export default function TrainingLayout(props) {
   const propsChildren = useMemo(() => {
     return cloneElement(props.children, { darkMode: darkMode.value })
   }, [props.children, darkMode.value])
+
+  const toggleReadMode = useCallback(() => {
+    setReadMode(!readMode)
+  }, [readMode])
   
   return (
     <>
       <Global styles={smoothScroll} />
-      <Header background='black' padding={3} />
+      <Header background='rgb(36, 41, 46)' padding='14px' fontStyles={headingFontStyles}/>
       <Flex
         direction='row'
         align='center'
@@ -411,13 +427,10 @@ export default function TrainingLayout(props) {
         m='0 auto'
         id='page-wrapper'
       >
-        <AsideWrapper>
+        <AsideWrapper className={readMode ? 'readMode' : null}>
           <Aside>
-            <Scrollbars style={scrollerSize} universal autoHide hideTracksWhenNotNeeded>
+            <Scrollbars style={readMode ? readModeScrollerSize : scrollerSize} universal autoHide hideTracksWhenNotNeeded>
               <Flex direction='row' justifyContent='flex-end' w='100%' ref={buttonRef}>  
-                <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} position='fixed'>
-                  <Icon as={CgPushChevronLeft} w='1.5rem' h='1.5rem' color='gray' mr='-10px'/>
-                </Button>
               </Flex>
               <NavTable route={route} addRef={addRef}/>
             </Scrollbars>
@@ -428,9 +441,13 @@ export default function TrainingLayout(props) {
         </Box>
         {router.asPath !== '/training' && (
           <Box ref={headerRef} className='top-visible'>
-            <Icon as={BsPeopleCircle} w='1.5rem' h='1.5rem' mt='10px' id='secondary-user'/>
+            <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleReadMode}>
+              {readMode
+                ? <Icon as={FaBook} w='1.5rem' h='1.5rem' mt='10px' color='rgb(128, 128, 128)' />
+                : <Icon as={FaBookReader} w='1.5rem' h='1.5rem' mt='10px' color='rgb(128, 128, 128)' />}
+            </Button>
             <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleDarkModeCb}>
-              <Icon as={darkMode.value ? IoSunnyOutline : IoMoonSharp} w='1.5rem' h='1.5rem' color='gray' mt='10px'/>
+              <Icon as={darkMode.value ? IoSunnyOutline : IoMoonSharp} w='1.5rem' h='1.5rem' color='gray' mt='10px' />
             </Button>
           </Box>
         )}
@@ -454,7 +471,7 @@ function createContentTOC(contentRef, url, navConfig, TOC, observer) {
 
     Array.from(headings).forEach((notionHeading: HTMLElement) => {
       const notionTitle = notionHeading.parentNode.children[2]
-      if (notionTitle) {
+      if (notionTitle && notionHeading.id !== 'page-header') { // id check is to skip adding the footer content through the custom page header we add
         const target = document.createElement('div')
         target.setAttribute('style', 'position: relative; top: -250px;')
         notionTitle.parentNode.appendChild(target)
@@ -466,12 +483,13 @@ function createContentTOC(contentRef, url, navConfig, TOC, observer) {
         const a = document.createElement('a')
         a.textContent = title
         a.href = `#${notionHeading.id}`
-        a.onclick = (event) => {
+        // @ts-ignore
+        a.onclick = (event: { target: HTMLElement }) => {
           manualContentNavigation = true
           const chapterTOC = currentChapter.children['toc-content']
           const TOCChildrens = Array.from(chapterTOC.children)
           TOCChildrens.forEach((li: HTMLElement) => li.classList.remove('current'))
-          event.target.parentNode.classList.add('current')
+          ;(event.target.parentNode as HTMLElement).classList.add('current')
         }
         li.appendChild(a)
         ul.appendChild(li)
@@ -491,7 +509,6 @@ function createContentHeader(contentRef, headerRef) {
     pageHeader.id = 'page-header'
     
     const headerContent = headerRef?.current
-    console.log(headerContent)
     if (headerContent) {
       headerContent?.parentNode?.removeChild(headerContent)
       pageHeader.appendChild(headerContent)
