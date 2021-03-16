@@ -26,7 +26,8 @@ export interface PageProps {
       message?: string
       type: 'chapter' | 'guide'
     }
-  }
+  },
+  darkMode?: any
 }
 
 export interface Model {

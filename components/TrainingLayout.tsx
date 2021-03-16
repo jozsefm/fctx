@@ -19,6 +19,7 @@ import { CgPushChevronLeft, CgPushChevronRight } from 'react-icons/cg'
 import { IoSunnyOutline, IoMoonSharp } from 'react-icons/io5'
 import { BsPeopleCircle } from 'react-icons/bs'
 import { FaBook, FaBookReader } from 'react-icons/fa'
+import { HiSpeakerphone } from 'react-icons/hi'
 import { ChevronDownIcon, ChevronUpIcon } from '@chakra-ui/icons'
 import NextLink from 'next/link'
 import Header from './Header'
@@ -65,25 +66,48 @@ const headingFontStyles = `
   }
 `
   
-const smoothScroll = css`
+const globalCss = css`
   html {
     scroll-behavior: smooth;
   }
 
-  #page-wrapper::before {
-    content: '';
-    display: block;
-    width: 100%;
-    position: absolute;
-    height: 64px;
-    top: 0;
-    background: linear-gradient(-70deg,#64acffbf, #5635cab3);
-    z-index: 2;
+  .dark-mode {
+    background: var(--bg-color);
+    #page-header {
+      background: var(--bg-color);
+      border-bottom: none;
+    }
+
+    nav {
+      border-bottom: 1px solid rgba(150,150,150,0.3);
+    }
+
+    aside {
+      background: rgb(41, 46, 49);
+      color: white;
+
+      th {
+        color: white;
+      }
+
+      tr.active {
+        background: rgb(34, 38, 40);
+        border-right: 1px solid #4f4f4f;
+      }
+
+      a span {
+        color: #939393;
+
+        &.title {
+          color: white;
+        }
+      }
+    }
   }
 
   #page-header {
     width: 100%;
-    height: 3rem;
+    height: 3.2rem;
     background-color: white;
     border-bottom: 1px solid rgba(150,150,150,0.3);
     position: sticky;
@@ -91,17 +115,42 @@ const smoothScroll = css`
     z-index: 1;
 
     display: flex;
-    justify-content: flex-end;
+    justify-content: center;
+    align-items: center;
 
-    .to-hide {
+    .buttons {
+      position: absolute;
+      right: 0;
+    }
+
+    .to-reveal {
       transition-property: opacity;
       transition-duration: 300ms;
       opacity: 1;
     }
 
-    .top-visible {
-      .to-hide {
+    &.top-visible {
+      .to-reveal {
         opacity: 0;
+      }
+    }
+
+    .notion-header {
+      display: flex;
+      position: relative;
+      width: auto;
+      height: 3.2rem;
+      min-height: 3.2rem;
+      background: none;
+      
+      .nav-header {
+        height: 3.2rem;
+        position: static;
+
+        .title {
+          font-size: 1rem;
+          font-weight: 600;
+        }
       }
     }
   }
@@ -113,12 +162,19 @@ const Aside = styled.aside`
   top: 0;
   width: 14vw;
   height: 100vh;
-  background-color: #e8e8e84d;
+  background-color: #f8f8f8;
   align-self: flex-start;
   box-shadow: 0 2px 3px rgb(0 0 0 / 6%);
   border-right: 1px solid rgba(150,150,150,0.3);
   z-index: 2;
   color: #777;
+  transition-property: width;
+  transition-duration: 200ms;
+
+  .rc-scrollbars-container {
+    transition-property: width;
+    transition-duration: 100ms;
+  }
 
   &.closed {
     width: 30px;
@@ -128,7 +184,7 @@ const Aside = styled.aside`
 
   tr.active {
     background-color: #ececec;
-    border-right: 1px solid #ccc;
+    border-right: 1px solid #dbdbdb;
     user-select: none;
 
     &.collapsed ul {
@@ -250,7 +306,7 @@ const NavTable = memo(({ route, addRef }: { route: string, addRef: (string) => v
                 <>
                   <NextLink passHref href={path}>
                     <TOCLink {...linkBlocker}>
-                      <Text as='span' fontWeight='bold'>{entry.title}</Text>
+                      <Text as='span' className='title' fontWeight='bold'>{entry.title}</Text>
                       {hasSub && (<><br /><Text as='span' color='#4f4f4f'>{entry.sub}</Text></>)}
                     </TOCLink>
                   </NextLink>
@@ -285,14 +341,15 @@ export default function TrainingLayout(props) {
   }
   let buttonRef: any = useRef()
   const contentRef: any = useRef()
-  const headerRef: any = useRef()
-
+  const notionHeaderButtonsRef: any = useRef()
+  const notionHeaderRef: any = useRef()
+  
   const observer = useMemo(() => {
     if (process.browser) {
       return new IntersectionObserver((entries) => {
         const currentChapter = TOC.current.find((entry) => entry?.current?.actual)
         const chapterTOC = currentChapter.current.children['toc-content']
-        entries.forEach(({ isIntersecting, target, boundingClientRect, }) => {
+        entries.forEach(({ isIntersecting, target, boundingClientRect }) => {
           if (!manualContentNavigation) {
             const { y } = boundingClientRect
             const leaving = y < 0
@@ -324,6 +381,7 @@ export default function TrainingLayout(props) {
       `margin-top: 60px`
     )
     let done = false
+    let added = true
     const onScroll = function () {
       const deltaY = window.pageYOffset
       if (deltaY < 60) { // didn't pass the height of the nav bar
@@ -333,14 +391,22 @@ export default function TrainingLayout(props) {
           `margin-top: ${marginTop}px`
         )
         done = false
-        headerRef?.current?.classList.add('top-visible')
       } else if (!done) { // passed it for the first time while scrolling
         buttonRef.current.setAttribute(
           'style',
           `margin-top: 0`
         )
         done = true
-        headerRef?.current?.classList.remove('top-visible')
+      }
+
+      if (deltaY < 400) {
+        if (!added) {
+          notionHeaderRef.current?.classList.add('top-visible')
+          added = true
+        }
+      } else if (added) {
+        notionHeaderRef.current?.classList.remove('top-visible')
+        added = false
       }
 
       trackScrollEnd()
@@ -366,7 +432,6 @@ export default function TrainingLayout(props) {
         setTimeout(() => {
           window.scrollTo(0, 0)
         }, 100)
-        console.log('go to top')
         window.localStorage.removeItem('footerNav')
       }
     }
@@ -387,7 +452,7 @@ export default function TrainingLayout(props) {
     }
     router.events.on('routeChangeStart', handleRouteChangeStart)
 
-    createContentHeader(contentRef, headerRef)
+    createContentHeader(contentRef, notionHeaderButtonsRef, notionHeaderRef)
 
     return () => {
       observer.disconnect()
@@ -400,7 +465,7 @@ export default function TrainingLayout(props) {
     return ref => TOC.current.length < navConfig.length && TOC.current.push(ref)
   }, [TOC])
 
-  const toggleDarkModeCb = useCallback(
+  const toggleDarkMode = useCallback(
     (e) => {
       e.preventDefault()
       darkMode.toggle()
@@ -418,7 +483,7 @@ export default function TrainingLayout(props) {
   
   return (
     <>
-      <Global styles={smoothScroll} />
+      <Global styles={globalCss} />
       <Header background='rgb(36, 41, 46)' padding='14px' fontStyles={headingFontStyles}/>
       <Flex
         direction='row'
@@ -440,14 +505,17 @@ export default function TrainingLayout(props) {
           {propsChildren}
         </Box>
         {router.asPath !== '/training' && (
-          <Box ref={headerRef} className='top-visible'>
+          <Box ref={notionHeaderButtonsRef} className='buttons'>
+            <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline}>
+              <Icon as={HiSpeakerphone} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
+            </Button>
             <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleReadMode}>
               {readMode
-                ? <Icon as={FaBook} w='1.5rem' h='1.5rem' mt='10px' color='rgb(128, 128, 128)' />
-                : <Icon as={FaBookReader} w='1.5rem' h='1.5rem' mt='10px' color='rgb(128, 128, 128)' />}
+                ? <Icon as={FaBook} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
+                : <Icon as={FaBookReader} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />}
             </Button>
-            <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleDarkModeCb}>
-              <Icon as={darkMode.value ? IoSunnyOutline : IoMoonSharp} w='1.5rem' h='1.5rem' color='gray' mt='10px' />
+            <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleDarkMode}>
+              <Icon as={darkMode.value ? IoSunnyOutline : IoMoonSharp} w='1.5rem' h='1.5rem' color='gray' />
             </Button>
           </Box>
         )}
@@ -500,17 +568,25 @@ function createContentTOC(contentRef, url, navConfig, TOC, observer) {
   }
 }
 
-function createContentHeader(contentRef, headerRef) {
+function createContentHeader(contentRef, notionHeaderButtonsRef, notionHeaderRef) {
   const notionPage: HTMLElement = contentRef?.current?.querySelector('.notion-page-scroller')
   if (notionPage) { // on root /training it's not there
-    // const notionHeader = contentRef?.current?.querySelector('.notion-header')
+    const notionHeader = contentRef?.current?.querySelector('.notion-header')
     
     const pageHeader = document.createElement('div')
     pageHeader.id = 'page-header'
+    notionHeaderRef.current = pageHeader
+
+    if (notionHeader) {
+      notionHeader.classList.add('to-reveal')
+      notionHeader?.parentNode?.removeChild(notionHeader)
+      pageHeader.appendChild(notionHeader)
+    }
     
-    const headerContent = headerRef?.current
+    const headerContent = notionHeaderButtonsRef?.current
     if (headerContent) {
       headerContent?.parentNode?.removeChild(headerContent)
+      pageHeader.classList.add('top-visible')
       pageHeader.appendChild(headerContent)
     }
   

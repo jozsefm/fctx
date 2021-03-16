@@ -52,11 +52,17 @@ export const footerConfig = navConfig.reduce((acc, curr, idx, nav) => {
     }
 
     if (curr.path === 'chapter-13') {
+      // @ts-ignore
       config.next.message = 'Read the first guide'
     }
 
     if (curr.path === 'guide-1') {
+      // @ts-ignore
       config.prev.message = 'Read the last chapter'
+    }
+
+    if (config.prev?.link === 'intro') {
+      config.prev.type = 'chapter'
     }
 
     acc[curr.path] = config

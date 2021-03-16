@@ -12,7 +12,7 @@ const StyledFooter = styled.footer`
 `
 
 const NavigationBox: any = styled.a`
-  padding: ${({ pd }) => pd};
+  padding: ${({ pd }: {pd: string}) => pd};
   border-radius: 10px;
   display: flex;
   border: 2px solid transparent;

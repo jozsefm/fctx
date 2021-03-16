@@ -77,7 +77,9 @@ const HeaderMenuItem = styled(menuItem)`
   a:hover:after, a:focus:after { transform: scaleX(1); }
 `
 
-const MenuFlexContainer = styled(Flex)`
+const FilteringFlex = ({ fontStyles, ...restProps }) => <Flex {...restProps} />
+
+const MenuFlexContainer = styled(FilteringFlex)`
   > * {
     ${unselectable}
   }
@@ -216,7 +218,7 @@ const Header = (props) => {
   }, [email])
  
   return (
-    <Flex
+    <FilteringFlex
       as='nav'
       align='center'
       justify='space-between'
@@ -225,7 +227,7 @@ const Header = (props) => {
       p={padding || 8}
       bg={background || 'transparent'}
       color='white'
-      zIndex='3'
+      zIndex='4'
       pos='relative'
       {...props}
     >
@@ -261,7 +263,7 @@ const Header = (props) => {
           {(modalContent === ModalViews.CAPTCHA_VIEW) && <CaptchaModalContent isOpen={isOpen} handleClose={onClose} getAnswerData={getAnswerData} successMessage={CaptchaSuccess} />}
         </StyledModalContent>
       </Modal>
-    </Flex>
+    </FilteringFlex>
   )
 }
  
