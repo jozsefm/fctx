@@ -10,6 +10,7 @@ import { sendSignUpConfirmation } from '../../../lib/sendEmail'
 import br from '../../../lib/badRequest'
 import { validEmail } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
+import { dbSignup } from 'lib/db'
 
 const actionTypes = ['signup', 'resend', 'reset']
 const MIN_IN_MS = 60000
@@ -108,6 +109,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
     
     try {
+      // TODO check from Dynamo instead
       user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), email)))
   
       if (user?.data?.failedEmailDelivery) {
@@ -130,13 +132,20 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   
         try {
           const now = Date.now()
+          let userId
+          try {
+            const [, id] = await dbSignup(email, name)
+            userId = id
+          } catch (error) {
+            logger.send({ message: `DynamoDB error at signup while creating the new user for: ${email}` })
+            throw error  
+          }
           user = await serverClient.query(
             q.Create(q.Collection('User'), {
               credentials: { password },
               data: {
                 status: UNCONFIRMED,
-                name,
-                email,
+                email: `${userId}@fc.tx`,
                 confirmId,
                 appEnvironment,
                 registeredAt: now,
@@ -155,6 +164,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
           } catch (error) {
             logger.send({ message: `Error while sending signup confirmation email to: ${email} - ${name}`, error })
             try { // roll back user from DB
+              // TODO remove from dynamo as well
               await serverClient.query(
                 q.Delete(user.ref)
               )

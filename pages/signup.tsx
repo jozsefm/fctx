@@ -263,8 +263,8 @@ export default function Signup(props) {
               _placeholder={inputPlaceholderStyles}
             />
             <InputRightElement width={isPasswordValidated && isPasswordValid ? '5.4rem' : '4.5rem'}>
-              <Button h="1.75rem" size="sm" onClick={handleShowPasswordClick} _hover={showPasswordIconHoverStyles}>
-                {show ? <ViewOffIcon w={5} h={5}/> : <ViewIcon w={5} h={5}/>}
+              <Button h="1.75rem" size="sm" onClick={handleShowPasswordClick} _hover={showPasswordIconHoverStyles} variant='ghost' color='white'>
+                {show ? <ViewOffIcon w='1.2rem' h='1.2rem'/> : <ViewIcon w='1.2rem' h='1.2rem'/>}
               </Button>
               {isPasswordValidated && isPasswordValid && <CheckIcon color="#31FF91"  ml='5px'/>}
             </InputRightElement>
