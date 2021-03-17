@@ -47,6 +47,7 @@ import { useEmailValidation } from '../hooks/useEmailValidation'
 import { Captcha } from '../components/Captcha'
 import { CaptchaContext } from '../contexts/CaptchaProvider'
 import { CaptchaSuccess } from '../components/signup/CaptchaSuccess'
+import { noBg, noOutline } from 'elements/Button'
 
 const SignupButton = styled(Button)`
   width: 100px;
@@ -263,7 +264,14 @@ export default function Signup(props) {
               _placeholder={inputPlaceholderStyles}
             />
             <InputRightElement width={isPasswordValidated && isPasswordValid ? '5.4rem' : '4.5rem'}>
-              <Button h="1.75rem" size="sm" onClick={handleShowPasswordClick} _hover={showPasswordIconHoverStyles} variant='ghost' color='white'>
+              <Button
+                h="1.75rem"
+                size="sm"
+                onClick={handleShowPasswordClick}
+                _hover={showPasswordIconHoverStyles}
+                _active={noBg}
+                variant='ghost'
+                color='white'>
                 {show ? <ViewOffIcon w='1.2rem' h='1.2rem'/> : <ViewIcon w='1.2rem' h='1.2rem'/>}
               </Button>
               {isPasswordValidated && isPasswordValid && <CheckIcon color="#31FF91"  ml='5px'/>}

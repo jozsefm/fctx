@@ -23,3 +23,17 @@ export const sendSignUpConfirmation = async (address, name, confirmUrl) => {
   
   return ses.send(email)
 }
+
+export const sendPasswordReset = async (address, name, resetToken) => {
+  const email = new SendTemplatedEmailCommand({
+    Template: 'Rest',
+    Destination: {
+      ToAddresses: [address]
+    },
+    Source: EMAIL_FROM,
+    ConfigurationSetName: 'fullcontextdevelopment',
+    TemplateData: JSON.stringify({name, resetToken})
+  })
+  
+  return ses.send(email)
+}

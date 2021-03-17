@@ -18,7 +18,6 @@ import * as types from 'lib/notion/types'
 import * as config from 'lib/notion/config'
 
 // components
-import { CustomHtml } from './CustomHtml'
 import { Loading } from './Loading'
 import { Page404 } from './Page404'
 import { Footer } from './Footer'

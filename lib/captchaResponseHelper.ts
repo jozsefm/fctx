@@ -36,7 +36,8 @@ export const errorMap = {
   '018': CLIENT_ERROR,
   '019': CLIENT_ERROR,
   '020': CLIENT_ERROR,
-  '021': CLIENT_ERROR
+  '021': CLIENT_ERROR,
+  '026': `Please first confirm your account using the email we sent. If you didn't receive one try to resend it from the login menu.`
 }
 
 

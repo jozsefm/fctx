@@ -29,6 +29,7 @@ import { Scrollbars } from 'rc-scrollbars'
 import { useRouter } from 'next/router'
 import useDarkMode from 'use-dark-mode'
 import { navConfig } from 'constants/pageIds'
+import { noBg, noOutline } from 'elements/Button'
 
 let lastScroll = Date.now()
 let manualContentNavigation = false
@@ -51,14 +52,6 @@ const readModeScrollerSize = {
   height: '100vh'
 }
 
-const noBg = {
-  backgroundColor: 'transparent'
-}
-
-const noOutline = {
-  outline: 'none'
-}
-
 const headingFontStyles = `
   a {
     font-size: 0.9rem;
@@ -78,21 +71,18 @@ const globalCss = css`
       border-bottom: none;
     }
 
-    nav {
-      border-bottom: 1px solid rgba(150,150,150,0.3);
-    }
-
     aside {
       background: rgb(41, 46, 49);
       color: white;
+      border-right: none;
 
       th {
-        color: white;
+        color: #939393;
       }
 
       tr.active {
         background: rgb(34, 38, 40);
-        border-right: 1px solid #4f4f4f;
+        border-right: none;
       }
 
       a span {
