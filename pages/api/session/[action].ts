@@ -5,11 +5,12 @@ import withSession from "../../../lib/session"
 import isAuthorized from '../../../lib/devAuthorizer'
 import { getLogger } from '../../../lib/logger'
 import { serverClient, sessionClient } from '../../../lib/faunaClient'
-import { UNCONFIRMED } from '../../../constants/registrationStatus'
+import { CONFIRMED, UNCONFIRMED } from '../../../constants/registrationStatus'
 import { sendSignUpConfirmation } from '../../../lib/sendEmail'
 import br from '../../../lib/badRequest'
 import { validEmail } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
+import { dbGetUser } from 'lib/db'
 
 const actionTypes = ['login', 'logout', 'details']
 const allowedMethods = ['POST', 'GET']
@@ -20,7 +21,7 @@ export default withSession(async (req, res) => {
   const userType = userId ? 'registered' : 'anonim'
   const identity = userId || req.cookies['fcd-session-id']
   const logger = getLogger({ worker: 'SESSION', userType, identity, action })
-  let email, password, user: any = {}
+  let email, password, dynaUser, user: any = {}
 
   if (!allowedMethods.includes(req.method)) {
     logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
@@ -87,19 +88,34 @@ export default withSession(async (req, res) => {
   
     if (!password.length || password.length > 100) {
       logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length}. - likely a bot or attacker`, severity: 'WARNING' })
-      return res.status(400).send((br('020', 'Wrong password')))
+      return res.status(400).send((br('020', 'Malformed password')))
     }
   
     const passwordTestResult = validPassword(password)
     if (passwordTestResult?.errors?.length) {
       logger.send({ message: `Invalid password was used, hopefully a typo`, severity: 'WARNING' })
-      return res.status(400).send((br('020', 'Wrong password')))
+      return res.status(400).send((br('020', 'Malformed password')))
+    }
+
+    try {
+      dynaUser = await dbGetUser(email)
+      if (!dynaUser.Item) {
+        logger.send({ message: `Tried to use an unregistered email address: ${email}` })
+        return res.status(400).json({ message: `023 -- Failed to log in` })
+      }
+    } catch (error) {
+      logger.send({ message: `DynamoDB error while checking if an account exists for: ${email}`, error })
+      return res.status(500).json({ message: `022 -- Database error while logging in` })
     }
   
     let loginRes: { secret: string, instance: string }
   
     try {
-      user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), email)))
+      user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), dynaUser.Item.id.S)))
+      if (user.data?.status !== CONFIRMED) {
+        return res.status(400).json({ message: `025 -- Unconfirmed address` })
+      }
+      // TODO create a session tracking table with login times and user id-s to do statistics and update it here
       loginRes = await serverClient.query(
         q.Login(user.ref, {
           password,
@@ -107,22 +123,18 @@ export default withSession(async (req, res) => {
         })
       )
     } catch (error) {
-      if (error.name === 'NotFound') {
-        // This error type shows that no record with this email is existing yet
-        logger.send({ message: `Tried to use an unregistered email address: ${email}` })
-        return res.status(400).send(`023 -- Failed to log in`)
-      } else if (error.name === 'BadRequest' && error.message === 'authentication failed') {
+      if (error.name === 'BadRequest' && error.message === 'authentication failed') {
         logger.send({ message: `Attempt to log in to account: ${email} with a wrong password` })
-        return res.status(400).send(`023 -- Failed to log in`)
+        return res.status(400).json({ message: `023 -- Failed to log in` })
       } else {
-        logger.send({ message: `DB error while trying to log in the user for: ${email}`, error })
-        return res.status(500).send(`022 -- Database error while logging in`)
+        logger.send({ message: `FaunaDB error while trying to log in the user for: ${email}`, error })
+        return res.status(500).json({ message: `022 -- Database error while logging in` })
       }
     }
   
     if (!loginRes.secret) {
       logger.send({ message: `No secret returned from Fauna while logging in the user: ${email}` })
-      return res.status(400).send(`024 -- I don't understand yet`)
+      return res.status(400).json({ message: `024 -- I don't understand yet` })
     } else {
       // https://docs.fauna.com/fauna/current/api/fql/functions/login?lang=javascript
       // needed to later authorize and look up the logged in user from the DB
@@ -130,7 +142,7 @@ export default withSession(async (req, res) => {
       req.session.set("user", sessionUser)
       await req.session.save()
       logger.send({ message: `Logged in user: ${email}` })
-      return res.status(200).json({ message: 'LOGGEDIN', name: user?.data?.name})
+      return res.status(200).json({ message: 'LOGGEDIN', name: dynaUser.Item.name.S})
     }
   } else if (action === 'logout') {
     user = req.session?.get('user')
@@ -139,6 +151,7 @@ export default withSession(async (req, res) => {
       return res.status(200).end()
     }
     try {
+      // TODO create a session tracking table with login times and user id-s to do statistics and update it here
       await sessionClient(user.secret).query(q.Logout(false))
       req.session.destroy()
       logger.send({ message: `Logged out user with id: ${user?.ref['@ref']?.id}` })

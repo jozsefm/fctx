@@ -11,6 +11,7 @@ export const errorMap = {
   '022': SERVER_ERROR,
   '023': CLIENT_ERROR,
   '024': SERVER_ERROR,
+  '025': 'Please confirm your account before logging in by using the link we sent to your email address.'
 }
 
 function mapSessionMessage (serverMessage) {
@@ -18,7 +19,8 @@ function mapSessionMessage (serverMessage) {
   return clientMessage || INVALID
 }
 
-export function mapSessionResponse({ status, message, userName }: { status: number; message: string; userName?: string}) {
+//TODO display the messages somehow
+export function mapSessionResponse({ status, message, userName }: { status: number; message: string; userName?: string }) {
   if (status !== 200) {
     const errorCode = message.split(' -- ')[0]
     const errorMessage = errorMap[errorCode]

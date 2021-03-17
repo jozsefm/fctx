@@ -10,7 +10,7 @@ import { sendSignUpConfirmation } from '../../../lib/sendEmail'
 import br from '../../../lib/badRequest'
 import { validEmail } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
-import { dbSignup } from 'lib/db'
+import { dbGetUser, dbSignup, dbDeleteUser } from 'lib/db'
 
 const actionTypes = ['signup', 'resend', 'reset']
 const MIN_IN_MS = 60000
@@ -23,7 +23,7 @@ const resendRequestLevelLimitMap = {
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
   const action = req.query?.action as string // It can be a string[] as well per official type declaration
-  let email, name, password, user: any = {}
+  let email, name, password, dynaUser, user: any = {}
   const userType = req.cookies['userType']
   const identity = req.cookies['identity']
   const logger = getLogger({ worker: 'ACCOUNT', userType, identity, action })
@@ -107,102 +107,87 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       logger.send({ message: `Invalid password was use to sign up - likely a bot or attacker`, severity: 'WARNING' })
       return res.status(403).send('015 -- Stop right there criminal scum!')
     }
-    
+
     try {
-      // TODO check from Dynamo instead
-      user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), email)))
-  
-      if (user?.data?.failedEmailDelivery) {
-        logger.send({ message: `Retrying to register an user for: ${email} that already failed email delivery - ref: ${user.ref}` })
-        try {
-          await sendSignUpConfirmation(email, name, user.data.confirmLink)
-          logger.send({ message: `Confirm email successfully sent to: ${email}, name: ${name} on a retry` })
-          return res.status(200).send('SUCCESS')
-        } catch (error) {
-          logger.send({ message: `Error while sending signup confirmation email to: ${email} - ${name}`, error })
-          return res.status(500).send(`012 -- Failed to send confirm email to: ${email}`)
-        }
+      dynaUser = await dbGetUser(email)
+      if (dynaUser.Item) {
+        logger.send({ message: `Tried to re-register email address: ${email}` })
+        return res.status(422).send('011 -- The email address is already in use')
       }
-      logger.send({ message: `Tried to re-register email address: ${email}` })
-      return res.status(422).send('011 -- The email address is already in use')
     } catch (error) {
-      // This error type shows that no record with this email is existing yet
-      if (error && error.name === 'NotFound') {
-        const { appEnvironment, confirmId, confirmLink } = getConfirmStuff()
-  
-        try {
-          const now = Date.now()
-          let userId
-          try {
-            const [, id] = await dbSignup(email, name)
-            userId = id
-          } catch (error) {
-            logger.send({ message: `DynamoDB error at signup while creating the new user for: ${email}` })
-            throw error  
-          }
-          user = await serverClient.query(
-            q.Create(q.Collection('User'), {
-              credentials: { password },
-              data: {
-                status: UNCONFIRMED,
-                email: `${userId}@fc.tx`,
-                confirmId,
-                appEnvironment,
-                registeredAt: now,
-                confirmBanned: false,
-                confirmResendNumber: 0,
-                confirmExpiryStart: now,
-                confirmResendRequestDelayLevel: 0
-              },
-            })
-          )
-          logger.send({ message: `Success creating a new account for: ${email}` })
-          try {
-            await sendSignUpConfirmation(email, name, confirmLink)
-            logger.send({ message: `Confirm email successfully sent to: ${email}, name: ${name}` })
-            return res.status(200).send('SUCCESS')
-          } catch (error) {
-            logger.send({ message: `Error while sending signup confirmation email to: ${email} - ${name}`, error })
-            try { // roll back user from DB
-              // TODO remove from dynamo as well
-              await serverClient.query(
-                q.Delete(user.ref)
-              )
-              logger.send({ message: `Removed the account from the DB belonging to the failed address: ${email} - ${name}` })
-            } catch (error) {
-              logger.send({ // Panic
-                message: `Failed to remove the account from the DB belonging to the failed address: ${email} - ${name} - ref: ${user.ref}`,
-                error
-              })
-              try { // try to mark the case
-                await serverClient.query(
-                  q.Update(
-                    user.ref,
-                    {
-                      data: {
-                        failedEmailDelivery: true
-                      }
-                    }
-                  )
-                )
-              } catch (error) {
-                logger.send({ // Panic for real
-                  message: `Failed to mark the created account that failed email delivery for: ${email} - ${name} - ref: ${user.ref}`,
-                  error
-                })
-              }
-            } finally {
-              return res.status(500).send(`012 -- Failed to send confirm email to: ${email}`)
-            }
-          }
-        } catch (error) {
-          logger.send({ message: `DB error at signup while creating the new user for: ${email}`, error })
-          return res.status(500).send('013 -- Account creation failed.')
-        }
-      } else {
-        logger.send({ message: `DB error at signup while checking if an account exists for: ${email}`, error })
+      logger.send({ message: `DynamoDB error  while checking if an account exists for: ${email}`, error })
+      return res.status(500).send('014 -- Database error at signup.')
+    }
+
+    // The email is not yet registered
+    const { appEnvironment, confirmId, confirmLink } = getConfirmStuff()
+
+    try {
+      const now = Date.now()
+      let userId
+
+      try {
+        const [, id] = await dbSignup(email, name)
+        userId = id
+        logger.send({ message: `Success creating the DynamoDB record of the new account for: ${email}` })
+      } catch (error) {
+        logger.send({ message: `DynamoDB error while creating the new user for: ${email}`, error })
         return res.status(500).send('014 -- Database error at signup.')
       }
+
+      user = await serverClient.query(
+        q.Create(q.Collection('User'), {
+          credentials: { password },
+          data: {
+            status: UNCONFIRMED,
+            email: userId,
+            confirmId,
+            appEnvironment,
+            registeredAt: now,
+            confirmBanned: false,
+            confirmResendNumber: 0,
+            confirmExpiryStart: now,
+            confirmResendRequestDelayLevel: 0
+          },
+        })
+      )
+      logger.send({ message: `Success creating the FaunaDB user of the new account for: ${email}` })
+      try {
+        await sendSignUpConfirmation(email, name, confirmLink)
+        logger.send({ message: `Confirm email successfully sent to: ${email}, name: ${name}` })
+        return res.status(200).send('SUCCESS')
+      } catch (error) {
+        logger.send({ message: `Error while sending signup confirmation email to: ${email} - ${name}`, error })
+
+        // roll back user from DBs
+        try {
+          await dbDeleteUser(email)
+          logger.send({ message: `Removed the account from DynamoDB belonging to the address that failed confirm delivery: ${email} - ${name}` })
+        } catch (error) {
+          logger.send({ // Panic
+            message: `Failed to remove the account from DynamoDB belonging to the address that failed confirm delivery: ${email} - ${name} - ref: ${user.ref}`,
+            error,
+            severity: 'FATAL'
+          })
+        }
+
+        try {
+          await serverClient.query(
+            q.Delete(user.ref)
+          )
+          logger.send({ message: `Removed the account from FaunaDB belonging to the address that failed confirm delivery: ${email} - ${name}` })
+        } catch (error) {
+          logger.send({ // Panic
+            message: `Failed to remove the account from FaunaDB belonging to the address that failed confirm delivery: ${email} - ${name} - ref: ${user.ref}`,
+            error,
+            severity: 'FATAL'
+          })
+        }
+        return res.status(500).send(`012 -- Failed to send confirm email to: ${email}`)
+      }
+    } catch (error) {
+      logger.send({ message: `FaunaDB error while creating the new user for: ${email}`, error })
+      return res.status(500).send('013 -- Account creation failed.')
     }
   } else if (action === 'resend') {
     // we do not give feedback to the user about the status of the operation unless a limit is breached,
@@ -231,15 +216,21 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     let user: any
 
     try {
-      user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), email)))
-    } catch (error) {
-      // This error type shows that no record with this email is existing yet
-      if (error && error.name === 'NotFound') {
+      dynaUser = await dbGetUser(email)
+      if (!dynaUser.Item) {
         logger.send({ message: `Tried to use an unregistered email address: ${email}` })
-      } else {
-        logger.send({ message: `DB error while querying the user for: ${email}`, error })
+        return res.end()
       }
-      return res.end()
+    } catch (error) {
+      logger.send({ message: `DynamoDB error while checking if an account exists for: ${email}`, error })
+      return res.status(500).send('014 -- Database error at signup.')
+    }
+
+    try {
+      user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), dynaUser.Item.id.S)))
+    } catch (error) {
+        logger.send({ message: `FaunaDB error while querying the user for: ${email}`, error })
+        return res.end()
     }
 
     if (user.data.status !== UNCONFIRMED) {
@@ -280,7 +271,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
         )
       } catch (error) {
         logger.send({
-          message: `DB error while updating confirm resend limits for user: ${email}. It should have been banned: ${shouldBan}`,
+          message: `FaunaDB error while updating confirm resend limits for user: ${email}. It should have been banned: ${shouldBan}`,
           error
         })
       } finally {
@@ -301,7 +292,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     const name = user.data.name
     
     try {
-      // try to update the userd in the db before sending an email
+      // try to update the user in the db before sending an email
       // TODO: I should store the recent resend attempts and block on too many requests 
       await serverClient.query(
         q.Update(

@@ -17,7 +17,7 @@ export async function sendLog({ worker, message, type = 'event', error, userType
   
   if (error) {
     log.error = error.message
-    log.severity = 'ERROR'
+    log.severity = severity || 'ERROR'
   }
 
   if (action) {

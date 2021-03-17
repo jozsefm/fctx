@@ -42,6 +42,7 @@ export default async (req, res) => {
           {
             data: {
               status: CONFIRMED,
+              appEnvironment: null,
               confirmId: null,
               confirmBanned: null,
               confirmExpiryStart: null,
