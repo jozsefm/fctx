@@ -20,10 +20,10 @@ export const CaptchaSuccess = () => {
       >
         <AlertIcon boxSize="40px" mr={0} />
         <AlertTitle mt={4} mb={1} fontSize="lg">
-          Confirmation request received!
+          Password reset request received!
         </AlertTitle>
         <AlertDescription>
-          If an account is already registered with this address, you should receive a new confirmation email soon, it will be valid only in the next 24 hours.
+          If an account is already registered with this address, you will soon receive an email with a single use link to set a new password, it will be valid only in the next 12 hours.
           <br />
           <br />
           <i>I also hope you learned something fun!</i>

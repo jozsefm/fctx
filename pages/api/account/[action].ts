@@ -367,7 +367,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.status(400).send('026 -- Tried to reset an unconfirmed accounts')
     }
     
-    const { resetExpiryStart, resetPasswordNumber, resetPasswordDelayLevel, resetBanned } = user.data
+    const { resetExpiryStart, resetPasswordNumber = 0, resetPasswordDelayLevel = 0, resetBanned } = user.data
 
     if (resetBanned) {
       logger.send({ message: `Reset pw banned account tried to request a new reset: ${email}` })
@@ -413,11 +413,11 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
       if (timeSinceLastResend < timeLimit) {
         // TODO: display on UI
-        return res.status(400).send(`REQUEST_DELAY_VIOLATED -- ${timeLimit - timeSinceLastResend}`)
+        return res.status(400).send(`REQUEST_DELAY_VIOLATED -- ${timeLimit - timeSinceLastResend}`) // TODO display on UI 
       }
     }
 
-    const name = dynaUser.Item.id.S
+    const name = dynaUser.Item.name.S
     const { appEnvironment, id: resetToken, link: resetLink } = getEmailStuff('reset')
     
     try {

@@ -26,7 +26,7 @@ export const sendSignUpConfirmation = async (address, name, confirmLink) => {
 
 export const sendPasswordReset = async (address, name, resetLink) => {
   const email = new SendTemplatedEmailCommand({
-    Template: 'Rest',
+    Template: 'Reset',
     Destination: {
       ToAddresses: [address]
     },

@@ -46,7 +46,7 @@ import { unselectable } from '../styles/util'
 import { useEmailValidation } from '../hooks/useEmailValidation'
 import { Captcha } from '../components/Captcha'
 import { CaptchaContext } from '../contexts/CaptchaProvider'
-import { CaptchaSuccess } from '../components/signup/CaptchaSuccess'
+import { CaptchaSuccess } from '../components/success/signup/CaptchaSuccess'
 import { noBg, noOutline } from 'elements/Button'
 
 const SignupButton = styled(Button)`

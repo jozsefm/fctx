@@ -44,11 +44,14 @@ import LogInModalContent from './modal/LogInContent'
 import { ModalViews } from '../constants/singInModal'
 import ConfirmModalContent from './modal/ConfirmContent'
 import { CaptchaModalContent } from './modal/CaptchaContent'
-import { CaptchaSuccess } from './signin/CaptchaSuccess'
+import { CaptchaSuccess as ConfirmCaptchaSuccess } from './success/confirm/CaptchaSuccess'
+import { CaptchaSuccess as ResetCaptchaSuccess } from './success/reset/CaptchaSuccess'
 import { UserContext } from '../contexts/UserProvider'
 import { logout } from '../lib/sessionClientService'
 import { statusMap } from '../lib/sessionResponseHelper'
 import ForgotModalContent from './modal/ForgotContent'
+
+const getSuccessMessage = action => action === 'CONFIRM_RESEND' ? ConfirmCaptchaSuccess : ResetCaptchaSuccess
 
 const menuItem = (props) => {
   const { children, isLast, to = '/', icon, noNav, ...rest } = props
@@ -185,9 +188,10 @@ const MenuWithSession = ({onLogout, userName}) => (
 const Header = (props) => {
   const { background, padding, fontStyles } = props
   const { user, loggedOut } = useContext(UserContext)
-  const [show, setShow] = useState(false)
-  const [email, setEmail] = useState('')
-  const [modalContent, setModalContent] : [ModalViewValues, Dispatch<SetStateAction<ModalViewValues>>] = useState(ModalViews.SIGNIN_VIEW as ModalViewValues)
+  const [ show, setShow ] = useState(false)
+  const [ email, setEmail ] = useState('')
+  const [ action, setAction ] = useState('')
+  const [ modalContent, setModalContent ] : [ModalViewValues, Dispatch<SetStateAction<ModalViewValues>>] = useState(ModalViews.SIGNIN_VIEW as ModalViewValues)
   const toggleMenu = useCallback(() => setShow(!show), [show])
   const { isOpen, onOpen, onClose } = useDisclosure()
 
@@ -207,16 +211,19 @@ const Header = (props) => {
     isOpen && setModalContent(ModalViews.SIGNIN_VIEW)
   }, [isOpen])
 
-  const setModalContentOnNavigation = useCallback((view: ModalViewValues, email?: string) => {
+  const setModalContentOnNavigation = useCallback((view: ModalViewValues, email?: string, action?: string) => {
     if (email) {
       setEmail(email)
+    }
+    if (action) {
+      setAction(action)
     }
     setModalContent(view)
   }, [])
 
   const getAnswerData = useCallback(() => {
-    return { action: 'CONFIRM_RESEND', email }
-  }, [email])
+    return { action, email }
+  }, [email, action])
  
   return (
     <FilteringFlex
@@ -262,7 +269,7 @@ const Header = (props) => {
           {(modalContent === ModalViews.SIGNIN_VIEW) && <LogInModalContent onNavigation={setModalContent} onModalClose={onModalClose} />}
           {(modalContent === ModalViews.CONFIRM_VIEW) && <ConfirmModalContent onNavigation={setModalContentOnNavigation} />}
           {(modalContent === ModalViews.FORGOT_VIEW) && <ForgotModalContent onNavigation={setModalContentOnNavigation} />}
-          {(modalContent === ModalViews.CAPTCHA_VIEW) && <CaptchaModalContent isOpen={isOpen} handleClose={onClose} getAnswerData={getAnswerData} successMessage={CaptchaSuccess} />}
+          {(modalContent === ModalViews.CAPTCHA_VIEW) && <CaptchaModalContent isOpen={isOpen} handleClose={onClose} getAnswerData={getAnswerData} successMessage={getSuccessMessage(action)} />}
         </StyledModalContent>
       </Modal>
     </FilteringFlex>
