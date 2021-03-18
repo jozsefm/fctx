@@ -257,7 +257,7 @@ export default function Signup(props) {
               type={show ? "text" : "password"}
               placeholder="Enter password"
               color='white'
-              borderColor={isEmailValidated && isEmailValid ? '#31FF91' : 'white'}
+              borderColor={isPasswordValidated && isPasswordValid ? '#31FF91' : 'white'}
               required
               ref={passwordRef}
               onChange={setPasswordValidity}
@@ -274,7 +274,7 @@ export default function Signup(props) {
                 color='white'>
                 {show ? <ViewOffIcon w='1.2rem' h='1.2rem'/> : <ViewIcon w='1.2rem' h='1.2rem'/>}
               </Button>
-              {isPasswordValidated && isPasswordValid && <CheckIcon color="#31FF91"  ml='5px'/>}
+              {isPasswordValidated && isPasswordValid && <CheckIcon color="#31FF91" ml='5px'/>}
             </InputRightElement>
           </InputGroup>
           <FormErrorMessage>The password is missing or invalid</FormErrorMessage>

@@ -88,13 +88,13 @@ export default withSession(async (req, res) => {
   
     if (!password.length || password.length > 100) {
       logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length}. - likely a bot or attacker`, severity: 'WARNING' })
-      return res.status(400).send((br('020', 'Malformed password')))
+      return res.status(400).json({ message: br('020', 'Malformed password') })
     }
   
     const passwordTestResult = validPassword(password)
     if (passwordTestResult?.errors?.length) {
       logger.send({ message: `Invalid password was used, hopefully a typo`, severity: 'WARNING' })
-      return res.status(400).send((br('020', 'Malformed password')))
+      return res.status(400).json({ message: br('020', 'Malformed password') })
     }
 
     try {

@@ -10,7 +10,7 @@ const ses = new SESClient({
   region: process.env.OWN_AWS_REGION
 })
 
-export const sendSignUpConfirmation = async (address, name, confirmUrl) => {
+export const sendSignUpConfirmation = async (address, name, confirmLink) => {
   const email = new SendTemplatedEmailCommand({
     Template: 'Confirm',
     Destination: {
@@ -18,13 +18,13 @@ export const sendSignUpConfirmation = async (address, name, confirmUrl) => {
     },
     Source: EMAIL_FROM,
     ConfigurationSetName: 'fullcontextdevelopment',
-    TemplateData: JSON.stringify({name, confirmUrl})
+    TemplateData: JSON.stringify({ name, confirmLink })
   })
-  
+
   return ses.send(email)
 }
 
-export const sendPasswordReset = async (address, name, resetToken) => {
+export const sendPasswordReset = async (address, name, resetLink) => {
   const email = new SendTemplatedEmailCommand({
     Template: 'Rest',
     Destination: {
@@ -32,8 +32,22 @@ export const sendPasswordReset = async (address, name, resetToken) => {
     },
     Source: EMAIL_FROM,
     ConfigurationSetName: 'fullcontextdevelopment',
-    TemplateData: JSON.stringify({name, resetToken})
+    TemplateData: JSON.stringify({ name, resetLink })
   })
-  
+
+  return ses.send(email)
+}
+
+export const sendPasswordUpdateNotification = async (address, name) => {
+  const email = new SendTemplatedEmailCommand({
+    Template: 'Update',
+    Destination: {
+      ToAddresses: [address]
+    },
+    Source: EMAIL_FROM,
+    ConfigurationSetName: 'fullcontextdevelopment',
+    TemplateData: JSON.stringify({ name })
+  })
+
   return ses.send(email)
 }

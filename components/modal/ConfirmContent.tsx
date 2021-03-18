@@ -1,3 +1,4 @@
+import { Ref, useCallback, useRef, useState } from 'react'
 import styled from '@emotion/styled'
 import {
   ModalContent,
@@ -23,7 +24,6 @@ import {
 import Image from 'next/image'
 import { BsAt, BsShieldLock } from 'react-icons/bs'
 import { CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
-import { Ref, useCallback, useRef, useState } from 'react'
 import { ModalViews } from '../../constants/singInModal'
 import { useEmailValidation } from '../../hooks/useEmailValidation'
 

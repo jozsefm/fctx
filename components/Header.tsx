@@ -48,6 +48,7 @@ import { CaptchaSuccess } from './signin/CaptchaSuccess'
 import { UserContext } from '../contexts/UserProvider'
 import { logout } from '../lib/sessionClientService'
 import { statusMap } from '../lib/sessionResponseHelper'
+import ForgotModalContent from './modal/ForgotContent'
 
 const menuItem = (props) => {
   const { children, isLast, to = '/', icon, noNav, ...rest } = props
@@ -260,6 +261,7 @@ const Header = (props) => {
         <StyledModalContent>
           {(modalContent === ModalViews.SIGNIN_VIEW) && <LogInModalContent onNavigation={setModalContent} onModalClose={onModalClose} />}
           {(modalContent === ModalViews.CONFIRM_VIEW) && <ConfirmModalContent onNavigation={setModalContentOnNavigation} />}
+          {(modalContent === ModalViews.FORGOT_VIEW) && <ForgotModalContent onNavigation={setModalContentOnNavigation} />}
           {(modalContent === ModalViews.CAPTCHA_VIEW) && <CaptchaModalContent isOpen={isOpen} handleClose={onClose} getAnswerData={getAnswerData} successMessage={CaptchaSuccess} />}
         </StyledModalContent>
       </Modal>

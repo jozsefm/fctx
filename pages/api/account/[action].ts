@@ -437,7 +437,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
         )
       )
       try {
-        await sendPasswordReset(email, name, resetToken)
+        await sendPasswordReset(email, name, resetLink)
         logger.send({ message: `Reset password email successfully resent to: ${email}, name: ${name}` })
       } catch (error) {
         logger.send({ message: `Error while resending password reset email to: ${email} - ${name}`, error })

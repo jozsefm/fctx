@@ -18,7 +18,8 @@ import {
   Input,
   FormErrorMessage,
   InputRightElement,
-  Button
+  Button,
+  Box
 } from '@chakra-ui/react'
 import Image from 'next/image'
 import { BsAt, BsShieldLock } from 'react-icons/bs'
@@ -27,7 +28,8 @@ import { Ref, useCallback, useRef, useState, useContext } from 'react'
 import { ModalViews } from '../../constants/singInModal'
 import { login } from '../../lib/sessionClientService'
 import { UserContext } from '../../contexts/UserProvider'
-import { statusMap } from '../../lib/sessionResponseHelper'
+import { CLIENT_ERROR, statusMap } from '../../lib/sessionResponseHelper'
+import { useEmailValidation } from 'hooks/useEmailValidation'
 
 const SendButtonHoverStyles = {
   bg: [
@@ -53,29 +55,79 @@ const BottomButtonsActiveStyles = {
   bottom: '-1px'
 }
 
-const SigninModalContent = ({ onNavigation, onModalClose }) => {
+const ErrorMessage = styled(Text)`
+  &::after{
+    content: '';
+    display: block;
+    width: 65px;
+    position: absolute;
+    right: 1.25vw;
+    bottom: 23px;
+    border-bottom: 17px solid #ffb6b6;
+    z-index: -1;
+    transform: skewX(-15deg);
+  }
+
+  &.other-error::after {
+    content: none;
+  }
+`
+
+const LogInModalContent = ({ onNavigation, onModalClose }) => {
   const { user, loggedIn, loggedOut } = useContext(UserContext)
-  const [showPw, setShowPw] = useState(false)
-  const [isEmailValid, setIsEmailValid] = useState(true)
-  const [isEmailValidated, setIsEmailValidated] = useState(false)
-  const [isPasswordValid, setIsPasswordValid] = useState(true)
-  const [isPasswordValidated, setIsPasswordValidated] = useState(false)
+  const [ showPw, setShowPw ] = useState(false)
+  const [ isPasswordValid, setIsPasswordValid ] = useState(true)
+  const [ errorMessage, setErrorMessage ] = useState('')
+  const [ loginProgress, setLoginProgress ] = useState(false)
+  const handleShowPasswordClick = useCallback(() => setShowPw(!showPw), [showPw])
   const emailRef: Ref<HTMLInputElement> = useRef()
   const passwordRef: Ref<HTMLInputElement> = useRef()
+  const [ isEmailValid, ,setEmailValidity ] = useEmailValidation(emailRef)
 
   const onConfirmationNavigation = useCallback(() => {
     onNavigation(ModalViews.CONFIRM_VIEW)
   }, [onNavigation])
-  
+
+  const onForgotNavigation = useCallback(() => {
+    onNavigation(ModalViews.FORGOT_VIEW)
+  }, [onNavigation])
+
+  const setPasswordValidity = useCallback(() => {
+    const password = passwordRef.current?.value
+    setIsPasswordValid(Boolean(password && password.length))
+  }, [passwordRef])
+
   const onSend = useCallback(async () => {
+    setErrorMessage('')
     const email = emailRef.current.value
     const password = passwordRef.current.value
-    const result = await login({ email, password })
-    if (result.status === statusMap.LOGGEDIN) {
-      loggedIn(result.userName)
-      onModalClose()
+    if (email && password && isEmailValid && isPasswordValid) {
+      setLoginProgress(true)
+      const result = await login({ email, password })
+      setLoginProgress(false)
+      if (result.status === statusMap.LOGGEDIN) {
+        loggedIn(result.userName)
+        onModalClose()
+      } else if (result.status === statusMap.ERROR) {
+        setErrorMessage(result.message)
+      }
+    } else {
+      setEmailValidity()
+      setPasswordValidity()
     }
   }, [emailRef, passwordRef, onModalClose])
+
+  const onPasswordFocus = useCallback(() => {
+    setErrorMessage('')
+    const password = passwordRef.current?.value
+    if (!(password && password.length)) {
+      setIsPasswordValid(true)
+    }
+  }, [passwordRef])
+
+  const onEmailFocus = useCallback(() => {
+    setErrorMessage('')
+  }, [])
   
   return (
     <>
@@ -93,7 +145,6 @@ const SigninModalContent = ({ onNavigation, onModalClose }) => {
       </ModalHeader>
 
       <ModalBody mt='-15px'>
-        
           <VStack justify='center'  mb='-5px'>
             <Heading as='h3' size='sm' >LOG IN</Heading>
             <FormControl id="email" isRequired isInvalid={!isEmailValid}>
@@ -108,14 +159,13 @@ const SigninModalContent = ({ onNavigation, onModalClose }) => {
                   type='email'
                   placeholder="Email address"
                   color='black'
-                  //borderColor='black'
                   required
                   ref={emailRef}
-                  // onBlur={setEmailValidity}
-                  // _placeholder={inputPlaceholderStyles}
+                  onFocus={onEmailFocus}
+                  onBlur={setEmailValidity}
                 />
               </InputGroup>
-              <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
+              <FormErrorMessage>The email address is invalid</FormErrorMessage>
             </FormControl>
             <FormControl id="password" isRequired isInvalid={!isPasswordValid}>
               <InputGroup mt='10px' mb='10px'>
@@ -130,26 +180,31 @@ const SigninModalContent = ({ onNavigation, onModalClose }) => {
                   type={showPw ? "text" : "password"}
                   placeholder="Password"
                   color='black'
-                  //borderColor='black'
-                  //borderColor={isEmailValidated && isEmailValid ? '#31FF91' : 'white'}
                   required
+                  onFocus={onPasswordFocus}
                   ref={passwordRef}
-                  //onChange={setPasswordValidity}
-                  //_placeholder={inputPlaceholderStyles}
                 />
-                <InputRightElement width={isPasswordValidated && isPasswordValid ? '5.4rem' : '4.5rem'}>
+                <InputRightElement width='4.5rem'>
                   <Button
                     h="1.75rem"
                     size="sm"
-                    // onClick={handleShowPasswordClick}
+                    onClick={handleShowPasswordClick}
                     _hover={{ color: 'black' }}>
-                    {showPw ? <ViewOffIcon w={5} h={5}/> : <ViewIcon w={5} h={5}/>}
+                    {showPw ? <ViewOffIcon w='1.2rem' h='1.2rem'/> : <ViewIcon w='1.2rem' h='1.2rem'/>}
                   </Button>
-                  {isPasswordValidated && isPasswordValid && <CheckIcon color="#31FF91"  ml='5px'/>}
                 </InputRightElement>
               </InputGroup>
-              <FormErrorMessage>The password is missing or invalid</FormErrorMessage>
+              <FormErrorMessage>The password is missing</FormErrorMessage>
             </FormControl>
+            {Boolean(errorMessage) && (<Box mb='0.5rem' textAlign='center' pos='relative'>
+              <ErrorMessage 
+                color='#000' 
+                fontWeight='bold' 
+                fontSize='0.9rem' 
+                className={errorMessage !== CLIENT_ERROR ? 'other-error' : null}>
+                {errorMessage}
+              </ErrorMessage>
+            </Box>)}
             <Button
               size='sm'
               fontSize='1.1rem'
@@ -160,6 +215,8 @@ const SigninModalContent = ({ onNavigation, onModalClose }) => {
               bg='#64acff'
               _hover={SendButtonHoverStyles}
               onClick={onSend}
+              isLoading={loginProgress}
+              loadingText="In progress"
             >
               SEND
             </Button>
@@ -172,6 +229,7 @@ const SigninModalContent = ({ onNavigation, onModalClose }) => {
           <Button
             size='sm'
             bg='transparent'
+            onClick={onForgotNavigation}
             _hover={BottomButtonsHoverStyles}
             _focus={BottomButtonsFocusStyles}
             _active={BottomButtonsActiveStyles}>
@@ -192,4 +250,4 @@ const SigninModalContent = ({ onNavigation, onModalClose }) => {
   )
 }
 
-export default SigninModalContent
+export default LogInModalContent

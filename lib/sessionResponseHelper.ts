@@ -5,9 +5,10 @@ export const statusMap = {
   'LOGGEDOUT': 'LOGGEDOUT'
 }
 
-export const CLIENT_ERROR = `The email address or password is wrong. Please try again!`
+export const CLIENT_ERROR = `The email address or password is incorrect. Please try again!`
 export const SERVER_ERROR = `An unexpected issue happened on the backend system! Please contact support if the problem persist.`
 export const errorMap = {
+  '020': CLIENT_ERROR,
   '022': SERVER_ERROR,
   '023': CLIENT_ERROR,
   '024': SERVER_ERROR,
@@ -27,6 +28,9 @@ export function mapSessionResponse({ status, message, userName }: { status: numb
     if (!errorMessage) {
       console.error(`Unknown error received from the backend, OMG! - ${message}`)
     }
+
+    console.log({status, message})
+
     return {
       status: statusMap.ERROR,
       message: errorMessage || CLIENT_ERROR
