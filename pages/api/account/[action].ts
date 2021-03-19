@@ -11,15 +11,9 @@ import br from '../../../lib/badRequest'
 import { validEmail } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
 import { dbGetUser, dbSignup, dbDeleteUser } from 'lib/db'
+import { MAX_REQUESTS, requestLevelLimitMap } from 'constants/rateLimiting'
 
 const actionTypes = ['signup', 'resend', 'reset']
-const MIN_IN_MS = 60000
-const MAX_REQUESTS = 3
-const requestLevelLimitMap = {
-  1: 5 * MIN_IN_MS,
-  2: 60 * MIN_IN_MS,
-  3: 24 * 60 * MIN_IN_MS
-}
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
   const action = req.query?.action as string // It can be a string[] as well per official type declaration

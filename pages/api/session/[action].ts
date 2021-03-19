@@ -11,6 +11,7 @@ import br from '../../../lib/badRequest'
 import { validEmail } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
 import { dbGetUser } from 'lib/db'
+import { isAllowed } from 'lib/rateLimiter'
 
 const actionTypes = ['login', 'logout', 'details']
 const allowedMethods = ['POST', 'GET']
@@ -85,6 +86,17 @@ export default withSession(async (req, res) => {
       logger.send({ message: `One time email address was used: ${email}`, severity: 'WARNING' })
       return res.end()
     }
+
+    //-------------- RATE LIMITING START -----------------
+
+    const rateLimitStatus = await isAllowed(email, 'login', logger)
+    console.log('allowed: ', rateLimitStatus)
+
+    if (!rateLimitStatus.allow) {
+      return res.status(400).json({ message: br('027', 'Ratelimit exceeded') })
+    }
+
+    //-------------- RATE LIMITING END -------------------
   
     if (!password.length || password.length > 100) {
       logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length}. - likely a bot or attacker`, severity: 'WARNING' })

@@ -25,6 +25,7 @@
     "faunadb": "^4.0.0",
     "fibers": "^5.0.0",
     "framer-motion": "^3.2.2-rc.1",
+    "ioredis": "^4.24.2",
     "js-cookie": "^2.2.1",
     "next": "^10.0.7",
     "next-iron-session": "^4.1.10",
