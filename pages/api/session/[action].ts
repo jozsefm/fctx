@@ -11,7 +11,7 @@ import br from '../../../lib/badRequest'
 import { validEmail } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
 import { dbGetUser } from 'lib/db'
-import { isAllowed } from 'lib/rateLimiter'
+import { isAllowed, resetLimit } from 'lib/rateLimiter'
 
 const actionTypes = ['login', 'logout', 'details']
 const allowedMethods = ['POST', 'GET']
@@ -153,6 +153,7 @@ export default withSession(async (req, res) => {
       const sessionUser = { secret: loginRes.secret, ref: loginRes.instance }
       req.session.set("user", sessionUser)
       await req.session.save()
+      await resetLimit(email, 'login', logger) // reset login ratelimiting for the user
       logger.send({ message: `Logged in user: ${email}` })
       return res.status(200).json({ message: 'LOGGEDIN', name: dynaUser.Item.name.S})
     }

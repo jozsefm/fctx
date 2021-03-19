@@ -60,12 +60,13 @@ export const isAllowed = async (email, type, logger) => {
         try {
           if (level === 3) {
             await redis.hset(key, 'banned', true)
+            logger.send({ message: `Rate limit ${type} banned the account: ${email}`, severity: 'WARNING' })
             redis.disconnect()
             return { allow: false, case: 'got-banned'}
           }
           await redis.hset(key, 'start', Date.now(), 'attempts', 0, 'level', level + 1)
           redis.disconnect()
-          return { allow: false, case: 'limit-exceeded'}
+          return { allow: false, case: 'limit-exceeded', level: level + 1}
         } catch (error) {
           redis.disconnect()
           logger.send({ message: `Redis error while updating ${type} limits for user: ${email}. It should have been banned: ${level === 3}`, error })
@@ -94,15 +95,35 @@ export const isAllowed = async (email, type, logger) => {
     } else {
       try {
         await redis.multi()
-          .hset(key, 'start', Date.now(), 'attempts', 1, 'level', 0, 'banned', false)
+          .hset(key, 'start', Date.now(), 'attempts', 2, 'level', 0, 'banned', false) // by the time this data will be read and checked it will be the second try already
           .expire(key, TTL)
           .exec()
+        redis.disconnect()
         return { allow: true, case: 'normal'}
       } catch (error) {
         redis.disconnect()
         logger.send({ message: `Redis failure to set record for: ${email}`, error })
         return { allow: true } // if redis is down, risk higher traffic than to block the site
       }
+    }
+  } finally {
+    redis?.disconnect()
+  }
+}
+
+export const resetLimit = async (email, type, logger) => {
+  let redis
+  try {
+    redis = new Redis(parseInt(process.env.REDIS_PORT), process.env.REDIS_HOST, {
+      username: process.env.REDIS_USER,
+      password: process.env.REDIS_PW,
+      showFriendlyErrorStack: true
+    })
+    const key = `type:${type}-email:${email}`
+    try {
+      await redis.del(key)
+    } catch (error) {
+      logger.send({ message: `Redis failure to delete ${type} record for: ${email}`, error })
     }
   } finally {
     redis?.disconnect()
