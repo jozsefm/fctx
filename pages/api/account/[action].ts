@@ -114,7 +114,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
 
     // The email is not yet registered
-    const { appEnvironment, id: confirmId, link: confirmLink } = getEmailStuff('confirm')
+    const { appEnvironment, id: confirmToken, link: confirmLink } = getEmailStuff('confirm')
 
     try {
       const now = Date.now()
@@ -135,7 +135,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
           data: {
             status: UNCONFIRMED,
             email: userId,
-            confirmId,
+            confirmToken,
             appEnvironment,
             registeredAt: now,
             confirmBanned: false,
@@ -282,7 +282,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       }
     }
 
-    const { appEnvironment, id: confirmId, link: confirmLink } = getEmailStuff('confirm')
+    const { appEnvironment, id: confirmToken, link: confirmLink } = getEmailStuff('confirm')
     const name = dynaUser.Item.name.S
     
     try {
@@ -293,7 +293,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
           user.ref,
           {
             data: {
-              confirmId,
+              confirmToken,
               appEnvironment,
               confirmExpiryStart: Date.now(),
               confirmResendNumber: confirmResendNumber + 1

@@ -101,7 +101,7 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
             const message = await result.text()
             return res.status(result.status).json({ result: 'CORRECT', message })
           } catch (error) {
-            logger.send({ message: `Error calling the Signup API.`, error })
+            logger.send({ message: `Error calling the Account API.`, error })
             return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
           }
         } else if (action === 'CONFIRM_RESEND') { // TODO extract these two blocks to a single function
@@ -116,7 +116,7 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
             const message = await result.text()
             return res.status(result.status).json({ result: 'CORRECT', message })
           } catch (error) {
-            logger.send({ message: `Error calling the Signup API.`, error })
+            logger.send({ message: `Error calling the Account API.`, error })
             return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
           }
           return res.status(200).json({ result: 'CORRECT' })
@@ -132,7 +132,7 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
             const message = await result.text()
             return res.status(result.status).json({ result: 'CORRECT', message })
           } catch (error) {
-            logger.send({ message: `Error calling the Signup API.`, error })
+            logger.send({ message: `Error calling the Account API.`, error })
             return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
           }
           return res.status(200).json({ result: 'CORRECT' })

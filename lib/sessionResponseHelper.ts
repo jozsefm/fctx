@@ -29,8 +29,6 @@ export function mapSessionResponse({ status, message, userName }: { status: numb
       console.error(`Unknown error received from the backend, OMG! - ${message}`)
     }
 
-    console.log({status, message})
-
     return {
       status: statusMap.ERROR,
       message: errorMessage || CLIENT_ERROR
