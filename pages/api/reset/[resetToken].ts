@@ -25,16 +25,16 @@ export default async (req, res) => {
     return res.end()
   }
 
-   //-------------- RATE LIMITING START -----------------
+  //-------------- RATE LIMITING START -----------------
 
-   const rateLimitStatus = await isAllowed(resetToken, 'reset', logger)
-   console.log('allowed: ', rateLimitStatus)
- 
-   if (!rateLimitStatus.allow) {
-     return res.end()
-   }
- 
-   //-------------- RATE LIMITING END -------------------
+  const { allow } = await isAllowed(resetToken, 'reset', logger)
+  // console.log('allowed: ', allow)
+
+  if (!allow) {
+    return res.redirect(`../../error/reset-limit-exceeded`)
+  }
+
+  //-------------- RATE LIMITING END -------------------
 
   let user: any
   try {
@@ -46,7 +46,7 @@ export default async (req, res) => {
       // TODO on that page offer to resend a confirmation email to make sure it's legit pass on the current resetToken or something to prevent API abuse
       // Apologize to them if they try to open the page without the required query parameters.
       logger.send({message: `The user: ${user?.data?.email} tried to reset their password using an expired link with start time: ${expiryStart} - by resetToken: ${resetToken}`})
-      return res.redirect(`../../error/passwordResetExpired?resetToken=${resetToken}?token=${token}`)
+      return res.redirect(`../../error/password-reset-expired?resetToken=${resetToken}?token=${token}`)
     }
     try {
       // TODO implement the flow to create a new password
@@ -66,15 +66,15 @@ export default async (req, res) => {
       return res.redirect('../../signin?action=passwordReset')
     } catch (error) {
       logger.send({message: `FaunaDB error while updating password reset status by resetToken: ${resetToken}` , error})
-      return res.redirect('../../error/passwordReset')
+      return res.redirect('../../error/password-reset')
     }
   } catch (error) {
     if (error && error.name === 'NotFound') {
       logger.send({message: `Attempt to reset password for an account using a non-existent resetToken: ${resetToken}`, error})
-      return res.redirect('../../error/resetTokenDoesntExist')
+      return res.redirect('../../error/reset-token-doesnt-exist')
     } else {
       logger.send({message: `FaunaDB error while querying the user by resetToken: ${resetToken}` , error})
-      return res.redirect('../../error/passwordReset')
+      return res.redirect('../../error/password-reset')
     }
   }
 }

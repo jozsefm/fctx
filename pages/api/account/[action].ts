@@ -12,6 +12,7 @@ import { validEmail } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
 import { dbGetUser, dbSignup, dbDeleteUser } from 'lib/db'
 import { MAX_REQUESTS, requestLevelLimitMap } from 'constants/rateLimiting'
+import { isAllowed } from 'lib/rateLimiter'
 
 const actionTypes = ['signup', 'resend', 'reset']
 
@@ -70,38 +71,49 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       logger.send({ message: `Bad request - missing name: ${!name} and/or address: ${!email} and/or password: ${!password}`, severity: 'WARNING' })
       return res.status(400).send((br('003', 'Missing signup data')))
     }
-  
-    if (!name.length || name.length > 100) {
-      logger.send({ message: `Bad request - out of bounds name length. Length: ${name.length}. First 30 chars: ${name.slice(0, 30)} - likely a bot or attacker`, severity: 'WARNING' })
-      return res.status(400).send((br('021', 'Wrong name')))
-    }
-  
+    
     if (!email.length || email.length > 100) {
       logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars: ${email.slice(0, 30)} - likely a bot or attacker`, severity: 'WARNING' })
       return res.status(400).send((br('019', 'Wrong email')))
     }
-  
-    if (!password.length || password.length > 100) {
-      logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length} - likely a bot or attacker`, severity: 'WARNING' })
-      return res.status(400).send((br('020', 'Wrong password')))
-    }
-  
+    
     if (!validEmail(email)) {
       logger.send({ message: `Invalid email address was use to sign up: ${email} - likely a bot or attacker`, severity: 'WARNING' })
       return res.status(403).send('015 -- Stop right there criminal scum!')
     }
-  
+    
     if (isEmailBurner(email)) {
       logger.send({ message: `One time email address was used to sign up: ${email}`, severity: 'WARNING' })
       return res.status(400).send('016 -- Burner email address detected')
     }
-  
+    
+    //-------------- RATE LIMITING START -----------------
+    
+    const rateLimitStatus = await isAllowed(email, 'signup', logger)
+    //  ', rateLimitStatus)
+    
+    if (!rateLimitStatus.allow) {
+      return res.status(400).send('027 -- Ratelimit exceeded')
+    }
+    
+    //-------------- RATE LIMITING END -------------------
+    
+    if (!name.length || name.length > 100) {
+      logger.send({ message: `Bad request - out of bounds name length. Length: ${name.length}. First 30 chars: ${name.slice(0, 30)} - likely a bot or attacker`, severity: 'WARNING' })
+      return res.status(400).send((br('021', 'Wrong name')))
+    }
+
+    if (!password.length || password.length > 100) {
+      logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length} - likely a bot or attacker`, severity: 'WARNING' })
+      return res.status(400).send((br('020', 'Wrong password')))
+    }
+    
     const passwordTestResult = validPassword(password)
     if (passwordTestResult?.errors?.length) {
       logger.send({ message: `Invalid password was use to sign up - likely a bot or attacker`, severity: 'WARNING' })
       return res.status(403).send('015 -- Stop right there criminal scum!')
     }
-
+    
     try {
       dynaUser = await dbGetUser(email)
       if (dynaUser.Item) {
@@ -137,11 +149,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
             email: userId,
             confirmToken,
             appEnvironment,
-            registeredAt: now,
-            confirmBanned: false,
-            confirmResendNumber: 0,
-            confirmExpiryStart: now,
-            confirmResendRequestDelayLevel: 0
+            registeredAt: now
           },
         })
       )
@@ -181,6 +189,17 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       }
     } catch (error) {
       logger.send({ message: `FaunaDB error while creating the new user for: ${email}`, error })
+      // roll back user from DBs
+      try {
+        await dbDeleteUser(email)
+        logger.send({ message: `Removed the account from DynamoDB belonging to the address that failed FaunaDB creation: ${email} - ${name}` })
+      } catch (error) {
+        logger.send({ // Panic
+          message: `Failed to remove the account from DynamoDB belonging to the address that failed FaunaDB creation: ${email} - ${name}`,
+          error,
+          severity: 'FATAL'
+        })
+      }
       return res.status(500).send('013 -- Account creation failed.')
     }
   } else if (action === 'resend') {
@@ -207,6 +226,16 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.end()
     }
 
+    //-------------- RATE LIMITING START -----------------
+
+    const { allow } = await isAllowed(email, 'resend', logger)
+
+    if (!allow) {
+      return res.status(400).send('027 -- Ratelimit exceeded')
+    }
+
+    //-------------- RATE LIMITING END -------------------
+
     let user: any
 
     try {
@@ -231,56 +260,6 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       logger.send({ message: `Requested confirmation resend to an already activated account: ${email}` })
       return res.end()
     }
-    
-    const { confirmExpiryStart, confirmResendNumber, confirmResendRequestDelayLevel, confirmBanned } = user.data
-
-    if (confirmBanned) {
-      logger.send({ message: `Confirmbanned account tried to request new resend: ${email}` })
-      return res.end()
-    }
-    
-    if ((confirmResendNumber !== 0 && !confirmResendNumber) || confirmResendNumber > MAX_REQUESTS) {
-      logger.send({ message: `Confirmation resend request number is out of bounds somehow for account: ${email} - number: ${confirmResendNumber}`, severity: 'ERROR' })
-      return res.end()
-    }
-
-    if (confirmResendNumber === MAX_REQUESTS) {
-      let data
-      const shouldBan = confirmResendRequestDelayLevel === 3
-      
-      if (shouldBan) {
-        data = {
-          confirmBanned: true
-        }
-      } else {
-        data = {
-          confirmExpiryStart: Date.now(),
-          confirmResendNumber: 0,
-          confirmResendRequestDelayLevel: confirmResendRequestDelayLevel + 1,
-        }
-      }
-      try {
-        await serverClient.query(
-          q.Update(user.ref, { data })
-        )
-      } catch (error) {
-        logger.send({
-          message: `FaunaDB error while updating confirm resend limits for user: ${email}. It should have been banned: ${shouldBan}`,
-          error
-        })
-      } finally {
-        logger.send({ message: `Confirmation resend request number limit exceeded for account: ${email} - on level: ${confirmResendRequestDelayLevel}` })
-        return res.status(400).send(`MAX_REQUESTS_EXCEEDED -- ${confirmResendRequestDelayLevel}`)
-      }
-    } else if (confirmResendNumber === 0 && confirmResendRequestDelayLevel > 0) {
-      const timeSinceLastResend = Date.now() - confirmExpiryStart
-      const timeLimit = requestLevelLimitMap[confirmResendRequestDelayLevel]
-
-      if (timeSinceLastResend < timeLimit) {
-        // TODO: display on UI
-        return res.status(400).send(`REQUEST_DELAY_VIOLATED -- ${timeLimit - timeSinceLastResend}`)
-      }
-    }
 
     const { appEnvironment, id: confirmToken, link: confirmLink } = getEmailStuff('confirm')
     const name = dynaUser.Item.name.S
@@ -294,9 +273,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
           {
             data: {
               confirmToken,
-              appEnvironment,
-              confirmExpiryStart: Date.now(),
-              confirmResendNumber: confirmResendNumber + 1
+              appEnvironment
             }
           }
         )
@@ -336,6 +313,16 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.end()
     }
 
+    //-------------- RATE LIMITING START -----------------
+
+    const { allow } = await isAllowed(email, 'forgot', logger)
+
+    if (!allow) {
+      return res.status(400).send('027 -- Ratelimit exceeded')
+    }
+
+    //-------------- RATE LIMITING END -------------------
+
     let user: any
 
     try {
@@ -360,56 +347,6 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       logger.send({ message: `Requested password reset for an unconfirmed account: ${email}` })
       return res.status(400).send('026 -- Tried to reset an unconfirmed accounts')
     }
-    
-    const { resetExpiryStart, resetPasswordNumber = 0, resetPasswordDelayLevel = 0, resetBanned } = user.data
-
-    if (resetBanned) {
-      logger.send({ message: `Reset pw banned account tried to request a new reset: ${email}` })
-      return res.end()
-    }
-    
-    if ((resetPasswordNumber !== 0 && !resetPasswordNumber) || resetPasswordNumber > MAX_REQUESTS) {
-      logger.send({ message: `Reset password request number is out of bounds somehow for account: ${email} - number: ${resetPasswordNumber}`, severity: 'ERROR' })
-      return res.end()
-    }
-
-    if (resetPasswordNumber === MAX_REQUESTS) {
-      let data
-      const shouldBan = resetPasswordDelayLevel === 3
-      
-      if (shouldBan) {
-        data = {
-          resetBanned: true
-        }
-      } else {
-        data = {
-          resetExpiryStart: Date.now(),
-          resetPasswordNumber: 0,
-          resetPasswordDelayLevel: resetPasswordDelayLevel + 1,
-        }
-      }
-      try {
-        await serverClient.query(
-          q.Update(user.ref, { data })
-        )
-      } catch (error) {
-        logger.send({
-          message: `FaunaDB error while updating password reset limits for user: ${email}. It should have been banned: ${shouldBan}`,
-          error
-        })
-      } finally {
-        logger.send({ message: `Password reset request number limit exceeded for account: ${email} - on level: ${resetPasswordDelayLevel}` })
-        return res.status(400).send(`MAX_REQUESTS_EXCEEDED -- ${resetPasswordDelayLevel}`)
-      }
-    } else if (resetPasswordNumber === 0 && resetPasswordDelayLevel > 0) {
-      const timeSinceLastResend = Date.now() - resetExpiryStart
-      const timeLimit = requestLevelLimitMap[resetPasswordDelayLevel]
-
-      if (timeSinceLastResend < timeLimit) {
-        // TODO: display on UI
-        return res.status(400).send(`REQUEST_DELAY_VIOLATED -- ${timeLimit - timeSinceLastResend}`) // TODO display on UI 
-      }
-    }
 
     const name = dynaUser.Item.name.S
     const { appEnvironment, id: resetToken, link: resetLink } = getEmailStuff('reset')
@@ -423,9 +360,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
           {
             data: {
               resetToken,
-              appEnvironment,
-              resetExpiryStart: Date.now(),
-              resetPasswordNumber: resetPasswordNumber + 1
+              appEnvironment
             }
           }
         )

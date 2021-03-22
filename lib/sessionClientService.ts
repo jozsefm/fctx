@@ -12,7 +12,9 @@ export const login = async ({ email, password } : LoginParams ) => {
     const serverAnswer = {
       status: result.status,
       message: response.message,
-      userName: response.name
+      userName: response.name,
+      remaining: response.remaining,
+      period: response.period
     }
 
     return mapSessionResponse(serverAnswer)

@@ -23,8 +23,8 @@ export const CaptchaSuccess = () => {
           Thank you for signing up!
         </AlertTitle>
         <AlertDescription>
-          Please check your inbox to confirm your new account in the next 24 hours.
-          If you won't receive it or the link expires, open Sign in click  'Resend confimation' and request a new one.
+          Please check your inbox to confirm your new account in the next 12 hours.
+          If you won't receive the email or the link expires, click on the Log In button, select 'Resend confimation' and request a new one.
           <br />
           <br />
           <i>I also hope you learned something fun!</i>

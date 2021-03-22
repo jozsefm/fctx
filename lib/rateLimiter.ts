@@ -1,20 +1,30 @@
 import Redis from 'ioredis'
 
+// This whole limiting only works for limiting repeated attempts made for the same input,
+// but it's defenseless against random payloads because the lack of client identification as of now.
 const MIN_IN_MS = 60000
 const maxAttempts = {
-  login: 10,
-  account: 3,
+  signup: 3,
+  login: 6,
+  logout: 3,
   confirm: 3,
-  reset: 3
+  reset: 3,
+  resend: 3,
+  forgot: 3,
 }
 const limitMap = {
+  signup: {
+    1: 1 * MIN_IN_MS,
+    2: 60 * MIN_IN_MS,
+    3: 24 * 60 * MIN_IN_MS
+  },
   login: {
     1: 1 * MIN_IN_MS,
     2: 60 * MIN_IN_MS,
     3: 24 * 60 * MIN_IN_MS
   },
-  account: {
-    1: 5 * MIN_IN_MS,
+  logout: {
+    1: 1 * MIN_IN_MS,
     2: 60 * MIN_IN_MS,
     3: 24 * 60 * MIN_IN_MS
   },
@@ -27,12 +37,28 @@ const limitMap = {
     1: 1 * MIN_IN_MS,
     2: 60 * MIN_IN_MS,
     3: 24 * 60 * MIN_IN_MS
+  },
+  resend: {
+    1: 5 * MIN_IN_MS,
+    2: 60 * MIN_IN_MS,
+    3: 24 * 60 * MIN_IN_MS
+  },
+  forgot: {
+    1: 5 * MIN_IN_MS,
+    2: 60 * MIN_IN_MS,
+    3: 24 * 60 * MIN_IN_MS
   }
 
 }
 const TTL = 24 * 60 * 60
+const loginBlockPeriods = {
+  1: '1 minute',
+  2: '1 hour',
+  3: '24 hours'
+}
 
-export const isAllowed = async (id, type, logger) => {
+export const isAllowed = async (id, type, logger): Promise<{ allow: boolean; case: string; remaining?: number; period?: string }> => {
+  // await clearRedis(logger)
   let redis
   try {
     redis = new Redis(parseInt(process.env.REDIS_PORT), process.env.REDIS_HOST, {
@@ -49,11 +75,12 @@ export const isAllowed = async (id, type, logger) => {
     } catch (error) {
       logger.send({ message: `Redis failure to get record for: ${id}`, error })
       redis.disconnect()
-      return { allow: true }  // if redis is down, risk higher traffic than to block the site
+      return { allow: true, case: 'error' }  // if redis is down, risk higher traffic than to block the site
     }
 
     if (limitRecord?.start) {
       let { start, attempts, level, banned } = limitRecord
+      // Redis stores these as strings
       start = parseInt(start)
       attempts = parseInt(attempts)
       level = parseInt(level)
@@ -65,8 +92,8 @@ export const isAllowed = async (id, type, logger) => {
       const MAX_ATTEMPTS = maxAttempts[type]
       if ((!attempts && attempts !== 0) || attempts > MAX_ATTEMPTS) {
         redis.disconnect()
-        logger.send({ message: `Rate limit attempt number is out of bounds somehow for account: ${id} - number: ${attempts}`, severity: 'ERROR' })
-        return { allow: true } // probably a programmer error let them forward
+        logger.send({ message: `Rate limit attempt number of ${type} type is out of bounds somehow for account: ${id} - number: ${attempts}`, severity: 'ERROR' })
+        return { allow: true, case: 'error' } // probably a programmer error let them forward
       }
       if (attempts === MAX_ATTEMPTS) {
         try {
@@ -77,15 +104,16 @@ export const isAllowed = async (id, type, logger) => {
               .exec()
             logger.send({ message: `Rate limit ${type} banned the account: ${id}`, severity: 'WARNING' })
             redis.disconnect()
-            return { allow: false, case: 'got-banned'}
+            return { allow: false, case: 'got-banned', period: loginBlockPeriods[level]}
           }
-          await redis.hset(key, 'start', Date.now(), 'attempts', 0, 'level', level + 1)
+          const nextLevel = level + 1
+          await redis.hset(key, 'start', Date.now(), 'attempts', 0, 'level', nextLevel)
           redis.disconnect()
-          return { allow: false, case: 'limit-exceeded', level: level + 1}
+          return { allow: false, case: 'limit-exceeded', period: loginBlockPeriods[nextLevel]}
         } catch (error) {
           redis.disconnect()
           logger.send({ message: `Redis error while updating ${type} limits for user: ${id}. It should have been banned: ${level === 3}`, error })
-          return { allow: true }  // if redis is down, risk higher traffic than to block the site
+          return { allow: true, case: 'error' }  // if redis is down, risk higher traffic than to block the site
         }
       } else if (attempts === 0 && level > 0) {
         const timeSinceLastAttempt = Date.now() - start
@@ -94,18 +122,24 @@ export const isAllowed = async (id, type, logger) => {
         if (timeSinceLastAttempt < timeLimit) {
           // TODO: display on UI
           redis.disconnect()
-          return { allow: false, case: 'on-delay'}
+          return { allow: false, case: 'on-delay', period: loginBlockPeriods[level]}
         }
       }
 
       try {
-        await redis.hset(key, 'start', Date.now(), 'attempts', attempts + 1)
+        const next = attempts + 1 // at the time of this code running the user is actually making the (attempts + 1)-nth attempt
+        await redis.hset(key, 'start', Date.now(), 'attempts', next)
         redis.disconnect()
-        return { allow: true, case: 'normal'}
+        const answer: { allow: boolean; case: string; remaining?: number; period?: string} = { allow: true, case: 'normal' }
+        if (type === 'login' && attempts >= 3) {
+          answer.remaining = 6 - attempts
+          answer.period = loginBlockPeriods[level + 1]
+        }
+        return answer
       } catch (error) {
         logger.send({ message: `Redis error while updating ${type} access number for user: ${id}`, error })
         redis.disconnect()
-        return { allow: true }  // if redis is down, risk higher traffic than to block the site
+        return { allow: true, case: 'error' }  // if redis is down, risk higher traffic than to block the site
       }
     } else {
       try {
@@ -118,7 +152,7 @@ export const isAllowed = async (id, type, logger) => {
       } catch (error) {
         redis.disconnect()
         logger.send({ message: `Redis failure to set record for: ${id}`, error })
-        return { allow: true } // if redis is down, risk higher traffic than to block the site
+        return { allow: true, case: 'error' } // if redis is down, risk higher traffic than to block the site
       }
     }
   } finally {

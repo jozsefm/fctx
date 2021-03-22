@@ -27,11 +27,9 @@ export default async (req, res) => {
 
   //-------------- RATE LIMITING START -----------------
 
-  const rateLimitStatus = await isAllowed(confirmToken, 'confirm', logger)
-  console.log('allowed: ', rateLimitStatus)
-
-  if (!rateLimitStatus.allow) {
-    return res.end()
+  const { allow } = await isAllowed(confirmToken, 'confirm', logger)
+  if (!allow) {
+    return res.redirect(`../../error/confirm-limit-exceeded`)
   }
 
   //-------------- RATE LIMITING END -------------------
@@ -46,7 +44,7 @@ export default async (req, res) => {
       // TODO on that page offer to resend a confirmation email to make sure it's legit pass on the current confirmToken or something to prevent API abuse
       // Apologize to them if they try to open the page without the required query parameters.
       logger.send({message: `The user: ${user?.data?.email} tried to confirm their account using an expired link with start time: ${expiryStart} - by confirmToken: ${confirmToken}`})
-      return res.redirect(`../../error/confirmExpired?confirmToken=${confirmToken}?token=${token}`)
+      return res.redirect(`../../error/confirm-expired?confirmToken=${confirmToken}?token=${token}`)
     }
     try {
       await serverClient.query(
@@ -69,15 +67,15 @@ export default async (req, res) => {
       return res.redirect('../../signin?action=confirmed')
     } catch (error) {
       logger.send({message: `FaunaDB error while updating user status to confirmed by confirmToken: ${confirmToken}` , error})
-      return res.redirect('../../error/confirmEmail')
+      return res.redirect('../../error/confirm-email')
     }
   } catch (error) {
     if (error && error.name === 'NotFound') {
       logger.send({message: `Attempt to confirm an account using a non-existent confirmToken: ${confirmToken}`, error})
-      return res.redirect('../../error/confirmIdDoesntExist')
+      return res.redirect('../../error/confirm-token-doesnt-exist')
     } else {
       logger.send({message: `FaunaDB error while querying the user by confirmToken: ${confirmToken}` , error})
-      return res.redirect('../../error/confirmEmail')
+      return res.redirect('../../error/confirm-email')
     }
   }
 }

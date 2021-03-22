@@ -90,34 +90,44 @@ export default withSession(async (req, res) => {
     //-------------- RATE LIMITING START -----------------
 
     const rateLimitStatus = await isAllowed(email, 'login', logger)
-    console.log('allowed: ', rateLimitStatus)
+    let remaining, period
+    // console.log('allowed: ', rateLimitStatus)
 
     if (!rateLimitStatus.allow) {
-      return res.status(400).json({ message: br('027', 'Ratelimit exceeded') })
+      const result: { message: string; period?: string; } = { message: '027 -- Ratelimit exceeded' }
+      if (rateLimitStatus.period) {
+        result.period = rateLimitStatus.period
+      }
+      return res.status(400).json(result)
     }
+
+    remaining = rateLimitStatus.remaining
+    period = rateLimitStatus.period
+
+    const loginLimits = remaining ? { remaining, period } : null
 
     //-------------- RATE LIMITING END -------------------
   
     if (!password.length || password.length > 100) {
       logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length}. - likely a bot or attacker`, severity: 'WARNING' })
-      return res.status(400).json({ message: br('020', 'Malformed password') })
+      return res.status(400).json({ message: br('020', 'Malformed password'), ...loginLimits })
     }
   
     const passwordTestResult = validPassword(password)
     if (passwordTestResult?.errors?.length) {
       logger.send({ message: `Invalid password was used, hopefully a typo`, severity: 'WARNING' })
-      return res.status(400).json({ message: br('020', 'Malformed password') })
+      return res.status(400).json({ message: br('020', 'Malformed password'), ...loginLimits })
     }
 
     try {
       dynaUser = await dbGetUser(email)
       if (!dynaUser.Item) {
         logger.send({ message: `Tried to use an unregistered email address: ${email}` })
-        return res.status(400).json({ message: `023 -- Failed to log in` })
+        return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })
       }
     } catch (error) {
       logger.send({ message: `DynamoDB error while checking if an account exists for: ${email}`, error })
-      return res.status(500).json({ message: `022 -- Database error while logging in` })
+      return res.status(500).json({ message: `022 -- Database error while logging in`, ...loginLimits })
     }
   
     let loginRes: { secret: string, instance: string }
@@ -125,7 +135,7 @@ export default withSession(async (req, res) => {
     try {
       user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), dynaUser.Item.id.S)))
       if (user.data?.status !== CONFIRMED) {
-        return res.status(400).json({ message: `025 -- Unconfirmed address` })
+        return res.status(400).json({ message: `025 -- Unconfirmed address`, ...loginLimits })
       }
       // TODO create a session tracking table with login times and user id-s to do statistics and update it here
       loginRes = await serverClient.query(
@@ -137,16 +147,16 @@ export default withSession(async (req, res) => {
     } catch (error) {
       if (error.name === 'BadRequest' && error.message === 'authentication failed') {
         logger.send({ message: `Attempt to log in to account: ${email} with a wrong password` })
-        return res.status(400).json({ message: `023 -- Failed to log in` })
+        return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })
       } else {
         logger.send({ message: `FaunaDB error while trying to log in the user for: ${email}`, error })
-        return res.status(500).json({ message: `022 -- Database error while logging in` })
+        return res.status(500).json({ message: `022 -- Database error while logging in`, ...loginLimits })
       }
     }
   
     if (!loginRes.secret) {
       logger.send({ message: `No secret returned from Fauna while logging in the user: ${email}` })
-      return res.status(400).json({ message: `024 -- I don't understand yet` })
+      return res.status(400).json({ message: `024 -- I don't understand yet`, ...loginLimits })
     } else {
       // https://docs.fauna.com/fauna/current/api/fql/functions/login?lang=javascript
       // needed to later authorize and look up the logged in user from the DB
@@ -163,6 +173,18 @@ export default withSession(async (req, res) => {
       logger.send({ message: `Attempt to log out while already logged out from user: ${user?.ref['@ref']?.id}`, severity: 'WARNING' })
       return res.status(200).end()
     }
+
+    //-------------- RATE LIMITING START -----------------
+
+    const rateLimitStatus = await isAllowed(email, 'logout', logger)
+    // console.log('allowed: ', rateLimitStatus)
+
+    if (!rateLimitStatus.allow) {
+      return res.status(400).send('027 -- Ratelimit exceeded')
+    }
+
+    //-------------- RATE LIMITING END -------------------
+
     try {
       // TODO create a session tracking table with login times and user id-s to do statistics and update it here
       await sessionClient(user.secret).query(q.Logout(false))
