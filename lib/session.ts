@@ -3,7 +3,7 @@ import { withIronSession, Session } from "next-iron-session";
 import { NextApiRequest, NextApiResponse } from 'next'
 
 type WithSession<T> = T & {session?: Session}
-type HandlerWithSession = (req: WithSession<NextApiRequest>, res: WithSession<NextApiResponse>) => Promise<void>
+type HandlerWithSession = (req: WithSession<NextApiRequest>, res: WithSession<NextApiResponse>) => Promise<void | NextApiResponse<any>>
 type SSRHandlerParam = { req: WithSession<NextApiRequest>, res: WithSession<NextApiResponse> }
 export type SSRHandlerWithSession = (props: SSRHandlerParam) => Promise<{props: any}>
 export default function withSession(handler: HandlerWithSession | SSRHandlerWithSession) : HandlerWithSession | SSRHandlerWithSession {

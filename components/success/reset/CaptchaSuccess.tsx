@@ -23,10 +23,10 @@ export const CaptchaSuccess = () => {
           Password reset request received!
         </AlertTitle>
         <AlertDescription>
-          If an account is already registered with this address, you will soon receive an email with a single use link to set a new password, it will be valid only in the next 12 hours.
+          If an account is already registered with this address, you will soon receive an email with a one time link to set a new password, it will be valid only in the next 12 hours.
           <br />
           <br />
-          <i>I also hope you learned something fun!</i>
+          <i>I also hope you learned something fun!</i> 😀
         </AlertDescription>
       </Alert>
     </>)

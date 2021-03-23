@@ -8,7 +8,7 @@ import withSession from '../../lib/session'
 import { normalize } from '../../lib/normalizeAnswer'
 
 const allowedRequestTypes = ['GET', 'POST']
-const actionTypes = ['SIGNUP', 'CONFIRM_RESEND', 'FORGOT_PASSWORD']
+const actionTypes = ['SIGNUP', 'CONFIRM_RESEND', 'FORGOT_PASSWORD', 'NEW_PASSWORD']
 // TODO signed in users should not be asked captcha questions, so it might be unnecessary ---- RETHINK
 export default withSession(async function (req: NextApiRequest & { session?: Session }, res: NextApiResponse) {
   const userId = req.session?.get('user')?.id
@@ -50,6 +50,8 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
           name?: string;
           email?: string;
           password?: string;
+          token?: string;
+          resetToken?: string;
       } } = JSON.parse(req.body)
   
       if (typeof action !== 'undefined' && !actionTypes.includes(action)) {
@@ -123,6 +125,22 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
         } else if (action === 'FORGOT_PASSWORD') { // TODO extract these three blocks to a single function
           try {
             const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/account/reset`, {
+              body: JSON.stringify({ data, userType, identity }), method: 'POST', headers: {
+                'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY,
+                'Cookie': `userType=${userType}; identity=${identity}`
+              },
+              credentials: 'include'
+            })
+            const message = await result.text()
+            return res.status(result.status).json({ result: 'CORRECT', message })
+          } catch (error) {
+            logger.send({ message: `Error calling the Account API.`, error })
+            return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
+          }
+          return res.status(200).json({ result: 'CORRECT' })
+        } else if (action === 'NEW_PASSWORD') {
+          try {
+            const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/reset`, {
               body: JSON.stringify({ data, userType, identity }), method: 'POST', headers: {
                 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY,
                 'Cookie': `userType=${userType}; identity=${identity}`

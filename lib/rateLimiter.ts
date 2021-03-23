@@ -71,7 +71,6 @@ export const isAllowed = async (id, type, logger): Promise<{ allow: boolean; cas
     const key = `type:${type}-id:${id}`
     try {
       limitRecord = await redis.hgetall(key)
-      console.log(limitRecord)
     } catch (error) {
       logger.send({ message: `Redis failure to get record for: ${id}`, error })
       redis.disconnect()

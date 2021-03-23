@@ -38,7 +38,10 @@ export const errorMap = {
   '020': CLIENT_ERROR,
   '021': CLIENT_ERROR,
   '026': `Please first confirm your account by using the email we sent. If you didn't receive one try to resend it from the login menu.`,
-  '027': `Too many attempts were made using this email address. Please wait before trying again.`
+  '027': `Too many attempts were made using this email address. Please wait before trying again.`,
+  '028': `The link you used has already expired, please request a new one from the login menu.`,
+  '029': SERVER_ERROR,
+  '030': CLIENT_ERROR,
 }
 
 

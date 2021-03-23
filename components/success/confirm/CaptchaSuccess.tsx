@@ -26,7 +26,7 @@ export const CaptchaSuccess = () => {
           If an account is already registered with this address, you should receive a new confirmation email soon, it will be valid only in the next 12 hours.
           <br />
           <br />
-          <i>I also hope you learned something fun!</i>
+          <i>I also hope you learned something fun!</i> 😀
         </AlertDescription>
       </Alert>
     </>)

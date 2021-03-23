@@ -163,7 +163,7 @@ export default withSession(async (req, res) => {
       const sessionUser = { secret: loginRes.secret, ref: loginRes.instance }
       req.session.set("user", sessionUser)
       await req.session.save()
-      await resetLimit(email, 'login', logger) // reset login ratelimiting for the user
+      await resetLimit(email, 'login', logger)
       logger.send({ message: `Logged in user: ${email}` })
       return res.status(200).json({ message: 'LOGGEDIN', name: dynaUser.Item.name.S})
     }
@@ -189,6 +189,7 @@ export default withSession(async (req, res) => {
       // TODO create a session tracking table with login times and user id-s to do statistics and update it here
       await sessionClient(user.secret).query(q.Logout(false))
       req.session.destroy()
+      await resetLimit(email, 'logout', logger)
       logger.send({ message: `Logged out user with id: ${user?.ref['@ref']?.id}` })
       return res.status(200).send('LOGGEDOUT')
     } catch (error) {

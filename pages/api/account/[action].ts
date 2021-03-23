@@ -12,7 +12,7 @@ import { validEmail } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
 import { dbGetUser, dbSignup, dbDeleteUser } from 'lib/db'
 import { MAX_REQUESTS, requestLevelLimitMap } from 'constants/rateLimiting'
-import { isAllowed } from 'lib/rateLimiter'
+import { isAllowed, resetLimit } from 'lib/rateLimiter'
 
 const actionTypes = ['signup', 'resend', 'reset']
 
@@ -110,7 +110,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     
     const passwordTestResult = validPassword(password)
     if (passwordTestResult?.errors?.length) {
-      logger.send({ message: `Invalid password was use to sign up - likely a bot or attacker`, severity: 'WARNING' })
+      logger.send({ message: `Invalid password was used - likely a bot or attacker`, severity: 'WARNING' })
       return res.status(403).send('015 -- Stop right there criminal scum!')
     }
     
@@ -156,6 +156,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       logger.send({ message: `Success creating the FaunaDB user of the new account for: ${email}` })
       try {
         await sendSignUpConfirmation(email, name, confirmLink)
+        await resetLimit(email, 'signup', logger)
         logger.send({ message: `Confirm email successfully sent to: ${email}, name: ${name}` })
         return res.status(200).send('SUCCESS')
       } catch (error) {
@@ -280,6 +281,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       )
       try {
         await sendSignUpConfirmation(email, name, confirmLink)
+        await resetLimit(email, 'resend', logger)
         logger.send({ message: `Confirm email successfully resent to: ${email}, name: ${name}` })
       } catch (error) {
         logger.send({ message: `Error while resending signup confirmation email to: ${email} - ${name}`, error })
@@ -367,6 +369,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       )
       try {
         await sendPasswordReset(email, name, resetLink)
+        await resetLimit(email, 'forgot', logger)
         logger.send({ message: `Reset password email successfully resent to: ${email}, name: ${name}` })
       } catch (error) {
         logger.send({ message: `Error while resending password reset email to: ${email} - ${name}`, error })
@@ -386,6 +389,9 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 function getEmailStuff(action) {
   const appEnvironment = process.env.VERCEL_URL
   const id = uuidv4()
-  const link = `${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${appEnvironment}/api/${action}/${id}?token=${process.env.EMAIL_TOKEN}`
+  const baseUrl = `${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${appEnvironment}`
+  const link = action === 'reset'
+    ? `${baseUrl}/new-password/?resetToken=${id}&token=${process.env.EMAIL_TOKEN}`
+    : `${baseUrl}/api/${action}/${id}?token=${process.env.EMAIL_TOKEN}`
   return { appEnvironment, id, link }
 }

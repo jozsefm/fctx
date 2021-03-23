@@ -1,0 +1,127 @@
+import { query as q } from 'faunadb'
+import { serverClient } from '../../lib/faunaClient'
+import { getLogger } from '../../lib/logger'
+import { CONFIRMED, TIME_LIMIT } from '../../constants/registrationStatus'
+import { isAllowed, resetLimit } from 'lib/rateLimiter'
+import isAuthorized from 'lib/devAuthorizer'
+import br from '../../lib/badRequest'
+import { validPassword } from 'lib/passwordValidator'
+
+export default async (req, res) => {
+  const userType = req.cookies['userType']
+  const identity = req.cookies['identity']
+  const logger = getLogger({ worker: 'RESET' })
+
+  if (req.method !== 'POST') {
+    logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
+    return res.end()
+  }
+
+  if (!isAuthorized(req)) {
+    logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
+    return res.end()
+  }
+
+  if (!identity || !userType) {
+    logger.send({ message: `Access attempt without identity`, severity: 'WARNING' })
+    return res.end()
+  }
+
+  let data: any
+
+  try {
+    data = JSON.parse(req.body).data
+  } catch (error) {
+    logger.send({ message: 'Bad request - malformed action data', error, severity: 'WARNING' })
+    return res.status(400).send(br('018', 'Malformed action data'))
+  }
+
+  if (!data) {
+    logger.send({message: `Bad request - missing the data parameter`, severity: 'WARNING' })
+    return res.status(400).send(br('003', 'Missing parameters'))
+  }
+
+  const resetToken = data.resetToken
+  const token = data.token
+  const password = data.password
+
+  // TODO no logging for these event for now - it might overwhelm the logger service
+  if (!resetToken || !token) {
+    logger.send({ message: `Reset password attempt without resetToken: ${!resetToken} and/or token: ${!token}`, severity: 'WARNING'})
+    return res.end()
+  }
+
+  if (!resetToken.length || resetToken.length > 36) {
+    logger.send({ message: `Reset password attempt with invalid resetToken. First 30 characters: ${resetToken.slice(0, 30)}`, severity: 'WARNING'})
+    return res.end()
+  }
+
+  if (token !== process.env.EMAIL_TOKEN) {
+    logger.send({ message: `Reset password attempt with wrong token`, severity: 'WARNING'})
+    return res.end()
+  }
+
+  //-------------- RATE LIMITING START -----------------
+
+  const { allow } = await isAllowed(resetToken, 'reset', logger)
+  // console.log('allowed: ', allow)
+
+  if (!allow) {
+    return res.redirect(`../../error/reset-limit-exceeded`)
+  }
+
+  //-------------- RATE LIMITING END -------------------
+
+  if (!password.length || password.length > 100) {
+    logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length} - likely a bot or attacker`, severity: 'WARNING' })
+    return res.status(400).send((br('020', 'Wrong password')))
+  }
+  
+  const passwordTestResult = validPassword(password)
+  if (passwordTestResult?.errors?.length) {
+    logger.send({ message: `Invalid password was used - likely a bot or attacker`, severity: 'WARNING' })
+    return res.status(403).send('015 -- Stop right there criminal scum!')
+  }
+
+  let user: any
+  try {
+    user = await serverClient.query(q.Get(q.Match(q.Index('user_by_resetToken'), resetToken)))
+    const expiryStart = user.data?.resetExpiryStart
+    const now = Date.now()
+    const expired = (now - expiryStart) > TIME_LIMIT
+    if (expired) {
+      logger.send({message: `The user: ${user?.data?.email} tried to reset their password using an expired link with start time: ${expiryStart} - by resetToken: ${resetToken}`})
+      return res.status(400).send(`028 -- Reset link expired`)
+    }
+    try {
+      // TODO implement the flow to create a new password
+      await serverClient.query(
+        q.Update(
+          user.ref,
+          {
+            data: {
+              appEnvironment: null,
+              resetToken: null,
+              resetExpiryStart: null
+            }
+          }
+        )
+      )
+      await resetLimit(resetToken, 'reset', logger)
+      logger.send({message: `Password reset for user: ${user?.data?.email} by resetToken: ${resetToken}`})
+      return res.status(200).end()
+    } catch (error) {
+      logger.send({message: `FaunaDB error while updating password reset status by resetToken: ${resetToken}` , error})
+      return res.redirect()
+      return res.status(500).send('029 -- DB error while updating status')
+    }
+  } catch (error) {
+    if (error && error.name === 'NotFound') {
+      logger.send({message: `Attempt to reset password for an account using a non-existent resetToken: ${resetToken}`, error})
+      return res.status(400).send('030 -- Incorrect token')
+    } else {
+      logger.send({message: `FaunaDB error while querying the user by resetToken: ${resetToken}` , error})
+      return res.status(500).send('029 -- DB error while updating status')
+    }
+  }
+}

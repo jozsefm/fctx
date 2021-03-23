@@ -27,7 +27,7 @@ export const CaptchaSuccess = () => {
           If you won't receive the email or the link expires, click on the Log In button, select 'Resend confimation' and request a new one.
           <br />
           <br />
-          <i>I also hope you learned something fun!</i>
+          <i>I also hope you learned something fun!</i> 😀
         </AlertDescription>
       </Alert>
     </>)
