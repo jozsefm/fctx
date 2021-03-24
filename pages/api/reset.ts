@@ -6,6 +6,8 @@ import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import isAuthorized from 'lib/devAuthorizer'
 import br from '../../lib/badRequest'
 import { validPassword } from 'lib/passwordValidator'
+import { dbGetUserById } from 'lib/db'
+import { sendPasswordUpdateNotification } from 'lib/sendEmail'
 
 export default async (req, res) => {
   const userType = req.cookies['userType']
@@ -120,6 +122,29 @@ export default async (req, res) => {
           }
         )
       )
+
+      let dynaUser
+
+      try {
+        const collection = await dbGetUserById(user.data.email)
+        dynaUser = collection?.Items && collection.Items[0]
+      } catch (error) {
+        logger.send({ message: `DynamoDB error  while checking if an account exists for: ${user.data.email}`, error })
+        // In this case I let the code further execute, because even if we can't send a notification the operation was successful
+      }
+
+      if (!(dynaUser) ) {
+        // this really shouldn't happen
+        logger.send({ message: `Tried to reset password for an account that's in FaunaDB but doesn't exist in DynamoDB: ${user.data.email}, resetToken: ${resetToken}`, severity: 'FATAL' })
+      } else {
+        try {
+          await sendPasswordUpdateNotification(dynaUser.email.S, dynaUser.name.S)
+          logger.send({message: `New password notification email sent to: ${user?.data?.email} by resetToken: ${resetToken}`})
+        } catch (error) {
+          logger.send({message: `Failed to deliver new password notification email to: ${user?.data?.email} by resetToken: ${resetToken}`, error})
+        }
+      }
+
       // TODO I should not let them endlessly resetting their passwords, it should be tracked and allowed only
       // like 2 times a day.
       await resetLimit(resetToken, 'reset', logger)

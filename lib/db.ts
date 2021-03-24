@@ -1,4 +1,4 @@
-import { DynamoDBClient, PutItemCommand, GetItemCommand, DeleteItemCommand } from '@aws-sdk/client-dynamodb'
+import { DynamoDBClient, PutItemCommand, GetItemCommand, DeleteItemCommand, QueryCommand } from '@aws-sdk/client-dynamodb'
 import sha256 from 'crypto-js/sha256'
 import hmacSHA256 from 'crypto-js/hmac-sha256';
 import Hex from 'crypto-js/enc-hex';
@@ -14,20 +14,20 @@ const db = new DynamoDBClient({
 })
 export const dbSignup = async (email, name) => {
   const digest = sha256(email)
-  const id = Hex.stringify(hmacSHA256(digest, process.env.SALT)) + '@fc.tx'
+  const accountId = Hex.stringify(hmacSHA256(digest, process.env.SALT)) + '@fc.tx'
   const command = new PutItemCommand({
     TableName: 'users',
     Item: {
       email: { S: email },
       name: { S: name },
-      id: { S: id }
+      accountId: { S: accountId }
     },
     Expected: {
       email: { Exists: false }
     }
   })
 
-  return Promise.all([db.send(command), Promise.resolve(id)])
+  return Promise.all([db.send(command), Promise.resolve(accountId)])
 }
 
 export const dbGetUser = async (email) => {
@@ -43,6 +43,18 @@ export const dbGetUser = async (email) => {
   return db.send(command)
 }
 
+export const dbGetUserById = async (accountId) => {
+  const command = new QueryCommand({
+    TableName: 'users',
+    IndexName: 'accountId-index',
+    KeyConditionExpression : 'accountId = :id', 
+    ExpressionAttributeValues : {
+      ':id': { S: accountId }
+    }
+  })
+
+  return db.send(command)
+}
 
 export const dbDeleteUser = async (email) => {
   const command = new DeleteItemCommand({

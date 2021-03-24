@@ -23,7 +23,7 @@ export const CaptchaSuccess = () => {
           The new password is sucessfully set!
         </AlertTitle>
         <AlertDescription>
-          Please log in using the new password.
+          Please log in.
           <br />
           <br />
           <i>I also hope you learned something fun!</i> 😀

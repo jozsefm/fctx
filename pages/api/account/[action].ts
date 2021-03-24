@@ -132,8 +132,8 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       let userId
 
       try {
-        const [, id] = await dbSignup(email, name)
-        userId = id
+        const [, accountId] = await dbSignup(email, name)
+        userId = accountId
         logger.send({ message: `Success creating the DynamoDB record of the new account for: ${email}` })
       } catch (error) {
         logger.send({ message: `DynamoDB error while creating the new user for: ${email}`, error })
@@ -251,7 +251,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
 
     try {
-      user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), dynaUser.Item.id.S)))
+      user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), dynaUser.Item.accountId.S)))
     } catch (error) {
         logger.send({ message: `FaunaDB error while querying the user for: ${email}`, error })
         return res.end()
@@ -339,7 +339,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
 
     try {
-      user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), dynaUser.Item.id.S)))
+      user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), dynaUser.Item.accountId.S)))
     } catch (error) {
         logger.send({ message: `FaunaDB error while querying the user for: ${email}`, error })
         return res.end()
@@ -370,7 +370,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       )
       try {
         await sendPasswordReset(email, name, resetLink)
-        logger.send({ message: `Reset password email successfully resent to: ${email}, name: ${name}` })
+        logger.send({ message: `Reset password email successfully sent to: ${email}, name: ${name}` })
       } catch (error) {
         logger.send({ message: `Error while resending password reset email to: ${email} - ${name}`, error })
       }

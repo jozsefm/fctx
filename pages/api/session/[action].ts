@@ -133,7 +133,7 @@ export default withSession(async (req, res) => {
     let loginRes: { secret: string, instance: string }
   
     try {
-      user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), dynaUser.Item.id.S)))
+      user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), dynaUser.Item.accountId.S)))
       if (user.data?.status !== CONFIRMED) {
         return res.status(400).json({ message: `025 -- Unconfirmed address`, ...loginLimits })
       }
