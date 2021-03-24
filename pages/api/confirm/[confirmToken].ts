@@ -33,6 +33,7 @@ export default async (req, res) => {
   //-------------- RATE LIMITING START -----------------
 
   const { allow } = await isAllowed(confirmToken, 'confirm', logger)
+  
   if (!allow) {
     return res.redirect(`../../error/confirm-limit-exceeded`)
   }

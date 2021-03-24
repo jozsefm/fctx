@@ -141,7 +141,7 @@ export default withSession(async (req, res) => {
       loginRes = await serverClient.query(
         q.Login(user.ref, {
           password,
-          ttl: q.TimeAdd(q.Now(), 14, 'day') // 14 because that's the defailt iron-session ttl
+          ttl: q.TimeAdd(q.Now(), 15, 'day') // 15 because that's the defailt iron-session ttl
         })
       )
     } catch (error) {
@@ -155,7 +155,7 @@ export default withSession(async (req, res) => {
     }
   
     if (!loginRes.secret) {
-      logger.send({ message: `No secret returned from Fauna while logging in the user: ${email}` })
+      logger.send({ message: `No secret returned from FaunaDB while logging in the user: ${email}` })
       return res.status(400).json({ message: `024 -- I don't understand yet`, ...loginLimits })
     } else {
       // https://docs.fauna.com/fauna/current/api/fql/functions/login?lang=javascript
@@ -176,10 +176,9 @@ export default withSession(async (req, res) => {
 
     //-------------- RATE LIMITING START -----------------
 
-    const rateLimitStatus = await isAllowed(email, 'logout', logger)
-    // console.log('allowed: ', rateLimitStatus)
+    const { allow } = await isAllowed(email, 'logout', logger)
 
-    if (!rateLimitStatus.allow) {
+    if (!allow) {
       return res.status(400).send('027 -- Ratelimit exceeded')
     }
 
@@ -196,12 +195,5 @@ export default withSession(async (req, res) => {
       logger.send({ message: `DB error while trying to log out the user for: ${email}`, error })
       return res.status(500).send(`022 -- Database error while logging out`)
     }
-  } else if (action === 'details') {
-    user = req.session?.get('user')
-    if (!user) {
-      logger.send({ message: `Tried to get userDetails without a logged in session`, severity: 'WARNING' })
-      return res.status(400).end()
-    }
-    // TODO
   }
 })

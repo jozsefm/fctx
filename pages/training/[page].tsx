@@ -2,11 +2,12 @@ import { resolveNotionPage } from 'lib/notion/resolve-notion-page'
 import { NotionPage } from 'components/notion/NotionPage'
 import withSession, { SSRHandlerWithSession } from 'lib/session'
 import { pageIds, footerConfig } from 'constants/pageIds'
+import { isAuthorized } from 'lib/userAuthorizer'
 
 export const getServerSideProps = withSession(async function (props) {
   const { req, res } = props
   const user = req.session.get('user')
-  if (user === undefined) {
+  if (user === undefined || !isAuthorized(user, 'TRAINING')) { // TODO implement proper authorization check
     res.setHeader('location', '/')
     res.statusCode = 302
     res.end()

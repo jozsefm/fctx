@@ -64,10 +64,9 @@ export default async (req, res) => {
   //-------------- RATE LIMITING START -----------------
 
   const { allow } = await isAllowed(resetToken, 'reset', logger)
-  // console.log('allowed: ', allow)
 
   if (!allow) {
-    return res.redirect(`../../error/reset-limit-exceeded`)
+    return res.status(400).send('027 -- Ratelimit exceeded')
   }
 
   //-------------- RATE LIMITING END -------------------
@@ -94,7 +93,20 @@ export default async (req, res) => {
       return res.status(400).send(`028 -- Reset link expired`)
     }
     try {
-      // TODO implement the flow to create a new password
+      let tokens: any = await serverClient.query(q.Paginate(q.Match(q.Index('tokens_by_instance'), user.ref)))
+      // TODO because the session data is stored in the iron-session-cookie there's no way to invalidate the current sessions
+      // with absolute safety so for this reason I need to add proper DB level authotization checking to the most critical
+      // operations a user can make. Reading the material is not a big deal, deleting the account is.
+      tokens?.data?.forEach(async (token) => {
+        try {
+          await serverClient.query(
+            q.Delete(token)
+          )
+        } catch (error) {
+          logger.send({message: `FaunaDB error while deleting session tokens for password reset by resetToken: ${resetToken}` , error})
+        }
+      })
+
       await serverClient.query(
         q.Update(
           user.ref,
@@ -103,16 +115,18 @@ export default async (req, res) => {
               appEnvironment: null,
               resetToken: null,
               resetExpiryStart: null
-            }
+            },
+            credentials: { password }
           }
         )
       )
+      // TODO I should not let them endlessly resetting their passwords, it should be tracked and allowed only
+      // like 2 times a day.
       await resetLimit(resetToken, 'reset', logger)
       logger.send({message: `Password reset for user: ${user?.data?.email} by resetToken: ${resetToken}`})
       return res.status(200).end()
     } catch (error) {
       logger.send({message: `FaunaDB error while updating password reset status by resetToken: ${resetToken}` , error})
-      return res.redirect()
       return res.status(500).send('029 -- DB error while updating status')
     }
   } catch (error) {

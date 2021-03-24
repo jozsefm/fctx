@@ -41,7 +41,7 @@ export const errorMap = {
   '027': `Too many attempts were made using this email address. Please wait before trying again.`,
   '028': `The link you used has already expired, please request a new one from the login menu.`,
   '029': SERVER_ERROR,
-  '030': CLIENT_ERROR,
+  '030': 'You tried to use an already used password reset link. Please request a new one or in case of issues contact support.',
 }
 
 

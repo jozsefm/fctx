@@ -91,7 +91,7 @@ const ForgotModalContent = ({onNavigation}) => {
         
           <VStack justify='center'  mb='-5px'>
             <Heading as='h3' size='sm' mb='10px'>FORGOT PASSWORD</Heading>
-            <Text fontSize='.81rem' textAlign='center' mb='10px'>If you forgot or lost your password you can request a new one here. This will log you out on all devices.</Text>
+            <Text fontSize='.81rem' textAlign='center' mb='10px'>If you forgot or lost your password you can request a new one here.</Text>
             <FormControl id="email" isRequired isInvalid={!isEmailValid}>
               <InputGroup mb='10px'>
                 <InputLeftElement

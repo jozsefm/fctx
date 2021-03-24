@@ -90,7 +90,6 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     //-------------- RATE LIMITING START -----------------
     
     const rateLimitStatus = await isAllowed(email, 'signup', logger)
-    //  ', rateLimitStatus)
     
     if (!rateLimitStatus.allow) {
       return res.status(400).send('027 -- Ratelimit exceeded')
@@ -281,7 +280,6 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       )
       try {
         await sendSignUpConfirmation(email, name, confirmLink)
-        await resetLimit(email, 'resend', logger)
         logger.send({ message: `Confirm email successfully resent to: ${email}, name: ${name}` })
       } catch (error) {
         logger.send({ message: `Error while resending signup confirmation email to: ${email} - ${name}`, error })
@@ -369,7 +367,6 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       )
       try {
         await sendPasswordReset(email, name, resetLink)
-        await resetLimit(email, 'forgot', logger)
         logger.send({ message: `Reset password email successfully resent to: ${email}, name: ${name}` })
       } catch (error) {
         logger.send({ message: `Error while resending password reset email to: ${email} - ${name}`, error })

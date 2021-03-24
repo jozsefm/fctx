@@ -44,7 +44,10 @@ const SignInLink = styled.a`
 
 const modalCloseHoverStyles = { backgroundColor: '#CCC' }
 
-export function CaptchaModalContent({ isOpen, handleClose, getAnswerData, successMessage: SuccessMessage }) {
+type CaptheModelContentProps = {
+  isOpen, handleClose, getAnswerData, successMessage
+}
+export function CaptchaModalContent({ isOpen, handleClose, getAnswerData, successMessage: SuccessMessage }: CaptheModelContentProps) {
   const { questionState, answerState, updateQuestionState, updateAnswerState, updateCaptchaState, captchaError } = useContext(CaptchaContext)
 
   const answerRef: Ref<HTMLInputElement> = useRef()
@@ -94,9 +97,8 @@ export function CaptchaModalContent({ isOpen, handleClose, getAnswerData, succes
       <ModalBody mt='-15px'>
         {answerState.result !== resultMap.CORRECT && !captchaError && (
           <Text fontSize='0.75rem'>
-            Preventing bots from spamming is hard. The current solutions are easy to circumvent and not too keen on privacy.
-            This is why I decided to take things into my own hand. I apologize if it causes you inconvenience.
-            <Text color='#052b9dbf' textDecoration='underline' as='span' ml='5px' _hover={{ cursor: 'pointer' }}>Click here to learn more</Text>
+            I'm sorry for putting you through this, I know it's annoying. Please read my detailed explanation and further apologies
+            <Text color='#052b9dbf' textDecoration='underline' as='span' ml='5px' _hover={{ cursor: 'pointer' }}>here</Text>.
           </Text>
         )}
         {captchaError && (

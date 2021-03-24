@@ -48,6 +48,9 @@ import { Captcha } from '../components/Captcha'
 import { CaptchaContext } from '../contexts/CaptchaProvider'
 import { CaptchaSuccess } from '../components/success/newPassword/CaptchaSuccess'
 import { noBg, noOutline } from 'elements/Button'
+import { UserContext } from 'contexts/UserProvider'
+import { logout } from '../lib/sessionClientService'
+
 
 const ResetButton = styled(Button)`
   width: 100px;
@@ -89,6 +92,7 @@ const questionInit = { status: '', message: '', question: '', tip: '', link: '',
 const answerInit: { status: string; message: string; result?: string } = { status: statusMap.INITIAL, message: '', result: '' }
 
 export default function Signup(props) {
+  const { loggedOut } = useContext(UserContext)
   const passwordRef: Ref<HTMLInputElement> = useRef()
   const [show, setShow] = useState(false)
   const [isPasswordValid, setIsPasswordValid] = useState(true)
@@ -98,6 +102,11 @@ export default function Signup(props) {
   const handleShowPasswordClick = useCallback(() => setShow(!show), [show])
   const { isOpen, onOpen, onClose } = useDisclosure()
   const router = useRouter()
+
+  useEffect(() => {
+    logout()
+    loggedOut(false, true)
+  }, [loggedOut])
 
   const onModalClose = useCallback((answerState, captchaError) => {
     if (answerState.result === resultMap.CORRECT && !captchaError) {
@@ -225,7 +234,7 @@ export default function Signup(props) {
         <Captcha isOpen={isOpen} onClose={onModalClose} getAnswerData={getAnswerData} successMessage={CaptchaSuccess}/>
       </Stack>
       <ContentFooter m='80px 10px'>
-        <Text fontSize='0.8rem'>Setting a new password will log you out on all devices. If you run into any trouble please <Link href='/support' color='#5b5eff'>contact support</Link></Text>
+        <Text fontSize='0.8rem'><b>*</b>Setting a new password will not log you out on any device but actions requiring access rights will be blocked on the servers until you log in again. If you run into any trouble please <Link href='/support' color='#5b5eff'>contact support</Link></Text>
       </ContentFooter>
     </>
   )

@@ -30,7 +30,7 @@ export const UserProvider = ({ children }) => {
     }
   }, [])
 
-  const loggedOut = useCallback((skipStorage) => {
+  const loggedOut = useCallback((skipStorage, skipNavigation?) => {
     setUser({...init})
 
     if (!skipStorage && process.browser) {
@@ -38,7 +38,7 @@ export const UserProvider = ({ children }) => {
       window.localStorage.removeItem('loggedinStart')
       window.localStorage.removeItem('loggedinUser')
     }
-    router.push('/')
+    !skipNavigation && router.push('/')
   }, [router])
 
   useEffect(() => {
@@ -48,7 +48,7 @@ export const UserProvider = ({ children }) => {
       const loggedinStart = parseInt(window.localStorage.getItem('loggedinStart'))
       if (loggedin && loggedinStart) {
         // TODO TEST IF EXPIRY HANDLING REALLY WORKS THIS WAY
-        if ((Date.now() - loggedinStart > 14 * DAY_IN_MS)) {
+        if ((Date.now() - loggedinStart > 15 * DAY_IN_MS)) {
           // TODO also notify the user in a popup or something
           loggedOut(true)
         } else if (!user.loggedIn) {

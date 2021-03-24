@@ -1,7 +1,7 @@
 import { Modal, ModalOverlay, ModalContent } from '@chakra-ui/react'
 import { getQuestion } from '../lib/captchaClientService'
 import styled from '@emotion/styled'
-import { useMemo, useContext, useCallback, useEffect } from 'react'
+import { useMemo, useContext, useCallback, useEffect, FunctionComponent } from 'react'
 import { CaptchaContext, defaultCaptchaState } from '../contexts/CaptchaProvider'
 import { CaptchaModalContent } from './modal/CaptchaContent'
 
@@ -9,7 +9,13 @@ const StyledModalContent = styled(ModalContent)`
   background-color: #EEE;
 `
 
-export function Captcha({ isOpen, onClose, getAnswerData, successMessage }) {
+type CaptchaProps = { 
+  isOpen: boolean
+  onClose: (...args) => void
+  getAnswerData:  () => void
+  successMessage: FunctionComponent
+}
+export function Captcha({ isOpen, onClose, getAnswerData, successMessage }: CaptchaProps) {
   const { answerState, updateQuestionState, updateCaptchaState, captchaError } = useContext(CaptchaContext)
 
   const handleClose = useCallback(() => {
