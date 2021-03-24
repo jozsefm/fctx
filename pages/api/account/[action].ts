@@ -147,6 +147,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
             status: UNCONFIRMED,
             email: userId,
             confirmToken,
+            confirmExpiryStart: now,
             appEnvironment,
             registeredAt: now
           },
@@ -273,6 +274,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
           {
             data: {
               confirmToken,
+              confirmExpiryStart: Date.now(),
               appEnvironment
             }
           }
@@ -360,6 +362,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
           {
             data: {
               resetToken,
+              resetExpiryStart: Date.now(),
               appEnvironment
             }
           }
