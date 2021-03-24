@@ -89,7 +89,7 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
       const question = qa[number]
 
       if (question && question[3] === answer) {
-        logger.send({ message: `Correct answer identified for question: ${number} as: ${answer}` })
+        logger.send({ message: `Correct answer identified.` })
 
         if (action === 'SIGNUP') {
           try {
