@@ -12,7 +12,8 @@ export const errorMap = {
   '022': SERVER_ERROR,
   '023': CLIENT_ERROR,
   '024': SERVER_ERROR,
-  '025': 'Please confirm your account before logging in by using the link we sent to your email address.'
+  '025': 'Please confirm your account before logging in by using the link we sent to your email address.',
+  '032': `You are already logged in on 4 devices, that's the maximum for a single account. Please log out on one of them and try again.` 
 }
 
 function mapSessionMessage (serverMessage) {

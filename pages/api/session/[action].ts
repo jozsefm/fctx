@@ -137,6 +137,13 @@ export default withSession(async (req, res) => {
       if (user.data?.status !== CONFIRMED) {
         return res.status(400).json({ message: `025 -- Unconfirmed address`, ...loginLimits })
       }
+
+      let sessions: any = await serverClient.query(q.Paginate(q.Match(q.Index('tokens_by_instance'), user.ref)))
+      if (sessions?.data?.length >= 4) {
+        logger.send({ message: `Tried to log in to the account: ${email} from more than 4 devices.` })
+        return res.status(400).json({ message: `032 -- too many concurrent sessions`, ...loginLimits })
+      }
+
       // TODO create a session tracking table with login times and user id-s to do statistics and update it here
       loginRes = await serverClient.query(
         q.Login(user.ref, {
