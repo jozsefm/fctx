@@ -40,9 +40,14 @@ const defaultHeaderBackground = {
 
 export default function SiteLayout(props) {
   const router = useRouter()
-  const isWavy = useMemo(() => {
-    return wavyPaths.includes(router.pathname)
+  const { isWavy, pageMaxWidth, width } = useMemo(() => {
+    return {
+      isWavy: wavyPaths.includes(router.pathname),
+      pageMaxWidth: { xl: router.pathname === '/signup' ? '100%' : '1200px' },
+      width: { xl: router.pathname === '/signup' ? '100%' : null }
+    }
   }, [router.pathname])
+
   return (
     <Flex
       direction='column'
@@ -57,7 +62,8 @@ export default function SiteLayout(props) {
       <Flex
         direction='column'
         align='center'
-        maxW={{ xl: '1200px' }}
+        maxW={pageMaxWidth}
+        w={width}
         m='0 auto'
         {...props}
       >

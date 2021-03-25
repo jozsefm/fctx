@@ -12,10 +12,10 @@ const StyledModalContent = styled(ModalContent)`
 type CaptchaProps = { 
   isOpen: boolean
   onClose: (...args) => void
-  getAnswerData:  () => void
+  getCaptchaData:  () => void
   successMessage: FunctionComponent
 }
-export function Captcha({ isOpen, onClose, getAnswerData, successMessage }: CaptchaProps) {
+export function Captcha({ isOpen, onClose, getCaptchaData, successMessage }: CaptchaProps) {
   const { answerState, updateQuestionState, updateCaptchaState, captchaError } = useContext(CaptchaContext)
 
   const handleClose = useCallback(() => {
@@ -27,7 +27,7 @@ export function Captcha({ isOpen, onClose, getAnswerData, successMessage }: Capt
     <Modal isOpen={isOpen} onClose={handleClose} isCentered size='xl'>
       <ModalOverlay />
       <StyledModalContent>
-        {<CaptchaModalContent isOpen={isOpen} handleClose={handleClose} getAnswerData={getAnswerData} successMessage={successMessage}/>}
+        {<CaptchaModalContent isOpen={isOpen} handleClose={handleClose} getCaptchaData={getCaptchaData} successMessage={successMessage}/>}
       </StyledModalContent>
     </Modal>
   )

@@ -134,7 +134,7 @@ export default function Signup(props) {
     }
   }, [isPasswordValid, passwordRef, onOpen, setPasswordValidity])
 
-  const getAnswerData = useCallback(() => {
+  const getCaptchaData = useCallback(() => {
     const { resetToken, token } = router.query
     const url = new URL(window.location.href)
     try {
@@ -231,7 +231,7 @@ export default function Signup(props) {
         <ResetButton colorScheme="teal" variant="solid" onClick={onSignup} mt='15px !important'>
           Send
         </ResetButton>
-        <Captcha isOpen={isOpen} onClose={onModalClose} getAnswerData={getAnswerData} successMessage={CaptchaSuccess}/>
+        <Captcha isOpen={isOpen} onClose={onModalClose} getCaptchaData={getCaptchaData} successMessage={CaptchaSuccess}/>
       </Stack>
       <ContentFooter m='80px 10px'>
         <Text fontSize='0.8rem'><b>*</b>Setting a new password will not log you out on any device but actions requiring access rights will be blocked on the servers until you log in again. If you run into any trouble please <Link href='/support' color='#5b5eff'>contact support</Link></Text>

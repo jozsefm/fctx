@@ -6,7 +6,7 @@ import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import isAuthorized from 'lib/devAuthorizer'
 import br from '../../lib/badRequest'
 import { validPassword } from 'lib/passwordValidator'
-import { dbGetUserById } from 'lib/db'
+import { dbQueryUserByAccountId } from 'lib/db'
 import { sendPasswordUpdateNotification } from 'lib/sendEmail'
 
 export default async (req, res) => {
@@ -126,7 +126,7 @@ export default async (req, res) => {
       let dynaUser
 
       try {
-        const collection = await dbGetUserById(user.data.email)
+        const collection = await dbQueryUserByAccountId(user.data.email)
         dynaUser = collection?.Items && collection.Items[0]
       } catch (error) {
         logger.send({ message: `DynamoDB error  while checking if an account exists for: ${user.data.email}`, error })
@@ -148,6 +148,7 @@ export default async (req, res) => {
       // TODO I should not let them endlessly resetting their passwords, it should be tracked and allowed only
       // like 2 times a day.
       await resetLimit(resetToken, 'reset', logger)
+      await resetLimit(resetToken, 'login', logger)
       logger.send({message: `Password reset for user: ${user?.data?.email} by resetToken: ${resetToken}`})
       return res.status(200).end()
     } catch (error) {

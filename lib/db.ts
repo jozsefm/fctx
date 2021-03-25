@@ -43,7 +43,7 @@ export const dbGetUser = async (email) => {
   return db.send(command)
 }
 
-export const dbGetUserById = async (accountId) => {
+export const dbQueryUserByAccountId = async (accountId) => {
   const command = new QueryCommand({
     TableName: 'users',
     IndexName: 'accountId-index',

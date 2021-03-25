@@ -221,7 +221,7 @@ const Header = (props) => {
     setModalContent(view)
   }, [])
 
-  const getAnswerData = useCallback(() => {
+  const getCaptchaData = useCallback(() => {
     return { action, email }
   }, [email, action])
  
@@ -269,7 +269,7 @@ const Header = (props) => {
           {(modalContent === ModalViews.SIGNIN_VIEW) && <LogInModalContent onNavigation={setModalContent} onModalClose={onModalClose} />}
           {(modalContent === ModalViews.CONFIRM_VIEW) && <ConfirmModalContent onNavigation={setModalContentOnNavigation} />}
           {(modalContent === ModalViews.FORGOT_VIEW) && <ForgotModalContent onNavigation={setModalContentOnNavigation} />}
-          {(modalContent === ModalViews.CAPTCHA_VIEW) && <CaptchaModalContent isOpen={isOpen} handleClose={onClose} getAnswerData={getAnswerData} successMessage={getSuccessMessage(action)} />}
+          {(modalContent === ModalViews.CAPTCHA_VIEW) && <CaptchaModalContent isOpen={isOpen} handleClose={onClose} getCaptchaData={getCaptchaData} successMessage={getSuccessMessage(action)} />}
         </StyledModalContent>
       </Modal>
     </FilteringFlex>

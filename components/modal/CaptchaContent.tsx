@@ -45,9 +45,9 @@ const SignInLink = styled.a`
 const modalCloseHoverStyles = { backgroundColor: '#CCC' }
 
 type CaptheModelContentProps = {
-  isOpen, handleClose, getAnswerData, successMessage
+  isOpen, handleClose, getCaptchaData, successMessage
 }
-export function CaptchaModalContent({ isOpen, handleClose, getAnswerData, successMessage: SuccessMessage }: CaptheModelContentProps) {
+export function CaptchaModalContent({ isOpen, handleClose, getCaptchaData, successMessage: SuccessMessage }: CaptheModelContentProps) {
   const { questionState, answerState, updateQuestionState, updateAnswerState, updateCaptchaState, captchaError } = useContext(CaptchaContext)
 
   const answerRef: Ref<HTMLInputElement> = useRef()
@@ -65,7 +65,7 @@ export function CaptchaModalContent({ isOpen, handleClose, getAnswerData, succes
   }, [answerState])
 
   const handleSubmit = useCallback(async () => {
-    const { action, ...rest } = getAnswerData()
+    const { action, ...rest } = getCaptchaData()
     const answer = normalize(answerRef.current.value)
     updateAnswerState({
       ...answerInit,
@@ -73,7 +73,7 @@ export function CaptchaModalContent({ isOpen, handleClose, getAnswerData, succes
     })
     const responseData = await sendAnswer(questionState.number, answer, action, { ...rest })
     updateAnswerState(responseData)
-  }, [answerRef, questionState, getAnswerData])
+  }, [answerRef, questionState, getCaptchaData])
 
   useEffect(() => {
     if (isOpen) {
