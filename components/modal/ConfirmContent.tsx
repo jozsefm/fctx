@@ -67,7 +67,7 @@ const ConfirmModalContent = ({onNavigation}) => {
   const onSendConfirmationRequest = useCallback(() => {
     const email = emailRef.current.value
     setEmailValidity()
-    if (isEmailValid) {
+    if (email && isEmailValid) {
       onNavigation(ModalViews.CAPTCHA_VIEW, email, 'CONFIRM_RESEND')
     }
   }, [emailRef, isEmailValid, setEmailValidity, onNavigation])

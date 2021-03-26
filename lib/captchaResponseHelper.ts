@@ -26,7 +26,7 @@ export const errorMap = {
   '008': SERVER_ERROR,
   '009': CLIENT_ERROR,
   '010': SERVER_ERROR,
-  '011': 'This email address is already in use. Please choose an other one.',
+  '011': `This email address is already in use. Please choose an other one. If you didn't receive the confirmation email request a new one from the login menu.`,
   '012': SERVER_ERROR,
   '013': SERVER_ERROR,
   '014': SERVER_ERROR,

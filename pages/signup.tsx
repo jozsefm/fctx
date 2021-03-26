@@ -137,16 +137,20 @@ const questionInit = { status: '', message: '', question: '', tip: '', link: '',
 const answerInit: { status: string; message: string; result?: string } = { status: statusMap.INITIAL, message: '', result: '' }
 
 export default function Signup(props) {
-  const orgNameRef: Ref<HTMLInputElement> = useRef()
+  const teamNameRef: Ref<HTMLInputElement> = useRef()
+  const membersRef: Ref<HTMLInputElement> = useRef()
   const nameRef: Ref<HTMLInputElement> = useRef()
   const emailRef: Ref<HTMLInputElement> = useRef()
   const passwordRef: Ref<HTMLInputElement> = useRef()
   const [accountType, setAccountType]: [string, any] = useState('personal')
+  const [isMember, setIsMember] = useState(true)
   const [show, setShow] = useState(false)
   const [currentStep, setSCurrentStep] = useState(1)
   const [isAgreed, setIsAgreed] = useState(false)
-  const [isOrgNameValid, setIsOrgNameValid] = useState(true)
-  const [isOrgNameValidated, setIsOrgNameValidated] = useState(false)
+  const [isTeamNameValid, setIsTeamNameValid] = useState(true)
+  const [isTeamNameValidated, setIsTeamNameValidated] = useState(false)
+  const [isMembersValid, setIsMembersValid] = useState(true)
+  const [isMembersValidated, setIsMembersValidated] = useState(false)
   const [isNameValid, setIsNameValid] = useState(true)
   const [isNameValidated, setIsNameValidated] = useState(false)
   const [isEmailValid, isEmailValidated, setEmailValidity] = useEmailValidation(emailRef)
@@ -166,15 +170,26 @@ export default function Signup(props) {
     onClose()
   }, [onClose, router])
 
-  const setOrgNameValidity = useCallback(() => {
-    const orgName = orgNameRef.current?.value
-    if (!orgName || orgName.length > 100) {
-      setIsOrgNameValid(false)
+  const setTeamNameValidity = useCallback(() => {
+    const teamName = teamNameRef.current?.value
+    if (!teamName || teamName.length > 100) {
+      setIsTeamNameValid(false)
     } else {
-      setIsOrgNameValid(true)
+      setIsTeamNameValid(true)
     }
-    setIsOrgNameValidated(true)
-  }, [orgNameRef, setIsOrgNameValid, setIsOrgNameValidated])
+    setIsTeamNameValidated(true)
+  }, [teamNameRef, setIsTeamNameValid, setIsTeamNameValidated])
+
+  
+  const setMembersValidity = useCallback(() => {
+    const members = membersRef.current?.value
+    if (members === '') {
+      setIsMembersValid(false)
+    } else {
+      setIsMembersValid(true)
+    }
+    setIsMembersValidated(true)
+  }, [membersRef, setIsMembersValid, setIsMembersValidated])
 
   const setNameValidity = useCallback(() => {
     const name = nameRef.current?.value
@@ -198,22 +213,38 @@ export default function Signup(props) {
   }, [passwordRef, setIsPasswordValid])
 
   const onSignup = useCallback(() => {
-    if (isNameValid && isEmailValid && isPasswordValid && nameRef.current.value && emailRef.current.value && passwordRef.current.value) {
-      if (accountType !== 'organization' || (isOrgNameValid && orgNameRef.current.value)) {
+    const commonFieldsAreValid = isNameValid && isEmailValid && isPasswordValid && nameRef.current.value && emailRef.current.value && passwordRef.current.value
+    const teamFieldsAreValid = isTeamNameValid && teamNameRef.current.value && isMembersValid && membersRef.current.value
+    
+    if (accountType === 'personal') {
+      if (commonFieldsAreValid) {
         onOpen()
+      } else {
+        setNameValidity()
+        setEmailValidity()
+        setPasswordValidity()
       }
-    } else {
-      if (accountType === 'organization') {
-        setOrgNameValidity()
-      }
-      setNameValidity()
-      setEmailValidity()
-      setPasswordValidity()
     }
-  }, [isOrgNameValid, isNameValid, isEmailValid, isPasswordValid, orgNameRef, nameRef, emailRef, passwordRef, onOpen, setOrgNameValidity, setNameValidity, setEmailValidity, setPasswordValidity])
+
+    if (accountType === 'team') {
+      if (commonFieldsAreValid && teamFieldsAreValid) {
+        onOpen()
+      } else {
+        setTeamNameValidity()
+        setMembersValidity()
+        setNameValidity()
+        setEmailValidity()
+        setPasswordValidity()
+        if (!teamFieldsAreValid) {
+          setSCurrentStep(1)
+        }
+      }
+    }
+  }, [isTeamNameValid, isMembersValid, isNameValid, isEmailValid, isPasswordValid, teamNameRef, membersRef, nameRef, emailRef, passwordRef, onOpen])
 
   const getCaptchaData = useCallback(() => {
-    const orgName = orgNameRef.current?.value
+    const teamName = teamNameRef.current?.value
+    const members = membersRef.current?.value
     const name = nameRef.current.value
     const email = emailRef.current.value
     const password = passwordRef.current.value
@@ -224,11 +255,12 @@ export default function Signup(props) {
       password,
       accountType
     }
-    if (accountType === 'organization') {
-      capthaData.orgName = orgName
+    if (accountType === 'team') {
+      capthaData.teamName = teamName
+      capthaData.members = members
     }
     return capthaData
-  }, [orgNameRef.current, nameRef.current, emailRef.current, passwordRef.current])
+  }, [teamNameRef.current, membersRef.current, nameRef.current, emailRef.current, passwordRef.current])
   
   const togglePwReqHighlight = useCallback(() => {
     setPwReqFocus(!pwReqFocus)
@@ -238,22 +270,37 @@ export default function Signup(props) {
     togglePwReqHighlight()
     setShowPwRequirements(!showPwRequirements)
   }, [showPwRequirements, togglePwReqHighlight])
-
+  
   const onRadioChange = useCallback((radioValue) => {
     setAccountType(radioValue)
-
+    if (radioValue === 'team') {
+      setSCurrentStep(1)
+    }
+    //TODO reset validation state for unfilled fields.
   }, [])
 
+  const onCheckboxChange = useCallback((event) => {
+    setIsMember(event.target.checked)
+  }, [])
+  
+  const onNextPage = useCallback(() => {
+    setSCurrentStep(2)
+  }, [])
+  
+  const onPrevPage = useCallback(() => {
+    setSCurrentStep(1)
+  }, [])
+  
   return (
     <Box w='100%'>
       <Head title='Signup • Full Context Development' />
       <Flex flexDir='row'>
         <Flex flexDir='column' alignItems='center' w='40%' pl={['50px']}>
           <Heading as="h1" size="lg" color='white' mb='50px' mt='20px'>CHOOSE THE ACCOUNT TYPE</Heading>
-          <RadioGroup onChange={setAccountType} value={accountType} color='white' mb='50px'>
+          <RadioGroup onChange={onRadioChange} value={accountType} color='white' mb='50px'>
             <Stack direction="row" fontWeight='bold' fontSize='0.5rem'>
               <Radio value="personal">PERSONAL</Radio>
-              <Radio value="organization">TEAM</Radio>
+              <Radio value="team">TEAM</Radio>
             </Stack>
           </RadioGroup>
           <Stack
@@ -263,162 +310,195 @@ export default function Signup(props) {
             backgroundColor='#5635ca'
             p='20px'
             mb='50px'
+            minW='352px'
             borderRadius='10px'
             zIndex='1'
             boxShadow='5px 5px 30px black'
           >
-            {currentStep === 2 || accountType === 'personal'
-              ? (
-                <>
-                  <FormControl id="name" isRequired isInvalid={!isNameValid}>
-                    <FormLabel color='white'>{accountType === 'organization' ? 'Your f': 'F'}irst name</FormLabel>
-                    <InputGroup>
-                      <Input
-                        pr="4.5rem"
-                        type='text'
-                        placeholder="Enter your name"
-                        color='white'
-                        borderColor={isNameValidated && isNameValid ? '#31FF91' : 'white'}
-                        required
-                        ref={nameRef}
-                        onBlur={setNameValidity}
-                        _placeholder={inputPlaceholderStyles}
-                      />
-                      {isNameValidated && isNameValid && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
-                    </InputGroup>
-                    <FormErrorMessage>The name is missing or invalid</FormErrorMessage>
-                    <FormHelperText color='white'>This is how you will be called in correspondence</FormHelperText>
-                  </FormControl>
-                  <FormControl id="email" isRequired isInvalid={!isEmailValid}>
-                    <FormLabel color='white'>Email</FormLabel>
-                    <InputGroup>
-                      <Input
-                        pr="4.5rem"
-                        type='email'
-                        placeholder="Enter email address"
-                        color='white'
-                        borderColor={isEmailValidated && isEmailValid ? '#31FF91' : 'white'}
-                        required
-                        ref={emailRef}
-                        onBlur={setEmailValidity}
-                        _placeholder={inputPlaceholderStyles}
-                      />
-                      {isEmailValidated && isEmailValid && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
-                    </InputGroup>
-                    <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
-                    <FormHelperText color='white'>I won't share it with anyone</FormHelperText>
-                  </FormControl>
-                  <FormControl id="password" isRequired isInvalid={!isPasswordValid}>
-                    <FormLabel color='white'>Password</FormLabel>
-                    <InputGroup>
-                      <Input
-                        colorScheme='white'
-                        pr="5.8rem"
-                        type={show ? "text" : "password"}
-                        placeholder="Enter password"
-                        color='white'
-                        borderColor={isPasswordValidated && isPasswordValid ? '#31FF91' : 'white'}
-                        required
-                        ref={passwordRef}
-                        onChange={setPasswordValidity}
-                        _placeholder={inputPlaceholderStyles}
-                      />
-                      <InputRightElement width={isPasswordValidated && isPasswordValid ? '5.4rem' : '4.5rem'}>
-                        <Button
-                          h="1.75rem"
-                          size="sm"
-                          onClick={handleShowPasswordClick}
-                          _hover={showPasswordIconHoverStyles}
-                          _active={noBg}
-                          variant='ghost'
-                          color='white'>
-                          {show ? <ViewOffIcon w='1.2rem' h='1.2rem'/> : <ViewIcon w='1.2rem' h='1.2rem'/>}
-                        </Button>
-                        {isPasswordValidated && isPasswordValid && <CheckIcon color="#31FF91" ml='5px'/>}
-                      </InputRightElement>
-                    </InputGroup>
-                    <FormErrorMessage>The password is missing or invalid</FormErrorMessage>
-                    <FormHelperText color='white'>
-                      <PasswordRequirementsText
-                        onToggle={togglePwRequirementsList}
-                      >
-                      <summary>Show requirements</summary>
-                      </PasswordRequirementsText>
-                      {showPwRequirements && (
-                        <Container pl='1.7rem' mt='20px' bg='#00000057' pt='10px' pb='10px' mw='284px'>
-                          <Text pos='relative' left='-1.1rem' mt='5px' fontWeight='600' maxW='264px' mb='10px'>
-                            You can use a passphrase:<br />
-                          </Text>
-                          <PassphraseUl>
-                            <li>A sequence of at least 20 characters.</li>
-                            <li>Without any other specific requirement.</li>
-                          </PassphraseUl>
-                          <Text pos='relative' left='-1.1rem' mb='3px' fontWeight='600'>Or a password that must:</Text>
-                          <ul>
-                            <li>Be at least 10 characters long.</li>
-                            <li>Contain at least one lowercase letter.</li>
-                            <li>Contain at least one uppercase letter.</li>
-                            <li>Contain at least one number.</li>
-                            <li>Contain at least one special character.</li>
-                          </ul>
-                        </Container>
-                      )}
-                    </FormHelperText>
-                  </FormControl>
-                </>
-              )
-              : (
-                <>
-                <FormControl id="orgName" isRequired isInvalid={!isOrgNameValid} display={accountType === 'organization' ? 'initial': 'none'}>
-                  <FormLabel color='white'>Team Name</FormLabel>
-                  <InputGroup>
-                    <Input
-                      pr="4.5rem"
-                      type='text'
-                      placeholder="Enter a name"
-                      color='white'
-                      borderColor={isOrgNameValidated && isOrgNameValid ? '#31FF91' : 'white'}
-                      required
-                      ref={orgNameRef}
-                      onBlur={setOrgNameValidity}
-                      _placeholder={inputPlaceholderStyles}
-                    />
-                    {isOrgNameValidated && isOrgNameValid && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
-                  </InputGroup>
-                  <FormErrorMessage>The name is missing or invalid</FormErrorMessage>
-                  <FormHelperText color='white'>This will be displayed for every user belonging to it</FormHelperText>
-                </FormControl>
-                <FormControl id="members" isRequired isInvalid={!isOrgNameValid} display={accountType === 'organization' ? 'initial': 'none'}>
-                  <FormLabel color='white'>Members</FormLabel>
-                  <NumberInput defaultValue={3} min={3} max={50000}>
-                    <NumberInputField color='white'/>
-                    <NumberInputStepper>
-                      <NumberIncrementStepper color='white'/>
-                      <NumberDecrementStepper color='white'/>
-                    </NumberInputStepper>
-                  </NumberInput>
-                  <FormErrorMessage>The number is invalid</FormErrorMessage>
-                  <FormHelperText color='white'>The number of accounts that will use the services</FormHelperText>
-                </FormControl>
-                </>
-              )
-            }
-            {currentStep === 2 || accountType === 'personal'
-              ? (<>
-                  <Flex direction='row'>
-                    <Checkbox size='md' mr='6px' onChange={handleAgreedClick}/>
-                    <Agreement color='white' fontSize='0.7rem'>I read and agree to the <Link href='/legal' as={NextLink} isExternal passHref><LegalLink target='_blank'>legal stuff</LegalLink></Link></Agreement>
-                  </Flex>
-                  <SignupButton colorScheme="teal" variant="solid" onClick={onSignup} disabled={!isAgreed}>
-                    Signup
-                  </SignupButton>
-                </>)
-              : (<>
-                  <SignupButton colorScheme="teal" variant="solid" onClick={onSignup} disabled={!isAgreed}>
-                    Next Page
-                  </SignupButton>
-                </>)
-            }
+            <Stack
+              direction='column'
+              spacing='24px'
+              display={currentStep === 2 || accountType === 'personal' ? 'initial' : 'none'} minW='312px'>
+              <FormControl id="name" isRequired isInvalid={!isNameValid}>
+                <FormLabel color='white'>{accountType === 'team' ? 'Your f': 'F'}irst name</FormLabel>
+                <InputGroup>
+                  <Input
+                    pr="4.5rem"
+                    type='text'
+                    placeholder="Enter your name"
+                    color='white'
+                    borderColor={isNameValidated && isNameValid ? '#31FF91' : 'white'}
+                    required
+                    ref={nameRef}
+                    onBlur={setNameValidity}
+                    _placeholder={inputPlaceholderStyles}
+                  />
+                  {isNameValidated && isNameValid && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
+                </InputGroup>
+                <FormErrorMessage>The name is missing or invalid</FormErrorMessage>
+                <FormHelperText color='white'>This is how you will be called in correspondence</FormHelperText>
+              </FormControl>
+              <FormControl id="email" isRequired isInvalid={!isEmailValid}>
+                <FormLabel color='white'>Email</FormLabel>
+                <InputGroup>
+                  <Input
+                    pr="4.5rem"
+                    type='email'
+                    placeholder="Enter email address"
+                    color='white'
+                    borderColor={isEmailValidated && isEmailValid ? '#31FF91' : 'white'}
+                    required
+                    ref={emailRef}
+                    onBlur={setEmailValidity}
+                    _placeholder={inputPlaceholderStyles}
+                  />
+                  {isEmailValidated && isEmailValid && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
+                </InputGroup>
+                <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
+                <FormHelperText color='white'>I won't share it with anyone</FormHelperText>
+              </FormControl>
+              <FormControl id="password" isRequired isInvalid={!isPasswordValid}>
+                <FormLabel color='white'>Password</FormLabel>
+                <InputGroup>
+                  <Input
+                    colorScheme='white'
+                    pr="5.8rem"
+                    type={show ? "text" : "password"}
+                    placeholder="Enter password"
+                    color='white'
+                    borderColor={isPasswordValidated && isPasswordValid ? '#31FF91' : 'white'}
+                    required
+                    ref={passwordRef}
+                    onChange={setPasswordValidity}
+                    _placeholder={inputPlaceholderStyles}
+                  />
+                  <InputRightElement width={isPasswordValidated && isPasswordValid ? '5.4rem' : '4.5rem'}>
+                    <Button
+                      h="1.75rem"
+                      size="sm"
+                      onClick={handleShowPasswordClick}
+                      _hover={showPasswordIconHoverStyles}
+                      _active={noBg}
+                      variant='ghost'
+                      color='white'>
+                      {show ? <ViewOffIcon w='1.2rem' h='1.2rem'/> : <ViewIcon w='1.2rem' h='1.2rem'/>}
+                    </Button>
+                    {isPasswordValidated && isPasswordValid && <CheckIcon color="#31FF91" ml='5px'/>}
+                  </InputRightElement>
+                </InputGroup>
+                <FormErrorMessage>The password is missing or invalid</FormErrorMessage>
+                <FormHelperText color='white'>
+                  <PasswordRequirementsText
+                    onToggle={togglePwRequirementsList}
+                  >
+                  <summary>Show requirements</summary>
+                  </PasswordRequirementsText>
+                  {showPwRequirements && (
+                    <Container pl='1.7rem' mt='20px' bg='#00000057' pt='10px' pb='10px' mw='284px'>
+                      <Text pos='relative' left='-1.1rem' mt='5px' fontWeight='600' maxW='264px' mb='10px'>
+                        You can use a passphrase:<br />
+                      </Text>
+                      <PassphraseUl>
+                        <li>A sequence of at least 20 characters.</li>
+                        <li>Without any other specific requirement.</li>
+                      </PassphraseUl>
+                      <Text pos='relative' left='-1.1rem' mb='3px' fontWeight='600'>Or a password that must:</Text>
+                      <ul>
+                        <li>Be at least 10 characters long.</li>
+                        <li>Contain at least one lowercase letter.</li>
+                        <li>Contain at least one uppercase letter.</li>
+                        <li>Contain at least one number.</li>
+                        <li>Contain at least one special character.</li>
+                      </ul>
+                    </Container>
+                  )}
+                </FormHelperText>
+              </FormControl>
+            </Stack>
+            <Stack
+              direction='column'
+              spacing='24px'
+              display={currentStep === 2 || accountType === 'personal' ? 'none' : 'initial'}
+              mt={currentStep === 2 || accountType === 'personal' ? null : '0 !important'}
+              minW='312px'
+            >
+              <FormControl id="teamName" isRequired isInvalid={!isTeamNameValid}>
+                <FormLabel color='white'>Team name</FormLabel>
+                <InputGroup>
+                  <Input
+                    pr="4.5rem"
+                    type='text'
+                    placeholder="Enter a name"
+                    color='white'
+                    borderColor={isTeamNameValidated && isTeamNameValid ? '#31FF91' : 'white'}
+                    required
+                    ref={teamNameRef}
+                    onBlur={setTeamNameValidity}
+                    _placeholder={inputPlaceholderStyles}
+                  />
+                  {isTeamNameValidated && isTeamNameValid && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
+                </InputGroup>
+                <FormErrorMessage>The name is missing or invalid</FormErrorMessage>
+                <FormHelperText color='white'>This will be displayed for every member</FormHelperText>
+              </FormControl>
+              <FormControl id="members" isRequired isInvalid={!isMembersValid}>
+                <FormLabel color='white'># of members</FormLabel>
+                <NumberInput defaultValue={3} min={3} max={50000} onBlur={setMembersValidity} borderColor={isMembersValidated && isMembersValid ? '#31FF91' : 'white'}>
+                  <NumberInputField color='white' ref={membersRef}/>
+                  <NumberInputStepper>
+                    <NumberIncrementStepper color='white'/>
+                    <NumberDecrementStepper color='white'/>
+                  </NumberInputStepper>
+                </NumberInput>
+                <FormErrorMessage>You must provide a number between 3 and 50.000</FormErrorMessage>
+                <FormHelperText color='white'>The number of accounts that will use the services</FormHelperText>
+              </FormControl>
+              <FormControl id="include" isRequired isInvalid={!isTeamNameValid}>
+                <FormLabel color='white'>This account</FormLabel>
+                <Checkbox color='white' isChecked={isMember} onChange={onCheckboxChange}>Should have access to the services</Checkbox>
+                <FormHelperText color='white' maxW='300px'>Otherwise it will only be for managing the users and won't count as a member</FormHelperText>
+              </FormControl>
+            </Stack>
+            <Stack
+              direction='column'
+              spacing='24px'
+              display={currentStep === 2 || accountType === 'personal' ? 'initial' : 'none'} w='100%'>
+              <Flex direction='row' justifyContent='center'>
+                <Checkbox size='md' mr='6px' onChange={handleAgreedClick}/>
+                <Agreement color='white' fontSize='0.7rem'>I read and agree to the <Link href='/legal' as={NextLink} isExternal passHref><LegalLink target='_blank'>legal stuff</LegalLink></Link></Agreement>
+              </Flex>
+              <Flex direction='row' justifyContent='center' alignItems='center' w='100%' pos='relative' mt='24px'>
+                {currentStep === 2 && accountType !== 'personal' ? (
+                  <Button
+                    h="1.75rem"
+                    size="sm"
+                    onClick={onPrevPage}
+                    _hover={showPasswordIconHoverStyles}
+                    _active={noBg}
+                    variant='ghost'
+                    color='white'
+                    pos='absolute'
+                    left='0'>
+                    🠬 Previous
+                  </Button>
+                ): null}
+                <SignupButton colorScheme="teal" variant="solid" onClick={onSignup} disabled={!isAgreed}>
+                  Signup
+                </SignupButton>
+              </Flex>
+            </Stack>)
+            <Flex direction='row' justifyContent='flex-end' alignItems='center' w='100%' pos='relative' display={currentStep === 2 || accountType === 'personal' ? 'none' : 'flex'}>
+              <Button
+                h="1.75rem"
+                size="sm"
+                onClick={onNextPage}
+                _hover={showPasswordIconHoverStyles}
+                _active={noBg}
+                variant='ghost'
+                color='white'>
+                  Next ➞
+              </Button>
+            </Flex>
             <Captcha isOpen={isOpen} onClose={onModalClose} getCaptchaData={getCaptchaData} successMessage={CaptchaSuccess}/>
           </Stack>
         </Flex>
@@ -428,11 +508,11 @@ export default function Signup(props) {
             <Box w={['880px']} h='500px' mt='58px' borderRadius='10px' backgroundColor='white' p='25px' color='#6a6a6a'>
               {accountType === 'personal'
                 ? (<>
-                    <Heading as="h2" size="md">
+                    <Heading as="h2" size="lg">
                       <Icon
                         as={IoPersonOutline}
-                        w='1.3rem'
-                        h='1.3rem'
+                        w='1.9rem'
+                        h='1.9rem'
                         mr='11px'
                         pos='relative'
                         top='-1px'
@@ -450,11 +530,11 @@ export default function Signup(props) {
                     </Text>
                   </>)
                 : (<>
-                    <Heading as="h2" size="md">
+                    <Heading as="h2" size="lg">
                       <Icon
                         as={VscOrganization}
-                        w='1.3rem'
-                        h='1.3rem'
+                        w='1.9rem'
+                        h='1.9rem'
                         mr='11px'
                         pos='relative'
                         top='-1px'

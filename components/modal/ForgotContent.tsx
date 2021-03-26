@@ -67,7 +67,7 @@ const ForgotModalContent = ({onNavigation}) => {
   const onSendForgotRequest = useCallback(() => {
     const email = emailRef.current.value
     setEmailValidity()
-    if (isEmailValid) {
+    if (email && isEmailValid) {
       onNavigation(ModalViews.CAPTCHA_VIEW, email, 'FORGOT_PASSWORD')
     }
   }, [emailRef, isEmailValid, setEmailValidity, onNavigation])
@@ -88,44 +88,42 @@ const ForgotModalContent = ({onNavigation}) => {
       </ModalHeader>
 
       <ModalBody mt='-15px'>
-        
-          <VStack justify='center'  mb='-5px'>
-            <Heading as='h3' size='sm' mb='10px'>FORGOT PASSWORD</Heading>
-            <Text fontSize='.81rem' textAlign='center' mb='10px'>If you forgot or lost your password you can request a new one here.</Text>
-            <FormControl id="email" isRequired isInvalid={!isEmailValid}>
-              <InputGroup mb='10px'>
-                <InputLeftElement
-                  pointerEvents="none"
-                  children={<Icon as={BsAt} w='1.2rem' h='1.2rem' color='gray.400' />}
-                />
-                <Input
-                  backgroundColor='white'
-                  pr="4.5rem"
-                  type='email'
-                  placeholder="Email address"
-                  color='black'
-                  required
-                  ref={emailRef}
-                  onBlur={setEmailValidity}
-                />
-              </InputGroup>
-              <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
-            </FormControl>
-            <Button
-              size='sm'
-              fontSize='1.1rem'
-              w='100%'
-              h='40px'
-              rounded='md'
-              color={['white', 'white', 'white', 'white']}
-              bg='#64acff'
-              _hover={SendButtonHoverStyles}
-              onClick={onSendForgotRequest}
-            >
-              SEND
-            </Button>
-          </VStack>
-        
+        <VStack justify='center'  mb='-5px'>
+          <Heading as='h3' size='sm' mb='10px'>FORGOT PASSWORD</Heading>
+          <Text fontSize='.81rem' textAlign='center' mb='10px'>If you forgot or lost your password you can request a new one here.</Text>
+          <FormControl id="email" isRequired isInvalid={!isEmailValid}>
+            <InputGroup mb='10px'>
+              <InputLeftElement
+                pointerEvents="none"
+                children={<Icon as={BsAt} w='1.2rem' h='1.2rem' color='gray.400' />}
+              />
+              <Input
+                backgroundColor='white'
+                pr="4.5rem"
+                type='email'
+                placeholder="Email address"
+                color='black'
+                required
+                ref={emailRef}
+                onBlur={setEmailValidity}
+              />
+            </InputGroup>
+            <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
+          </FormControl>
+          <Button
+            size='sm'
+            fontSize='1.1rem'
+            w='100%'
+            h='40px'
+            rounded='md'
+            color={['white', 'white', 'white', 'white']}
+            bg='#64acff'
+            _hover={SendButtonHoverStyles}
+            onClick={onSendForgotRequest}
+          >
+            SEND
+          </Button>
+        </VStack>
       </ModalBody>
 
       <ModalFooter mb='5px'>
