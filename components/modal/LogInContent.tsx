@@ -19,10 +19,12 @@ import {
   FormErrorMessage,
   InputRightElement,
   Button,
-  Box
+  Box,
+  Checkbox,
 } from '@chakra-ui/react'
 import Image from 'next/image'
 import { BsAt, BsShieldLock } from 'react-icons/bs'
+import { VscOrganization } from 'react-icons/vsc'
 import { CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
 import { Ref, useCallback, useRef, useState, useContext } from 'react'
 import { ModalViews } from '../../constants/singInModal'
@@ -73,8 +75,15 @@ const ErrorMessage = styled(Text)`
   }
 `
 
+const AdminCheckbox = styled(Checkbox)`
+  .chakra-checkbox__control:not([data-checked]) {
+    background-color: white;
+  }
+`
+
 const LogInModalContent = ({ onNavigation, onModalClose }) => {
   const { user, loggedIn, loggedOut } = useContext(UserContext)
+  const [ isAdmin, setIsAdmin ] = useState(false)
   const [ showPw, setShowPw ] = useState(false)
   const [ isPasswordValid, setIsPasswordValid ] = useState(true)
   const [ errorMessage, setErrorMessage ] = useState('')
@@ -128,6 +137,10 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
   const onEmailFocus = useCallback(() => {
     setErrorMessage('')
   }, [])
+
+  const onCheckboxChange = useCallback((event) => {
+    setIsAdmin(event.target.checked)
+  }, [])
   
   return (
     <>
@@ -145,19 +158,40 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
       </ModalHeader>
 
       <ModalBody mt='-15px'>
-          <VStack justify='center'  mb='-5px'>
-            <Heading as='h3' size='sm' >LOG IN</Heading>
-            <FormControl id="email" isRequired isInvalid={!isEmailValid}>
+        <VStack justify='center'  mb='-5px'>
+          <Heading as='h3' size='sm' >LOG IN</Heading>
+          <FormControl id="email" isRequired isInvalid={!isEmailValid}>
+            <InputGroup mt='10px'>
+              <InputLeftElement
+                pointerEvents="none"
+                children={<Icon as={BsAt} w='1.2rem' h='1.2rem' color='gray.400' />}
+              />
+              <Input
+                backgroundColor='white'
+                pr="4.5rem"
+                type='email'
+                placeholder="Email address"
+                color='black'
+                required
+                ref={emailRef}
+                onFocus={onEmailFocus}
+                onBlur={setEmailValidity}
+              />
+            </InputGroup>
+            <FormErrorMessage>The email address is invalid</FormErrorMessage>
+          </FormControl>
+          {isAdmin ? (
+            <FormControl id="team" isRequired isInvalid={!isPasswordValid}>
               <InputGroup mt='10px'>
                 <InputLeftElement
                   pointerEvents="none"
-                  children={<Icon as={BsAt} w='1.2rem' h='1.2rem' color='gray.400' />}
+                  children={<Icon as={VscOrganization} w='1.2rem' h='1.2rem' color='gray.400' />}
                 />
                 <Input
                   backgroundColor='white'
                   pr="4.5rem"
                   type='email'
-                  placeholder="Email address"
+                  placeholder="Team name/id"
                   color='black'
                   required
                   ref={emailRef}
@@ -167,60 +201,64 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
               </InputGroup>
               <FormErrorMessage>The email address is invalid</FormErrorMessage>
             </FormControl>
-            <FormControl id="password" isRequired isInvalid={!isPasswordValid}>
-              <InputGroup mt='10px' mb='10px'>
-                <InputLeftElement
-                  pointerEvents="none"
-                  children={<Icon as={BsShieldLock} w='1.2rem' h='1.2rem' color='gray.400' />}
-                />
-                <Input
-                  backgroundColor='white'
-                  colorScheme='white'
-                  pr="5.8rem"
-                  type={showPw ? "text" : "password"}
-                  placeholder="Password"
-                  color='black'
-                  required
-                  onFocus={onPasswordFocus}
-                  ref={passwordRef}
-                />
-                <InputRightElement width='4.5rem'>
-                  <Button
-                    h="1.75rem"
-                    size="sm"
-                    onClick={handleShowPasswordClick}
-                    _hover={{ color: 'black' }}>
-                    {showPw ? <ViewOffIcon w='1.2rem' h='1.2rem'/> : <ViewIcon w='1.2rem' h='1.2rem'/>}
-                  </Button>
-                </InputRightElement>
-              </InputGroup>
-              <FormErrorMessage>The password is missing</FormErrorMessage>
-            </FormControl>
-            {Boolean(errorMessage) && (<Box mb='0.5rem' textAlign='center' pos='relative'>
-              <ErrorMessage 
-                color='#000' 
-                fontWeight='bold' 
-                fontSize='0.9rem' 
-                className={errorMessage !== CLIENT_ERROR ? 'other-error' : null}>
-                {errorMessage}
-              </ErrorMessage>
-            </Box>)}
-            <Button
-              size='sm'
-              fontSize='1.1rem'
-              w='100%'
-              h='40px'
-              rounded='md'
-              color={['white', 'white', 'white', 'white']}
-              bg='#64acff'
-              _hover={SendButtonHoverStyles}
-              onClick={onSend}
-              isLoading={loginProgress}
-              loadingText="In progress"
-            >
-              SEND
-            </Button>
-          </VStack>
+          ) : null}
+          <FormControl id="password" isRequired isInvalid={!isPasswordValid}>
+            <InputGroup mt='10px' mb='10px'>
+              <InputLeftElement
+                pointerEvents="none"
+                children={<Icon as={BsShieldLock} w='1.2rem' h='1.2rem' color='gray.400' />}
+              />
+              <Input
+                backgroundColor='white'
+                colorScheme='white'
+                pr="5.8rem"
+                type={showPw ? "text" : "password"}
+                placeholder="Password"
+                color='black'
+                required
+                onFocus={onPasswordFocus}
+                ref={passwordRef}
+              />
+              <InputRightElement width='4.5rem'>
+                <Button
+                  h="1.75rem"
+                  size="sm"
+                  onClick={handleShowPasswordClick}
+                  _hover={{ color: 'black' }}>
+                  {showPw ? <ViewOffIcon w='1.2rem' h='1.2rem'/> : <ViewIcon w='1.2rem' h='1.2rem'/>}
+                </Button>
+              </InputRightElement>
+            </InputGroup>
+            <FormErrorMessage>The password is missing</FormErrorMessage>
+          </FormControl>
+          <Box w='100%' mb='12px'>
+            <AdminCheckbox color='#6f6f6f' isChecked={isAdmin} onChange={onCheckboxChange} >This is a team administrator account</AdminCheckbox>
+          </Box>
+          {Boolean(errorMessage) && (<Box mb='0.5rem' textAlign='center' pos='relative'>
+            <ErrorMessage 
+              color='#000' 
+              fontWeight='bold' 
+              fontSize='0.9rem' 
+              className={errorMessage !== CLIENT_ERROR ? 'other-error' : null}>
+              {errorMessage}
+            </ErrorMessage>
+          </Box>)}
+          <Button
+            size='sm'
+            fontSize='1.1rem'
+            w='100%'
+            h='40px'
+            rounded='md'
+            color={['white', 'white', 'white', 'white']}
+            bg='#64acff'
+            _hover={SendButtonHoverStyles}
+            onClick={onSend}
+            isLoading={loginProgress}
+            loadingText="In progress"
+          >
+            SEND
+          </Button>
+        </VStack>
         
       </ModalBody>
 

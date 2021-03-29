@@ -70,7 +70,7 @@ export default async (req, res) => {
       )
       await resetLimit(confirmToken, 'confirm', logger)
       logger.send({message: `Confirmed user: ${user?.data?.email} by confirmToken: ${confirmToken}`})
-      return res.redirect('../../signin?action=confirmed')
+      return res.redirect('../../?action=confirmed') // TODO programmatically open the login dialog
     } catch (error) {
       logger.send({message: `FaunaDB error while updating user status to confirmed by confirmToken: ${confirmToken}` , error})
       return res.redirect('../../error/confirm-email')

@@ -49,7 +49,7 @@ import NextLink from 'next/link'
 import Head from '../components/Head'
 import { getQuestion, sendAnswer } from '../lib/captchaClientService'
 import { statusMap, resultMap } from '../lib/captchaResponseHelper'
-import { normalize } from '../lib/normalizeAnswer'
+import { normalize } from '../lib/normalizeString'
 import { validEmail } from '../lib/emailValidator'
 import { validPassword } from '../lib/passwordValidator'
 import { unselectable } from '../styles/util'
@@ -255,12 +255,15 @@ export default function Signup(props) {
       password,
       accountType
     }
+
     if (accountType === 'team') {
       capthaData.teamName = teamName
-      capthaData.members = members
+      capthaData.members = parseInt(members)
+      capthaData.isMember = isMember
     }
+    
     return capthaData
-  }, [teamNameRef.current, membersRef.current, nameRef.current, emailRef.current, passwordRef.current])
+  }, [teamNameRef.current, membersRef.current, nameRef.current, emailRef.current, passwordRef.current, isMember])
   
   const togglePwReqHighlight = useCallback(() => {
     setPwReqFocus(!pwReqFocus)

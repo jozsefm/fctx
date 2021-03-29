@@ -5,7 +5,7 @@ import isAuthorized from '../../lib/devAuthorizer'
 import br from '../../lib/badRequest'
 import { qa } from '../../constants/QandA'
 import withSession from '../../lib/session'
-import { normalize } from '../../lib/normalizeAnswer'
+import { normalize } from '../../lib/normalizeString'
 
 const allowedRequestTypes = ['GET', 'POST']
 const actionTypes = ['SIGNUP', 'CONFIRM_RESEND', 'FORGOT_PASSWORD', 'NEW_PASSWORD']

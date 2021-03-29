@@ -28,7 +28,7 @@ import { useContext, useCallback, Ref, useRef, useState, useEffect } from 'react
 import { CaptchaContext, answerInit, defaultCaptchaState } from '../../contexts/CaptchaProvider'
 import { ExternalLinkIcon, WarningTwoIcon } from '@chakra-ui/icons'
 import NextLink from 'next/link'
-import { normalize } from '../../lib/normalizeAnswer'
+import { normalize } from '../../lib/normalizeString'
 
 const Error = styled(Box)`
   display: flex;
