@@ -145,7 +145,7 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
         setTeamValidity()
       }
     }
-  }, [emailRef, teamRef, passwordRef, onModalClose, isMember])
+  }, [emailRef, teamRef, passwordRef, onModalClose, isMember, isTeamValid])
 
   const onPasswordFocus = useCallback(() => {
     setErrorMessage('')
