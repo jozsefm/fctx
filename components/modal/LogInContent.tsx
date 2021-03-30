@@ -167,6 +167,7 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
 
   const onCheckboxChange = useCallback((event) => {
     setIsMember(event.target.checked)
+    setIsTeamValid(true)
   }, [])
 
   const toggleTooltip = useCallback(() => {
@@ -219,27 +220,6 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
             </InputGroup>
             <FormErrorMessage>The email address is invalid</FormErrorMessage>
           </FormControl>
-          {isMember ? (
-            <FormControl id="team" isRequired isInvalid={!isTeamValid}>
-              <InputGroup mt='10px'>
-                <InputLeftElement
-                  pointerEvents="none"
-                  children={<Icon as={VscOrganization} w='1.2rem' h='1.2rem' color='gray.400' />}
-                />
-                <Input
-                  backgroundColor='white'
-                  pr="4.5rem"
-                  type='text'
-                  placeholder="Team name/id"
-                  color='black'
-                  required
-                  ref={teamRef}
-                  onBlur={setTeamValidity}
-                />
-              </InputGroup>
-              <FormErrorMessage>Team name/id is missing</FormErrorMessage>
-            </FormControl>
-          ) : null}
           <FormControl id="password" isRequired isInvalid={!isPasswordValid}>
             <InputGroup mt='10px' mb='10px'>
               <InputLeftElement
@@ -269,7 +249,7 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
             </InputGroup>
             <FormErrorMessage>The password is missing</FormErrorMessage>
           </FormControl>
-          <Box w='100%' mb='12px'>
+          <Box w='100%' mb={isMember? '0' : '12px'}>
             <AdminCheckbox color='#6f6f6f' isChecked={isMember} onChange={onCheckboxChange} mr='5px'>This is a team account</AdminCheckbox>
             <Tooltip
               label="Whether it's a normal team member or an admin if the account belongs to a team please check this box."
@@ -291,6 +271,27 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
               />
             </Tooltip>
           </Box>
+          {isMember ? (
+            <FormControl id="team" isRequired isInvalid={!isTeamValid} mb='12px'>
+              <InputGroup mt='10px'>
+                <InputLeftElement
+                  pointerEvents="none"
+                  children={<Icon as={VscOrganization} w='1.2rem' h='1.2rem' color='gray.400' />}
+                />
+                <Input
+                  backgroundColor='white'
+                  pr="4.5rem"
+                  type='text'
+                  placeholder="Team name/id"
+                  color='black'
+                  required
+                  ref={teamRef}
+                  onBlur={setTeamValidity}
+                />
+              </InputGroup>
+              <FormErrorMessage>Team name/id is missing</FormErrorMessage>
+            </FormControl>
+          ) : null}
           {Boolean(errorMessage) && (<Box mb='0.5rem' textAlign='center' pos='relative'>
             <ErrorMessage 
               color='#000' 

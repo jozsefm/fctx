@@ -163,17 +163,18 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
     // The email is not yet registered
     const { appEnvironment, id: confirmToken, link: confirmLink } = getEmailStuff('confirm')
+    let team
 
     try {
       const now = Date.now()
-      let userId, team
+      let userId
 
       try {
         const [, accountId] = await dbSignup(email, name, teamId, teamName, isMember)
         userId = accountId
         logger.send({ message: `Success creating the DynamoDB record of the new account for: ${email} in team: ${teamId}` })
       } catch (error) {
-        logger.send({ message: `DynamoDB error while creating the new user for: ${email} in team: ${teamId}`, error })
+        logger.send({ message: `DynamoDB error while creating the new user for: ${email} in team: ${teamId} as admin: ${Boolean(teamId)}`, error })
         return res.status(500).send('014 -- Database error at signup.')
       }
 
@@ -215,12 +216,12 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
       logger.send({ message: `Success creating the FaunaDB records of the new account for: ${email} ${teamId ? '- ' + teamId + ' ' : ''}as admin: ${Boolean(teamId)}` })
       try {
-        await sendSignUpConfirmation(email, name, confirmLink)
+        await sendSignUpConfirmation(email, name, confirmLink, teamName, teamId)
         await resetLimit(email, 'signup', logger)
         logger.send({ message: `Confirm email successfully sent to: ${email}, name: ${name}, team: ${teamId}` })
         return res.status(200).send('SUCCESS')
       } catch (error) {
-        logger.send({ message: `Error while sending signup confirmation email to: ${email} - ${name} - ${teamId}`, error })
+        logger.send({ message: `Error while sending signup confirmation email to: ${email} - ${name} `, error })
 
         // roll back user from DBs
         try {
@@ -245,28 +246,63 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
             )
           }
 
-          logger.send({ message: `Removed the account from FaunaDB belonging to the address that failed confirm delivery: ${email} - ${name}` })
+          logger.send({ message: `Removed the account from FaunaDB belonging to the address that failed confirm delivery: ${email} - ${name}- ${teamId}` })
         } catch (error) {
           logger.send({ // Panic
-            message: `Failed to remove the account from FaunaDB belonging to the address that failed confirm delivery: ${email} - ${name} - ref: ${user.ref}`,
+            message: `Failed to remove the account from FaunaDB belonging to the address that failed confirm delivery: ${email} - ${name} - ${teamId} - ref: ${user.ref}`,
             error,
             severity: 'FATAL'
           })
         }
+
         return res.status(500).send(`012 -- Failed to send confirm email to: ${email} in team: ${teamId}`)
       }
     } catch (error) {
       logger.send({ message: `FaunaDB error while creating the new user for: ${email} in team: ${teamId}`, error })
       // roll back user from DBs
       try {
-        await dbDeleteUser(email)
+        await dbDeleteUser(email, teamId)
         logger.send({ message: `Removed the account from DynamoDB belonging to the address that failed FaunaDB creation: ${email} - ${name} - ${teamId}` })
+        if (team) {
+          await serverClient.query(
+            q.Delete(team.ref)
+          )
+          logger.send({ message: `Removed the team from FaunaDB belonging to the address that failed FaunaDB account creation: ${email} - ${name} - ${teamId}` })
+        }
       } catch (error) {
         logger.send({ // Panic
           message: `Failed to remove the account from DynamoDB belonging to the address that failed FaunaDB creation: ${email} - ${name} - ${teamId}`,
           error,
           severity: 'FATAL'
         })
+      }
+      if (team) {
+        try {
+          await serverClient.query(
+            q.Delete(team.ref)
+          )
+          logger.send({ message: `Removed the team from FaunaDB belonging to the address that failed FaunaDB account creation: ${email} - ${name} - ${teamId}` })
+        } catch (error) {
+          logger.send({ // Panic
+            message: `Failed to remove the team from FaunaDB belonging to the address that failed FaunaDB account creation: ${email} - ${name} - ${teamId}`,
+            error,
+            severity: 'FATAL'
+          })
+        }
+      }
+      if (user) {
+        try {
+          await serverClient.query(
+            q.Delete(user.ref)
+          )
+          logger.send({ message: `Removed the user from FaunaDB belonging to the address that failed FaunaDB account creation: ${email} - ${name} - ${teamId}` })
+        } catch (error) {
+          logger.send({ // Panic
+            message: `Failed to remove the user from FaunaDB belonging to the address that failed FaunaDB account creation: ${email} - ${name} - ${teamId}`,
+            error,
+            severity: 'FATAL'
+          })
+        }
       }
       return res.status(500).send('013 -- Account creation failed.')
     }

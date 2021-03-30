@@ -6,7 +6,6 @@ import isAuthorized from '../../../lib/devAuthorizer'
 import { getLogger } from '../../../lib/logger'
 import { serverClient, sessionClient } from '../../../lib/faunaClient'
 import { CONFIRMED, UNCONFIRMED } from '../../../constants/registrationStatus'
-import { sendSignUpConfirmation } from '../../../lib/sendEmail'
 import br from '../../../lib/badRequest'
 import { validEmail } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
@@ -175,6 +174,9 @@ export default withSession(async (req, res) => {
       // https://docs.fauna.com/fauna/current/api/fql/functions/login?lang=javascript
       // needed to later authorize and look up the logged in user from the DB
       const sessionUser = { secret: loginRes.secret, ref: loginRes.instance }
+      if (dynaUser.Item.roles) {
+        sessionUser['roles'] = dynaUser.Item.roles.SS
+      }
       req.session.set("user", sessionUser)
       await req.session.save()
       await resetLimit(email, 'login', logger)

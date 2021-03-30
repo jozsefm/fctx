@@ -263,7 +263,7 @@ export default function Signup(props) {
     }
     
     return capthaData
-  }, [teamNameRef.current, membersRef.current, nameRef.current, emailRef.current, passwordRef.current, isMember])
+  }, [teamNameRef.current, membersRef.current, nameRef.current, emailRef.current, passwordRef.current, isMember, accountType])
   
   const togglePwReqHighlight = useCallback(() => {
     setPwReqFocus(!pwReqFocus)
