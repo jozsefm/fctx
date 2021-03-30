@@ -20,7 +20,6 @@ import {
   InputRightElement,
   Button,
   Box,
-  Checkbox,
   Tooltip,
   useBreakpointValue,
 } from '@chakra-ui/react'
@@ -35,6 +34,7 @@ import { UserContext } from '../../contexts/UserProvider'
 import { CLIENT_ERROR, statusMap } from '../../lib/sessionResponseHelper'
 import { useEmailValidation } from 'hooks/useEmailValidation'
 import { normalize } from 'lib/normalizeString'
+import { AdminCheckbox } from 'elements/AdminCheckbox'
 
 const SendButtonHoverStyles = {
   bg: [
@@ -79,12 +79,6 @@ const ErrorMessage = styled(Text)`
 
   &.other-error::after {
     content: none;
-  }
-`
-
-const AdminCheckbox = styled(Checkbox)`
-  .chakra-checkbox__control:not([data-checked]) {
-    background-color: white;
   }
 `
 

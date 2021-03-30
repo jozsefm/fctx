@@ -50,6 +50,7 @@ import { UserContext } from '../contexts/UserProvider'
 import { logout } from '../lib/sessionClientService'
 import { statusMap } from '../lib/sessionResponseHelper'
 import ForgotModalContent from './modal/ForgotContent'
+import { normalize } from 'lib/normalizeString'
 
 const getSuccessMessage = action => action === 'CONFIRM_RESEND' ? ConfirmCaptchaSuccess : ResetCaptchaSuccess
 
@@ -191,6 +192,7 @@ const Header = (props) => {
   const [ show, setShow ] = useState(false)
   const [ email, setEmail ] = useState('')
   const [ action, setAction ] = useState('')
+  const [ team, setTeam ] = useState('')
   const [ modalContent, setModalContent ] : [ModalViewValues, Dispatch<SetStateAction<ModalViewValues>>] = useState(ModalViews.SIGNIN_VIEW as ModalViewValues)
   const toggleMenu = useCallback(() => setShow(!show), [show])
   const { isOpen, onOpen, onClose } = useDisclosure()
@@ -211,19 +213,23 @@ const Header = (props) => {
     isOpen && setModalContent(ModalViews.SIGNIN_VIEW)
   }, [isOpen])
 
-  const setModalContentOnNavigation = useCallback((view: ModalViewValues, email?: string, action?: string) => {
+  const setModalContentOnNavigation = useCallback((view: ModalViewValues, email?: string, team?: string, action?: string) => {
     if (email) {
       setEmail(email)
     }
     if (action) {
       setAction(action)
     }
+    if (team) {
+      setTeam(team)
+    }
     setModalContent(view)
   }, [])
 
   const getCaptchaData = useCallback(() => {
-    return { action, email }
-  }, [email, action])
+    const teamId = normalize(team)
+    return { action, email, teamId }
+  }, [email, action, team])
  
   return (
     <FilteringFlex
