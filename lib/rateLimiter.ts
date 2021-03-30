@@ -59,7 +59,7 @@ const loginBlockPeriods = {
 
 export const isAllowed = async (id, type, logger): Promise<{ allow: boolean; case: string; remaining?: number; period?: string }> => {
   // await clearRedis(logger)
-  return { allow: true, case: 'normal'}
+  // return { allow: true, case: 'normal'}
   const result = await (async () => {
     let redis
     try {
