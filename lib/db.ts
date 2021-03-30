@@ -52,6 +52,7 @@ export const dbGetUser = async(email, teamId = '') => {
 export const dbQueryUserByAccountId = async (accountId) => {
   const command = new QueryCommand({
     TableName: 'users',
+    IndexName: 'accountId-index',
     KeyConditionExpression : 'accountId = :id', 
     ExpressionAttributeValues : {
       ':id': { S: accountId }

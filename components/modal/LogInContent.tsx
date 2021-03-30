@@ -21,17 +21,20 @@ import {
   Button,
   Box,
   Checkbox,
+  Tooltip,
+  useBreakpointValue,
 } from '@chakra-ui/react'
 import Image from 'next/image'
 import { BsAt, BsShieldLock } from 'react-icons/bs'
 import { VscOrganization } from 'react-icons/vsc'
-import { CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
+import { CheckIcon, ViewIcon, ViewOffIcon, InfoOutlineIcon } from '@chakra-ui/icons'
 import { Ref, useCallback, useRef, useState, useContext } from 'react'
 import { ModalViews } from '../../constants/singInModal'
 import { login } from '../../lib/sessionClientService'
 import { UserContext } from '../../contexts/UserProvider'
 import { CLIENT_ERROR, statusMap } from '../../lib/sessionResponseHelper'
 import { useEmailValidation } from 'hooks/useEmailValidation'
+import { normalize } from 'lib/normalizeString'
 
 const SendButtonHoverStyles = {
   bg: [
@@ -55,6 +58,10 @@ const BottomButtonsActiveStyles = {
   bg: 'transparent',
   pos: 'relative',
   bottom: '-1px'
+}
+
+const showPasswordHoverStyle = {
+  color: 'black'
 }
 
 const ErrorMessage = styled(Text)`
@@ -83,15 +90,20 @@ const AdminCheckbox = styled(Checkbox)`
 
 const LogInModalContent = ({ onNavigation, onModalClose }) => {
   const { user, loggedIn, loggedOut } = useContext(UserContext)
-  const [ isAdmin, setIsAdmin ] = useState(false)
+  const [ isTooltipOpen, setIsTooltipOpen ] = useState(false)
+  const [ isMember, setIsMember ] = useState(false)
   const [ showPw, setShowPw ] = useState(false)
   const [ isPasswordValid, setIsPasswordValid ] = useState(true)
+  const [ isTeamValid, setIsTeamValid ] = useState(true)
   const [ errorMessage, setErrorMessage ] = useState('')
   const [ loginProgress, setLoginProgress ] = useState(false)
   const handleShowPasswordClick = useCallback(() => setShowPw(!showPw), [showPw])
   const emailRef: Ref<HTMLInputElement> = useRef()
+  const teamRef: Ref<HTMLInputElement> = useRef()
   const passwordRef: Ref<HTMLInputElement> = useRef()
-  const [ isEmailValid, ,setEmailValidity ] = useEmailValidation(emailRef)
+  const [isEmailValid, , setEmailValidity] = useEmailValidation(emailRef)
+  
+  const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
 
   const onConfirmationNavigation = useCallback(() => {
     onNavigation(ModalViews.CONFIRM_VIEW)
@@ -106,25 +118,40 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
     setIsPasswordValid(Boolean(password && password.length))
   }, [passwordRef])
 
+  const setTeamValidity = useCallback(() => {
+    const team = teamRef.current?.value
+    setIsTeamValid(Boolean(team && team.length))
+  }, [teamRef])
+
   const onSend = useCallback(async () => {
     setErrorMessage('')
     const email = emailRef.current.value
     const password = passwordRef.current.value
+    const team = teamRef.current?.value
     if (email && password && isEmailValid && isPasswordValid) {
-      setLoginProgress(true)
-      const result = await login({ email, password })
-      setLoginProgress(false)
-      if (result.status === statusMap.LOGGEDIN) {
-        loggedIn(result.userName)
-        onModalClose()
-      } else if (result.status === statusMap.ERROR) {
-        setErrorMessage(result.message)
+      if (!isMember || (team && isTeamValid)) {
+        setLoginProgress(true)
+        const loginParams = { email, password }
+        if (isMember) {
+          loginParams['teamId'] = normalize(team)
+        }
+        const result = await login(loginParams)
+        setLoginProgress(false)
+        if (result.status === statusMap.LOGGEDIN) {
+          loggedIn(result.userName)
+          onModalClose()
+        } else if (result.status === statusMap.ERROR) {
+          setErrorMessage(result.message)
+        }
       }
     } else {
       setEmailValidity()
       setPasswordValidity()
+      if (isMember) {
+        setTeamValidity()
+      }
     }
-  }, [emailRef, passwordRef, onModalClose])
+  }, [emailRef, teamRef, passwordRef, onModalClose, isMember])
 
   const onPasswordFocus = useCallback(() => {
     setErrorMessage('')
@@ -139,7 +166,19 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
   }, [])
 
   const onCheckboxChange = useCallback((event) => {
-    setIsAdmin(event.target.checked)
+    setIsMember(event.target.checked)
+  }, [])
+
+  const toggleTooltip = useCallback(() => {
+    setIsTooltipOpen(!isTooltipOpen)
+  }, [isTooltipOpen])
+
+  const openTooltip = useCallback(() => {
+    setIsTooltipOpen(true)
+  }, [])
+
+  const closeTooltip = useCallback(() => {
+    setIsTooltipOpen(false)
   }, [])
   
   return (
@@ -180,8 +219,8 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
             </InputGroup>
             <FormErrorMessage>The email address is invalid</FormErrorMessage>
           </FormControl>
-          {isAdmin ? (
-            <FormControl id="team" isRequired isInvalid={!isPasswordValid}>
+          {isMember ? (
+            <FormControl id="team" isRequired isInvalid={!isTeamValid}>
               <InputGroup mt='10px'>
                 <InputLeftElement
                   pointerEvents="none"
@@ -190,16 +229,15 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
                 <Input
                   backgroundColor='white'
                   pr="4.5rem"
-                  type='email'
+                  type='text'
                   placeholder="Team name/id"
                   color='black'
                   required
-                  ref={emailRef}
-                  onFocus={onEmailFocus}
-                  onBlur={setEmailValidity}
+                  ref={teamRef}
+                  onBlur={setTeamValidity}
                 />
               </InputGroup>
-              <FormErrorMessage>The email address is invalid</FormErrorMessage>
+              <FormErrorMessage>Team name/id is missing</FormErrorMessage>
             </FormControl>
           ) : null}
           <FormControl id="password" isRequired isInvalid={!isPasswordValid}>
@@ -224,7 +262,7 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
                   h="1.75rem"
                   size="sm"
                   onClick={handleShowPasswordClick}
-                  _hover={{ color: 'black' }}>
+                  _hover={showPasswordHoverStyle}>
                   {showPw ? <ViewOffIcon w='1.2rem' h='1.2rem'/> : <ViewIcon w='1.2rem' h='1.2rem'/>}
                 </Button>
               </InputRightElement>
@@ -232,7 +270,26 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
             <FormErrorMessage>The password is missing</FormErrorMessage>
           </FormControl>
           <Box w='100%' mb='12px'>
-            <AdminCheckbox color='#6f6f6f' isChecked={isAdmin} onChange={onCheckboxChange} >This is a team administrator account</AdminCheckbox>
+            <AdminCheckbox color='#6f6f6f' isChecked={isMember} onChange={onCheckboxChange} mr='5px'>This is a team account</AdminCheckbox>
+            <Tooltip
+              label="Whether it's a normal team member or an admin if the account belongs to a team please check this box."
+              aria-label="A tooltip saying: Whether it's a normal team member or an admin if the account belongs to a team please check this box."
+              fontSize="sm"
+              placement={tooltipStart}
+              closeOnClick
+              isOpen={isTooltipOpen}>
+              <Button
+                as={InfoOutlineIcon}
+                onClick={toggleTooltip}
+                onMouseEnter={openTooltip}
+                onMouseLeave={closeTooltip}
+                width='15px'
+                minWidth='15px'
+                padding='0'
+                height='15px'
+                backgroundColor='transparent'
+              />
+            </Tooltip>
           </Box>
           {Boolean(errorMessage) && (<Box mb='0.5rem' textAlign='center' pos='relative'>
             <ErrorMessage 
@@ -271,7 +328,7 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
             _hover={BottomButtonsHoverStyles}
             _focus={BottomButtonsFocusStyles}
             _active={BottomButtonsActiveStyles}>
-            <Text fontSize={12} color='#6f6f6f;' fontWeight='bold'>Forgot password ➞</Text>
+            <Text fontSize={12} color='#6f6f6f;' fontWeight='bold'>Forgot something ➞</Text>
           </Button>
           <Button
             size='sm'

@@ -12,6 +12,7 @@ import { validEmail } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
 import { dbGetUser } from 'lib/db'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
+import { normalize } from 'lib/normalizeString'
 
 const actionTypes = ['login', 'logout', 'details']
 const allowedMethods = ['POST', 'GET']
@@ -22,7 +23,7 @@ export default withSession(async (req, res) => {
   const userType = userId ? 'registered' : 'anonim'
   const identity = userId || req.cookies['fcd-session-id']
   const logger = getLogger({ worker: 'SESSION', userType, identity, action })
-  let email, password, dynaUser, user: any = {}
+  let email, password, teamId, dynaUser, user: any = {}
 
   if (!allowedMethods.includes(req.method)) {
     logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
@@ -66,6 +67,7 @@ export default withSession(async (req, res) => {
 
     email = data.email
     password = data.password
+    teamId = data.teamId
     
     if (!email) {
       logger.send({ message: `Bad request - missing address: ${!email}`, severity: 'WARNING' })
@@ -119,8 +121,13 @@ export default withSession(async (req, res) => {
       return res.status(400).json({ message: br('020', 'Malformed password'), ...loginLimits })
     }
 
+    if (typeof teamId !== 'undefined' && (typeof teamId !== 'string' || teamId.length > 100 || teamId !== normalize(teamId))) {
+      logger.send({ message: `Invalid teamId was used, hopefully a typo`, severity: 'WARNING' })
+      return res.status(400).json({ message: br('039', 'Malformed teamId'), ...loginLimits })
+    }
+
     try {
-      dynaUser = await dbGetUser(email)
+      dynaUser = await dbGetUser(email, teamId)
       if (!dynaUser.Item) {
         logger.send({ message: `Tried to use an unregistered email address: ${email}` })
         return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })

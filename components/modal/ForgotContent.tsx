@@ -19,7 +19,11 @@ import {
   Input,
   FormErrorMessage,
   InputRightElement,
-  Button
+  Button,
+  RadioGroup,
+  Radio,
+  Stack,
+  Flex
 } from '@chakra-ui/react'
 import Image from 'next/image'
 import { BsAt, BsShieldLock } from 'react-icons/bs'
@@ -58,6 +62,7 @@ const BottomButtonsActiveStyles = {
 const ForgotModalContent = ({onNavigation}) => {
   const emailRef: Ref<HTMLInputElement> = useRef()
   const [showPw, setShowPw] = useState(false)
+  const [forgotten, setForgotten] = useState('password')
   const [isEmailValid, isEmailValidated, setEmailValidity] = useEmailValidation(emailRef)
 
   const onBackNavigation = useCallback(() => {
@@ -71,6 +76,10 @@ const ForgotModalContent = ({onNavigation}) => {
       onNavigation(ModalViews.CAPTCHA_VIEW, email, 'FORGOT_PASSWORD')
     }
   }, [emailRef, isEmailValid, setEmailValidity, onNavigation])
+
+  const onRadioChange = useCallback((radioValue) => {
+    setForgotten(radioValue)
+  }, [])
   
   return (
     <>
@@ -88,9 +97,21 @@ const ForgotModalContent = ({onNavigation}) => {
       </ModalHeader>
 
       <ModalBody mt='-15px'>
-        <VStack justify='center'  mb='-5px'>
-          <Heading as='h3' size='sm' mb='10px'>FORGOT PASSWORD</Heading>
-          <Text fontSize='.81rem' textAlign='center' mb='10px'>If you forgot or lost your password you can request a new one here.</Text>
+        <VStack justify='center' mb='-5px'>
+          <Flex alignItems='center' mb='10px'>
+            <Heading as='h3' size='sm' mr='10px'>FORGOT</Heading>
+            <RadioGroup onChange={onRadioChange} value={forgotten} color='black' pos='relative' bottom='-1px'>
+              <Stack direction="row" fontWeight='bold' fontSize='0.2rem'>
+                <Radio value="password" borderColor='#7D7D7D'><Text fontSize='0.8rem'>PASSWORD</Text></Radio>
+                <Radio value="team" borderColor='#7D7D7D'><Text fontSize='0.8rem'>TEAM NAME</Text></Radio>
+              </Stack>
+            </RadioGroup>
+          </Flex>
+          <Text fontSize='.81rem' textAlign='center' mb='10px'>{
+            forgotten === 'password'
+              ? 'If you forgot or lost your password you can request a new one here.'
+              : 'If you forgot the name/id of your team(s) request a reminder here.'
+          }</Text>
           <FormControl id="email" isRequired isInvalid={!isEmailValid}>
             <InputGroup mb='10px'>
               <InputLeftElement

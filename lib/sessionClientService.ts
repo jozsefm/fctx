@@ -1,11 +1,17 @@
 import { mapSessionResponse, statusMap, SERVER_ERROR } from './sessionResponseHelper'
 
-type LoginParams = { email: string, password: string }
-export const login = async ({ email, password } : LoginParams ) => {
+type LoginParams = { email: string, password: string, teamId?: string }
+export const login = async ({ email, password, teamId } : LoginParams ) => {
   try {
-    const result = await fetch(`/api/session/login`, { body: JSON.stringify({
+    const requestBody = {
       email, password
-    }), method: 'POST', headers: {
+    }
+
+    if (teamId) {
+      requestBody['teamId'] = teamId
+    }
+
+    const result = await fetch(`/api/session/login`, { body: JSON.stringify(requestBody), method: 'POST', headers: {
       'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
     }})
     const response = await result.json()

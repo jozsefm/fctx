@@ -240,7 +240,7 @@ export default function Signup(props) {
         }
       }
     }
-  }, [isTeamNameValid, isMembersValid, isNameValid, isEmailValid, isPasswordValid, teamNameRef, membersRef, nameRef, emailRef, passwordRef, onOpen])
+  }, [isTeamNameValid, isMembersValid, isNameValid, isEmailValid, isPasswordValid, teamNameRef, membersRef, nameRef, emailRef, passwordRef, onOpen, accountType])
 
   const getCaptchaData = useCallback(() => {
     const teamName = teamNameRef.current?.value
