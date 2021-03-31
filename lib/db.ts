@@ -74,3 +74,17 @@ export const dbDeleteUser = async(email, teamId = '') => {
 
   return db.send(command)
 }
+
+export const dbGetTeamsByEmail = async (email) => {
+  const command = new QueryCommand({
+    TableName: 'users',
+    IndexName: 'email-index',
+    FilterExpression: 'attribute_exists(teamName)',
+    KeyConditionExpression : 'email = :address', 
+    ExpressionAttributeValues : {
+      ':address': { S: email }
+    }
+  })
+
+  return db.send(command)
+}

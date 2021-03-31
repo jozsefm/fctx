@@ -6,16 +6,16 @@ import isAuthorized from '../../../lib/devAuthorizer'
 import { getLogger } from '../../../lib/logger'
 import { serverClient } from '../../../lib/faunaClient'
 import { CONFIRMED, UNCONFIRMED } from '../../../constants/registrationStatus'
-import { sendSignUpConfirmation, sendPasswordReset } from '../../../lib/sendEmail'
+import { sendSignUpConfirmation, sendPasswordReset, sendTeamReminder } from '../../../lib/sendEmail'
 import br from '../../../lib/badRequest'
 import { validEmail } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
-import { dbGetUser, dbSignup, dbDeleteUser } from 'lib/db'
+import { dbGetUser, dbSignup, dbDeleteUser, dbGetTeamsByEmail } from 'lib/db'
 import { MAX_REQUESTS, requestLevelLimitMap } from 'constants/rateLimiting'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
 
-const actionTypes = ['signup', 'resend', 'reset']
+const actionTypes = ['signup', 'resend', 'reset', 'team']
 const accountTypes = ['personal', 'team']
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
@@ -464,7 +464,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.status(400).send('026 -- Tried to reset an unconfirmed accounts')
     }
 
-    const name = dynaUser.Item.name.S
+    name = dynaUser.Item.name.S
     const { appEnvironment, id: resetToken, link: resetLink } = getEmailStuff('reset')
     
     try {
@@ -495,6 +495,69 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       })
     } finally {
       return res.end()
+    }
+  } else if (action === 'team') {
+    if (!email) {
+      logger.send({ message: `Bad request - missing address: ${!email}`, severity: 'WARNING' })
+      return res.end()
+    }
+  
+    if (!email.length || email.length > 100) {
+      logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars: ${email.slice(0, 30)} - likely a bot or attacker`, severity: 'WARNING' })
+      return res.end()
+    }
+  
+    if (!validEmail(email)) {
+      logger.send({ message: `Invalid email address was used: ${email} - likely a bot or attacker`, severity: 'WARNING' })
+      return res.end()
+    }
+  
+    if (isEmailBurner(email)) {
+      logger.send({ message: `One time email address was used: ${email}`, severity: 'WARNING' })
+      return res.end()
+    }
+
+    //-------------- RATE LIMITING START -----------------
+
+    const { allow } = await isAllowed(email, 'team', logger)
+
+    if (!allow) {
+      return res.status(400).send('027 -- Ratelimit exceeded')
+    }
+
+    //-------------- RATE LIMITING END -------------------
+
+    let teams, user: any
+
+    try {
+      teams = await dbGetTeamsByEmail(email)
+      if (!teams.Count) {
+        logger.send({ message: `Tried to use an unregistered or non team member email address: ${email}` })
+        return res.end()
+      }
+    } catch (error) {
+      logger.send({ message: `DynamoDB error while getting the teams for: ${email}`, error })
+      return res.status(500).send('040 -- Database error at team reminder.')
+    }
+
+    try {
+      const teamList = teams.Items.map((record) => {
+        return { name: record.teamName.S, id: record.teamId.S }
+      })
+  
+      name = teams.Items[0]?.name?.S
+
+      try {
+        await sendTeamReminder(email, name, teamList)
+        logger.send({ message: `Team reminder email successfully sent to: ${email}, name: ${name}` })
+      } catch (error) {
+        logger.send({ message: `Error while resending password reset email to: ${email} - ${name}`, error })
+      } finally {
+        return res.end()
+      }
+    } catch (error) {
+      logger.send({ message: `Invalid data from DynamoDB while getting the teams for: ${email}`, error })
+      return res.status(500).send('040 -- Database error at team reminder.')
     }
   }
 }

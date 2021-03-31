@@ -46,13 +46,26 @@ import ConfirmModalContent from './modal/ConfirmContent'
 import { CaptchaModalContent } from './modal/CaptchaContent'
 import { CaptchaSuccess as ConfirmCaptchaSuccess } from './success/confirm/CaptchaSuccess'
 import { CaptchaSuccess as ResetCaptchaSuccess } from './success/reset/CaptchaSuccess'
+import { CaptchaSuccess as TeamReminderCaptchaSuccess } from './success/team/CaptchaSuccess'
 import { UserContext } from '../contexts/UserProvider'
 import { logout } from '../lib/sessionClientService'
 import { statusMap } from '../lib/sessionResponseHelper'
 import ForgotModalContent from './modal/ForgotContent'
 import { normalize } from 'lib/normalizeString'
 
-const getSuccessMessage = action => action === 'CONFIRM_RESEND' ? ConfirmCaptchaSuccess : ResetCaptchaSuccess
+const getSuccessMessage = action => {
+  switch (action) {
+    case 'CONFIRM_RESEND': {
+      return ConfirmCaptchaSuccess
+    }
+    case 'FORGOT_PASSWORD': {
+      return ResetCaptchaSuccess
+    }
+    case 'FORGOT_TEAM': {
+      return TeamReminderCaptchaSuccess
+    }
+  }
+}
 
 const menuItem = (props) => {
   const { children, isLast, to = '/', icon, noNav, ...rest } = props
@@ -213,6 +226,14 @@ const Header = (props) => {
     isOpen && setModalContent(ModalViews.SIGNIN_VIEW)
   }, [isOpen])
 
+  useEffect(() => {
+    if (modalContent !== 'CAPTCHA_VIEW') {
+      setTeam('')
+      setAction('')
+      setEmail('')
+    }
+  }, [modalContent])
+
   const setModalContentOnNavigation = useCallback((view: ModalViewValues, email?: string, team?: string, action?: string) => {
     if (email) {
       setEmail(email)
@@ -227,8 +248,12 @@ const Header = (props) => {
   }, [])
 
   const getCaptchaData = useCallback(() => {
-    const teamId = normalize(team)
-    return { action, email, teamId }
+    const data = { action, email }
+    if (action !== 'FORGOT_TEAM') {
+      const teamId = normalize(team)
+      data['teamId'] = teamId
+    }
+    return data
   }, [email, action, team])
  
   return (

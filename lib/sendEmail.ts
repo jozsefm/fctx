@@ -66,3 +66,17 @@ export const sendPasswordUpdateNotification = async (address, name, teamName?, t
 
   return ses.send(email)
 }
+
+export const sendTeamReminder = async (address, name, teams) => {
+  const email = new SendTemplatedEmailCommand({
+    Template: 'TeamReminder',
+    Destination: {
+      ToAddresses: [address]
+    },
+    Source: EMAIL_FROM,
+    ConfigurationSetName: 'fullcontextdevelopment',
+    TemplateData: JSON.stringify({ name, teams })
+  })
+
+  return ses.send(email)
+}

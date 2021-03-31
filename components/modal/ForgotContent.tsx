@@ -84,13 +84,14 @@ const ForgotModalContent = ({onNavigation}) => {
   const onSendForgotRequest = useCallback(() => {
     const email = emailRef.current.value
     const team = teamRef.current?.value
+    const teamReminder = forgotten === 'team'
     setEmailValidity()
-    if (email && isEmailValid && !isMember || (team && isTeamValid)) {
-      onNavigation(ModalViews.CAPTCHA_VIEW, email, team, 'FORGOT_PASSWORD')
+    if (email && isEmailValid && (teamReminder || (!isMember || (team && isTeamValid)))) {
+      onNavigation(ModalViews.CAPTCHA_VIEW, email, team, teamReminder ? 'FORGOT_TEAM' : 'FORGOT_PASSWORD')
     } else if (isMember && !(team && isTeamValid)) {
       setIsTeamValid(false)
     }
-  }, [emailRef, isEmailValid, setEmailValidity, onNavigation, isMember, teamRef, isTeamValid])
+  }, [emailRef, isEmailValid, setEmailValidity, onNavigation, isMember, teamRef, isTeamValid, forgotten])
 
   const onRadioChange = useCallback((radioValue) => {
     setForgotten(radioValue)
