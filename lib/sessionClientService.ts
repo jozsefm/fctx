@@ -19,6 +19,9 @@ export const login = async ({ email, password, teamId } : LoginParams ) => {
       status: result.status,
       message: response.message,
       userName: response.name,
+      isAdmin: response.isAdmin,
+      isMember: response.isMember,
+      type: response.type,
       remaining: response.remaining,
       period: response.period
     }

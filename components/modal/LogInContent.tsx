@@ -132,7 +132,7 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
         const result = await login(loginParams)
         setLoginProgress(false)
         if (result.status === statusMap.LOGGEDIN) {
-          loggedIn(result.userName)
+          loggedIn(result.data)
           onModalClose()
         } else if (result.status === statusMap.ERROR) {
           setErrorMessage(result.message)

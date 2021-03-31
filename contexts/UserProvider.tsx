@@ -7,7 +7,10 @@ const init = {
   loggedIn: false,
   inProgress: false,
   error: false,
-  name: ''
+  name: '',
+  isAdmin: false,
+  isMember: false,
+  type: 'personal'
 }
 
 export const UserContext = createContext(init as any)
@@ -15,18 +18,21 @@ export const UserProvider = ({ children }) => {
   const [user, setUser] = useState(init)
   const router = useRouter()
 
-  const loggedIn = useCallback((userName, skipStorage) => {
-    setUser({
+  const loggedIn = useCallback((userData: string | object, skipStorage) => {
+    const userParams = typeof userData === 'string' ? JSON.parse(userData) : userData
+    console.log(userParams)
+    const newUser = {
       loggedIn: true,
       inProgress: false,
       error: false,
-      name: userName
-    })
+      ...userParams
+    }
+    setUser(newUser)
 
     if (!skipStorage && process.browser) {
       window.localStorage.setItem('loggedin', 'true')
       window.localStorage.setItem('loggedinStart', `${Date.now()}`)
-      window.localStorage.setItem('loggedinUser', `${userName}`)
+      window.localStorage.setItem('loggedinUser', JSON.stringify(newUser))
     }
   }, [])
 
@@ -63,9 +69,9 @@ export const UserProvider = ({ children }) => {
       window.addEventListener('storage', (event) => {
         if (event.storageArea !== localStorage) return
         if (event.key === 'loggedinUser') {
-          const userName = event.newValue
-          if (userName) {
-            loggedIn(userName, true)
+          const userData = event.newValue
+          if (userData) {
+            loggedIn(userData, true)
           } else {
             loggedOut(true)
           }

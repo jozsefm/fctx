@@ -171,17 +171,29 @@ export default withSession(async (req, res) => {
       logger.send({ message: `No secret returned from FaunaDB while logging in the user: ${email}, teamId: ${teamId}` })
       return res.status(400).json({ message: `024 -- I don't understand yet`, ...loginLimits })
     } else {
+      const isTeam = Boolean(dynaUser.Item.roles)
       // https://docs.fauna.com/fauna/current/api/fql/functions/login?lang=javascript
       // needed to later authorize and look up the logged in user from the DB
-      const sessionUser = { secret: loginRes.secret, ref: loginRes.instance }
-      if (dynaUser.Item.roles) {
-        sessionUser['roles'] = dynaUser.Item.roles.SS
+      const sessionUser: {
+        secret: string;
+        ref: string;
+        isMember?: boolean;
+        isAdmin?: boolean;
+        type: 'personal' | 'team'
+      } = {
+        secret: loginRes.secret,
+        ref: loginRes.instance,
+        type: isTeam? 'team' : 'personal'
+      }
+      if (isTeam) {
+        sessionUser.isAdmin = dynaUser.Item.roles.SS.includes('admin')
+        sessionUser.isMember = dynaUser.Item.roles.SS.includes('member')
       }
       req.session.set("user", sessionUser)
       await req.session.save()
       await resetLimit(email, 'login', logger)
       logger.send({ message: `Logged in user: ${email}, teamId: ${teamId}` })
-      return res.status(200).json({ message: 'LOGGEDIN', name: dynaUser.Item.name.S})
+      return res.status(200).json({ message: 'LOGGEDIN', name: dynaUser.Item.name.S, isAdmin: sessionUser.isAdmin, isMember: sessionUser.isMember, type: sessionUser.type})
     }
   } else if (action === 'logout') {
     user = req.session?.get('user')
