@@ -29,29 +29,39 @@ export const sendSignUpConfirmation = async (address, name, confirmLink, teamNam
   return ses.send(email)
 }
 
-export const sendPasswordReset = async (address, name, resetLink) => {
+export const sendPasswordReset = async (address, name, resetLink, teamName?, teamId?) => {
+  const templateData = { name, resetLink }
+  if (teamName) {
+    templateData['teamName'] = teamName
+    templateData['teamId'] = teamId
+  }
   const email = new SendTemplatedEmailCommand({
-    Template: 'Reset',
+    Template: teamName ? 'TeamReset' : 'Reset',
     Destination: {
       ToAddresses: [address]
     },
     Source: EMAIL_FROM,
     ConfigurationSetName: 'fullcontextdevelopment',
-    TemplateData: JSON.stringify({ name, resetLink })
+    TemplateData: JSON.stringify(templateData)
   })
 
   return ses.send(email)
 }
 
-export const sendPasswordUpdateNotification = async (address, name) => {
+export const sendPasswordUpdateNotification = async (address, name, teamName?, teamId?) => {
+  const templateData = { name }
+  if (teamName) {
+    templateData['teamName'] = teamName
+    templateData['teamId'] = teamId
+  }
   const email = new SendTemplatedEmailCommand({
-    Template: 'Update',
+    Template: teamName ? 'TeamUpdate' : 'Update',
     Destination: {
       ToAddresses: [address]
     },
     Source: EMAIL_FROM,
     ConfigurationSetName: 'fullcontextdevelopment',
-    TemplateData: JSON.stringify({ name })
+    TemplateData: JSON.stringify(templateData)
   })
 
   return ses.send(email)

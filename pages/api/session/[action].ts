@@ -128,11 +128,11 @@ export default withSession(async (req, res) => {
     try {
       dynaUser = await dbGetUser(email, teamId)
       if (!dynaUser.Item) {
-        logger.send({ message: `Tried to use an unregistered email address: ${email}` })
+        logger.send({ message: `Tried to use an unregistered email address: ${email}, teamId: ${teamId}` })
         return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })
       }
     } catch (error) {
-      logger.send({ message: `DynamoDB error while checking if an account exists for: ${email}`, error })
+      logger.send({ message: `DynamoDB error while checking if an account exists for: ${email}, teamId: ${teamId}`, error })
       return res.status(500).json({ message: `022 -- Database error while logging in`, ...loginLimits })
     }
   
@@ -146,7 +146,7 @@ export default withSession(async (req, res) => {
 
       let sessions: any = await serverClient.query(q.Paginate(q.Match(q.Index('tokens_by_instance'), user.ref)))
       if (sessions?.data?.length >= 4) {
-        logger.send({ message: `Tried to log in to the account: ${email} from more than 4 devices.` })
+        logger.send({ message: `Tried to log in to the account: ${email}, teamId: ${teamId}, from more than 4 devices.` })
         return res.status(400).json({ message: `032 -- too many concurrent sessions`, ...loginLimits })
       }
 
@@ -159,16 +159,16 @@ export default withSession(async (req, res) => {
       )
     } catch (error) {
       if (error.name === 'BadRequest' && error.message === 'authentication failed') {
-        logger.send({ message: `Attempt to log in to account: ${email} with a wrong password` })
+        logger.send({ message: `Attempt to log in to account: ${email}, teamId: ${teamId}, with a wrong password` })
         return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })
       } else {
-        logger.send({ message: `FaunaDB error while trying to log in the user for: ${email}`, error })
+        logger.send({ message: `FaunaDB error while trying to log in the user for: ${email}, teamId: ${teamId}`, error })
         return res.status(500).json({ message: `022 -- Database error while logging in`, ...loginLimits })
       }
     }
   
     if (!loginRes.secret) {
-      logger.send({ message: `No secret returned from FaunaDB while logging in the user: ${email}` })
+      logger.send({ message: `No secret returned from FaunaDB while logging in the user: ${email}, teamId: ${teamId}` })
       return res.status(400).json({ message: `024 -- I don't understand yet`, ...loginLimits })
     } else {
       // https://docs.fauna.com/fauna/current/api/fql/functions/login?lang=javascript
@@ -180,7 +180,7 @@ export default withSession(async (req, res) => {
       req.session.set("user", sessionUser)
       await req.session.save()
       await resetLimit(email, 'login', logger)
-      logger.send({ message: `Logged in user: ${email}` })
+      logger.send({ message: `Logged in user: ${email}, teamId: ${teamId}` })
       return res.status(200).json({ message: 'LOGGEDIN', name: dynaUser.Item.name.S})
     }
   } else if (action === 'logout') {

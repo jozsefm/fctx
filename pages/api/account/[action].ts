@@ -434,28 +434,33 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
     //-------------- RATE LIMITING END -------------------
 
+    if (typeof teamId !== 'undefined' && (typeof teamId !== 'string' || teamId.length > 100 || teamId !== normalize(teamId))) {
+      logger.send({ message: `Invalid teamId was used, hopefully a typo`, severity: 'WARNING' })
+      return res.status(400).send(br('039', 'Malformed teamId'))
+    }
+
     let user: any
 
     try {
-      dynaUser = await dbGetUser(email)
+      dynaUser = await dbGetUser(email, teamId)
       if (!dynaUser.Item) {
-        logger.send({ message: `Tried to use an unregistered email address: ${email}` })
+        logger.send({ message: `Tried to use an unregistered email address: ${email}, teamId: ${teamId}` })
         return res.end()
       }
     } catch (error) {
-      logger.send({ message: `DynamoDB error while checking if an account exists for: ${email}`, error })
+      logger.send({ message: `DynamoDB error while checking if an account exists for: ${email}, teamId: ${teamId}`, error })
       return res.status(500).send('014 -- Database error at reset password.')
     }
 
     try {
       user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), dynaUser.Item.accountId.S)))
     } catch (error) {
-        logger.send({ message: `FaunaDB error while querying the user for: ${email}`, error })
+        logger.send({ message: `FaunaDB error while querying the user for: ${email}, teamId: ${teamId}`, error })
         return res.end()
     }
 
     if (user.data.status === UNCONFIRMED) {
-      logger.send({ message: `Requested password reset for an unconfirmed account: ${email}` })
+      logger.send({ message: `Requested password reset for an unconfirmed account: ${email}, teamId: ${teamId}` })
       return res.status(400).send('026 -- Tried to reset an unconfirmed accounts')
     }
 
@@ -478,14 +483,14 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
         )
       )
       try {
-        await sendPasswordReset(email, name, resetLink)
-        logger.send({ message: `Reset password email successfully sent to: ${email}, name: ${name}` })
+        await sendPasswordReset(email, name, resetLink, dynaUser.Item.teamName?.S, dynaUser.Item.teamId?.S)
+        logger.send({ message: `Reset password email successfully sent to: ${email}, name: ${name}, teamId: ${teamId}` })
       } catch (error) {
-        logger.send({ message: `Error while resending password reset email to: ${email} - ${name}`, error })
+        logger.send({ message: `Error while resending password reset email to: ${email} - ${name} - ${teamId}`, error })
       }
     } catch (error) {
       logger.send({
-        message: `Failed to update the password reset data of the user: ${email} - ${name} - ref: ${user.ref}`,
+        message: `Failed to update the password reset data of the user: ${email} - ${name} - ${teamId} - ref: ${user.ref}`,
         error
       })
     } finally {
