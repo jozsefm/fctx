@@ -21,7 +21,7 @@ export default withSession(async (req, res) => {
   const userId = req.session?.get('user')?.id
   const userType = userId ? 'registered' : 'anonim'
   const identity = userId || req.cookies['fcd-session-id']
-  const logger = getLogger({ worker: 'SESSION', userType, identity, action })
+  const logger = getLogger({ worker: 'SESSION', userType, identity })
   let email, password, teamId, dynaUser, user: any = {}
 
   if (!allowedMethods.includes(req.method)) {
@@ -38,6 +38,8 @@ export default withSession(async (req, res) => {
     logger.send({ message: `Bad request - wrong action: ${action.slice(0, 30)}`, severity: 'WARNING' })
     return res.status(400).send(br('004', 'Wrong action'))
   }
+  
+  logger.config({action})
 
   if (!isAuthorized(req)) {
     logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })

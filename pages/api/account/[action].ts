@@ -23,7 +23,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   let email, name, password, accountType, teamName, members, isMember, teamId, dynaUser, user: any = {}
   const userType = req.cookies['userType']
   const identity = req.cookies['identity']
-  const logger = getLogger({ worker: 'ACCOUNT', userType, identity, action })
+  const logger = getLogger({ worker: 'ACCOUNT', userType, identity })
 
   if (req.method !== 'POST') {
     logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
@@ -39,6 +39,8 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     logger.send({ message: `Bad request - wrong action. First 30 characters: ${action.slice(0, 30)}`, severity: 'WARNING' })
     return res.status(400).send(br('004', 'Wrong action'))
   }
+
+  logger.config({action})
 
   if (!isAuthorized(req)) {
     logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })

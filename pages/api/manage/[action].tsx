@@ -20,7 +20,7 @@ export default withSession(async (req, res) => {
   const userId = req.session?.get('user')?.id
   const userType = userId ? 'registered' : 'anonim'
   const identity = userId || req.cookies['fcd-session-id']
-  const logger = getLogger({ worker: 'MANAGEMENT', userType, identity, action })
+  const logger = getLogger({ worker: 'MANAGEMENT', userType, identity })
   let team: any = {}
 
   if (!allowedMethods.includes(req.method)) {
@@ -37,6 +37,8 @@ export default withSession(async (req, res) => {
     logger.send({ message: `Bad request - wrong action: ${action.slice(0, 30)}`, severity: 'WARNING' })
     return res.status(400).send(br('004', 'Wrong action'))
   }
+
+  logger.config({action})
 
   if (!isAuthorized(req)) {
     logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
@@ -82,7 +84,7 @@ export default withSession(async (req, res) => {
       return res.status(200).json({ name, members })
     } catch (error) {
       if (error && error.name === 'NotFound') {
-        logger.send({ message: `Tried to query non existing team by accountId: ${accountId}, teamId: ${teamId}`, severity: 'ERROR' })
+        logger.send({ message: `Tried to query non existing team by accountId: ${accountId}, teamId: ${teamId}`, severity: 'FATAL' })
         return res.status(400).json({ message: `034 -- Non existing team` })
       } else {
         logger.send({ message: `FaunaDB error using accountId: ${accountId}, teamId: ${teamId}`, error })
