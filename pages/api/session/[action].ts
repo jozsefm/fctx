@@ -147,7 +147,7 @@ export default withSession(async (req, res) => {
       let sessions: any = await serverClient.query(q.Paginate(q.Match(q.Index('tokens_by_instance'), user.ref)))
       if (sessions?.data?.length >= 4) {
         logger.send({ message: `Tried to log in to the account: ${email}, teamId: ${teamId}, from more than 4 devices.` })
-        return res.status(400).json({ message: `032 -- too many concurrent sessions`, ...loginLimits })
+        return res.status(400).json({ message: `031 -- too many concurrent sessions`, ...loginLimits })
       }
 
       // TODO create a session tracking table with login times and user id-s to do statistics and update it here
@@ -179,21 +179,31 @@ export default withSession(async (req, res) => {
         ref: string;
         isMember?: boolean;
         isAdmin?: boolean;
+        teamId?: string;
+        accountId?: string;
         type: 'personal' | 'team'
       } = {
         secret: loginRes.secret,
         ref: loginRes.instance,
-        type: isTeam? 'team' : 'personal'
+        type: isTeam ? 'team' : 'personal'
       }
       if (isTeam) {
         sessionUser.isAdmin = dynaUser.Item.roles.SS.includes('admin')
         sessionUser.isMember = dynaUser.Item.roles.SS.includes('member')
+        sessionUser.teamId = dynaUser.Item.teamId.S
+        sessionUser.accountId = dynaUser.Item.accountId.S
       }
       req.session.set("user", sessionUser)
       await req.session.save()
       await resetLimit(email, 'login', logger)
       logger.send({ message: `Logged in user: ${email}, teamId: ${teamId}` })
-      return res.status(200).json({ message: 'LOGGEDIN', name: dynaUser.Item.name.S, isAdmin: sessionUser.isAdmin, isMember: sessionUser.isMember, type: sessionUser.type})
+      return res.status(200).json({
+        message: 'LOGGEDIN',
+        name: dynaUser.Item.name.S,
+        isAdmin: sessionUser.isAdmin,
+        isMember: sessionUser.isMember,
+        type: sessionUser.type
+      })
     }
   } else if (action === 'logout') {
     user = req.session?.get('user')
@@ -224,4 +234,6 @@ export default withSession(async (req, res) => {
       return res.status(500).send(`022 -- Database error while logging out`)
     }
   }
+
+  return res.end() // just to make sure it won't hang in some weird an mystical case
 })

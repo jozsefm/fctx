@@ -12,7 +12,7 @@ const db = new DynamoDBClient({
   },
   region: process.env.OWN_AWS_REGION
 })
-export const dbSignup = async (email, name, teamId, teamName, isMember) => {
+export const dbSignup = async (email, name, teamId, isMember) => {
   const digest = sha256(email+teamId)
   const accountId = Hex.stringify(hmacSHA256(digest, process.env.SALT)) + '@fc.tx'
   const commandParams = {
@@ -27,9 +27,8 @@ export const dbSignup = async (email, name, teamId, teamName, isMember) => {
       recordId: { Exists: false }
     }
   }
-  if (teamName) {
+  if (teamId) {
     commandParams.Item['teamId'] = { S: teamId },
-    commandParams.Item['teamName'] = { S: teamName }
     commandParams.Item['roles'] = { SS:  isMember ? ['admin', 'member'] : ['admin'] }
   }
 

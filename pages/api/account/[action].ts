@@ -171,7 +171,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       let userId
 
       try {
-        const [, accountId] = await dbSignup(email, name, teamId, teamName, isMember)
+        const [, accountId] = await dbSignup(email, name, teamId, isMember)
         userId = accountId
         logger.send({ message: `Success creating the DynamoDB record of the new account for: ${email} in team: ${teamId}` })
       } catch (error) {
@@ -560,6 +560,8 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.status(500).send('040 -- Database error at team reminder.')
     }
   }
+
+  return res.end() // just to make sure it won't hang in some weird an mystical case
 }
 
 

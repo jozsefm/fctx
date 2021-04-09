@@ -36,7 +36,8 @@ import {
 } from '@chakra-ui/react'
 import { CheckIcon, CloseIcon, EmailIcon, HamburgerIcon } from '@chakra-ui/icons'
 import { BsPeopleCircle } from 'react-icons/bs'
-import { IoLogOutOutline } from 'react-icons/io5'
+import { IoLogOutOutline, IoPersonOutline } from 'react-icons/io5'
+import { VscOrganization } from 'react-icons/vsc'
 import styled from '@emotion/styled'
 import Logo from './Logo'
 import { unselectable } from '../styles/util'
@@ -163,7 +164,7 @@ const MenuWithoutSession = ({onOpen}) => (
   </>
 )
 
-const MenuWithSession = ({onLogout, userName}) => (
+const MenuWithSession = ({onLogout, user}) => (
   <>
     <HeaderMenuItem to='/'>Home </HeaderMenuItem>
     <HeaderMenuItem to='/training'>Training </HeaderMenuItem>
@@ -181,12 +182,15 @@ const MenuWithSession = ({onLogout, userName}) => (
           color={['white', 'white', 'white', 'white']}
           _hover={SignInButtonHoverStyles}
           _active={SignInButtonHoverStyles}>
-           <Icon as={BsPeopleCircle} w='1.2rem' h='1.2rem' mr='5px' /> {userName}
+           <Icon as={BsPeopleCircle} w='1.2rem' h='1.2rem' mr='5px' /> {user.userName}
         </MenuButton>
         <MenuList color='black'>
           <MenuGroup title="Profile">
-            <MenuItem>My Account</MenuItem>
-            <MenuItem onClick={onLogout} >Sign out <Icon as={IoLogOutOutline} w='1.2rem' h='1.2rem' ml='5px' /></MenuItem>
+            <MenuItem><Icon as={IoPersonOutline} w='1.2rem' h='1.2rem' mr='5px' /> My Account</MenuItem>
+            {user.isAdmin ? (
+              <MenuItem><Icon as={VscOrganization} w='1.2rem' h='1.2rem' mr='5px' /> Account management</MenuItem>
+            ) : null}
+            <MenuItem onClick={onLogout}><Icon as={IoLogOutOutline} w='1.2rem' h='1.2rem' mr='5px' /> Sign out</MenuItem>
           </MenuGroup>
           <MenuDivider />
           <MenuGroup title="Help">
@@ -291,7 +295,7 @@ const Header = (props) => {
           pt={[4, 4, 0, 0]}
           fontStyles={fontStyles} //custom stuff used in the styled component
         >
-          {!user.loggedIn ? (<MenuWithoutSession onOpen={onOpen} />) : (<MenuWithSession onLogout={onLogout} userName={user.userName}/>) }
+          {!user.loggedIn ? (<MenuWithoutSession onOpen={onOpen} />) : (<MenuWithSession onLogout={onLogout} user={user}/>) }
         </MenuFlexContainer>
       </Box>
       <Modal isOpen={isOpen} onClose={onClose} isCentered size={modalContent === ModalViews.CAPTCHA_VIEW ? 'xl' : 'sm'} >

@@ -31,7 +31,7 @@ import { Ref, useCallback, useRef, useState, useContext } from 'react'
 import { ModalViews } from '../../constants/singInModal'
 import { login } from '../../lib/sessionClientService'
 import { UserContext } from '../../contexts/UserProvider'
-import { CLIENT_ERROR, statusMap } from '../../lib/sessionResponseHelper'
+import { SESSION_ERROR, statusMap } from '../../lib/sessionResponseHelper'
 import { useEmailValidation } from 'hooks/useEmailValidation'
 import { normalize } from 'lib/normalizeString'
 import { AdminCheckbox } from 'elements/AdminCheckbox'
@@ -291,7 +291,7 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
               color='#000' 
               fontWeight='bold' 
               fontSize='0.9rem' 
-              className={errorMessage !== CLIENT_ERROR ? 'other-error' : null}>
+              className={errorMessage !== SESSION_ERROR ? 'other-error' : null}>
               {errorMessage}
             </ErrorMessage>
           </Box>)}

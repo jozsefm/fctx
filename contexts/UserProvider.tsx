@@ -20,7 +20,6 @@ export const UserProvider = ({ children }) => {
 
   const loggedIn = useCallback((userData: string | object, skipStorage) => {
     const userParams = typeof userData === 'string' ? JSON.parse(userData) : userData
-    console.log(userParams)
     const newUser = {
       loggedIn: true,
       inProgress: false,

@@ -84,4 +84,6 @@ export default async (req, res) => {
       return res.redirect('../../error/confirm-email')
     }
   }
+
+  return res.end() // just to make sure it won't hang in some weird an mystical case
 }

@@ -1,4 +1,5 @@
-import { mapAnswer, statusMap, SERVER_ERROR } from './captchaResponseHelper'
+import { mapAnswer, statusMap } from './captchaResponseHelper'
+import { SERVER_ERROR } from './commonResponseHelper'
 
 export const getQuestion = async () => {
   try {

@@ -1,4 +1,5 @@
-import { mapSessionResponse, statusMap, SERVER_ERROR } from './sessionResponseHelper'
+import { SERVER_ERROR } from './commonResponseHelper'
+import { mapSessionResponse, statusMap } from './sessionResponseHelper'
 
 type LoginParams = { email: string, password: string, teamId?: string }
 export const login = async ({ email, password, teamId } : LoginParams ) => {

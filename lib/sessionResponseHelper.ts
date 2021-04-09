@@ -1,3 +1,5 @@
+import { errorMap, SERVER_ERROR } from "./commonResponseHelper"
+
 export const INVALID = 'INVALID'
 export const statusMap = {
   'ERROR': 'ERROR',
@@ -5,16 +7,7 @@ export const statusMap = {
   'LOGGEDOUT': 'LOGGEDOUT'
 }
 
-export const CLIENT_ERROR = `The email address or password is incorrect. Please try again!`
-export const SERVER_ERROR = `An unexpected issue happened on the backend system! Please contact support if the problem persist.`
-export const errorMap = {
-  '020': CLIENT_ERROR,
-  '022': SERVER_ERROR,
-  '023': CLIENT_ERROR,
-  '024': SERVER_ERROR,
-  '025': 'Please confirm your account before logging in by using the link we sent to your email address.',
-  '032': `You are already logged in on 4 devices, that's the maximum for a single account. Please log out on one of them and try again.` 
-}
+export const SESSION_ERROR = `The email address or password is incorrect. Please try again!`
 
 function mapSessionMessage (serverMessage) {
   const clientMessage = statusMap[serverMessage]
@@ -43,7 +36,7 @@ export function mapSessionResponse({ status, message, userName, isAdmin, isMembe
 
     return {
       status: statusMap.ERROR,
-      message: errorMessage || CLIENT_ERROR
+      message: errorMessage || SESSION_ERROR
     }
   } else {
     return {
