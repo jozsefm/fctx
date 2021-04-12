@@ -10,14 +10,14 @@ const ses = new SESClient({
   region: process.env.OWN_AWS_REGION
 })
 
-export const sendSignUpConfirmation = async (address, name, confirmLink, teamName?, teamId?) => {
+export const sendSignUpConfirmation = async (address, name, confirmLink, teamDisplayName?, teamName?) => {
   const templateData = { name, confirmLink }
-  if (teamName) {
+  if (teamDisplayName) {
+    templateData['teamDisplayName'] = teamDisplayName
     templateData['teamName'] = teamName
-    templateData['teamId'] = teamId
   }
   const email = new SendTemplatedEmailCommand({
-    Template: teamName ? 'TeamConfirm' : 'Confirm',
+    Template: teamDisplayName ? 'TeamConfirm' : 'Confirm',
     Destination: {
       ToAddresses: [address]
     },
@@ -29,14 +29,14 @@ export const sendSignUpConfirmation = async (address, name, confirmLink, teamNam
   return ses.send(email)
 }
 
-export const sendPasswordReset = async (address, name, resetLink, teamName?, teamId?) => {
+export const sendPasswordReset = async (address, name, resetLink, teamDisplayName?, teamName?) => {
   const templateData = { name, resetLink }
-  if (teamName) {
+  if (teamDisplayName) {
+    templateData['teamDisplayName'] = teamDisplayName
     templateData['teamName'] = teamName
-    templateData['teamId'] = teamId
   }
   const email = new SendTemplatedEmailCommand({
-    Template: teamName ? 'TeamReset' : 'Reset',
+    Template: teamDisplayName ? 'TeamReset' : 'Reset',
     Destination: {
       ToAddresses: [address]
     },
@@ -48,14 +48,14 @@ export const sendPasswordReset = async (address, name, resetLink, teamName?, tea
   return ses.send(email)
 }
 
-export const sendPasswordUpdateNotification = async (address, name, teamName?, teamId?) => {
+export const sendPasswordUpdateNotification = async (address, name, teamDisplayName?, teamName?) => {
   const templateData = { name }
-  if (teamName) {
+  if (teamDisplayName) {
+    templateData['teamDisplayName'] = teamDisplayName
     templateData['teamName'] = teamName
-    templateData['teamId'] = teamId
   }
   const email = new SendTemplatedEmailCommand({
-    Template: teamName ? 'TeamUpdate' : 'Update',
+    Template: teamDisplayName ? 'TeamUpdate' : 'Update',
     Destination: {
       ToAddresses: [address]
     },

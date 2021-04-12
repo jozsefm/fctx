@@ -57,7 +57,7 @@ const limitMap = {
     
 }
 const TTL = 24 * 60 * 60
-const loginBlockPeriods = {
+const blockPeriods = {
   1: '1 minute',
   2: '1 hour',
   3: '24 hours'
@@ -111,12 +111,12 @@ export const isAllowed = async (id, type, logger): Promise<{ allow: boolean; cas
                 .exec()
               logger.send({ message: `Rate limit ${type} banned the account: ${id}`, severity: 'WARNING' })
               redis.disconnect()
-              return { allow: false, case: 'got-banned', period: loginBlockPeriods[level]}
+              return { allow: false, case: 'got-banned', period: blockPeriods[level]}
             }
             const nextLevel = level + 1
             await redis.hset(key, 'start', Date.now(), 'attempts', 0, 'level', nextLevel)
             redis.disconnect()
-            return { allow: false, case: 'limit-exceeded', period: loginBlockPeriods[nextLevel]}
+            return { allow: false, case: 'limit-exceeded', period: blockPeriods[nextLevel]}
           } catch (error) {
             redis.disconnect()
             logger.send({ message: `Redis error while updating ${type} limits for user: ${id}. It should have been banned: ${level === 3}`, error })
@@ -129,7 +129,7 @@ export const isAllowed = async (id, type, logger): Promise<{ allow: boolean; cas
           if (timeSinceLastAttempt < timeLimit) {
             // TODO: display on UI
             redis.disconnect()
-            return { allow: false, case: 'on-delay', period: loginBlockPeriods[level]}
+            return { allow: false, case: 'on-delay', period: blockPeriods[level]}
           }
         }
   
@@ -140,7 +140,7 @@ export const isAllowed = async (id, type, logger): Promise<{ allow: boolean; cas
           const answer: { allow: boolean; case: string; remaining?: number; period?: string} = { allow: true, case: 'normal' }
           if (type === 'login' && attempts >= 3) {
             answer.remaining = 6 - attempts
-            answer.period = loginBlockPeriods[level + 1]
+            answer.period = blockPeriods[level + 1]
           }
           return answer
         } catch (error) {

@@ -171,8 +171,8 @@ export default function Signup(props) {
   }, [onClose, router])
 
   const setTeamNameValidity = useCallback(() => {
-    const teamName = teamNameRef.current?.value
-    if (!teamName || teamName.length > 100) {
+    const teamDisplayName = teamNameRef.current?.value
+    if (!teamDisplayName || teamDisplayName.length > 100) {
       setIsTeamNameValid(false)
     } else {
       setIsTeamNameValid(true)
@@ -243,7 +243,7 @@ export default function Signup(props) {
   }, [isTeamNameValid, isMembersValid, isNameValid, isEmailValid, isPasswordValid, teamNameRef, membersRef, nameRef, emailRef, passwordRef, onOpen, accountType])
 
   const getCaptchaData = useCallback(() => {
-    const teamName = teamNameRef.current?.value
+    const teamDisplayName = teamNameRef.current?.value
     const members = membersRef.current?.value
     const name = nameRef.current.value
     const email = emailRef.current.value
@@ -257,7 +257,7 @@ export default function Signup(props) {
     }
 
     if (accountType === 'team') {
-      capthaData.teamName = teamName
+      capthaData.teamDisplayName = teamDisplayName
       capthaData.members = parseInt(members)
       capthaData.isMember = isMember
     }
@@ -425,7 +425,7 @@ export default function Signup(props) {
               mt={currentStep === 2 || accountType === 'personal' ? null : '0 !important'}
               minW='312px'
             >
-              <FormControl id="teamName" isRequired isInvalid={!isTeamNameValid}>
+              <FormControl id="teamDisplayName" isRequired isInvalid={!isTeamNameValid}>
                 <FormLabel color='white'>Team name</FormLabel>
                 <InputGroup>
                   <Input
@@ -459,7 +459,7 @@ export default function Signup(props) {
               <FormControl id="include" isRequired isInvalid={!isTeamNameValid}>
                 <FormLabel color='white'>This account</FormLabel>
                 <Checkbox color='white' isChecked={isMember} onChange={onCheckboxChange}>Should have access to the services</Checkbox>
-                <FormHelperText color='white' maxW='300px'>Otherwise it will only be for managing the users and won't count as a member</FormHelperText>
+                <FormHelperText color='white' maxW='300px'>If unchecked, this account will only be useable to managing the other members and won't take up a seat</FormHelperText>
               </FormControl>
             </Stack>
             <Stack

@@ -127,7 +127,7 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
         setLoginProgress(true)
         const loginParams = { email, password }
         if (isMember) {
-          loginParams['teamId'] = normalize(team)
+          loginParams['teamName'] = normalize(team)
         }
         const result = await login(loginParams)
         setLoginProgress(false)

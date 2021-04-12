@@ -39,4 +39,6 @@ export const errorMap = {
   '033': SERVER_ERROR,
   '034': CLIENT_ERROR,
   '035': SERVER_ERROR,
+  '036': CLIENT_ERROR,
+  '037': CLIENT_ERROR,
 }

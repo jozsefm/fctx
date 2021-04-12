@@ -138,7 +138,7 @@ export default async (req, res) => {
         logger.send({ message: `Tried to reset password for an account that's in FaunaDB but doesn't exist in DynamoDB: ${user.data.email}, resetToken: ${resetToken}`, severity: 'FATAL' })
       } else {
         try {
-          await sendPasswordUpdateNotification(dynaUser.email.S, dynaUser.name.S, dynaUser.teamName?.S, dynaUser.teamId?.S)
+          await sendPasswordUpdateNotification(dynaUser.email.S, dynaUser.name.S, dynaUser.teamDisplayName?.S, dynaUser.teamName?.S)
           logger.send({message: `New password notification email sent to: ${user?.data?.email} by resetToken: ${resetToken}`})
         } catch (error) {
           logger.send({message: `Failed to deliver new password notification email to: ${user?.data?.email} by resetToken: ${resetToken}`, error})

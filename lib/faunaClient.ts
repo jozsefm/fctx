@@ -5,7 +5,8 @@ export const serverClient = new faunadb.Client({
 })
 
 // Used for any authed requests.
-export const sessionClient = (secret) =>
-  new faunadb.Client({
+export const sessionClient = (secret) => {
+  return new faunadb.Client({
     secret,
   })
+}

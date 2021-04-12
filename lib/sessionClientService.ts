@@ -1,15 +1,15 @@
 import { SERVER_ERROR } from './commonResponseHelper'
 import { mapSessionResponse, statusMap } from './sessionResponseHelper'
 
-type LoginParams = { email: string, password: string, teamId?: string }
-export const login = async ({ email, password, teamId } : LoginParams ) => {
+type LoginParams = { email: string, password: string, teamName?: string }
+export const login = async ({ email, password, teamName } : LoginParams ) => {
   try {
     const requestBody = {
       email, password
     }
 
-    if (teamId) {
-      requestBody['teamId'] = teamId
+    if (teamName) {
+      requestBody['teamName'] = teamName
     }
 
     const result = await fetch(`/api/session/login`, { body: JSON.stringify(requestBody), method: 'POST', headers: {

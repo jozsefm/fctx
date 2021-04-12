@@ -188,9 +188,9 @@ const MenuWithSession = ({onLogout, user}) => (
           <MenuGroup title="Profile">
             <MenuItem><Icon as={IoPersonOutline} w='1.2rem' h='1.2rem' mr='5px' /> My Account</MenuItem>
             {user.isAdmin ? (
-              <MenuItem><Icon as={VscOrganization} w='1.2rem' h='1.2rem' mr='5px' /> Account management</MenuItem>
+              <MenuItem><Icon as={VscOrganization} w='1.2rem' h='1.2rem' mr='5px' /> Team Management</MenuItem>
             ) : null}
-            <MenuItem onClick={onLogout}><Icon as={IoLogOutOutline} w='1.2rem' h='1.2rem' mr='5px' /> Sign out</MenuItem>
+            <MenuItem onClick={onLogout}><Icon as={IoLogOutOutline} w='1.2rem' h='1.2rem' mr='5px' /> Sign Out</MenuItem>
           </MenuGroup>
           <MenuDivider />
           <MenuGroup title="Help">
@@ -254,8 +254,8 @@ const Header = (props) => {
   const getCaptchaData = useCallback(() => {
     const data = { action, email }
     if (action !== 'FORGOT_TEAM') {
-      const teamId = normalize(team)
-      data['teamId'] = teamId
+      const teamName = normalize(team)
+      data['teamName'] = teamName
     }
     return data
   }, [email, action, team])

@@ -1,9 +1,8 @@
-import { DynamoDBClient, PutItemCommand, GetItemCommand, DeleteItemCommand, QueryCommand } from '@aws-sdk/client-dynamodb'
-import sha256 from 'crypto-js/sha256'
-import hmacSHA256 from 'crypto-js/hmac-sha256';
-import Hex from 'crypto-js/enc-hex';
+import { DynamoDBClient, PutItemCommand, GetItemCommand, DeleteItemCommand, QueryCommand, BatchGetItemCommand } from '@aws-sdk/client-dynamodb'
+import { v4 as uuidv4 } from 'uuid'
 import { sendLog } from './logger'
 import { navConfig } from 'constants/pageIds';
+import { DEFAULT_TEAM_PLACEHOLDER, USER_TYPES } from 'constants/generic';
 
 const db = new DynamoDBClient({
   credentials: {
@@ -12,35 +11,84 @@ const db = new DynamoDBClient({
   },
   region: process.env.OWN_AWS_REGION
 })
-export const dbSignup = async (email, name, teamId, isMember) => {
-  const digest = sha256(email+teamId)
-  const accountId = Hex.stringify(hmacSHA256(digest, process.env.SALT)) + '@fc.tx'
-  const commandParams = {
+export const dbSignup = async (email, name, teamDisplayName, teamName, isMember, members) => {
+  teamName = teamName || DEFAULT_TEAM_PLACEHOLDER
+
+  const accountId = uuidv4() + '@fc.tx'
+  const actions = []
+  let teamId
+  
+  const userParams = {
     TableName: 'users',
     Item: {
-      email: { S: email },
       name: { S: name },
+      email: { S: email },
       accountId: { S: accountId },
-      recordId: { S: `${email}#${teamId}`}
+      accountType: { S: USER_TYPES.PERSONAL}
     },
-    Expected: {
-      recordId: { Exists: false }
-    }
+    ConditionExpression: 'attribute_not_exists(email) AND attribute_not_exists(accountType)'
   }
-  if (teamId) {
-    commandParams.Item['teamId'] = { S: teamId },
-    commandParams.Item['roles'] = { SS:  isMember ? ['admin', 'member'] : ['admin'] }
-  }
+  
+  if (teamDisplayName) {
+    teamId = `${teamName}#${Buffer.from(`${Date.now() + Math.random()}`, 'utf-8').toString('base64')}`
+    userParams.Item['roles'] = { SS: isMember ? ['admin', 'member'] : ['admin'] }
+    userParams.Item['teamId'] = { S: teamId }
+    userParams.Item['teamName'] = { S: teamName }
+    userParams.Item['accountType'] = { S: USER_TYPES.TEAM }
 
-  return Promise.all([db.send(new PutItemCommand(commandParams)), Promise.resolve(accountId)])
+    const teamParams = {
+      TableName: 'teams',
+      Item: {
+        teamId: { S: teamId },
+        teamName: { S: teamName },
+        teamDisplayName: { S: teamDisplayName },
+        admins: { SS: [accountId] },
+        members: { M: {} },
+      },
+      Expected: {
+        teamId: { Exists: false }
+      }
+    }
+
+    if (isMember) {
+      teamParams.Item['members'] = {
+        M: {
+          [accountId]: {
+            M: {
+              name: { S: name },
+              email: { S: email },
+              status: { S: 'ACTIVE' }
+            }
+          }
+        }
+      }
+    }
+
+    actions.push(new PutItemCommand(teamParams))
+  }
+  
+  actions.push(new PutItemCommand(userParams))
+
+  const promises = [Promise.resolve(accountId), ...actions.map(action => db.send(action))]
+
+  if (teamId) {
+    promises.splice(1, 0, Promise.resolve(teamId))
+  }
+  // @ts-ignore
+  return Promise.all(promises)
 }
 
-export const dbGetUser = async(email, teamId = '') => {
+export const dbGetUser = async (email, teamName) => {
+  teamName = teamName || DEFAULT_TEAM_PLACEHOLDER
+
   const command = new GetItemCommand({
     TableName: 'users',
     Key: {
-      recordId: {
-        S: `${email}#${teamId}`
+      email: {
+        S: email
+      },
+      teamName: {
+        S: teamName
       }
     }
   })
@@ -61,12 +109,17 @@ export const dbQueryUserByAccountId = async (accountId) => {
   return db.send(command)
 }
 
-export const dbDeleteUser = async(email, teamId = '') => {
+export const dbDeleteUser = async (email, teamName) => {
+  teamName = teamName || DEFAULT_TEAM_PLACEHOLDER
+
   const command = new DeleteItemCommand({
     TableName: 'users',
     Key: {
-      recordId: {
-        S: `${email}#${teamId}`
+      email: {
+        S: email
+      },
+      teamName: {
+        S: teamName
       }
     }
   })
@@ -74,14 +127,41 @@ export const dbDeleteUser = async(email, teamId = '') => {
   return db.send(command)
 }
 
-export const dbGetTeamsByEmail = async (email) => {
+export const dbDeleteTeam = async(teamId) => {
+  const command = new DeleteItemCommand({
+    TableName: 'teams',
+    Key: {
+      teamId: {
+        S: teamId
+      }
+    }
+  })
+
+  return db.send(command)
+}
+
+export const dbQueryTeamByEmail = async (email) => {
   const command = new QueryCommand({
     TableName: 'users',
     IndexName: 'email-index',
-    FilterExpression: 'attribute_exists(teamName)',
+    FilterExpression: 'accountType = :team',
     KeyConditionExpression : 'email = :address', 
     ExpressionAttributeValues : {
-      ':address': { S: email }
+      ':address': { S: email },
+      ':team': { S: USER_TYPES.TEAM },
+    }
+  })
+
+  return db.send(command)
+}
+
+export const dbGetTeam = async (teamId) => {
+  const command = new GetItemCommand({
+    TableName: 'teams',
+    Key: {
+      teamId: {
+        S: teamId
+      }
     }
   })
 
