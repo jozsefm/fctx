@@ -458,15 +458,15 @@
                   <tr>
                     <td class="content-cell">
                       <div class="f-fallback">
-                        <h1>Hi {{name}}</h1>
+                        <h1>Hi {{name}}!</h1>
                         <p>You received this message because somebody requested a team membership reminder for this address. If it was you there's nothing more to do.</p>
-                        <p>This email is associated with the following team(s):</p>
+                        <p>This email is associated with the following team:</p>
                         <ul>
                           {{#each teams}}
                             <li>{{name}} (id:{{id}})</li>
                           {{/each}}
                         </ul>
-                        <p>If you think it was done by someone unautohorized please <a href="https://fullcontextdevelopment.com/support">contact support</a> immediately.</p>
+                        <p>If you didn't request it don't worry, most likely another user made a typo in their own address. If you receive many more emails like this reach out to <a href="https://fullcontextdevelopment.com/support">support</a>.</p>
                         <p>Best Regards,
                           <br>Joe - Full Context Development</p>
                       </div>

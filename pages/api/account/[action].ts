@@ -327,7 +327,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
 
     let user: any
-    const isInTeam = teamName !== ''
+    const isInTeam = Boolean(teamName)
 
     try {
       if (isInTeam) {
@@ -425,7 +425,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
 
     let user: any
-    const isInTeam = teamName !== ''
+    const isInTeam = Boolean(teamName)
 
     try {
       if (isInTeam) {
