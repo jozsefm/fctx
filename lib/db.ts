@@ -183,10 +183,6 @@ export const dbDeleteUser = async (email, teamName?) => {
     }
   }
 
-  if (isTeamUser) {
-    params['Key']['teamName'] = { S: teamName }
-  }
-
   return db.send(new DeleteItemCommand(params))
 }
 
@@ -203,19 +199,13 @@ export const dbDeleteTeam = async(teamId) => {
   return db.send(command)
 }
 
-export const dbQueryTeamByEmail = async (email) => {
-  const command = new QueryCommand({
-    TableName: 'users',
-    IndexName: 'email-index',
-    FilterExpression: 'accountType = :team',
-    KeyConditionExpression : 'email = :address', 
-    ExpressionAttributeValues : {
-      ':address': { S: email },
-      ':team': { S: USER_TYPES.TEAM },
-    }
-  })
+export const dbGetTeamByEmail = async (email) => {
+  const dynaUser = await dbGetTeamUser(email)
+  if (!dynaUser?.Item) {
+    return Promise.resolve({ Item: null })
+  }
 
-  return db.send(command)
+  return Promise.all([dbGetTeam(dynaUser.Item.teamId.S), Promise.resolve(dynaUser.Item.name.S)])
 }
 
 export const dbGetTeam = async (teamId) => {

@@ -10,7 +10,7 @@ import { sendSignUpConfirmation, sendPasswordReset, sendTeamReminder } from '../
 import br from '../../../lib/badRequest'
 import { validEmail } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
-import { dbGetPersonalUser, dbGetTeamUser, dbSignup, dbDeleteUser, dbDeleteTeam, dbQueryTeamByEmail } from 'lib/db'
+import { dbGetPersonalUser, dbGetTeamUser, dbSignup, dbDeleteUser, dbDeleteTeam, dbGetTeamByEmail } from 'lib/db'
 import { MAX_REQUESTS, requestLevelLimitMap } from 'constants/rateLimiting'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
@@ -134,6 +134,9 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
         logger.send({ message: `Bad request - team data sent with personal account type - likely a bot or attacker`, severity: 'WARNING' })
         return res.status(400).send((br('034', 'Wrong request')))
       }
+      logger.config({
+        accountType: USER_TYPES.PERSONAL
+      })
     }
 
     if (accountType === USER_TYPES.TEAM) {
@@ -151,6 +154,9 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
         logger.send({ message: `Bad request - isMember parameter missing - likely a bot or attacker`, severity: 'WARNING' })
         return res.status(400).send((br('038', 'Wrong request')))
       }
+      logger.config({
+        accountType: USER_TYPES.TEAM
+      })
     }
 
     teamName = (teamDisplayName && normalize(teamDisplayName))
@@ -331,8 +337,14 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
     try {
       if (isInTeam) {
+        logger.config({
+          accountType: USER_TYPES.TEAM
+        })
         dynaUser = await dbGetTeamUser(email)
       } else {
+        logger.config({
+          accountType: USER_TYPES.PERSONAL
+        })
         dynaUser = await dbGetPersonalUser(email)
       }
       if (!dynaUser.Item) {
@@ -429,8 +441,14 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
     try {
       if (isInTeam) {
+        logger.config({
+          accountType: USER_TYPES.TEAM
+        })
         dynaUser = await dbGetTeamUser(email)
       } else {
+        logger.config({
+          accountType: USER_TYPES.PERSONAL
+        })
         dynaUser = await dbGetPersonalUser(email)
       }
       if (!dynaUser.Item) {
@@ -517,11 +535,16 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
     //-------------- RATE LIMITING END -------------------
 
-    let teams, user: any
+    let team, userName
+    logger.config({
+      accountType: USER_TYPES.TEAM
+    })
 
     try {
-      teams = await dbQueryTeamByEmail(email)
-      if (!teams.Count) {
+      const [ dbTeam, dbUserName ] = await dbGetTeamByEmail(email)
+      team = dbTeam
+      userName = dbUserName
+      if (!team.Item) {
         logger.send({ message: `Tried to use an unregistered or non team member email address: ${email}` })
         return res.end()
       }
@@ -531,17 +554,16 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
 
     try {
-      const teamList = teams.Items.map((record) => {
-        return { name: record.teamDisplayName.S, id: record.teamName.S }
-      })
-  
-      name = teams.Items[0]?.name?.S
+      const teamList = [{
+        name: team.Item.teamDisplayName.S,
+        id: team.Item.teamName.S
+      }]
 
       try {
-        await sendTeamReminder(email, name, teamList)
-        logger.send({ message: `Team reminder email successfully sent to: ${email}, name: ${name}` })
+        await sendTeamReminder(email, userName, teamList)
+        logger.send({ message: `Team reminder email successfully sent to: ${email}, name: ${userName}` })
       } catch (error) {
-        logger.send({ message: `Error while resending team reminder email to: ${email}, name: ${name}`, error })
+        logger.send({ message: `Error while resending team reminder email to: ${email}, name: ${userName}`, error })
       } finally {
         return res.end()
       }

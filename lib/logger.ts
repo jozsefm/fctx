@@ -1,5 +1,5 @@
-export async function sendLog({ worker, message, type = 'event', error, userType, identity, action, severity }: any) {
-  console.log(`log: ${message} - in: ${worker} API${action ? ', action: ' + action : ''}${userType ? ', user type: ' + userType : ''}${identity ? ', sessionId: ' + identity : ''}${error ? '. Error: ' + error.stack : ''}`)
+export async function sendLog({ worker, message, type = 'event', error, userType, identity, action, severity, accountType }: any) {
+  console.log(`log: ${message} - in: ${worker} API${action ? ', action: ' + action : ''}${accountType ? ', account type: ' + accountType : ''}${userType ? ', user type: ' + userType : ''}${identity ? ', sessionId: ' + identity : ''}${error ? '. Error: ' + error.stack : ''}`)
   
   const log: any = {
     message,
@@ -9,6 +9,10 @@ export async function sendLog({ worker, message, type = 'event', error, userType
 
   if (userType) {
     log.userType = userType
+  }
+
+  if (accountType) {
+    log.accountType = accountType
   }
 
   if (identity) {
