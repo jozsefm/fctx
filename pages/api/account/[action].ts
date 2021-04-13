@@ -10,7 +10,7 @@ import { sendSignUpConfirmation, sendPasswordReset, sendTeamReminder } from '../
 import br from '../../../lib/badRequest'
 import { validEmail } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
-import { dbGetUser, dbSignup, dbDeleteUser, dbDeleteTeam, dbQueryTeamByEmail } from 'lib/db'
+import { dbGetPersonalUser, dbGetTeamUser, dbSignup, dbDeleteUser, dbDeleteTeam, dbQueryTeamByEmail } from 'lib/db'
 import { MAX_REQUESTS, requestLevelLimitMap } from 'constants/rateLimiting'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
@@ -156,13 +156,17 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     teamName = (teamDisplayName && normalize(teamDisplayName))
     
     try {
-      dynaUser = await dbGetUser(email, teamName)
+      if (accountType === USER_TYPES.PERSONAL) {
+        dynaUser = await dbGetPersonalUser(email)
+      } else {
+        dynaUser = await dbGetTeamUser(email)
+      }
       if (dynaUser.Item) {
-        logger.send({ message: `Tried to re-register ${isTeam(teamName) ? 'team' : 'personal'} account with email address: ${email}${isTeam(teamName) ? ` and team: ${teamName}` : '' }` })
-        return res.status(422).send('011 -- The email address is already in use')
+        logger.send({ message: `Tried to re-register ${isTeam(teamName) ? 'team' : 'personal'} account with email address: ${email}` })
+        return res.status(422).send(`${teamName ? '038' : '011'} -- The email address is already in use`)
       }
     } catch (error) {
-      logger.send({ message: `DynamoDB error  while checking if an account exists for: ${email}${isTeam(teamName) ? ` and team: ${teamName}` : '' }`, error })
+      logger.send({ message: `DynamoDB error  while checking if an account exists for: ${email}`, error })
       return res.status(500).send('014 -- Database error at signup.')
     }
 
@@ -172,13 +176,13 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       const [uId, tId] = await dbSignup(email, name, teamDisplayName, teamName, isMember, members)
       userId = uId
       teamId = tId
-      logger.send({ message: `Success creating the DynamoDB record of the new account for: ${email}${isTeam(teamName) ? ` in team: ${teamName} as admin` : '' }` })
+      logger.send({ message: `Success creating the DynamoDB record(s) of the new account for: ${email}${isTeam(teamName) ? ` in team: ${teamName} as admin` : '' }` })
     } catch (error) {
       logger.send({ message: `DynamoDB error while creating the new user for: ${email}${isTeam(teamName) ? ` in team: ${teamName} as admin` : '' }`, error })
       return res.status(500).send('014 -- Database error at signup.')
     }
 
-    const { appEnvironment, id: confirmToken, link: confirmLink } = getEmailStuff('confirm')
+    const { appEnvironment, id: confirmToken, link: confirmLink } = getEmailStuff('confirm', teamId)
     const now = Date.now()
 
     try {
@@ -189,8 +193,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
           email: userId,
           confirmToken,
           confirmExpiryStart: now,
-          appEnvironment,
-          registeredAt: now
+          appEnvironment
         },
       }
 
@@ -205,10 +208,10 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       // roll back user from DBs
       try {
         await dbDeleteUser(email, teamName)
-        logger.send({ message: `Removed the account from DynamoDB belonging to the address that failed FaunaDB creation: ${email} - ${name}${isTeam(teamName) ? ` - ${teamName}` : ''}` })
+        logger.send({ message: `Removed the account from DynamoDB belonging to the address that failed FaunaDB creation: ${email} - ${name}${isTeam(teamName) ? ` - admin of team: ${teamName}` : ''}` })
       } catch (error) {
         logger.send({ // Panic
-          message: `Failed to remove the account from DynamoDB belonging to the address that failed FaunaDB creation: ${email} - ${name}${isTeam(teamName) ? ` - ${teamName}` : ''}`,
+          message: `Failed to remove the account from DynamoDB belonging to the address that failed FaunaDB creation: ${email} - ${name}${isTeam(teamName) ? ` - admin of team: ${teamName}` : ''}`,
           error,
           severity: 'FATAL'
         })
@@ -216,10 +219,10 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       if (teamId) {
         try {
           await dbDeleteTeam(teamId)
-          logger.send({ message: `Removed the team from DynamoDB belonging to the address that failed FaunaDB creation: ${email} - ${name} - ${teamName}` })
+          logger.send({ message: `Removed the team from DynamoDB belonging to the address that failed FaunaDB creation: ${email} - ${name}${isTeam(teamName) ? ` - admin of team: ${teamName}` : ''}` })
         } catch (error) {
           logger.send({ // Panic
-            message: `Failed to remove the team from DynamoDB belonging to the address that failed FaunaDB creation: ${email} - ${name} - ${teamName}`,
+            message: `Failed to remove the team from DynamoDB belonging to the address that failed FaunaDB creation: ${email} - ${name}${isTeam(teamName) ? ` - admin of team: ${teamName}` : ''}`,
             error,
             severity: 'FATAL'
           })
@@ -230,7 +233,6 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     
     try {
       await sendSignUpConfirmation(email, name, confirmLink, teamDisplayName, teamName)
-      await resetLimit(email, 'signup', logger)
       logger.send({ message: `Confirm email successfully sent to: ${email}, name: ${name}${isTeam(teamName) ? `, admin of team: ${teamName}` : ''}` })
       return res.status(200).send('SUCCESS')
     } catch (error) {
@@ -245,6 +247,19 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
           error,
           severity: 'FATAL'
         })
+      }
+
+      if (teamId) {
+        try {
+          await dbDeleteTeam(teamId)
+          logger.send({ message: `Removed the team from DynamoDB belonging to the address that failed confirm delivery: ${email} - ${name}${isTeam(teamName) ? ` - admin of team: ${teamName}` : ''}` })
+        } catch (error) {
+          logger.send({ // Panic
+            message: `Failed to remove the team from DynamoDB belonging to the address that failed confirm delivery: ${email} - ${name}${isTeam(teamName) ? ` - admin of team: ${teamName}` : ''}`,
+            error,
+            severity: 'FATAL'
+          })
+        }
       }
 
       try {
@@ -262,6 +277,15 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       }
 
       return res.status(500).send(`012 -- Failed to send confirm email`)
+    }
+
+    try {
+      await resetLimit(email, 'signup', logger)
+    } catch (error) {
+      logger.send({ // Panic
+        message: `Failed to reset signup limit for: ${email} - ${name}${isTeam(teamName) ? ` - admin of team: ${teamName}` : ''}`,
+        error,
+      })
     }
   } else if (action === 'resend') {
     // we do not give feedback to the user about the status of the operation unless a limit is breached,
@@ -303,9 +327,14 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
 
     let user: any
+    const isInTeam = teamName !== ''
 
     try {
-      dynaUser = await dbGetUser(email, teamName)
+      if (isInTeam) {
+        dynaUser = await dbGetTeamUser(email)
+      } else {
+        dynaUser = await dbGetPersonalUser(email)
+      }
       if (!dynaUser.Item) {
         logger.send({ message: `Tried to use an unregistered email address: ${email}${isTeam(teamName) ? ` with team: ${teamName}` : ''}` })
         return res.end()
@@ -396,9 +425,14 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
 
     let user: any
+    const isInTeam = teamName !== ''
 
     try {
-      dynaUser = await dbGetUser(email, teamName)
+      if (isInTeam) {
+        dynaUser = await dbGetTeamUser(email)
+      } else {
+        dynaUser = await dbGetPersonalUser(email)
+      }
       if (!dynaUser.Item) {
         logger.send({ message: `Tried to use an unregistered email address: ${email}${isTeam(teamName) ? ` with team: ${teamName}` : ''}` })
         return res.end()
@@ -521,13 +555,14 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 }
 
 
-function getEmailStuff(action) {
+function getEmailStuff(action, teamId?) {
   const appEnvironment = process.env.VERCEL_URL
   const id = uuidv4()
   const baseUrl = `${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${appEnvironment}`
-  const link = action === 'reset'
+  let link = action === 'reset'
     ? `${baseUrl}/new-password/?resetToken=${id}&token=${process.env.EMAIL_TOKEN}`
     : `${baseUrl}/api/${action}/${id}?token=${process.env.EMAIL_TOKEN}`
+  link = teamId ? link + `&tid=${teamId}` : link
   return { appEnvironment, id, link }
 }
 

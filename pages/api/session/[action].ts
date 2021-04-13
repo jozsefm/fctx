@@ -9,7 +9,7 @@ import { CONFIRMED, UNCONFIRMED } from '../../../constants/registrationStatus'
 import br from '../../../lib/badRequest'
 import { validEmail } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
-import { dbGetUser } from 'lib/db'
+import { dbGetPersonalUser, dbGetTeamUser } from 'lib/db'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
 
@@ -128,8 +128,14 @@ export default withSession(async (req, res) => {
       return res.status(400).json({ message: br('039', 'Malformed teamName'), ...loginLimits })
     }
 
+    const isInTeam = Boolean(teamName)
+
     try {
-      dynaUser = await dbGetUser(email, teamName)
+      if (isInTeam) {
+        dynaUser = await dbGetTeamUser(email, teamName)
+      } else {
+        dynaUser = await dbGetPersonalUser(email)
+      }
       if (!dynaUser.Item) {
         logger.send({ message: `Tried to use an unregistered email address: ${email}, teamName: ${teamName}` })
         return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })

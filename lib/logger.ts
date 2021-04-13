@@ -1,5 +1,5 @@
 export async function sendLog({ worker, message, type = 'event', error, userType, identity, action, severity }: any) {
-  console.log(`log: ${message} - in: ${worker} API${action ? ', action: ' + action : ''}${userType ? ', user type: ' + userType : ''}${identity ? ', sessionId: ' + identity : ''}${error ? '. Error: ' + error : ''}`)
+  console.log(`log: ${message} - in: ${worker} API${action ? ', action: ' + action : ''}${userType ? ', user type: ' + userType : ''}${identity ? ', sessionId: ' + identity : ''}${error ? '. Error: ' + error.stack : ''}`)
   
   const log: any = {
     message,

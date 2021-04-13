@@ -14,7 +14,7 @@ export const errorMap = {
   '008': SERVER_ERROR,
   '009': CLIENT_ERROR,
   '010': SERVER_ERROR,
-  '011': `This email address is already in use. Please choose an other one. If you didn't receive the confirmation email request a new one from the login menu.`,
+  '011': `This address is already registered as personal user. You can only have 1 personal and 1 team account per email. If you didn't receive the confirmation link request a new one from the login menu.`,
   '012': SERVER_ERROR,
   '013': SERVER_ERROR,
   '014': SERVER_ERROR,
@@ -41,4 +41,5 @@ export const errorMap = {
   '035': SERVER_ERROR,
   '036': CLIENT_ERROR,
   '037': CLIENT_ERROR,
+  '038': `This address is already registered as team user. You can only have 1 personal and 1 team account per email. If you didn't receive the confirmation link request a new one from the login menu.`,
 }
