@@ -14,7 +14,7 @@ import { dbGetUser, dbSignup, dbDeleteUser, dbDeleteTeam, dbGetTeamByEmail } fro
 import { MAX_REQUESTS, requestLevelLimitMap } from 'constants/rateLimiting'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
-import { DEFAULT_GROUP_NAME, USER_TYPES } from 'constants/generic'
+import { DEFAULT_GROUP_ID, DEFAULT_GROUP_NAME, USER_TYPES } from 'constants/generic'
 
 const actionTypes = ['signup', 'resend', 'reset', 'team']
 const accountTypes = ['personal', 'team']
@@ -157,19 +157,19 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
         logger.send({ message: `Bad request - invalid organizayion name - likely a bot or attacker`, severity: 'WARNING' })
         return res.status(400).send((br('037', 'Wrong request')))
       }
+    }
+    
+    orgHandler = (orgDisplayName && normalize(orgDisplayName)) || DEFAULT_GROUP_NAME
+    teamHandler = (teamDisplayName && normalize(teamDisplayName)) || DEFAULT_GROUP_NAME
+    groupId = orgHandler + '/' + teamHandler
 
-      orgHandler = (orgDisplayName && normalize(orgDisplayName)) || DEFAULT_GROUP_NAME
-      teamHandler = (teamDisplayName && normalize(teamDisplayName)) || DEFAULT_GROUP_NAME
-      groupId = orgHandler + '/' + teamHandler
-
+    if (orgHandler !== DEFAULT_GROUP_NAME) {
       logger.config({
         accountType: USER_TYPES.TEAM,
         teamHandler,
         orgHandler
       })
-    }
-
-    if (orgHandler !== DEFAULT_GROUP_NAME) {
+      
       try {
         const isUnique = await faunaCheckIfOrgIsUnique(orgHandler)
         if (!isUnique) {
@@ -186,7 +186,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       dynaUser = await dbGetUser(email, groupId)
       if (dynaUser.Item) {
         logger.send({ message: `Tried to re-register an email address` })
-        return res.status(422).send(`${teamHandler ? '038' : '011'} -- The email address is already in use`)
+        return res.status(422).send(`${groupId !== DEFAULT_GROUP_ID ? '038' : '011'} -- The email address is already in use`)
       }
     } catch (error) {
       logger.send({ message: `DynamoDB error while checking if the account exists`, error })

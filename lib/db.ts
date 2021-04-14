@@ -37,6 +37,7 @@ export const dbSignup = async (email, name, groupId) => {
     userParams.Item['orgId'] = { S: orgId }
     userParams.Item['teamId'] = { S: teamId }
   }
+
   // no need to handle errors here, the caller will do that
   await db.send(new PutItemCommand(userParams))
 
