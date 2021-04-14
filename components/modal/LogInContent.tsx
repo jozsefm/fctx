@@ -24,7 +24,7 @@ import {
   useBreakpointValue,
 } from '@chakra-ui/react'
 import Image from 'next/image'
-import { BsAt, BsShieldLock } from 'react-icons/bs'
+import { BsAt, BsShieldLock, BsBuilding } from 'react-icons/bs'
 import { VscOrganization } from 'react-icons/vsc'
 import { CheckIcon, ViewIcon, ViewOffIcon, InfoOutlineIcon } from '@chakra-ui/icons'
 import { Ref, useCallback, useRef, useState, useContext } from 'react'
@@ -89,10 +89,12 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
   const [ showPw, setShowPw ] = useState(false)
   const [ isPasswordValid, setIsPasswordValid ] = useState(true)
   const [ isTeamValid, setIsTeamValid ] = useState(true)
+  const [ isOrgValid, setIsOrgValid ] = useState(true)
   const [ errorMessage, setErrorMessage ] = useState('')
   const [ loginProgress, setLoginProgress ] = useState(false)
   const handleShowPasswordClick = useCallback(() => setShowPw(!showPw), [showPw])
   const emailRef: Ref<HTMLInputElement> = useRef()
+  const orgRef: Ref<HTMLInputElement> = useRef()
   const teamRef: Ref<HTMLInputElement> = useRef()
   const passwordRef: Ref<HTMLInputElement> = useRef()
   const [isEmailValid, , setEmailValidity] = useEmailValidation(emailRef)
@@ -112,6 +114,11 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
     setIsPasswordValid(Boolean(password && password.length))
   }, [passwordRef])
 
+  const setOrgValidity = useCallback(() => {
+    const organization = orgRef.current?.value
+    setIsOrgValid(Boolean(organization && organization.length))
+  }, [orgRef])
+
   const setTeamValidity = useCallback(() => {
     const team = teamRef.current?.value
     setIsTeamValid(Boolean(team && team.length))
@@ -122,12 +129,14 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
     const email = emailRef.current.value
     const password = passwordRef.current.value
     const team = teamRef.current?.value
+    const org = orgRef.current?.value
     if (email && password && isEmailValid && isPasswordValid) {
-      if (!isMember || (team && isTeamValid)) {
+      if (!isMember || (org && isOrgValid && team && isTeamValid)) {
         setLoginProgress(true)
         const loginParams = { email, password }
         if (isMember) {
-          loginParams['teamName'] = normalize(team)
+          loginParams['teamHandler'] = normalize(team)
+          loginParams['orgHandler'] = normalize(org)
         }
         const result = await login(loginParams)
         setLoginProgress(false)
@@ -145,7 +154,7 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
         setTeamValidity()
       }
     }
-  }, [emailRef, teamRef, passwordRef, onModalClose, isMember, isTeamValid])
+  }, [emailRef, orgRef, teamRef, passwordRef, onModalClose, isMember, isOrgValid, isTeamValid])
 
   const onPasswordFocus = useCallback(() => {
     setErrorMessage('')
@@ -266,25 +275,46 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
             </Tooltip>
           </Box>
           {isMember ? (
-            <FormControl id="team" isRequired isInvalid={!isTeamValid} mb='12px'>
-              <InputGroup mt='10px'>
-                <InputLeftElement
-                  pointerEvents="none"
-                  children={<Icon as={VscOrganization} w='1.2rem' h='1.2rem' color='gray.400' />}
-                />
-                <Input
-                  backgroundColor='white'
-                  pr="4.5rem"
-                  type='text'
-                  placeholder="Team name/handler"
-                  color='black'
-                  required
-                  ref={teamRef}
-                  onBlur={setTeamValidity}
-                />
-              </InputGroup>
-              <FormErrorMessage>Team name/handler is missing</FormErrorMessage>
-            </FormControl>
+            <>
+              <FormControl id="team" isRequired isInvalid={!isOrgValid} mb='12px'>
+                <InputGroup mt='10px'>
+                  <InputLeftElement
+                    pointerEvents="none"
+                    children={<Icon as={BsBuilding} w='1.2rem' h='1.2rem' color='gray.400' />}
+                  />
+                  <Input
+                    backgroundColor='white'
+                    pr="4.5rem"
+                    type='text'
+                    placeholder="Organization name/handler"
+                    color='black'
+                    required
+                    ref={orgRef}
+                    onBlur={setOrgValidity}
+                  />
+                </InputGroup>
+                <FormErrorMessage>Organization name/handler is missing</FormErrorMessage>
+              </FormControl>
+              <FormControl id="team" isRequired isInvalid={!isTeamValid} mb='12px'>
+                <InputGroup mt='10px'>
+                  <InputLeftElement
+                    pointerEvents="none"
+                    children={<Icon as={VscOrganization} w='1.2rem' h='1.2rem' color='gray.400' />}
+                  />
+                  <Input
+                    backgroundColor='white'
+                    pr="4.5rem"
+                    type='text'
+                    placeholder="Team name/handler"
+                    color='black'
+                    required
+                    ref={teamRef}
+                    onBlur={setTeamValidity}
+                  />
+                </InputGroup>
+                <FormErrorMessage>Team name/handler is missing</FormErrorMessage>
+              </FormControl>
+            </>
           ) : null}
           {Boolean(errorMessage) && (<Box mb='0.5rem' textAlign='center' pos='relative'>
             <ErrorMessage 

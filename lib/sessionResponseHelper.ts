@@ -19,14 +19,14 @@ type SessionResponse = {
   message: string;
   userName?: string;
   remaining?: number;
-  isAdmin?: boolean;
-  isMember?: boolean;
+  isOrgAdmin?: boolean;
+  isTeamAdmin?: boolean;
   type?: 'personal' | 'team'
   period?: string;
 }
 
 //TODO display the messages somehow
-export function mapSessionResponse({ status, message, userName, isAdmin, isMember, type, remaining, period }: SessionResponse) {
+export function mapSessionResponse({ status, message, userName, isOrgAdmin, isTeamAdmin, type, remaining, period }: SessionResponse) {
   if (status !== 200) {
     const errorCode = message.split(' -- ')[0]
     const errorMessage = mapError(errorCode, remaining, period)
@@ -44,8 +44,8 @@ export function mapSessionResponse({ status, message, userName, isAdmin, isMembe
       message: null,
       data: {
         userName,
-        isAdmin,
-        isMember,
+        isOrgAdmin,
+        isTeamAdmin,
         type
       }
     }

@@ -4,7 +4,7 @@ import { v4 as uuidv4 } from 'uuid'
 import { isEmailBurner } from 'burner-email-providers'
 import isAuthorized from '../../../lib/devAuthorizer'
 import { getLogger } from '../../../lib/logger'
-import { faunaSignUp, faunaDeleteUserRecords, serverClient } from '../../../lib/faunaClient'
+import { faunaSignUp, faunaDeleteUserRecords, serverClient, faunaCheckIfOrgIsUnique } from '../../../lib/faunaClient'
 import { CONFIRMED, UNCONFIRMED } from '../../../constants/registrationStatus'
 import { sendSignUpConfirmation, sendPasswordReset, sendTeamReminder } from '../../../lib/sendEmail'
 import br from '../../../lib/badRequest'
@@ -96,6 +96,10 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       logger.send({ message: `One time email address was used to sign up: ${email}`, severity: 'WARNING' })
       return res.status(400).send('016 -- Burner email address detected')
     }
+
+    logger.config({
+      email: email
+    })
     
     //-------------- RATE LIMITING START -----------------
     
@@ -159,18 +163,33 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       groupId = orgHandler + '/' + teamHandler
 
       logger.config({
-        accountType: USER_TYPES.TEAM
+        accountType: USER_TYPES.TEAM,
+        teamHandler,
+        orgHandler
       })
+    }
+
+    if (orgHandler !== DEFAULT_GROUP_NAME) {
+      try {
+        const isUnique = await faunaCheckIfOrgIsUnique(orgHandler)
+        if (!isUnique) {
+          logger.send({ message: `Tried to re-register the organization` })
+          return res.status(400).send('041 -- Existing organization')
+        }
+      } catch (error) {
+        logger.send({ message: `FaunaDB error while checking if the organization is unique` })
+        return res.status(500).send('014 -- Database error at signup.')
+      }
     }
     
     try {
       dynaUser = await dbGetUser(email, groupId)
       if (dynaUser.Item) {
-        logger.send({ message: `Tried to re-register ${isTeam(teamHandler) ? 'team' : 'personal'} account with email address: ${email}` })
+        logger.send({ message: `Tried to re-register an email address` })
         return res.status(422).send(`${teamHandler ? '038' : '011'} -- The email address is already in use`)
       }
     } catch (error) {
-      logger.send({ message: `DynamoDB error  while checking if an account exists for: ${email}`, error })
+      logger.send({ message: `DynamoDB error while checking if the account exists`, error })
       return res.status(500).send('014 -- Database error at signup.')
     }
 
@@ -181,9 +200,9 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       orgId = oId
       userId = uId
       teamId = tId
-      logger.send({ message: `Success creating the DynamoDB record of the new account for: ${email}${isTeam(teamHandler) ? ` in team: ${teamHandler} as admin` : '' }` })
+      logger.send({ message: `Success creating the DynamoDB record of a new account` })
     } catch (error) {
-      logger.send({ message: `DynamoDB error while creating the new user for: ${email}${isTeam(teamHandler) ? ` in team: ${teamHandler} as admin` : '' }`, error })
+      logger.send({ message: `DynamoDB error while creating a new account`, error })
       return res.status(500).send('014 -- Database error at signup.')
     }
 
@@ -210,16 +229,16 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       org = fOrg
       team = fTeam
 
-      logger.send({ message: `Success creating the FaunaDB records of the new account for: ${email}${isTeam(teamHandler) ? ` in team: ${teamHandler} as admin` : ''}` })
+      logger.send({ message: `Success creating the FaunaDB records of the new account` })
     } catch (error) {
-      logger.send({ message: `FaunaDB error while creating the new user for: ${email}${isTeam(teamHandler) ? ` in team: ${teamHandler} as admin` : ''}`, error })
+      logger.send({ message: `FaunaDB error while creating the new user`, error })
       // roll back user from DBs
       try {
         await dbDeleteUser(email, groupId)
-        logger.send({ message: `Removed the account from DynamoDB belonging to the address that failed FaunaDB creation: ${email} - ${name}${isTeam(teamHandler) ? ` - admin of team: ${teamHandler}` : ''}` })
+        logger.send({ message: `Removed the account from DynamoDB belonging to the address that failed FaunaDB creation` })
       } catch (error) {
         logger.send({ // Panic
-          message: `Failed to remove the account from DynamoDB belonging to the address that failed FaunaDB creation: ${email} - ${name}${isTeam(teamHandler) ? ` - admin of team: ${teamHandler}` : ''}`,
+          message: `Failed to remove the account from DynamoDB belonging to the address that failed FaunaDB creation`,
           error,
           severity: 'FATAL'
         })
@@ -229,17 +248,17 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     
     try {
       await sendSignUpConfirmation(email, name, confirmLink, teamDisplayName, teamHandler, orgDisplayName, orgHandler)
-      logger.send({ message: `Confirm email successfully sent to: ${email}, name: ${name}${isTeam(teamHandler) ? `, admin of team: ${teamHandler}` : ''}` })
+      logger.send({ message: `Confirm email successfully sent` })
       return res.status(200).send('SUCCESS')
     } catch (error) {
-      logger.send({ message: `Error while sending signup confirmation email to: ${email} - ${name}${isTeam(teamHandler) ? ` - admin of team: ${teamHandler}` : ''}`, error })
+      logger.send({ message: `Error while sending signup confirmation email`, error })
       // roll back user from DBs
       try {
         await dbDeleteUser(email, groupId)
-        logger.send({ message: `Removed the account from DynamoDB belonging to the address that failed confirm delivery: ${email} - ${name}${isTeam(teamHandler) ? ` - admin of team: ${teamHandler}` : ''}` })
+        logger.send({ message: `Removed the account from DynamoDB belonging to the address that failed confirm delivery` })
       } catch (error) {
         logger.send({ // Panic
-          message: `Failed to remove the account from DynamoDB belonging to the address that failed confirm delivery: ${email} - ${name}${isTeam(teamHandler) ? ` - admin of team: ${teamHandler}` : ''}`,
+          message: `Failed to remove the account from DynamoDB belonging to the address that failed confirm delivery`,
           error,
           severity: 'FATAL'
         })
@@ -248,10 +267,10 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       if (team) {
         try {
           await faunaDeleteUserRecords(identity, 'email delivery', user, org, team)
-          logger.send({ message: `Removed the user records from FaunaDB belonging to the address that failed confirm delivery: ${email} - ${name}${isTeam(teamHandler) ? ` - admin of team: ${teamHandler}` : ''}` })
+          logger.send({ message: `Removed the user records from FaunaDB belonging to the address that failed confirm delivery` })
         } catch (error) {
           logger.send({ // Panic
-            message: `Failed to remove the user records from FaunaDB belonging to the address that failed confirm delivery: ${email} - ${name}${isTeam(teamHandler) ? ` - admin of team: ${teamHandler}` : ''}`,
+            message: `Failed to remove the user records from FaunaDB belonging to the address that failed confirm delivery`,
             severity: 'ERROR'
           })
         }
@@ -264,7 +283,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       await resetLimit(email, 'signup', logger)
     } catch (error) {
       logger.send({ // Panic
-        message: `Failed to reset signup limit for: ${email} - ${name}${isTeam(teamHandler) ? ` - admin of team: ${teamHandler}` : ''}`,
+        message: `Failed to reset signup limit`,
         error,
       })
     }

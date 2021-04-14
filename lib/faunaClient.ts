@@ -86,7 +86,7 @@ export const faunaSignUp = async ({
     }
   }
 
-  const userParams = {
+  const userParams: any = {
     credentials: { password },
     data: {
       status: UNCONFIRMED,
@@ -95,6 +95,11 @@ export const faunaSignUp = async ({
       confirmExpiryStart: Date.now(),
       appEnvironment
     },
+  }
+
+  if (isTeamUser) {
+    userParams.data.isOrgAdmin = true
+    userParams.data.isTeamAdmin = true
   }
 
   try {
@@ -154,5 +159,18 @@ export const faunaDeleteUserRecords = async (identity, failure, user, org, team)
   
   if (team) {
     await rollback(team.ref, failure, 'team', identity, true)
+  }
+}
+
+export const faunaCheckIfOrgIsUnique = async (orgHandler) => {
+  try {
+    await serverClient.query(q.Get(q.Match(q.Index('organization_by_orgHandler'), orgHandler)))
+    return false
+  } catch (error) {
+    if (error && error.name === 'NotFound') {
+      return true
+    } else {
+      throw error
+    }
   }
 }

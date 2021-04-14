@@ -44,4 +44,5 @@ export const errorMap = {
   '038': `This address is already registered as a team user with the same organization handler. Choose a unique name for it.`,
   '039': CLIENT_ERROR,
   '040': CLIENT_ERROR,
+  '041': 'This organization handler is already taken. Please choose another one.',
 }

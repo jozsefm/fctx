@@ -1,10 +1,22 @@
-export async function sendLog({ worker, message, type = 'event', error, userType, identity, action, severity, accountType }: any) {
-  console.log(`log: ${message} - in: ${worker} API${action ? ', action: ' + action : ''}${accountType ? ', account type: ' + accountType : ''}${userType ? ', user type: ' + userType : ''}${identity ? ', sessionId: ' + identity : ''}${error ? '. Error: ' + error.stack : ''}`)
+export async function sendLog({ worker, message, type = 'event', error, userType, identity, action, severity, accountType, email, teamHandler, orgHandler }: any) {
+  console.log(`log: ${message} - in: ${worker} API${action ? ', action: ' + action : ''}${error ? '. Error: ' + (Boolean(error.stack) ? error.stack : error) : ''}`)
   
   const log: any = {
     message,
     worker,
     '@timestamp': new Date(Date.now()).toISOString()
+  }
+
+  if (email) {
+    log.email = email
+  }
+
+  if (teamHandler) {
+    log.teamHandler = teamHandler
+  }
+
+  if (orgHandler) {
+    log.orgHandler = orgHandler
   }
 
   if (userType) {

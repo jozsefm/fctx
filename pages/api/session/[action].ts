@@ -12,7 +12,7 @@ import { validPassword } from '../../../lib/passwordValidator'
 import { dbGetUser } from 'lib/db'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
-import { DEFAULT_GROUP_ID, DEFAULT_GROUP_NAME } from 'constants/generic'
+import { DEFAULT_GROUP_ID, DEFAULT_GROUP_NAME, USER_TYPES } from 'constants/generic'
 
 const actionTypes = ['login', 'logout', 'details']
 const allowedMethods = ['POST', 'GET']
@@ -24,7 +24,7 @@ export default withSession(async (req, res) => {
   const identity = userId || req.cookies['fcd-session-id']
   // TODO check userType and identity are valid befor setting them
   const logger = getLogger({ worker: 'SESSION', userType, identity })
-  let email, password, teamName, teamHandler, orgName, orgHandler, dynaUser, user: any = {}
+  let email, password, teamHandler, orgHandler, dynaUser, user: any = {}
 
   if (!allowedMethods.includes(req.method)) {
     logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
@@ -70,8 +70,8 @@ export default withSession(async (req, res) => {
 
     email = data.email
     password = data.password
-    teamName = data.teamName
-    orgName = data.orgName
+    teamHandler = data.teamHandler
+    orgHandler = data.orgHandler
     
     if (!email) {
       logger.send({ message: `Bad request - missing address: ${!email}`, severity: 'WARNING' })
@@ -92,6 +92,10 @@ export default withSession(async (req, res) => {
       logger.send({ message: `One time email address was used: ${email}`, severity: 'WARNING' })
       return res.end()
     }
+    
+    logger.config({
+      email: email
+    })
 
     //-------------- RATE LIMITING START -----------------
 
@@ -125,28 +129,43 @@ export default withSession(async (req, res) => {
       return res.status(400).json({ message: br('020', 'Malformed password'), ...loginLimits })
     }
 
-    if (typeof teamName !== 'undefined' && (typeof teamName !== 'string' || teamName.length > 100 || teamName !== normalize(teamName))) {
-      logger.send({ message: `Invalid teamName was used, hopefully a typo`, severity: 'WARNING' })
-      return res.status(400).json({ message: br('039', 'Malformed teamName'), ...loginLimits })
+    if (typeof teamHandler !== 'undefined' && (typeof teamHandler !== 'string' || teamHandler.length > 100 || teamHandler !== normalize(teamHandler))) {
+      logger.send({ message: `Invalid teamHandler was used, hopefully a typo`, severity: 'WARNING' })
+      return res.status(400).json({ message: br('039', 'Malformed teamHandler'), ...loginLimits })
     }
 
-    if (typeof orgName !== 'undefined' && (typeof orgName !== 'string' || orgName.length > 100 || orgName !== normalize(orgName))) {
-      logger.send({ message: `Invalid orgName was used, hopefully a typo`, severity: 'WARNING' })
-      return res.status(400).json({ message: br('039', 'Malformed orgName'), ...loginLimits })
+    if (typeof orgHandler !== 'undefined' && (typeof orgHandler !== 'string' || orgHandler.length > 100 || orgHandler !== normalize(orgHandler))) {
+      logger.send({ message: `Invalid orgHandler was used, hopefully a typo`, severity: 'WARNING' })
+      return res.status(400).json({ message: br('039', 'Malformed orgHandler'), ...loginLimits })
     }
 
-    const groupId = orgName + '/' + teamName
+    orgHandler = orgHandler || DEFAULT_GROUP_NAME
+    teamHandler = teamHandler || DEFAULT_GROUP_NAME
+
+    const groupId = orgHandler + '/' + teamHandler
 
     const isInTeam = groupId !== DEFAULT_GROUP_ID
+
+    if (isInTeam) {
+      logger.config({
+        accountType: USER_TYPES.TEAM,
+        teamHandler,
+        orgHandler
+      })
+    } else {
+      logger.config({
+        accountType: USER_TYPES.PERSONAL
+      })
+    }
 
     try {
       dynaUser = await dbGetUser(email, groupId)
       if (!dynaUser.Item) {
-        logger.send({ message: `Tried to use an unregistered email address: ${email}, teamName: ${teamName}` })
+        logger.send({ message: `Tried to use an unregistered email address` })
         return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })
       }
     } catch (error) {
-      logger.send({ message: `DynamoDB error while checking if an account exists for: ${email}, teamName: ${teamName}`, error })
+      logger.send({ message: `DynamoDB error while checking if an account exists`, error })
       return res.status(500).json({ message: `022 -- Database error while logging in`, ...loginLimits })
     }
   
@@ -155,12 +174,13 @@ export default withSession(async (req, res) => {
     try {
       user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), dynaUser.Item.accountId.S)))
       if (user.data?.status !== CONFIRMED) {
+        logger.send({ message: `Tried to use an unconfirmed account` })
         return res.status(400).json({ message: `025 -- Unconfirmed address`, ...loginLimits })
       }
 
       let sessions: any = await serverClient.query(q.Paginate(q.Match(q.Index('tokens_by_instance'), user.ref)))
       if (sessions?.data?.length >= 4) {
-        logger.send({ message: `Tried to log in to the account: ${email}, teamName: ${teamName}, from more than 4 devices.` })
+        logger.send({ message: `Tried to log in to the account from more than 4 devices.` })
         return res.status(400).json({ message: `031 -- too many concurrent sessions`, ...loginLimits })
       }
 
@@ -173,51 +193,51 @@ export default withSession(async (req, res) => {
       )
     } catch (error) {
       if (error.name === 'BadRequest' && error.message === 'authentication failed') {
-        logger.send({ message: `Attempt to log in to account: ${email}, teamName: ${teamName}, with a wrong password` })
+        logger.send({ message: `Attempt to log in to account with a wrong password` })
         return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })
       } else {
-        logger.send({ message: `FaunaDB error while trying to log in the user for: ${email}, teamName: ${teamName}`, error })
+        logger.send({ message: `FaunaDB error while trying to log in the user`, error })
         return res.status(500).json({ message: `022 -- Database error while logging in`, ...loginLimits })
       }
     }
   
     if (!loginRes.secret) {
-      logger.send({ message: `No secret returned from FaunaDB while logging in the user: ${email}, teamName: ${teamName}` })
+      logger.send({ message: `No secret returned from FaunaDB while logging in the user` })
       return res.status(400).json({ message: `024 -- I don't understand yet`, ...loginLimits })
     } else {
-      const isTeam = Boolean(dynaUser.Item.roles)
+      const isTeam = Boolean(dynaUser.Item.orgId)
       // https://docs.fauna.com/fauna/current/api/fql/functions/login?lang=javascript
       // needed to later authorize and look up the logged in user from the DB
       const sessionUser: {
         secret: string;
         ref: string;
-        isMember?: boolean;
-        isAdmin?: boolean;
-        teamName?: string;
-        accountId?: string;
-        teamId?: string;
         type: 'personal' | 'team'
+        orgId?: string;
+        isOrgAdmin?: boolean;
+        isTeamAdmin?: boolean;
+        teamId?: string;
+        accountId?: string;
       } = {
         secret: loginRes.secret,
         ref: loginRes.instance,
         type: isTeam ? 'team' : 'personal'
       }
       if (isTeam) {
-        sessionUser.isAdmin = dynaUser.Item.roles.SS.includes('admin')
-        sessionUser.isMember = dynaUser.Item.roles.SS.includes('member')
-        sessionUser.teamName = dynaUser.Item.teamName.S
+        sessionUser.isOrgAdmin = user.data.isOrgAdmin
+        sessionUser.isTeamAdmin = user.data.isTeamAdmin
         sessionUser.accountId = dynaUser.Item.accountId.S
+        sessionUser.orgId = dynaUser.Item.orgId.S
         sessionUser.teamId = dynaUser.Item.teamId.S
       }
       req.session.set("user", sessionUser)
       await req.session.save()
       await resetLimit(email, 'login', logger)
-      logger.send({ message: `Logged in user: ${email}, teamName: ${teamName}` })
+      logger.send({ message: `Logged in user` })
       return res.status(200).json({
         message: 'LOGGEDIN',
         name: dynaUser.Item.name.S,
-        isAdmin: sessionUser.isAdmin,
-        isMember: sessionUser.isMember,
+        isOrgAdmin: sessionUser.isOrgAdmin,
+        isTeamAdmin: sessionUser.isTeamAdmin,
         type: sessionUser.type
       })
     }

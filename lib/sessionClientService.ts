@@ -1,15 +1,19 @@
 import { SERVER_ERROR } from './commonResponseHelper'
 import { mapSessionResponse, statusMap } from './sessionResponseHelper'
 
-type LoginParams = { email: string, password: string, teamName?: string }
-export const login = async ({ email, password, teamName } : LoginParams ) => {
+type LoginParams = { email: string, password: string, teamHandler?: string, orgHandler?: string }
+export const login = async ({ email, password, teamHandler, orgHandler } : LoginParams ) => {
   try {
     const requestBody = {
       email, password
     }
 
-    if (teamName) {
-      requestBody['teamName'] = teamName
+    if (teamHandler) {
+      requestBody['teamHandler'] = teamHandler
+    }
+
+    if (orgHandler) {
+      requestBody['orgHandler'] = orgHandler
     }
 
     const result = await fetch(`/api/session/login`, { body: JSON.stringify(requestBody), method: 'POST', headers: {
@@ -20,8 +24,8 @@ export const login = async ({ email, password, teamName } : LoginParams ) => {
       status: result.status,
       message: response.message,
       userName: response.name,
-      isAdmin: response.isAdmin,
-      isMember: response.isMember,
+      isOrgAdmin: response.isOrgAdmin,
+      isTeamAdmin: response.isTeamAdmin,
       type: response.type,
       remaining: response.remaining,
       period: response.period
