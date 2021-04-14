@@ -210,6 +210,7 @@ const Header = (props) => {
   const [ email, setEmail ] = useState('')
   const [ action, setAction ] = useState('')
   const [ team, setTeam ] = useState('')
+  const [ org, setOrg ] = useState('')
   const [ modalContent, setModalContent ] : [ModalViewValues, Dispatch<SetStateAction<ModalViewValues>>] = useState(ModalViews.SIGNIN_VIEW as ModalViewValues)
   const toggleMenu = useCallback(() => setShow(!show), [show])
   const { isOpen, onOpen, onClose } = useDisclosure()
@@ -238,7 +239,7 @@ const Header = (props) => {
     }
   }, [modalContent])
 
-  const setModalContentOnNavigation = useCallback((view: ModalViewValues, email?: string, team?: string, action?: string) => {
+  const setModalContentOnNavigation = useCallback((view: ModalViewValues, email?: string, team?: string, org?: string, action?: string) => {
     if (email) {
       setEmail(email)
     }
@@ -248,14 +249,17 @@ const Header = (props) => {
     if (team) {
       setTeam(team)
     }
+    if (org) {
+      setOrg(org)
+    }
     setModalContent(view)
   }, [])
 
   const getCaptchaData = useCallback(() => {
     const data = { action, email }
     if (action !== 'FORGOT_TEAM') {
-      const teamName = normalize(team)
-      data['teamName'] = teamName
+      data['teamHandler'] = normalize(team)
+      data['orgHandler'] = normalize(org)
     }
     return data
   }, [email, action, team])

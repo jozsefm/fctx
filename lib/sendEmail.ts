@@ -31,14 +31,14 @@ export const sendSignUpConfirmation = async (address, name, confirmLink, teamDis
   return ses.send(email)
 }
 
-export const sendPasswordReset = async (address, name, resetLink, teamDisplayName?, teamHandler?) => {
+export const sendPasswordReset = async (address, name, resetLink, orgHandler?, teamHandler?) => {
   const templateData = { name, resetLink }
-  if (teamDisplayName) {
-    templateData['teamDisplayName'] = teamDisplayName
+  if (teamHandler) {
     templateData['teamHandler'] = teamHandler
+    templateData['orgHandler'] = orgHandler
   }
   const email = new SendTemplatedEmailCommand({
-    Template: teamDisplayName ? 'TeamReset' : 'Reset',
+    Template: teamHandler ? 'TeamReset' : 'Reset',
     Destination: {
       ToAddresses: [address]
     },
@@ -50,14 +50,10 @@ export const sendPasswordReset = async (address, name, resetLink, teamDisplayNam
   return ses.send(email)
 }
 
-export const sendPasswordUpdateNotification = async (address, name, teamDisplayName?, teamHandler?) => {
+export const sendPasswordUpdateNotification = async (address, name) => {
   const templateData = { name }
-  if (teamDisplayName) {
-    templateData['teamDisplayName'] = teamDisplayName
-    templateData['teamHandler'] = teamHandler
-  }
   const email = new SendTemplatedEmailCommand({
-    Template: teamDisplayName ? 'TeamUpdate' : 'Update',
+    Template: 'Update',
     Destination: {
       ToAddresses: [address]
     },

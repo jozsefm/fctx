@@ -1,4 +1,4 @@
-export async function sendLog({ worker, message, type = 'event', error, userType, identity, action, severity, accountType, email, teamHandler, orgHandler }: any) {
+export async function sendLog({ worker, message, type = 'event', error, userType, identity, action, severity, accountType, email, teamHandler, orgHandler, groupId }: any) {
   console.log(`log: ${message} - in: ${worker} API${action ? ', action: ' + action : ''}${error ? '. Error: ' + (Boolean(error.stack) ? error.stack : error) : ''}`)
   
   const log: any = {
@@ -17,6 +17,10 @@ export async function sendLog({ worker, message, type = 'event', error, userType
 
   if (orgHandler) {
     log.orgHandler = orgHandler
+  }
+
+  if (groupId) {
+    log.groupId = groupId
   }
 
   if (userType) {

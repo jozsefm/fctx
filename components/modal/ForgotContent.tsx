@@ -29,7 +29,7 @@ import {
   Tooltip
 } from '@chakra-ui/react'
 import Image from 'next/image'
-import { BsAt, BsShieldLock } from 'react-icons/bs'
+import { BsAt, BsShieldLock, BsBuilding } from 'react-icons/bs'
 import { CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
 import { ModalViews } from '../../constants/singInModal'
 import { useEmailValidation } from '../../hooks/useEmailValidation'
@@ -68,12 +68,14 @@ const BottomButtonsActiveStyles = {
 const ForgotModalContent = ({onNavigation}) => {
   const emailRef: Ref<HTMLInputElement> = useRef()
   const teamRef: Ref<HTMLInputElement> = useRef()
+  const orgRef: Ref<HTMLInputElement> = useRef()
   const [ isTooltipOpen, setIsTooltipOpen ] = useState(false)
   const [ isMember, setIsMember ] = useState(false)
-  const [showPw, setShowPw] = useState(false)
+  const [ showPw, setShowPw ] = useState(false)
   const [ isTeamValid, setIsTeamValid ] = useState(true)
-  const [forgotten, setForgotten] = useState('password')
-  const [isEmailValid, isEmailValidated, setEmailValidity] = useEmailValidation(emailRef)
+  const [ isOrgValid, setIsOrgValid ] = useState(true)
+  const [ forgotten, setForgotten ] = useState('password')
+  const [ isEmailValid, isEmailValidated, setEmailValidity ] = useEmailValidation(emailRef)
 
   const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
 
@@ -84,14 +86,17 @@ const ForgotModalContent = ({onNavigation}) => {
   const onSendForgotRequest = useCallback(() => {
     const email = emailRef.current.value
     const team = teamRef.current?.value
+    const org = orgRef.current?.value
+
     const teamReminder = forgotten === 'team'
     setEmailValidity()
-    if (email && isEmailValid && (teamReminder || (!isMember || (team && isTeamValid)))) {
-      onNavigation(ModalViews.CAPTCHA_VIEW, email, team, teamReminder ? 'FORGOT_TEAM' : 'FORGOT_PASSWORD')
-    } else if (isMember && !(team && isTeamValid)) {
-      setIsTeamValid(false)
+    if (email && isEmailValid && (teamReminder || (!isMember || (org && isOrgValid && team && isTeamValid)))) {
+      onNavigation(ModalViews.CAPTCHA_VIEW, email, team, org, teamReminder ? 'FORGOT_TEAM' : 'FORGOT_PASSWORD')
+    } else if (!isMember) {
+      !(team && isTeamValid) && setIsTeamValid(false)
+      !(org && isOrgValid) && setIsOrgValid(false)
     }
-  }, [emailRef, isEmailValid, setEmailValidity, onNavigation, isMember, teamRef, isTeamValid, forgotten])
+  }, [emailRef, orgRef, isEmailValid, setEmailValidity, onNavigation, isMember, teamRef, isTeamValid, isOrgValid, forgotten])
 
   const onRadioChange = useCallback((radioValue) => {
     setForgotten(radioValue)
@@ -118,6 +123,11 @@ const ForgotModalContent = ({onNavigation}) => {
     const team = teamRef.current?.value
     setIsTeamValid(Boolean(team && team.length))
   }, [teamRef])
+
+  const setOrgValidity = useCallback(() => {
+    const organization = orgRef.current?.value
+    setIsOrgValid(Boolean(organization && organization.length))
+  }, [orgRef])
   
   return (
     <>
@@ -141,14 +151,14 @@ const ForgotModalContent = ({onNavigation}) => {
             <RadioGroup onChange={onRadioChange} value={forgotten} color='black' pos='relative' bottom='-1px'>
               <Stack direction="row" fontWeight='bold' fontSize='0.2rem'>
                 <Radio value="password" borderColor='#7D7D7D'><Text fontSize='0.8rem'>PASSWORD</Text></Radio>
-                <Radio value="team" borderColor='#7D7D7D'><Text fontSize='0.8rem'>TEAM NAME</Text></Radio>
+                <Radio value="team" borderColor='#7D7D7D'><Text fontSize='0.8rem'>ORG/TEAM NAME</Text></Radio>
               </Stack>
             </RadioGroup>
           </Flex>
           <Text fontSize='.81rem' textAlign='center' mb='10px'>{
             forgotten === 'password'
               ? 'If you forgot or lost your password you can request a new one here.'
-              : 'If you forgot the name/handler of your team(s) request a reminder here.'
+              : 'If you forgot the name/handler of your organization or team, request a reminder here.'
           }</Text>
           <FormControl id="email" isRequired isInvalid={!isEmailValid}>
             <InputGroup mb='10px'>
@@ -194,25 +204,46 @@ const ForgotModalContent = ({onNavigation}) => {
                 </Tooltip>
               </Box>
               {isMember ? (
-                <FormControl id="team" isRequired isInvalid={!isTeamValid} mb='12px'>
-                  <InputGroup mt='10px'>
-                    <InputLeftElement
-                      pointerEvents="none"
-                      children={<Icon as={VscOrganization} w='1.2rem' h='1.2rem' color='gray.400' />}
-                    />
-                    <Input
-                      backgroundColor='white'
-                      pr="4.5rem"
-                      type='text'
-                      placeholder="Team name/handler"
-                      color='black'
-                      required
-                      ref={teamRef}
-                      onBlur={setTeamValidity}
-                    />
-                  </InputGroup>
-                  <FormErrorMessage>Team name/handler is missing</FormErrorMessage>
-                </FormControl>
+                <>
+                  <FormControl id="org" isRequired isInvalid={!isOrgValid} mb='12px'>
+                    <InputGroup>
+                      <InputLeftElement
+                        pointerEvents="none"
+                        children={<Icon as={BsBuilding} w='1.2rem' h='1.2rem' color='gray.400' />}
+                      />
+                      <Input
+                        backgroundColor='white'
+                        pr="4.5rem"
+                        type='text'
+                        placeholder="Organization name/handler"
+                        color='black'
+                        required
+                        ref={orgRef}
+                        onBlur={setOrgValidity}
+                      />
+                    </InputGroup>
+                    <FormErrorMessage>Organization name/handler is missing</FormErrorMessage>
+                  </FormControl>
+                  <FormControl id="team" isRequired isInvalid={!isTeamValid} mb='12px'>
+                    <InputGroup mt='10px'>
+                      <InputLeftElement
+                        pointerEvents="none"
+                        children={<Icon as={VscOrganization} w='1.2rem' h='1.2rem' color='gray.400' />}
+                      />
+                      <Input
+                        backgroundColor='white'
+                        pr="4.5rem"
+                        type='text'
+                        placeholder="Team name/handler"
+                        color='black'
+                        required
+                        ref={teamRef}
+                        onBlur={setTeamValidity}
+                      />
+                    </InputGroup>
+                    <FormErrorMessage>Team name/handler is missing</FormErrorMessage>
+                  </FormControl>
+                </>
               ) : null}
             </>
           ): null}

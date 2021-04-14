@@ -28,12 +28,12 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   const logger = getLogger({ worker: 'ACCOUNT', userType, identity })
 
   if (req.method !== 'POST') {
-    logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
+    logger.send({ message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
     return res.end()
   }
 
   if (!action) {
-    logger.send({message: `Access attempt without action`, severity: 'WARNING' })
+    logger.send({ message: `Access attempt without action`, severity: 'WARNING' })
     return res.end()
   }
 
@@ -42,7 +42,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     return res.status(400).send(br('004', 'Wrong action'))
   }
 
-  logger.config({action})
+  logger.config({ action })
 
   if (!isAuthorized(req)) {
     logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
@@ -64,7 +64,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   }
 
   if (!data) {
-    logger.send({message: `Bad request - missing the data parameter`, severity: 'WARNING' })
+    logger.send({ message: `Bad request - missing the data parameter`, severity: 'WARNING' })
     return res.status(400).send(br('003', 'Missing parameters'))
   }
 
@@ -73,8 +73,10 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   password = data.password
   accountType = data.accountType
   teamDisplayName = data.teamName
+  teamHandler = data.teamHandler
   members = data.members
   orgDisplayName = data.organizationName
+  orgHandler = data.orgHandler
 
   if (action === 'signup') {
     if (!name || !email || !password || !accountType) {
@@ -311,6 +313,10 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.end()
     }
 
+    logger.config({
+      email: email
+    })
+
     //-------------- RATE LIMITING START -----------------
 
     const { allow } = await isAllowed(email, 'resend', logger)
@@ -331,38 +337,43 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.status(400).send(br('04ö', 'Malformed orgHandler'))
     }
 
-    let user: any
-    const isInGroup = Boolean(teamHandler && orgHandler)
+    orgHandler = orgHandler || DEFAULT_GROUP_NAME
+    teamHandler = teamHandler || DEFAULT_GROUP_NAME
+
+    if (orgHandler !== DEFAULT_GROUP_NAME) {
+      logger.config({
+        accountType: USER_TYPES.TEAM,
+        teamHandler,
+        orgHandler
+      })
+    } else {
+      logger.config({
+        accountType: USER_TYPES.PERSONAL
+      })
+    }
+
+    groupId = orgHandler + '/' + teamHandler
 
     try {
-      if (isInGroup) {
-        logger.config({
-          accountType: USER_TYPES.TEAM
-        })
-      } else {
-        logger.config({
-          accountType: USER_TYPES.PERSONAL
-        })
-      }
       dynaUser = await dbGetUser(email, groupId)
       if (!dynaUser.Item) {
-        logger.send({ message: `Tried to use an unregistered email address: ${email}${isTeam(teamHandler) ? ` with team: ${teamHandler}` : ''}` })
+        logger.send({ message: `Tried to use an unregistered email address` })
         return res.end()
       }
     } catch (error) {
-      logger.send({ message: `DynamoDB error while checking if an account exists for: ${email}${isTeam(teamHandler) ? ` with team: ${teamHandler}` : ''}`, error })
+      logger.send({ message: `DynamoDB error while checking if an account exists`, error })
       return res.status(500).send('014 -- Database error at signup.')
     }
 
     try {
       user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), dynaUser.Item.accountId.S)))
     } catch (error) {
-        logger.send({ message: `FaunaDB error while querying the user for: ${email}${isTeam(teamHandler) ? ` with team: ${teamHandler}` : ''}`, error })
+        logger.send({ message: `FaunaDB error while querying the user`, error })
         return res.end()
     }
 
     if (user.data.status !== UNCONFIRMED) {
-      logger.send({ message: `Requested confirmation resend to an already activated account: ${email}${isTeam(teamHandler) ? ` with team: ${teamHandler}` : ''}` })
+      logger.send({ message: `Requested confirmation resend to an already activated account` })
       return res.end()
     }
 
@@ -386,13 +397,13 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       )
       try {
         await sendSignUpConfirmation(email, name, confirmLink, dynaUser.Item.teamDisplayName?.S, teamHandler)
-        logger.send({ message: `Confirm email successfully resent to: ${email}, name: ${name}${isTeam(teamHandler) ? `, team: ${teamHandler}` : ''}` })
+        logger.send({ message: `Confirm email successfully resent` })
       } catch (error) {
-        logger.send({ message: `Error while resending signup confirmation email to: ${email}, name: ${name}${isTeam(teamHandler) ? `, team: ${teamHandler}` : ''}`, error })
+        logger.send({ message: `Error while resending signup confirmation email`, error })
       }
     } catch (error) {
       logger.send({
-        message: `Failed to update the confirmation resend data of the user: ${email}, name: ${name}${isTeam(teamHandler) ? `, team: ${teamHandler}` : ''}`,
+        message: `Failed to update the confirmation resend data`,
         error
       })
     } finally {
@@ -419,6 +430,10 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.end()
     }
 
+    logger.config({
+      email: email
+    })
+
     //-------------- RATE LIMITING START -----------------
 
     const { allow } = await isAllowed(email, 'forgot', logger)
@@ -434,8 +449,28 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.status(400).send(br('039', 'Malformed teamHandler'))
     }
 
-    let user: any
-    const isInGroup = Boolean(teamHandler && orgHandler)
+    if (typeof orgHandler !== 'undefined' && (typeof orgHandler !== 'string' || orgHandler.length > 100 || orgHandler !== normalize(orgHandler))) {
+      logger.send({ message: `Invalid orgHandler was used, hopefully a typo`, severity: 'WARNING' })
+      return res.status(400).send(br('040', 'Malformed orgHandler'))
+    }
+
+    orgHandler = orgHandler || DEFAULT_GROUP_NAME
+    teamHandler = teamHandler || DEFAULT_GROUP_NAME
+
+    if (orgHandler !== DEFAULT_GROUP_NAME) {
+      logger.config({
+        accountType: USER_TYPES.TEAM,
+        teamHandler,
+        orgHandler
+      })
+    } else {
+      logger.config({
+        accountType: USER_TYPES.PERSONAL
+      })
+    }
+
+    groupId = orgHandler + '/' + teamHandler
+    const isInGroup = groupId !== DEFAULT_GROUP_ID
 
     try {
       if (isInGroup) {
@@ -449,32 +484,30 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       }
       dynaUser = await dbGetUser(email, groupId)
       if (!dynaUser.Item) {
-        logger.send({ message: `Tried to use an unregistered email address: ${email}${isTeam(teamHandler) ? ` with team: ${teamHandler}` : ''}` })
+        logger.send({ message: `Tried to use an unregistered email address`, groupId })
         return res.end()
       }
     } catch (error) {
-      logger.send({ message: `DynamoDB error while checking if an account exists for: ${email}${isTeam(teamHandler) ? ` with team: ${teamHandler}` : ''}`, error })
+      logger.send({ message: `DynamoDB error while checking if an account exists`, error })
       return res.status(500).send('014 -- Database error at reset password.')
     }
 
     try {
       user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), dynaUser.Item.accountId.S)))
     } catch (error) {
-        logger.send({ message: `FaunaDB error while querying the user for: ${email}${isTeam(teamHandler) ? ` in team: ${teamHandler}` : ''}`, error })
+        logger.send({ message: `FaunaDB error while querying the user`, error })
         return res.end()
     }
 
     if (user.data.status === UNCONFIRMED) {
-      logger.send({ message: `Requested password reset for an unconfirmed account: ${email}${isTeam(teamHandler) ? ` in team: ${teamHandler}` : ''}` })
+      logger.send({ message: `Requested password reset for an unconfirmed account` })
       return res.status(400).send('026 -- Tried to reset an unconfirmed accounts')
     }
 
-    name = dynaUser.Item.name.S
     const { appEnvironment, id: resetToken, link: resetLink } = getEmailStuff('reset')
     
     try {
-      // try to update the user in the db before sending an email
-      // TODO: I should store the recent resend attempts and block on too many requests 
+      // try to update the user in the db before sending an email 
       await serverClient.query(
         q.Update(
           user.ref,
@@ -487,20 +520,21 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
           }
         )
       )
-      try {
-        await sendPasswordReset(email, name, resetLink, dynaUser.Item.teamDisplayName?.S, dynaUser.Item.teamHandler?.S)
-        logger.send({ message: `Reset password email successfully sent to: ${email}, name: ${name}${isTeam(teamHandler) ? `, team: ${teamHandler}` : ''}` })
-      } catch (error) {
-        logger.send({ message: `Error while resending password reset email to: ${email}, name: ${name}${isTeam(teamHandler) ? `, team: ${teamHandler}` : ''}`, error })
-      }
     } catch (error) {
       logger.send({
-        message: `Failed to update the password reset data of the user: ${email}, name: ${name}${isTeam(teamHandler) ? `, team: ${teamHandler}` : ''}`,
+        message: `FaunaDB error while updating the password reset data`,
         error
       })
-    } finally {
-      return res.end()
     }
+    
+    try {
+      await sendPasswordReset(email, dynaUser.Item.name.S, resetLink, teamHandler, orgHandler)
+      logger.send({ message: `Reset password email successfully sent` })
+    } catch (error) {
+      logger.send({ message: `Error while sending password reset email`, error })
+    }
+    
+    return res.end()
   } else if (action === 'team') {
     if (!email) {
       logger.send({ message: `Bad request - missing address: ${!email}`, severity: 'WARNING' })
