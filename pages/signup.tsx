@@ -139,16 +139,18 @@ const answerInit: { status: string; message: string; result?: string } = { statu
 export default function Signup(props) {
   const teamNameRef: Ref<HTMLInputElement> = useRef()
   const membersRef: Ref<HTMLInputElement> = useRef()
+  const orgNameRef: Ref<HTMLInputElement> = useRef()
   const nameRef: Ref<HTMLInputElement> = useRef()
   const emailRef: Ref<HTMLInputElement> = useRef()
   const passwordRef: Ref<HTMLInputElement> = useRef()
   const [accountType, setAccountType]: [string, any] = useState('personal')
-  const [isMember, setIsMember] = useState(true)
   const [show, setShow] = useState(false)
   const [currentStep, setSCurrentStep] = useState(1)
   const [isAgreed, setIsAgreed] = useState(false)
   const [isTeamNameValid, setIsTeamNameValid] = useState(true)
   const [isTeamNameValidated, setIsTeamNameValidated] = useState(false)
+  const [isOrgNameValid, setIsOrgNameValid] = useState(true)
+  const [isOrgNameValidated, setIsOrgNameValidated] = useState(false)
   const [isMembersValid, setIsMembersValid] = useState(true)
   const [isMembersValidated, setIsMembersValidated] = useState(false)
   const [isNameValid, setIsNameValid] = useState(true)
@@ -171,8 +173,8 @@ export default function Signup(props) {
   }, [onClose, router])
 
   const setTeamNameValidity = useCallback(() => {
-    const teamDisplayName = teamNameRef.current?.value
-    if (!teamDisplayName || teamDisplayName.length > 100) {
+    const teamName = teamNameRef.current?.value
+    if (!teamName || teamName.length > 100) {
       setIsTeamNameValid(false)
     } else {
       setIsTeamNameValid(true)
@@ -180,6 +182,15 @@ export default function Signup(props) {
     setIsTeamNameValidated(true)
   }, [teamNameRef, setIsTeamNameValid, setIsTeamNameValidated])
 
+  const setOrgNameValidity = useCallback(() => {
+    const organizationName = orgNameRef.current?.value
+    if (!organizationName || organizationName.length > 100) {
+      setIsOrgNameValid(false)
+    } else {
+      setIsOrgNameValid(true)
+    }
+    setIsOrgNameValidated(true)
+  }, [orgNameRef, setIsOrgNameValid, setIsOrgNameValidated])
   
   const setMembersValidity = useCallback(() => {
     const members = membersRef.current?.value
@@ -214,7 +225,7 @@ export default function Signup(props) {
 
   const onSignup = useCallback(() => {
     const commonFieldsAreValid = isNameValid && isEmailValid && isPasswordValid && nameRef.current.value && emailRef.current.value && passwordRef.current.value
-    const teamFieldsAreValid = isTeamNameValid && teamNameRef.current.value && isMembersValid && membersRef.current.value
+    const teamFieldsAreValid = isTeamNameValid && teamNameRef.current.value && isOrgNameValid && orgNameRef.current.value && isMembersValid && membersRef.current.value
     
     if (accountType === 'personal') {
       if (commonFieldsAreValid) {
@@ -231,6 +242,7 @@ export default function Signup(props) {
         onOpen()
       } else {
         setTeamNameValidity()
+        setOrgNameValidity()
         setMembersValidity()
         setNameValidity()
         setEmailValidity()
@@ -240,10 +252,11 @@ export default function Signup(props) {
         }
       }
     }
-  }, [isTeamNameValid, isMembersValid, isNameValid, isEmailValid, isPasswordValid, teamNameRef, membersRef, nameRef, emailRef, passwordRef, onOpen, accountType])
+  }, [isTeamNameValid, isOrgNameValid, isMembersValid, isNameValid, isEmailValid, isPasswordValid, teamNameRef, orgNameRef, membersRef, nameRef, emailRef, passwordRef, onOpen, accountType])
 
   const getCaptchaData = useCallback(() => {
-    const teamDisplayName = teamNameRef.current?.value
+    const teamName = teamNameRef.current?.value
+    const organizationName = orgNameRef.current?.value
     const members = membersRef.current?.value
     const name = nameRef.current.value
     const email = emailRef.current.value
@@ -257,13 +270,13 @@ export default function Signup(props) {
     }
 
     if (accountType === 'team') {
-      capthaData.teamDisplayName = teamDisplayName
+      capthaData.teamName = teamName
+      capthaData.organizationName = organizationName
       capthaData.members = parseInt(members)
-      capthaData.isMember = isMember
     }
     
     return capthaData
-  }, [teamNameRef.current, membersRef.current, nameRef.current, emailRef.current, passwordRef.current, isMember, accountType])
+  }, [teamNameRef.current, orgNameRef.current, membersRef.current, nameRef.current, emailRef.current, passwordRef.current, accountType])
   
   const togglePwReqHighlight = useCallback(() => {
     setPwReqFocus(!pwReqFocus)
@@ -280,10 +293,6 @@ export default function Signup(props) {
       setSCurrentStep(1)
     }
     //TODO reset validation state for unfilled fields.
-  }, [])
-
-  const onCheckboxChange = useCallback((event) => {
-    setIsMember(event.target.checked)
   }, [])
   
   const onNextPage = useCallback(() => {
@@ -358,7 +367,7 @@ export default function Signup(props) {
                   {isEmailValidated && isEmailValid && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
                 </InputGroup>
                 <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
-                <FormHelperText color='white'>I won't share it with anyone</FormHelperText>
+                <FormHelperText color='white'>We won't share it with anyone</FormHelperText>
               </FormControl>
               <FormControl id="password" isRequired isInvalid={!isPasswordValid}>
                 <FormLabel color='white'>Password</FormLabel>
@@ -425,7 +434,26 @@ export default function Signup(props) {
               mt={currentStep === 2 || accountType === 'personal' ? null : '0 !important'}
               minW='312px'
             >
-              <FormControl id="teamDisplayName" isRequired isInvalid={!isTeamNameValid}>
+              <FormControl id="orgName" isRequired isInvalid={!isOrgNameValid}>
+                <FormLabel color='white'>Organization name</FormLabel>
+                <InputGroup>
+                  <Input
+                    pr="4.5rem"
+                    type='text'
+                    placeholder="Enter a name"
+                    color='white'
+                    borderColor={isOrgNameValidated && isOrgNameValid ? '#31FF91' : 'white'}
+                    required
+                    ref={orgNameRef}
+                    onBlur={setOrgNameValidity}
+                    _placeholder={inputPlaceholderStyles}
+                  />
+                  {isOrgNameValidated && isOrgNameValid && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
+                </InputGroup>
+                <FormErrorMessage>The name is missing or invalid</FormErrorMessage>
+                <FormHelperText color='white'>It has to be unique in our system</FormHelperText>
+              </FormControl>
+              <FormControl id="teamName" isRequired isInvalid={!isTeamNameValid}>
                 <FormLabel color='white'>Team name</FormLabel>
                 <InputGroup>
                   <Input
@@ -455,11 +483,6 @@ export default function Signup(props) {
                 </NumberInput>
                 <FormErrorMessage>You must provide a number between 3 and 50.000</FormErrorMessage>
                 <FormHelperText color='white'>The number of accounts that will use the services</FormHelperText>
-              </FormControl>
-              <FormControl id="include" isRequired isInvalid={!isTeamNameValid}>
-                <FormLabel color='white'>This account</FormLabel>
-                <Checkbox color='white' isChecked={isMember} onChange={onCheckboxChange}>Should have access to the services</Checkbox>
-                <FormHelperText color='white' maxW='300px'>If unchecked, this account will only be useable to managing the other members and won't take up a seat</FormHelperText>
               </FormControl>
             </Stack>
             <Stack

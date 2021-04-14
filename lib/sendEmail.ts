@@ -10,11 +10,13 @@ const ses = new SESClient({
   region: process.env.OWN_AWS_REGION
 })
 
-export const sendSignUpConfirmation = async (address, name, confirmLink, teamDisplayName?, teamName?) => {
+export const sendSignUpConfirmation = async (address, name, confirmLink, teamDisplayName?, teamHandler?, organizationDisplayName?, orgHandler?) => {
   const templateData = { name, confirmLink }
   if (teamDisplayName) {
     templateData['teamDisplayName'] = teamDisplayName
-    templateData['teamName'] = teamName
+    templateData['teamHandler'] = teamHandler
+    templateData['organizationDisplayName'] = organizationDisplayName
+    templateData['orgHandler'] = orgHandler
   }
   const email = new SendTemplatedEmailCommand({
     Template: teamDisplayName ? 'TeamConfirm' : 'Confirm',
@@ -29,11 +31,11 @@ export const sendSignUpConfirmation = async (address, name, confirmLink, teamDis
   return ses.send(email)
 }
 
-export const sendPasswordReset = async (address, name, resetLink, teamDisplayName?, teamName?) => {
+export const sendPasswordReset = async (address, name, resetLink, teamDisplayName?, teamHandler?) => {
   const templateData = { name, resetLink }
   if (teamDisplayName) {
     templateData['teamDisplayName'] = teamDisplayName
-    templateData['teamName'] = teamName
+    templateData['teamHandler'] = teamHandler
   }
   const email = new SendTemplatedEmailCommand({
     Template: teamDisplayName ? 'TeamReset' : 'Reset',
@@ -48,11 +50,11 @@ export const sendPasswordReset = async (address, name, resetLink, teamDisplayNam
   return ses.send(email)
 }
 
-export const sendPasswordUpdateNotification = async (address, name, teamDisplayName?, teamName?) => {
+export const sendPasswordUpdateNotification = async (address, name, teamDisplayName?, teamHandler?) => {
   const templateData = { name }
   if (teamDisplayName) {
     templateData['teamDisplayName'] = teamDisplayName
-    templateData['teamName'] = teamName
+    templateData['teamHandler'] = teamHandler
   }
   const email = new SendTemplatedEmailCommand({
     Template: teamDisplayName ? 'TeamUpdate' : 'Update',
@@ -67,7 +69,7 @@ export const sendPasswordUpdateNotification = async (address, name, teamDisplayN
   return ses.send(email)
 }
 
-export const sendTeamReminder = async (address, name, teams) => {
+export const sendTeamReminder = async (address, name, groups) => {
   const email = new SendTemplatedEmailCommand({
     Template: 'TeamReminder',
     Destination: {
@@ -75,7 +77,7 @@ export const sendTeamReminder = async (address, name, teams) => {
     },
     Source: EMAIL_FROM,
     ConfigurationSetName: 'fullcontextdevelopment',
-    TemplateData: JSON.stringify({ name, teams })
+    TemplateData: JSON.stringify({ name, groups })
   })
 
   return ses.send(email)

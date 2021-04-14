@@ -1,4 +1,7 @@
-import faunadb from 'faunadb'
+import { DEFAULT_GROUP_ID } from 'constants/generic'
+import { UNCONFIRMED } from 'constants/registrationStatus'
+import faunadb, { query as q } from 'faunadb'
+import { sendLog } from './logger'
 
 export const serverClient = new faunadb.Client({
   secret: process.env.FAUNA_SERVER_KEY,
@@ -9,4 +12,147 @@ export const sessionClient = (secret) => {
   return new faunadb.Client({
     secret,
   })
+}
+
+export const faunaSignUp = async ({
+  password,
+  userId,
+  confirmToken,
+  appEnvironment,
+  groupId,
+  orgId,
+  orgHandler,
+  orgDisplayName,
+  teamId,
+  teamHandler,
+  teamDisplayName,
+  identity
+}) => {
+  const isTeamUser = groupId !== DEFAULT_GROUP_ID
+  let user, org, team, result
+  if (isTeamUser) {
+    const orgParams = {
+      data: {
+        orgId,
+        orgHandler,
+        orgDisplayName,
+        admins: [userId],
+        members: [],
+        teams: [teamId],
+      }
+    }
+
+    const teamParams = {
+      data: {
+        teamId,
+        teamHandler,
+        teamDisplayName,
+        admins: [userId],
+        members: [],
+        organization: orgId,
+      }
+    }
+
+    try {
+      org = await serverClient.query(
+        q.Create(q.Collection('Organizations'), orgParams)
+      )
+    } catch (error) {
+      sendLog({
+        worker: 'FAUNA-DB',
+        action: 'TEAM SIGNUP',
+        message: 'Failed to create organization',
+        identity
+      })
+
+      throw error //the caller handles it
+    }
+  
+    try {
+      team = await serverClient.query(
+        q.Create(q.Collection('Teams'), teamParams)
+      )
+    } catch (error) {
+      sendLog({
+        worker: 'FAUNA-DB',
+        action: 'TEAM SIGNUP',
+        message: 'Failed to create team',
+        identity
+      })
+
+      await rollback(org.ref, 'organization', 'team creation', identity)
+  
+      throw error //the caller handles it
+    }
+  }
+
+  const userParams = {
+    credentials: { password },
+    data: {
+      status: UNCONFIRMED,
+      email: userId,
+      confirmToken,
+      confirmExpiryStart: Date.now(),
+      appEnvironment
+    },
+  }
+
+  try {
+    user = await serverClient.query(
+      q.Create(q.Collection('Users'), userParams)
+    )
+  } catch (error) {
+    sendLog({
+      worker: 'FAUNA-DB',
+      action: 'TEAM SIGNUP',
+      message: 'Failed to create user',
+      identity
+    })
+
+    await rollback(team.ref, 'team', 'user creation', identity)
+    await rollback(org.ref, 'organization', 'user creation', identity)
+
+    throw error
+  }
+
+  if (isTeamUser) {
+    result = [Promise.resolve(user), Promise.resolve(org), Promise.resolve(team)]
+  } else {
+    result = [Promise.resolve(user)]
+  }
+
+  return Promise.all(result)
+}
+
+const rollback = async (ref, failure, entity, identity, throwError?) => {
+  try {
+    return await serverClient.query(
+      q.Delete(ref)
+    )
+  } catch (error) {
+    sendLog({
+      worker: 'FAUNA-DB',
+      action: 'TEAM SIGNUP',
+      message: `Failed to roll back ${entity} after failed ${failure}`,
+      severity: 'FATAL',
+      identity,
+      error
+    })
+
+    if (throwError) {
+      throw error
+    }
+  }
+}
+
+export const faunaDeleteUserRecords = async (identity, failure, user, org, team) => {
+  await rollback(user.ref, failure, 'user', identity, true)
+
+  if (org) {
+    await rollback(org.ref, failure, 'organization', identity, true)
+  }
+  
+  if (team) {
+    await rollback(team.ref, failure, 'team', identity, true)
+  }
 }

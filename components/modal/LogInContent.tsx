@@ -276,14 +276,14 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
                   backgroundColor='white'
                   pr="4.5rem"
                   type='text'
-                  placeholder="Team name/id"
+                  placeholder="Team name/handler"
                   color='black'
                   required
                   ref={teamRef}
                   onBlur={setTeamValidity}
                 />
               </InputGroup>
-              <FormErrorMessage>Team name/id is missing</FormErrorMessage>
+              <FormErrorMessage>Team name/handler is missing</FormErrorMessage>
             </FormControl>
           ) : null}
           {Boolean(errorMessage) && (<Box mb='0.5rem' textAlign='center' pos='relative'>

@@ -7,7 +7,6 @@ import { isAllowed, resetLimit } from 'lib/rateLimiter'
 export default async (req, res) => {
   const confirmToken = req.query?.confirmToken
   const token = req.query?.token
-  const teamId = req.query?.tid
   const logger = getLogger({ worker: 'CONFIRM' })
 
   if (req.method !== 'GET') {

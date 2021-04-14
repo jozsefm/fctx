@@ -9,9 +9,10 @@ import { CONFIRMED, UNCONFIRMED } from '../../../constants/registrationStatus'
 import br from '../../../lib/badRequest'
 import { validEmail } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
-import { dbGetPersonalUser, dbGetTeamUser } from 'lib/db'
+import { dbGetUser } from 'lib/db'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
+import { DEFAULT_GROUP_ID, DEFAULT_GROUP_NAME } from 'constants/generic'
 
 const actionTypes = ['login', 'logout', 'details']
 const allowedMethods = ['POST', 'GET']
@@ -23,7 +24,7 @@ export default withSession(async (req, res) => {
   const identity = userId || req.cookies['fcd-session-id']
   // TODO check userType and identity are valid befor setting them
   const logger = getLogger({ worker: 'SESSION', userType, identity })
-  let email, password, teamName, dynaUser, user: any = {}
+  let email, password, teamName, teamHandler, orgName, orgHandler, dynaUser, user: any = {}
 
   if (!allowedMethods.includes(req.method)) {
     logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
@@ -70,6 +71,7 @@ export default withSession(async (req, res) => {
     email = data.email
     password = data.password
     teamName = data.teamName
+    orgName = data.orgName
     
     if (!email) {
       logger.send({ message: `Bad request - missing address: ${!email}`, severity: 'WARNING' })
@@ -128,14 +130,17 @@ export default withSession(async (req, res) => {
       return res.status(400).json({ message: br('039', 'Malformed teamName'), ...loginLimits })
     }
 
-    const isInTeam = Boolean(teamName)
+    if (typeof orgName !== 'undefined' && (typeof orgName !== 'string' || orgName.length > 100 || orgName !== normalize(orgName))) {
+      logger.send({ message: `Invalid orgName was used, hopefully a typo`, severity: 'WARNING' })
+      return res.status(400).json({ message: br('039', 'Malformed orgName'), ...loginLimits })
+    }
+
+    const groupId = orgName + '/' + teamName
+
+    const isInTeam = groupId !== DEFAULT_GROUP_ID
 
     try {
-      if (isInTeam) {
-        dynaUser = await dbGetTeamUser(email, teamName)
-      } else {
-        dynaUser = await dbGetPersonalUser(email)
-      }
+      dynaUser = await dbGetUser(email, groupId)
       if (!dynaUser.Item) {
         logger.send({ message: `Tried to use an unregistered email address: ${email}, teamName: ${teamName}` })
         return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })

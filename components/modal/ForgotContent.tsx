@@ -148,7 +148,7 @@ const ForgotModalContent = ({onNavigation}) => {
           <Text fontSize='.81rem' textAlign='center' mb='10px'>{
             forgotten === 'password'
               ? 'If you forgot or lost your password you can request a new one here.'
-              : 'If you forgot the name/id of your team(s) request a reminder here.'
+              : 'If you forgot the name/handler of your team(s) request a reminder here.'
           }</Text>
           <FormControl id="email" isRequired isInvalid={!isEmailValid}>
             <InputGroup mb='10px'>
@@ -204,14 +204,14 @@ const ForgotModalContent = ({onNavigation}) => {
                       backgroundColor='white'
                       pr="4.5rem"
                       type='text'
-                      placeholder="Team name/id"
+                      placeholder="Team name/handler"
                       color='black'
                       required
                       ref={teamRef}
                       onBlur={setTeamValidity}
                     />
                   </InputGroup>
-                  <FormErrorMessage>Team name/id is missing</FormErrorMessage>
+                  <FormErrorMessage>Team name/handler is missing</FormErrorMessage>
                 </FormControl>
               ) : null}
             </>
