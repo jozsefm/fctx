@@ -1,5 +1,5 @@
 import { query as q } from 'faunadb'
-import { serverClient } from '../../../lib/faunaClient'
+import { serverClient } from '../../../lib/faunaDb'
 import { getLogger } from '../../../lib/logger'
 import { CONFIRMED, TIME_LIMIT } from '../../../constants/registrationStatus'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'

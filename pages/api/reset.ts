@@ -1,12 +1,12 @@
 import { query as q } from 'faunadb'
-import { serverClient } from '../../lib/faunaClient'
-import { getLogger } from '../../lib/logger'
-import { CONFIRMED, TIME_LIMIT } from '../../constants/registrationStatus'
+import { serverClient } from 'lib/faunaDb'
+import { getLogger } from 'lib/logger'
+import { CONFIRMED, TIME_LIMIT } from 'constants/registrationStatus'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import isAuthorized from 'lib/devAuthorizer'
-import br from '../../lib/badRequest'
+import br from 'lib/badRequest'
 import { validPassword } from 'lib/passwordValidator'
-import { dbQueryUserByAccountId } from 'lib/db'
+import { dbQueryUserByAccountId } from 'lib/dynamoDb'
 import { sendPasswordUpdateNotification } from 'lib/sendEmail'
 
 export default async (req, res) => {

@@ -4,14 +4,14 @@ import { isEmailBurner } from 'burner-email-providers'
 import withSession from "../../../lib/session"
 import isAuthorized from '../../../lib/devAuthorizer'
 import { getLogger } from '../../../lib/logger'
-import { serverClient, sessionClient } from '../../../lib/faunaClient'
+import { serverClient, sessionClient } from '../../../lib/faunaDb'
 import { CONFIRMED, UNCONFIRMED } from '../../../constants/registrationStatus'
 import br from '../../../lib/badRequest'
 import { validEmail } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
-import { dbGetTeam } from 'lib/db'
+import { dbGetTeam } from 'lib/dynamoDb'
 
 const actionTypes = ['team']
 const allowedMethods = ['GET', 'POST']
