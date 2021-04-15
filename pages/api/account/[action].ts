@@ -546,6 +546,11 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.end()
     }
 
+    logger.config({
+      email: email,
+      accountType: USER_TYPES.TEAM
+    })
+
     //-------------- RATE LIMITING START -----------------
 
     const { allow } = await isAllowed(email, 'team', logger)
@@ -557,20 +562,17 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     //-------------- RATE LIMITING END -------------------
 
     let team, userName
-    logger.config({
-      accountType: USER_TYPES.TEAM
-    })
 
     try {
       const [ dbTeam, dbUserName ] = await dbGetTeamByEmail(email)
       team = dbTeam
       userName = dbUserName
       if (!team.Item) {
-        logger.send({ message: `Tried to use an unregistered or non team member email address: ${email}` })
+        logger.send({ message: `Tried to use an unregistered or non team member email address` })
         return res.end()
       }
     } catch (error) {
-      logger.send({ message: `DynamoDB error while getting the teams for: ${email}`, error })
+      logger.send({ message: `DynamoDB error while getting the teams`, error })
       return res.status(500).send('040 -- Database error at team reminder.')
     }
 
@@ -582,14 +584,14 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
       try {
         await sendTeamReminder(email, userName, teamList)
-        logger.send({ message: `Team reminder email successfully sent to: ${email}, name: ${userName}` })
+        logger.send({ message: `Team reminder email successfully sent` })
       } catch (error) {
-        logger.send({ message: `Error while resending team reminder email to: ${email}, name: ${userName}`, error })
+        logger.send({ message: `Error while resending team reminder email`, error })
       } finally {
         return res.end()
       }
     } catch (error) {
-      logger.send({ message: `Invalid data from DynamoDB while getting the teams for: ${email}`, error })
+      logger.send({ message: `Invalid data from DynamoDB while getting the teams`, error })
       return res.status(500).send('040 -- Database error at team reminder.')
     }
   }

@@ -144,7 +144,7 @@ export const dbDeleteRole = async (orgId) => {
 export const dbGetTeamByEmail = async (email) => {
   const dynaUser = await dbGetUser(email)
   if (!dynaUser?.Item) {
-    return Promise.resolve({ Item: null })
+    return Promise.resolve([{ Item: null }])
   }
 
   return Promise.all([dbGetTeam(dynaUser.Item.teamId.S), Promise.resolve(dynaUser.Item.name.S)])
