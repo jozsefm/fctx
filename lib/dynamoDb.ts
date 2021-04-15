@@ -74,7 +74,7 @@ export const dbQueryUserByAccountId = async (accountId) => {
   const command = new QueryCommand({
     TableName: 'users',
     IndexName: 'accountId-index',
-    KeyConditionExpression : 'accountId = :id', 
+    KeyConditionExpression: 'accountId = :id',
     ExpressionAttributeValues : {
       ':id': { S: accountId }
     }
@@ -140,14 +140,20 @@ export const dbDeleteRole = async (orgId) => {
   return db.send(command)
 }
 
-// TODO: create email only index and list the teams 
-export const dbGetTeamByEmail = async (email) => {
-  const dynaUser = await dbGetUser(email)
-  if (!dynaUser?.Item) {
-    return Promise.resolve([{ Item: null }])
-  }
 
-  return Promise.all([dbGetTeam(dynaUser.Item.teamId.S), Promise.resolve(dynaUser.Item.name.S)])
+export const dbGetTeamUserByEmail = async (email) => {
+  const command = new QueryCommand({
+    TableName: 'users',
+    IndexName: 'email-index',
+    KeyConditionExpression: 'email = :address',
+    FilterExpression: 'NOT (groupId = :default)',
+    ExpressionAttributeValues : {
+      ':address': { S: email },
+      ':default': { S: DEFAULT_GROUP_ID }
+    }
+  })
+
+  return db.send(command)
 }
 
 export const dbGetTeam = async (teamId) => {

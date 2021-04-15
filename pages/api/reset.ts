@@ -149,7 +149,7 @@ export default async (req, res) => {
       // like 2 times a day.
       await resetLimit(resetToken, 'reset', logger)
       await resetLimit(resetToken, 'login', logger)
-      logger.send({message: `Password reset for user: ${user?.data?.email} by resetToken: ${resetToken}`})
+      logger.send({message: `Password reset by resetToken: ${resetToken}`, email: dynaUser.email.S})
       return res.status(200).end()
     } catch (error) {
       logger.send({message: `FaunaDB error while updating password reset status by resetToken: ${resetToken}` , error})

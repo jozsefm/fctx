@@ -4,13 +4,13 @@ import { v4 as uuidv4 } from 'uuid'
 import { isEmailBurner } from 'burner-email-providers'
 import isAuthorized from '../../../lib/devAuthorizer'
 import { getLogger } from '../../../lib/logger'
-import { faunaSignUp, faunaDeleteUserRecords, serverClient, faunaCheckIfOrgIsUnique } from '../../../lib/faunaDb'
+import { faunaSignUp, faunaDeleteUserRecords, serverClient, faunaCheckIfOrgIsUnique, faunaGetOrgsbyOrgIds, faunaGetTeamsbyTeamIds } from '../../../lib/faunaDb'
 import { CONFIRMED, UNCONFIRMED } from '../../../constants/registrationStatus'
 import { sendSignUpConfirmation, sendPasswordReset, sendTeamReminder } from '../../../lib/sendEmail'
 import br from '../../../lib/badRequest'
 import { validEmail } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
-import { dbGetUser, dbSignup, dbDeleteUser, dbDeleteTeam, dbGetTeamByEmail } from 'lib/dynamoDb'
+import { dbGetUser, dbSignup, dbDeleteUser, dbDeleteTeam, dbGetTeamUserByEmail } from 'lib/dynamoDb'
 import { MAX_REQUESTS, requestLevelLimitMap } from 'constants/rateLimiting'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
@@ -561,14 +561,12 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
     //-------------- RATE LIMITING END -------------------
 
-    let team, userName
+    let collection, teams, orgs, userName
 
     try {
-      const [ dbTeam, dbUserName ] = await dbGetTeamByEmail(email)
-      team = dbTeam
-      userName = dbUserName
-      if (!team.Item) {
-        logger.send({ message: `Tried to use an unregistered or non team member email address` })
+      collection = await dbGetTeamUserByEmail(email)
+      if (!collection.Count) {
+        logger.send({ message: `Tried to use an unregistered or email address` })
         return res.end()
       }
     } catch (error) {
@@ -576,23 +574,62 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.status(500).send('040 -- Database error at team reminder.')
     }
 
-    try {
-      const teamList = [{
-        name: team.Item.teamDisplayName.S,
-        id: team.Item.teamHandler.S
-      }]
+    const groups = collection.Items.reduce((acc, user) => {
+      acc.orgIds.push(user.orgId.S)
+      acc.teamIds.push(user.teamId.S)
+      return acc
+    }, { orgIds: [], teamIds: [] })
 
-      try {
-        await sendTeamReminder(email, userName, teamList)
-        logger.send({ message: `Team reminder email successfully sent` })
-      } catch (error) {
-        logger.send({ message: `Error while resending team reminder email`, error })
-      } finally {
-        return res.end()
+    try {
+      orgs = await faunaGetOrgsbyOrgIds(groups.orgIds)
+      orgs = orgs.reduce((acc, org) => {
+        const { orgId, orgDisplayName, orgHandler } = org.data
+        acc[orgId] = { orgDisplayName, orgHandler }
+        return acc
+      }, {})
+    } catch (error) {
+      if (error && error.name === 'NotFound') {
+        logger.send({ message: `Organization(s) not found in FaunaDB that exists in DynamoDB`, error })
+      } else {
+        logger.send({ message: `FaunaDB error while getting the organizations`, error })
       }
+      return res.status(500).send('040 -- Database error at team reminder.')
+    }
+
+    try {
+      teams = await faunaGetTeamsbyTeamIds(groups.teamIds)
+      teams = teams.map(team => team.data)
+    } catch (error) {
+      if (error && error.name === 'NotFound') {
+        logger.send({ message: `Team(s) not found in FaunaDB that exists in DynamoDB`, error })
+      } else {
+        logger.send({ message: `FaunaDB error while getting the teams`, error })
+      }
+      return res.status(500).send('040 -- Database error at team reminder.')
+    }
+
+    let groupList
+    try {
+      groupList = teams.map(team => {
+        return {
+          org: orgs[team.organization].orgDisplayName,
+          orgHandler: orgs[team.organization].orgHandler,
+          team: team.teamDisplayName,
+          teamHandler: team.teamHandler
+        }
+      })
     } catch (error) {
       logger.send({ message: `Invalid data from DynamoDB while getting the teams`, error })
       return res.status(500).send('040 -- Database error at team reminder.')
+    }
+
+    try {
+      await sendTeamReminder(email, collection.Items[0].name.S, groupList)
+      logger.send({ message: `Team reminder email successfully sent` })
+    } catch (error) {
+      logger.send({ message: `Error while resending team reminder email`, error })
+    } finally {
+      return res.end()
     }
   }
 
