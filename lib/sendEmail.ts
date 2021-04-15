@@ -10,16 +10,27 @@ const ses = new SESClient({
   region: process.env.OWN_AWS_REGION
 })
 
-export const sendSignUpConfirmation = async (address, name, confirmLink, teamDisplayName?, teamHandler?, organizationDisplayName?, orgHandler?) => {
+type SignupConfirmParams = {
+  email
+  name
+  confirmLink
+  teamDisplayName?: string
+  teamHandler?: string
+  orgDisplayName?: string
+  orgHandler?: string
+}
+export const sendSignUpConfirmation = async ({ email: address, name, confirmLink, teamDisplayName, teamHandler, orgDisplayName, orgHandler } : SignupConfirmParams) => {
   const templateData = { name, confirmLink }
-  if (teamDisplayName) {
+  if (teamDisplayName && orgDisplayName) {
     templateData['teamDisplayName'] = teamDisplayName
+    templateData['organizationDisplayName'] = orgDisplayName
+  }
+  if (teamHandler && orgHandler) {
     templateData['teamHandler'] = teamHandler
-    templateData['organizationDisplayName'] = organizationDisplayName
     templateData['orgHandler'] = orgHandler
   }
   const email = new SendTemplatedEmailCommand({
-    Template: teamDisplayName ? 'TeamConfirm' : 'Confirm',
+    Template: teamHandler ? teamDisplayName ? 'TeamConfirm' : 'TeamConfirmResend' :  'Confirm',
     Destination: {
       ToAddresses: [address]
     },

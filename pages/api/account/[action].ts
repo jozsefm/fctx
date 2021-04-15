@@ -249,7 +249,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
     
     try {
-      await sendSignUpConfirmation(email, name, confirmLink, teamDisplayName, teamHandler, orgDisplayName, orgHandler)
+      await sendSignUpConfirmation({email, name, confirmLink, teamDisplayName, teamHandler, orgDisplayName, orgHandler})
       logger.send({ message: `Confirm email successfully sent` })
       return res.status(200).send('SUCCESS')
     } catch (error) {
@@ -396,7 +396,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
         )
       )
       try {
-        await sendSignUpConfirmation(email, name, confirmLink, dynaUser.Item.teamDisplayName?.S, teamHandler)
+        await sendSignUpConfirmation({ email, name, confirmLink, teamHandler, orgHandler })
         logger.send({ message: `Confirm email successfully resent` })
       } catch (error) {
         logger.send({ message: `Error while resending signup confirmation email`, error })
@@ -470,18 +470,8 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
 
     groupId = orgHandler + '/' + teamHandler
-    const isInGroup = groupId !== DEFAULT_GROUP_ID
 
     try {
-      if (isInGroup) {
-        logger.config({
-          accountType: USER_TYPES.TEAM
-        })
-      } else {
-        logger.config({
-          accountType: USER_TYPES.PERSONAL
-        })
-      }
       dynaUser = await dbGetUser(email, groupId)
       if (!dynaUser.Item) {
         logger.send({ message: `Tried to use an unregistered email address`, groupId })

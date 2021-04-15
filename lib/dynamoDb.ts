@@ -99,7 +99,7 @@ export const dbDeleteUser = async (email, groupId = DEFAULT_GROUP_ID) => {
   return db.send(new DeleteItemCommand(params))
 }
 
-export const dbDeleteTeam = async(teamId) => {
+export const dbDeleteTeam = async (teamId) => {
   const command = new DeleteItemCommand({
     TableName: 'teams',
     Key: {
@@ -114,7 +114,7 @@ export const dbDeleteTeam = async(teamId) => {
 }
 
 // this delete doesn't clean up after the organization in the related users and teams
-export const dbDeleteOrganization = async(orgId) => {
+export const dbDeleteOrganization = async (orgId) => {
   const command = new DeleteItemCommand({
     TableName: 'organizations',
     Key: {
@@ -127,7 +127,7 @@ export const dbDeleteOrganization = async(orgId) => {
   return db.send(command)
 }
 
-export const dbDeleteRole = async(orgId) => {
+export const dbDeleteRole = async (orgId) => {
   const command = new DeleteItemCommand({
     TableName: 'organizations',
     Key: {

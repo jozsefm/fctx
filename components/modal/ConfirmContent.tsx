@@ -26,7 +26,7 @@ import {
   Tooltip
 } from '@chakra-ui/react'
 import Image from 'next/image'
-import { BsAt, BsShieldLock } from 'react-icons/bs'
+import { BsAt, BsShieldLock, BsBuilding } from 'react-icons/bs'
 import { CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
 import { ModalViews } from '../../constants/singInModal'
 import { useEmailValidation } from '../../hooks/useEmailValidation'
@@ -65,11 +65,13 @@ const BottomButtonsActiveStyles = {
 const ConfirmModalContent = ({onNavigation}) => {
   const emailRef: Ref<HTMLInputElement> = useRef()
   const teamRef: Ref<HTMLInputElement> = useRef()
+  const orgRef: Ref<HTMLInputElement> = useRef()
   const [ isTooltipOpen, setIsTooltipOpen ] = useState(false)
   const [ isMember, setIsMember ] = useState(false)
-  const [showPw, setShowPw] = useState(false)
+  const [ showPw, setShowPw ] = useState(false)
   const [ isTeamValid, setIsTeamValid ] = useState(true)
-  const [isEmailValid, isEmailValidated, setEmailValidity] = useEmailValidation(emailRef)
+  const [ isOrgValid, setIsOrgValid ] = useState(true)
+  const [ isEmailValid, isEmailValidated, setEmailValidity ] = useEmailValidation(emailRef)
 
   const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
 
@@ -80,13 +82,16 @@ const ConfirmModalContent = ({onNavigation}) => {
   const onSendConfirmationRequest = useCallback(() => {
     const email = emailRef.current.value
     const team = teamRef.current?.value
+    const org = orgRef.current?.value
+
     setEmailValidity()
-    if (email && isEmailValid && !isMember || (team && isTeamValid)) {
-      onNavigation(ModalViews.CAPTCHA_VIEW, email, team, 'CONFIRM_RESEND')
-    } else if (isMember && !(team && isTeamValid)) {
-      setIsTeamValid(false)
+    if (email && isEmailValid && !isMember || (org && isOrgValid && team && isTeamValid)) {
+      onNavigation(ModalViews.CAPTCHA_VIEW, email, team, org, 'CONFIRM_RESEND')
+    } else if (isMember) {
+      !(team && isTeamValid) && setIsTeamValid(false)
+      !(org && isOrgValid) && setIsOrgValid(false)
     }
-  }, [emailRef, isEmailValid, setEmailValidity, onNavigation, isMember, teamRef, isTeamValid])
+  }, [emailRef, orgRef, isEmailValid, setEmailValidity, onNavigation, isMember, teamRef, isTeamValid, isOrgValid])
   
   const onCheckboxChange = useCallback((event) => {
     setIsMember(event.target.checked)
@@ -109,6 +114,11 @@ const ConfirmModalContent = ({onNavigation}) => {
     const team = teamRef.current?.value
     setIsTeamValid(Boolean(team && team.length))
   }, [teamRef])
+
+  const setOrgValidity = useCallback(() => {
+    const organization = orgRef.current?.value
+    setIsOrgValid(Boolean(organization && organization.length))
+  }, [orgRef])
   
   return (
     <>
@@ -171,25 +181,46 @@ const ConfirmModalContent = ({onNavigation}) => {
             </Tooltip>
           </Box>
           {isMember ? (
-            <FormControl id="team" isRequired isInvalid={!isTeamValid} mb='12px'>
-              <InputGroup mt='10px'>
-                <InputLeftElement
-                  pointerEvents="none"
-                  children={<Icon as={VscOrganization} w='1.2rem' h='1.2rem' color='gray.400' />}
-                />
-                <Input
-                  backgroundColor='white'
-                  pr="4.5rem"
-                  type='text'
-                  placeholder="Team name/handler"
-                  color='black'
-                  required
-                  ref={teamRef}
-                  onBlur={setTeamValidity}
-                />
-              </InputGroup>
-              <FormErrorMessage>Team name/handler is missing</FormErrorMessage>
-            </FormControl>
+            <>
+              <FormControl id="org" isRequired isInvalid={!isOrgValid} mb='12px'>
+                <InputGroup  mt='10px'>
+                  <InputLeftElement
+                    pointerEvents="none"
+                    children={<Icon as={BsBuilding} w='1.2rem' h='1.2rem' color='gray.400' />}
+                  />
+                  <Input
+                    backgroundColor='white'
+                    pr="4.5rem"
+                    type='text'
+                    placeholder="Organization name/handler"
+                    color='black'
+                    required
+                    ref={orgRef}
+                    onBlur={setOrgValidity}
+                  />
+                </InputGroup>
+                <FormErrorMessage>Organization name/handler is missing</FormErrorMessage>
+              </FormControl>
+              <FormControl id="team" isRequired isInvalid={!isTeamValid}>
+                <InputGroup mt='5px' mb='15px'>
+                  <InputLeftElement
+                    pointerEvents="none"
+                    children={<Icon as={VscOrganization} w='1.2rem' h='1.2rem' color='gray.400' />}
+                  />
+                  <Input
+                    backgroundColor='white'
+                    pr="4.5rem"
+                    type='text'
+                    placeholder="Team name/handler"
+                    color='black'
+                    required
+                    ref={teamRef}
+                    onBlur={setTeamValidity}
+                  />
+                </InputGroup>
+                <FormErrorMessage>Team name/handler is missing</FormErrorMessage>
+              </FormControl>
+            </>
           ) : null}
           <Button
             size='sm'
