@@ -100,6 +100,8 @@ export const faunaSignUp = async ({
   if (isTeamUser) {
     userParams.data.isOrgAdmin = true
     userParams.data.isTeamAdmin = true
+    userParams.data.orgId = orgId
+    userParams.data.teamIds = [teamId]
   }
 
   try {
@@ -177,13 +179,17 @@ export const faunaCheckIfOrgIsUnique = async (orgHandler) => {
 
 export const faunaGetOrgsbyOrgIds = async (orgIds) => {
   return Promise.all(orgIds.map(async (id) => {
-    return await serverClient.query(q.Get(q.Match(q.Index('organization_by_orgId'), id)))
+    return await faunaGetOrgbyOrgId(id)
   }))
   // return await serverClient.query(q.Map(q.Paginate(q.Union(orgIds.map(id => q.Match(q.Index('organization_by_orgId'), id)))), q.Lambda('ref', q.Get(q.Var('ref')))))
 }
 
 export const faunaGetTeamsbyTeamIds = async (teamIds) => {
   return Promise.all(teamIds.map(async (id) => {
-    return await serverClient.query(q.Get(q.Match(q.Index('team_by_teamId'), id)))
+    return await faunaGetTeambyTeamId(id)
   }))
 }
+
+export const faunaGetTeambyTeamId = async teamId => serverClient.query(q.Get(q.Match(q.Index('team_by_teamId'), teamId)))
+
+export const faunaGetOrgbyOrgId = async orgId => serverClient.query(q.Get(q.Match(q.Index('organization_by_orgId'), orgId)))

@@ -10,19 +10,14 @@ function mapServerMessage (serverMessage) {
   return clientMessage || INVALID
 }
 
-function mapMembers (teamMembers: SessionResponse['members']) {
-  return teamMembers.map(member => member)
-}
-
 type SessionResponse = {
   status?: number;
   message?: string;
-  name?: string;
-  // members?: Array<{name: string, email: string, status: string, lastModified: string}>;
-  members?: Array<string>;
+  teams?: any
+  orgName?: string
 }
 
-export function mapManageResponse({ status, message, name, members }: SessionResponse) {
+export function mapManageResponse({ status, message, teams, orgName }: SessionResponse) {
   if (status !== 200) {
     const errorCode = message.split(' -- ')[0]
     const errorMessage = errorMap[errorCode]
@@ -36,8 +31,8 @@ export function mapManageResponse({ status, message, name, members }: SessionRes
     }
   } else {
     return {
-      name,
-      members: mapMembers(members)
+      teams,
+      orgName
     }
   }
 }

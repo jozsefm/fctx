@@ -199,10 +199,8 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     let userId, teamId, orgId
 
     try {
-      const [uId, tId, oId] = await dbSignup(email, name, groupId)
-      orgId = oId
+      const [uId] = await dbSignup(email, name, groupId)
       userId = uId
-      teamId = tId
       logger.send({ message: `Success creating the DynamoDB record of a new account` })
     } catch (error) {
       logger.send({ message: `DynamoDB error while creating a new account`, error })
@@ -219,10 +217,10 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
         password,
         userId,
         groupId,
-        orgId,
+        orgId: `oid:${uuidv4()}`,
         orgHandler,
         orgDisplayName,
-        teamId,
+        teamId: `tid:${uuidv4()}`,
         teamHandler,
         teamDisplayName,
         identity

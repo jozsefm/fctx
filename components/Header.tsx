@@ -68,7 +68,7 @@ const getSuccessMessage = action => {
   }
 }
 
-const menuItem = (props) => {
+const SimpleMenuItem = (props) => {
   const { children, isLast, to = '/', icon, noNav, ...rest } = props
   return (
       <Text
@@ -81,19 +81,25 @@ const menuItem = (props) => {
   )
 }
 
-const HeaderMenuItem = styled(menuItem)`
-  a:focus {
-    outline: none;
+const HeaderMenuItem = styled(SimpleMenuItem)`
+${({ skipStyle }) => {
+  if (!skipStyle) {
+    return `
+      a:focus {
+        outline: none;
+      }
+      a:after {
+        display:block;
+        content: '';
+        border-bottom: solid 3px #64acff;  
+        transform: scaleX(0);  
+        transition: transform 250ms ease-in-out;
+        // transform-origin:  0% 50%;
+      }
+      a:hover:after, a:focus:after { transform: scaleX(1); }
+    `
   }
-  a:after {
-    display:block;
-    content: '';
-    border-bottom: solid 3px #64acff;  
-    transform: scaleX(0);  
-    transition: transform 250ms ease-in-out;
-    // transform-origin:  0% 50%;
-  }
-  a:hover:after, a:focus:after { transform: scaleX(1); }
+}}
 `
 
 const FilteringFlex = ({ fontStyles, ...restProps }) => <Flex {...restProps} />
@@ -172,7 +178,7 @@ const MenuWithSession = ({onLogout, user}) => (
     <HeaderMenuItem to='/contributors'>Contributors </HeaderMenuItem>
     <HeaderMenuItem to='/blog'>Blog </HeaderMenuItem>
     <HeaderMenuItem to='/blog'>Forum </HeaderMenuItem>
-    <HeaderMenuItem noNav>
+    <HeaderMenuItem noNav skipStyle>
       <Menu placement='bottom-start'>
         <MenuButton
           as={Button}
@@ -186,9 +192,9 @@ const MenuWithSession = ({onLogout, user}) => (
         </MenuButton>
         <MenuList color='black'>
           <MenuGroup title="Profile">
-            <MenuItem><Icon as={IoPersonOutline} w='1.2rem' h='1.2rem' mr='5px' /> My Account</MenuItem>
+            <MenuItem><Icon as={IoPersonOutline} w='1.2rem' h='1.2rem' mr='5px' /><SimpleMenuItem to='/account'> My Account</SimpleMenuItem></MenuItem>
             {user.isTeamAdmin ? (
-              <MenuItem><Icon as={VscOrganization} w='1.2rem' h='1.2rem' mr='5px' /> Team Management</MenuItem>
+              <MenuItem><Icon as={VscOrganization} w='1.2rem' h='1.2rem' mr='5px' /><SimpleMenuItem to='/manage-team'> Team Management</SimpleMenuItem></MenuItem>
             ) : null}
             <MenuItem onClick={onLogout}><Icon as={IoLogOutOutline} w='1.2rem' h='1.2rem' mr='5px' /> Sign Out</MenuItem>
           </MenuGroup>

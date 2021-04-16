@@ -31,27 +31,10 @@ export const dbSignup = async (email, name, groupId) => {
     }
   }
 
-  if (isTeamUser) {
-    teamId = `tid:${uuidv4()}`
-    orgId = `oid:${uuidv4()}`
-    userParams.Item['orgId'] = { S: orgId }
-    userParams.Item['teamId'] = { S: teamId }
-  }
-
   // no need to handle errors here, the caller will do that
   await db.send(new PutItemCommand(userParams))
-
-  const promises = [Promise.resolve(accountId)]
   
-  if (teamId) {
-    promises.push(Promise.resolve(teamId))
-  }
-
-  if (orgId) {
-    promises.push(Promise.resolve(orgId))
-  }
-  
-  return Promise.all(promises)
+  return Promise.resolve(accountId)
 }
 
 export const dbGetUser = async (email, groupId = DEFAULT_GROUP_ID) => {
@@ -150,19 +133,6 @@ export const dbGetTeamUserByEmail = async (email) => {
     ExpressionAttributeValues : {
       ':address': { S: email },
       ':default': { S: DEFAULT_GROUP_ID }
-    }
-  })
-
-  return db.send(command)
-}
-
-export const dbGetTeam = async (teamId) => {
-  const command = new GetItemCommand({
-    TableName: 'teams',
-    Key: {
-      teamId: {
-        S: teamId
-      }
     }
   })
 

@@ -205,30 +205,30 @@ export default withSession(async (req, res) => {
       logger.send({ message: `No secret returned from FaunaDB while logging in the user` })
       return res.status(400).json({ message: `024 -- I don't understand yet`, ...loginLimits })
     } else {
-      const isTeam = Boolean(dynaUser.Item.orgId)
+      const isTeam = Boolean(user.data.orgId)
       // https://docs.fauna.com/fauna/current/api/fql/functions/login?lang=javascript
       // needed to later authorize and look up the logged in user from the DB
       const sessionUser: {
         secret: string;
         ref: string;
+        accountId: string;
         type: 'personal' | 'team'
         orgId?: string;
         isOrgAdmin?: boolean;
         isTeamAdmin?: boolean;
-        teamId?: string;
-        accountId?: string;
+        teamId?: string[];
       } = {
         secret: loginRes.secret,
         ref: loginRes.instance,
-        type: isTeam ? 'team' : 'personal'
+        type: isTeam ? 'team' : 'personal',
+        accountId: dynaUser.Item.accountId.S
       }
-      if (isTeam) {
-        sessionUser.isOrgAdmin = user.data.isOrgAdmin
-        sessionUser.isTeamAdmin = user.data.isTeamAdmin
-        sessionUser.accountId = dynaUser.Item.accountId.S
-        sessionUser.orgId = dynaUser.Item.orgId.S
-        sessionUser.teamId = dynaUser.Item.teamId.S
+      
+      if (user.data.isOrgAdmin) {
+        sessionUser.isOrgAdmin = true
+        sessionUser.orgId = user.data.orgId
       }
+
       req.session.set("user", sessionUser)
       await req.session.save()
       await resetLimit(email, 'login', logger)

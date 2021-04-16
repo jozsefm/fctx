@@ -45,4 +45,7 @@ export const errorMap = {
   '039': CLIENT_ERROR,
   '040': CLIENT_ERROR,
   '041': 'This organization handler is already taken. Please choose another one.',
+  '042': CLIENT_ERROR,
+  '043': CLIENT_ERROR,
+  '044': CLIENT_ERROR,
 }
