@@ -243,14 +243,19 @@ export default withSession(async (req, res) => {
     }
   } else if (action === 'logout') {
     user = req.session?.get('user')
-    if (!user?.secret) {
-      logger.send({ message: `Attempt to log out while already logged out from user: ${user?.ref['@ref']?.id}`, severity: 'WARNING' })
-      return res.status(200).end()
+
+    let id
+    if (user) {
+      id = user.ref['@ref']?.id
+      if (!id || !user.secret) {
+        logger.send({ message: `Attempt to log out a user without valid data`, severity: 'WARNING' })
+        return res.status(200).end()
+      }
     }
 
     //-------------- RATE LIMITING START -----------------
 
-    const { allow } = await isAllowed(email, 'logout', logger)
+    const { allow } = await isAllowed(id, 'logout', logger)
 
     if (!allow) {
       return res.status(400).send('027 -- Ratelimit exceeded')
@@ -263,10 +268,10 @@ export default withSession(async (req, res) => {
       await sessionClient(user.secret).query(q.Logout(false))
       req.session.destroy()
       await resetLimit(email, 'logout', logger)
-      logger.send({ message: `Logged out user with id: ${user?.ref['@ref']?.id}` })
+      logger.send({ message: `Logged out user`, userId: id })
       return res.status(200).send('LOGGEDOUT')
     } catch (error) {
-      logger.send({ message: `DB error while trying to log out the user for: ${email}`, error })
+      logger.send({ message: `FaunaDB error while trying to log out a user`, userId: id, error })
       return res.status(500).send(`022 -- Database error while logging out`)
     }
   }

@@ -1,5 +1,5 @@
 import { SESClient, SendTemplatedEmailCommand } from '@aws-sdk/client-ses'
-import { EMAIL_FROM } from '../constants/generic'
+import { DEFAULT_GROUP_ID, DEFAULT_GROUP_NAME, EMAIL_FROM } from '../constants/generic'
 import { sendLog } from './logger'
 
 const ses = new SESClient({
@@ -10,6 +10,8 @@ const ses = new SESClient({
   region: process.env.OWN_AWS_REGION
 })
 
+const teamTemplates = ['TeamConfirm', 'TeamConfirmResend']
+
 type SignupConfirmParams = {
   email
   name
@@ -18,19 +20,21 @@ type SignupConfirmParams = {
   teamHandler?: string
   orgDisplayName?: string
   orgHandler?: string
+  Template: 'TeamConfirm' | 'TeamConfirmResend' | 'Confirm' | 'ConfirmResend'
 }
-export const sendSignUpConfirmation = async ({ email: address, name, confirmLink, teamDisplayName, teamHandler, orgDisplayName, orgHandler } : SignupConfirmParams) => {
+export const sendSignUpConfirmation = async ({ email: address, name, confirmLink, teamDisplayName, teamHandler, orgDisplayName, orgHandler, Template } : SignupConfirmParams) => {
   const templateData = { name, confirmLink }
-  if (teamDisplayName && orgDisplayName) {
-    templateData['teamDisplayName'] = teamDisplayName
-    templateData['organizationDisplayName'] = orgDisplayName
-  }
-  if (teamHandler && orgHandler) {
+  const isTeamAccount = teamHandler !== DEFAULT_GROUP_NAME
+  if (teamTemplates.includes(Template)) {
     templateData['teamHandler'] = teamHandler
     templateData['orgHandler'] = orgHandler
   }
+  if (Template === 'TeamConfirm') {
+    templateData['teamDisplayName'] = teamDisplayName
+    templateData['organizationDisplayName'] = orgDisplayName
+  }
   const email = new SendTemplatedEmailCommand({
-    Template: teamHandler ? teamDisplayName ? 'TeamConfirm' : 'TeamConfirmResend' :  'Confirm',
+    Template,
     Destination: {
       ToAddresses: [address]
     },
@@ -49,7 +53,7 @@ export const sendPasswordReset = async (address, name, resetLink, orgHandler?, t
     templateData['orgHandler'] = orgHandler
   }
   const email = new SendTemplatedEmailCommand({
-    Template: teamHandler ? 'TeamReset' : 'Reset',
+    Template: teamHandler !== DEFAULT_GROUP_NAME ? 'TeamReset' : 'Reset',
     Destination: {
       ToAddresses: [address]
     },

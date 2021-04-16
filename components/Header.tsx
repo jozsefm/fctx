@@ -234,6 +234,7 @@ const Header = (props) => {
   useEffect(() => {
     if (modalContent !== 'CAPTCHA_VIEW') {
       setTeam('')
+      setOrg('')
       setAction('')
       setEmail('')
     }

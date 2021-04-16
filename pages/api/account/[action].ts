@@ -164,8 +164,9 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     orgHandler = (orgDisplayName && normalize(orgDisplayName)) || DEFAULT_GROUP_NAME
     teamHandler = (teamDisplayName && normalize(teamDisplayName)) || DEFAULT_GROUP_NAME
     groupId = orgHandler + '/' + teamHandler
+    const isTeamAccount = orgHandler !== DEFAULT_GROUP_NAME
 
-    if (orgHandler !== DEFAULT_GROUP_NAME) {
+    if (isTeamAccount) {
       logger.config({
         accountType: USER_TYPES.TEAM,
         teamHandler,
@@ -249,7 +250,16 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
     
     try {
-      await sendSignUpConfirmation({email, name, confirmLink, teamDisplayName, teamHandler, orgDisplayName, orgHandler})
+      await sendSignUpConfirmation({
+        email,
+        name,
+        confirmLink,
+        teamDisplayName,
+        teamHandler,
+        orgDisplayName,
+        orgHandler,
+        Template: isTeamAccount ? 'TeamConfirm' : 'Confirm'
+      })
       logger.send({ message: `Confirm email successfully sent` })
       return res.status(200).send('SUCCESS')
     } catch (error) {
@@ -339,8 +349,9 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
     orgHandler = orgHandler || DEFAULT_GROUP_NAME
     teamHandler = teamHandler || DEFAULT_GROUP_NAME
+    const isTeamAccount = orgHandler !== DEFAULT_GROUP_NAME
 
-    if (orgHandler !== DEFAULT_GROUP_NAME) {
+    if (isTeamAccount) {
       logger.config({
         accountType: USER_TYPES.TEAM,
         teamHandler,
@@ -396,7 +407,14 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
         )
       )
       try {
-        await sendSignUpConfirmation({ email, name, confirmLink, teamHandler, orgHandler })
+        await sendSignUpConfirmation({
+          email,
+          name,
+          confirmLink,
+          teamHandler,
+          orgHandler,
+          Template: isTeamAccount ? 'TeamConfirmResend' : 'ConfirmResend'
+        })
         logger.send({ message: `Confirm email successfully resent` })
       } catch (error) {
         logger.send({ message: `Error while resending signup confirmation email`, error })
