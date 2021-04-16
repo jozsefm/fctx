@@ -33,13 +33,13 @@ export default function ManageTeamAccounts(props) {
     <>
       <Head title='Manage Team Accounts • Full Context Development' />
       <Heading as="h1" size="lg" color='black' mb={['40px', '40px']} mt={['40px', '40px']}>{
-        !Boolean(teams) ? (
+        !Boolean(teams.length) ? (
           <span>Loading your teams <Spinner color="black" ml='15px' pos='relative' top='4px'/></span>
         ) : (
           'TEAM MANAGEMENT'
         )
       }</Heading>
-      {Boolean(teams)
+      {Boolean(teams.length)
         ? (
           <Table variant="simple">
             <TableCaption>The teams of the {orgName} organization</TableCaption>

@@ -193,7 +193,7 @@ const MenuWithSession = ({onLogout, user}) => (
         <MenuList color='black'>
           <MenuGroup title="Profile">
             <MenuItem><Icon as={IoPersonOutline} w='1.2rem' h='1.2rem' mr='5px' /><SimpleMenuItem to='/account'> My Account</SimpleMenuItem></MenuItem>
-            {user.isTeamAdmin ? (
+            {user.isOrgAdmin ? (
               <MenuItem><Icon as={VscOrganization} w='1.2rem' h='1.2rem' mr='5px' /><SimpleMenuItem to='/manage-team'> Team Management</SimpleMenuItem></MenuItem>
             ) : null}
             <MenuItem onClick={onLogout}><Icon as={IoLogOutOutline} w='1.2rem' h='1.2rem' mr='5px' /> Sign Out</MenuItem>
