@@ -163,7 +163,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     
     orgHandler = (orgDisplayName && normalize(orgDisplayName)) || DEFAULT_GROUP_NAME
     teamHandler = (teamDisplayName && normalize(teamDisplayName)) || DEFAULT_GROUP_NAME
-    groupId = orgHandler + '/' + teamHandler
+    groupId = orgHandler + '/' + DEFAULT_GROUP_NAME
     const isTeamAccount = orgHandler !== DEFAULT_GROUP_NAME
 
     if (isTeamAccount) {
@@ -222,6 +222,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
         teamId: `tid:${uuidv4()}`,
         teamHandler,
         teamDisplayName,
+        members,
         identity
       })
 

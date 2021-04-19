@@ -1,4 +1,4 @@
-import { DEFAULT_GROUP_ID } from 'constants/generic'
+import { DEFAULT_GROUP_ID, TEAM_STATUS } from 'constants/generic'
 import { UNCONFIRMED } from 'constants/registrationStatus'
 import faunadb, { query as q } from 'faunadb'
 import { sendLog } from './logger'
@@ -26,6 +26,7 @@ export const faunaSignUp = async ({
   teamId,
   teamHandler,
   teamDisplayName,
+  members,
   identity
 }) => {
   const isTeamUser = groupId !== DEFAULT_GROUP_ID
@@ -37,7 +38,6 @@ export const faunaSignUp = async ({
         orgHandler,
         orgDisplayName,
         admins: [userId],
-        members: [],
         teams: [teamId],
       }
     }
@@ -49,7 +49,9 @@ export const faunaSignUp = async ({
         teamDisplayName,
         admins: [userId],
         members: [],
+        maxMembers: members,
         organization: orgId,
+        status: TEAM_STATUS.ACTIVE,
       }
     }
 
@@ -179,14 +181,14 @@ export const faunaCheckIfOrgIsUnique = async (orgHandler) => {
 
 export const faunaGetOrgsbyOrgIds = async (orgIds) => {
   return Promise.all(orgIds.map(async (id) => {
-    return await faunaGetOrgbyOrgId(id)
+    return faunaGetOrgbyOrgId(id)
   }))
   // return await serverClient.query(q.Map(q.Paginate(q.Union(orgIds.map(id => q.Match(q.Index('organization_by_orgId'), id)))), q.Lambda('ref', q.Get(q.Var('ref')))))
 }
 
 export const faunaGetTeamsbyTeamIds = async (teamIds) => {
-  return Promise.all(teamIds.map(async (id) => {
-    return await faunaGetTeambyTeamId(id)
+  return Promise.all(teamIds.map((id) => {
+    return faunaGetTeambyTeamId(id)
   }))
 }
 

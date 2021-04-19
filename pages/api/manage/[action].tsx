@@ -73,7 +73,7 @@ export default withSession(async (req, res) => {
     }
 
     if (!orgId) {
-      logger.send({ message: `Attempt to list team members without a orgId`, severity: 'WARNING' })
+      logger.send({ message: `Attempt to list team members without an orgId`, severity: 'WARNING' })
       return res.status(400).json({ message: `032 -- Invalid session data` })
     }
 
@@ -117,7 +117,6 @@ export default withSession(async (req, res) => {
         return res.status(500).json({ message: `044 -- Invalid team data in FaunaDB`, severity: 'FATAL' })
       }
       teams = teams.map((team, ti) => {
-        const adminEmails = []
         return {
           ...team.data,
           admins: team.data.admins.map((_, ai) => {

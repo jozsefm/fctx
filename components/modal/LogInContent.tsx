@@ -131,7 +131,7 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
     const team = teamRef.current?.value
     const org = orgRef.current?.value
     if (email && password && isEmailValid && isPasswordValid) {
-      if (!isMember || (org && isOrgValid && team && isTeamValid)) {
+      if (!isMember || (org && isOrgValid)) {
         setLoginProgress(true)
         const loginParams = { email, password }
         if (isMember) {
@@ -151,7 +151,7 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
       setEmailValidity()
       setPasswordValidity()
       if (isMember) {
-        setTeamValidity()
+        setOrgValidity()
       }
     }
   }, [emailRef, orgRef, teamRef, passwordRef, onModalClose, isMember, isOrgValid, isTeamValid])
@@ -255,7 +255,7 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
           <Box w='100%' mb={isMember? '0' : '12px'}>
             <AdminCheckbox color='#6f6f6f' isChecked={isMember} onChange={onCheckboxChange} mr='5px'>This is a team account</AdminCheckbox>
             <Tooltip
-              label="Whether it's a normal team member or an admin if the account belongs to a team please check this box."
+              label="Whether it's a team member or an admin please check this box. Organization admins shouldn't fill in the team name."
               aria-label="A tooltip saying: Whether it's a normal team member or an admin if the account belongs to a team please check this box."
               fontSize="sm"
               placement={tooltipStart}
@@ -295,8 +295,8 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
                 </InputGroup>
                 <FormErrorMessage>Organization name/handler is missing</FormErrorMessage>
               </FormControl>
-              <FormControl id="team" isRequired isInvalid={!isTeamValid} mb='12px'>
-                <InputGroup mt='10px'>
+              <FormControl id="team" isInvalid={!isTeamValid} mb='12px'>
+                <InputGroup>
                   <InputLeftElement
                     pointerEvents="none"
                     children={<Icon as={VscOrganization} w='1.2rem' h='1.2rem' color='gray.400' />}
@@ -307,7 +307,6 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
                     type='text'
                     placeholder="Team name/handler"
                     color='black'
-                    required
                     ref={teamRef}
                     onBlur={setTeamValidity}
                   />

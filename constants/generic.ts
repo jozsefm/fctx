@@ -5,3 +5,9 @@ export const USER_TYPES = {
   TEAM: 'team',
   PERSONAL: 'personal'
 }
+
+export const TEAM_STATUS = {
+  ACTIVE: 'active',
+  PENDING: 'pending'
+}
+

@@ -194,14 +194,14 @@ const MenuWithSession = ({onLogout, user}) => (
           <MenuGroup title="Profile">
             <MenuItem><Icon as={IoPersonOutline} w='1.2rem' h='1.2rem' mr='5px' /><SimpleMenuItem to='/account'> My Account</SimpleMenuItem></MenuItem>
             {user.isOrgAdmin ? (
-              <MenuItem><Icon as={VscOrganization} w='1.2rem' h='1.2rem' mr='5px' /><SimpleMenuItem to='/manage-team'> Team Management</SimpleMenuItem></MenuItem>
+              <MenuItem><Icon as={VscOrganization} w='1.2rem' h='1.2rem' mr='5px' /><SimpleMenuItem to='/my-organization'> Organization</SimpleMenuItem></MenuItem>
             ) : null}
             <MenuItem onClick={onLogout}><Icon as={IoLogOutOutline} w='1.2rem' h='1.2rem' mr='5px' /> Sign Out</MenuItem>
           </MenuGroup>
           <MenuDivider />
           <MenuGroup title="Help">
-            <MenuItem>Support</MenuItem>
-            <MenuItem>FAQ</MenuItem>
+            <MenuItem fontStyle='italic'>Support</MenuItem>
+            <MenuItem fontStyle='italic'>FAQ</MenuItem>
           </MenuGroup>
         </MenuList>
       </Menu>
