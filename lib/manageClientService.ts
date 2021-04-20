@@ -1,30 +1,37 @@
 import { SERVER_ERROR } from './commonResponseHelper'
 import { mapManageResponse, statusMap } from './manageResponseHelper'
 
+let orgCache = null
+let invalidateCache = false
 export const getOrganization = async () => {
-  try {
-    const result = await fetch(`/api/manage/organization`, {
-      method: 'GET',
-      headers: {
-        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
+  if (!orgCache || invalidateCache) {
+    try {
+      const result = await fetch(`/api/manage/organization`, {
+        method: 'GET',
+        headers: {
+          'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
+        }
+      })
+      
+      const response = await result.json()
+      const serverAnswer = {
+        status: result.status,
+        message: response.message,
+        teams: response.teams,
+        orgName: response.orgName
       }
-    })
-    
-    const response = await result.json()
-    const serverAnswer = {
-      status: result.status,
-      message: response.message,
-      teams: response.teams,
-      orgName: response.orgName
-    }
-    return mapManageResponse(serverAnswer)
-  } catch (error) {
-    console.error(error)
-    return {
-      status: statusMap.ERROR,
-      message: SERVER_ERROR
-    }
+      orgCache = mapManageResponse(serverAnswer)
+      invalidateCache = false
+    } catch (error) {
+      console.error(error)
+      invalidateCache = true
+      return {
+        status: statusMap.ERROR,
+        message: SERVER_ERROR
+      }
+    } 
   }
+  return orgCache
 }
 
 export const InviteTeamMembers = async (teamId: string, members: { name?: string; email: string }[]) => {

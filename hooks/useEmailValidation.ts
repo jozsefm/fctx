@@ -5,17 +5,22 @@ export function useEmailValidation(emailRef) {
   const [isEmailValid, setIsEmailValid] : [boolean, any] = useState(true)
   const [isEmailValidated, setIsEmailValidated] : [boolean, any] = useState(false)
 
-  const setEmailValidity = useCallback(() => {
-    const email = emailRef.current?.value
-    if (email?.length > 100) {
-      setIsEmailValid(false)
+  const setEmailValidity = useCallback(({reset}) => {
+    if (reset) {
+      setIsEmailValid(true)
+      setIsEmailValidated(false)
     } else {
-      setIsEmailValid(validEmail(email))
+      const email = emailRef.current?.value
+      if (email?.length > 100) {
+        setIsEmailValid(false)
+      } else {
+        setIsEmailValid(validEmail(email))
+      }
+      setIsEmailValidated(true)
     }
-    setIsEmailValidated(true)
   }, [emailRef])
 
-  const returnValues : [boolean, boolean, () => void ] = [isEmailValid, isEmailValidated, setEmailValidity]
+  const returnValues : [boolean, boolean, (arg?: any) => void ] = [isEmailValid, isEmailValidated, setEmailValidity]
 
   return returnValues
 }
