@@ -13,7 +13,7 @@ import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
 import { dbQueryUserByAccountId } from 'lib/dynamoDb'
 
-const actionTypes = ['team']
+const actionTypes = ['organization', 'invite']
 const allowedMethods = ['GET', 'POST']
 
 export default withSession(async (req, res) => {
@@ -52,7 +52,7 @@ export default withSession(async (req, res) => {
     return res.end()
   }
 
-  if (action === 'team') {
+  if (action === 'organization') {
     const sessionUser = req.session?.get('user')
 
     if (!sessionUser) {

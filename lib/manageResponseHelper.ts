@@ -10,17 +10,19 @@ function mapServerMessage (serverMessage) {
   return clientMessage || INVALID
 }
 
-type SessionResponse = {
+type ManageResponse = {
   status?: number;
   message?: string;
   teams?: any
   orgName?: string
+  failed?: any[]
 }
 
-export function mapManageResponse({ status, message, teams, orgName }: SessionResponse) {
+export function mapManageResponse({ status, message, teams, orgName, failed }: ManageResponse) {
   if (status !== 200) {
     const errorCode = message.split(' -- ')[0]
     const errorMessage = errorMap[errorCode]
+
     if (!errorMessage) {
       console.error(`Unknown error received from the backend, OMG! - ${message}`)
     }
@@ -30,9 +32,17 @@ export function mapManageResponse({ status, message, teams, orgName }: SessionRe
       message: errorMessage || CLIENT_ERROR
     }
   } else {
-    return {
-      teams,
-      orgName
+    let response
+    if (teams) {
+      response = {
+        teams,
+        orgName
+      }
+    } else {
+      response = {
+        failed
+      }
     }
+    return response
   }
 }

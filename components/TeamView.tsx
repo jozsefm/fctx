@@ -15,7 +15,8 @@ import {
   Text,
   Tooltip,
   useBreakpointValue,
-  Flex
+  Flex,
+  Box
 } from '@chakra-ui/react'
 import { MdBuild } from 'react-icons/md'
 import { BiPlus, BiEdit } from 'react-icons/bi'
@@ -24,7 +25,6 @@ import { VscArrowLeft } from 'react-icons/vsc'
 import { RiUserAddLine } from 'react-icons/ri'
 import styled from '@emotion/styled'
 import Head from './Head'
-import { getTeams } from 'lib/manageClientService'
 
 
 const ActionButton = styled(Button)`
@@ -35,6 +35,14 @@ const ActionButton = styled(Button)`
   padding-right: 5px;
   outline: none;
   border: none;
+`
+
+const AddButton = styled(Button)`
+  span {
+    margin-inline-end: 0;
+  }
+  padding-left: 5px;
+  padding-right: 5px;
 `
 
 const ThTC = styled(Th)`
@@ -94,12 +102,19 @@ export function TeamView(props) {
             <Heading as='h2' size='md'>-</Heading>
             <Heading as='h2' size='md' mb={['25px', '25px']} mt={['10px', '10px']} textTransform='uppercase' fontSize='1rem'>team overview</Heading>
             <Stack direction="row" spacing={4} mb={['35px', '35px']} justifyContent='space-between' w='100%'>
-              <Button leftIcon={<VscArrowLeft />} variant="outline" size='sm' onClick={onNavigation}>
-                Back
-              </Button>
-              <Button leftIcon={<MdBuild />} variant="outline" size='sm'>
-                Team Settings
-              </Button>
+              <Flex w='33.3333%' justifyContent='flex-start'>
+                <Button leftIcon={<VscArrowLeft />} variant="outline" size='sm' onClick={onNavigation}>
+                  Back
+                </Button>
+              </Flex>
+              <Flex w='33.3333%' justifyContent='center'>
+                <Text>{team.members.length} / {team.maxMembers}</Text>
+              </Flex>
+              <Flex w='33.3333%' justifyContent='flex-end'>
+                <Button leftIcon={<MdBuild />} variant="outline" size='sm'>
+                  Team Settings
+                </Button>
+              </Flex>
             </Stack>
             <Table variant="simple">
               <Thead>
@@ -183,10 +198,12 @@ export function TeamView(props) {
               </Tbody>
             </Table>
             {!team.members.length && ( 
-                <Flex justifyContent='center' w='100%'>
-                  <Text>This team doesn't have any members yet, start inviting them now.</Text>
-                </Flex>)
-              }
+              <Flex justifyContent='center' w='100%' mt='50px' flexDir='column'>
+                <Text textAlign='center'>This team doesn't have any members yet, start inviting them now.</Text>   
+                <Flex w='100%' justifyContent='center' mt='10px'>
+                  {/*Add form here to invite*/}
+                </Flex>
+              </Flex>)}
           </>
         )
         : <Text mt='40px'>Something gone wrong on our side, please try again and if the problem persists, contact support.</Text>}

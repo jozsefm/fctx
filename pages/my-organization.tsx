@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { getTeams } from 'lib/manageClientService'
+import { getOrganization } from 'lib/manageClientService'
 import { OrganizationView } from 'components/OrganizationView'
 import { TeamView } from 'components/TeamView'
 
@@ -12,7 +12,7 @@ export default function ManageTeamAccounts() {
 
   // @ts-ignore
   useEffect(async () => {
-    const { teams, orgName } = await getTeams()
+    const { teams, orgName } = await getOrganization()
     setTeams(teams)
     setOrgName(orgName)
   }, [])
