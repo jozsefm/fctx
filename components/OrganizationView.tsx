@@ -14,7 +14,11 @@ import {
   Button,
   Text,
   Tooltip,
-  useBreakpointValue
+  useBreakpointValue,
+  Modal,
+  ModalOverlay,
+  ModalContent,
+  useDisclosure,
 } from '@chakra-ui/react'
 import { MdBuild } from 'react-icons/md'
 import { BiPlus, BiEdit } from 'react-icons/bi'
@@ -22,7 +26,7 @@ import { IoTrashBinSharp } from 'react-icons/io5'
 import { RiUserAddLine } from 'react-icons/ri'
 import styled from '@emotion/styled'
 import Head from '../components/Head'
-import { getTeams } from 'lib/manageClientService'
+import InviteModalContent from './modal/InviteContent'
 
 
 const ActionButton = styled(Button)`
@@ -45,6 +49,10 @@ const TdCap = styled(Td)`
   }
 `
 
+const StyledModalContent = styled(ModalContent)`
+  background-color: #EEE;
+`
+
 export function OrganizationView(props) {
   const { teams, orgName, onNavigation } = props
   const [ isEditTooltipOpen, setIsEditTooltipOpen ]: [any, any] = useState(false)
@@ -53,6 +61,8 @@ export function OrganizationView(props) {
   const [ addTimeoutId, setAddTimeoutId ]: [any, any] = useState(0)
   const [ isDeleteTooltipOpen, setIsDeleteTooltipOpen ]: [any, any] = useState(false)
   const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
+  const { isOpen, onOpen, onClose } = useDisclosure()
+  const [ memberLimit, setMemberLimit ] = useState(0)
 
   const openEditTooltip = useCallback(() => {
     setIsEditTooltipOpen(true)
@@ -87,6 +97,15 @@ export function OrganizationView(props) {
       return () => onNavigation(team)
     })
   }, [teams, onNavigation])
+
+  const onTeamAddCbs = useMemo(() => {
+    return teams.map((team) => {
+      return () => {
+        setMemberLimit(team.maxMembers - team.members.length)
+        onOpen()
+      }
+    })
+  }, [teams])
 
   return (
     <>
@@ -165,6 +184,7 @@ export function OrganizationView(props) {
                             colorScheme='blue'
                             onMouseEnter={openAddTooltip}
                             onMouseLeave={closeAddTooltip}
+                            onClick={onTeamAddCbs[tIndex]}
                           />
                         </Tooltip>
                         <Tooltip
@@ -194,6 +214,12 @@ export function OrganizationView(props) {
           </>
         )
         : null}
+      <Modal isOpen={isOpen} onClose={onClose} isCentered size="sm" >
+        <ModalOverlay />
+        <StyledModalContent>
+          <InviteModalContent onModalClose={onClose} memberLimit={memberLimit}/>
+        </StyledModalContent>
+      </Modal>
     </>
   )
 }
