@@ -12,9 +12,7 @@ export default function InviteTeamMembers({ memberLimit }) {
   const emailRef: Ref<HTMLInputElement> = useRef()
   const [isEmailValid, isEmailValidated, setEmailValidity] = useEmailValidation(emailRef)
   const resetEmailValidity = useCallback(() => {
-    if (emailRef.current?.value) {
-      setEmailValidity({reset: true})
-    }
+    setEmailValidity({ reset: true })
   }, [emailRef])
   
   return (
@@ -26,6 +24,7 @@ export default function InviteTeamMembers({ memberLimit }) {
               size='sm'
               pr="4.5rem"
               borderRadius="4px"
+              backgroundColor='white'
               type='text'
               placeholder={`Enter email address...`}
               color='black'
@@ -35,7 +34,6 @@ export default function InviteTeamMembers({ memberLimit }) {
               onFocus={resetEmailValidity}
               _placeholder={inputPlaceholderStyles}
             />
-            {isEmailValidated && isEmailValid && <InputRightElement children={<CheckIcon color="#2aad67" pos='relative' top='-4px'/>} />}
             <InputLeftElement children={<Box pos='relative' top='-4px'><HiOutlineMail color="#2aad67" fontSize='1.3rem' /></Box>} />
           </InputGroup>
           <FormErrorMessage>The email is missing or invalid</FormErrorMessage>

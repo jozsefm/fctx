@@ -5,7 +5,7 @@ export function useEmailValidation(emailRef) {
   const [isEmailValid, setIsEmailValid] : [boolean, any] = useState(true)
   const [isEmailValidated, setIsEmailValidated] : [boolean, any] = useState(false)
 
-  const setEmailValidity = useCallback(({reset}) => {
+  const setEmailValidity = useCallback(({ reset }) => {
     if (reset) {
       setIsEmailValid(true)
       setIsEmailValidated(false)

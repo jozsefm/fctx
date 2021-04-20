@@ -99,8 +99,7 @@ export function TeamView(props) {
       {Boolean(team)
         ? (
           <>
-            <Heading as='h2' size='md'>-</Heading>
-            <Heading as='h2' size='md' mb={['25px', '25px']} mt={['10px', '10px']} textTransform='uppercase' fontSize='1rem'>team overview</Heading>
+            <Heading as='h2' size='md' mb={['25px', '25px']} mt={['15px', '15px']} textTransform='uppercase' fontSize='1rem'>team overview</Heading>
             <Stack direction="row" spacing={4} mb={['35px', '35px']} justifyContent='space-between' w='100%'>
               <Flex w='33.3333%' justifyContent='flex-start'>
                 <Button leftIcon={<VscArrowLeft />} variant="outline" size='sm' onClick={onNavigation}>

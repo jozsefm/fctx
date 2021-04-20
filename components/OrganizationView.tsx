@@ -120,8 +120,7 @@ export function OrganizationView(props) {
       {Boolean(teams.length)
         ? (
           <>
-            <Heading as='h2' size='md'>-</Heading>
-            <Heading as='h2' size='md' mb={['25px', '25px']} mt={['10px', '10px']} textTransform='uppercase' fontSize='1rem'>organization overview</Heading>
+            <Heading as='h2' size='md' mb={['25px', '25px']} mt={['15px', '15px']} textTransform='uppercase' fontSize='1rem'>organization overview</Heading>
             <Stack direction="row" spacing={4} mb={['35px', '35px']} justifyContent='space-between' w='100%'>
               <Button leftIcon={<BiPlus />} variant="outline" size='sm' disabled>
                 New Team
