@@ -55,7 +55,7 @@ const InviteModalContent = ({ onModalClose, memberLimit }) => {
         }
       </ModalBody>
 
-      <ModalFooter>
+      <ModalFooter mb={Boolean(invitable)? '-15px' : null}>
         <HStack justify='space-between' w='100%' p='0 60px'>
         {Boolean(invitable)
           ? null

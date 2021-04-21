@@ -119,7 +119,7 @@ export function TeamView(props) {
               <Thead>
                 <Tr backgroundColor='#f2f2f2'>
                   <Th textAlign="center">Member name</Th>
-                  <ThTC textAlign="center" isNumeric>Members email</ThTC>
+                  <ThTC>Members email</ThTC>
                   <Th textAlign="center">Status</Th>
                   <Th textAlign="center">Actions</Th>
                 </Tr>
