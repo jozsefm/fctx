@@ -1,3 +1,4 @@
+import { getEmailList } from 'lib/emailUtils'
 import { Ref, useCallback, useRef, useState } from 'react'
 import { validEmail } from '../lib/emailValidator'
 
@@ -15,12 +16,15 @@ export function useEmailValidation(emailRef) {
           setIsEmailValid(true)
           setIsEmailValidated(false)
         } else {
-          const emails = emailRef.current?.value?.replace(/\s+/g, '')?.split(';')
-          const isValid = emails
-            ?.map(email => setValidity({ email, skipSetting: true }))
-            ?.reduce((answer, isValid) => answer && isValid, true)
-          setIsEmailValid(isValid)
+          const validatedMails: any[] = getEmailList(emailRef)
+            ?.map(email => ({
+              valid: setValidity({ email, skipSetting: true }),
+              address: email
+            }))
+          const faultyEmails = validatedMails.filter(email => !email.valid)
+          setIsEmailValid(!faultyEmails.length)
           setIsEmailValidated(true)
+          return faultyEmails
         }
       } else {
         const email = emailRef.current?.value
@@ -29,7 +33,7 @@ export function useEmailValidation(emailRef) {
     }
   }, [emailRef])
 
-  const returnValues : [boolean, boolean, (arg?: any) => void ] = [isEmailValid, isEmailValidated, setEmailValidity]
+  const returnValues : [boolean, boolean, (arg?: any) => any ] = [isEmailValid, isEmailValidated, setEmailValidity]
 
   return returnValues
 }

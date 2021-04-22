@@ -1,4 +1,4 @@
-import { memo, Ref, useCallback, useMemo, useRef, useState } from "react"
+import { memo, Ref, useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Box, Flex, FormControl, FormErrorMessage, FormHelperText, FormLabel, Input, InputGroup, InputLeftElement, InputRightElement, Text, Button, Heading, Table, Thead, Tr, Th, Td, Tbody } from "@chakra-ui/react"
 import { CheckIcon } from "@chakra-ui/icons"
 import { useEmailValidation } from "hooks/useEmailValidation"
@@ -7,6 +7,7 @@ import { HiOutlineMail } from 'react-icons/hi'
 import { IoIosSend } from 'react-icons/io'
 import { IoTrashBinSharp } from 'react-icons/io5'
 import styled from '@emotion/styled'
+import { getEmailList } from "lib/emailUtils"
 
 const EmailInputGroup = styled(InputGroup)`
    input {
@@ -33,29 +34,76 @@ const addEmailActiveStyles = {
   boxShadow: 'var(--chakra-shadows-outline)'
 }
 
+const defaultEmailErrorState = { single: false, multiple: false, missing: false }
+
 export default function InviteTeamMembers({ memberLimit }) {
-  const [invitees, setInvitees] = useState([])
   const emailRef: Ref<HTMLInputElement> = useRef()
+  const [invitees, setInvitees] = useState([])
+  const [faultyEmails, setFaultyEmails] = useState([])
+  const [add, triggerAddition] = useState(false)
+  const [showErrors, setShowErrors] = useState({...defaultEmailErrorState})
   const [isEmailValid, isEmailValidated, setEmailValidity] = useEmailValidation(emailRef)
 
   const resetEmailValidity = useCallback(() => {
     setEmailValidity({ reset: true })
-  }, [emailRef])
+    setShowErrors({...defaultEmailErrorState})
+  }, [])
 
   const setMultipleEmailValidity = useCallback(() => {
-    setEmailValidity({ multiple: true })
+    const newFaultyEmails = setEmailValidity({ multiple: true })
+    const emails = getEmailList(emailRef)
+
+    setShowErrors({
+      single: emails.length === 1 && Boolean(newFaultyEmails?.length),
+      multiple: emails.length > 1 && Boolean(newFaultyEmails?.length),
+      missing: false,
+    })
+
+    setFaultyEmails(newFaultyEmails)
   }, [emailRef])
 
   const onAddEmail = useCallback(() => {
-    const emails = emailRef.current?.value?.replace(/\s+/g, '')?.split(';')
-    if (emails?.length) {
+    if (!isEmailValidated) {
+      return setShowErrors({
+        ...defaultEmailErrorState,
+        missing: true
+      })
+    }
+
+    const emails = getEmailList(emailRef)
+
+    if (!isEmailValid) {
+      return setShowErrors({
+        single: emails.length === 1,
+        multiple: emails.length > 1 && Boolean(faultyEmails?.length),
+        missing: false
+      })
+    }
+
+    if (emails.length) {
       setInvitees([...invitees, ...emails.map(email => ({ name: '', email }))])
     }
     if (emailRef.current) {
       emailRef.current.value = ''
       setEmailValidity({ multiple: true })
     }
-  }, [emailRef, invitees])
+  }, [emailRef, invitees, isEmailValid, isEmailValidated, faultyEmails, showErrors])
+
+  const onEmailInputEnter = useCallback((event) => {
+    if (event.key === 'Enter') {
+      setMultipleEmailValidity()
+      triggerAddition(true) // trigger the workaround, I didn't find a better solution
+    }
+  }, [setMultipleEmailValidity])
+
+  // This is a workaround to wait for the proper setting of email validity values for the enter keypress event
+  // it needs 2 render cycles, first to do the validation and then to execute the onAddEmail callback with the updated values
+  useEffect(() => {
+    if (add) {
+      onAddEmail()
+      triggerAddition(false)
+    }
+  }, [add, onAddEmail])
 
   const updaters = useMemo(() => {
     return invitees.map((invitee, i) => {
@@ -92,11 +140,22 @@ export default function InviteTeamMembers({ memberLimit }) {
               ref={emailRef}
               onBlur={setMultipleEmailValidity}
               onFocus={resetEmailValidity}
+              onKeyPress={onEmailInputEnter}
               _placeholder={inputPlaceholderStyles}
             />
             <InputLeftElement children={<Box pos='relative' top='-4px'><HiOutlineMail color="#2aad67" fontSize='1.3rem' /></Box>} />
           </EmailInputGroup>
-          <FormErrorMessage>The email address is invalid</FormErrorMessage>
+          <FormErrorMessage>{Object.entries(showErrors).map(([key, value]) => {
+            return !value
+              ? null
+              : (
+                <Text key={key}>
+                  {key === 'missing' ? 'Missing address' : key === 'single' ? 'The email address is invalid' :
+                    `The following emails are invalid:${faultyEmails?.map(email => ` ${email.address}`)},`}
+                </Text>
+              )
+            })}
+          </FormErrorMessage>
         </FormControl>
         <Flex h='100%' pt='1px' pl='20px'  width='15%'>
           <Flex
@@ -209,7 +268,7 @@ const Invitee = memo(({ invitee, index, update }: any) => {
           borderColor={isNameValidated && isNameValid ? '#2aad67' : !isNameValid ?  'red' : '#7c7c7c'}
           onBlur={setNameValidity}
           onFocus={resetNameValidity}
-          placeholder='optional'
+          placeholder='optional...'
           _placeholder={editPlaceholderStyles}
           minW='80px'
         />
@@ -227,7 +286,7 @@ const Invitee = memo(({ invitee, index, update }: any) => {
           borderColor={isEmailValidated && isEmailValid ? '#2aad67' : !isEmailValid ?  'red' : '#7c7c7c'}
           onBlur={setEmailValidity}
           onFocus={resetEmailValidity}
-          placeholder='required'
+          placeholder='required...'
           _placeholder={editPlaceholderStyles}
         />
       </Box>

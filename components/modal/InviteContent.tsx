@@ -10,7 +10,6 @@ import { BsInfoCircle } from 'react-icons/bs'
 import { IoMdClose } from 'react-icons/io'
 import styled from '@emotion/styled'
 
-
 const BottomButtonsHoverStyles = {
   bg: 'var(--chakra-colors-blackAlpha-100)',
 }
@@ -46,12 +45,18 @@ const InviteModalContent = ({ onModalClose, memberLimit }) => {
   const [ showExplanation, setShowExplanation ] = useState(false)
   const [invitable, setInvitable] = useState(memberLimit)
   
-  const onSend = useCallback(async () => {
+  const onSend = useCallback(() => {
     onModalClose()
   }, [onModalClose])
   
-  const toggleExplanation = useCallback(async () => {
+  const toggleExplanation = useCallback(() => {
     setShowExplanation(!showExplanation)
+  }, [showExplanation])
+  
+  const toggleExplanationWithKey = useCallback((event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      setShowExplanation(!showExplanation)
+    }
   }, [showExplanation])
   
   return (
@@ -67,10 +72,11 @@ const InviteModalContent = ({ onModalClose, memberLimit }) => {
         {Boolean(invitable)
           ? <>
               <Text fontSize='0.8rem' textAlign='center'>
-                Send an invitation email to the people you want to add to the team. {!showExplanation && <Text
+              Send an invitation email to the people you want to add to the team. {!showExplanation && <Text
                   as='span'
                   color='#089be3'
                   onClick={toggleExplanation}
+                  onKeyDown={toggleExplanationWithKey}
                   tabIndex={0}
                   _hover={ExplanationHoverStyles}>How does it work?
                   </Text>}
