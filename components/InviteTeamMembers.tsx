@@ -14,21 +14,10 @@ const EmailInputGroup = styled(InputGroup)`
   }
 `
 
-const ThinTh = styled(Th)`
-  padding-top: var(--chakra-space-2);
-  padding-bottom: var(--chakra-space-2);
-  padding-left: 0;
-`
-
-const DoubleThinTh = styled(ThinTh)`
-  padding-right: 0;
-  padding-left: 14px;
-  text-align: left;
-`
-
-const ThinTd = styled(Td)`
-  padding-top: var(--chakra-space-2);
-  padding-bottom: var(--chakra-space-2);
+const Sup = styled.sup`
+  top: 0;
+  line-height: 1rem;
+  padding-left: 1px;
 `
 
 const inputPlaceholderStyles = { color: 'black' }
@@ -88,8 +77,8 @@ export default function InviteTeamMembers({ memberLimit }) {
   
   return (
     <>
-      <Flex mt='15px' justifyContent='center'>
-        <FormControl id="email" isInvalid={!isEmailValid}>
+      <Flex mt='15px' justifyContent='center'  width='100%'>
+        <FormControl id="email" isInvalid={!isEmailValid} width='85%'>
           <EmailInputGroup>
             <Input
               size='sm'
@@ -107,9 +96,9 @@ export default function InviteTeamMembers({ memberLimit }) {
             />
             <InputLeftElement children={<Box pos='relative' top='-4px'><HiOutlineMail color="#2aad67" fontSize='1.3rem' /></Box>} />
           </EmailInputGroup>
-          <FormErrorMessage>The email is missing or invalid</FormErrorMessage>
+          <FormErrorMessage>The email address is invalid</FormErrorMessage>
         </FormControl>
-        <Flex h='100%' pt='1px' pl='20px'>
+        <Flex h='100%' pt='1px' pl='20px'  width='15%'>
           <Flex
             as='button'
             onClick={onAddEmail}
@@ -128,23 +117,17 @@ export default function InviteTeamMembers({ memberLimit }) {
           </Flex>
         </Flex>
       </Flex>
-      <Text fontSize='0.7rem' color='black'>Add multiple emails at once by separating them with <Text as='span' fontSize='1rem'>;</Text> signs</Text>
+      <Text w='85%' fontSize='0.7rem' color='red'></Text>
       {Boolean(invitees.length) && (
-        <Flex mt='10px' mb='5px' alignItems='center' flexDirection='column'>
-          <Table variant="simple">
-            <Thead>
-              <Tr backgroundColor='#f2f2f2'>
-                <DoubleThinTh textAlign="center">First name</DoubleThinTh>
-                <ThinTh textAlign="center">Email<sup>*</sup></ThinTh>
-                <DoubleThinTh textAlign="center" />
-              </Tr>
-            </Thead>
-            <Tbody>
-              {invitees.map((invitee, i) => {
-                return <Invitee invitee={invitee} index={i} update={updaters[i]} />
-              })}
-            </Tbody>
-          </Table>
+        <Flex mt='10px' alignItems='center' flexDirection='column' width='100%'>
+          <Flex backgroundColor='#f2f2f2' width='100%'>
+            <Flex width='25%'><Text w='100%' textAlign='center' fontSize='0.8rem'>First name</Text></Flex>
+            <Flex justifyContent="center" width='60%'><Text w='100%' textAlign='center' fontSize='0.8rem'>Email</Text></Flex>
+            <Flex width='15%'/>
+          </Flex>
+          {invitees.map((invitee, i) => {
+            return <Invitee invitee={invitee} index={i} update={updaters[i]} />
+          })}
         </Flex>
       )}
       <Flex mt='20px' justifyContent='center'>
@@ -193,12 +176,16 @@ const Invitee = memo(({ invitee, index, update }: any) => {
 
   const setNameValidity = useCallback(() => {
     const name = nameRef.current?.value
-    if (name?.length > 100) {
-      setIsNameValid(false)
+    if (!name) {
+      setIsNameValidated(false)
     } else {
-      setIsNameValid(true)
+      if (name?.length > 100) {
+        setIsNameValid(false)
+      } else {
+        setIsNameValid(true)
+      }
+      setIsNameValidated(true)
     }
-    setIsNameValidated(true)
   }, [nameRef])
 
   const onDeleteHandler = useCallback((event) => {
@@ -208,8 +195,8 @@ const Invitee = memo(({ invitee, index, update }: any) => {
   }, [update])
 
   return (
-    <Tr key={index}>
-      <ThinTd textAlign="center" paddingLeft='10px'>
+    <Flex key={index} paddingTop='15px'>
+      <Box textAlign="center" width='25%'>
         <Input
           value={invitee.name}
           ref={nameRef}
@@ -222,12 +209,12 @@ const Invitee = memo(({ invitee, index, update }: any) => {
           borderColor={isNameValidated && isNameValid ? '#2aad67' : !isNameValid ?  'red' : '#7c7c7c'}
           onBlur={setNameValidity}
           onFocus={resetNameValidity}
-          placeholder='Optional'
+          placeholder='optional'
           _placeholder={editPlaceholderStyles}
           minW='80px'
         />
-      </ThinTd>
-      <ThinTd textAlign="center" paddingLeft='0' paddingRight='0'>
+      </Box>
+      <Box textAlign="center" paddingLeft='var(--chakra-space-4)' paddingRight='0' width='60%'>
         <Input
           value={invitee.email}
           ref={emailRef}
@@ -235,17 +222,16 @@ const Invitee = memo(({ invitee, index, update }: any) => {
           size='sm'
           borderRadius="4px"
           backgroundColor='white'
-          type='text'
+          type='email'
           color='black'
           borderColor={isEmailValidated && isEmailValid ? '#2aad67' : !isEmailValid ?  'red' : '#7c7c7c'}
           onBlur={setEmailValidity}
           onFocus={resetEmailValidity}
-          placeholder='Required'
+          placeholder='required'
           _placeholder={editPlaceholderStyles}
-          minW='202px'
         />
-      </ThinTd>
-      <ThinTd textAlign="center" paddingLeft='9px' paddingRight='0'>
+      </Box>
+      <Flex textAlign="center" paddingLeft='22px' paddingRight='0' width='15%' alignItems='center'>
         <Flex
           as='button'
           onClick={onDeleteHandler}
@@ -261,7 +247,7 @@ const Invitee = memo(({ invitee, index, update }: any) => {
         >
           <IoTrashBinSharp fontSize='1.1rem'/>
         </Flex>
-      </ThinTd>
-    </Tr>
+      </Flex>
+    </Flex>
   )
 })

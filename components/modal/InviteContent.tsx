@@ -1,4 +1,4 @@
-import { Flex, Button, HStack, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Text, VStack } from '@chakra-ui/react'
+import { Flex, Button, HStack, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Text, VStack, Heading, Icon, Box } from '@chakra-ui/react'
 import { Ref, useCallback, useRef, useState, useContext } from 'react'
 import { useEmailValidation } from 'hooks/useEmailValidation'
 import { normalize } from 'lib/normalizeString'
@@ -6,6 +6,8 @@ import InviteTeamMembers from 'components/InviteTeamMembers'
 import { AiOutlineStop } from 'react-icons/ai'
 import { TiArrowMaximise } from 'react-icons/ti'
 import { BiEdit } from 'react-icons/bi'
+import { BsInfoCircle } from 'react-icons/bs'
+import { IoMdClose } from 'react-icons/io'
 import styled from '@emotion/styled'
 
 
@@ -21,15 +23,36 @@ const BottomButtonsActiveStyles = {
   bg: 'var(--chakra-colors-blackAlpha-100)',
 }
 
+const ExplanationHoverStyles = {
+  textDecoration: 'underline',
+  cursor: 'pointer',
+  color: 'blue'
+}
+
+const closeExplanationHoverStyles = {
+  backgroundColor: 'var(--chakra-colors-blackAlpha-300)',
+  color: '#727272'
+}
+
+const closeExplanationActiveStyles = {
+  boxShadow: 'var(--chakra-shadows-outline)'
+}
+
 const ActionButton = styled(Button)`
   padding-left: 4px;
 `
 
 const InviteModalContent = ({ onModalClose, memberLimit }) => {
-  const [ invitable, setInvitable ] = useState(memberLimit)
+  const [ showExplanation, setShowExplanation ] = useState(false)
+  const [invitable, setInvitable] = useState(memberLimit)
+  
   const onSend = useCallback(async () => {
     onModalClose()
   }, [onModalClose])
+  
+  const toggleExplanation = useCallback(async () => {
+    setShowExplanation(!showExplanation)
+  }, [showExplanation])
   
   return (
     <>
@@ -43,8 +66,21 @@ const InviteModalContent = ({ onModalClose, memberLimit }) => {
       <ModalBody mt='-15px'>
         {Boolean(invitable)
           ? <>
-              <Text fontSize='0.8rem' textAlign='center'>Send an invitation email to the people you want to add to the team</Text>
-              <InviteTeamMembers memberLimit={invitable}/>
+              <Text fontSize='0.8rem' textAlign='center'>
+                Send an invitation email to the people you want to add to the team. {!showExplanation && <Text
+                  as='span'
+                  color='#089be3'
+                  onClick={toggleExplanation}
+                  tabIndex={0}
+                  _hover={ExplanationHoverStyles}>How does it work?
+                  </Text>}
+              </Text>
+              <Box display={showExplanation ? 'none' : null}>
+                <InviteTeamMembers memberLimit={invitable}/>
+              </Box>
+              <Box display={!showExplanation ? 'none' : null}>
+                <Explanation toggleExplanation={toggleExplanation} />
+              </Box>
             </>
           : <Flex pr='0px' pl='0px' flexDir='column' alignItems='center'>
               <AiOutlineStop fontSize='3rem' color='#9e9e9e'/>
@@ -83,6 +119,49 @@ const InviteModalContent = ({ onModalClose, memberLimit }) => {
         </HStack>
       </ModalFooter>
     </>
+  )
+}
+
+const Explanation = ({ toggleExplanation: dismiss }) => {
+  return (
+    <Flex flexDirection='column' backgroundColor='white' p='10px 15px' mt='10px' pos='relative' borderRadius='8px' border='1px solid #80808054'>
+      <Flex mb='5px'>
+        <Flex w='100%' justifyContent='center' alignItems='center' flexDir='row'><Icon as={BsInfoCircle} fontSize='1.2rem' mr='3px'/><Heading size='sm'>THE PROCESS</Heading></Flex>
+        <Flex pos='absolute' top='6px' right='6px' >
+          <Flex
+            as='button'
+            onClick={dismiss}
+            backgroundColor='var(--chakra-colors-blackAlpha-100)'
+            h='24px'
+            w='24px'
+            borderRadius='5px'
+            justifyContent='center'
+            alignItems='center'
+            color='rgb(142, 142, 142)'
+            _hover={closeExplanationHoverStyles}
+            _active={closeExplanationActiveStyles}
+            _focus={closeExplanationActiveStyles}
+          >
+            <IoMdClose fontSize='1.2em'/>
+          </Flex>
+        </Flex>
+      </Flex>
+      <Text fontSize='0.8rem' mb='5px' >
+        Here you can send invitiation emails for anyone to joint this team up to the number of member limit.
+      </Text>
+      <Text fontSize='0.8rem' mb='5px' >
+        You can enter multiple email addresses to the form at once by separating them with semicolons.
+      </Text>
+      <Text fontSize='0.8rem' mb='5px' >
+        Then you will have the option to set their first names to make the invitation email more personal.
+      </Text>
+      <Text fontSize='0.8rem' mb='5px' >
+        The recipients will get a custom link they can use to set up an account.
+       </Text>
+      <Text fontSize='0.8rem'>
+        You can check the progress of joining for each address on the team edit/details screen.
+        </Text>
+    </Flex>
   )
 }
 
