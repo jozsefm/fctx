@@ -39,6 +39,7 @@ const defaultEmailErrorState = { single: false, multiple: false, missing: false 
 export default function InviteTeamMembers({ memberLimit }) {
   const emailRef: Ref<HTMLInputElement> = useRef()
   const [invitees, setInvitees] = useState([])
+  const [canSendIvites, setCanSendIvites] = useState(false)
   const [faultyEmails, setFaultyEmails] = useState([])
   const [add, triggerAddition] = useState(false)
   const [showErrors, setShowErrors] = useState({...defaultEmailErrorState})
@@ -122,6 +123,11 @@ export default function InviteTeamMembers({ memberLimit }) {
       }
     })
   }, [invitees])
+
+  useEffect(() => {
+    const invalids = invitees.filter(invitee => invitee.invalid)
+    setCanSendIvites(invalids.length === 0 && Boolean(invitees.length))
+  }, [invitees])
   
   return (
     <>
@@ -191,7 +197,7 @@ export default function InviteTeamMembers({ memberLimit }) {
       )}
       <Flex mt='20px' justifyContent='center'>
         <Button
-          disabled={!invitees.length}
+          disabled={!canSendIvites}
           variant='solid'
           colorScheme='grey'
           size='sm'
@@ -219,9 +225,10 @@ const Invitee = memo(({ invitee, index, update }: any) => {
 
   const onEmailChangeHandler = useCallback((event) => {
     update({
-      email: event.target.value
+      email: event.target.value,
+      invalid: !setEmailValidity({value: event.target.value})
     })
-  }, [update])
+  }, [update, isEmailValid])
 
   const resetNameValidity = useCallback(() => {
     setIsNameValidated(false)
