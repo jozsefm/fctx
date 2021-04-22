@@ -8,7 +8,7 @@ import { faunaSignUp, faunaDeleteUserRecords, serverClient, faunaCheckIfOrgIsUni
 import { CONFIRMED, UNCONFIRMED } from '../../../constants/registrationStatus'
 import { sendSignUpConfirmation, sendPasswordReset, sendTeamReminder } from '../../../lib/sendEmail'
 import br from '../../../lib/badRequest'
-import { validEmail } from '../../../lib/emailValidator'
+import { isValidByProEmailValidator } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
 import { dbGetUser, dbSignup, dbDeleteUser, dbDeleteTeam, dbGetTeamUserByEmail } from 'lib/dynamoDb'
 import { MAX_REQUESTS, requestLevelLimitMap } from 'constants/rateLimiting'
@@ -89,7 +89,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.status(400).send((br('019', 'Wrong email')))
     }
     
-    if (!validEmail(email)) {
+    if (!isValidByProEmailValidator(email)) {
       logger.send({ message: `Invalid email address was use to sign up: ${email} - likely a bot or attacker`, severity: 'WARNING' })
       return res.status(403).send('015 -- Stop right there criminal scum!')
     }
@@ -311,7 +311,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.end()
     }
   
-    if (!validEmail(email)) {
+    if (!isValidByProEmailValidator(email)) {
       logger.send({ message: `Invalid email address was used: ${email} - likely a bot or attacker`, severity: 'WARNING' })
       return res.end()
     }
@@ -436,7 +436,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.end()
     }
   
-    if (!validEmail(email)) {
+    if (!isValidByProEmailValidator(email)) {
       logger.send({ message: `Invalid email address was used: ${email} - likely a bot or attacker`, severity: 'WARNING' })
       return res.end()
     }
@@ -552,7 +552,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.end()
     }
   
-    if (!validEmail(email)) {
+    if (!isValidByProEmailValidator(email)) {
       logger.send({ message: `Invalid email address was used: ${email} - likely a bot or attacker`, severity: 'WARNING' })
       return res.end()
     }

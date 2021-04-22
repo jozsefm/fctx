@@ -1,6 +1,6 @@
 import { getEmailList } from 'lib/emailUtils'
 import { Ref, useCallback, useRef, useState } from 'react'
-import { validEmail } from '../lib/emailValidator'
+import { isValidByProEmailValidator } from '../lib/emailValidator'
 
 export function useEmailValidation(emailRef) {
   const [isEmailValid, setIsEmailValid] : [boolean, any] = useState(true)
@@ -49,7 +49,7 @@ const setValidity = ({email, setValid, setValidated, skipSetting} : SetValidityP
   if (email?.length > 100) {
     isValid = false
   } else {
-    isValid = validEmail(email)
+    isValid = isValidByProEmailValidator(email)
   }
   if (!skipSetting) {
     setValid(isValid)

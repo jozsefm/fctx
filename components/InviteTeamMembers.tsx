@@ -283,7 +283,8 @@ const Invitee = memo(({ invitee, index, update }: any) => {
           backgroundColor='white'
           type='email'
           color='black'
-          borderColor={isEmailValidated && isEmailValid ? '#2aad67' : !isEmailValid ?  'red' : '#7c7c7c'}
+          borderColor={isEmailValidated && isEmailValid ? '#2aad67' : !isEmailValid ? 'red' : '#7c7c7c'}
+          textOverflow='ellipsis'
           onBlur={setEmailValidity}
           onFocus={resetEmailValidity}
           placeholder='required...'

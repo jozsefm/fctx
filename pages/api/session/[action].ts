@@ -7,7 +7,7 @@ import { getLogger } from '../../../lib/logger'
 import { serverClient, sessionClient } from '../../../lib/faunaDb'
 import { CONFIRMED, UNCONFIRMED } from '../../../constants/registrationStatus'
 import br from '../../../lib/badRequest'
-import { validEmail } from '../../../lib/emailValidator'
+import { isValidByProEmailValidator } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
 import { dbGetUser } from 'lib/dynamoDb'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
@@ -83,7 +83,7 @@ export default withSession(async (req, res) => {
       return res.end()
     }
   
-    if (!validEmail(email)) {
+    if (!isValidByProEmailValidator(email)) {
       logger.send({ message: `Invalid email address was used: ${email} - likely a bot or attacker`, severity: 'WARNING' })
       return res.end()
     }
