@@ -41,6 +41,11 @@ const ActionButton = styled(Button)`
   padding-left: 4px;
 `
 
+const ProcessList = styled.ol`
+  padding-left: 20px;
+  list
+`
+
 const InviteModalContent = ({ onModalClose, memberLimit }) => {
   const [ showExplanation, setShowExplanation ] = useState(false)
   const [invitable, setInvitable] = useState(memberLimit)
@@ -130,10 +135,10 @@ const InviteModalContent = ({ onModalClose, memberLimit }) => {
 
 const Explanation = ({ toggleExplanation: dismiss }) => {
   return (
-    <Flex flexDirection='column' backgroundColor='white' p='10px 15px' mt='10px' pos='relative' borderRadius='8px' border='1px solid #80808054'>
+    <Flex flexDirection='column' backgroundColor='white' p='10px 5px' mt='10px' pos='relative' borderRadius='8px' border='1px solid #80808054'>
       <Flex mb='5px'>
-        <Flex w='100%' justifyContent='center' alignItems='center' flexDir='row'><Icon as={BsInfoCircle} fontSize='1.2rem' mr='3px'/><Heading size='sm'>THE PROCESS</Heading></Flex>
-        <Flex pos='absolute' top='6px' right='6px' >
+        <Flex w='100%' pt='5px' pb='5px' justifyContent='center' alignItems='center' flexDir='row'><Icon as={BsInfoCircle} fontSize='1.2rem' mr='3px'/><Heading size='sm'>THE PROCESS</Heading></Flex>
+        <Flex pos='absolute' top='11px' right='11px' >
           <Flex
             as='button'
             onClick={dismiss}
@@ -152,21 +157,33 @@ const Explanation = ({ toggleExplanation: dismiss }) => {
           </Flex>
         </Flex>
       </Flex>
-      <Text fontSize='0.8rem' mb='5px' >
-        Here you can send invitiation emails for anyone to joint this team up to the number of member limit.
-      </Text>
-      <Text fontSize='0.8rem' mb='5px' >
-        You can enter multiple email addresses to the form at once by separating them with semicolons.
-      </Text>
-      <Text fontSize='0.8rem' mb='5px' >
-        Then you will have the option to set their first names to make the invitation email more personal.
-      </Text>
-      <Text fontSize='0.8rem' mb='5px' >
-        The recipients will get a custom link they can use to set up an account.
-       </Text>
-      <Text fontSize='0.8rem'>
-        You can check the progress of joining for each address on the team edit/details screen.
-        </Text>
+      <ProcessList>
+        <li>
+          <Text fontSize='0.8rem' mb='5px' >
+            Here you can send invitiation emails for anyone to joint this team up to the number of member limit.
+          </Text>
+        </li>
+        <li>    
+          <Text fontSize='0.8rem' mb='5px' >
+            <Text as='span' textDecor='underline'>You can enter multiple email addresses</Text> to the form at once by separating them with semicolons.
+          </Text>
+        </li>
+        <li>    
+          <Text fontSize='0.8rem' mb='5px' >
+            Then you will have the option to set their first names to make the invitation email more personal.
+          </Text>
+        </li>
+        <li>
+          <Text fontSize='0.8rem' mb='5px' >
+            The recipients will get a custom link they can use to set up an account as a member of your organization and this team.
+          </Text>
+        </li> 
+        <li>    
+          <Text fontSize='0.8rem'>
+            You can check the progress of joining for each address on the team edit/details screen.
+          </Text>
+        </li>
+      </ProcessList>
     </Flex>
   )
 }

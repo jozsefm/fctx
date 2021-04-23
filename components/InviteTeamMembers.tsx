@@ -8,6 +8,7 @@ import { IoIosSend } from 'react-icons/io'
 import { IoTrashBinSharp } from 'react-icons/io5'
 import styled from '@emotion/styled'
 import { getEmailList } from "lib/emailUtils"
+import { TextButtonsActiveStyles, TextButtonsFocusStyles, TextButtonsHoverStyles } from 'elements/Button'
 
 const EmailInputGroup = styled(InputGroup)`
    input {
@@ -38,7 +39,8 @@ const defaultEmailErrorState = { single: false, multiple: false, missing: false 
 
 export default function InviteTeamMembers({ memberLimit }) {
   const emailRef: Ref<HTMLInputElement> = useRef()
-  const [invitees, setInvitees] = useState([])
+  const [currentPage, setCurrentPage] = useState(0)
+  const [invitees, setInvitees] : [ any[], any] = useState([])
   const [canSendIvites, setCanSendIvites] = useState(false)
   const [faultyEmails, setFaultyEmails] = useState([])
   const [add, triggerAddition] = useState(false)
@@ -118,6 +120,7 @@ export default function InviteTeamMembers({ memberLimit }) {
               ...update
             }) 
           }
+          // TODO check if current page is greater that the new max page and step it down if needed.
           setInvitees(Array.from(invitees))
         }
       }
@@ -128,6 +131,16 @@ export default function InviteTeamMembers({ memberLimit }) {
     const invalids = invitees.filter(invitee => invitee.invalid)
     setCanSendIvites(invalids.length === 0 && Boolean(invitees.length))
   }, [invitees])
+  
+  const onPrevPage = useCallback(() => {
+    setCurrentPage(currentPage - 1)
+  }, [currentPage])
+  
+  const onNextPage = useCallback(() => {
+    setCurrentPage(currentPage + 1)
+  }, [currentPage])
+
+  const maxPage = useMemo(() => Math.floor(invitees.length / 5) + (invitees.length % 5 ? 1 : 0), [invitees])
   
   return (
     <>
@@ -190,9 +203,49 @@ export default function InviteTeamMembers({ memberLimit }) {
             <Flex justifyContent="center" width='60%'><Text w='100%' textAlign='center' fontSize='0.8rem'>Email</Text></Flex>
             <Flex width='15%'/>
           </Flex>
-          {invitees.map((invitee, i) => {
-            return <Invitee invitee={invitee} index={i} update={updaters[i]} />
-          })}
+          {invitees.length <= 5
+            ? invitees.map((invitee, i) => {
+                return <Invitee invitee={invitee} index={i} update={updaters[i]} />
+              })
+            : (<>
+                {invitees.slice(currentPage * 5, (currentPage * 5) + 5).map((invitee, i) => {
+                  return <Invitee invitee={invitee} index={(currentPage * 5) + i} update={updaters[(currentPage * 5) + i]} />
+                })}
+                <Flex w='100%' pt='20px' justifyContent='space-around'>
+                  <Flex
+                    as='button'
+                    disabled={currentPage === 0}
+                    visibility={currentPage === 0 ? 'hidden' : null}
+                    onClick={onPrevPage}
+                    backgroundColor='transparent'
+                    justifyContent='center'
+                    alignItems='center'
+                    w='100%'
+                    _hover={TextButtonsHoverStyles}
+                    _active={TextButtonsActiveStyles}
+                    _focus={TextButtonsFocusStyles}
+                  >
+                    <Text fontSize={12} color='black' fontWeight='bold'>🠬 Previous</Text>
+                  </Flex>
+                  <Flex w='100%' justifyContent='center'>{`Page ${currentPage + 1} of ${maxPage}`}</Flex>
+                  <Flex
+                    as='button'
+                    disabled={currentPage + 1 === maxPage }
+                    visibility={currentPage + 1 === maxPage ? 'hidden' : null}
+                    onClick={onNextPage}
+                    backgroundColor='transparent'
+                    justifyContent='center'
+                    alignItems='center'
+                    w='100%'
+                    _hover={TextButtonsHoverStyles}
+                    _active={TextButtonsActiveStyles}
+                    _focus={TextButtonsFocusStyles}
+                  >
+                    <Text fontSize={12} color='black' fontWeight='bold'>Next ➞</Text>
+                  </Flex>
+                </Flex>
+              </>)
+          }
         </Flex>
       )}
       <Flex mt='20px' justifyContent='center'>
@@ -222,6 +275,10 @@ const Invitee = memo(({ invitee, index, update }: any) => {
   const resetEmailValidity = useCallback(() => {
     setEmailValidity({ reset: true })
   }, [emailRef])
+
+  useEffect(() => {
+    emailRef.current && setEmailValidity({multiple: false})
+  }, [emailRef, update])
 
   const onEmailChangeHandler = useCallback((event) => {
     update({
@@ -272,7 +329,7 @@ const Invitee = memo(({ invitee, index, update }: any) => {
           backgroundColor='white'
           type='text'
           color='black'
-          borderColor={isNameValidated && isNameValid ? '#2aad67' : !isNameValid ?  'red' : '#7c7c7c'}
+          borderColor={isNameValidated && !isNameValid ?  'red' : '#7c7c7c'}
           onBlur={setNameValidity}
           onFocus={resetNameValidity}
           placeholder='optional...'
@@ -290,7 +347,7 @@ const Invitee = memo(({ invitee, index, update }: any) => {
           backgroundColor='white'
           type='email'
           color='black'
-          borderColor={isEmailValidated && isEmailValid ? '#2aad67' : !isEmailValid ? 'red' : '#7c7c7c'}
+          borderColor={isEmailValidated && !isEmailValid ? 'red' : '#7c7c7c'}
           textOverflow='ellipsis'
           onBlur={setEmailValidity}
           onFocus={resetEmailValidity}

@@ -33,6 +33,7 @@ import { useEmailValidation } from '../../hooks/useEmailValidation'
 import { AdminCheckbox } from 'elements/AdminCheckbox'
 import { VscOrganization } from 'react-icons/vsc'
 import { InfoOutlineIcon } from '@chakra-ui/icons'
+import { TextButtonsActiveStyles, TextButtonsFocusStyles, TextButtonsHoverStyles } from 'elements/Button'
 
 const StyledModalContent = styled(ModalContent)`
   background-color: #EEE;
@@ -45,21 +46,6 @@ const SendButtonHoverStyles = {
     'blue.600',
     'blue.600',
   ],
-}
-
-const BottomButtonsHoverStyles = {
-  bg: 'transparent',
-  textDecoration: 'underline'
-}
-
-const BottomButtonsFocusStyles = {
-  outline: 'none'
-}
-
-const BottomButtonsActiveStyles = {
-  bg: 'transparent',
-  pos: 'relative',
-  bottom: '-1px'
 }
 
 const ConfirmModalContent = ({onNavigation}) => {
@@ -244,9 +230,9 @@ const ConfirmModalContent = ({onNavigation}) => {
             size='sm'
             bg='transparent'
             onClick={onBackNavigation}
-            _hover={BottomButtonsHoverStyles}
-            _focus={BottomButtonsFocusStyles}
-            _active={BottomButtonsActiveStyles}>
+            _hover={TextButtonsHoverStyles}
+            _focus={TextButtonsFocusStyles}
+            _active={TextButtonsActiveStyles}>
             <Text fontSize={12} color='#6f6f6f;' fontWeight='bold'>🠬 Back</Text>
           </Button>
         </HStack>

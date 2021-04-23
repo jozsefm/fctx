@@ -35,6 +35,7 @@ import { SESSION_ERROR, statusMap } from '../../lib/sessionResponseHelper'
 import { useEmailValidation } from 'hooks/useEmailValidation'
 import { normalize } from 'lib/normalizeString'
 import { AdminCheckbox } from 'elements/AdminCheckbox'
+import { TextButtonsActiveStyles, TextButtonsFocusStyles, TextButtonsHoverStyles } from 'elements/Button'
 
 const SendButtonHoverStyles = {
   bg: [
@@ -43,21 +44,6 @@ const SendButtonHoverStyles = {
     'blue.600',
     'blue.600',
   ],
-}
-
-const BottomButtonsHoverStyles = {
-  bg: 'transparent',
-  textDecoration: 'underline'
-}
-
-const BottomButtonsFocusStyles = {
-  outline: 'none'
-}
-
-const BottomButtonsActiveStyles = {
-  bg: 'transparent',
-  pos: 'relative',
-  bottom: '-1px'
 }
 
 const showPasswordHoverStyle = {
@@ -349,18 +335,18 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
             size='sm'
             bg='transparent'
             onClick={onForgotNavigation}
-            _hover={BottomButtonsHoverStyles}
-            _focus={BottomButtonsFocusStyles}
-            _active={BottomButtonsActiveStyles}>
+            _hover={TextButtonsHoverStyles}
+            _focus={TextButtonsFocusStyles}
+            _active={TextButtonsActiveStyles}>
             <Text fontSize={12} color='#6f6f6f;' fontWeight='bold'>Forgot something ➞</Text>
           </Button>
           <Button
             size='sm'
             bg='transparent'
             onClick={onConfirmationNavigation}
-            _hover={BottomButtonsHoverStyles}
-            _focus={BottomButtonsFocusStyles}
-            _active={BottomButtonsActiveStyles}>
+            _hover={TextButtonsHoverStyles}
+            _focus={TextButtonsFocusStyles}
+            _active={TextButtonsActiveStyles}>
             <Text fontSize={12} color='#6f6f6f;' fontWeight='bold'>Resend confirmation ➞</Text>
           </Button>
         </HStack>
