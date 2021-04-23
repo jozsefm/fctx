@@ -120,7 +120,6 @@ export default function InviteTeamMembers({ memberLimit }) {
               ...update
             }) 
           }
-          // TODO check if current page is greater that the new max page and step it down if needed.
           setInvitees(Array.from(invitees))
         }
       }
@@ -141,6 +140,13 @@ export default function InviteTeamMembers({ memberLimit }) {
   }, [currentPage])
 
   const maxPage = useMemo(() => Math.floor(invitees.length / 5) + (invitees.length % 5 ? 1 : 0), [invitees])
+
+  useEffect(() => {
+    // don't do it on the first page
+    if (currentPage && (currentPage + 1) > maxPage) {
+      setCurrentPage(maxPage - 1)
+    }
+  }, [maxPage, currentPage])
   
   return (
     <>
