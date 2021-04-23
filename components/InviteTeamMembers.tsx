@@ -139,10 +139,11 @@ export default function InviteTeamMembers({ memberLimit }) {
     setCurrentPage(currentPage + 1)
   }, [currentPage])
 
+  // this is the real number of possuble pages not a 0-based index, so we need to compensate for that elsewhere
   const maxPage = useMemo(() => Math.floor(invitees.length / 5) + (invitees.length % 5 ? 1 : 0), [invitees])
 
   useEffect(() => {
-    // don't do it on the first page
+    // don't do it on the first page (index 0)
     if (currentPage && (currentPage + 1) > maxPage) {
       setCurrentPage(maxPage - 1)
     }
