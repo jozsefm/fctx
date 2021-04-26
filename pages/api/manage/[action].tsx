@@ -143,6 +143,7 @@ export default withSession(async (req, res) => {
 
     const teamId = data.teamId
     const members = data.members
+    const sender = data.sender
 
     if (!teamId || typeof teamId !== 'string' || teamId.length !== 40) {
       logger.send({ message: 'Bad request - malformed teamId', severity: 'WARNING' })
@@ -152,6 +153,10 @@ export default withSession(async (req, res) => {
     if (!members || !Array.isArray(members) || !members.length || members.length > 50000 || typeof members[0].email !== 'string') {
       logger.send({ message: 'Bad request - invalid members data', severity: 'WARNING' })
       return res.status(400).json({ message: `047 -- Invalid request` })
+    }
+
+    if (sender) {
+      // TODO validate
     }
 
     let emails

@@ -238,7 +238,8 @@ export default withSession(async (req, res) => {
         name: dynaUser.Item.name.S,
         isOrgAdmin: sessionUser.isOrgAdmin,
         isTeamAdmin: sessionUser.isTeamAdmin,
-        type: sessionUser.type
+        type: sessionUser.type,
+        email
       })
     }
   } else if (action === 'logout') {

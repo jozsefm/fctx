@@ -1,5 +1,5 @@
 import { Flex, Button, HStack, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Text, VStack, Heading, Icon, Box } from '@chakra-ui/react'
-import { Ref, useCallback, useRef, useState, useContext } from 'react'
+import { Ref, useCallback, useRef, useState } from 'react'
 import { useEmailValidation } from 'hooks/useEmailValidation'
 import { normalize } from 'lib/normalizeString'
 import InviteTeamMembers from 'components/InviteTeamMembers'
@@ -43,7 +43,6 @@ const ActionButton = styled(Button)`
 
 const ProcessList = styled.ol`
   padding-left: 20px;
-  list
 `
 
 const InviteModalContent = ({ onModalClose, memberLimit, teamId }) => {

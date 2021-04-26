@@ -10,7 +10,8 @@ const init = {
   name: '',
   isAdmin: false,
   isMember: false,
-  type: 'personal'
+  type: 'personal',
+  email: ''
 }
 
 export const UserContext = createContext(init as any)

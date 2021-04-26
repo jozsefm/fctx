@@ -94,8 +94,8 @@ export const sendTeamReminder = async (address, name, group) => {
   return ses.send(email)
 }
 
-export const sendTeamInvitation = async (address, name, invitationLink?, teamDisplayName?, teamHandler?, orgDisplayName?, orgHandler?) => {
-  const templateData = { name, invitationLink, teamDisplayName, teamHandler, orgDisplayName, orgHandler }
+export const sendTeamInvitation = async (address, name, sender?, invitationLink?, teamDisplayName?, teamHandler?, orgDisplayName?, orgHandler?) => {
+  const templateData = { name, invitationLink, sender, teamDisplayName, teamHandler, orgDisplayName, orgHandler }
   const email = new SendTemplatedEmailCommand({
     Template: 'TeamInvitation',
     Destination: {
