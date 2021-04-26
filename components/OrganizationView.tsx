@@ -63,6 +63,7 @@ export function OrganizationView(props) {
   const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
   const { isOpen, onOpen, onClose } = useDisclosure()
   const [ memberLimit, setMemberLimit ] = useState(0)
+  const [ currentTeamId, setCurrentTeamId ] = useState('')
 
   const openEditTooltip = useCallback(() => {
     setIsEditTooltipOpen(true)
@@ -102,6 +103,7 @@ export function OrganizationView(props) {
     return teams.map((team) => {
       return () => {
         setMemberLimit(team.maxMembers - team.members.length)
+        setCurrentTeamId(team.teamId)
         onOpen()
       }
     })
@@ -216,7 +218,7 @@ export function OrganizationView(props) {
       <Modal isOpen={isOpen} onClose={onClose} isCentered size="sm" >
         <ModalOverlay />
         <StyledModalContent>
-          <InviteModalContent onModalClose={onClose} memberLimit={memberLimit}/>
+          <InviteModalContent onModalClose={onClose} memberLimit={memberLimit} teamId={currentTeamId}/>
         </StyledModalContent>
       </Modal>
     </>

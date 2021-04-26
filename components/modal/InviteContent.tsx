@@ -46,7 +46,7 @@ const ProcessList = styled.ol`
   list
 `
 
-const InviteModalContent = ({ onModalClose, memberLimit }) => {
+const InviteModalContent = ({ onModalClose, memberLimit, teamId }) => {
   const [ showExplanation, setShowExplanation ] = useState(false)
   const [invitable, setInvitable] = useState(memberLimit)
   
@@ -87,7 +87,7 @@ const InviteModalContent = ({ onModalClose, memberLimit }) => {
                   </Text>}
               </Text>
               <Box display={showExplanation ? 'none' : null}>
-                <InviteTeamMembers memberLimit={invitable}/>
+              <InviteTeamMembers memberLimit={invitable} teamId={teamId}/>
               </Box>
               <Box display={!showExplanation ? 'none' : null}>
                 <Explanation toggleExplanation={toggleExplanation} />

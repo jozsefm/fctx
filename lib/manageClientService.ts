@@ -34,7 +34,7 @@ export const getOrganization = async () => {
   return orgCache
 }
 
-export const InviteTeamMembers = async (teamId: string, members: { name?: string; email: string }[]) => {
+export const inviteTeamMembers = async (teamId: string, members: { name?: string; email: string }[]) => {
   try {
     const result = await fetch(`/api/manage/invite`, {
       method: 'POST',

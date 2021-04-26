@@ -15,3 +15,21 @@ export const getEmailList = ref => {
   
   return trimSemis(emails)?.split(';')
 }
+
+export const getDuplicatedAddresses = emails => {
+  return Object.entries(
+    emails.reduce((acc, email) => {
+      if (acc.hasOwnProperty(email)) {
+        acc[email] = true
+      } else {
+        acc[email] = false
+      }
+      return acc
+    }, {})
+  ).reduce((acc, [email, duplicated]) => {
+    if (duplicated) {
+      acc.push(email)
+    }
+    return acc
+  }, [])
+}

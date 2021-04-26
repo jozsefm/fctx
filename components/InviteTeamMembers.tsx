@@ -1,14 +1,15 @@
 import { memo, Ref, useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Box, Flex, FormControl, FormErrorMessage, FormHelperText, FormLabel, Input, InputGroup, InputLeftElement, InputRightElement, Text, Button, Heading, Table, Thead, Tr, Th, Td, Tbody } from "@chakra-ui/react"
-import { CheckIcon } from "@chakra-ui/icons"
+import { CheckIcon, CloseIcon } from "@chakra-ui/icons"
 import { useEmailValidation } from "hooks/useEmailValidation"
 import { FaPlus } from 'react-icons/fa'
 import { HiOutlineMail } from 'react-icons/hi'
 import { IoIosSend } from 'react-icons/io'
 import { IoTrashBinSharp } from 'react-icons/io5'
 import styled from '@emotion/styled'
-import { getEmailList } from "lib/emailUtils"
+import { getDuplicatedAddresses, getEmailList } from "lib/emailUtils"
 import { TextButtonsActiveStyles, TextButtonsFocusStyles, TextButtonsHoverStyles } from 'elements/Button'
+import { inviteTeamMembers } from "lib/manageClientService"
 
 const EmailInputGroup = styled(InputGroup)`
    input {
@@ -35,21 +36,26 @@ const addEmailActiveStyles = {
   boxShadow: 'var(--chakra-shadows-outline)'
 }
 
-const defaultEmailErrorState = { single: false, multiple: false, missing: false }
+const defaultEmailErrorState = () => { return { single: false, multiple: false, missing: false, duplicated: [], existing: [] } }
 
-export default function InviteTeamMembers({ memberLimit }) {
+export default function InviteTeamMembers({ memberLimit, teamId }) {
   const emailRef: Ref<HTMLInputElement> = useRef()
+  const [sentRequest, setSentRequest] = useState(false)
   const [currentPage, setCurrentPage] = useState(0)
   const [invitees, setInvitees] : [ any[], any] = useState([])
   const [canSendIvites, setCanSendIvites] = useState(false)
+  const [confirmStep, setConfirmStep] = useState(false)
   const [faultyEmails, setFaultyEmails] = useState([])
   const [add, triggerAddition] = useState(false)
-  const [showErrors, setShowErrors] = useState({...defaultEmailErrorState})
+  const [showErrors, setShowErrors]: [
+    { single: boolean; multiple: boolean; missing: boolean; duplicated: string[], existing: string[] },
+    any
+  ] = useState({ ...defaultEmailErrorState() })
   const [isEmailValid, isEmailValidated, setEmailValidity] = useEmailValidation(emailRef)
 
   const resetEmailValidity = useCallback(() => {
     setEmailValidity({ reset: true })
-    setShowErrors({...defaultEmailErrorState})
+    setShowErrors({...defaultEmailErrorState()})
   }, [])
 
   const setMultipleEmailValidity = useCallback(() => {
@@ -67,8 +73,10 @@ export default function InviteTeamMembers({ memberLimit }) {
 
   const onAddEmail = useCallback(() => {
     if (!isEmailValidated) {
+      setEmailValidity({ force: { value: false } }) // the email is valid by definition and no error would display
+
       return setShowErrors({
-        ...defaultEmailErrorState,
+        ...defaultEmailErrorState(),
         missing: true
       })
     }
@@ -83,12 +91,44 @@ export default function InviteTeamMembers({ memberLimit }) {
       })
     }
 
+    let emailsToAdd
     if (emails.length) {
-      setInvitees([...invitees, ...emails.map(email => ({ name: '', email }))])
+      const duplicatedEntries = getDuplicatedAddresses(emails)
+      
+      if (duplicatedEntries.length) {
+        setEmailValidity({ force: { value: false } }) // the email is valid by definition and no error would display
+
+        return setShowErrors({
+          ...defaultEmailErrorState(),
+          duplicated: duplicatedEntries
+        })
+      }
+
+      const existingAddresses = invitees.map(invitee => invitee.email)
+      emailsToAdd = emails.reduce((acc, email) => {
+        if (existingAddresses.includes(email)) {
+          acc.existing.push(email)
+        } else {
+          acc.list.push(email)
+        }
+        return acc
+      }, { existing: [], list: [] })
+      
+      if (emailsToAdd.list.length !== emails.length) {
+        setEmailValidity({ force: { value: false } }) // the email is valid by definition and no error would display
+
+        setShowErrors({
+          ...defaultEmailErrorState(),
+          existing: emailsToAdd.existing
+        })
+      }
+
+      setInvitees([...invitees, ...emailsToAdd.list.map(email => ({ name: '', email }))])
     }
+
     if (emailRef.current) {
       emailRef.current.value = ''
-      setEmailValidity({ multiple: true })
+      !emailsToAdd.existing.length && setEmailValidity({ multiple: true })
     }
   }, [emailRef, invitees, isEmailValid, isEmailValidated, faultyEmails, showErrors])
 
@@ -148,6 +188,19 @@ export default function InviteTeamMembers({ memberLimit }) {
       setCurrentPage(maxPage - 1)
     }
   }, [maxPage, currentPage])
+
+  const onSend = useCallback(async () => {
+    setConfirmStep(true)
+    setSentRequest(true)
+  }, [])
+
+  const onConfirm = useCallback(async () => {
+    const results = await inviteTeamMembers(teamId, invitees)
+  }, [teamId, invitees])
+
+  const onCancel = useCallback(async () => {
+    setConfirmStep(false)
+  }, [])
   
   return (
     <>
@@ -172,12 +225,12 @@ export default function InviteTeamMembers({ memberLimit }) {
             <InputLeftElement children={<Box pos='relative' top='-4px'><HiOutlineMail color="#2aad67" fontSize='1.3rem' /></Box>} />
           </EmailInputGroup>
           <FormErrorMessage>{Object.entries(showErrors).map(([key, value]) => {
-            return !value
+            const message = getEmailErrors(key, value, faultyEmails)
+            return !message
               ? null
               : (
-                <Text key={key}>
-                  {key === 'missing' ? 'Missing address' : key === 'single' ? 'The email address is invalid' :
-                    `The following emails are invalid:${faultyEmails?.map(email => ` ${email.address}`)},`}
+                <Text key={key} color={key === 'existing' ? 'black' : null}>
+                  {message}
                 </Text>
               )
             })}
@@ -255,19 +308,51 @@ export default function InviteTeamMembers({ memberLimit }) {
           }
         </Flex>
       )}
-      <Flex mt='20px' justifyContent='center'>
-        <Button
-          disabled={!canSendIvites}
-          variant='solid'
-          colorScheme='grey'
-          size='sm'
-          backgroundColor='#64acff'
-          color='white'
-          leftIcon={<IoIosSend color='white' fontSize='1.1rem'/>}
-        >
-          Send invite{invitees.length > 1 ? 's' : ''}
-        </Button>
-      </Flex>
+      {confirmStep ? (
+        <Flex mt='40px' mb='20px' justifyContent='space-between'>
+          <Box backgroundColor='green.100'>
+            <Button
+              w='95px'
+              onClick={onConfirm}
+              disabled={!canSendIvites}
+              variant='outline'
+              colorScheme='green'
+              size='sm'
+              leftIcon={<CheckIcon pos='relative' top='-1px' fontSize='1.15rem'/>}
+            >
+              Confirm
+            </Button>
+          </Box>
+          <Text fontSize='1.1rem'>Are you sure?</Text>
+          <Box backgroundColor='blue.100'>
+            <Button
+              w='90px'
+              onClick={onCancel}
+              variant='outline'
+              colorScheme='blue'
+              size='sm'
+              leftIcon={<CloseIcon pos='relative' top='-2px' fontSize='0.8rem'/>}
+            >
+              Back
+            </Button>
+          </Box>
+        </Flex>
+      ): (
+        <Flex mt='20px' justifyContent='center'>
+          <Button
+            onClick={onSend}
+            disabled={!canSendIvites}
+            variant='solid'
+            colorScheme='grey'
+            size='sm'
+            backgroundColor='#64acff'
+            color='white'
+            leftIcon={<IoIosSend color='white' fontSize='1.1rem'/>}
+          >
+            Send invite{invitees.length > 1 ? 's' : ''}
+          </Button>
+        </Flex> 
+      )}
     </>
   )
 }
@@ -382,3 +467,29 @@ const Invitee = memo(({ invitee, index, update }: any) => {
     </Flex>
   )
 })
+
+const getEmailErrors = (key, value, faultyEmails) => {
+  if (value === true || value.length) {
+    if (key === 'missing') {
+      return 'Missing address'
+    }
+  
+    if (key === 'single') {
+      return 'The email address is invalid'
+    }
+  
+    if (key === 'multiple') {
+      return `The following emails are invalid:${faultyEmails?.map(email => ` ${email.address}`)},`
+    }
+    
+    if (key === 'duplicated' && value?.length) {
+      return `You tried to add the following emails twice:${value.map(email => ` ${email}`)},`
+    }
+    
+    if (key === 'existing' && value?.length) {
+      return `The following emails were already included:${value.map(email => ` ${email}`)},`
+    }
+  }
+  
+  return null
+}

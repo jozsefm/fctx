@@ -11,6 +11,8 @@ import { validPassword } from '../../../lib/passwordValidator'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
 import { dbQueryUserByAccountId } from 'lib/dynamoDb'
+import { checkEmailParam, EMAIL_ERRORS } from 'lib/emailUtilsServerOnly'
+import { sendTeamInvitation } from 'lib/sendEmail'
 
 const actionTypes = ['organization', 'invite']
 const allowedMethods = ['GET', 'POST']
@@ -52,28 +54,10 @@ export default withSession(async (req, res) => {
   }
 
   if (action === 'organization') {
-    const sessionUser = req.session?.get('user')
-
-    if (!sessionUser) {
-      logger.send({ message: `Attempt to list team members without a logged in user`, severity: 'WARNING' })
-      return res.status(400).json({ message: `032 -- Invalid session data` })
-    }
-
-    const { secret, accountId, orgId } = sessionUser
+    const { error, accountId, orgId } = checkSessionUser(req.session?.get('user'), logger)
     
-    if (!secret) {
-      logger.send({ message: `Attempt to list team members with a logged in user without a secret`, severity: 'WARNING' })
-      return res.status(400).json({ message: `032 -- Invalid session data` })
-    }
-
-    if (!accountId) {
-      logger.send({ message: `Attempt to list team members without an accountId`, severity: 'WARNING' })
-      return res.status(400).json({ message: `032 -- Invalid session data` })
-    }
-
-    if (!orgId) {
-      logger.send({ message: `Attempt to list team members without an orgId`, severity: 'WARNING' })
-      return res.status(400).json({ message: `032 -- Invalid session data` })
+    if (error) {
+      return res.status(400).json({ message: error })
     }
 
     try {
@@ -118,7 +102,7 @@ export default withSession(async (req, res) => {
       teams = teams.map((team, ti) => {
         return {
           ...team.data,
-          admins: team.data.admins.map((_, ai) => {
+          admins: team.data.admins.map((_, ai) => { // to replace the ids coming from Fanua with the real addresses stored in Dynamo
             return admins[ti][ai].Items[0].email.S
           })
         }
@@ -134,7 +118,121 @@ export default withSession(async (req, res) => {
     }
 
     return res.status(200).json({ teams, orgName: org.data.orgDisplayName })
-
-    // return res.end() // just to make sure it won't hang in some weird an mystical case
   }
+
+  if (action === 'invite') {
+    const { error } = checkSessionUser(req.session?.get('user'), logger)
+    
+    if (error) {
+      return res.status(400).json({ message: error })
+    }
+
+    let data: any
+
+    try {
+      data = JSON.parse(req.body)
+    } catch (error) {
+      logger.send({ message: 'Bad request - malformed request data', error, severity: 'WARNING' })
+      return res.status(400).json({ message: `045 -- Invalid request data` })
+    }
+
+    if (!data) {
+      logger.send({message: `Bad request - missing the data parameter`, severity: 'WARNING' })
+      return res.status(400).send(br('003', 'Missing parameters'))
+    }
+
+    const teamId = data.teamId
+    const members = data.members
+
+    if (!teamId || typeof teamId !== 'string' || teamId.length !== 40) {
+      logger.send({ message: 'Bad request - malformed teamId', severity: 'WARNING' })
+      return res.status(400).json({ message: `046 -- Invalid request` })
+    }
+
+    if (!members || !Array.isArray(members) || !members.length || members.length > 50000 || typeof members[0].email !== 'string') {
+      logger.send({ message: 'Bad request - invalid members data', severity: 'WARNING' })
+      return res.status(400).json({ message: `047 -- Invalid request` })
+    }
+
+    let emails
+    try {
+      emails = members.reduce((acc, member) => {
+        const email = member.email
+        const { error } = checkEmailParam(email, logger)
+        if (error) {
+          if (error === EMAIL_ERRORS.BURNER) {
+            acc.burner.push(email)
+          } else {
+            throw new Error('invalid request')
+          }
+        } else {
+          acc.valid.push(member)
+        }
+        return acc
+      }, {burner: [], valid: []})
+    } catch (error) {
+      if (error.message === 'invalid request') {
+        return res.end() // non burner issues should be caught client side, it's likely an attack attempt
+      } else {
+        logger.send({ message: 'Unexpected error while validating team invitiation list', error, severity: 'FATAL' })
+        return res.status(400).json({ message: `048 -- Invalid request` })
+      }
+    }
+
+    let failedDelivery = []
+    if (emails.valid.length) {
+      for await (let result of deliverEmails(emails.valid, logger)) {
+        const { email, failed } = result
+        if (failed) {
+          failedDelivery.push(email)
+        }
+      }
+    }
+
+    return res.status(200).json({ message: 'processed', failedDelivery, burner: emails.burner })
+  }
+  
+  return res.end() // just to make sure it won't hang in some weird an mystical case
 })
+
+// -------------------------- HELPER METHODS -----------------------------
+
+const checkSessionUser = (sessionUser, logger) => {
+  if (!sessionUser) {
+    logger.send({ message: `Attempt to list team members without a logged in user`, severity: 'WARNING' })
+    return { error: `032 -- Invalid session data` }
+  }
+
+  const { secret, accountId, orgId } = sessionUser
+
+  if (!secret) {
+    logger.send({ message: `Attempt to list team members with a logged in user without a secret`, severity: 'WARNING' })
+    return { error: `032 -- Invalid session data` }
+  }
+
+  if (!accountId) {
+    logger.send({ message: `Attempt to list team members without an accountId`, severity: 'WARNING' })
+    return { error: `032 -- Invalid session data` }
+  }
+
+  if (!orgId) {
+    logger.send({ message: `Attempt to list team members without an orgId`, severity: 'WARNING' })
+    return { error: `032 -- Invalid session data` }
+  }
+
+  return { accountId, orgId }
+}
+
+async function* deliverEmails(members, logger) {
+  for (let member of members) {
+    const email = member.email
+    let failed = false
+    try {
+      // await sendTeamInvitation(member.email, member.name) //TODO add the rest of the parameters
+    } catch (error) {
+      logger.send({ message: `Failed to deliver invitation email`, email, error })
+      failed = true
+    }
+    yield { email, failed }
+  }
+}

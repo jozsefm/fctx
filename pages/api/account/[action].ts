@@ -15,6 +15,7 @@ import { MAX_REQUESTS, requestLevelLimitMap } from 'constants/rateLimiting'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
 import { DEFAULT_GROUP_ID, DEFAULT_GROUP_NAME, USER_TYPES } from 'constants/generic'
+import { checkEmailParam } from 'lib/emailUtilsServerOnly'
 
 const actionTypes = ['signup', 'resend', 'reset', 'team']
 const accountTypes = ['personal', 'team']
@@ -426,23 +427,9 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.end()
     }
   } else if (action === 'reset') {
-    if (!email) {
-      logger.send({ message: `Bad request - missing address: ${!email}`, severity: 'WARNING' })
-      return res.end()
-    }
-  
-    if (!email.length || email.length > 100) {
-      logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars: ${email.slice(0, 30)} - likely a bot or attacker`, severity: 'WARNING' })
-      return res.end()
-    }
-  
-    if (!isValidByProEmailValidator(email)) {
-      logger.send({ message: `Invalid email address was used: ${email} - likely a bot or attacker`, severity: 'WARNING' })
-      return res.end()
-    }
-  
-    if (isEmailBurner(email)) {
-      logger.send({ message: `One time email address was used: ${email}`, severity: 'WARNING' })
+    const { error } = checkEmailParam(email, logger)
+
+    if (error) {
       return res.end()
     }
 

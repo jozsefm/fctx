@@ -19,7 +19,7 @@ export const errorMap = {
   '013': SERVER_ERROR,
   '014': SERVER_ERROR,
   '015': CLIENT_ERROR,
-  '016': `You can't use a burner email address to sign up.`,
+  '016': `You can't use a burner or low-reputation email address to sign up.`,
   '017': CLIENT_ERROR,
   '018': CLIENT_ERROR,
   '019': CLIENT_ERROR,
@@ -48,4 +48,8 @@ export const errorMap = {
   '042': CLIENT_ERROR,
   '043': CLIENT_ERROR,
   '044': CLIENT_ERROR,
+  '045': CLIENT_ERROR,
+  '046': CLIENT_ERROR,
+  '047': CLIENT_ERROR,
+  '048': CLIENT_ERROR,
 }

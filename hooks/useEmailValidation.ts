@@ -6,8 +6,22 @@ export function useEmailValidation(emailRef) {
   const [isEmailValid, setIsEmailValid] : [boolean, any] = useState(true)
   const [isEmailValidated, setIsEmailValidated] : [boolean, any] = useState(false)
 
-  const setEmailValidity = useCallback(({ reset, multiple, value }) => {
-    if (reset) {
+  const setEmailValidity = useCallback((config) => {
+    let force, reset, multiple, value
+    // using function parameter desctructuring lead to a runtime error "_ref is undefined"
+    // it was coming from the compiled code that used _ref.reset, _ref.multiple ...
+    // to implement the destructoring but when the function is called without any argument
+    // which happens many times, it died..., weird, might worth to file an issue btw.
+    if (config) {
+      reset = config.reset
+      multiple = config.multiple
+      value = config.value
+      force = config.force
+    }
+    if (force) {
+      setIsEmailValid(force.value)
+      setIsEmailValidated(true)
+    } else if (reset) {
       setIsEmailValid(true)
       setIsEmailValidated(false)
     } else {
