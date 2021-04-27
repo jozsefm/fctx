@@ -103,7 +103,12 @@ export const faunaSignUp = async ({
     userParams.data.isOrgAdmin = true
     userParams.data.isTeamAdmin = true
     userParams.data.orgId = orgId
-    userParams.data.teamIds = [teamId]
+    userParams.data.teams = [{
+      admin: true,
+      member: false,
+      teamId,
+      teamHandler
+    }]
   }
 
   try {

@@ -10,7 +10,6 @@ import styled from '@emotion/styled'
 import { getDuplicatedAddresses, getEmailList } from "lib/emailUtils"
 import { TextButtonsActiveStyles, TextButtonsFocusStyles, TextButtonsHoverStyles } from 'elements/Button'
 import { inviteTeamMembers } from "lib/manageClientService"
-import { UserContext } from "contexts/UserProvider"
 
 const EmailInputGroup = styled(InputGroup)`
    input {
@@ -40,7 +39,6 @@ const addEmailActiveStyles = {
 const defaultEmailErrorState = () => { return { single: false, multiple: false, missing: false, duplicated: [], existing: [] } }
 
 export default function InviteTeamMembers({ memberLimit, teamId }) {
-  const { user } = useContext(UserContext)
   const emailRef: Ref<HTMLInputElement> = useRef()
   const [sentRequest, setSentRequest] = useState(false)
   const [currentPage, setCurrentPage] = useState(0)
@@ -197,8 +195,8 @@ export default function InviteTeamMembers({ memberLimit, teamId }) {
   }, [])
 
   const onConfirm = useCallback(async () => {
-    const results = await inviteTeamMembers(teamId, user.email, invitees)
-  }, [teamId, invitees, user])
+    const results = await inviteTeamMembers(teamId, invitees)
+  }, [teamId, invitees])
 
   const onCancel = useCallback(async () => {
     setConfirmStep(false)

@@ -34,7 +34,7 @@ export const getOrganization = async () => {
   return orgCache
 }
 
-export const inviteTeamMembers = async (teamId: string, sender: string, members: { name?: string; email: string }[]) => {
+export const inviteTeamMembers = async (teamId: string, members: { name?: string; email: string }[]) => {
   try {
     const result = await fetch(`/api/manage/invite`, {
       method: 'POST',
@@ -42,7 +42,7 @@ export const inviteTeamMembers = async (teamId: string, sender: string, members:
         'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
       },
       body: JSON.stringify({
-        teamId, members, sender
+        teamId, members
       })
     })
 

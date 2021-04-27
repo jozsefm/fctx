@@ -4,7 +4,7 @@ import { isEmailBurner } from 'burner-email-providers'
 import withSession from "../../../lib/session"
 import isAuthorized from '../../../lib/devAuthorizer'
 import { getLogger } from '../../../lib/logger'
-import { serverClient, sessionClient } from '../../../lib/faunaDb'
+import { faunaGetOrgbyOrgId, faunaGetTeambyTeamId, serverClient, sessionClient } from '../../../lib/faunaDb'
 import { CONFIRMED, UNCONFIRMED } from '../../../constants/registrationStatus'
 import br from '../../../lib/badRequest'
 import { isValidByProEmailValidator } from '../../../lib/emailValidator'
@@ -143,10 +143,10 @@ export default withSession(async (req, res) => {
     teamHandler = teamHandler || DEFAULT_GROUP_NAME
 
     const groupId = orgHandler + '/' + teamHandler
+    const isInOrg = groupId !== DEFAULT_GROUP_ID
+    const isInTeam = teamHandler !== DEFAULT_GROUP_NAME
 
-    const isInTeam = groupId !== DEFAULT_GROUP_ID
-
-    if (isInTeam) {
+    if (isInOrg) {
       logger.config({
         accountType: USER_TYPES.TEAM,
         teamHandler,
@@ -205,28 +205,76 @@ export default withSession(async (req, res) => {
       logger.send({ message: `No secret returned from FaunaDB while logging in the user` })
       return res.status(400).json({ message: `024 -- I don't understand yet`, ...loginLimits })
     } else {
-      const isTeam = Boolean(user.data.orgId)
+      const isTeam = isInTeam && Boolean(user.data.teams?.length)
       // https://docs.fauna.com/fauna/current/api/fql/functions/login?lang=javascript
       // needed to later authorize and look up the logged in user from the DB
       const sessionUser: {
         secret: string;
         ref: string;
         accountId: string;
-        type: 'personal' | 'team'
-        orgId?: string;
-        isOrgAdmin?: boolean;
-        isTeamAdmin?: boolean;
-        teamId?: string[];
+        type: 'personal' | 'team';
+        userEmail: string;
+        orgData?: {
+          orgId?: string;
+          isOrgAdmin?: boolean;
+          orgDisplayName?: string;
+          orgHandler?: string;
+        }
+        teamData?: {
+          teamId?: string[];
+          isTeamAdmin?: boolean;
+          teamDisplayName?: string;
+          teamHandler?: string;
+        }  
       } = {
         secret: loginRes.secret,
         ref: loginRes.instance,
-        type: isTeam ? 'team' : 'personal',
-        accountId: dynaUser.Item.accountId.S
+        type: isInOrg ? 'team' : 'personal',
+        accountId: dynaUser.Item.accountId.S,
+        userEmail: email
       }
-      
-      if (user.data.isOrgAdmin) {
-        sessionUser.isOrgAdmin = true
-        sessionUser.orgId = user.data.orgId
+
+      if (isTeam) {
+        let dbTeam
+        try {
+          const team = user.data.teams.find(({ teamHandler: handler }) => handler === teamHandler)
+          dbTeam = await faunaGetTeambyTeamId(team.teamId)
+        } catch (error) {
+          if (error && error.name === 'NotFound') {
+            logger.send({ message: `The team was not found in the database`, severity: 'FATAL' })
+            return res.status(400).json({ message: `052 -- Non existing team` })
+          } else {
+            logger.send({ message: `FaunaDB error while querying a team`, error })
+            return res.status(500).json({ message: `051 -- Database error while getting the team data` })
+          }
+        }
+
+        sessionUser.teamData = {
+          teamId: dbTeam.data.teamId,
+          teamHandler: dbTeam.data.teamHandler,
+          teamDisplayName: dbTeam.data.teamDisplayName
+        }
+      }
+
+      if (isInOrg) {
+        let dbOrg
+        try {
+          dbOrg = await faunaGetOrgbyOrgId(user.data.orgId)
+        } catch (error) {
+          if (error && error.name === 'NotFound') {
+            logger.send({ message: `The organization was not found in the database`, severity: 'FATAL' })
+            return res.status(400).json({ message: `053 -- Non existing organization` })
+          } else {
+            logger.send({ message: `FaunaDB error while querying an organization`, error })
+            return res.status(500).json({ message: `054 -- Database error while getting the organization data` })
+          }
+        }
+
+        sessionUser.orgData = {
+          orgId: dbOrg.data.orgId,
+          orgHandler: dbOrg.data.orgHandler,
+          orgDisplayName: dbOrg.data.orgDisplayName
+        }
       }
 
       req.session.set("user", sessionUser)
@@ -236,10 +284,8 @@ export default withSession(async (req, res) => {
       return res.status(200).json({
         message: 'LOGGEDIN',
         name: dynaUser.Item.name.S,
-        isOrgAdmin: sessionUser.isOrgAdmin,
-        isTeamAdmin: sessionUser.isTeamAdmin,
-        type: sessionUser.type,
-        email
+        isOrgAdmin: user.data.isOrgAdmin,
+        type: sessionUser.type
       })
     }
   } else if (action === 'logout') {

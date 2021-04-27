@@ -12,7 +12,8 @@ import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
 import { dbQueryUserByAccountId } from 'lib/dynamoDb'
 import { checkEmailParam, EMAIL_ERRORS } from 'lib/emailUtilsServerOnly'
-import { sendTeamInvitation } from 'lib/sendEmail'
+import { getEmailActionData, sendTeamInvitation } from 'lib/sendEmail'
+import { isValidByProEmailValidator } from 'lib/emailValidator'
 
 const actionTypes = ['organization', 'invite']
 const allowedMethods = ['GET', 'POST']
@@ -54,7 +55,9 @@ export default withSession(async (req, res) => {
   }
 
   if (action === 'organization') {
-    const { error, accountId, orgId } = checkSessionUser(req.session?.get('user'), logger)
+    const { error, accountId, orgData } = checkSessionUser(req.session?.get('user'), logger)
+    const { orgId } = orgData
+    // TODO maybe check if orgData is valid
     
     if (error) {
       return res.status(400).json({ message: error })
@@ -121,7 +124,7 @@ export default withSession(async (req, res) => {
   }
 
   if (action === 'invite') {
-    const { error } = checkSessionUser(req.session?.get('user'), logger)
+    const { error, orgData, userEmail } = checkSessionUser(req.session?.get('user'), logger)
     
     if (error) {
       return res.status(400).json({ message: error })
@@ -143,7 +146,6 @@ export default withSession(async (req, res) => {
 
     const teamId = data.teamId
     const members = data.members
-    const sender = data.sender
 
     if (!teamId || typeof teamId !== 'string' || teamId.length !== 40) {
       logger.send({ message: 'Bad request - malformed teamId', severity: 'WARNING' })
@@ -155,11 +157,8 @@ export default withSession(async (req, res) => {
       return res.status(400).json({ message: `047 -- Invalid request` })
     }
 
-    if (sender) {
-      // TODO validate
-    }
-
     let emails
+    // TODO check double inclusions again
     try {
       emails = members.reduce((acc, member) => {
         const email = member.email
@@ -184,9 +183,26 @@ export default withSession(async (req, res) => {
       }
     }
 
+    let team
+    try {
+      team = await faunaGetTeambyTeamId(teamId)
+    } catch (error) {
+      if (error && error.name === 'NotFound') {
+        logger.send({ message: `The team was not found in the database`, severity: 'FATAL' })
+        return res.status(400).json({ message: `050 -- Non existing team` })
+      } else {
+        logger.send({ message: `FaunaDB error while querying a team`, error })
+        return res.status(500).json({ message: `051 -- Database error while getting the team data` })
+      }
+    }
+
     let failedDelivery = []
     if (emails.valid.length) {
-      for await (let result of deliverEmails(emails.valid, logger)) {
+      const teamData = {
+        teamDisplayName: team.data.teamDisplayName,
+        teamHandler: team.data.teamHandler
+      }
+      for await (let result of deliverEmails(emails.valid, userEmail, teamData, orgData, logger)) {
         const { email, failed } = result
         if (failed) {
           failedDelivery.push(email)
@@ -208,7 +224,7 @@ const checkSessionUser = (sessionUser, logger) => {
     return { error: `032 -- Invalid session data` }
   }
 
-  const { secret, accountId, orgId } = sessionUser
+  const { secret, accountId, orgData, teamData, userEmail } = sessionUser
 
   if (!secret) {
     logger.send({ message: `Attempt to list team members with a logged in user without a secret`, severity: 'WARNING' })
@@ -220,20 +236,28 @@ const checkSessionUser = (sessionUser, logger) => {
     return { error: `032 -- Invalid session data` }
   }
 
-  if (!orgId) {
-    logger.send({ message: `Attempt to list team members without an orgId`, severity: 'WARNING' })
+  if (!orgData) {
+    logger.send({ message: `Attempt to list team members without organization data`, severity: 'WARNING' })
     return { error: `032 -- Invalid session data` }
   }
 
-  return { accountId, orgId }
+  if (userEmail && (typeof userEmail !== 'string' || !userEmail.length || userEmail.length > 100) || !isValidByProEmailValidator(userEmail)) {
+    logger.send({ message: 'Bad request - invalid sender email', severity: 'FATAL' })
+    return { error: `032 -- Invalid session data` }
+  }
+
+  return { accountId, orgData, teamData, userEmail }
 }
 
-async function* deliverEmails(members, logger) {
+async function* deliverEmails(members, sender, teamData, orgData, logger) {
+  const { orgDisplayName, orgHandler } = orgData
+  const { teamDisplayName, teamHandler } = teamData
+  const { appEnvironment, id: inviteToken, link: invitationLink } = getEmailActionData('invite')
   for (let member of members) {
     const email = member.email
     let failed = false
     try {
-      // await sendTeamInvitation(member.email, member.name) //TODO add the rest of the parameters
+      await sendTeamInvitation(member.email, member.name, sender, invitationLink, teamDisplayName, teamHandler, orgDisplayName, orgHandler) //TODO add the rest of the parameters
     } catch (error) {
       logger.send({ message: `Failed to deliver invitation email`, email, error })
       failed = true

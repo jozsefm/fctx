@@ -52,4 +52,10 @@ export const errorMap = {
   '046': CLIENT_ERROR,
   '047': CLIENT_ERROR,
   '048': CLIENT_ERROR,
+  '049': CLIENT_ERROR,
+  '050': CLIENT_ERROR, // Non existing team
+  '051': SERVER_ERROR, // Database error while getting the team data
+  '052': CLIENT_ERROR, // Non existing team
+  '053': CLIENT_ERROR, // Non existing organization
+  '054': SERVER_ERROR, // Database error while getting the organization data
 }

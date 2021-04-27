@@ -2,14 +2,14 @@ import { NextApiRequest, NextApiResponse } from 'next'
 import { query as q } from 'faunadb'
 import { v4 as uuidv4 } from 'uuid'
 import { isEmailBurner } from 'burner-email-providers'
-import isAuthorized from '../../../lib/devAuthorizer'
-import { getLogger } from '../../../lib/logger'
-import { faunaSignUp, faunaDeleteUserRecords, serverClient, faunaCheckIfOrgIsUnique, faunaGetOrgsbyOrgIds, faunaGetTeamsbyTeamIds } from '../../../lib/faunaDb'
-import { CONFIRMED, UNCONFIRMED } from '../../../constants/registrationStatus'
-import { sendSignUpConfirmation, sendPasswordReset, sendTeamReminder } from '../../../lib/sendEmail'
-import br from '../../../lib/badRequest'
-import { isValidByProEmailValidator } from '../../../lib/emailValidator'
-import { validPassword } from '../../../lib/passwordValidator'
+import isAuthorized from 'lib/devAuthorizer'
+import { getLogger } from 'lib/logger'
+import { faunaSignUp, faunaDeleteUserRecords, serverClient, faunaCheckIfOrgIsUnique, faunaGetOrgsbyOrgIds, faunaGetTeamsbyTeamIds } from 'lib/faunaDb'
+import { CONFIRMED, UNCONFIRMED } from 'constants/registrationStatus'
+import { sendSignUpConfirmation, sendPasswordReset, sendTeamReminder, getEmailActionData } from 'lib/sendEmail'
+import br from 'lib/badRequest'
+import { isValidByProEmailValidator } from 'lib/emailValidator'
+import { validPassword } from 'lib/passwordValidator'
 import { dbGetUser, dbSignup, dbDeleteUser, dbDeleteTeam, dbGetTeamUserByEmail } from 'lib/dynamoDb'
 import { MAX_REQUESTS, requestLevelLimitMap } from 'constants/rateLimiting'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
@@ -207,7 +207,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.status(500).send('014 -- Database error at signup.')
     }
 
-    const { appEnvironment, id: confirmToken, link: confirmLink } = getEmailStuff('confirm')
+    const { appEnvironment, id: confirmToken, link: confirmLink } = getEmailActionData('confirm')
     const now = Date.now()
 
     try {
@@ -387,7 +387,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.end()
     }
 
-    const { appEnvironment, id: confirmToken, link: confirmLink } = getEmailStuff('confirm')
+    const { appEnvironment, id: confirmToken, link: confirmLink } = getEmailActionData('confirm')
     const name = dynaUser.Item.name.S
     
     try {
@@ -497,7 +497,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.status(400).send('026 -- Tried to reset an unconfirmed accounts')
     }
 
-    const { appEnvironment, id: resetToken, link: resetLink } = getEmailStuff('reset')
+    const { appEnvironment, id: resetToken, link: resetLink } = getEmailActionData('reset')
     
     try {
       // try to update the user in the db before sending an email 
@@ -637,17 +637,6 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   }
 
   return res.end() // just to make sure it won't hang in some weird an mystical case
-}
-
-
-function getEmailStuff(action) {
-  const appEnvironment = process.env.VERCEL_URL
-  const id = uuidv4()
-  const baseUrl = `${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${appEnvironment}`
-  const link = action === 'reset'
-    ? `${baseUrl}/new-password/?resetToken=${id}&token=${process.env.EMAIL_TOKEN}`
-    : `${baseUrl}/api/${action}/${id}?token=${process.env.EMAIL_TOKEN}`
-  return { appEnvironment, id, link }
 }
 
 function isTeam(teamHandler) {

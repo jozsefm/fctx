@@ -1,4 +1,5 @@
 import { SESClient, SendTemplatedEmailCommand } from '@aws-sdk/client-ses'
+import { v4 as uuidv4 } from 'uuid'
 import { DEFAULT_GROUP_ID, DEFAULT_GROUP_NAME, EMAIL_FROM } from '../constants/generic'
 import { sendLog } from './logger'
 
@@ -94,8 +95,8 @@ export const sendTeamReminder = async (address, name, group) => {
   return ses.send(email)
 }
 
-export const sendTeamInvitation = async (address, name, sender?, invitationLink?, teamDisplayName?, teamHandler?, orgDisplayName?, orgHandler?) => {
-  const templateData = { name, invitationLink, sender, teamDisplayName, teamHandler, orgDisplayName, orgHandler }
+export const sendTeamInvitation = async (address, name, sender, invitationLink, teamDisplayName, teamHandler, organizationDisplayName, orgHandler) => {
+  const templateData = { name, invitationLink, sender, teamDisplayName, teamHandler, organizationDisplayName, orgHandler }
   const email = new SendTemplatedEmailCommand({
     Template: 'TeamInvitation',
     Destination: {
@@ -107,4 +108,14 @@ export const sendTeamInvitation = async (address, name, sender?, invitationLink?
   })
 
   return ses.send(email)
+}
+
+export function getEmailActionData(action) {
+  const appEnvironment = process.env.VERCEL_URL
+  const id = uuidv4()
+  const baseUrl = `${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${appEnvironment}`
+  const link = action === 'reset'
+    ? `${baseUrl}/new-password/?resetToken=${id}&token=${process.env.EMAIL_TOKEN}`
+    : `${baseUrl}/api/${action}/${id}?token=${process.env.EMAIL_TOKEN}`
+  return { appEnvironment, id, link }
 }
