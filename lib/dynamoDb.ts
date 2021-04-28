@@ -108,19 +108,6 @@ export const dbDeleteOrganization = async (orgId) => {
   return db.send(command)
 }
 
-export const dbDeleteRole = async (orgId) => {
-  const command = new DeleteItemCommand({
-    TableName: 'organizations',
-    Key: {
-      orgId: {
-        S: orgId
-      }
-    }
-  })
-
-  return db.send(command)
-}
-
 
 export const dbGetTeamUserByEmail = async (email) => {
   const command = new QueryCommand({
@@ -151,4 +138,13 @@ const rollBackOrg = async (orgId) => {
     })
     throw error
   }
+}
+
+export const dbRollbackInvitedUser = async (email, groupId, logger) => {
+  try {
+    await dbDeleteUser(email, groupId)
+  } catch (error) {
+    return logger.send({ message: `Failed to rollback invited user`, email, error, db: 'dynamo', severity: 'FATAL' })
+  }
+  logger.send({ message: `Rollbacked invited user`, email, db: 'dynamo' })
 }

@@ -102,7 +102,7 @@ export function OrganizationView(props) {
   const onTeamAddCbs = useMemo(() => {
     return teams.map((team) => {
       return () => {
-        setMemberLimit(team.maxMembers - team.members.length)
+        setMemberLimit(team.maxMembers - Object.keys(team.members).length)
         setCurrentTeamId(team.teamId)
         onOpen()
       }
@@ -142,74 +142,77 @@ export function OrganizationView(props) {
                 </Tr>
               </Thead>
               <Tbody>
-                {teams.map((team, tIndex) => (
-                  <Tr>
-                    <Td textAlign="center">{team.teamDisplayName} / <Text as='span' fontSize='0.85rem' fontStyle='italic' fontWeight='bold' color='#353535'>{team.teamHandler}</Text></Td>
-                    <Td textAlign="center" isNumberic>{team.members.length} / {team.maxMembers}</Td>
-                    <Td textAlign="center">{team.admins}</Td>
-                    <TdCap textAlign="center">{team.status}</TdCap>
-                    <Td textAlign="center">
-                      <Stack direction="row" spacing={2}>
-                        <Tooltip
-                          label="Edit Team"
-                          aria-label="A tooltip saying: Edit Team"
-                          fontSize="sm"
-                          placement={tooltipStart}
-                          closeOnClick
-                          isOpen={isEditTooltipOpen}
-                        >
-                          <ActionButton
-                            data-tooltip-id='1'
-                            leftIcon={<BiEdit fontSize='1.4rem' />}
-                            variant="outline"
-                            size='sm'
-                            colorScheme='green'
-                            onMouseEnter={openEditTooltip}
-                            onMouseLeave={closeEditTooltip}
-                            onClick={onTeamEditCbs[tIndex]}
-                          />
-                        </Tooltip>
-                        <Tooltip
-                          label="Add New User"
-                          aria-label="A tooltip saying: Add New User"
-                          fontSize="sm"
-                          placement={tooltipStart}
-                          closeOnClick
-                          isOpen={isAddTooltipOpen}
-                        >
-                          <ActionButton
-                            data-tooltip-id='2'
-                            leftIcon={<RiUserAddLine fontSize='1.35rem' />}
-                            variant="outline"
-                            size='sm'
-                            colorScheme='blue'
-                            onMouseEnter={openAddTooltip}
-                            onMouseLeave={closeAddTooltip}
-                            onClick={onTeamAddCbs[tIndex]}
-                          />
-                        </Tooltip>
-                        <Tooltip
-                          label="Delete Team"
-                          aria-label="A tooltip saying: Delete Team"
-                          fontSize="sm"
-                          placement={tooltipStart}
-                          closeOnClick
-                          isOpen={isDeleteTooltipOpen}
-                        >
-                          <ActionButton
-                            data-tooltip-id='3'
-                            leftIcon={<IoTrashBinSharp
-                            fontSize='1.4rem' />}
-                            variant="outline"
-                            size='sm'
-                            colorScheme='red'
-                            disabled
-                          />
-                        </Tooltip>
-                      </Stack>
-                    </Td>
-                  </Tr>
-                ))}
+                {teams.map((team, tIndex) => {
+                  const currentMembers = Object.keys(team.members).length
+                  return (
+                    <Tr>
+                      <Td textAlign="center">{team.teamDisplayName} / <Text as='span' fontSize='0.85rem' fontStyle='italic' fontWeight='bold' color='#353535'>{team.teamHandler}</Text></Td>
+                      <Td textAlign="center" isNumberic>{currentMembers} / {team.maxMembers}</Td>
+                      <Td textAlign="center">{team.admins}</Td>
+                      <TdCap textAlign="center">{team.status}</TdCap>
+                      <Td textAlign="center">
+                        <Stack direction="row" spacing={2}>
+                          <Tooltip
+                            label="Edit Team"
+                            aria-label="A tooltip saying: Edit Team"
+                            fontSize="sm"
+                            placement={tooltipStart}
+                            closeOnClick
+                            isOpen={isEditTooltipOpen}
+                          >
+                            <ActionButton
+                              data-tooltip-id='1'
+                              leftIcon={<BiEdit fontSize='1.4rem' />}
+                              variant="outline"
+                              size='sm'
+                              colorScheme='green'
+                              onMouseEnter={openEditTooltip}
+                              onMouseLeave={closeEditTooltip}
+                              onClick={onTeamEditCbs[tIndex]}
+                            />
+                          </Tooltip>
+                          <Tooltip
+                            label="Add New User"
+                            aria-label="A tooltip saying: Add New User"
+                            fontSize="sm"
+                            placement={tooltipStart}
+                            closeOnClick
+                            isOpen={isAddTooltipOpen}
+                          >
+                            <ActionButton
+                              data-tooltip-id='2'
+                              leftIcon={<RiUserAddLine fontSize='1.35rem' />}
+                              variant="outline"
+                              size='sm'
+                              colorScheme='blue'
+                              onMouseEnter={openAddTooltip}
+                              onMouseLeave={closeAddTooltip}
+                              onClick={onTeamAddCbs[tIndex]}
+                            />
+                          </Tooltip>
+                          <Tooltip
+                            label="Delete Team"
+                            aria-label="A tooltip saying: Delete Team"
+                            fontSize="sm"
+                            placement={tooltipStart}
+                            closeOnClick
+                            isOpen={isDeleteTooltipOpen}
+                          >
+                            <ActionButton
+                              data-tooltip-id='3'
+                              leftIcon={<IoTrashBinSharp
+                                fontSize='1.4rem' />}
+                              variant="outline"
+                              size='sm'
+                              colorScheme='red'
+                              disabled
+                            />
+                          </Tooltip>
+                        </Stack>
+                      </Td>
+                    </Tr>
+                  )
+                })}
               </Tbody>
             </Table>
           </>

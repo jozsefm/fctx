@@ -1,5 +1,5 @@
 import { DEFAULT_GROUP_ID, TEAM_STATUS } from 'constants/generic'
-import { UNCONFIRMED } from 'constants/registrationStatus'
+import { ACTIVE, INVITED, UNCONFIRMED } from 'constants/registrationStatus'
 import faunadb, { query as q } from 'faunadb'
 import { sendLog } from './logger'
 
@@ -37,8 +37,8 @@ export const faunaSignUp = async ({
         orgId,
         orgHandler,
         orgDisplayName,
-        admins: [userId],
-        teams: [teamId],
+        admins:  { [userId]: ACTIVE },
+        teams:  { [teamId]: TEAM_STATUS.ACTIVE }
       }
     }
 
@@ -47,8 +47,8 @@ export const faunaSignUp = async ({
         teamId,
         teamHandler,
         teamDisplayName,
-        admins: [userId],
-        members: [],
+        admins: { [userId]: ACTIVE },
+        members: {},
         maxMembers: members,
         organization: orgId,
         status: TEAM_STATUS.ACTIVE,
@@ -64,6 +64,7 @@ export const faunaSignUp = async ({
         worker: 'FAUNA-DB',
         action: 'TEAM SIGNUP',
         message: 'Failed to create organization',
+        db: 'fauna',
         identity
       })
 
@@ -79,6 +80,7 @@ export const faunaSignUp = async ({
         worker: 'FAUNA-DB',
         action: 'TEAM SIGNUP',
         message: 'Failed to create team',
+        db: 'fauna',
         identity
       })
 
@@ -101,14 +103,15 @@ export const faunaSignUp = async ({
 
   if (isTeamUser) {
     userParams.data.isOrgAdmin = true
-    userParams.data.isTeamAdmin = true
     userParams.data.orgId = orgId
-    userParams.data.teams = [{
-      admin: true,
-      member: false,
-      teamId,
-      teamHandler
-    }]
+    userParams.data.teams = {
+      [teamId]: {
+        teamId,
+        teamHandler,
+        admin: true,
+        member: false,
+      }
+    }
   }
 
   try {
@@ -120,6 +123,7 @@ export const faunaSignUp = async ({
       worker: 'FAUNA-DB',
       action: 'TEAM SIGNUP',
       message: 'Failed to create user',
+      db: 'fauna',
       identity
     })
 
@@ -149,6 +153,7 @@ const rollback = async (ref, failure, entity, identity, throwError?) => {
       action: 'TEAM SIGNUP',
       message: `Failed to roll back ${entity} after failed ${failure}`,
       severity: 'FATAL',
+      db: 'fauna',
       identity,
       error
     })
@@ -201,22 +206,71 @@ export const faunaGetTeambyTeamId = async teamId => serverClient.query(q.Get(q.M
 
 export const faunaGetOrgbyOrgId = async orgId => serverClient.query(q.Get(q.Match(q.Index('organization_by_orgId'), orgId)))
 
-export const faunaInviteTeamUser = async ({
-  dynaUser,
+export const faunaCreateInvitedUser = async ({
+  teamId,
+  teamHandler,
+  accountId,
   inviteToken,
   appEnvironment
 }) => {
-  return serverClient.query(
-    q.Create(
-      q.Collection('users'),
-      {
-        data: {
-          email: dynaUser.Item.accountId.S,
-          inviteToken,
-          inviteExpiryStart: Date.now(),
-          appEnvironment
+  const team: any = await serverClient.query(q.Get(q.Match(q.Index('team_by_teamId'), teamId)))
+
+  return Promise.all([
+    serverClient.query(
+      q.Create(
+        q.Collection('Users'),
+        {
+          data: {
+            email: accountId,
+            inviteToken,
+            inviteExpiryStart: Date.now(),
+            appEnvironment,
+            team: {
+              teamId,
+              teamHandler,
+              member: true,
+            }
+          },
         },
-      },
+      )
+    ),
+    serverClient.query(
+      q.Update(
+        team.ref,
+        {
+          members: {
+            [accountId]: INVITED
+          }  
+        }
+      )
     )
-  )
+  ])
+}
+
+export const faunaRollbackInvitation = async (user, team, logger) => {
+  const accountId = user.data.email
+  try {
+    await serverClient.query(
+      q.Delete(user.ref)
+    )
+  } catch (error) {
+    return logger.send({ message: `Failed to rollback invited user`, email: accountId, error, db: 'fauna', severity: 'FATAL' })
+  }
+  logger.send({ message: `Rollbacked invited user`, email: accountId, db: 'fauna' })
+  
+  try {
+    await serverClient.query(
+      q.Update(
+        team.ref,
+        {
+          members: {
+            [accountId]: null
+          }  
+        }
+      )
+    )
+  } catch (error) {
+    return logger.send({ message: `Failed to rollback team changes in ${team.data.teamHandler}`, email: accountId, error, db: 'fauna', severity: 'FATAL' })
+  }
+  logger.send({ message: `Rollbacked team changes`, db: 'fauna' })
 }

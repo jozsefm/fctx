@@ -76,7 +76,7 @@ const ForgotModalContent = ({onNavigation}) => {
 
     const teamReminder = forgotten === 'team'
     setEmailValidity()
-    if (email && isEmailValid && (teamReminder || !isMember || (org && isOrgValid && team && isTeamValid))) {
+    if (email && isEmailValid && (teamReminder || !isMember || (org && isOrgValid && (!team  || (team && isTeamValid))))) {
       onNavigation(ModalViews.CAPTCHA_VIEW, email, team, org, teamReminder ? 'FORGOT_TEAM' : 'FORGOT_PASSWORD')
     } else if (isMember) {
       !(team && isTeamValid) && setIsTeamValid(false)
@@ -210,7 +210,7 @@ const ForgotModalContent = ({onNavigation}) => {
                     </InputGroup>
                     <FormErrorMessage>Organization name/handler is missing</FormErrorMessage>
                   </FormControl>
-                  <FormControl id="team" isRequired isInvalid={!isTeamValid}>
+                  <FormControl id="team" isInvalid={!isTeamValid}>
                     <InputGroup mt='15px' mb='15px'>
                       <InputLeftElement
                         pointerEvents="none"
@@ -222,7 +222,6 @@ const ForgotModalContent = ({onNavigation}) => {
                         type='text'
                         placeholder="Team name/handler"
                         color='black'
-                        required
                         ref={teamRef}
                         onBlur={setTeamValidity}
                       />

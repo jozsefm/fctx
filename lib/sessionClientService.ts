@@ -25,7 +25,6 @@ export const login = async ({ email, password, teamHandler, orgHandler } : Login
       message: response.message,
       userName: response.name,
       isOrgAdmin: response.isOrgAdmin,
-      isTeamAdmin: response.isTeamAdmin,
       type: response.type,
       remaining: response.remaining,
       period: response.period

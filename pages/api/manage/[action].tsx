@@ -4,13 +4,13 @@ import { isEmailBurner } from 'burner-email-providers'
 import withSession from "lib/session"
 import isAuthorized from 'lib/devAuthorizer'
 import { getLogger } from 'lib/logger'
-import { faunaGetOrgbyOrgId, faunaGetTeambyTeamId, faunaGetTeamsbyTeamIds, faunaInviteTeamUser, serverClient, sessionClient } from 'lib/faunaDb'
+import { faunaGetOrgbyOrgId, faunaGetTeambyTeamId, faunaGetTeamsbyTeamIds, faunaCreateInvitedUser, serverClient, sessionClient, faunaRollbackInvitation } from 'lib/faunaDb'
 import { CONFIRMED, UNCONFIRMED } from 'constants/registrationStatus'
 import br from 'lib/badRequest'
 import { validPassword } from 'lib/passwordValidator'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
-import { dbQueryUserByAccountId, dbSignup } from 'lib/dynamoDb'
+import { dbDeleteUser, dbGetUser, dbQueryUserByAccountId, dbRollbackInvitedUser, dbSignup } from 'lib/dynamoDb'
 import { checkEmailParam, EMAIL_ERRORS } from 'lib/emailUtilsServerOnly'
 import { getEmailActionData, sendTeamInvitation } from 'lib/sendEmail'
 import { isValidByProEmailValidator } from 'lib/emailValidator'
@@ -39,7 +39,7 @@ export default withSession(async (req, res) => {
 
   if (!actionTypes.includes(action)) {
     logger.send({ message: `Bad request - wrong action: ${action.slice(0, 30)}`, severity: 'WARNING' })
-    return res.status(400).send(br('004', 'Wrong action'))
+    return res.status(400).json({message: br('004', 'Wrong action')})
   }
 
   logger.config({action})
@@ -65,59 +65,57 @@ export default withSession(async (req, res) => {
 
     try {
       org = await faunaGetOrgbyOrgId(orgId)
-      if (!org?.data?.teams?.length) {
-        return res.status(500).json({ message: `035 -- Invalid org data in FaunaDB`, severity: 'FATAL' })
+      if (!Object.keys(org?.data?.teams)?.length) {
+        logger.send({ message: `Invalid organization data`, db: 'fauna', severity: 'FATAL' })
+        return res.status(500).json({ message: `035 -- Invalid org data in FaunaDB` })
       }
     } catch (error) {
       if (error && error.name === 'NotFound') {
         logger.send({ message: `The organization: ${orgId} saved in user session for account: ${accountId} was not found in the database`, severity: 'FATAL' })
         return res.status(400).json({ message: `042 -- Non existing organization` })
       } else {
-        logger.send({ message: `FaunaDB error while querying organization by orgId: ${orgId}, using accountId: ${accountId}`, error })
+        logger.send({ message: `Error while querying organization by orgId: ${orgId}, using accountId: ${accountId}`, error, db: 'fauna' })
         return res.status(500).json({ message: `033 -- Database error while getting organization data` })
       }
     }
 
     try {
-      teams = await faunaGetTeamsbyTeamIds(org.data.teams)
+      teams = await faunaGetTeamsbyTeamIds(Object.keys(org.data.teams))
       if (!teams.length) {
-        return res.status(500).json({ message: `035 -- Invalid org data in FaunaDB`, severity: 'FATAL' })
+        logger.send({ message: `No teams were present on organization admin user`, severity: 'FATAL', db: 'fauna' })
+        return res.status(500).json({ message: `035 -- Invalid org data` })
       }
     } catch (error) {
       if (error && error.name === 'NotFound') {
-        logger.send({ message: `Some teams were not found in the database`, severity: 'FATAL' })
+        logger.send({ message: `Some teams were not found in the database`, severity: 'FATAL', db: 'fauna' })
         return res.status(400).json({ message: `034 -- Non existing team` })
       } else {
-        logger.send({ message: `FaunaDB error while querying the teams of the organization: ${orgId}, using accountId: ${accountId}`, error })
+        logger.send({ message: `Error while querying the teams of the organization: ${orgId}, using accountId: ${accountId}`, error, db: 'fauna' })
         return res.status(500).json({ message: `043 -- Database error while getting the team data` })
       }
     }
 
     try {
       admins = await Promise.all(teams.map(team => {
-        return Promise.all(team.data.admins.map(adminId => {
+        return Promise.all(Object.keys(team.data.admins).map(adminId => {
           return dbQueryUserByAccountId(adminId)
         }))
       }))
       if (!admins.length) {
-        return res.status(500).json({ message: `044 -- Invalid team data in FaunaDB`, severity: 'FATAL' })
+        logger.send({ message: `No users were found in DynamoDB that are stored as team admins in FaunaDB`, severity: 'FATAL' })
+        return res.status(500).json({ message: `044 -- Invalid team data` })
       }
       teams = teams.map((team, ti) => {
         return {
           ...team.data,
-          admins: team.data.admins.map((_, ai) => { // to replace the ids coming from Fanua with the real addresses stored in Dynamo
+          admins: Object.keys(team.data.admins).map((_, ai) => { // to replace the ids coming from Fanua with the real addresses stored in Dynamo
             return admins[ti][ai].Items[0].email.S
           })
         }
       })
     } catch (error) {
-      if (error && error.name === 'NotFound') {
-        logger.send({ message: `Some teams were not found in the database`, severity: 'FATAL' })
-        return res.status(400).json({ message: `034 -- Non existing team` })
-      } else {
-        logger.send({ message: `FaunaDB error while querying the teams of the organization: ${orgId}, using accountId: ${accountId}`, error })
-        return res.status(500).json({ message: `043 -- Database error while getting the team data` })
-      }
+      logger.send({ message: `Error while querying the teams of the organization: ${orgId}, using accountId: ${accountId}`, error, db: 'dynamo' })
+      return res.status(500).json({ message: `043 -- Database error while getting the team data` })
     }
 
     return res.status(200).json({ teams, orgName: org.data.orgDisplayName })
@@ -125,7 +123,7 @@ export default withSession(async (req, res) => {
 
   if (action === 'invite') {
     //TODO reatelimit this call by session user. 
-    const { error, orgData, userEmail } = checkSessionUser(req.session?.get('user'), logger)
+    const { error, orgData, sender } = checkSessionUser(req.session?.get('user'), logger)
     
     if (error) {
       return res.status(400).json({ message: error })
@@ -201,9 +199,10 @@ export default withSession(async (req, res) => {
     if (emails.valid.length) {
       const teamData = {
         teamDisplayName: team.data.teamDisplayName,
-        teamHandler: team.data.teamHandler
+        teamHandler: team.data.teamHandler,
+        teamId: team.data.teamId
       }
-      for await (let result of deliverEmails(emails.valid, userEmail, teamData, orgData, logger)) {
+      for await (let result of inviteMembers(emails.valid, sender, teamData, orgData, logger)) {
         const { email, failed } = result
         if (failed) {
           failedDelivery.push(email)
@@ -247,34 +246,54 @@ const checkSessionUser = (sessionUser, logger) => {
     return { error: `032 -- Invalid session data` }
   }
 
-  return { accountId, orgData, teamData, userEmail }
+  return { accountId, orgData, teamData, sender: userEmail }
 }
 
-async function* deliverEmails(members, sender, teamData, orgData, logger) {
+async function* inviteMembers(members, sender, teamData, orgData, logger) {
   const { orgDisplayName, orgHandler } = orgData
-  const { teamDisplayName, teamHandler } = teamData
-  const { appEnvironment, id: inviteToken, link: invitationLink } = getEmailActionData('invite')
+  const { teamDisplayName, teamHandler, teamId } = teamData
+  
   for (let member of members) {
     const email = member.email
-    let dynaUser, error = false, failed = false
+    const groupId = orgHandler + '/' + teamHandler
+    const { appEnvironment, id: inviteToken, link: invitationLink } = getEmailActionData('invite')
+    let accountId, user, team, error = '', failed = false
     
     // to avoid excessive nested if-else statements and dislocated catch clauses needed by handling the 3 different try statements
     // it's much more readable in this linear fashion even if the labeled statement and break is a bit hacky
+    // the problem here is that if we yield earlier then the last statement but keep a general yield at the end
+    // the yield in the error handling would simply resume exectuing from there in the next turn
     OPERATIONS: {
       try {
-        dynaUser = await dbSignup(email, member.name, orgHandler + '/' + teamHandler)
-        logger.send({ message: `Success creating the DynamoDB record for invited user`, email })
+        const registered = await dbGetUser(email, groupId)
+        if (registered.Item) {
+          logger.send({ message: `The invited user already exists in the team`, email, error, db: 'dynamo' })
+          error = 'EXISTS'
+          break OPERATIONS
+        }
       } catch (error) {
-        logger.send({ message: `DynamoDB error while creating a new invited user`, email, error })
-        error = true
+        logger.send({ message: `Error while checking if invited user already exists`, email, error, db: 'dynamo' })
+        error = 'DB'
         break OPERATIONS
       }
 
       try {
-        await faunaInviteTeamUser({ appEnvironment, dynaUser, inviteToken })
+        accountId = await dbSignup(email, member.name, groupId)
       } catch (error) {
-        logger.send({ message: `Failed to create a user in FaunaDb for invitation`, email, error })
-        error = true
+        logger.send({ message: `Error while creating a new invited user`, email, error, db: 'dynamo' })
+        error = 'DB'
+        break OPERATIONS
+      }
+
+      try {
+        const [fUser, fTeam] = await faunaCreateInvitedUser({ appEnvironment, accountId, inviteToken, teamId, teamHandler })
+        user = fUser
+        team = fTeam
+      } catch (error) {
+        logger.send({ message: `Failed to create an invited user`, email, error, db: 'fauna' })
+        console.log(error)
+        await dbRollbackInvitedUser(email, groupId, logger)
+        error = 'DB'
         break OPERATIONS
       }
 
@@ -282,11 +301,15 @@ async function* deliverEmails(members, sender, teamData, orgData, logger) {
         await sendTeamInvitation(member.email, member.name, sender, invitationLink, teamDisplayName, teamHandler, orgDisplayName, orgHandler) //TODO add the rest of the parameters
       } catch (error) {
         logger.send({ message: `Failed to deliver invitation email`, email, error })
+        await dbRollbackInvitedUser(email, groupId, logger)
+        await faunaRollbackInvitation(user, team, logger)
         failed = true
-        break OPERATIONS // for the sake of consistency even if as the last statement it's unnecessary
+        break OPERATIONS
       }
+
+      logger.send({ message: `Invitation successful`, email })
     }
-    
+
     yield { email, failed, error }
   }
 }

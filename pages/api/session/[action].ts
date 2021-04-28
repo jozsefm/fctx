@@ -38,7 +38,7 @@ export default withSession(async (req, res) => {
 
   if (!actionTypes.includes(action)) {
     logger.send({ message: `Bad request - wrong action: ${action.slice(0, 30)}`, severity: 'WARNING' })
-    return res.status(400).send(br('004', 'Wrong action'))
+    return res.status(400).json({message: br('004', 'Wrong action')})
   }
   
   logger.config({action})
@@ -60,12 +60,12 @@ export default withSession(async (req, res) => {
       data = JSON.parse(req.body)
     } catch (error) {
       logger.send({ message: 'Bad request - malformed session data', error, severity: 'WARNING' })
-      return res.status(400).send(br('018', 'Malformed session data'))
+      return res.status(400).json({message: br('018', 'Malformed session data')})
     }
 
     if (!data) {
       logger.send({message: `Bad request - missing the data parameter`, severity: 'WARNING' })
-      return res.status(400).send(br('003', 'Missing parameters'))
+      return res.status(400).json({message: br('003', 'Missing parameters')})
     }
 
     email = data.email
@@ -205,7 +205,7 @@ export default withSession(async (req, res) => {
       logger.send({ message: `No secret returned from FaunaDB while logging in the user` })
       return res.status(400).json({ message: `024 -- I don't understand yet`, ...loginLimits })
     } else {
-      const isTeam = isInTeam && Boolean(user.data.teams?.length)
+      const isTeam = isInTeam && Boolean(user.data.teams)
       // https://docs.fauna.com/fauna/current/api/fql/functions/login?lang=javascript
       // needed to later authorize and look up the logged in user from the DB
       const sessionUser: {
@@ -222,7 +222,6 @@ export default withSession(async (req, res) => {
         }
         teamData?: {
           teamId?: string[];
-          isTeamAdmin?: boolean;
           teamDisplayName?: string;
           teamHandler?: string;
         }  
@@ -237,7 +236,7 @@ export default withSession(async (req, res) => {
       if (isTeam) {
         let dbTeam
         try {
-          const team = user.data.teams.find(({ teamHandler: handler }) => handler === teamHandler)
+          const team: any = Object.values(user.data.teams).find(({ teamHandler: handler }) => handler === teamHandler)
           dbTeam = await faunaGetTeambyTeamId(team.teamId)
         } catch (error) {
           if (error && error.name === 'NotFound') {
