@@ -1,16 +1,16 @@
 import { query as q } from 'faunadb'
 import { v4 as uuidv4 } from 'uuid'
 import { isEmailBurner } from 'burner-email-providers'
-import withSession from "../../../lib/session"
-import isAuthorized from '../../../lib/devAuthorizer'
-import { getLogger } from '../../../lib/logger'
-import { faunaGetOrgbyOrgId, faunaGetTeambyTeamId, faunaGetTeamsbyTeamIds, serverClient, sessionClient } from '../../../lib/faunaDb'
-import { CONFIRMED, UNCONFIRMED } from '../../../constants/registrationStatus'
-import br from '../../../lib/badRequest'
-import { validPassword } from '../../../lib/passwordValidator'
+import withSession from "lib/session"
+import isAuthorized from 'lib/devAuthorizer'
+import { getLogger } from 'lib/logger'
+import { faunaGetOrgbyOrgId, faunaGetTeambyTeamId, faunaGetTeamsbyTeamIds, faunaInviteTeamUser, serverClient, sessionClient } from 'lib/faunaDb'
+import { CONFIRMED, UNCONFIRMED } from 'constants/registrationStatus'
+import br from 'lib/badRequest'
+import { validPassword } from 'lib/passwordValidator'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
-import { dbQueryUserByAccountId } from 'lib/dynamoDb'
+import { dbQueryUserByAccountId, dbSignup } from 'lib/dynamoDb'
 import { checkEmailParam, EMAIL_ERRORS } from 'lib/emailUtilsServerOnly'
 import { getEmailActionData, sendTeamInvitation } from 'lib/sendEmail'
 import { isValidByProEmailValidator } from 'lib/emailValidator'
@@ -124,6 +124,7 @@ export default withSession(async (req, res) => {
   }
 
   if (action === 'invite') {
+    //TODO reatelimit this call by session user. 
     const { error, orgData, userEmail } = checkSessionUser(req.session?.get('user'), logger)
     
     if (error) {
@@ -158,7 +159,7 @@ export default withSession(async (req, res) => {
     }
 
     let emails
-    // TODO check double inclusions again
+    // TODO check double inclusions again, like on the client side
     try {
       emails = members.reduce((acc, member) => {
         const email = member.email
@@ -255,13 +256,37 @@ async function* deliverEmails(members, sender, teamData, orgData, logger) {
   const { appEnvironment, id: inviteToken, link: invitationLink } = getEmailActionData('invite')
   for (let member of members) {
     const email = member.email
-    let failed = false
-    try {
-      await sendTeamInvitation(member.email, member.name, sender, invitationLink, teamDisplayName, teamHandler, orgDisplayName, orgHandler) //TODO add the rest of the parameters
-    } catch (error) {
-      logger.send({ message: `Failed to deliver invitation email`, email, error })
-      failed = true
+    let dynaUser, error = false, failed = false
+    
+    // to avoid excessive nested if-else statements and dislocated catch clauses needed by handling the 3 different try statements
+    // it's much more readable in this linear fashion even if the labeled statement and break is a bit hacky
+    OPERATIONS: {
+      try {
+        dynaUser = await dbSignup(email, member.name, orgHandler + '/' + teamHandler)
+        logger.send({ message: `Success creating the DynamoDB record for invited user`, email })
+      } catch (error) {
+        logger.send({ message: `DynamoDB error while creating a new invited user`, email, error })
+        error = true
+        break OPERATIONS
+      }
+
+      try {
+        await faunaInviteTeamUser({ appEnvironment, dynaUser, inviteToken })
+      } catch (error) {
+        logger.send({ message: `Failed to create a user in FaunaDb for invitation`, email, error })
+        error = true
+        break OPERATIONS
+      }
+
+      try {
+        await sendTeamInvitation(member.email, member.name, sender, invitationLink, teamDisplayName, teamHandler, orgDisplayName, orgHandler) //TODO add the rest of the parameters
+      } catch (error) {
+        logger.send({ message: `Failed to deliver invitation email`, email, error })
+        failed = true
+        break OPERATIONS // for the sake of consistency even if as the last statement it's unnecessary
+      }
     }
-    yield { email, failed }
+    
+    yield { email, failed, error }
   }
 }

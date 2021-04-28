@@ -12,9 +12,7 @@ const db = new DynamoDBClient({
   region: process.env.OWN_AWS_REGION
 })
 export const dbSignup = async (email, name, groupId) => {
-  const isTeamUser = groupId !== DEFAULT_GROUP_ID
   const accountId = uuidv4() + '@fc.tx'
-  let teamId, orgId
 
   const userParams = {
     TableName: 'users',

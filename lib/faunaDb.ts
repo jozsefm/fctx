@@ -200,3 +200,23 @@ export const faunaGetTeamsbyTeamIds = async (teamIds) => {
 export const faunaGetTeambyTeamId = async teamId => serverClient.query(q.Get(q.Match(q.Index('team_by_teamId'), teamId)))
 
 export const faunaGetOrgbyOrgId = async orgId => serverClient.query(q.Get(q.Match(q.Index('organization_by_orgId'), orgId)))
+
+export const faunaInviteTeamUser = async ({
+  dynaUser,
+  inviteToken,
+  appEnvironment
+}) => {
+  return serverClient.query(
+    q.Create(
+      q.Collection('users'),
+      {
+        data: {
+          email: dynaUser.Item.accountId.S,
+          inviteToken,
+          inviteExpiryStart: Date.now(),
+          appEnvironment
+        },
+      },
+    )
+  )
+}
