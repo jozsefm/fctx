@@ -50,7 +50,11 @@ export const inviteTeamMembers = async (teamId: string, members: { name?: string
     const serverAnswer = {
       status: result.status,
       message: response.message,
-      failed: response.failed
+      failed: response.failed,
+      system: response.system,
+      existing: response.existing,
+      burner: response.burner,
+      delivered: response.delivered
     }
     return mapManageResponse(serverAnswer)
   } catch (error) {

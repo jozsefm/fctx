@@ -195,7 +195,7 @@ export default withSession(async (req, res) => {
       }
     }
 
-    let failedDelivery = []
+    let failed = [], system = [], existing = []
     if (emails.valid.length) {
       const teamData = {
         teamDisplayName: team.data.teamDisplayName,
@@ -203,14 +203,17 @@ export default withSession(async (req, res) => {
         teamId: team.data.teamId
       }
       for await (let result of inviteMembers(emails.valid, sender, teamData, orgData, logger)) {
-        const { email, failed } = result
-        if (failed) {
-          failedDelivery.push(email)
+        const { email, error } = result
+        if (error) {
+          const category = error === 'DELIVERY' ? failed : error === 'DB' ? system : existing
+          category.push(email)
         }
       }
     }
 
-    return res.status(200).json({ message: 'processed', failedDelivery, burner: emails.burner })
+    const delivered = members.length - emails.burner.length - failed.length - system.length - existing.length
+
+    return res.status(200).json({ message: 'processed', failed, system, existing, burner: emails.burner, delivered })
   }
   
   return res.end() // just to make sure it won't hang in some weird an mystical case
@@ -257,7 +260,7 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
     const email = member.email
     const groupId = orgHandler + '/' + teamHandler
     const { appEnvironment, id: inviteToken, link: invitationLink } = getEmailActionData('invite')
-    let accountId, user, team, error = '', failed = false
+    let accountId, user, team, error = ''
     
     // to avoid excessive nested if-else statements and dislocated catch clauses needed by handling the 3 different try statements
     // it's much more readable in this linear fashion even if the labeled statement and break is a bit hacky
@@ -303,13 +306,13 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
         logger.send({ message: `Failed to deliver invitation email`, email, error })
         await dbRollbackInvitedUser(email, groupId, logger)
         await faunaRollbackInvitation(user, team, logger)
-        failed = true
+        error = 'DELIVERY'
         break OPERATIONS
       }
 
       logger.send({ message: `Invitation successful`, email })
     }
 
-    yield { email, failed, error }
+    yield { email, error }
   }
 }

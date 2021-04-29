@@ -15,10 +15,14 @@ type ManageResponse = {
   message?: string;
   teams?: any
   orgName?: string
-  failed?: any[]
+  failed?: string[]
+  burner?: string[]
+  system?: string[]
+  existing?: string[]
+  delivered?: number
 }
 
-export function mapManageResponse({ status, message, teams, orgName, failed }: ManageResponse) {
+export function mapManageResponse({ status, message, teams, orgName, failed, system, existing, burner, delivered }: ManageResponse) {
   if (status !== 200) {
     const errorCode = message.split(' -- ')[0]
     const errorMessage = errorMap[errorCode]
@@ -40,7 +44,11 @@ export function mapManageResponse({ status, message, teams, orgName, failed }: M
       }
     } else {
       response = {
-        failed
+        burner,
+        failed,
+        system,
+        existing,
+        delivered
       }
     }
     return response

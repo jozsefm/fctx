@@ -94,13 +94,13 @@ export function OrganizationView(props) {
   }, [])
 
   const onTeamEditCbs = useMemo(() => {
-    return teams.map((team) => {
+    return teams?.map((team) => {
       return () => onNavigation(team)
     })
   }, [teams, onNavigation])
 
   const onTeamAddCbs = useMemo(() => {
-    return teams.map((team) => {
+    return teams?.map((team) => {
       return () => {
         setMemberLimit(team.maxMembers - Object.keys(team.members).length)
         setCurrentTeamId(team.teamId)
@@ -113,13 +113,13 @@ export function OrganizationView(props) {
     <>
       <Head title='Manage Organization • Full Context Development' />
       <Heading as="h1" size="lg" color='black' mt={['40px', '40px']} >{
-        !Boolean(teams.length) ? (
+        !Boolean(teams?.length) ? (
           <span>Loading organization data <Spinner color="black" ml='15px' pos='relative' top='4px' /></span>
         ) : (
           `${orgName}`
         )
       }</Heading>
-      {Boolean(teams.length)
+      {Boolean(teams?.length)
         ? (
           <>
             <Heading as='h2' size='md' mb={['25px', '25px']} mt={['15px', '15px']} textTransform='uppercase' fontSize='1rem'>organization overview</Heading>
@@ -153,8 +153,8 @@ export function OrganizationView(props) {
                       <Td textAlign="center">
                         <Stack direction="row" spacing={2}>
                           <Tooltip
-                            label="Edit Team"
-                            aria-label="A tooltip saying: Edit Team"
+                            label="View/Edit Team"
+                            aria-label="A tooltip saying: View / Edit Team"
                             fontSize="sm"
                             placement={tooltipStart}
                             closeOnClick
