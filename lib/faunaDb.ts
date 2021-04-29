@@ -221,6 +221,7 @@ export const faunaCreateInvitedUser = async ({
         q.Collection('Users'),
         {
           data: {
+            status: INVITED,
             email: accountId,
             inviteToken,
             inviteExpiryStart: Date.now(),
@@ -238,9 +239,11 @@ export const faunaCreateInvitedUser = async ({
       q.Update(
         team.ref,
         {
-          members: {
-            [accountId]: INVITED
-          }  
+          data: {
+            members: {
+              [accountId]: INVITED
+            }
+          }
         }
       )
     )
@@ -263,9 +266,11 @@ export const faunaRollbackInvitation = async (user, team, logger) => {
       q.Update(
         team.ref,
         {
-          members: {
-            [accountId]: null
-          }  
+          data: {
+            members: {
+              [accountId]: null
+            }
+          }
         }
       )
     )
