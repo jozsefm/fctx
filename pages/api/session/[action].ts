@@ -5,7 +5,7 @@ import withSession from "../../../lib/session"
 import isAuthorized from '../../../lib/devAuthorizer'
 import { getLogger } from '../../../lib/logger'
 import { faunaGetOrgbyOrgId, faunaGetTeambyTeamId, serverClient, sessionClient } from '../../../lib/faunaDb'
-import { CONFIRMED, UNCONFIRMED } from '../../../constants/registrationStatus'
+import { CONFIRMED, INVITED, UNCONFIRMED } from '../../../constants/registrationStatus'
 import br from '../../../lib/badRequest'
 import { isValidByProEmailValidator } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
@@ -173,15 +173,25 @@ export default withSession(async (req, res) => {
   
     try {
       user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), dynaUser.Item.accountId.S)))
-      if (user.data?.status !== CONFIRMED) {
+      if (user.data?.status === UNCONFIRMED) {
         logger.send({ message: `Tried to use an unconfirmed account` })
-        return res.status(400).json({ message: `025 -- Unconfirmed address`, ...loginLimits })
+        return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })
+      }
+
+      if (user.data?.status === INVITED) {
+        logger.send({ message: `Tried to use an invited account before accepting the invitation` })
+        return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })
+      }
+
+      if (user.data?.status !== CONFIRMED) {
+        logger.send({ message: `I missed adding a new registration status check to the login process`, severity: 'FATAL' })
+        return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })
       }
 
       let sessions: any = await serverClient.query(q.Paginate(q.Match(q.Index('tokens_by_instance'), user.ref)))
       if (sessions?.data?.length >= 4) {
         logger.send({ message: `Tried to log in to the account from more than 4 devices.` })
-        return res.status(400).json({ message: `031 -- too many concurrent sessions`, ...loginLimits })
+        return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })
       }
 
       // TODO create a session tracking table with login times and user id-s to do statistics and update it here
@@ -236,8 +246,7 @@ export default withSession(async (req, res) => {
       if (isTeam) {
         let dbTeam
         try {
-          const team: any = Object.values(user.data.teams).find(({ teamHandler: handler }) => handler === teamHandler)
-          dbTeam = await faunaGetTeambyTeamId(team.teamId)
+          dbTeam = await faunaGetTeambyTeamId(user.data.team.teamId)
         } catch (error) {
           if (error && error.name === 'NotFound') {
             logger.send({ message: `The team was not found in the database`, severity: 'FATAL' })
@@ -261,10 +270,10 @@ export default withSession(async (req, res) => {
           dbOrg = await faunaGetOrgbyOrgId(user.data.orgId)
         } catch (error) {
           if (error && error.name === 'NotFound') {
-            logger.send({ message: `The organization was not found in the database`, severity: 'FATAL' })
+            logger.send({ message: `The organization was not found in the database`, db: 'fauna', severity: 'FATAL' })
             return res.status(400).json({ message: `053 -- Non existing organization` })
           } else {
-            logger.send({ message: `FaunaDB error while querying an organization`, error })
+            logger.send({ message: `Error while querying an organization`, db: 'fauna', error })
             return res.status(500).json({ message: `054 -- Database error while getting the organization data` })
           }
         }
@@ -289,7 +298,12 @@ export default withSession(async (req, res) => {
     }
   } else if (action === 'logout') {
     user = req.session?.get('user')
-
+    
+    if (!user) {
+      logger.send({ message: `Attempt to log out without user in the session data`, severity: 'WARNING' })
+      return res.status(200).end()
+    }
+    
     let id
     if (user) {
       id = user.ref['@ref']?.id

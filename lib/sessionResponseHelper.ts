@@ -7,7 +7,7 @@ export const statusMap = {
   'LOGGEDOUT': 'LOGGEDOUT'
 }
 
-export const SESSION_ERROR = `The email address or password is incorrect. Please try again!`
+export const SESSION_ERROR = `There's a mistake in the entered data or the account is not activated yet.`
 
 function mapSessionMessage (serverMessage) {
   const clientMessage = statusMap[serverMessage]
@@ -59,5 +59,5 @@ function mapError(errorCode, remaining, period) {
       return `You have exceeded the allowed number of failed login attempts. Please wait ${period} before trying again!`
     }
   }
-  return `The email address or password is incorrect. You have ${remaining} more tries before temporarily restricting login for the account.`
+  return `${errorMap[errorCode]}. You have ${remaining} more tries before temporarily restricting login for the account.`
 }

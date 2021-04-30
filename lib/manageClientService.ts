@@ -65,3 +65,59 @@ export const inviteTeamMembers = async (teamId: string, members: { name?: string
     }
   }
 }
+
+export const getInvitedUserData = async (inviteToken, token) => {
+  try {
+    const result = await fetch(`/api/manage/user`, {
+      method: 'POST',
+      headers: {
+        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
+      },
+      body: JSON.stringify({
+        inviteToken, token
+      })
+    })
+    
+    const response = await result.json()
+    const serverAnswer = {
+      status: result.status,
+      message: response.message,
+      user: response.user
+    }
+    return  mapManageResponse(serverAnswer)
+  } catch (error) {
+    console.error(error)
+    return {
+      status: statusMap.ERROR,
+      message: SERVER_ERROR
+    }
+  } 
+}
+
+export const acceptInvitation = async (inviteToken, token, password) => {
+  try {
+    const result = await fetch(`/api/invite`, {
+      method: 'POST',
+      headers: {
+        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
+      },
+      body: JSON.stringify({
+        inviteToken, token, password
+      })
+    })
+    
+    const message = await result.text()
+    const serverAnswer = {
+      status: result.status,
+      message: message,
+      accepted: true
+    }
+    return mapManageResponse(serverAnswer)
+  } catch (error) {
+    console.error(error)
+    return {
+      status: statusMap.ERROR,
+      message: SERVER_ERROR
+    }
+  } 
+}

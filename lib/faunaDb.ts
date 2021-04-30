@@ -44,13 +44,13 @@ export const faunaSignUp = async ({
 
     const teamParams = {
       data: {
+        orgId,
         teamId,
         teamHandler,
         teamDisplayName,
         admins: { [userId]: ACTIVE },
         members: {},
         maxMembers: members,
-        organization: orgId,
         status: TEAM_STATUS.ACTIVE,
       }
     }
@@ -107,7 +107,6 @@ export const faunaSignUp = async ({
     userParams.data.teams = {
       [teamId]: {
         teamId,
-        teamHandler,
         admin: true,
         member: false,
       }
@@ -207,8 +206,8 @@ export const faunaGetTeambyTeamId = async teamId => serverClient.query(q.Get(q.M
 export const faunaGetOrgbyOrgId = async orgId => serverClient.query(q.Get(q.Match(q.Index('organization_by_orgId'), orgId)))
 
 export const faunaCreateInvitedUser = async ({
+  orgId,
   teamId,
-  teamHandler,
   accountId,
   inviteToken,
   appEnvironment
@@ -226,9 +225,9 @@ export const faunaCreateInvitedUser = async ({
             inviteToken,
             inviteExpiryStart: Date.now(),
             appEnvironment,
+            orgId,
             team: {
               teamId,
-              teamHandler,
               member: true,
             }
           },
@@ -279,3 +278,5 @@ export const faunaRollbackInvitation = async (user, team, logger) => {
   }
   logger.send({ message: `Rollbacked team changes`, db: 'fauna' })
 }
+
+export const faunaGetUserByInviteToken = async inviteToken => serverClient.query(q.Get(q.Match(q.Index('user_by_inviteToken'), inviteToken)))

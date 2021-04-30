@@ -34,6 +34,7 @@ export const errorMap = {
   '028': `The link you used has already expired, please request a new one from the login menu.`,
   '029': SERVER_ERROR,
   '030': 'You tried to use an already used password reset link. Please request a new one or in case of issues contact support.',
+  // THIS IS UNUSED BELOW
   '031': `You are already logged in on 4 devices, that's the maximum for a single account. Please log out on one of them and try again.`,
   '032': CLIENT_ERROR,
   '033': SERVER_ERROR,
@@ -57,5 +58,12 @@ export const errorMap = {
   '051': SERVER_ERROR, // Database error while getting the team data
   '052': CLIENT_ERROR, // Non existing team
   '053': CLIENT_ERROR, // Non existing organization
-  '054': SERVER_ERROR, // Database error while getting the organization data
+  '054': SERVER_ERROR, // Database error while getting the organization data,
+  '055': `Please accept your invitation before resetting your password by using the link we sent to your email address. If you didn't receive one get in touch with the team admin.`,
+  '056': CLIENT_ERROR, // Expired or non existing invite token
+  '057': SERVER_ERROR, // Database error while fetching invited user data
+  '058': SERVER_ERROR, // The team stored for invited user doesn't exists
+  '059': SERVER_ERROR, // Error while querying the team for invited user
+  '060': CLIENT_ERROR, // Expired invitation link
+  '061': SERVER_ERROR, // Failed to update the DB to store the acceptance of an invitation
 }

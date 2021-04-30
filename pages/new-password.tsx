@@ -36,19 +36,23 @@ import { ExternalLinkIcon, WarningTwoIcon, CheckIcon, ViewIcon, ViewOffIcon } fr
 import styled from '@emotion/styled'
 import { useRouter } from 'next/router'
 import NextLink from 'next/link'
-import Head from '../components/Head'
-import { getQuestion, sendAnswer } from '../lib/captchaClientService'
-import { statusMap, resultMap } from '../lib/captchaResponseHelper'
-import { normalize } from '../lib/normalizeString'
-import { validPassword } from '../lib/passwordValidator'
-import { unselectable } from '../styles/util'
-import { useEmailValidation } from '../hooks/useEmailValidation'
-import { Captcha } from '../components/Captcha'
-import { CaptchaContext } from '../contexts/CaptchaProvider'
-import { CaptchaSuccess } from '../components/success/newPassword/CaptchaSuccess'
+import Head from 'components/Head'
+import { getQuestion, sendAnswer } from 'lib/captchaClientService'
+import { statusMap, resultMap } from 'lib/captchaResponseHelper'
+import { normalize } from 'lib/normalizeString'
+import { validPassword } from 'lib/passwordValidator'
+import { unselectable } from 'styles/util'
+import { useEmailValidation } from 'hooks/useEmailValidation'
+import { Captcha } from 'components/Captcha'
+import { CaptchaContext } from 'contexts/CaptchaProvider'
+import { CaptchaSuccess } from 'components/success/newPassword/CaptchaSuccess'
 import { noBg, noOutline } from 'elements/Button'
 import { UserContext } from 'contexts/UserProvider'
-import { logout } from '../lib/sessionClientService'
+import { logout } from 'lib/sessionClientService'
+import { acceptInvitation } from 'lib/manageClientService'
+import { dbQueryUserByAccountId } from 'lib/dynamoDb'
+import { faunaGetUserByInviteToken } from 'lib/faunaDb'
+import { getInvitedUserData } from 'lib/manageClientService'
 
 
 const ResetButton = styled(Button)`
@@ -93,6 +97,9 @@ const answerInit: { status: string; message: string; result?: string } = { statu
 export default function Signup(props) {
   const { loggedOut } = useContext(UserContext)
   const passwordRef: Ref<HTMLInputElement> = useRef()
+  const [errorState, setErrorState] = useState('')
+  const [firstName, setFirstName] = useState('')
+  const [group, setGroup] = useState(null)
   const [show, setShow] = useState(false)
   const [isPasswordValid, setIsPasswordValid] = useState(true)
   const [isPasswordValidated, setIsPasswordValidated] = useState(false)
@@ -102,10 +109,42 @@ export default function Signup(props) {
   const { isOpen, onOpen, onClose } = useDisclosure()
   const router = useRouter()
 
+  const action = useMemo(() => {
+    const { resetToken, inviteToken } = router.query
+    if (resetToken) {
+      return 'reset'
+    }
+    if (inviteToken) {
+      return 'invite'
+    }
+  }, [router])
+
   useEffect(() => {
     logout()
     loggedOut(false, true)
-  }, [loggedOut])
+  }, [])
+
+  useEffect(() => {
+    if (action === 'invite') {
+      try {
+        const { inviteToken, token } = getActionTokens()
+        getInvitedUserData(inviteToken, token)
+          .then(({
+            user
+          }) => {
+            if (!user) {
+              setErrorState('USED')
+            } else {
+              setFirstName(user.name)
+              const { teamName, teamHandler, orgName, orgHandler } = user
+              setGroup({ teamName, teamHandler, orgName, orgHandler })
+            }
+          })
+      } catch (error) {
+        console.error(error)
+      }
+    }
+  }, [action])
 
   const onModalClose = useCallback((answerState, captchaError) => {
     if (answerState.result === resultMap.CORRECT && !captchaError) {
@@ -125,24 +164,29 @@ export default function Signup(props) {
     setIsPasswordValidated(true)
   }, [passwordRef, setIsPasswordValid])
 
-  const onSignup = useCallback(() => {
+  const onSignup = useCallback(async () => {
     if (isPasswordValid && passwordRef.current.value) {
-      onOpen()
+      if (action === 'invite') {
+        const password = passwordRef.current?.value
+        try {
+          const { inviteToken, token } = getActionTokens()
+          const result = await acceptInvitation(inviteToken, token, password)
+          console.log(result)
+        } catch (error) {
+          console.error(error)
+        }
+      } else {
+        onOpen()
+      }
     } else {
       setPasswordValidity()
     }
   }, [isPasswordValid, passwordRef, onOpen, setPasswordValidity])
 
   const getCaptchaData = useCallback(() => {
-    const { resetToken, token } = router.query
     const url = new URL(window.location.href)
     try {
-      const query: { resetToken?: string; token?: string;} = {}
-      for (let entry of url.searchParams.entries()) {
-        query[entry[0]] = entry[1]
-      }
-
-      const { resetToken, token } = query
+      const { resetToken, token } = getActionTokens()
 
       const password = passwordRef.current.value
       return {
@@ -167,8 +211,35 @@ export default function Signup(props) {
 
   return (
     <>
-      <Head title='New Password • Full Context Development' />
-      <Heading as="h1" size="lg" color='black' mb={['40px', '60px']} mt={['40px', '60px']}>CREATE A NEW PASSWORD</Heading>
+      <Head title={`${action === 'reset' ? 'New Password' : 'New Account'} • Full Context Development`} />
+      <Heading as="h1" size="lg" color='black' mb={['40px', '60px']} mt={['40px', '60px']}>{
+        action ? action === 'reset' ? 'CREATE A NEW PASSWORD' : 'CREATE A NEW ACCOUNT' : null
+      }</Heading>
+      {action === 'invite' ? (
+        <>
+          {firstName ? <Heading as="h2" size="lg" color='black' mt='-20px' mb='10px' maxW='600px' textAlign='center'>Hi <Text as='span' color='#4b5c92'>{firstName}</Text></Heading> : null}
+          <Heading as="h2" size="md" color='black' mb={group ? null : '40px'} mt={firstName ? null : '-20px'} maxW='600px' textAlign='center'>Thanks for accepting the invitation</Heading>
+          {group ?
+            <>
+              <Heading as="h2" size="md" color='black' maxW='600px' textAlign='center'>
+                to join the <Text as='span' color='#4b5c92' fontWeight='800'>{group.teamName}</Text> team (<i>
+                  <Text as='span' color='#4b5c92'>@{group.teamHandler}</Text>
+                </i>)
+              </Heading>
+              <Heading as="h2" size="md" color='black' mb='40px' maxW='600px' textAlign='center'>
+                of the <Text as='span' color='#4b5c92' fontWeight='800'>{group.orgName}</Text> organization (<i>
+                  <Text as='span' color='#4b5c92'>@{group.orgHandler}</Text>
+                </i>)
+              </Heading>
+            </> : null}
+          <Text mb='40px' maxW='600px'>
+              I hope you will like the Full Context Development training and other services!
+              Here you only need to set a password to create your account.
+              The email address where you received the invitation will be used for logging in.
+              The organization and team name or handler will also be required so keep them around in the future.
+          </Text>
+        </>
+      ) : null}
       <Stack direction='column' spacing='24px' align='center' backgroundColor='#5635ca' p='20px' borderRadius='10px' zIndex={1} boxShadow={['0 0 4px black', '5px 5px 30px black']}>
         <FormControl id="password" isRequired isInvalid={!isPasswordValid}>
           <FormLabel color='white'>Password</FormLabel>
@@ -227,14 +298,36 @@ export default function Signup(props) {
             )}
           </FormHelperText>
         </FormControl>
-        <ResetButton colorScheme="teal" variant="solid" onClick={onSignup} mt='15px !important'>
+        <ResetButton colorScheme="teal" variant="solid" onClick={onSignup} mt='15px !important' disabled={Boolean(errorState)}>
           Send
         </ResetButton>
         <Captcha isOpen={isOpen} onClose={onModalClose} getCaptchaData={getCaptchaData} successMessage={CaptchaSuccess}/>
       </Stack>
       <ContentFooter m='80px 10px'>
-        <Text fontSize='0.8rem'><b>*</b>Setting a new password will not log you out on any device but actions requiring access rights will be blocked on the servers until you log in again. If you run into any trouble please <Link href='/support' color='#5b5eff'>contact support</Link></Text>
+        {action === 'invite' ? (
+          <Flex maxW='600px' flexDir='column' alignItems='center'>
+            <Text fontSize='0.8rem'><b>*</b>By creating an account you agree to our <Link href='/tos' color='#5b5eff'>Terms of Service</Link> and <Link href='/support' color='#5b5eff'>Privacy Policy</Link>.</Text>
+            <Text fontSize='0.8rem'>If you run into any trouble please contact your team admin or <Link href='/support' color='#5b5eff'>Support</Link></Text>
+          </Flex>
+        ): (            
+          <Text fontSize='0.8rem'><b>*</b>Setting a new password will not log you out on any device but actions requiring access rights will be blocked on the servers until you log in again. If you run into any trouble please <Link href='/support' color='#5b5eff'>contact support</Link>.</Text>
+        )}
       </ContentFooter>
     </>
   )
+}
+
+
+const getActionTokens = () => {
+  const url = new URL(window.location.href)
+  const query: {
+    resetToken?: string
+    inviteToken?: string
+    token?: string
+  } = {}
+  for (let entry of url.searchParams.entries()) {
+    query[entry[0]] = entry[1]
+  }
+
+  return query
 }

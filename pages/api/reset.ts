@@ -54,7 +54,7 @@ export default async (req, res) => {
   }
 
   if (!resetToken.length || resetToken.length > 36) {
-    logger.send({ message: `Reset password attempt with invalid resetToken. First 30 characters: ${resetToken.slice(0, 30)}`, severity: 'WARNING'})
+    logger.send({ message: `Reset password attempt with invalid resetToken. First 36 characters: ${resetToken.slice(0, 36)}`, severity: 'WARNING'})
     return res.end()
   }
 
@@ -135,7 +135,7 @@ export default async (req, res) => {
 
       if (!(dynaUser) ) {
         // this really shouldn't happen
-        logger.send({ message: `Tried to reset password for an account that's in FaunaDB but doesn't exist in DynamoDB: ${user.data.email}, resetToken: ${resetToken}`, severity: 'FATAL' })
+        logger.send({ message: `Tried to reset password for an account that's in FaunaDB but doesn't exist in DynamoDB: ${user.data.email}, resetToken: ${resetToken}`, db: 'dynamo', severity: 'FATAL' })
       } else {
         try {
           await sendPasswordUpdateNotification(dynaUser.email.S, dynaUser.name.S)
@@ -145,8 +145,6 @@ export default async (req, res) => {
         }
       }
 
-      // TODO I should not let them endlessly resetting their passwords, it should be tracked and allowed only
-      // like 2 times a day.
       await resetLimit(resetToken, 'reset', logger)
       await resetLimit(resetToken, 'login', logger)
       logger.send({message: `Password reset by resetToken: ${resetToken}`, email: dynaUser.email.S})

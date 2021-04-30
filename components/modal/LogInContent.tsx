@@ -54,9 +54,9 @@ const ErrorMessage = styled(Text)`
   &::after{
     content: '';
     display: block;
-    width: 65px;
+    width: 55px;
     position: absolute;
-    right: 1.25vw;
+    left: 4.5vw;
     bottom: 23px;
     border-bottom: 17px solid #ffb6b6;
     z-index: -1;

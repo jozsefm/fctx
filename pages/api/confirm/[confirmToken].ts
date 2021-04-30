@@ -6,7 +6,7 @@ import { isAllowed, resetLimit } from 'lib/rateLimiter'
 
 export default async (req, res) => {
   const confirmToken = req.query?.confirmToken
-  const token = req.query?.token
+  const emailToken = req.query?.token
   const logger = getLogger({ worker: 'CONFIRM' })
 
   if (req.method !== 'GET') {
@@ -15,8 +15,8 @@ export default async (req, res) => {
   }
 
   // TODO no logging for these event for now - it might overwhelm the logger service
-  if (!confirmToken || !token) {
-    logger.send({ message: `Confirm attempt without confirmToken: ${!confirmToken} and/or token: ${!token}`, severity: 'WARNING'})
+  if (!confirmToken || !emailToken) {
+    logger.send({ message: `Confirm attempt without confirmToken: ${!confirmToken} and/or emailToken: ${!emailToken}`, severity: 'WARNING'})
     return res.end()
   }
 
@@ -25,8 +25,8 @@ export default async (req, res) => {
     return res.end()
   }
 
-  if (token !== process.env.EMAIL_TOKEN) {
-    logger.send({ message: `Confirm attempt with wrong token`, severity: 'WARNING'})
+  if (emailToken !== process.env.EMAIL_TOKEN) {
+    logger.send({ message: `Confirm attempt with wrong emailToken`, severity: 'WARNING'})
     return res.end()
   }
 
@@ -58,12 +58,10 @@ export default async (req, res) => {
           {
             data: {
               status: CONFIRMED,
+              confirmedAt: Date.now(),
               appEnvironment: null,
               confirmToken: null,
-              confirmBanned: null,
-              confirmExpiryStart: null,
-              confirmResendNumber: null,
-              confirmResendRequestDelayLevel: null
+              confirmExpiryStart: null
             }
           }
         )

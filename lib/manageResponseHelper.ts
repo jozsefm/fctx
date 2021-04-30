@@ -2,7 +2,8 @@ import { CLIENT_ERROR, errorMap, SERVER_ERROR } from "./commonResponseHelper"
 
 export const INVALID = 'INVALID'
 export const statusMap = {
-  'ERROR': 'ERROR'
+  ERROR: 'ERROR',
+  OK: 'OK'
 }
 
 function mapServerMessage (serverMessage) {
@@ -20,9 +21,16 @@ type ManageResponse = {
   system?: string[]
   existing?: string[]
   delivered?: number
+  user?: {
+    name?: any
+    teamName?: string
+    teamHandler?: string
+    orgName?: string
+    orgHandler?: string
+  }
+  accepted?: boolean
 }
-
-export function mapManageResponse({ status, message, teams, orgName, failed, system, existing, burner, delivered }: ManageResponse) {
+  export function mapManageResponse({ status, message, teams, orgName, failed, system, existing, burner, delivered, user, accepted }: ManageResponse) {
   if (status !== 200) {
     const errorCode = message.split(' -- ')[0]
     const errorMessage = errorMap[errorCode]
@@ -41,6 +49,15 @@ export function mapManageResponse({ status, message, teams, orgName, failed, sys
       response = {
         teams,
         orgName
+      }
+    } else if (user) {
+      response = {
+        user
+      }
+    } else if (accepted) {
+      response = {
+        status: statusMap.OK,
+        message
       }
     } else {
       response = {

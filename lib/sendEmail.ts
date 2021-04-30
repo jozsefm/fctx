@@ -47,14 +47,24 @@ export const sendSignUpConfirmation = async ({ email: address, name, confirmLink
   return ses.send(email)
 }
 
-export const sendPasswordReset = async (address, name, resetLink, orgHandler?, teamHandler?) => {
+type PasswordResetParams = {
+  address: string
+  name: string
+  resetLink: string
+  orgHandler?: string
+  teamHandler?: string
+}
+
+export const sendPasswordReset = async ({ address, name, resetLink, orgHandler, teamHandler } : PasswordResetParams) => {
   const templateData = { name, resetLink }
-  if (teamHandler) {
-    templateData['teamHandler'] = teamHandler
+  if (orgHandler) {
     templateData['orgHandler'] = orgHandler
+    if (teamHandler !== DEFAULT_GROUP_NAME) {
+      templateData['teamHandler'] = teamHandler 
+    }
   }
   const email = new SendTemplatedEmailCommand({
-    Template: teamHandler !== DEFAULT_GROUP_NAME ? 'TeamReset' : 'Reset',
+    Template: orgHandler !== DEFAULT_GROUP_NAME ? 'TeamReset' : 'Reset',
     Destination: {
       ToAddresses: [address]
     },
@@ -114,8 +124,8 @@ export function getEmailActionData(action) {
   const appEnvironment = process.env.VERCEL_URL
   const id = uuidv4()
   const baseUrl = `${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${appEnvironment}`
-  const link = action === 'reset'
-    ? `${baseUrl}/new-password/?resetToken=${id}&token=${process.env.EMAIL_TOKEN}`
+  const link = action === 'reset' || action === 'invite' 
+    ? `${baseUrl}/new-password/?${action}Token=${id}&token=${process.env.EMAIL_TOKEN}`
     : `${baseUrl}/api/${action}/${id}?token=${process.env.EMAIL_TOKEN}`
   return { appEnvironment, id, link }
 }

@@ -4,7 +4,7 @@ import { isEmailBurner } from 'burner-email-providers'
 import withSession from "lib/session"
 import isAuthorized from 'lib/devAuthorizer'
 import { getLogger } from 'lib/logger'
-import { faunaGetOrgbyOrgId, faunaGetTeambyTeamId, faunaGetTeamsbyTeamIds, faunaCreateInvitedUser, serverClient, sessionClient, faunaRollbackInvitation } from 'lib/faunaDb'
+import { faunaGetOrgbyOrgId, faunaGetTeambyTeamId, faunaGetTeamsbyTeamIds, faunaCreateInvitedUser, serverClient, sessionClient, faunaRollbackInvitation, faunaGetUserByInviteToken } from 'lib/faunaDb'
 import { CONFIRMED, UNCONFIRMED } from 'constants/registrationStatus'
 import br from 'lib/badRequest'
 import { validPassword } from 'lib/passwordValidator'
@@ -15,7 +15,7 @@ import { checkEmailParam, EMAIL_ERRORS } from 'lib/emailUtilsServerOnly'
 import { getEmailActionData, sendTeamInvitation } from 'lib/sendEmail'
 import { isValidByProEmailValidator } from 'lib/emailValidator'
 
-const actionTypes = ['organization', 'invite']
+const actionTypes = ['organization', 'invite', 'user']
 const allowedMethods = ['GET', 'POST']
 
 export default withSession(async (req, res) => {
@@ -56,12 +56,13 @@ export default withSession(async (req, res) => {
 
   if (action === 'organization') {
     const { error, accountId, orgData } = checkSessionUser(req.session?.get('user'), logger)
-    const { orgId } = orgData
-    // TODO maybe check if orgData is valid
     
     if (error) {
       return res.status(400).json({ message: error })
     }
+    
+    const { orgId } = orgData
+    // TODO maybe check if orgData is valid
 
     try {
       org = await faunaGetOrgbyOrgId(orgId)
@@ -140,7 +141,7 @@ export default withSession(async (req, res) => {
 
     if (!data) {
       logger.send({message: `Bad request - missing the data parameter`, severity: 'WARNING' })
-      return res.status(400).send(br('003', 'Missing parameters'))
+      return res.status(400).json({ message: `003 -- Missing parameters` })
     }
 
     const teamId = data.teamId
@@ -215,7 +216,103 @@ export default withSession(async (req, res) => {
 
     return res.status(200).json({ message: 'processed', failed, system, existing, burner: emails.burner, delivered })
   }
+
+  if (action === 'user') {
+    let data: any
+
+    try {
+      data = JSON.parse(req.body)
+    } catch (error) {
+      logger.send({ message: 'Bad request - malformed request data', error, severity: 'WARNING' })
+      return res.status(400).json({ message: `045 -- Invalid request data` })
+    }
+ 
+    if (!data) {
+      logger.send({ message: `Bad request - missing the data parameter`, severity: 'WARNING' })
+      return res.status(400).json({ message: `003 -- Missing parameters` })
+    }
+ 
+    const inviteToken = data.inviteToken
+    const emailToken = data.token
+
+    if (!inviteToken || !emailToken) {
+      logger.send({ message: `Fetching invited user data attempt without inviteToken: ${!inviteToken} and/or emailToken: ${!emailToken}`, severity: 'WARNING' })
+      return res.end()
+    }
   
+    if (!inviteToken.length || inviteToken.length > 36) {
+      logger.send({ message: `Fetching invited user data attempt with invalid inviteToken. First 36 characters: ${inviteToken.slice(0, 36)}`, severity: 'WARNING' })
+      return res.end()
+    }
+  
+    if (emailToken !== process.env.EMAIL_TOKEN) {
+      logger.send({ message: `Fetching invited user data attempt with wrong emailToken`, severity: 'WARNING' })
+      return res.end()
+    }
+    
+    let user
+    try {
+      user = await faunaGetUserByInviteToken(inviteToken)
+    } catch (error) {
+      if (error && error.name === 'NotFound') {
+        logger.send({ message: `The inviteToken used to fetch the user has been used or hasn't existed at all`, db: 'fauna', severity: 'ERROR' })
+        return res.status(400).json({ message: `056 -- Bad request` })
+      } else {
+        logger.send({ message: `Error while querying invited user by inviteToken: ${inviteToken}`, error, db: 'fauna' })
+        return res.status(500).json({ message: `057 -- Database error while fetching invited user data` })
+      }
+    }
+
+    let team
+    try {
+      team = await faunaGetTeambyTeamId(user.data.team.teamId)
+    } catch (error) {
+      if (error && error.name === 'NotFound') {
+        logger.send({ message: `The team stored for invited user doesn't exists`, db: 'fauna', severity: 'FATAL' })
+        return res.status(400).json({ message: `058 -- Internal error` })
+      } else {
+        logger.send({ message: `Error while querying the team for invited user of inviteToken: ${inviteToken}`, error, db: 'fauna' })
+        return res.status(500).json({ message: `059 -- Database error while fetching invited user data` })
+      }
+    }
+
+    let org
+    try {
+      org = await faunaGetOrgbyOrgId(team.data.orgId)
+    } catch (error) {
+      if (error && error.name === 'NotFound') {
+        logger.send({ message: `The organization stored for the invited user's team doesn't exists`, db: 'fauna', severity: 'FATAL' })
+        return res.status(400).json({ message: `058 -- Internal error` })
+      } else {
+        logger.send({ message: `Error while querying the organization of the invited user's team by inviteToken: ${inviteToken}`, error, db: 'fauna' })
+        return res.status(500).json({ message: `059 -- Database error while fetching invited user data` })
+      }
+    }
+
+    let dynaUser
+    try {
+      dynaUser = await dbQueryUserByAccountId(user.data.email)
+      if (!dynaUser.Items[0]) {
+        logger.send({ message: `The invited user exists in FanuaDB but doesn't in Dynamo`, severity: 'FATAL' })
+        return res.status(500).json({ message: `057 -- Database error while fetching invited user data` })
+      }
+    } catch (error) {
+      logger.send({ message: `Error while querying invited user by inviteToken: ${inviteToken}`, error, db: 'dynamo' })
+      return res.status(500).json({ message: `057 -- Database error while fetching invited user data` })
+    }
+
+    return res.status(200).json({
+      message: 'Found user',
+      user: {
+        name: dynaUser.Items[0].name.S,
+        teamName: team.data.teamDisplayName,
+        teamHandler: team.data.teamHandler,
+        orgName: org.data.orgDisplayName,
+        orgHandler: org.data.orgHandler,
+      }
+    })
+  }
+
   return res.end() // just to make sure it won't hang in some weird an mystical case
 })
 
@@ -253,7 +350,7 @@ const checkSessionUser = (sessionUser, logger) => {
 }
 
 async function* inviteMembers(members, sender, teamData, orgData, logger) {
-  const { orgDisplayName, orgHandler } = orgData
+  const { orgDisplayName, orgHandler, orgId } = orgData
   const { teamDisplayName, teamHandler, teamId } = teamData
   
   for (let member of members) {
@@ -289,7 +386,7 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
       }
 
       try {
-        const [fUser, fTeam] = await faunaCreateInvitedUser({ appEnvironment, accountId, inviteToken, teamId, teamHandler })
+        const [fUser, fTeam] = await faunaCreateInvitedUser({ appEnvironment, accountId, inviteToken, teamId, orgId })
         user = fUser
         team = fTeam
       } catch (error) {

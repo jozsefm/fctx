@@ -8,6 +8,7 @@ const maxAttempts = {
   login: 6,
   logout: 3,
   confirm: 3,
+  invite: 3,
   reset: 3,
   resend: 3,
   forgot: 3,
@@ -53,7 +54,12 @@ const limitMap = {
     1: 5 * MIN_IN_MS,
     2: 60 * MIN_IN_MS,
     3: 24 * 60 * MIN_IN_MS
-  }
+  },
+  invite: {
+    1: 1 * MIN_IN_MS,
+    2: 60 * MIN_IN_MS,
+    3: 24 * 60 * MIN_IN_MS
+  },
     
 }
 const TTL = 24 * 60 * 60
@@ -65,7 +71,7 @@ const blockPeriods = {
 
 export const isAllowed = async (id, type, logger): Promise<{ allow: boolean; case: string; remaining?: number; period?: string }> => {
   // await clearRedis(logger)
-  return { allow: true, case: 'normal'}
+  // return { allow: true, case: 'normal'}
   const result = await (async () => {
     let redis
     try {

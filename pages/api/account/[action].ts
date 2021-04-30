@@ -5,7 +5,7 @@ import { isEmailBurner } from 'burner-email-providers'
 import isAuthorized from 'lib/devAuthorizer'
 import { getLogger } from 'lib/logger'
 import { faunaSignUp, faunaDeleteUserRecords, serverClient, faunaCheckIfOrgIsUnique, faunaGetOrgsbyOrgIds, faunaGetTeamsbyTeamIds } from 'lib/faunaDb'
-import { CONFIRMED, UNCONFIRMED } from 'constants/registrationStatus'
+import { CONFIRMED, INVITED, UNCONFIRMED } from 'constants/registrationStatus'
 import { sendSignUpConfirmation, sendPasswordReset, sendTeamReminder, getEmailActionData } from 'lib/sendEmail'
 import br from 'lib/badRequest'
 import { isValidByProEmailValidator } from 'lib/emailValidator'
@@ -387,6 +387,11 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.end()
     }
 
+    if (user.data.status !== INVITED) {
+      logger.send({ message: `Requested confirmation resend for an account that didn't accept the invitation yet` })
+      return res.end()
+    }
+
     const { appEnvironment, id: confirmToken, link: confirmLink } = getEmailActionData('confirm')
     const name = dynaUser.Item.name.S
     
@@ -494,7 +499,12 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
     if (user.data.status === UNCONFIRMED) {
       logger.send({ message: `Requested password reset for an unconfirmed account` })
-      return res.status(400).send('026 -- Tried to reset an unconfirmed accounts')
+      return res.status(400).send('026 -- Tried to reset an unconfirmed account')
+    }
+
+    if (user.data.status === INVITED) {
+      logger.send({ message: `Requested password reset for an account that didn't accept the invitation yet` })
+      return res.status(400).send(`055 -- Tried to reset an account that didn't accept the invitation yet`)
     }
 
     const { appEnvironment, id: resetToken, link: resetLink } = getEmailActionData('reset')
@@ -521,7 +531,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
     
     try {
-      await sendPasswordReset(email, dynaUser.Item.name.S, resetLink, teamHandler, orgHandler)
+      await sendPasswordReset({ address: email, name: dynaUser.Item.name.S, resetLink, teamHandler, orgHandler })
       logger.send({ message: `Reset password email successfully sent` })
     } catch (error) {
       logger.send({ message: `Error while sending password reset email`, error })
