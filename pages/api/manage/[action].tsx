@@ -206,8 +206,13 @@ export default withSession(async (req, res) => {
       for await (let result of inviteMembers(emails.valid, sender, teamData, orgData, logger)) {
         const { email, error } = result
         if (error) {
-          const category = error === 'DELIVERY' ? failed : error === 'DB' ? system : existing
-          category.push(email)
+          if (error === 'DELIVERY') {
+            failed.push(email)
+          } else if (error === 'DB') {
+            system.push(email)
+          } else if (error === 'EXISTS') {
+            existing.push(email)
+          }
         }
       }
     }
@@ -357,7 +362,7 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
     const email = member.email
     const groupId = orgHandler + '/' + teamHandler
     const { appEnvironment, id: inviteToken, link: invitationLink } = getEmailActionData('invite')
-    let accountId, user, team, error = ''
+    let accountId, user, team, reason = ''
     
     // to avoid excessive nested if-else statements and dislocated catch clauses needed by handling the 3 different try statements
     // it's much more readable in this linear fashion even if the labeled statement and break is a bit hacky
@@ -367,13 +372,13 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
       try {
         const registered = await dbGetUser(email, groupId)
         if (registered.Item) {
-          logger.send({ message: `The invited user already exists in the team`, email, error, db: 'dynamo' })
-          error = 'EXISTS'
+          logger.send({ message: `The invited user already exists in the team`, email, db: 'dynamo' })
+          reason = 'EXISTS'
           break OPERATIONS
         }
       } catch (error) {
         logger.send({ message: `Error while checking if invited user already exists`, email, error, db: 'dynamo' })
-        error = 'DB'
+        reason = 'DB'
         break OPERATIONS
       }
 
@@ -381,7 +386,7 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
         accountId = await dbSignup(email, member.name, groupId)
       } catch (error) {
         logger.send({ message: `Error while creating a new invited user`, email, error, db: 'dynamo' })
-        error = 'DB'
+        reason = 'DB'
         break OPERATIONS
       }
 
@@ -393,7 +398,7 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
         logger.send({ message: `Failed to create an invited user`, email, error, db: 'fauna' })
         console.log(error)
         await dbRollbackInvitedUser(email, groupId, logger)
-        error = 'DB'
+        reason = 'DB'
         break OPERATIONS
       }
 
@@ -403,13 +408,13 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
         logger.send({ message: `Failed to deliver invitation email`, email, error })
         await dbRollbackInvitedUser(email, groupId, logger)
         await faunaRollbackInvitation(user, team, logger)
-        error = 'DELIVERY'
+        reason = 'DELIVERY'
         break OPERATIONS
       }
 
       logger.send({ message: `Invitation successful`, email })
     }
 
-    yield { email, error }
+    yield { email, error: reason }
   }
 }
