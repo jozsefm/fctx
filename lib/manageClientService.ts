@@ -93,3 +93,39 @@ export const getInvitedUserData = async (inviteToken, token) => {
     }
   } 
 }
+
+let teamCache = null
+let invalidateTeamCache = false
+
+export const getTeamData = async (team: any, force?: boolean) => {
+  if (!teamCache || invalidateTeamCache || force) {
+    try {
+      const result = await fetch(`/api/manage/team`, {
+        method: 'POST',
+        headers: {
+          'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
+        },
+        body: JSON.stringify({
+          membersIds: Object.keys(team.members)
+        })
+      })
+      
+      const response = await result.json()
+      const serverAnswer = {
+        status: result.status,
+        message: response.message,
+        team: response.team
+      }
+      teamCache = mapManageResponse(serverAnswer)
+      invalidateTeamCache = false
+    } catch (error) {
+      console.error(error)
+      invalidateTeamCache = true
+      return {
+        status: statusMap.ERROR,
+        message: SERVER_ERROR
+      }
+    } 
+  }
+  return teamCache
+}

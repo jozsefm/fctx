@@ -148,3 +148,9 @@ export const dbRollbackInvitedUser = async (email, groupId, logger) => {
   }
   logger.send({ message: `Rollbacked invited user`, email, db: 'dynamo' })
 }
+
+export const dbQueryUsersByAccountIds = (accountIds) => {
+  return Promise.all(accountIds.map(async (id) => {
+    return dbQueryUserByAccountId(id)
+  }))
+}

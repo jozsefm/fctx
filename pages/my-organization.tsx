@@ -11,7 +11,8 @@ export default function ManageTeamAccounts() {
   const [view, setView] = useState('org')
 
   const loadOrgData = useCallback(async (force?: boolean) => {
-    const { teams, orgName } = await getOrganization(force)
+    const { teams, orgName, message } = await getOrganization(force)
+    // TODO handle displaying the error messages
     setTeams(teams)
     setOrgName(orgName)
   }, [])

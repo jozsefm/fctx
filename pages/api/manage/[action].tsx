@@ -4,18 +4,18 @@ import { isEmailBurner } from 'burner-email-providers'
 import withSession from "lib/session"
 import isAuthorized from 'lib/devAuthorizer'
 import { getLogger } from 'lib/logger'
-import { faunaGetOrgbyOrgId, faunaGetTeambyTeamId, faunaGetTeamsbyTeamIds, faunaCreateInvitedUser, serverClient, sessionClient, faunaRollbackInvitation, faunaGetUserByInviteToken } from 'lib/faunaDb'
+import { faunaGetOrgbyOrgId, faunaGetTeambyTeamId, faunaGetTeamsbyTeamIds, faunaCreateInvitedUser, serverClient, sessionClient, faunaRollbackInvitation, faunaGetUserByInviteToken, faunaGetUsersbyUserIds } from 'lib/faunaDb'
 import { CONFIRMED, UNCONFIRMED } from 'constants/registrationStatus'
 import br from 'lib/badRequest'
 import { validPassword } from 'lib/passwordValidator'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
-import { dbDeleteUser, dbGetUser, dbQueryUserByAccountId, dbRollbackInvitedUser, dbSignup } from 'lib/dynamoDb'
+import { dbDeleteUser, dbGetUser, dbQueryUserByAccountId, dbQueryUsersByAccountIds, dbRollbackInvitedUser, dbSignup } from 'lib/dynamoDb'
 import { checkEmailParam, EMAIL_ERRORS } from 'lib/emailUtilsServerOnly'
 import { getEmailActionData, sendTeamInvitation } from 'lib/sendEmail'
 import { isValidByProEmailValidator } from 'lib/emailValidator'
 
-const actionTypes = ['organization', 'invite', 'user']
+const actionTypes = ['organization', 'invite', 'user', 'team']
 const allowedMethods = ['GET', 'POST']
 
 export default withSession(async (req, res) => {
@@ -316,6 +316,71 @@ export default withSession(async (req, res) => {
         orgName: org.data.orgDisplayName,
         orgHandler: org.data.orgHandler,
       }
+    })
+  }
+
+  if (action === 'team') {
+    let data: any
+
+    try {
+      data = JSON.parse(req.body)
+    } catch (error) {
+      logger.send({ message: 'Bad request - malformed request data', error, severity: 'WARNING' })
+      return res.status(400).json({ message: `045 -- Invalid request data` })
+    }
+ 
+    if (!data) {
+      logger.send({ message: `Bad request - missing the data parameter`, severity: 'WARNING' })
+      return res.status(400).json({ message: `003 -- Missing parameters` })
+    }
+ 
+    const memberIds = data.memberIds
+
+    if (!memberIds || !Array.isArray(memberIds) || memberIds.length === 0) {
+      logger.send({ message: 'Bad request - malformed teamId', severity: 'WARNING' })
+      return res.status(400).json({ message: `046 -- Invalid request` })
+    }
+
+    const areMembersValid = memberIds.reduce((acc, memberId) => {
+      if (!memberId || typeof memberId !== 'string' || memberId.length !== 40) {
+        return false
+      }
+      return acc
+    }, true)
+
+    if (!areMembersValid) {
+      logger.send({ message: 'Bad request - malformed teamId(s) are included', severity: 'WARNING' })
+      return res.status(400).json({ message: `046 -- Invalid request` })
+    }
+    
+    let users
+    try {
+      users = await faunaGetUsersbyUserIds(memberIds)
+    } catch (error) {
+      if (error && error.name === 'NotFound') {
+        logger.send({ message: `Didn't find some of the included members`, db: 'fauna', severity: 'ERROR' })
+        return res.status(400).json({ message: `062 -- Bad request` })
+      } else {
+        logger.send({ message: `Error while querying team member data`, error, db: 'fauna' })
+        return res.status(500).json({ message: `063 -- Database error while fetching team data` })
+      }
+    }
+
+    let dynaUsers
+    try {
+      dynaUsers = await dbQueryUsersByAccountIds(users.map(user => user.email))
+      if (!dynaUsers?.length) {
+        // logger.send({ message: `The invited user exists in FanuaDB but doesn't in Dynamo`, severity: 'FATAL' })
+        // return res.status(500).json({ message: `057 -- Database error while fetching invited user data` })
+      }
+    } catch (error) {
+      // logger.send({ message: `Error while querying invited user by inviteToken: ${inviteToken}`, error, db: 'dynamo' })
+      // return res.status(500).json({ message: `057 -- Database error while fetching invited user data` })
+    }
+
+    return res.status(200).json({
+      message: 'Found users',
+      team: []
     })
   }
 

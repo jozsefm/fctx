@@ -68,4 +68,6 @@ export const errorMap = {
   '059': SERVER_ERROR, // Error while querying the team for invited user
   '060': INVITE_ERROR , // Expired invitation link
   '061': SERVER_ERROR, // Failed to update the DB to store the acceptance of an invitation
+  '062': CLIENT_ERROR, // Listed team member wasn't found in the database by memberId
+  '063': SERVER_ERROR, // Database error while fetching team data
 }

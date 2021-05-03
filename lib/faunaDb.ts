@@ -280,3 +280,12 @@ export const faunaRollbackInvitation = async (user, team, logger) => {
 }
 
 export const faunaGetUserByInviteToken = async inviteToken => serverClient.query(q.Get(q.Match(q.Index('user_by_inviteToken'), inviteToken)))
+
+// const faunaGetUserbyUserId = async userId => serverClient.query(q.Get(q.Match(q.Index('user_by_userId'), userId)))
+
+export const faunaGetUsersbyUserIds = async (userIds) => {
+  // return Promise.all(userIds.map(async (id) => {
+  //   return faunaGetUserbyUserId(id)
+  // }))
+  return await serverClient.query(q.Map(q.Paginate(q.Union(userIds.map(id => q.Match(q.Index('user_by_userId'), id)))), q.Lambda('ref', q.Get(q.Var('ref')))))
+}

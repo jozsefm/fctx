@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   Heading,
   Spinner,
@@ -25,6 +25,7 @@ import { VscArrowLeft } from 'react-icons/vsc'
 import { RiUserAddLine } from 'react-icons/ri'
 import styled from '@emotion/styled'
 import Head from './Head'
+import { getTeamData } from 'lib/manageClientService'
 
 
 const ActionButton = styled(Button)`
@@ -49,6 +50,12 @@ const ThTC = styled(Th)`
   text-align: center !important;
 `
 
+const TdCap = styled(Td)`
+  &::first-letter {
+    text-transform: uppercase;
+  }
+`
+
 export function TeamView(props) {
   const { team, onNavigation } = props
   const [ isEditTooltipOpen, setIsEditTooltipOpen ]: [any, any] = useState(false)
@@ -57,6 +64,13 @@ export function TeamView(props) {
   const [ addTimeoutId, setAddTimeoutId ]: [any, any] = useState(0)
   const [ isDeleteTooltipOpen, setIsDeleteTooltipOpen ]: [any, any] = useState(false)
   const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
+  const [teamDetails, setTeamDetails] = useState(null)
+
+  // @ts-ignore
+  useEffect(async () => {
+    const { teamDetails, message } = await getTeamData(team)
+    // TODO handle displaying the error messages
+  }, [team])
 
   const openEditTooltip = useCallback(() => {
     setIsEditTooltipOpen(true)
@@ -86,12 +100,16 @@ export function TeamView(props) {
     setIsAddTooltipOpen(false)
   }, [])
 
+  const membersCount = useMemo(() => {
+    return Object.keys(team.members).length
+  }, [team])
+
   return (
     <>
       <Head title='Manage Team • Full Context Development' />
       <Heading as="h1" size="lg" color='black' mt={['40px', '40px']} >{
-        !Boolean(team) ? (
-          <span>Loading team data <Spinner color="black" ml='15px' pos='relative' top='4px' /></span>
+        !Boolean(teamDetails) ? (
+          <span>Loading {`${team.teamDisplayName}`} data <Spinner color="black" ml='15px' pos='relative' top='4px' /></span>
         ) : (
           `${team.teamDisplayName}`
         )
@@ -107,7 +125,7 @@ export function TeamView(props) {
                 </Button>
               </Flex>
               <Flex w='33.3333%' justifyContent='center'>
-                <Text>{team.members.length} / {team.maxMembers}</Text>
+                <Text>{membersCount} / {team.maxMembers}</Text>
               </Flex>
               <Flex w='33.3333%' justifyContent='flex-end'>
                 <Button leftIcon={<MdBuild />} variant="outline" size='sm'>
@@ -118,20 +136,19 @@ export function TeamView(props) {
             <Table variant="simple">
               <Thead>
                 <Tr backgroundColor='#f2f2f2'>
-                  <Th textAlign="center">Member name</Th>
-                  <ThTC>Members email</ThTC>
+                  <Th textAlign="center">Name</Th>
+                  <ThTC>Email</ThTC>
                   <Th textAlign="center">Status</Th>
                   <Th textAlign="center">Actions</Th>
                 </Tr>
               </Thead>
               <Tbody>
-                {team.members.length
-                  ? team.members.map(member => {
-                    <Tr>
-                      <Td textAlign="center">{member.teamDisplayName} / <Text as='span' fontSize='0.85rem' fontStyle='italic' fontWeight='bold' color='#353535'>{member.teamHandler}</Text></Td>
-                      <Td textAlign="center" isNumberic>{member.members.length} / {member.maxMembers}</Td>
-                      <Td textAlign="center">{member.admins}</Td>
-                      <Td textAlign="center">{member.status}</Td>
+                {Boolean(team.members)
+                  ? Object.entries(team.members).map(([id, member]) => (
+                    <Tr key={id}>
+                      <Td textAlign="center">{'Placeholder'}</Td>
+                      <Td textAlign="center">{'developer@fullctx.dev'}</Td>
+                      <TdCap textAlign="center">{member}</TdCap>
                       <Td textAlign="center">
                         <Stack direction="row" spacing={2}>
                           <Tooltip
@@ -191,7 +208,7 @@ export function TeamView(props) {
                         </Stack>
                       </Td>
                     </Tr>
-                  })
+                  ))
                   : null
                 }
               </Tbody>
