@@ -165,7 +165,8 @@ export default function Signup(props) {
 
   const onModalClose = useCallback((answerState, captchaError) => {
     if (answerState.result === resultMap.CORRECT && !captchaError) {
-      router.push(`/?action=signup&u=${emailRef.current.value}${accountType === 'personal' ? '' : `&o=${orgNameRef.current.value}&t=${teamNameRef.current.value}`}`)
+      // router.push(`/?action=signup&u=${emailRef.current.value}${accountType === 'personal' ? '' : `&o=${orgNameRef.current.value}&t=${teamNameRef.current.value}`}`)
+      router.push('/')
     }
     onClose()
   }, [onClose, router, emailRef])

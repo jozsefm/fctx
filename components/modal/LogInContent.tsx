@@ -171,14 +171,17 @@ const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
   useEffect(() => {
     if (loginParams && emailRef.current) {
       const { action, u, o } = loginParams
-      emailRef.current.value = u
-      if (o) {
-        setIsMember(true)
-        // so we can wait for react to render the organization related input fields to set their values
-        setFillTeamData(true)
+      if (action === 'login') {
+        emailRef.current.value = u
+        if (o) {
+          setIsMember(true)
+          // so we can wait for react to render the organization related input fields to set their values
+          setFillTeamData(true)
+        }
+        setEmailValidity()
       }
-      setEmailValidity()
       setActionType(action)
+      router.replace('/', undefined, { shallow: true })
     }
   }, [loginParams, emailRef, teamRef, orgRef])
 
@@ -188,7 +191,6 @@ const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
       o && (orgRef.current.value = o)
       t && (teamRef.current.value = t)
       setOrgValidity()
-      router.replace('/', undefined, { shallow: true });
     }
   }, [fillTeamData, loginParams, teamRef, orgRef, router])
   

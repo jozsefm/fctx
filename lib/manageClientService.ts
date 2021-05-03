@@ -106,7 +106,8 @@ export const getTeamData = async (team: any, force?: boolean) => {
           'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
         },
         body: JSON.stringify({
-          membersIds: Object.keys(team.members)
+          memberIds: Object.keys(team.members),
+          teamId: team.teamId
         })
       })
       

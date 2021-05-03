@@ -4,7 +4,7 @@ import { isEmailBurner } from 'burner-email-providers'
 import withSession from "lib/session"
 import isAuthorized from 'lib/devAuthorizer'
 import { getLogger } from 'lib/logger'
-import { faunaGetOrgbyOrgId, faunaGetTeambyTeamId, faunaGetTeamsbyTeamIds, faunaCreateInvitedUser, serverClient, sessionClient, faunaRollbackInvitation, faunaGetUserByInviteToken, faunaGetUsersbyUserIds } from 'lib/faunaDb'
+import { faunaGetOrgbyOrgId, faunaGetTeambyTeamId, faunaGetTeamsbyTeamIds, faunaCreateInvitedUser, serverClient, sessionClient, faunaRollbackInvitation, faunaGetUserByInviteToken, faunaGetUsersbyAccountIds } from 'lib/faunaDb'
 import { CONFIRMED, UNCONFIRMED } from 'constants/registrationStatus'
 import br from 'lib/badRequest'
 import { validPassword } from 'lib/passwordValidator'
@@ -320,6 +320,12 @@ export default withSession(async (req, res) => {
   }
 
   if (action === 'team') {
+    const { error } = checkSessionUser(req.session?.get('user'), logger, 'list team members')
+    
+    if (error) {
+      return res.status(400).json({ message: error })
+    }
+
     let data: any
 
     try {
@@ -335,14 +341,20 @@ export default withSession(async (req, res) => {
     }
  
     const memberIds = data.memberIds
+    const teamId = data.teamId
 
     if (!memberIds || !Array.isArray(memberIds) || memberIds.length === 0) {
+      logger.send({ message: 'Bad request - malformed memberIds', severity: 'WARNING' })
+      return res.status(400).json({ message: `046 -- Invalid request` })
+    }
+
+    if (!teamId || typeof teamId !== 'string' || teamId.length !== 40) {
       logger.send({ message: 'Bad request - malformed teamId', severity: 'WARNING' })
       return res.status(400).json({ message: `046 -- Invalid request` })
     }
 
     const areMembersValid = memberIds.reduce((acc, memberId) => {
-      if (!memberId || typeof memberId !== 'string' || memberId.length !== 40) {
+      if (!memberId || typeof memberId !== 'string' || memberId.length !== 42) {
         return false
       }
       return acc
@@ -352,10 +364,14 @@ export default withSession(async (req, res) => {
       logger.send({ message: 'Bad request - malformed teamId(s) are included', severity: 'WARNING' })
       return res.status(400).json({ message: `046 -- Invalid request` })
     }
-    
+
     let users
     try {
-      users = await faunaGetUsersbyUserIds(memberIds)
+      users = await faunaGetUsersbyAccountIds(memberIds)
+      if (!users?.data?.length) {
+        logger.send({ message: `Didn't find any of the included members`, db: 'fauna', severity: 'FATAL' })
+        return res.status(400).json({ message: `062 -- Bad request` })
+      }
     } catch (error) {
       if (error && error.name === 'NotFound') {
         logger.send({ message: `Didn't find some of the included members`, db: 'fauna', severity: 'ERROR' })
@@ -368,19 +384,47 @@ export default withSession(async (req, res) => {
 
     let dynaUsers
     try {
-      dynaUsers = await dbQueryUsersByAccountIds(users.map(user => user.email))
+      dynaUsers = await dbQueryUsersByAccountIds(users.data.map(user => user.data.email))
       if (!dynaUsers?.length) {
-        // logger.send({ message: `The invited user exists in FanuaDB but doesn't in Dynamo`, severity: 'FATAL' })
-        // return res.status(500).json({ message: `057 -- Database error while fetching invited user data` })
+        logger.send({ message: `All of the team members exists in FanuaDB but doesn't in Dynamo`, severity: 'FATAL' })
+        return res.status(500).json({ message: `063 -- Database error while fetching team data` })
       }
     } catch (error) {
-      // logger.send({ message: `Error while querying invited user by inviteToken: ${inviteToken}`, error, db: 'dynamo' })
-      // return res.status(500).json({ message: `057 -- Database error while fetching invited user data` })
+      logger.send({ message: `Error while querying team member data`, error, db: 'dynamo' })
+      return res.status(500).json({ message: `063 -- Database error while fetching team data` })
+    }
+
+    let team
+    try {
+      const memberStatusById = memberIds.reduce((acc, memberId) => {
+        return {
+          ...acc,
+          [memberId]: {}
+        }
+      }, {})
+
+      users.data.forEach(user => {
+        memberStatusById[user.data.email].status = user.data.status
+        memberStatusById[user.data.email].admin = Boolean(user.data.teams[teamId].admin)
+      })
+
+      team = dynaUsers.map(dynaUser => {
+        const member = dynaUser.Items[0]
+        return {
+          email: member.email.S,
+          name: member.name.S,
+          status: memberStatusById[member.accountId.S].status,
+          admin: memberStatusById[member.accountId.S].admin
+        }
+      })
+    } catch (error) {
+      logger.send({ message: `Error while processing team member data`, error, severity: 'FATAL' })
+      return res.status(500).json({ message: `063 -- Data integrity error in stored team data` })
     }
 
     return res.status(200).json({
-      message: 'Found users',
-      team: []
+      message: 'OK',
+      team
     })
   }
 
@@ -389,26 +433,26 @@ export default withSession(async (req, res) => {
 
 // -------------------------- HELPER METHODS -----------------------------
 
-const checkSessionUser = (sessionUser, logger) => {
+const checkSessionUser = (sessionUser, logger, action: string = 'list team members') => {
   if (!sessionUser) {
-    logger.send({ message: `Attempt to list team members without a logged in user`, severity: 'WARNING' })
+    logger.send({ message: `Attempt to ${action} without a logged in user`, severity: 'WARNING' })
     return { error: `032 -- Invalid session data` }
   }
 
   const { secret, accountId, orgData, teamData, userEmail } = sessionUser
 
   if (!secret) {
-    logger.send({ message: `Attempt to list team members with a logged in user without a secret`, severity: 'WARNING' })
+    logger.send({ message: `Attempt to ${action} with a logged in user without a secret`, severity: 'WARNING' })
     return { error: `032 -- Invalid session data` }
   }
 
   if (!accountId) {
-    logger.send({ message: `Attempt to list team members without an accountId`, severity: 'WARNING' })
+    logger.send({ message: `Attempt to ${action} without an accountId`, severity: 'WARNING' })
     return { error: `032 -- Invalid session data` }
   }
 
   if (!orgData) {
-    logger.send({ message: `Attempt to list team members without organization data`, severity: 'WARNING' })
+    logger.send({ message: `Attempt to ${action} without organization data`, severity: 'WARNING' })
     return { error: `032 -- Invalid session data` }
   }
 

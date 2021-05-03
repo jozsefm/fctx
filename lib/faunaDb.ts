@@ -107,8 +107,7 @@ export const faunaSignUp = async ({
     userParams.data.teams = {
       [teamId]: {
         teamId,
-        admin: true,
-        member: false,
+        admin: true
       }
     }
   }
@@ -226,9 +225,11 @@ export const faunaCreateInvitedUser = async ({
             inviteExpiryStart: Date.now(),
             appEnvironment,
             orgId,
-            team: {
-              teamId,
-              member: true,
+            teams: {
+              [teamId]: {
+                teamId,
+                member: true
+              }
             }
           },
         },
@@ -283,9 +284,9 @@ export const faunaGetUserByInviteToken = async inviteToken => serverClient.query
 
 // const faunaGetUserbyUserId = async userId => serverClient.query(q.Get(q.Match(q.Index('user_by_userId'), userId)))
 
-export const faunaGetUsersbyUserIds = async (userIds) => {
+export const faunaGetUsersbyAccountIds = async (accountIds) => {
   // return Promise.all(userIds.map(async (id) => {
   //   return faunaGetUserbyUserId(id)
   // }))
-  return await serverClient.query(q.Map(q.Paginate(q.Union(userIds.map(id => q.Match(q.Index('user_by_userId'), id)))), q.Lambda('ref', q.Get(q.Var('ref')))))
+  return await serverClient.query(q.Map(q.Paginate(q.Union(accountIds.map(id => q.Match(q.Index('user_by_email'), id)))), q.Lambda('ref', q.Get(q.Var('ref')))))
 }

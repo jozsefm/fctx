@@ -19,6 +19,7 @@ import {
   ModalOverlay,
   ModalContent,
   useDisclosure,
+  Icon,
 } from '@chakra-ui/react'
 import { MdBuild } from 'react-icons/md'
 import { BiPlus, BiEdit } from 'react-icons/bi'
@@ -27,6 +28,7 @@ import { RiUserAddLine } from 'react-icons/ri'
 import styled from '@emotion/styled'
 import Head from '../components/Head'
 import InviteModalContent from './modal/InviteContent'
+import { BsBuilding } from 'react-icons/bs'
 
 
 const ActionButton = styled(Button)`
@@ -117,17 +119,17 @@ export function OrganizationView(props) {
   return (
     <>
       <Head title='Manage Organization • Full Context Development' />
-      <Heading as="h1" size="lg" color='black' mt={['40px', '40px']} >{
-        !Boolean(teams?.length) ? (
-          <span>Loading organization data <Spinner color="black" ml='15px' pos='relative' top='4px' /></span>
-        ) : (
-          `${orgName}`
-        )
-      }</Heading>
+      <Heading as="h1" size="lg" color='black' textAlign='center' mt='20px'>
+        {!Boolean(teams?.length) ? (
+            <span>Loading organization data <Spinner color="black" ml='15px' pos='relative' top='4px' /></span>
+          ) : (
+            `${orgName}`
+        )}
+      </Heading>
       {Boolean(teams?.length)
         ? (
           <>
-            <Heading as='h2' size='md' mb={['25px', '25px']} mt={['15px', '15px']} textTransform='uppercase' fontSize='1rem'>organization overview</Heading>
+            <Heading as='h2' size='md' mb={['25px', '25px']} mt={['15px', '15px']} textTransform='uppercase' fontSize='1rem'><Icon as={BsBuilding} w='1.5rem' h='1.5rem' mr='5px'/><Text as='span' verticalAlign='bottom' lineHeight='1.5rem'>organization overview</Text></Heading>
             <Stack direction="row" spacing={4} mb={['35px', '35px']} justifyContent='space-between' w='100%'>
               <Button leftIcon={<BiPlus />} variant="outline" size='sm' disabled>
                 New Team
@@ -151,7 +153,7 @@ export function OrganizationView(props) {
                   const currentMembers = Object.keys(team.members).length
                   return (
                     <Tr>
-                      <Td textAlign="center">{team.teamDisplayName} / <Text as='span' fontSize='0.85rem' fontStyle='italic' fontWeight='bold' color='#353535'>{team.teamHandler}</Text></Td>
+                      <Td textAlign="center">{team.teamDisplayName} (@<Text as='span' fontSize='0.85rem' fontStyle='italic' fontWeight='bold' color='#353535'>{team.teamHandler}</Text>)</Td>
                       <Td textAlign="center" isNumberic>{currentMembers} / {team.maxMembers}</Td>
                       <Td textAlign="center">{team.admins}</Td>
                       <TdCap textAlign="center">{team.status}</TdCap>

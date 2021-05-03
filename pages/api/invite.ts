@@ -114,6 +114,7 @@ export default async (req, res) => {
         {
           data: {
             status: CONFIRMED,
+            confirmedAt: Date.now(),
             appEnvironment: null,
             inviteToken: null,
             inviteExpiryStart: null
