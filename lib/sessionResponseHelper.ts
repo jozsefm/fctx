@@ -59,5 +59,5 @@ function mapError(errorCode, remaining, period) {
       return `You have exceeded the allowed number of failed login attempts. Please wait ${period} before trying again!`
     }
   }
-  return `${errorMap[errorCode]}. You have ${remaining} more tries before temporarily restricting login for the account.`
+  return `${errorMap[errorCode]} You have ${remaining} more tries before temporarily restricting login for the account.`
 }

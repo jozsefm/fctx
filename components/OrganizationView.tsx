@@ -54,7 +54,7 @@ const StyledModalContent = styled(ModalContent)`
 `
 
 export function OrganizationView(props) {
-  const { teams, orgName, onNavigation } = props
+  const { teams, orgName, onNavigation, refresh } = props
   const [ isEditTooltipOpen, setIsEditTooltipOpen ]: [any, any] = useState(false)
   const [ editTimeoutId, setEditTimeoutId ]: [any, any] = useState(0)
   const [ isAddTooltipOpen, setIsAddTooltipOpen ]: [any, any] = useState(false)
@@ -63,7 +63,12 @@ export function OrganizationView(props) {
   const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
   const { isOpen, onOpen, onClose } = useDisclosure()
   const [ memberLimit, setMemberLimit ] = useState(0)
-  const [ currentTeamId, setCurrentTeamId ] = useState('')
+  const [currentTeamId, setCurrentTeamId] = useState('')
+  
+  const onModalClose = useCallback(() => {
+    refresh(true) // to force a cache invalidation
+    onClose()
+  }, [onClose, refresh])
 
   const openEditTooltip = useCallback(() => {
     setIsEditTooltipOpen(true)
@@ -218,10 +223,10 @@ export function OrganizationView(props) {
           </>
         )
         : null}
-      <Modal isOpen={isOpen} onClose={onClose} isCentered size="sm" >
+      <Modal isOpen={isOpen} onClose={onModalClose} isCentered size="sm" >
         <ModalOverlay />
         <StyledModalContent>
-          <InviteModalContent onModalClose={onClose} memberLimit={memberLimit} teamId={currentTeamId}/>
+          <InviteModalContent onModalClose={onModalClose} memberLimit={memberLimit} teamId={currentTeamId}/>
         </StyledModalContent>
       </Modal>
     </>

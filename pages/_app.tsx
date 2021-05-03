@@ -14,7 +14,7 @@ function FullContextDevelopment({ Component, pageProps }) {
   const router = useRouter()
   const isTraining = router.pathname.startsWith('/training')
   const Layout = useMemo(() => isTraining ? TrainingLayout : SiteLayout, [isTraining])
-  const [ isLoading, setIsLoading ] = useState(false) 
+  const [ isLoading, setIsLoading ] = useState(false)
 
   useEffect(() => {
     setSession()

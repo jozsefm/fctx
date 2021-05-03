@@ -10,8 +10,8 @@ import { dbQueryUserByAccountId } from 'lib/dynamoDb'
 import { sendPasswordUpdateNotification } from 'lib/sendEmail'
 
 export default async (req, res) => {
-  const userType = 'anonim'
-  const identity = req.cookies['fcd-session-id']
+  const userType = req.cookies['userType']
+  const identity = req.cookies['identity']
   const logger = getLogger({ worker: 'RESET' })
 
   if (req.method !== 'POST') {
@@ -32,7 +32,7 @@ export default async (req, res) => {
   let data: any
 
   try {
-    data = JSON.parse(req.body)
+    data = JSON.parse(req.body).data
   } catch (error) {
     logger.send({ message: 'Bad request - malformed action data', error, severity: 'WARNING' })
     return res.status(400).send(br('018', 'Malformed action data'))

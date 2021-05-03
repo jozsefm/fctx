@@ -28,9 +28,8 @@ type ManageResponse = {
     orgName?: string
     orgHandler?: string
   }
-  accepted?: boolean
 }
-  export function mapManageResponse({ status, message, teams, orgName, failed, system, existing, burner, delivered, user, accepted }: ManageResponse) {
+  export function mapManageResponse({ status, message, teams, orgName, failed, system, existing, burner, delivered, user }: ManageResponse) {
   if (status !== 200) {
     const errorCode = message.split(' -- ')[0]
     const errorMessage = errorMap[errorCode]
@@ -53,11 +52,6 @@ type ManageResponse = {
     } else if (user) {
       response = {
         user
-      }
-    } else if (accepted) {
-      response = {
-        status: statusMap.OK,
-        message
       }
     } else {
       response = {

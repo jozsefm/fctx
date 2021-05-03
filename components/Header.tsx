@@ -53,6 +53,7 @@ import { logout } from '../lib/sessionClientService'
 import { statusMap } from '../lib/sessionResponseHelper'
 import ForgotModalContent from './modal/ForgotContent'
 import { normalize } from 'lib/normalizeString'
+import { useRouter } from 'next/router'
 
 const getSuccessMessage = action => {
   switch (action) {
@@ -212,6 +213,7 @@ const MenuWithSession = ({onLogout, user}) => (
 const Header = (props) => {
   const { background, padding, fontStyles } = props
   const { user, loggedOut } = useContext(UserContext)
+  const [ loginParams, setLoginParams ] = useState(null)
   const [ show, setShow ] = useState(false)
   const [ email, setEmail ] = useState('')
   const [ action, setAction ] = useState('')
@@ -220,6 +222,16 @@ const Header = (props) => {
   const [ modalContent, setModalContent ] : [ModalViewValues, Dispatch<SetStateAction<ModalViewValues>>] = useState(ModalViews.SIGNIN_VIEW as ModalViewValues)
   const toggleMenu = useCallback(() => setShow(!show), [show])
   const { isOpen, onOpen, onClose } = useDisclosure()
+  const router = useRouter()
+
+  useEffect(() => {
+    const { action, u, o, t } = router.query
+    console.log({ action, u, o, t })
+    if (action) {
+      setLoginParams({ action, u, o, t })
+      onOpen()
+    }
+  }, [router.query])
 
   const onLogout = useCallback(async () => {
     const result = await logout()
@@ -312,7 +324,7 @@ const Header = (props) => {
       <Modal isOpen={isOpen} onClose={onClose} isCentered size={modalContent === ModalViews.CAPTCHA_VIEW ? 'xl' : 'sm'} >
         <ModalOverlay />
         <StyledModalContent>
-          {(modalContent === ModalViews.SIGNIN_VIEW) && <LogInModalContent onNavigation={setModalContent} onModalClose={onModalClose} />}
+          {(modalContent === ModalViews.SIGNIN_VIEW) && <LogInModalContent onNavigation={setModalContent} onModalClose={onModalClose} loginParams={loginParams}/>}
           {(modalContent === ModalViews.CONFIRM_VIEW) && <ConfirmModalContent onNavigation={setModalContentOnNavigation} />}
           {(modalContent === ModalViews.FORGOT_VIEW) && <ForgotModalContent onNavigation={setModalContentOnNavigation} />}
           {(modalContent === ModalViews.CAPTCHA_VIEW) && <CaptchaModalContent isOpen={isOpen} handleClose={onClose} getCaptchaData={getCaptchaData} successMessage={getSuccessMessage(action)} />}

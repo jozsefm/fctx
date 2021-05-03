@@ -10,11 +10,14 @@ export default function ManageTeamAccounts() {
   const [orgName, setOrgName] = useState('')
   const [view, setView] = useState('org')
 
-  // @ts-ignore
-  useEffect(async () => {
-    const { teams, orgName } = await getOrganization()
+  const loadOrgData = useCallback(async (force?: boolean) => {
+    const { teams, orgName } = await getOrganization(force)
     setTeams(teams)
     setOrgName(orgName)
+  }, [])
+
+  useEffect(() => {
+    loadOrgData()
   }, [])
 
   const onTeamNavigation = useCallback((team) => {
@@ -28,6 +31,6 @@ export default function ManageTeamAccounts() {
   },[])
 
   return (<>
-    {view === 'org' ? <OrganizationView teams={teams} orgName={orgName} onNavigation={onTeamNavigation} /> : <TeamView team={currentTeam} onNavigation={onBackNavigation}/>}
+    {view === 'org' ? <OrganizationView teams={teams} orgName={orgName} onNavigation={onTeamNavigation} refresh={loadOrgData}/> : <TeamView team={currentTeam} onNavigation={onBackNavigation}/>}
   </>)
 }

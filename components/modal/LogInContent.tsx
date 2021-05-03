@@ -27,7 +27,7 @@ import Image from 'next/image'
 import { BsAt, BsShieldLock, BsBuilding } from 'react-icons/bs'
 import { VscOrganization } from 'react-icons/vsc'
 import { CheckIcon, ViewIcon, ViewOffIcon, InfoOutlineIcon } from '@chakra-ui/icons'
-import { Ref, useCallback, useRef, useState, useContext } from 'react'
+import { Ref, useCallback, useRef, useState, useContext, useEffect } from 'react'
 import { ModalViews } from '../../constants/singInModal'
 import { login } from '../../lib/sessionClientService'
 import { UserContext } from '../../contexts/UserProvider'
@@ -36,6 +36,7 @@ import { useEmailValidation } from 'hooks/useEmailValidation'
 import { normalize } from 'lib/normalizeString'
 import { AdminCheckbox } from 'elements/AdminCheckbox'
 import { TextButtonsActiveStyles, TextButtonsFocusStyles, TextButtonsHoverStyles } from 'elements/Button'
+import { useRouter } from 'next/router'
 
 const SendButtonHoverStyles = {
   bg: [
@@ -68,13 +69,14 @@ const ErrorMessage = styled(Text)`
   }
 `
 
-const LogInModalContent = ({ onNavigation, onModalClose }) => {
+const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
   const { user, loggedIn, loggedOut } = useContext(UserContext)
   const [ isTooltipOpen, setIsTooltipOpen ] = useState(false)
   const [ isMember, setIsMember ] = useState(false)
+  const [ fillTeamData, setFillTeamData ] = useState(false)
+  const [ actionType, setActionType ] = useState(null)
   const [ showPw, setShowPw ] = useState(false)
   const [ isPasswordValid, setIsPasswordValid ] = useState(true)
-  const [ isTeamValid, setIsTeamValid ] = useState(true)
   const [ isOrgValid, setIsOrgValid ] = useState(true)
   const [ errorMessage, setErrorMessage ] = useState('')
   const [ loginProgress, setLoginProgress ] = useState(false)
@@ -84,6 +86,7 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
   const teamRef: Ref<HTMLInputElement> = useRef()
   const passwordRef: Ref<HTMLInputElement> = useRef()
   const [isEmailValid, , setEmailValidity] = useEmailValidation(emailRef)
+  const router = useRouter()
   
   const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
 
@@ -104,11 +107,6 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
     const organization = orgRef.current?.value
     setIsOrgValid(Boolean(organization && organization.length))
   }, [orgRef])
-
-  const setTeamValidity = useCallback(() => {
-    const team = teamRef.current?.value
-    setIsTeamValid(Boolean(team && team.length))
-  }, [teamRef])
 
   const onSend = useCallback(async () => {
     setErrorMessage('')
@@ -140,7 +138,7 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
         setOrgValidity()
       }
     }
-  }, [emailRef, orgRef, teamRef, passwordRef, onModalClose, isMember, isOrgValid, isTeamValid])
+  }, [emailRef, orgRef, teamRef, passwordRef, onModalClose, isMember, isOrgValid])
 
   const onPasswordFocus = useCallback(() => {
     setErrorMessage('')
@@ -156,7 +154,6 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
 
   const onCheckboxChange = useCallback((event) => {
     setIsMember(event.target.checked)
-    setIsTeamValid(true)
   }, [])
 
   const toggleTooltip = useCallback(() => {
@@ -170,6 +167,30 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
   const closeTooltip = useCallback(() => {
     setIsTooltipOpen(false)
   }, [])
+  
+  useEffect(() => {
+    if (loginParams && emailRef.current) {
+      const { action, u, o } = loginParams
+      emailRef.current.value = u
+      if (o) {
+        setIsMember(true)
+        // so we can wait for react to render the organization related input fields to set their values
+        setFillTeamData(true)
+      }
+      setEmailValidity()
+      setActionType(action)
+    }
+  }, [loginParams, emailRef, teamRef, orgRef])
+
+  useEffect(() => {
+    if (fillTeamData) {
+      const { o, t } = loginParams
+      o && (orgRef.current.value = o)
+      t && (teamRef.current.value = t)
+      setOrgValidity()
+      router.replace('/', undefined, { shallow: true });
+    }
+  }, [fillTeamData, loginParams, teamRef, orgRef, router])
   
   return (
     <>
@@ -282,7 +303,7 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
                 </InputGroup>
                 <FormErrorMessage>Organization name/handler is missing</FormErrorMessage>
               </FormControl>
-              <FormControl id="team" isInvalid={!isTeamValid} mb='12px'>
+              <FormControl id="team" mb='12px'>
                 <InputGroup>
                   <InputLeftElement
                     pointerEvents="none"
@@ -295,7 +316,6 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
                     placeholder="Team name/handler"
                     color='black'
                     ref={teamRef}
-                    onBlur={setTeamValidity}
                   />
                 </InputGroup>
                 <FormErrorMessage>Team name/handler is missing</FormErrorMessage>

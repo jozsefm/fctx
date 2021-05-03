@@ -30,14 +30,14 @@ import {
   AlertIcon,
   Container,
   Checkbox,
-  Flex
+  Flex,
+  SkeletonText
 } from '@chakra-ui/react'
 import { ExternalLinkIcon, WarningTwoIcon, CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
 import styled from '@emotion/styled'
 import { useRouter } from 'next/router'
 import NextLink from 'next/link'
 import Head from 'components/Head'
-import { getQuestion, sendAnswer } from 'lib/captchaClientService'
 import { statusMap, resultMap } from 'lib/captchaResponseHelper'
 import { normalize } from 'lib/normalizeString'
 import { validPassword } from 'lib/passwordValidator'
@@ -49,13 +49,12 @@ import { CaptchaSuccess } from 'components/success/newPassword/CaptchaSuccess'
 import { noBg, noOutline } from 'elements/Button'
 import { UserContext } from 'contexts/UserProvider'
 import { logout } from 'lib/sessionClientService'
-import { acceptInvitation } from 'lib/manageClientService'
 import { dbQueryUserByAccountId } from 'lib/dynamoDb'
 import { faunaGetUserByInviteToken } from 'lib/faunaDb'
 import { getInvitedUserData } from 'lib/manageClientService'
 
 
-const ResetButton = styled(Button)`
+const SendButton = styled(Button)`
   width: 100px;
 `
 
@@ -99,6 +98,7 @@ export default function Signup(props) {
   const passwordRef: Ref<HTMLInputElement> = useRef()
   const [errorState, setErrorState] = useState('')
   const [firstName, setFirstName] = useState('')
+  const [email, setEmail] = useState('')
   const [group, setGroup] = useState(null)
   const [show, setShow] = useState(false)
   const [isPasswordValid, setIsPasswordValid] = useState(true)
@@ -136,8 +136,9 @@ export default function Signup(props) {
               setErrorState('USED')
             } else {
               setFirstName(user.name)
-              const { teamName, teamHandler, orgName, orgHandler } = user
+              const { teamName, teamHandler, orgName, orgHandler, email } = user
               setGroup({ teamName, teamHandler, orgName, orgHandler })
+              setEmail(email)
             }
           })
       } catch (error) {
@@ -148,10 +149,10 @@ export default function Signup(props) {
 
   const onModalClose = useCallback((answerState, captchaError) => {
     if (answerState.result === resultMap.CORRECT && !captchaError) {
-      router.push('/')
+      router.push(`${action === 'invite' ? `/?action=login&u=${email}&o=${group.orgHandler}&t=${group.teamHandler}`: `/?action=login&u=${email}`}`)
     }
     onClose()
-  }, [onClose, router])
+  }, [onClose, router, email, group])
 
   const setPasswordValidity = useCallback(() => {
     const password = passwordRef.current?.value
@@ -164,20 +165,9 @@ export default function Signup(props) {
     setIsPasswordValidated(true)
   }, [passwordRef, setIsPasswordValid])
 
-  const onSignup = useCallback(async () => {
+  const onSend = useCallback(async () => {
     if (isPasswordValid && passwordRef.current.value) {
-      if (action === 'invite') {
-        const password = passwordRef.current?.value
-        try {
-          const { inviteToken, token } = getActionTokens()
-          const result = await acceptInvitation(inviteToken, token, password)
-          console.log(result)
-        } catch (error) {
-          console.error(error)
-        }
-      } else {
         onOpen()
-      }
     } else {
       setPasswordValidity()
     }
@@ -185,20 +175,29 @@ export default function Signup(props) {
 
   const getCaptchaData = useCallback(() => {
     const url = new URL(window.location.href)
-    try {
-      const { resetToken, token } = getActionTokens()
+    try { // parsing the tokens can throw if something is malformatted
+      const { resetToken, inviteToken, token } = getActionTokens()
+      const password = passwordRef.current?.value
 
-      const password = passwordRef.current.value
-      return {
-        action: 'NEW_PASSWORD',
-        password,
-        resetToken,
-        token
+      if (action === 'invite') {
+        return {
+          action: 'ACCEPT_INVITE',
+          password,
+          inviteToken,
+          token
+        }
+      } else if (action === 'reset') {
+        return {
+          action: 'NEW_PASSWORD',
+          password,
+          resetToken,
+          token
+        }
       }
     } catch (error) {
       console.error(error)
     }
-  }, [passwordRef.current])
+  }, [passwordRef, action])
   
   const togglePwReqHighlight = useCallback(() => {
     setPwReqFocus(!pwReqFocus)
@@ -231,7 +230,8 @@ export default function Signup(props) {
                   <Text as='span' color='#4b5c92'>@{group.orgHandler}</Text>
                 </i>)
               </Heading>
-            </> : null}
+            </>
+            : <SkeletonText mt="-10px" mb="40px" noOfLines={3} spacing="4" w='55%' />}
           <Text mb='40px' maxW='600px'>
               I hope you will like the Full Context Development training and other services!
               Here you only need to set a password to create your account.
@@ -298,9 +298,9 @@ export default function Signup(props) {
             )}
           </FormHelperText>
         </FormControl>
-        <ResetButton colorScheme="teal" variant="solid" onClick={onSignup} mt='15px !important' disabled={Boolean(errorState)}>
+        <SendButton colorScheme="teal" variant="solid" onClick={onSend} mt='15px !important' disabled={Boolean(errorState)}>
           Send
-        </ResetButton>
+        </SendButton>
         <Captcha isOpen={isOpen} onClose={onModalClose} getCaptchaData={getCaptchaData} successMessage={CaptchaSuccess}/>
       </Stack>
       <ContentFooter m='80px 10px'>

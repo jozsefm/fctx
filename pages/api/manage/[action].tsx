@@ -309,6 +309,7 @@ export default withSession(async (req, res) => {
     return res.status(200).json({
       message: 'Found user',
       user: {
+        email: dynaUser.Items[0].email.S,
         name: dynaUser.Items[0].name.S,
         teamName: team.data.teamDisplayName,
         teamHandler: team.data.teamHandler,

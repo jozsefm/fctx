@@ -3,6 +3,8 @@ import { SESSION_ERROR } from "./sessionResponseHelper"
 export const CLIENT_ERROR = `Something bad happened that should be impossible! Please contact support if this error persist.`
 export const SERVER_ERROR = `An unexpected issue happened on the backend system! Please contact support if the problem persist.`
 
+const INVITE_ERROR =  `Something was wrong with your invitation data, please make sure it was not used before or didn't expire.`
+
 export const errorMap = {
   '001': CLIENT_ERROR,
   '002': CLIENT_ERROR,
@@ -60,10 +62,10 @@ export const errorMap = {
   '053': CLIENT_ERROR, // Non existing organization
   '054': SERVER_ERROR, // Database error while getting the organization data,
   '055': `Please accept your invitation before resetting your password by using the link we sent to your email address. If you didn't receive one get in touch with the team admin.`,
-  '056': CLIENT_ERROR, // Expired or non existing invite token
+  '056': INVITE_ERROR, // Used or non existing invite token
   '057': SERVER_ERROR, // Database error while fetching invited user data
   '058': SERVER_ERROR, // The team stored for invited user doesn't exists
   '059': SERVER_ERROR, // Error while querying the team for invited user
-  '060': CLIENT_ERROR, // Expired invitation link
+  '060': INVITE_ERROR , // Expired invitation link
   '061': SERVER_ERROR, // Failed to update the DB to store the acceptance of an invitation
 }

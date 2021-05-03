@@ -3,8 +3,8 @@ import { mapManageResponse, statusMap } from './manageResponseHelper'
 
 let orgCache = null
 let invalidateCache = false
-export const getOrganization = async () => {
-  if (!orgCache || invalidateCache) {
+export const getOrganization = async (force) => {
+  if (!orgCache || invalidateCache || force) {
     try {
       const result = await fetch(`/api/manage/organization`, {
         method: 'GET',
@@ -85,34 +85,6 @@ export const getInvitedUserData = async (inviteToken, token) => {
       user: response.user
     }
     return  mapManageResponse(serverAnswer)
-  } catch (error) {
-    console.error(error)
-    return {
-      status: statusMap.ERROR,
-      message: SERVER_ERROR
-    }
-  } 
-}
-
-export const acceptInvitation = async (inviteToken, token, password) => {
-  try {
-    const result = await fetch(`/api/invite`, {
-      method: 'POST',
-      headers: {
-        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-      },
-      body: JSON.stringify({
-        inviteToken, token, password
-      })
-    })
-    
-    const message = await result.text()
-    const serverAnswer = {
-      status: result.status,
-      message: message,
-      accepted: true
-    }
-    return mapManageResponse(serverAnswer)
   } catch (error) {
     console.error(error)
     return {

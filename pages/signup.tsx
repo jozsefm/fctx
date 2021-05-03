@@ -47,7 +47,6 @@ import styled from '@emotion/styled'
 import { useRouter } from 'next/router'
 import NextLink from 'next/link'
 import Head from '../components/Head'
-import { getQuestion, sendAnswer } from '../lib/captchaClientService'
 import { statusMap, resultMap } from '../lib/captchaResponseHelper'
 import { normalize } from '../lib/normalizeString'
 import { validPassword } from '../lib/passwordValidator'
@@ -166,10 +165,10 @@ export default function Signup(props) {
 
   const onModalClose = useCallback((answerState, captchaError) => {
     if (answerState.result === resultMap.CORRECT && !captchaError) {
-      router.push('/')
+      router.push(`/?action=signup&u=${emailRef.current.value}${accountType === 'personal' ? '' : `&o=${orgNameRef.current.value}&t=${teamNameRef.current.value}`}`)
     }
     onClose()
-  }, [onClose, router])
+  }, [onClose, router, emailRef])
 
   const setTeamNameValidity = useCallback(() => {
     const teamName = teamNameRef.current?.value
