@@ -12,7 +12,7 @@ import { sendPasswordUpdateNotification } from 'lib/sendEmail'
 export default async (req, res) => {
   const userType = req.cookies['userType']
   const identity = req.cookies['identity']
-  const logger = getLogger({ worker: 'RESET' })
+  const logger = getLogger({ worker: 'INVITE' })
 
   if (req.method !== 'POST') {
     logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
@@ -130,7 +130,7 @@ export default async (req, res) => {
 
   let team
   try {
-    team = await faunaGetTeambyTeamId(user.data.team.teamId)
+    team = await faunaGetTeambyTeamId(Object.keys(user.data.teams)[0])
   } catch (error) {
     if (error && error.name === 'NotFound') {
       logger.send({ message: `The team stored for invited user doesn't exists`, db: 'fauna', severity: 'FATAL' })

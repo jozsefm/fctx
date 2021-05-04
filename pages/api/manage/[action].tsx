@@ -270,7 +270,7 @@ export default withSession(async (req, res) => {
 
     let team
     try {
-      team = await faunaGetTeambyTeamId(user.data.team.teamId)
+      team = await faunaGetTeambyTeamId(Object.keys(user.data.teams)[0])
     } catch (error) {
       if (error && error.name === 'NotFound') {
         logger.send({ message: `The team stored for invited user doesn't exists`, db: 'fauna', severity: 'FATAL' })
@@ -406,6 +406,7 @@ export default withSession(async (req, res) => {
       users.data.forEach(user => {
         memberStatusById[user.data.email].status = user.data.status
         memberStatusById[user.data.email].admin = Boolean(user.data.teams[teamId].admin)
+        memberStatusById[user.data.email].time = user.data.status === 'invited' ? user.data.inviteExpiryStart : user.data.confirmedAt
       })
 
       team = dynaUsers.map(dynaUser => {
@@ -414,7 +415,8 @@ export default withSession(async (req, res) => {
           email: member.email.S,
           name: member.name.S,
           status: memberStatusById[member.accountId.S].status,
-          admin: memberStatusById[member.accountId.S].admin
+          admin: memberStatusById[member.accountId.S].admin,
+          time: memberStatusById[member.accountId.S].time
         }
       })
     } catch (error) {

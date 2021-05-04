@@ -190,7 +190,7 @@ const MenuWithSession = ({onLogout, user}) => (
           color={['white', 'white', 'white', 'white']}
           _hover={SignInButtonHoverStyles}
           _active={SignInButtonHoverStyles}>
-           <Icon as={BsPeopleCircle} w='1.2rem' h='1.2rem' mr='5px' /> {user.userName}
+           <Icon as={BsPeopleCircle} w='1.2rem' h='1.2rem' mr='5px' /> {user.userName || 'Hi!'}
         </MenuButton>
         <MenuList color='black'>
           <MenuGroup title="Profile">

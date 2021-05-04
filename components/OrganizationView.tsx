@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import {
   Heading,
   Spinner,
@@ -33,6 +33,7 @@ import { VscRefresh } from 'react-icons/vsc'
 import styled from '@emotion/styled'
 import Head from '../components/Head'
 import InviteModalContent from './modal/InviteContent'
+import { OrganizationContext } from 'contexts/OrganizationProvider'
 
 const ActionButton = styled(Button)`
   span {
@@ -64,7 +65,7 @@ const LinkHoverStyle = {
 }
 
 export function OrganizationView(props) {
-  const { teams, orgName, onNavigation, refresh, error } = props
+  const { teams, orgName, onNavigation, error } = props
   const [ isEditTooltipOpen, setIsEditTooltipOpen ]: [any, any] = useState(false)
   const [ editTimeoutId, setEditTimeoutId ]: [any, any] = useState(0)
   const [ isAddTooltipOpen, setIsAddTooltipOpen ]: [any, any] = useState(false)
@@ -74,15 +75,30 @@ export function OrganizationView(props) {
   const { isOpen, onOpen, onClose } = useDisclosure()
   const [ memberLimit, setMemberLimit ] = useState(0)
   const [currentTeamId, setCurrentTeamId] = useState('')
-  
-  const onModalClose = useCallback(() => {
-    refresh(true) // to force a cache invalidation
-    onClose()
-  }, [onClose, refresh])
+  const { context, updateContext, storeContext } = useContext(OrganizationContext)
+  const [ delayContextUpdate, setDelayContextUpdate ] = useState(false)
 
   const onRetry = useCallback(() => {
-    refresh(true, true) // to force a cache invalidation
-  }, [refresh])
+    updateContext(context, { reload: true, loading: true })
+  }, [context])
+
+  useEffect(() => {
+    // because storeContext depends on the previous context state through the useCallback dependency in the Provider
+    // the next call in the next useEffect will still use the context as it was before calling this storeContext operation
+    // that overwrites the view with the old one, and the closeModel handler too, this way we mitigate this issue
+    // and as a side note, the storeContext exists this way to avoid the endless useEffect loop that could occur
+    // if we put the context as a dependency of it and use the updateContext function,
+    // so this is a necessary workaround or I would even call it the official way how this can be achieved.
+    storeContext({ view: 'org' })
+    setDelayContextUpdate(true)
+  }, [])
+
+  useEffect(() => {
+    if (delayContextUpdate) {
+      storeContext({ closeModal: onClose })
+      setDelayContextUpdate(false)
+    }
+  }, [onClose, delayContextUpdate])
 
   const openEditTooltip = useCallback(() => {
     setIsEditTooltipOpen(true)
@@ -114,9 +130,12 @@ export function OrganizationView(props) {
 
   const onTeamEditCbs = useMemo(() => {
     return teams?.map((team) => {
-      return () => onNavigation(team)
+      return () => {
+        updateContext(context, { currentTeam: team })
+        onNavigation()
+      }
     })
-  }, [teams, onNavigation])
+  }, [teams, context, onNavigation])
 
   const onTeamAddCbs = useMemo(() => {
     return teams?.map((team) => {
@@ -255,10 +274,10 @@ export function OrganizationView(props) {
               </>
             )
             : null}
-          <Modal isOpen={isOpen} onClose={onModalClose} isCentered size="sm" >
+          <Modal isOpen={isOpen} onClose={onClose} isCentered size="sm" >
             <ModalOverlay />
             <StyledModalContent>
-              <InviteModalContent onModalClose={onModalClose} memberLimit={memberLimit} teamId={currentTeamId} view='org'/>
+              <InviteModalContent memberLimit={memberLimit} teamId={currentTeamId} view='org'/>
             </StyledModalContent>
           </Modal>  
         </>

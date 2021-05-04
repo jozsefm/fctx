@@ -215,7 +215,7 @@ export default withSession(async (req, res) => {
       logger.send({ message: `No secret returned from FaunaDB while logging in the user` })
       return res.status(400).json({ message: `024 -- I don't understand yet`, ...loginLimits })
     } else {
-      const isTeam = isInTeam && Boolean(user.data.teams)
+      const isTeam = isInTeam && Boolean(Object.keys(user.data.teams).length)
       // https://docs.fauna.com/fauna/current/api/fql/functions/login?lang=javascript
       // needed to later authorize and look up the logged in user from the DB
       const sessionUser: {
@@ -246,7 +246,7 @@ export default withSession(async (req, res) => {
       if (isTeam) {
         let dbTeam
         try {
-          dbTeam = await faunaGetTeambyTeamId(user.data.team.teamId)
+          dbTeam = await faunaGetTeambyTeamId(Object.keys(user.data.teams)[0])
         } catch (error) {
           if (error && error.name === 'NotFound') {
             logger.send({ message: `The team was not found in the database`, severity: 'FATAL' })

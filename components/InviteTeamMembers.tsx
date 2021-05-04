@@ -13,6 +13,7 @@ import styled from '@emotion/styled'
 import { getDuplicatedAddresses, getEmailList } from "lib/emailUtils"
 import { closeExplanationActiveStyles, closeExplanationHoverStyles, TextButtonsActiveStyles, TextButtonsFocusStyles, TextButtonsHoverStyles } from 'elements/Button'
 import { inviteTeamMembers } from "lib/manageClientService"
+import { OrganizationContext } from 'contexts/OrganizationProvider'
 
 const EmailInputGroup = styled(InputGroup)`
    input {
@@ -55,7 +56,7 @@ const explanationHoverStyles = {
 
 const defaultEmailErrorState = () => { return { single: false, multiple: false, missing: false, duplicated: [], existing: [] } }
 
-export default function InviteTeamMembers({ memberLimit, teamId, onFinish }) {
+export default function InviteTeamMembers({ memberLimit, teamId }) {
   const [showExplanation, setShowExplanation] = useState(false)
   const [showTitle, setShowTitle] = useState(true)
   
@@ -86,7 +87,7 @@ export default function InviteTeamMembers({ memberLimit, teamId, onFinish }) {
             </Text>
           ): null }
           <Box display={showExplanation ? 'none' : null}>
-            <InnerContent memberLimit={memberLimit} teamId={teamId} onFinish={onFinish} setShowTitle={setShowTitle}/>
+            <InnerContent memberLimit={memberLimit} teamId={teamId} setShowTitle={setShowTitle} />
           </Box>
           <Box display={!showExplanation ? 'none' : null}>
             <Explanation toggleExplanation={toggleExplanation} />
@@ -104,9 +105,10 @@ export default function InviteTeamMembers({ memberLimit, teamId, onFinish }) {
 }
 
 
-const InnerContent = ({ memberLimit, teamId, onFinish, setShowTitle }) => {
+const InnerContent = ({ memberLimit, teamId, setShowTitle }) => {
   const emailRef: Ref<HTMLInputElement> = useRef()
   const [sentRequest, setSentRequest] = useState(false)
+  const [updatedRefersh, setUpdatedRefersh] = useState(false)
   const [requestAnswer, setRequestAnswer]: [{
     default?: boolean
     failed?: string[]
@@ -126,10 +128,11 @@ const InnerContent = ({ memberLimit, teamId, onFinish, setShowTitle }) => {
     any
   ] = useState({ ...defaultEmailErrorState() })
   const [isEmailValid, isEmailValidated, setEmailValidity] = useEmailValidation(emailRef)
+  const { context, updateContext } = useContext(OrganizationContext)
 
-  const onClose = useCallback((event) => {
-    onFinish(Boolean(invitees.length))
-  }, [onFinish, invitees])
+  const onClose = useCallback(() => {
+    context.closeModal()
+  }, [context])
 
   const resetEmailValidity = useCallback(() => {
     setEmailValidity({ reset: true })
@@ -276,8 +279,11 @@ const InnerContent = ({ memberLimit, teamId, onFinish, setShowTitle }) => {
     setSentRequest(true)
     setShowTitle(false)
     const results = await inviteTeamMembers(teamId, invitees)
+    if (results.delivered) {
+      updateContext(context, { reload: true, updateTeam: context.view === 'team' })
+    }
     setRequestAnswer(results)
-  }, [teamId, invitees])
+  }, [teamId, invitees, context])
 
   const onCancel = useCallback(async () => {
     setConfirmStep(false)
@@ -460,8 +466,9 @@ const InnerContent = ({ memberLimit, teamId, onFinish, setShowTitle }) => {
           <Flex w='100%' mt='20px' justifyContent='center'>
             { requestAnswer.default ? (
               <Flex w='100%' flexDirection='column' alignItems='center' minH='100px'>
-                <Heading size='md'>Sending the invitations
-                  <Box display='inline-block' ml='10px' position='relative' top='6px'><SiMinutemailer fontSize='1.5rem' /></Box>
+                <Heading size='md'>
+                  <Box display='inline-block' mr='10px' position='relative' top='6px'><SiMinutemailer fontSize='1.5rem' /></Box>
+                  Sending the invitations
                 </Heading>
                 <Spinner color="blue.200" mt='25px' />
               </Flex>
@@ -501,7 +508,7 @@ const InnerContent = ({ memberLimit, teamId, onFinish, setShowTitle }) => {
                     </>
                     
                 )}
-                <Text mt='15px' fontSize='0.75rem' textAlign='center'>Track the progress of joining for each member on the team edit/details screen.</Text>
+                <Text mt='15px' fontSize='0.75rem' textAlign='center'>Track the progress of joining for each member on the View/Edit Team screen.</Text>
                 <Button
                   mt='15px'
                   onClick={onClose}

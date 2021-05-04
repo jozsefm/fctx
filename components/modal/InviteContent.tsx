@@ -1,11 +1,12 @@
 import { Flex, Button, HStack, ModalBody, ModalCloseButton, ModalFooter, ModalHeader, Text, VStack, Heading, Box } from '@chakra-ui/react'
-import { Ref, useCallback, useRef, useState } from 'react'
+import { Ref, useCallback, useContext, useRef, useState } from 'react'
 import { useEmailValidation } from 'hooks/useEmailValidation'
 import { normalize } from 'lib/normalizeString'
 import InviteTeamMembers from 'components/InviteTeamMembers'
 import { TiArrowMaximise } from 'react-icons/ti'
 import { BiEdit } from 'react-icons/bi'
 import styled from '@emotion/styled'
+import { OrganizationContext } from 'contexts/OrganizationProvider'
 
 const BottomButtonsHoverStyles = {
   bg: 'var(--chakra-colors-blackAlpha-100)',
@@ -23,7 +24,11 @@ const ActionButton = styled(Button)`
   padding-left: 4px;
 `
 
-const InviteModalContent = ({ onModalClose, memberLimit, teamId, view }) => {  
+type InviteModalProps = { memberLimit, teamId, view }
+
+const InviteModalContent = ({ memberLimit, teamId, view }: InviteModalProps) => {
+  const { context } = useContext(OrganizationContext)
+
   return (
     <>
       <ModalHeader>
@@ -34,11 +39,11 @@ const InviteModalContent = ({ onModalClose, memberLimit, teamId, view }) => {
       </ModalHeader>
 
       <ModalBody mt='-15px'>
-        <InviteTeamMembers memberLimit={memberLimit} teamId={teamId} onFinish={onModalClose}/>
+        <InviteTeamMembers memberLimit={memberLimit} teamId={teamId}/>
       </ModalBody>
 
       <ModalFooter mb={Boolean(memberLimit)? '-15px' : null}>
-        <HStack justify={view === 'org' ? 'space-between' : 'center'} w='100%' p='0 60px'>
+        <HStack justify={context.view === 'org' ? 'space-between' : 'center'} w='100%' p='0 60px'>
         {Boolean(memberLimit)
           ? null
           : <>
@@ -51,7 +56,7 @@ const InviteModalContent = ({ onModalClose, memberLimit, teamId, view }) => {
                 <TiArrowMaximise fontSize='1.5rem' color='inherit'/>
                 <Text fontSize={12} fontWeight='bold' color='inherit'>Extend</Text>
               </ActionButton>
-              {view === 'org'
+              {context.view === 'org'
                 ? <ActionButton
                     size='sm'
                     bg='transparent'

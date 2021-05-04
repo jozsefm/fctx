@@ -1,56 +1,91 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useContext, useEffect, useState } from 'react'
 import { getOrganization } from 'lib/manageClientService'
 import { OrganizationView } from 'components/OrganizationView'
 import { TeamView } from 'components/TeamView'
+import { OrganizationProvider, OrganizationContext } from 'contexts/OrganizationProvider'
 
 
 export default function ManageTeamAccounts() {
-  const [teams, setTeams]: [any, any] = useState([])
-  const [currentTeam, setCurrentTeam] = useState(null)
+  return <OrganizationProvider>
+    <PageContent />
+  </OrganizationProvider>
+}
+
+
+const PageContent = () => {
+  const [teams, setTeams]: [any[], any] = useState([])
   const [orgName, setOrgName] = useState('')
   const [view, setView] = useState('org')
   const [error, setError] = useState('')
+  const {context, updateContext, storeContext} = useContext(OrganizationContext)
 
-  const loadOrgData = useCallback(async (force?: boolean, showLoading?: boolean) => {
-    // to trigger loading state in orgView if the user tries to reload after a failed network request.
-    if (showLoading) {
-      setTeams([])
-      setError('')
-    }
+  const loadOrgData = useCallback((force?: boolean) => {
+    return getOrganization(force).then((result) => {
+      const { teams, orgName, message } = result
+      setTeams(teams)
+      setOrgName(orgName)
+      setError(message)
 
-    const { teams, orgName, message } = await getOrganization(force)
-    setTeams(teams)
-    setOrgName(orgName)
-    setError(message)
+      return Promise.resolve(teams)
+    })
   }, [])
 
   useEffect(() => {
     loadOrgData()
   }, [])
 
+  useEffect(() => {
+    // to trigger loading state in orgView if the user tries to reload after a failed network request.
+    let newContext
+    if (context.loading) {
+      setTeams([])
+      setError('')
+      newContext = { loading: false}
+    }
+
+    if (context.reload) {
+      loadOrgData(true).then((teams) => {
+        if (context.updateTeam) {
+          const currentTeam = teams.find(team => team.teamId === context.currentTeam.teamId)
+          storeContext({
+            updateTeam: false,
+            currentTeam: {
+              ...currentTeam,
+              forceReload: true
+            }
+          })
+        }
+      })
+      newContext = newContext || {}
+      newContext.reload = false
+    }
+
+    if (newContext) {
+      updateContext(context, newContext)
+    }
+  }, [context, teams])
+
   const onTeamNavigation = useCallback((team) => {
-    setCurrentTeam(team)
     setView('team')
   }, [teams])
   
   const onBackNavigation = useCallback((team) => {
-    setCurrentTeam(null)
     setView('org')
   },[])
 
-  return (<>
-    {view === 'org'
-      ? <OrganizationView
-          teams={teams}
-          orgName={orgName}
-          onNavigation={onTeamNavigation}
-          refresh={loadOrgData}
-          error={error}
-        />
-      : <TeamView
-          team={currentTeam}
-          onNavigation={onBackNavigation}
-        />
-    }
-  </>)
+  return (
+    <>
+      {view === 'org'
+        ? <OrganizationView
+            teams={teams}
+            orgName={orgName}
+            onNavigation={onTeamNavigation}
+            error={error}
+          />
+        : <TeamView
+            onNavigation={onBackNavigation}
+          />
+      }
+    </>
+  )
 }

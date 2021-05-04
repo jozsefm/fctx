@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import {
   Heading,
   Spinner,
@@ -26,7 +26,7 @@ import {
 } from '@chakra-ui/react'
 import { MdBuild } from 'react-icons/md'
 import { BiPlus, BiEdit } from 'react-icons/bi'
-import { IoTrashBinSharp } from 'react-icons/io5'
+import { IoPersonRemoveOutline } from 'react-icons/io5'
 import { VscArrowLeft, VscOrganization } from 'react-icons/vsc'
 import { RiUserAddLine } from 'react-icons/ri'
 import styled from '@emotion/styled'
@@ -36,6 +36,9 @@ import { closeExplanationActiveStyles, closeExplanationHoverStyles } from 'eleme
 import { IoMdClose } from 'react-icons/io'
 import InviteModalContent from './modal/InviteContent'
 import { SiMinutemailer } from 'react-icons/si'
+import { INVITE_TIME_LIMIT } from 'constants/registrationStatus'
+import { TiArrowDownOutline, TiArrowUpOutline } from 'react-icons/ti'
+import { OrganizationContext } from 'contexts/OrganizationProvider'
 
 
 const ActionButton = styled(Button)`
@@ -69,9 +72,18 @@ const TdCap = styled(Td)`
 const StyledModalContent = styled(ModalContent)`
   background-color: #EEE;
 `
+type Team = {
+  members: { [key: string]: any }
+  maxMembers: number
+  teamId: string
+  teamDisplayName: string
+  forceReload?: boolean
+}
 
-export function TeamView(props) {
-  const { team, onNavigation } = props
+export function TeamView({ onNavigation }) {
+  const { context, updateContext, storeContext } = useContext(OrganizationContext)
+  const [ delayContextUpdate, setDelayContextUpdate ] = useState(false)
+  const team: Team = context.currentTeam
   const [ errorMessage, setErrorMessage ] = useState('')
   const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
   const [ loadingState, setLoadingState ] = useState('initial')
@@ -81,16 +93,44 @@ export function TeamView(props) {
   // @ts-ignore
   useEffect(async () => {
     if (Object.values(team.members).length) {
-      setLoadingState('loading')
-      const { teamDetails, message } = await getTeamData(team)
-      if (teamDetails) {
-        setTeamDetails(teamDetails)
-        setLoadingState('loaded')
+      if (team.forceReload) {
+        console.log('forceful reload') // TODO make sure to never trigger a reload with it after the initial one
+        const { teamDetails, message } = await getTeamData(team, team.forceReload)
+        if (teamDetails) {
+          setTeamDetails(teamDetails)
+        }
+      } else {
+        setLoadingState('loading')
+        const { teamDetails, message } = await getTeamData(team, team.forceReload)
+        if (teamDetails) {
+          setTeamDetails(teamDetails)
+          setLoadingState('loaded')
+        }
       }
     }
     // TODO handle displaying the error messages
   }, [team])
 
+  console.log(team)
+
+  useEffect(() => {
+    // because storeContext depends on the previous context state through the useCallback dependency in the Provider
+    // the next call in the next useEffect will still use the context as it was before calling this storeContext operation
+    // that overwrites the view with the old one, and the closeModel handler too, this way we mitigate this issue
+    // and as a side note, the storeContext exists this way to avoid the endless useEffect loop that could occur
+    // if we put the context as a dependency of it and use the updateContext function,
+    // so this is a necessary workaround or I would even call it the official way how this can be achieved.
+    storeContext({ view: 'team' })
+    setDelayContextUpdate(true)
+  }, [])
+
+  useEffect(() => {
+    if (delayContextUpdate) {
+      storeContext({ closeModal: onClose })
+      setDelayContextUpdate(false)
+    }
+  }, [onClose, delayContextUpdate])
+  
   const membersCount = useMemo(() => {
     return Object.keys(team.members).length
   }, [team])
@@ -100,7 +140,7 @@ export function TeamView(props) {
       <Head title='Manage Team • Full Context Development' />
       <Heading as="h1" size="lg" color='black' textAlign='center' mt='20px' w='100%'>
         { loadingState === 'loading' ? (
-          <span>Loading the {`${team.teamDisplayName}`} team's data <Spinner color="black" ml='15px' pos='relative' top='4px' /></span>
+          <span>Loading the {`${team.teamDisplayName}`} team <Spinner color="black" ml='15px' pos='relative' top='4px' /></span>
         ) : (
             <Flex w='100%'>
               <Flex w='33.3333%'>
@@ -156,6 +196,7 @@ export function TeamView(props) {
                   <Th textAlign="center">Name</Th>
                   <ThTC>Email</ThTC>
                   <Th textAlign="center">Status</Th>
+                  <Th textAlign="center">At</Th>
                   <Th textAlign="center">Actions</Th>
                 </Tr>
               </Thead>
@@ -180,7 +221,7 @@ export function TeamView(props) {
       <Modal isOpen={isOpen} onClose={onClose} isCentered size="sm" >
         <ModalOverlay />
         <StyledModalContent>
-          <InviteModalContent onModalClose={onClose} memberLimit={team.maxMembers - membersCount} teamId={team.teamId} view='team'/>
+          <InviteModalContent memberLimit={team.maxMembers - membersCount} teamId={team.teamId} view='team'/>
         </StyledModalContent>
       </Modal>
     </>
@@ -195,6 +236,10 @@ const MemberDetails = ({ member, tooltipStart, loadingState }) => {
   const [ addTimeoutId, setAddTimeoutId ]: [any, any] = useState(0)
   const [ isDeleteTooltipOpen, setIsDeleteTooltipOpen ]: [any, any] = useState(false)
   const [ deleteTimeoutId, setDeleteTimeoutId ]: [any, any] = useState(0)
+  const [ isAdminTooltipOpen, setIsAdminTooltipOpen ]: [any, any] = useState(false)
+  const [ adminTimeoutId, setAdminTimeoutId ]: [any, any] = useState(0)
+  const [ isRemoveTooltipOpen, setIsRemoveTooltipOpen ]: [any, any] = useState(false)
+  const [ removeTimeoutId, setRemoveTimeoutId ]: [any, any] = useState(0)
   
   const openEditTooltip = useCallback(() => {
     setIsEditTooltipOpen(true)
@@ -238,12 +283,40 @@ const MemberDetails = ({ member, tooltipStart, loadingState }) => {
     setIsDeleteTooltipOpen(false)
   }, [])
 
+  const openAdminTooltip = useCallback(() => {
+    setIsAdminTooltipOpen(true)
+    clearTimeout(adminTimeoutId)
+    const tid = setTimeout(() => {
+      setIsAdminTooltipOpen(false)
+    }, 1200)
+    setAdminTimeoutId(tid)
+
+  }, [adminTimeoutId])
+
+  const closeAdminTooltip = useCallback(() => {
+    setIsAdminTooltipOpen(false)
+  }, [])
+
+  const openRemoveTooltip = useCallback(() => {
+    setIsRemoveTooltipOpen(true)
+    clearTimeout(removeTimeoutId)
+    const tid = setTimeout(() => {
+      setIsRemoveTooltipOpen(false)
+    }, 1200)
+    setRemoveTimeoutId(tid)
+
+  }, [removeTimeoutId])
+
+  const closeRemoveTooltip = useCallback(() => {
+    setIsRemoveTooltipOpen(false)
+  }, [])
+
   return (
     <Tr key={member.email}>
       <Td textAlign="center">{loadingState === 'loading' ? (
           <Skeleton height="15px" />
         ): (
-          member.name
+          member.name ? member.name : <Text color='gray'>N/A</Text>
         )}
       </Td>
       <Td textAlign="center">{loadingState === 'loading' ? (
@@ -255,9 +328,15 @@ const MemberDetails = ({ member, tooltipStart, loadingState }) => {
       <TdCap textAlign="center">{loadingState === 'loading' ? (
           <Skeleton height="15px" />
         ): (
-          member.status === 'confirmed' ? 'active' : 'invite sent'
+          getStatus(member)
         )}
       </TdCap>
+      <Td textAlign="center">{loadingState === 'loading' ? (
+          <Skeleton height="15px" />
+        ): (
+          getDate(member)
+        )}
+      </Td>
       <Td textAlign="center">
         {loadingState === 'loading' ? (
           <Skeleton height="15px" />
@@ -284,24 +363,45 @@ const MemberDetails = ({ member, tooltipStart, loadingState }) => {
               </Tooltip> : null
             }
             {member.status === 'confirmed'
-              ? <Tooltip
-                label="Add New User"
-                aria-label="A tooltip saying: Add New User"
-                fontSize="sm"
-                placement={tooltipStart}
-                closeOnClick
-                isOpen={isAddTooltipOpen}
-              >
-                <ActionButton
-                  data-tooltip-id='2'
-                  leftIcon={<RiUserAddLine fontSize='1.35rem' />}
-                  variant="outline"
-                  size='sm'
-                  colorScheme='blue'
-                  onMouseEnter={openAddTooltip}
-                  onMouseLeave={closeAddTooltip}
-                />
-              </Tooltip> : null
+              ? (
+                !member.admin
+                  ? <Tooltip
+                      label="Promote To Team Admin"
+                      aria-label="A tooltip saying: Promote To Team Admin"
+                      fontSize="sm"
+                      placement={tooltipStart}
+                      closeOnClick
+                      isOpen={isAdminTooltipOpen}
+                    >
+                      <ActionButton
+                        data-tooltip-id='2'
+                        leftIcon={<TiArrowUpOutline fontSize='1.35rem' />}
+                        variant="outline"
+                        size='sm'
+                        colorScheme='blue'
+                        onMouseEnter={openAdminTooltip}
+                        onMouseLeave={closeAdminTooltip}
+                      />
+                    </Tooltip>
+                  : <Tooltip
+                      label="Remove Admin Rights"
+                      aria-label="A tooltip saying: Remove Admin Rights"
+                      fontSize="sm"
+                      placement={tooltipStart}
+                      closeOnClick
+                      isOpen={isRemoveTooltipOpen}
+                    >
+                      <ActionButton
+                        data-tooltip-id='2'
+                        leftIcon={<TiArrowDownOutline fontSize='1.35rem' />}
+                        variant="outline"
+                        size='sm'
+                        colorScheme='red'
+                        onMouseEnter={openRemoveTooltip}
+                        onMouseLeave={closeRemoveTooltip}
+                      />
+                    </Tooltip>
+                ) : null
             }
             <Tooltip
               label="Remove Member"
@@ -313,10 +413,10 @@ const MemberDetails = ({ member, tooltipStart, loadingState }) => {
             >
               <ActionButton
                 data-tooltip-id='3'
-                leftIcon={<IoTrashBinSharp fontSize='1.4rem' />}
+                leftIcon={<IoPersonRemoveOutline fontSize='1.4rem' />}
                 variant="outline"
                 size='sm'
-                colorScheme='red'
+                colorScheme='gray'
                 onMouseEnter={openDeleteTooltip}
                 onMouseLeave={closeDeleteTooltip}
               />
@@ -326,4 +426,38 @@ const MemberDetails = ({ member, tooltipStart, loadingState }) => {
       </Td>
     </Tr>
   )
+}
+
+const Expired = <Text as='span' color='var(--chakra-colors-red-600)'>invite expired</Text>
+const NA = <Text color='gray'>N/A</Text>
+
+const getStatus = (member) => {
+  if (member.status === 'confirmed') {
+    return 'activated'
+  }
+  if (member.status === 'invited') {
+    if ((Date.now() - member.time) > INVITE_TIME_LIMIT) {
+      return <>{ Expired }</>
+    }
+    return 'invite sent'
+  }
+
+  return 'invalid'
+}
+
+const getDate = (member) => {
+  if (member.time) {
+    let date
+    try {
+      const expiredInvitation = member.status === 'invited' ? (Date.now() - member.time) > INVITE_TIME_LIMIT : false
+      const time = expiredInvitation ? member.time + INVITE_TIME_LIMIT : member.time
+      date = new Date(time).toISOString().split('T')[0]
+    } catch (error) {
+      console.error(error)
+      return <>{ NA }</>
+    }
+    return date
+  }
+
+  return <>{ NA }</>
 }
