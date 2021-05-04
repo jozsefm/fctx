@@ -23,11 +23,7 @@ const ActionButton = styled(Button)`
   padding-left: 4px;
 `
 
-const InviteModalContent = ({ onModalClose, memberLimit, teamId }) => {  
-  const onFinish = useCallback(() => {
-    onModalClose()
-  }, [onModalClose])
-  
+const InviteModalContent = ({ onModalClose, memberLimit, teamId, view }) => {  
   return (
     <>
       <ModalHeader>
@@ -38,11 +34,11 @@ const InviteModalContent = ({ onModalClose, memberLimit, teamId }) => {
       </ModalHeader>
 
       <ModalBody mt='-15px'>
-        <InviteTeamMembers memberLimit={memberLimit} teamId={teamId} onFinish={onFinish}/>
+        <InviteTeamMembers memberLimit={memberLimit} teamId={teamId} onFinish={onModalClose}/>
       </ModalBody>
 
       <ModalFooter mb={Boolean(memberLimit)? '-15px' : null}>
-        <HStack justify='space-between' w='100%' p='0 60px'>
+        <HStack justify={view === 'org' ? 'space-between' : 'center'} w='100%' p='0 60px'>
         {Boolean(memberLimit)
           ? null
           : <>
@@ -55,15 +51,18 @@ const InviteModalContent = ({ onModalClose, memberLimit, teamId }) => {
                 <TiArrowMaximise fontSize='1.5rem' color='inherit'/>
                 <Text fontSize={12} fontWeight='bold' color='inherit'>Extend</Text>
               </ActionButton>
-              <ActionButton
-                size='sm'
-                bg='transparent'
-                _hover={BottomButtonsHoverStyles}
-                _focus={BottomButtonsFocusStyles}
-                _active={BottomButtonsActiveStyles}>
-                <BiEdit fontSize='1.4rem' color='inherit'/>
-                <Text display='inline-block' ml='4px' fontSize={12} fontWeight='bold' color='inherit'>Edit</Text>
-              </ActionButton>
+              {view === 'org'
+                ? <ActionButton
+                    size='sm'
+                    bg='transparent'
+                    _hover={BottomButtonsHoverStyles}
+                    _focus={BottomButtonsFocusStyles}
+                    _active={BottomButtonsActiveStyles}>
+                    <BiEdit fontSize='1.4rem' color='inherit'/>
+                    <Text display='inline-block' ml='4px' fontSize={12} fontWeight='bold' color='inherit'>Edit</Text>
+                  </ActionButton>
+                : null
+              }
             </>
         }
         </HStack>

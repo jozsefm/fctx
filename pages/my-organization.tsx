@@ -9,12 +9,19 @@ export default function ManageTeamAccounts() {
   const [currentTeam, setCurrentTeam] = useState(null)
   const [orgName, setOrgName] = useState('')
   const [view, setView] = useState('org')
+  const [error, setError] = useState('')
 
-  const loadOrgData = useCallback(async (force?: boolean) => {
+  const loadOrgData = useCallback(async (force?: boolean, showLoading?: boolean) => {
+    // to trigger loading state in orgView if the user tries to reload after a failed network request.
+    if (showLoading) {
+      setTeams([])
+      setError('')
+    }
+
     const { teams, orgName, message } = await getOrganization(force)
-    // TODO handle displaying the error messages
     setTeams(teams)
     setOrgName(orgName)
+    setError(message)
   }, [])
 
   useEffect(() => {
@@ -32,6 +39,18 @@ export default function ManageTeamAccounts() {
   },[])
 
   return (<>
-    {view === 'org' ? <OrganizationView teams={teams} orgName={orgName} onNavigation={onTeamNavigation} refresh={loadOrgData}/> : <TeamView team={currentTeam} onNavigation={onBackNavigation}/>}
+    {view === 'org'
+      ? <OrganizationView
+          teams={teams}
+          orgName={orgName}
+          onNavigation={onTeamNavigation}
+          refresh={loadOrgData}
+          error={error}
+        />
+      : <TeamView
+          team={currentTeam}
+          onNavigation={onBackNavigation}
+        />
+    }
   </>)
 }

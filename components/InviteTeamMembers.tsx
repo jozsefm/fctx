@@ -11,7 +11,7 @@ import { BsCheckCircle, BsInfoCircle } from 'react-icons/bs'
 import { SiMinutemailer } from 'react-icons/si'
 import styled from '@emotion/styled'
 import { getDuplicatedAddresses, getEmailList } from "lib/emailUtils"
-import { TextButtonsActiveStyles, TextButtonsFocusStyles, TextButtonsHoverStyles } from 'elements/Button'
+import { closeExplanationActiveStyles, closeExplanationHoverStyles, TextButtonsActiveStyles, TextButtonsFocusStyles, TextButtonsHoverStyles } from 'elements/Button'
 import { inviteTeamMembers } from "lib/manageClientService"
 
 const EmailInputGroup = styled(InputGroup)`
@@ -47,19 +47,10 @@ const addEmailActiveStyles = {
   boxShadow: 'var(--chakra-shadows-outline)'
 }
 
-const ExplanationHoverStyles = {
+const explanationHoverStyles = {
   textDecoration: 'underline',
   cursor: 'pointer',
   color: 'blue'
-}
-
-const closeExplanationHoverStyles = {
-  backgroundColor: 'var(--chakra-colors-blackAlpha-300)',
-  color: '#727272'
-}
-
-const closeExplanationActiveStyles = {
-  boxShadow: 'var(--chakra-shadows-outline)'
 }
 
 const defaultEmailErrorState = () => { return { single: false, multiple: false, missing: false, duplicated: [], existing: [] } }
@@ -77,7 +68,7 @@ export default function InviteTeamMembers({ memberLimit, teamId, onFinish }) {
       setShowExplanation(!showExplanation)
     }
   }, [showExplanation])
-  
+
   return (
     <>
     {Boolean(memberLimit)
@@ -90,7 +81,7 @@ export default function InviteTeamMembers({ memberLimit, teamId, onFinish }) {
                 onClick={toggleExplanation}
                 onKeyDown={toggleExplanationWithKey}
                 tabIndex={0}
-                _hover={ExplanationHoverStyles}>How does it work?
+                _hover={explanationHoverStyles}>How does it work?
                 </Text>}
             </Text>
           ): null }
@@ -104,7 +95,7 @@ export default function InviteTeamMembers({ memberLimit, teamId, onFinish }) {
       : <Flex pr='0px' pl='0px' flexDir='column' alignItems='center'>
           <AiOutlineStop fontSize='3rem' color='#9e9e9e'/>
           <Text fontSize='0.8rem' textAlign='center' mt='10px' fontWeight='bold'>
-            This team is already full. If you want to add more members you can buy a limit extension or free up space by removing someone from the team on the Edit screen.
+            This team is already full. If you want to add more members you can buy a limit extension or free up space by removing members on the Team Overview screen.
           </Text>
         </Flex>
     }
@@ -135,6 +126,10 @@ const InnerContent = ({ memberLimit, teamId, onFinish, setShowTitle }) => {
     any
   ] = useState({ ...defaultEmailErrorState() })
   const [isEmailValid, isEmailValidated, setEmailValidity] = useEmailValidation(emailRef)
+
+  const onClose = useCallback((event) => {
+    onFinish(Boolean(invitees.length))
+  }, [onFinish, invitees])
 
   const resetEmailValidity = useCallback(() => {
     setEmailValidity({ reset: true })
@@ -509,7 +504,7 @@ const InnerContent = ({ memberLimit, teamId, onFinish, setShowTitle }) => {
                 <Text mt='15px' fontSize='0.75rem' textAlign='center'>Track the progress of joining for each member on the team edit/details screen.</Text>
                 <Button
                   mt='15px'
-                  onClick={onFinish}
+                  onClick={onClose}
                   variant='solid'
                   size='sm'
                   colorScheme='grey'

@@ -20,3 +20,12 @@ export const TextButtonsActiveStyles = {
   pos: 'relative',
   bottom: '-1px'
 }
+
+export const closeExplanationHoverStyles = {
+  backgroundColor: 'var(--chakra-colors-blackAlpha-300)',
+  color: '#727272'
+}
+
+export const closeExplanationActiveStyles = {
+  boxShadow: 'var(--chakra-shadows-outline)'
+}

@@ -81,7 +81,9 @@ const SimpleMenuItem = (props) => {
   )
 }
 
-const HeaderMenuItem = styled(SimpleMenuItem)`
+const FilteringSimpleMenuItem = ({ skipStyle, ...restProps }: {skipStyle?: boolean, [key: string] : any}) => <SimpleMenuItem {...restProps} />
+
+const HeaderMenuItem = styled(FilteringSimpleMenuItem)`
 ${({ skipStyle }) => {
   if (!skipStyle) {
     return `
