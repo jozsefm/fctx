@@ -19,7 +19,7 @@ const allowedMethods = ['POST', 'GET']
 
 export default withSession(async (req, res) => {
   const action = req.query?.action as string // It can be a string[] as well per official type declaration
-  const userId = req.session?.get('user')?.id
+  const userId = req.session?.get('user')?.accountId
   const userType = userId ? 'registered' : 'anonim'
   const identity = userId || req.cookies['fcd-session-id']
   // TODO check userType and identity are valid befor setting them

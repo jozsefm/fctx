@@ -4,7 +4,7 @@ import { isEmailBurner } from 'burner-email-providers'
 import withSession from "lib/session"
 import isAuthorized from 'lib/devAuthorizer'
 import { getLogger } from 'lib/logger'
-import { faunaGetOrgbyOrgId, faunaGetTeambyTeamId, faunaGetTeamsbyTeamIds, faunaCreateInvitedUser, serverClient, sessionClient, faunaRollbackInvitation, faunaGetUserByInviteToken, faunaGetUsersbyAccountIds } from 'lib/faunaDb'
+import { faunaGetOrgbyOrgId, faunaGetTeambyTeamId, faunaGetTeamsbyTeamIds, faunaCreateInvitedUser, serverClient, sessionClient, faunaRollbackInvitation, faunaGetUserByInviteToken, faunaGetUsersbyAccountIds, faunaGetUserbyAccountId } from 'lib/faunaDb'
 import { CONFIRMED, UNCONFIRMED } from 'constants/registrationStatus'
 import br from 'lib/badRequest'
 import { validPassword } from 'lib/passwordValidator'
@@ -20,7 +20,7 @@ const allowedMethods = ['GET', 'POST']
 
 export default withSession(async (req, res) => {
   const action = req.query?.action as string // It can be a string[] as well per official type declaration
-  const userId = req.session?.get('user')?.id
+  const userId = req.session?.get('user')?.accountId
   const userType = userId ? 'registered' : 'anonim'
   const identity = userId || req.cookies['fcd-session-id']
   // TODO check userType and identity are valid befor setting them
@@ -72,10 +72,10 @@ export default withSession(async (req, res) => {
       }
     } catch (error) {
       if (error && error.name === 'NotFound') {
-        logger.send({ message: `The organization: ${orgId} saved in user session for account: ${accountId} was not found in the database`, severity: 'FATAL' })
+        logger.send({ message: `The organization saved in user sessionwas not found in the database`, orgId, accountId, severity: 'FATAL' })
         return res.status(400).json({ message: `042 -- Non existing organization` })
       } else {
-        logger.send({ message: `Error while querying organization by orgId: ${orgId}, using accountId: ${accountId}`, error, db: 'fauna' })
+        logger.send({ message: `Error while querying organization`, orgId, accountId, error, db: 'fauna' })
         return res.status(500).json({ message: `033 -- Database error while getting organization data` })
       }
     }
@@ -91,7 +91,7 @@ export default withSession(async (req, res) => {
         logger.send({ message: `Some teams were not found in the database`, severity: 'FATAL', db: 'fauna' })
         return res.status(400).json({ message: `034 -- Non existing team` })
       } else {
-        logger.send({ message: `Error while querying the teams of the organization: ${orgId}, using accountId: ${accountId}`, error, db: 'fauna' })
+        logger.send({ message: `Error while querying the teams of the organization`, orgId, accountId, error, db: 'fauna' })
         return res.status(500).json({ message: `043 -- Database error while getting the team data` })
       }
     }
@@ -115,16 +115,17 @@ export default withSession(async (req, res) => {
         }
       })
     } catch (error) {
-      logger.send({ message: `Error while querying the teams of the organization: ${orgId}, using accountId: ${accountId}`, error, db: 'dynamo' })
+      logger.send({ message: `Error while querying the teams of the organization`, orgId, accountId, error, db: 'dynamo' })
       return res.status(500).json({ message: `043 -- Database error while getting the team data` })
     }
 
     return res.status(200).json({ teams, orgName: org.data.orgDisplayName })
   }
 
+  // invite members to a team
   if (action === 'invite') {
     //TODO reatelimit this call by session user. 
-    const { error, orgData, sender } = checkSessionUser(req.session?.get('user'), logger)
+    const { error, accountId, orgData, sender } = checkSessionUser(req.session?.get('user'), logger)
     
     if (error) {
       return res.status(400).json({ message: error })
@@ -155,6 +156,16 @@ export default withSession(async (req, res) => {
     if (!members || !Array.isArray(members) || !members.length || members.length > 50000 || typeof members[0].email !== 'string') {
       logger.send({ message: 'Bad request - invalid members data', severity: 'WARNING' })
       return res.status(400).json({ message: `047 -- Invalid request` })
+    }
+    
+    const { authorized, error: authError, notFound } = await authorizeTeamAdmin(accountId, teamId, logger)
+
+    if (authError) {
+      return res.status(500).json({ message: `051 -- Database error while getting the team data` })
+    } else if (notFound) {
+      return res.status(400).json({ message: `047 -- Not found` })
+    } else if (!authorized) {
+      return res.status(400).json({ message: `064 -- Not authorized` })
     }
 
     let emails
@@ -188,10 +199,10 @@ export default withSession(async (req, res) => {
       team = await faunaGetTeambyTeamId(teamId)
     } catch (error) {
       if (error && error.name === 'NotFound') {
-        logger.send({ message: `The team was not found in the database`, severity: 'FATAL' })
+        logger.send({ message: `The team was not found in the database`, db: 'fauna', severity: 'FATAL' })
         return res.status(400).json({ message: `050 -- Non existing team` })
       } else {
-        logger.send({ message: `FaunaDB error while querying a team`, error })
+        logger.send({ message: `Error while querying a team`, error, db: 'fauna' })
         return res.status(500).json({ message: `051 -- Database error while getting the team data` })
       }
     }
@@ -222,6 +233,7 @@ export default withSession(async (req, res) => {
     return res.status(200).json({ message: 'processed', failed, system, existing, burner: emails.burner, delivered })
   }
 
+  // Request for user data to display on the invitation acceptance (new password) screen
   if (action === 'user') {
     let data: any
 
@@ -528,5 +540,27 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
     }
 
     yield { email, error: reason }
+  }
+}
+
+// We need to check the priviliges of the user, not because we can't trust the data stored in the session cookie
+// but because their rights might have changed since the setting of the cookie, which we can't update with something
+// like a server push, nor even if we could should we trust it happens 100% succesfully all the time.
+const authorizeTeamAdmin = async (accountId, teamId, logger) => {
+  try {
+    const user: any = await faunaGetUserbyAccountId(accountId)
+    if (!user.data.teams) {
+      logger.send({ message: `Corrupted user data found while checking the team admin authorization: no teams`, db: 'fauna', severity: 'FATAL' })
+      return { error: true }
+    }
+    return { authorized: user.data.teams[teamId].admin }
+  } catch (error) {
+    if (error && error.name === 'NotFound') {
+      logger.send({ message: `Didn't find the user in the DB that initiated the request`, db: 'fauna', severity: 'ERROR' })
+      return { notFound: true }
+    } else {
+      logger.send({ message: `Error while querying team admin user data for authorization checking.`, error, db: 'fauna' })
+      return { error: true }
+    }
   }
 }

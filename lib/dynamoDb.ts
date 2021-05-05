@@ -146,7 +146,7 @@ export const dbRollbackInvitedUser = async (email, groupId, logger) => {
   } catch (error) {
     return logger.send({ message: `Failed to rollback invited user`, email, error, db: 'dynamo', severity: 'FATAL' })
   }
-  logger.send({ message: `Rollbacked invited user`, email, db: 'dynamo' })
+  logger.send({ message: `Rollbacked invited user in DynamoDB`, email, db: 'dynamo' })
 }
 
 export const dbQueryUsersByAccountIds = (accountIds) => {

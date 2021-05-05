@@ -11,9 +11,8 @@ const allowedRequestTypes = ['GET', 'POST']
 const actionTypes = ['SIGNUP', 'CONFIRM_RESEND', 'FORGOT_PASSWORD', 'FORGOT_TEAM', 'NEW_PASSWORD', 'ACCEPT_INVITE']
 // TODO signed in users should not be asked captcha questions, so it might be unnecessary ---- RETHINK
 export default withSession(async function (req: NextApiRequest & { session?: Session }, res: NextApiResponse) {
-  const userId = req.session?.get('user')?.id
-  const userType = userId ? 'registered' : 'anonim'
-  const identity = userId || req.cookies['fcd-session-id']
+  const userType = 'anonim'
+  const identity = req.cookies['fcd-session-id']
   const logger = getLogger({ worker: 'CAPTCHA', identity, userType })
   
   if (!identity) {

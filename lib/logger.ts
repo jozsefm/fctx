@@ -1,5 +1,5 @@
 export async function sendLog({
-  worker, message, type = 'event', error, userType, identity, action,
+  worker, message, type = 'event', error, userType, identity, action, orgId, accountId,
   severity, accountType, email, teamHandler, orgHandler, groupId, userId, db
 }: any) {
   console.log(`log: ${message} - in: ${worker} API${action ? ', action: ' + action : ''}${error ? '. Error: ' + (Boolean(error.stack) ? error.stack : error) : ''}`)
@@ -28,6 +28,14 @@ export async function sendLog({
 
   if (userId) {
     log.userId = userId
+  }
+
+  if (orgId) {
+    log.orgId = orgId
+  }
+
+  if (accountId) {
+    log.accountId = accountId
   }
 
   if (userType) {

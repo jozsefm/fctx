@@ -259,7 +259,7 @@ export const faunaRollbackInvitation = async (user, team, logger) => {
   } catch (error) {
     return logger.send({ message: `Failed to rollback invited user`, email: accountId, error, db: 'fauna', severity: 'FATAL' })
   }
-  logger.send({ message: `Rollbacked invited user`, email: accountId, db: 'fauna' })
+  logger.send({ message: `Rollbacked invited user in FaunaDB`, email: accountId, db: 'fauna' })
   
   try {
     await serverClient.query(
@@ -282,7 +282,7 @@ export const faunaRollbackInvitation = async (user, team, logger) => {
 
 export const faunaGetUserByInviteToken = async inviteToken => serverClient.query(q.Get(q.Match(q.Index('user_by_inviteToken'), inviteToken)))
 
-// const faunaGetUserbyUserId = async userId => serverClient.query(q.Get(q.Match(q.Index('user_by_userId'), userId)))
+export const faunaGetUserbyAccountId = async accountId => serverClient.query(q.Get(q.Match(q.Index('user_by_email'), accountId)))
 
 export const faunaGetUsersbyAccountIds = async (accountIds) => {
   // return Promise.all(userIds.map(async (id) => {

@@ -10,13 +10,6 @@ import {
   Button,
   Stack,
   useDisclosure,
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  ModalHeader,
-  ModalFooter,
-  ModalBody,
-  ModalCloseButton,
   Text,
   Heading,
   Box,
@@ -59,10 +52,6 @@ import { noBg, noOutline } from 'elements/Button'
 
 const SignupButton = styled(Button)`
   width: 100px;
-`
-
-const StyledModalContent = styled(ModalContent)`
-  background-color: #EEE;
 `
 
 const Error = styled(Box)`
