@@ -725,7 +725,7 @@ const burnerDescription = 'These emails belong to providers that are either very
 
 const failedDescription = 'The delivery process failed for these addresses, which is likely an issue with either their email providers or our email sending system. Please try them again later.'
 
-const systemDescription = 'Our system encountered internal errors while delivering the invitation to the following addresses. Please try them again later and if the problem persist contact support.'
+const systemDescription = 'Our system encountered internal errors while delivering the invitation to the following addresses. Please try them again later and if the problem persits contact support.'
 
 const existingDescription = 'These addresses are already members of the team.'
 

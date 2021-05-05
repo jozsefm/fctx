@@ -1,5 +1,5 @@
 import { DEFAULT_GROUP_ID, TEAM_STATUS } from 'constants/generic'
-import { ACTIVE, INVITED, UNCONFIRMED } from 'constants/registrationStatus'
+import { ACTIVE, CONFIRMED, INVITED, UNCONFIRMED } from 'constants/registrationStatus'
 import faunadb, { query as q } from 'faunadb'
 import { sendLog } from './logger'
 
@@ -196,11 +196,11 @@ export const faunaGetOrgsbyOrgIds = async (orgIds) => {
 
 export const faunaGetTeamsbyTeamIds = async (teamIds) => {
   return Promise.all(teamIds.map((id) => {
-    return faunaGetTeambyTeamId(id)
+    return faunaGetTeamByTeamId(id)
   }))
 }
 
-export const faunaGetTeambyTeamId = async teamId => serverClient.query(q.Get(q.Match(q.Index('team_by_teamId'), teamId)))
+export const faunaGetTeamByTeamId = async teamId => serverClient.query(q.Get(q.Match(q.Index('team_by_teamId'), teamId)))
 
 export const faunaGetOrgbyOrgId = async orgId => serverClient.query(q.Get(q.Match(q.Index('organization_by_orgId'), orgId)))
 
@@ -250,16 +250,17 @@ export const faunaCreateInvitedUser = async ({
   ])
 }
 
-export const faunaRollbackInvitation = async (user, team, logger) => {
+export const faunaRollbackTeamMember = async (user, team, logger, action = 'rolling back') => {
   const accountId = user.data.email
   try {
     await serverClient.query(
       q.Delete(user.ref)
     )
   } catch (error) {
-    return logger.send({ message: `Failed to rollback invited user`, email: accountId, error, db: 'fauna', severity: 'FATAL' })
+    logger.send({ message: `Failure in ${action} the member user in FaunaDB`, accountId, error, db: 'fauna', severity: 'FATAL' })
+    return { error: true }
   }
-  logger.send({ message: `Rollbacked invited user in FaunaDB`, email: accountId, db: 'fauna' })
+  logger.send({ message: `Success in ${action} the member user in FaunaDB`, accountId, db: 'fauna' })
   
   try {
     await serverClient.query(
@@ -275,18 +276,63 @@ export const faunaRollbackInvitation = async (user, team, logger) => {
       )
     )
   } catch (error) {
-    return logger.send({ message: `Failed to rollback team changes in ${team.data.teamHandler}`, email: accountId, error, db: 'fauna', severity: 'FATAL' })
+    logger.send({ message: `Failure in ${action} membership from the team: ${team.data.teamHandler} `, accountId, error, db: 'fauna', severity: 'FATAL' })
+    return { error: true }
   }
-  logger.send({ message: `Rollbacked team changes`, db: 'fauna' })
+  logger.send({ message: `Success in ${action} membership from the team: ${team.data.teamHandler} in FaunaDB`, accountId, db: 'fauna' })
+  return { } // otherwise the destructoring dies at the call site
 }
 
 export const faunaGetUserByInviteToken = async inviteToken => serverClient.query(q.Get(q.Match(q.Index('user_by_inviteToken'), inviteToken)))
 
-export const faunaGetUserbyAccountId = async accountId => serverClient.query(q.Get(q.Match(q.Index('user_by_email'), accountId)))
+export const faunaGetUserByAccountId = async accountId => serverClient.query(q.Get(q.Match(q.Index('user_by_email'), accountId)))
 
 export const faunaGetUsersbyAccountIds = async (accountIds) => {
   // return Promise.all(userIds.map(async (id) => {
   //   return faunaGetUserbyUserId(id)
   // }))
   return await serverClient.query(q.Map(q.Paginate(q.Union(accountIds.map(id => q.Match(q.Index('user_by_email'), id)))), q.Lambda('ref', q.Get(q.Var('ref')))))
+}
+
+export const faunaPutTeamMemberBack = async ({
+  orgId,
+  teamId,
+  accountId,
+  confirmedAt,
+  team
+}) => {
+  return Promise.all([
+    serverClient.query(
+      q.Create(
+        q.Collection('Users'),
+        {
+          data: {
+            status: CONFIRMED,
+            confirmedAt,
+            email: accountId,
+            orgId,
+            teams: {
+              [teamId]: {
+                teamId,
+                member: true
+              }
+            },
+            shouldResetPassword: true
+          },
+        },
+      )
+    ),
+    serverClient.query(
+      q.Update(
+        team.ref,
+        {
+          data: {
+            members: {
+              [accountId]: CONFIRMED
+            }
+          }
+        }
+      )
+    )
+  ])
 }

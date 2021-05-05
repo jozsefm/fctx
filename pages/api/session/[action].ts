@@ -4,7 +4,7 @@ import { isEmailBurner } from 'burner-email-providers'
 import withSession from "../../../lib/session"
 import isAuthorized from '../../../lib/devAuthorizer'
 import { getLogger } from '../../../lib/logger'
-import { faunaGetOrgbyOrgId, faunaGetTeambyTeamId, serverClient, sessionClient } from '../../../lib/faunaDb'
+import { faunaGetOrgbyOrgId, faunaGetTeamByTeamId, serverClient, sessionClient } from '../../../lib/faunaDb'
 import { CONFIRMED, INVITED, UNCONFIRMED } from '../../../constants/registrationStatus'
 import br from '../../../lib/badRequest'
 import { isValidByProEmailValidator } from '../../../lib/emailValidator'
@@ -246,7 +246,7 @@ export default withSession(async (req, res) => {
       if (isTeam) {
         let dbTeam
         try {
-          dbTeam = await faunaGetTeambyTeamId(Object.keys(user.data.teams)[0])
+          dbTeam = await faunaGetTeamByTeamId(Object.keys(user.data.teams)[0])
         } catch (error) {
           if (error && error.name === 'NotFound') {
             logger.send({ message: `The team was not found in the database`, severity: 'FATAL' })
@@ -328,10 +328,10 @@ export default withSession(async (req, res) => {
       await sessionClient(user.secret).query(q.Logout(false))
       req.session.destroy()
       await resetLimit(email, 'logout', logger)
-      logger.send({ message: `Logged out user`, userId: id })
+      logger.send({ message: `Logged out user`, accountId: id })
       return res.status(200).send('LOGGEDOUT')
     } catch (error) {
-      logger.send({ message: `FaunaDB error while trying to log out a user`, userId: id, error })
+      logger.send({ message: `FaunaDB error while trying to log out a user`, accountId: id, error })
       return res.status(500).send(`022 -- Database error while logging out`)
     }
   }

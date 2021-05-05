@@ -218,7 +218,6 @@ export function OrganizationView(props) {
                                 isOpen={isEditTooltipOpen}
                               >
                                 <ActionButton
-                                  data-tooltip-id='1'
                                   leftIcon={<BiEdit fontSize='1.4rem' />}
                                   variant="outline"
                                   size='sm'
@@ -237,7 +236,6 @@ export function OrganizationView(props) {
                                 isOpen={isAddTooltipOpen}
                               >
                                 <ActionButton
-                                  data-tooltip-id='2'
                                   leftIcon={<RiUserAddLine fontSize='1.35rem' />}
                                   variant="outline"
                                   size='sm'
@@ -256,7 +254,6 @@ export function OrganizationView(props) {
                                 isOpen={isDeleteTooltipOpen}
                               >
                                 <ActionButton
-                                  data-tooltip-id='3'
                                   leftIcon={<IoTrashBinSharp fontSize='1.4rem' />}
                                   variant="outline"
                                   size='sm'

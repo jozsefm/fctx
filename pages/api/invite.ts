@@ -1,5 +1,5 @@
 import { query as q } from 'faunadb'
-import { faunaGetTeambyTeamId, serverClient } from 'lib/faunaDb'
+import { faunaGetTeamByTeamId, serverClient } from 'lib/faunaDb'
 import { getLogger } from 'lib/logger'
 import { CONFIRMED, INVITE_TIME_LIMIT } from 'constants/registrationStatus'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
@@ -130,7 +130,7 @@ export default async (req, res) => {
 
   let team
   try {
-    team = await faunaGetTeambyTeamId(Object.keys(user.data.teams)[0])
+    team = await faunaGetTeamByTeamId(Object.keys(user.data.teams)[0])
   } catch (error) {
     if (error && error.name === 'NotFound') {
       logger.send({ message: `The team stored for invited user doesn't exists`, db: 'fauna', severity: 'FATAL' })

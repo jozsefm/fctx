@@ -130,3 +130,31 @@ export const getTeamData = async (team: any, force?: boolean) => {
   }
   return teamCache
 }
+
+export const removeUser = async (memberId, teamId) => {
+  try {
+    const result = await fetch(`/api/manage/removeuser`, {
+      method: 'POST',
+      headers: {
+        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
+      },
+      body: JSON.stringify({
+        memberId,
+        teamId
+      })
+    })
+    
+    const response = await result.json()
+    const serverAnswer = {
+      status: result.status,
+      message: response.message
+    }
+    return mapManageResponse(serverAnswer)
+  } catch (error) {
+    console.error(error)
+    return {
+      status: statusMap.ERROR,
+      message: SERVER_ERROR
+    }
+  } 
+}

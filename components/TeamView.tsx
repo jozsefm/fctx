@@ -31,7 +31,7 @@ import { VscArrowLeft, VscOrganization } from 'react-icons/vsc'
 import { RiUserAddLine } from 'react-icons/ri'
 import styled from '@emotion/styled'
 import Head from './Head'
-import { getTeamData } from 'lib/manageClientService'
+import { getTeamData, removeUser } from 'lib/manageClientService'
 import { closeExplanationActiveStyles, closeExplanationHoverStyles } from 'elements/Button'
 import { IoMdClose } from 'react-icons/io'
 import InviteModalContent from './modal/InviteContent'
@@ -110,8 +110,6 @@ export function TeamView({ onNavigation }) {
     }
     // TODO handle displaying the error messages
   }, [team])
-
-  console.log(team)
 
   useEffect(() => {
     // because storeContext depends on the previous context state through the useCallback dependency in the Provider
@@ -203,7 +201,7 @@ export function TeamView({ onNavigation }) {
               <Tbody>
                 {Boolean(team.members)
                   ? teamDetails.map((member) => (
-                    <MemberDetails member={member} tooltipStart={tooltipStart} loadingState={loadingState}/>
+                    <MemberDetails member={member} tooltipStart={tooltipStart} loadingState={loadingState} tId={team.teamId}/>
                   ))
                   : null
                 }
@@ -229,7 +227,7 @@ export function TeamView({ onNavigation }) {
 }
 
 
-const MemberDetails = ({ member, tooltipStart, loadingState }) => {
+const MemberDetails = ({ member, tooltipStart, loadingState, tId }) => {
   const [ isEditTooltipOpen, setIsEditTooltipOpen ]: [any, any] = useState(false)
   const [ editTimeoutId, setEditTimeoutId ]: [any, any] = useState(0)
   const [ isAddTooltipOpen, setIsAddTooltipOpen ]: [any, any] = useState(false)
@@ -311,6 +309,12 @@ const MemberDetails = ({ member, tooltipStart, loadingState }) => {
     setIsRemoveTooltipOpen(false)
   }, [])
 
+  const onRemoveUser = useCallback(async () => {
+    console.log(member)
+    const result = await removeUser(member.accountId, tId)
+    console.log(result)
+  }, [member])
+
   return (
     <Tr key={member.email}>
       <Td textAlign="center">{loadingState === 'loading' ? (
@@ -352,7 +356,6 @@ const MemberDetails = ({ member, tooltipStart, loadingState }) => {
                 isOpen={isEditTooltipOpen}
               >
                 <ActionButton
-                  data-tooltip-id='1'
                   leftIcon={<SiMinutemailer fontSize='1.4rem' />}
                   variant="outline"
                   size='sm'
@@ -374,7 +377,6 @@ const MemberDetails = ({ member, tooltipStart, loadingState }) => {
                       isOpen={isAdminTooltipOpen}
                     >
                       <ActionButton
-                        data-tooltip-id='2'
                         leftIcon={<TiArrowUpOutline fontSize='1.35rem' />}
                         variant="outline"
                         size='sm'
@@ -392,7 +394,6 @@ const MemberDetails = ({ member, tooltipStart, loadingState }) => {
                       isOpen={isRemoveTooltipOpen}
                     >
                       <ActionButton
-                        data-tooltip-id='2'
                         leftIcon={<TiArrowDownOutline fontSize='1.35rem' />}
                         variant="outline"
                         size='sm'
@@ -412,11 +413,11 @@ const MemberDetails = ({ member, tooltipStart, loadingState }) => {
               isOpen={isDeleteTooltipOpen}
             >
               <ActionButton
-                data-tooltip-id='3'
                 leftIcon={<IoPersonRemoveOutline fontSize='1.4rem' />}
                 variant="outline"
                 size='sm'
                 colorScheme='gray'
+                onClick={onRemoveUser}
                 onMouseEnter={openDeleteTooltip}
                 onMouseLeave={closeDeleteTooltip}
               />

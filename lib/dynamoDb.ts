@@ -80,20 +80,6 @@ export const dbDeleteUser = async (email, groupId = DEFAULT_GROUP_ID) => {
   return db.send(new DeleteItemCommand(params))
 }
 
-export const dbDeleteTeam = async (teamId) => {
-  const command = new DeleteItemCommand({
-    TableName: 'teams',
-    Key: {
-      teamId: {
-        S: teamId
-      }
-    }
-  })
-
-  return db.send(command)
-
-}
-
 // this delete doesn't clean up after the organization in the related users and teams
 export const dbDeleteOrganization = async (orgId) => {
   const command = new DeleteItemCommand({
@@ -140,13 +126,15 @@ const rollBackOrg = async (orgId) => {
   }
 }
 
-export const dbRollbackInvitedUser = async (email, groupId, logger) => {
+export const dbRollbackTeamMember = async (email, groupId, logger, action = 'rolling back') => {
   try {
     await dbDeleteUser(email, groupId)
   } catch (error) {
-    return logger.send({ message: `Failed to rollback invited user`, email, error, db: 'dynamo', severity: 'FATAL' })
+    logger.send({ message: `Failure in ${action} the team member in DynamoDB`, email, error, db: 'dynamo', severity: 'FATAL' })
+    return { error: true }
   }
-  logger.send({ message: `Rollbacked invited user in DynamoDB`, email, db: 'dynamo' })
+  logger.send({ message: `Success in ${action} the team member in DynamoDB`, email, db: 'dynamo' })
+  return { } // otherwise the destructoring dies at the call site
 }
 
 export const dbQueryUsersByAccountIds = (accountIds) => {

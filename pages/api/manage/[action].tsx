@@ -4,18 +4,18 @@ import { isEmailBurner } from 'burner-email-providers'
 import withSession from "lib/session"
 import isAuthorized from 'lib/devAuthorizer'
 import { getLogger } from 'lib/logger'
-import { faunaGetOrgbyOrgId, faunaGetTeambyTeamId, faunaGetTeamsbyTeamIds, faunaCreateInvitedUser, serverClient, sessionClient, faunaRollbackInvitation, faunaGetUserByInviteToken, faunaGetUsersbyAccountIds, faunaGetUserbyAccountId } from 'lib/faunaDb'
+import { faunaGetOrgbyOrgId, faunaGetTeamByTeamId, faunaGetTeamsbyTeamIds, faunaCreateInvitedUser, serverClient, sessionClient, faunaRollbackTeamMember, faunaGetUserByInviteToken, faunaGetUsersbyAccountIds, faunaGetUserByAccountId, faunaPutTeamMemberBack } from 'lib/faunaDb'
 import { CONFIRMED, UNCONFIRMED } from 'constants/registrationStatus'
 import br from 'lib/badRequest'
 import { validPassword } from 'lib/passwordValidator'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
-import { dbDeleteUser, dbGetUser, dbQueryUserByAccountId, dbQueryUsersByAccountIds, dbRollbackInvitedUser, dbSignup } from 'lib/dynamoDb'
+import { dbDeleteUser, dbGetUser, dbQueryUserByAccountId, dbQueryUsersByAccountIds, dbRollbackTeamMember, dbSignup } from 'lib/dynamoDb'
 import { checkEmailParam, EMAIL_ERRORS } from 'lib/emailUtilsServerOnly'
 import { getEmailActionData, sendTeamInvitation } from 'lib/sendEmail'
 import { isValidByProEmailValidator } from 'lib/emailValidator'
 
-const actionTypes = ['organization', 'invite', 'user', 'team']
+const actionTypes = ['organization', 'invite', 'user', 'team', 'removeuser']
 const allowedMethods = ['GET', 'POST']
 
 export default withSession(async (req, res) => {
@@ -102,14 +102,14 @@ export default withSession(async (req, res) => {
           return dbQueryUserByAccountId(adminId)
         }))
       }))
-      if (!admins.length) {
+      if (!admins.length || !admins[0][0]?.Items?.length) {
         logger.send({ message: `No users were found in DynamoDB that are stored as team admins in FaunaDB`, severity: 'FATAL' })
         return res.status(500).json({ message: `044 -- Invalid team data` })
       }
       teams = teams.map((team, ti) => {
         return {
           ...team.data,
-          admins: Object.keys(team.data.admins).map((_, ai) => { // to replace the ids coming from Fanua with the real addresses stored in Dynamo
+          admins: Object.keys(team.data.admins).map((_, ai) => { // to replace the ids coming from Fanua with the real email addresses stored in Dynamo
             return admins[ti][ai].Items[0].email.S
           })
         }
@@ -196,7 +196,7 @@ export default withSession(async (req, res) => {
 
     let team
     try {
-      team = await faunaGetTeambyTeamId(teamId)
+      team = await faunaGetTeamByTeamId(teamId)
     } catch (error) {
       if (error && error.name === 'NotFound') {
         logger.send({ message: `The team was not found in the database`, db: 'fauna', severity: 'FATAL' })
@@ -282,7 +282,7 @@ export default withSession(async (req, res) => {
 
     let team
     try {
-      team = await faunaGetTeambyTeamId(Object.keys(user.data.teams)[0])
+      team = await faunaGetTeamByTeamId(Object.keys(user.data.teams)[0])
     } catch (error) {
       if (error && error.name === 'NotFound') {
         logger.send({ message: `The team stored for invited user doesn't exists`, db: 'fauna', severity: 'FATAL' })
@@ -426,6 +426,7 @@ export default withSession(async (req, res) => {
         return {
           email: member.email.S,
           name: member.name.S,
+          accountId: member.accountId.S,
           status: memberStatusById[member.accountId.S].status,
           admin: memberStatusById[member.accountId.S].admin,
           time: memberStatusById[member.accountId.S].time
@@ -440,6 +441,118 @@ export default withSession(async (req, res) => {
       message: 'OK',
       team
     })
+  }
+
+  if (action === 'removeuser') {
+    const { error, accountId } = checkSessionUser(req.session?.get('user'), logger)
+    
+    if (error) {
+      return res.status(400).json({ message: error })
+    }
+
+    let data: any
+
+    try {
+      data = JSON.parse(req.body)
+    } catch (error) {
+      logger.send({ message: 'Bad request - malformed request data', error, severity: 'WARNING' })
+      return res.status(400).json({ message: `045 -- Invalid request data` })
+    }
+ 
+    if (!data) {
+      logger.send({ message: `Bad request - missing the data parameter`, severity: 'WARNING' })
+      return res.status(400).json({ message: `003 -- Missing parameters` })
+    }
+ 
+    const memberId = data.memberId
+    const teamId = data.teamId
+
+    if (!memberId || typeof memberId !== 'string' || memberId.length !== 42) {
+      logger.send({ message: 'Bad request - malformed memberId', severity: 'WARNING' })
+      return res.status(400).json({ message: `046 -- Invalid request` })
+    }
+
+    if (!teamId || typeof teamId !== 'string' || teamId.length !== 40) {
+      logger.send({ message: 'Bad request - malformed teamId', severity: 'WARNING' })
+      return res.status(400).json({ message: `046 -- Invalid request` })
+    }
+        
+    const { authorized, error: authError, notFound } = await authorizeTeamAdmin(accountId, teamId, logger)
+
+    if (authError) {
+      return res.status(500).json({ message: `051 -- Database error while getting the team data` })
+    } else if (notFound) {
+      return res.status(400).json({ message: `047 -- Not found` })
+    } else if (!authorized) {
+      return res.status(400).json({ message: `064 -- Not authorized` })
+    }
+
+    let userToRemove
+    try {
+      userToRemove = await faunaGetUserByAccountId(memberId)
+    } catch (error) {
+      if (error && error.name === 'NotFound') {
+        logger.send({ message: `The user to remove was not found`, db: 'fauna', severity: 'FATAL' })
+        return res.status(400).json({ message: `056 -- Bad request` })
+      } else {
+        logger.send({ message: `Error while querying the user to remove`, error, db: 'fauna' })
+        return res.status(500).json({ message: `057 -- Database error while fetching user data` })
+      }
+    }
+
+    let team
+    try {
+      team = await faunaGetTeamByTeamId(teamId)
+    } catch (error) {
+      if (error && error.name === 'NotFound') {
+        logger.send({ message: `The team to remove the user from doesn't exists`, db: 'fauna', severity: 'FATAL' })
+        return res.status(400).json({ message: `058 -- Internal error` })
+      } else {
+        logger.send({ message: `Error while querying the user to be removed`, error, db: 'fauna' })
+        return res.status(500).json({ message: `065 -- Database error while removing the user` })
+      }
+    }
+
+    let dynaUser
+    try {
+      dynaUser = await dbQueryUserByAccountId(userToRemove.data.email)
+      if (!dynaUser.Items[0]) {
+        logger.send({ message: `The user to remove exists in FanuaDB but doesn't in Dynamo`, severity: 'FATAL' })
+        return res.status(500).json({ message: `065 -- Database error while removing user` })
+      }
+    } catch (error) {
+      logger.send({ message: `Error while querying the user to be removed`, error, db: 'dynamo' })
+      return res.status(500).json({ message: `065 -- Database error while removing the user` })
+    }
+
+    dynaUser = dynaUser.Items[0]
+
+    const { error: faunaError } = await faunaRollbackTeamMember(userToRemove, team, logger, 'removing')
+
+    if (faunaError) {
+      return res.status(500).json({ message: `065 -- Database error while removing the user` })
+    }
+
+    const { error: dynamoError } = await dbRollbackTeamMember(dynaUser.email.S, dynaUser.groupId.S, logger, 'removing')
+
+    if (dynamoError) {
+      // try to save the situation
+      try {
+        const { orgId, email, confirmedAt } = userToRemove.data
+        await faunaPutTeamMemberBack({
+          orgId,
+          teamId,
+          accountId: email,
+          confirmedAt,
+          team
+        })
+      } catch (error) {
+        logger.send({ message: `Failed to put back team member to FaunaDB after failed removal from DynamoDB`, error, db: 'fauna', severity: 'FATAL' })
+      }
+      return res.status(500).json({ message: `065 -- Database error while removing the user` })
+    }
+
+    return res.status(200).json({ message: 'OK' })
   }
 
   return res.end() // just to make sure it won't hang in some weird an mystical case
@@ -521,7 +634,7 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
       } catch (error) {
         logger.send({ message: `Failed to create an invited user`, email, error, db: 'fauna' })
         console.log(error)
-        await dbRollbackInvitedUser(email, groupId, logger)
+        await dbRollbackTeamMember(email, groupId, logger)
         reason = 'DB'
         break OPERATIONS
       }
@@ -530,8 +643,8 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
         await sendTeamInvitation(member.email, member.name, sender, invitationLink, teamDisplayName, teamHandler, orgDisplayName, orgHandler) //TODO add the rest of the parameters
       } catch (error) {
         logger.send({ message: `Failed to deliver invitation email`, email, error })
-        await dbRollbackInvitedUser(email, groupId, logger)
-        await faunaRollbackInvitation(user, team, logger)
+        await dbRollbackTeamMember(email, groupId, logger)
+        await faunaRollbackTeamMember(user, team, logger)
         reason = 'DELIVERY'
         break OPERATIONS
       }
@@ -548,7 +661,7 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
 // like a server push, nor even if we could should we trust it happens 100% succesfully all the time.
 const authorizeTeamAdmin = async (accountId, teamId, logger) => {
   try {
-    const user: any = await faunaGetUserbyAccountId(accountId)
+    const user: any = await faunaGetUserByAccountId(accountId)
     if (!user.data.teams) {
       logger.send({ message: `Corrupted user data found while checking the team admin authorization: no teams`, db: 'fauna', severity: 'FATAL' })
       return { error: true }

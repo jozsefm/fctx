@@ -10,7 +10,7 @@ import { sendSignUpConfirmation, sendPasswordReset, sendTeamReminder, getEmailAc
 import br from 'lib/badRequest'
 import { isValidByProEmailValidator } from 'lib/emailValidator'
 import { validPassword } from 'lib/passwordValidator'
-import { dbGetUser, dbSignup, dbDeleteUser, dbDeleteTeam, dbGetTeamUserByEmail } from 'lib/dynamoDb'
+import { dbGetUser, dbSignup, dbDeleteUser, dbGetTeamUserByEmail } from 'lib/dynamoDb'
 import { MAX_REQUESTS, requestLevelLimitMap } from 'constants/rateLimiting'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'

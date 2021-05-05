@@ -1,7 +1,7 @@
 import { SESSION_ERROR } from "./sessionResponseHelper"
 
-export const CLIENT_ERROR = `Something bad happened that should be impossible! Please contact support if this error persist.`
-export const SERVER_ERROR = `An unexpected issue happened on the backend system! Please contact support if the problem persist.`
+export const CLIENT_ERROR = `Something bad happened that should be impossible! Please contact support if this error persits.`
+export const SERVER_ERROR = `An unexpected issue happened on the backend system! Please contact support if the problem persits.`
 
 const INVITE_ERROR =  `Something was wrong with your invitation data, please make sure it was not used before or didn't expire.`
 
@@ -71,4 +71,5 @@ export const errorMap = {
   '062': CLIENT_ERROR, // Listed team member wasn't found in the database by memberId
   '063': SERVER_ERROR, // Database error while fetching team data
   '064': `Oops, your admin rights to this team has been revoked so you can't do this.`, // Unauthorized attempt to invite team members
+  '065': `Our system faced technical difficulties during the operation, please try again later and if the problem persists contact support.`, // Failed to remove a user from a team
 }

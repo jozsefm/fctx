@@ -58,13 +58,17 @@ type ManageResponse = {
       response = {
         user
       }
-    } else {
+    } else if (delivered || burner || failed || system || existing) {
       response = {
         burner,
         failed,
         system,
         existing,
         delivered
+      }
+    } else { // user successfully removed - no extra response content is sent
+      response = {
+        message
       }
     }
     return response
