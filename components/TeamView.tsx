@@ -1,4 +1,4 @@
-import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Heading,
   Spinner,
@@ -23,7 +23,11 @@ import {
   Modal,
   ModalOverlay,
   ModalContent,
-  useToast
+  useToast,
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+  PopoverHeader
 } from '@chakra-ui/react'
 import { MdBuild } from 'react-icons/md'
 import { BiPlus, BiEdit } from 'react-icons/bi'
@@ -40,6 +44,8 @@ import { SiMinutemailer } from 'react-icons/si'
 import { INVITE_TIME_LIMIT } from 'constants/registrationStatus'
 import { TiArrowDownOutline, TiArrowUpOutline } from 'react-icons/ti'
 import { OrganizationContext } from 'contexts/OrganizationProvider'
+import { BsInfoCircle } from 'react-icons/bs'
+import FocusLock from 'react-focus-lock'
 
 
 const ActionButton = styled(Button)`
@@ -91,6 +97,8 @@ export function TeamView({ onNavigation }) {
   const [ teamDetails, setTeamDetails ]: [any, any] = useState(Object.keys(team.members).map(id => ({ email: id })))
   const { isOpen, onOpen, onClose } = useDisclosure()
   const toast = useToast()
+  const [ isNameTooltipOpen, setIsNameTooltipOpen ]: [any, any] = useState(false)
+  const [ nameTimeoutId, setNameTimeoutId ]: [any, any] = useState(0)
 
   useEffect(() => {
     // because storeContext depends on the previous context state through the useCallback dependency in the Provider
@@ -138,6 +146,20 @@ export function TeamView({ onNavigation }) {
       setTeamDetails([]) // to update the UI to empty list state
     }
   }, [team])
+
+  const openNameTooltip = useCallback(() => {
+    setIsNameTooltipOpen(true)
+    clearTimeout(nameTimeoutId)
+    const tid = setTimeout(() => {
+      setIsNameTooltipOpen(false)
+    }, 2200)
+    setNameTimeoutId(tid)
+
+  }, [nameTimeoutId])
+
+  const closeNameTooltip = useCallback(() => {
+    setIsNameTooltipOpen(false)
+  }, [])
 
   return (
     <>
@@ -197,7 +219,20 @@ export function TeamView({ onNavigation }) {
             <Table variant="simple" minW='700px'>
               <Thead>
                 <Tr backgroundColor='#f2f2f2'>
-                  <Th textAlign="center">Name</Th>
+                  <Th textAlign="center">
+                    <Tooltip
+                      label="The name can only be changed by the user"
+                      aria-label="A tooltip saying: The name can only be changed by the user"
+                      fontSize="sm"
+                      placement={tooltipStart}
+                      closeOnClick
+                      isOpen={isNameTooltipOpen}
+                    >
+                      <Text onMouseEnter={openNameTooltip} onMouseLeave={closeNameTooltip} onClick={openNameTooltip}>
+                        Name<Icon as={BsInfoCircle} fontSize='0.75rem' ml='3px' pos='relative' top='-2px' />
+                      </Text>
+                    </Tooltip>
+                  </Th>
                   <ThTC>Email</ThTC>
                   <Th textAlign="center">Status</Th>
                   <Th textAlign="center">At</Th>
@@ -251,7 +286,7 @@ const MemberDetails = ({ member, tooltipStart, loadingState, tId, toast, storeCt
     clearTimeout(editTimeoutId)
     const tid = setTimeout(() => {
       setIsEditTooltipOpen(false)
-    }, 1200)
+    }, 2000)
     setEditTimeoutId(tid)
     
   }, [editTimeoutId])
@@ -265,7 +300,7 @@ const MemberDetails = ({ member, tooltipStart, loadingState, tId, toast, storeCt
     clearTimeout(addTimeoutId)
     const tid = setTimeout(() => {
       setIsAddTooltipOpen(false)
-    },1200)
+    },2000)
     setAddTimeoutId(tid)
 
   }, [addTimeoutId])
@@ -279,7 +314,7 @@ const MemberDetails = ({ member, tooltipStart, loadingState, tId, toast, storeCt
     clearTimeout(deleteTimeoutId)
     const tid = setTimeout(() => {
       setIsDeleteTooltipOpen(false)
-    }, 1200)
+    }, 2000)
     setDeleteTimeoutId(tid)
 
   }, [deleteTimeoutId])
@@ -293,7 +328,7 @@ const MemberDetails = ({ member, tooltipStart, loadingState, tId, toast, storeCt
     clearTimeout(adminTimeoutId)
     const tid = setTimeout(() => {
       setIsAdminTooltipOpen(false)
-    }, 1200)
+    }, 2000)
     setAdminTimeoutId(tid)
 
   }, [adminTimeoutId])
@@ -307,7 +342,7 @@ const MemberDetails = ({ member, tooltipStart, loadingState, tId, toast, storeCt
     clearTimeout(removeTimeoutId)
     const tid = setTimeout(() => {
       setIsRemoveTooltipOpen(false)
-    }, 1200)
+    }, 2000)
     setRemoveTimeoutId(tid)
 
   }, [removeTimeoutId])
@@ -332,6 +367,28 @@ const MemberDetails = ({ member, tooltipStart, loadingState, tId, toast, storeCt
       })
     }
   }, [member, tId, toast, storeCtx])
+
+  const RemoveMemberRenderFn = useCallback(onClick => (
+    <Tooltip
+      label="Remove Member"
+      aria-label="A tooltip saying: Remove Member"
+      fontSize="sm"
+      placement={tooltipStart}
+      closeOnClick
+      isOpen={isDeleteTooltipOpen}
+    >
+      <ActionButton
+        leftIcon={<IoPersonRemoveOutline fontSize='1.4rem' />}
+        aria-label="Remove Member"
+        variant="outline"
+        size='sm'
+        colorScheme='gray'
+        onClick={onClick}
+        onMouseEnter={openDeleteTooltip}
+        onMouseLeave={closeDeleteTooltip}
+      />
+    </Tooltip>
+  ), [tooltipStart, isDeleteTooltipOpen, openDeleteTooltip, closeDeleteTooltip])
 
   return (
     <Tr key={member.email} pos='relative'>
@@ -374,23 +431,24 @@ const MemberDetails = ({ member, tooltipStart, loadingState, tId, toast, storeCt
           <Stack direction="row" spacing={2}>
             {member.status === 'invited'
               ? <Tooltip
-                label="Resend invitation"
-                aria-label="A tooltip saying: Resend Invitation"
-                fontSize="sm"
-                placement={tooltipStart}
-                closeOnClick
-                isOpen={isEditTooltipOpen}
-              >
-                <ActionButton
-                  leftIcon={<SiMinutemailer fontSize='1.4rem' />}
-                  aria-label="Resend Invitation"
-                  variant="outline"
-                  size='sm'
-                  colorScheme='green'
-                  onMouseEnter={openEditTooltip}
-                  onMouseLeave={closeEditTooltip}
-                />
-              </Tooltip> : null
+                  label="Resend invitation"
+                  aria-label="A tooltip saying: Resend Invitation"
+                  fontSize="sm"
+                  placement={tooltipStart}
+                  closeOnClick
+                  isOpen={isEditTooltipOpen}
+                >
+                  <ActionButton
+                    leftIcon={<SiMinutemailer fontSize='1.4rem' />}
+                    aria-label="Resend Invitation"
+                    variant="outline"
+                    size='sm'
+                    colorScheme='green'
+                    onMouseEnter={openEditTooltip}
+                    onMouseLeave={closeEditTooltip}
+                  />
+                </Tooltip>
+              : null
             }
             {member.status === 'confirmed'
               ? (
@@ -433,25 +491,9 @@ const MemberDetails = ({ member, tooltipStart, loadingState, tId, toast, storeCt
                     </Tooltip>
                 ) : null
             }
-            <Tooltip
-              label="Remove Member"
-              aria-label="A tooltip saying: Remove Member"
-              fontSize="sm"
-              placement={tooltipStart}
-              closeOnClick
-              isOpen={isDeleteTooltipOpen}
-            >
-              <ActionButton
-                leftIcon={<IoPersonRemoveOutline fontSize='1.4rem' />}
-                aria-label="Remove Member"
-                variant="outline"
-                size='sm'
-                colorScheme='gray'
-                onClick={onRemoveUser}
-                onMouseEnter={openDeleteTooltip}
-                onMouseLeave={closeDeleteTooltip}
-              />
-            </Tooltip>
+            <AskForConfirmation clickHandler={onRemoveUser}>
+              {RemoveMemberRenderFn}
+            </AskForConfirmation>
           </Stack>
         )}
       </Td>
@@ -491,4 +533,42 @@ const getDate = (member) => {
   }
 
   return <>{ NA }</>
+}
+
+const AskForConfirmation = ({ children, clickHandler }) => {
+  const [isOpen, setIsOpen] = useState(false)
+  const open = useCallback(() => {
+    setIsOpen(!isOpen)
+  }, [isOpen])
+  const close = useCallback(() => setIsOpen(false), [])
+  const initialFocusRef = useRef()
+
+  const onAction = useCallback(() => {
+    close()
+    clickHandler()
+  }, [clickHandler])
+
+  return (
+    <Popover
+      initialFocusRef={initialFocusRef}
+      placement="bottom"
+      closeOnBlur={true}
+      isLazy
+      isOpen={isOpen}
+      onClose={close}
+    >
+      <PopoverTrigger>
+        {children(open)}
+      </PopoverTrigger>
+      <PopoverContent color="gray.600" bg="#f2f2f2" borderColor="gray.400" maxW='240px'>
+        <FocusLock returnFocus persistentFocus={false}>
+          <PopoverHeader fontWeight="bold" border="0" d="flex" alignItems="center" justifyContent="space-between">
+            <Button size='sm' colorScheme="green" onClick={onAction}>Yes</Button>
+            <Text>Are You sure?</Text>
+            <Button size='sm' colorScheme="blue" ref={initialFocusRef} onClick={close}>No</Button>
+            </PopoverHeader>
+        </FocusLock>
+      </PopoverContent>
+    </Popover>
+  )
 }

@@ -105,7 +105,7 @@ export function OrganizationView(props) {
     clearTimeout(editTimeoutId)
     const tid = setTimeout(() => {
       setIsEditTooltipOpen(false)
-    }, 1200)
+    }, 2000)
     setEditTimeoutId(tid)
     
   }, [editTimeoutId])
@@ -119,7 +119,7 @@ export function OrganizationView(props) {
     clearTimeout(addTimeoutId)
     const tid = setTimeout(() => {
       setIsAddTooltipOpen(false)
-    },1200)
+    },2000)
     setAddTimeoutId(tid)
 
   }, [addTimeoutId])
