@@ -24,9 +24,9 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   const action = req.query?.action as string // It can be a string[] as well per official type declaration
   let email, name, password, accountType, teamDisplayName, members, orgDisplayName, orgHandler, teamHandler, groupId, dynaUser, user, org, team
   const userType = req.cookies['userType']
-  const identity = req.cookies['identity']
-  // TODO check userType and identity are valid befor setting them
-  const logger = getLogger({ worker: 'ACCOUNT', userType, identity })
+  const sessionId = req.cookies['sessionId']
+  // TODO check userType and sessionId are valid befor setting them
+  const logger = getLogger({ worker: 'ACCOUNT', userType, sessionId })
 
   if (req.method !== 'POST') {
     logger.send({ message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
@@ -50,8 +50,8 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     return res.end()
   }
 
-  if (!identity || !userType) {
-    logger.send({ message: `Access attempt without identity`, severity: 'WARNING' })
+  if (!sessionId || !userType) {
+    logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
     return res.end()
   }
 
@@ -224,7 +224,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
         teamHandler,
         teamDisplayName,
         members,
-        identity
+        sessionId
       })
 
       user = fUser
@@ -277,7 +277,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
       if (team) {
         try {
-          await faunaDeleteUserRecords(identity, 'email delivery', user, org, team)
+          await faunaDeleteUserRecords(sessionId, 'email delivery', user, org, team)
           logger.send({ message: `Removed the user records from FaunaDB belonging to the address that failed confirm delivery` })
         } catch (error) {
           logger.send({ // Panic

@@ -116,6 +116,8 @@ const InnerContent = ({ memberLimit, teamId, setShowTitle }) => {
     system?: string[]
     existing?: string[]
     delivered?: number
+    exceeding?: number
+    full?: boolean
   }, any]  = useState({ default: true})
   const [currentPage, setCurrentPage] = useState(0)
   const [invitees, setInvitees] : [ any[], any] = useState([])
@@ -483,7 +485,7 @@ const InnerContent = ({ memberLimit, teamId, setShowTitle }) => {
                     <>
                       {Boolean(requestAnswer.delivered)
                         ? <><Heading size='md' mb='7px'>{requestAnswer.delivered} email(s) were delivered</Heading><Text mb='8px'> - and - </Text></>
-                        : null
+                        : <Heading size='md' mb='7px'>No invitations were sent</Heading>
                       }
                       <Text mb='10px'> The following issues happened: </Text>
                         {Object.entries(requestAnswer).map(([key, value], i) => {
@@ -495,20 +497,34 @@ const InnerContent = ({ memberLimit, teamId, setShowTitle }) => {
                               <>
                                 {i > 0 ? <Divider borderColor='#888' mt='15px'/>: null}
                                 <Text fontSize='0.7rem' mt={i > 0 ? '15px': null} mb='5px'>{getDeliveryIssueExplanation(key)}</Text>
-                                <ul>
-                                  {addresses.map((address) => [
-                                    <FailedEmail>{address}</FailedEmail>
-                                  ])}
-                                </ul>
+                                {Boolean(Array.isArray(addresses))
+                                  ? <ul>
+                                      {addresses.map((address) => [
+                                        <FailedEmail>{address}</FailedEmail>
+                                      ])}
+                                    </ul>
+                                  : null
+                                }
                                 {i === lastResponsCategoryIndex ? <Divider borderColor='#888' mt='15px'/>: null}
                               </>
                             )
                           }
                         })}
+                        { Boolean(requestAnswer.exceeding)
+                          ? <Text textAlign='center'>You tried to add {requestAnswer.exceeding} more users than how much can fit into the member limit.</Text>
+                          : null
+                        }
+                        { Boolean(requestAnswer.full)
+                          ? <Text textAlign='center'>The team is already full. You can purchase a limit extension or remove current members to free up space.</Text>
+                          : null
+                        }
                     </>
                     
                 )}
-                <Text mt='15px' fontSize='0.75rem' textAlign='center'>Track the progress of joining for each member on the View/Edit Team screen.</Text>
+                {Boolean(requestAnswer.delivered)
+                  ? <Text mt='15px' fontSize='0.75rem' textAlign='center'>Track the progress of joining for each member on the View/Edit Team screen.</Text>
+                  : null
+                }
                 <Button
                   mt='15px'
                   onClick={onClose}

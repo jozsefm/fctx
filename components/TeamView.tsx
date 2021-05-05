@@ -22,7 +22,8 @@ import {
   useDisclosure,
   Modal,
   ModalOverlay,
-  ModalContent
+  ModalContent,
+  useToast
 } from '@chakra-ui/react'
 import { MdBuild } from 'react-icons/md'
 import { BiPlus, BiEdit } from 'react-icons/bi'
@@ -89,27 +90,7 @@ export function TeamView({ onNavigation }) {
   const [ loadingState, setLoadingState ] = useState('initial')
   const [ teamDetails, setTeamDetails ]: [any, any] = useState(Object.keys(team.members).map(id => ({ email: id })))
   const { isOpen, onOpen, onClose } = useDisclosure()
-
-  // @ts-ignore
-  useEffect(async () => {
-    if (Object.values(team.members).length) {
-      if (team.forceReload) {
-        console.log('forceful reload') // TODO make sure to never trigger a reload with it after the initial one
-        const { teamDetails, message } = await getTeamData(team, team.forceReload)
-        if (teamDetails) {
-          setTeamDetails(teamDetails)
-        }
-      } else {
-        setLoadingState('loading')
-        const { teamDetails, message } = await getTeamData(team, team.forceReload)
-        if (teamDetails) {
-          setTeamDetails(teamDetails)
-          setLoadingState('loaded')
-        }
-      }
-    }
-    // TODO handle displaying the error messages
-  }, [team])
+  const toast = useToast()
 
   useEffect(() => {
     // because storeContext depends on the previous context state through the useCallback dependency in the Provider
@@ -131,6 +112,31 @@ export function TeamView({ onNavigation }) {
   
   const membersCount = useMemo(() => {
     return Object.keys(team.members).length
+  }, [team])
+
+  
+  // @ts-ignore
+  useEffect(async () => {
+    const force = team.forceReload
+    if (Object.values(team.members).length) {
+      !force && setLoadingState('loading')
+      const { teamDetails, message } = await getTeamData(team, force)
+      if (teamDetails) {
+        setTeamDetails(teamDetails)
+      }
+      !force && setLoadingState('loaded')
+      if (message) {
+        toast({
+          title: "Failed to reload team data",
+          description: message,
+          status: "error",
+          duration: 9000,
+          isClosable: true,
+        })
+      }
+    } else if (force) {
+      setTeamDetails([]) // to update the UI to empty list state
+    }
   }, [team])
 
   return (
@@ -188,7 +194,7 @@ export function TeamView({ onNavigation }) {
                 </Button>
               </Flex>
             </Stack>
-            <Table variant="simple" minW='500px'>
+            <Table variant="simple" minW='700px'>
               <Thead>
                 <Tr backgroundColor='#f2f2f2'>
                   <Th textAlign="center">Name</Th>
@@ -201,7 +207,7 @@ export function TeamView({ onNavigation }) {
               <Tbody>
                 {Boolean(team.members)
                   ? teamDetails.map((member) => (
-                    <MemberDetails member={member} tooltipStart={tooltipStart} loadingState={loadingState} tId={team.teamId}/>
+                    <MemberDetails member={member} tooltipStart={tooltipStart} loadingState={loadingState} tId={team.teamId} toast={toast} storeCtx={storeContext}/>
                   ))
                   : null
                 }
@@ -227,7 +233,7 @@ export function TeamView({ onNavigation }) {
 }
 
 
-const MemberDetails = ({ member, tooltipStart, loadingState, tId }) => {
+const MemberDetails = ({ member, tooltipStart, loadingState, tId, toast, storeCtx }) => {
   const [ isEditTooltipOpen, setIsEditTooltipOpen ]: [any, any] = useState(false)
   const [ editTimeoutId, setEditTimeoutId ]: [any, any] = useState(0)
   const [ isAddTooltipOpen, setIsAddTooltipOpen ]: [any, any] = useState(false)
@@ -238,6 +244,7 @@ const MemberDetails = ({ member, tooltipStart, loadingState, tId }) => {
   const [ adminTimeoutId, setAdminTimeoutId ]: [any, any] = useState(0)
   const [ isRemoveTooltipOpen, setIsRemoveTooltipOpen ]: [any, any] = useState(false)
   const [ removeTimeoutId, setRemoveTimeoutId ]: [any, any] = useState(0)
+  const [ working, setWorking ] = useState(false)
   
   const openEditTooltip = useCallback(() => {
     setIsEditTooltipOpen(true)
@@ -310,18 +317,37 @@ const MemberDetails = ({ member, tooltipStart, loadingState, tId }) => {
   }, [])
 
   const onRemoveUser = useCallback(async () => {
-    console.log(member)
-    const result = await removeUser(member.accountId, tId)
-    console.log(result)
-  }, [member])
+    setWorking(true)
+    const { message } = await removeUser(member.accountId, tId)
+    setWorking(false)
+    if (message === 'OK') {
+      storeCtx({ reload: true, updateTeam: true })
+    } else {
+      toast({
+        title: "Failed removing the user",
+        description: message,
+        status: "error",
+        duration: 9000,
+        isClosable: true,
+      })
+    }
+  }, [member, tId, toast, storeCtx])
 
   return (
-    <Tr key={member.email}>
+    <Tr key={member.email} pos='relative'>
       <Td textAlign="center">{loadingState === 'loading' ? (
           <Skeleton height="15px" />
         ): (
           member.name ? member.name : <Text color='gray'>N/A</Text>
         )}
+        {working // this must be inside a TD otherwise it would add a new table column and distort the layout
+          ? <Flex pos='absolute' top='0' bottom='0' left='0' right='0' background='gray.200' opacity='0.6' zIndex='1' justifyContent='center' alignItems='center'>
+              <Spinner
+                color="black"
+              />
+            </Flex>
+          : null
+        }
       </Td>
       <Td textAlign="center">{loadingState === 'loading' ? (
           <Skeleton height="15px" />
@@ -357,6 +383,7 @@ const MemberDetails = ({ member, tooltipStart, loadingState, tId }) => {
               >
                 <ActionButton
                   leftIcon={<SiMinutemailer fontSize='1.4rem' />}
+                  aria-label="Resend Invitation"
                   variant="outline"
                   size='sm'
                   colorScheme='green'
@@ -378,6 +405,7 @@ const MemberDetails = ({ member, tooltipStart, loadingState, tId }) => {
                     >
                       <ActionButton
                         leftIcon={<TiArrowUpOutline fontSize='1.35rem' />}
+                        aria-label="Promote To Team Admin"
                         variant="outline"
                         size='sm'
                         colorScheme='blue'
@@ -395,6 +423,7 @@ const MemberDetails = ({ member, tooltipStart, loadingState, tId }) => {
                     >
                       <ActionButton
                         leftIcon={<TiArrowDownOutline fontSize='1.35rem' />}
+                        aria-label="Remove Admin Rights"
                         variant="outline"
                         size='sm'
                         colorScheme='red'
@@ -414,6 +443,7 @@ const MemberDetails = ({ member, tooltipStart, loadingState, tId }) => {
             >
               <ActionButton
                 leftIcon={<IoPersonRemoveOutline fontSize='1.4rem' />}
+                aria-label="Remove Member"
                 variant="outline"
                 size='sm'
                 colorScheme='gray'

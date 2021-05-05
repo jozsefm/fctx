@@ -12,7 +12,7 @@ import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
 import { dbDeleteUser, dbGetUser, dbQueryUserByAccountId, dbQueryUsersByAccountIds, dbRollbackTeamMember, dbSignup } from 'lib/dynamoDb'
 import { checkEmailParam, EMAIL_ERRORS } from 'lib/emailUtilsServerOnly'
-import { getEmailActionData, sendTeamInvitation } from 'lib/sendEmail'
+import { getEmailActionData, sendTeamInvitation, sendTeamUserRemovedNotification } from 'lib/sendEmail'
 import { isValidByProEmailValidator } from 'lib/emailValidator'
 
 const actionTypes = ['organization', 'invite', 'user', 'team', 'removeuser']
@@ -22,9 +22,10 @@ export default withSession(async (req, res) => {
   const action = req.query?.action as string // It can be a string[] as well per official type declaration
   const userId = req.session?.get('user')?.accountId
   const userType = userId ? 'registered' : 'anonim'
-  const identity = userId || req.cookies['fcd-session-id']
+  const identity = userId
+  const sessionId = req.cookies['fcd-session-id']
   // TODO check userType and identity are valid befor setting them
-  const logger = getLogger({ worker: 'MANAGEMENT', userType, identity })
+  const logger = getLogger({ worker: 'MANAGEMENT', userType, identity, sessionId })
   let org, teams, admins
 
   if (!allowedMethods.includes(req.method)) {
@@ -49,8 +50,8 @@ export default withSession(async (req, res) => {
     return res.end()
   }
 
-  if (!identity || !userType) {
-    logger.send({ message: `Access attempt without identity`, severity: 'WARNING' })
+  if (!sessionId || !userType) {
+    logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
     return res.end()
   }
 
@@ -72,7 +73,7 @@ export default withSession(async (req, res) => {
       }
     } catch (error) {
       if (error && error.name === 'NotFound') {
-        logger.send({ message: `The organization saved in user sessionwas not found in the database`, orgId, accountId, severity: 'FATAL' })
+        logger.send({ message: `The organization saved in user session was not found in the database`, orgId, accountId, severity: 'FATAL' })
         return res.status(400).json({ message: `042 -- Non existing organization` })
       } else {
         logger.send({ message: `Error while querying organization`, orgId, accountId, error, db: 'fauna' })
@@ -207,30 +208,43 @@ export default withSession(async (req, res) => {
       }
     }
 
-    let failed = [], system = [], existing = []
-    if (emails.valid.length) {
-      const teamData = {
-        teamDisplayName: team.data.teamDisplayName,
-        teamHandler: team.data.teamHandler,
-        teamId: team.data.teamId
-      }
-      for await (let result of inviteMembers(emails.valid, sender, teamData, orgData, logger)) {
-        const { email, error } = result
-        if (error) {
-          if (error === 'DELIVERY') {
-            failed.push(email)
-          } else if (error === 'DB') {
-            system.push(email)
-          } else if (error === 'EXISTS') {
-            existing.push(email)
+    const remainingPlaces = team.data.maxMembers - Object.values(team.data.members).length
+    if (remainingPlaces < 0) {
+      logger.send({ message: `A team has more members than it's max capacity would allow!`, db: 'fauna', severity: 'FATAL' })
+      return res.status(400).json({ message: `051 -- Database error while getting the team data` })
+    }
+
+    const full = remainingPlaces <= 0
+    let exceeding = 0, failed = [], system = [], existing = []
+
+    if (!full) {
+      exceeding = emails.valid.length > remainingPlaces ? emails.valid.length - remainingPlaces : 0
+      // the client should prevent the exceeding case, so if it happens that's an attack
+      if (emails.valid.length && exceeding === 0) {
+        const teamData = {
+          teamDisplayName: team.data.teamDisplayName,
+          teamHandler: team.data.teamHandler,
+          teamId: team.data.teamId
+        }
+
+        for await (let result of inviteMembers(emails.valid, sender, teamData, orgData, logger)) {
+          const { email, error } = result
+          if (error) {
+            if (error === 'DELIVERY') {
+              failed.push(email)
+            } else if (error === 'DB') {
+              system.push(email)
+            } else if (error === 'EXISTS') {
+              existing.push(email)
+            }
           }
         }
       }
     }
 
-    const delivered = members.length - emails.burner.length - failed.length - system.length - existing.length
+    const delivered = full || (exceeding > 0) ? 0 : members.length - emails.burner.length - failed.length - system.length - existing.length
 
-    return res.status(200).json({ message: 'processed', failed, system, existing, burner: emails.burner, delivered })
+    return res.status(200).json({ message: 'processed', failed, system, existing, burner: emails.burner, delivered, exceeding, full })
   }
 
   // Request for user data to display on the invitation acceptance (new password) screen
@@ -444,7 +458,7 @@ export default withSession(async (req, res) => {
   }
 
   if (action === 'removeuser') {
-    const { error, accountId } = checkSessionUser(req.session?.get('user'), logger)
+    const { error, accountId, sender } = checkSessionUser(req.session?.get('user'), logger)
     
     if (error) {
       return res.status(400).json({ message: error })
@@ -480,7 +494,7 @@ export default withSession(async (req, res) => {
     const { authorized, error: authError, notFound } = await authorizeTeamAdmin(accountId, teamId, logger)
 
     if (authError) {
-      return res.status(500).json({ message: `051 -- Database error while getting the team data` })
+      return res.status(500).json({ message: `065 -- Database error while removing the user` })
     } else if (notFound) {
       return res.status(400).json({ message: `047 -- Not found` })
     } else if (!authorized) {
@@ -496,7 +510,7 @@ export default withSession(async (req, res) => {
         return res.status(400).json({ message: `056 -- Bad request` })
       } else {
         logger.send({ message: `Error while querying the user to remove`, error, db: 'fauna' })
-        return res.status(500).json({ message: `057 -- Database error while fetching user data` })
+        return res.status(500).json({ message: `065 -- Database error while removing the user` })
       }
     }
 
@@ -550,6 +564,12 @@ export default withSession(async (req, res) => {
         logger.send({ message: `Failed to put back team member to FaunaDB after failed removal from DynamoDB`, error, db: 'fauna', severity: 'FATAL' })
       }
       return res.status(500).json({ message: `065 -- Database error while removing the user` })
+    }
+
+    try {
+      await sendTeamUserRemovedNotification(dynaUser.email.S, dynaUser.name.S, sender, team.data.teamHandler)
+    } catch (error) {
+      logger.send({ message: `Failed to deliver team user removal notification email`, email: dynaUser.email.S, error })
     }
 
     return res.status(200).json({ message: 'OK' })

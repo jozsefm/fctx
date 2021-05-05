@@ -11,7 +11,7 @@ import { sendPasswordUpdateNotification } from 'lib/sendEmail'
 
 export default async (req, res) => {
   const userType = req.cookies['userType']
-  const identity = req.cookies['identity']
+  const sessionId = req.cookies['sessionId']
   const logger = getLogger({ worker: 'INVITE' })
 
   if (req.method !== 'POST') {
@@ -24,8 +24,8 @@ export default async (req, res) => {
     return res.end()
   }
 
-  if (!identity || !userType) {
-    logger.send({ message: `Access attempt without identity`, severity: 'WARNING' })
+  if (!sessionId || !userType) {
+    logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
     return res.end()
   }
 

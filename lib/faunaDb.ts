@@ -1,5 +1,5 @@
 import { DEFAULT_GROUP_ID, TEAM_STATUS } from 'constants/generic'
-import { ACTIVE, CONFIRMED, INVITED, UNCONFIRMED } from 'constants/registrationStatus'
+import { ACTIVE, CONFIRMED, INVITED, UNCONFIRMED, BLOCKED } from 'constants/registrationStatus'
 import faunadb, { query as q } from 'faunadb'
 import { sendLog } from './logger'
 
@@ -27,7 +27,7 @@ export const faunaSignUp = async ({
   teamHandler,
   teamDisplayName,
   members,
-  identity
+  sessionId
 }) => {
   const isTeamUser = groupId !== DEFAULT_GROUP_ID
   let user, org, team, result
@@ -65,7 +65,7 @@ export const faunaSignUp = async ({
         action: 'TEAM SIGNUP',
         message: 'Failed to create organization',
         db: 'fauna',
-        identity
+        sessionId
       })
 
       throw error //the caller handles it
@@ -81,10 +81,10 @@ export const faunaSignUp = async ({
         action: 'TEAM SIGNUP',
         message: 'Failed to create team',
         db: 'fauna',
-        identity
+        sessionId
       })
 
-      await rollback(org.ref, 'organization', 'team creation', identity)
+      await rollback(org.ref, 'organization', 'team creation', sessionId)
   
       throw error //the caller handles it
     }
@@ -122,11 +122,11 @@ export const faunaSignUp = async ({
       action: 'TEAM SIGNUP',
       message: 'Failed to create user',
       db: 'fauna',
-      identity
+      sessionId
     })
 
-    await rollback(team.ref, 'team', 'user creation', identity)
-    await rollback(org.ref, 'organization', 'user creation', identity)
+    await rollback(team.ref, 'team', 'user creation', sessionId)
+    await rollback(org.ref, 'organization', 'user creation', sessionId)
 
     throw error
   }
@@ -140,7 +140,7 @@ export const faunaSignUp = async ({
   return Promise.all(result)
 }
 
-const rollback = async (ref, failure, entity, identity, throwError?) => {
+const rollback = async (ref, failure, entity, sessionId, throwError?) => {
   try {
     return await serverClient.query(
       q.Delete(ref)
@@ -152,7 +152,7 @@ const rollback = async (ref, failure, entity, identity, throwError?) => {
       message: `Failed to roll back ${entity} after failed ${failure}`,
       severity: 'FATAL',
       db: 'fauna',
-      identity,
+      sessionId,
       error
     })
 
@@ -162,15 +162,15 @@ const rollback = async (ref, failure, entity, identity, throwError?) => {
   }
 }
 
-export const faunaDeleteUserRecords = async (identity, failure, user, org, team) => {
-  await rollback(user.ref, failure, 'user', identity, true)
+export const faunaDeleteUserRecords = async (sessionId, failure, user, org, team) => {
+  await rollback(user.ref, failure, 'user', sessionId, true)
 
   if (org) {
-    await rollback(org.ref, failure, 'organization', identity, true)
+    await rollback(org.ref, failure, 'organization', sessionId, true)
   }
   
   if (team) {
-    await rollback(team.ref, failure, 'team', identity, true)
+    await rollback(team.ref, failure, 'team', sessionId, true)
   }
 }
 
@@ -307,7 +307,7 @@ export const faunaPutTeamMemberBack = async ({
         q.Collection('Users'),
         {
           data: {
-            status: CONFIRMED,
+            status: BLOCKED,
             confirmedAt,
             email: accountId,
             orgId,
@@ -317,7 +317,6 @@ export const faunaPutTeamMemberBack = async ({
                 member: true
               }
             },
-            shouldResetPassword: true
           },
         },
       )

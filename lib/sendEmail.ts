@@ -120,6 +120,22 @@ export const sendTeamInvitation = async (address, name, sender, invitationLink, 
   return ses.send(email)
 }
 
+export const sendTeamUserRemovedNotification = async (address, name, admin, teamHandler) => {
+  const templateData = { name, admin, teamHandler }
+  const email = new SendTemplatedEmailCommand({
+    Template: 'TeamUserRemoved',
+    Destination: {
+      ToAddresses: [address]
+    },
+    Source: EMAIL_FROM,
+    ConfigurationSetName: 'fullcontextdevelopment',
+    TemplateData: JSON.stringify(templateData)
+  })
+
+  return ses.send(email)
+}
+
+
 export function getEmailActionData(action) {
   const appEnvironment = process.env.VERCEL_URL
   const id = uuidv4()

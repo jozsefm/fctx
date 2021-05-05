@@ -5,7 +5,7 @@ import withSession from "../../../lib/session"
 import isAuthorized from '../../../lib/devAuthorizer'
 import { getLogger } from '../../../lib/logger'
 import { faunaGetOrgbyOrgId, faunaGetTeamByTeamId, serverClient, sessionClient } from '../../../lib/faunaDb'
-import { CONFIRMED, INVITED, UNCONFIRMED } from '../../../constants/registrationStatus'
+import { BLOCKED, CONFIRMED, INVITED, UNCONFIRMED } from '../../../constants/registrationStatus'
 import br from '../../../lib/badRequest'
 import { isValidByProEmailValidator } from '../../../lib/emailValidator'
 import { validPassword } from '../../../lib/passwordValidator'
@@ -21,9 +21,10 @@ export default withSession(async (req, res) => {
   const action = req.query?.action as string // It can be a string[] as well per official type declaration
   const userId = req.session?.get('user')?.accountId
   const userType = userId ? 'registered' : 'anonim'
-  const identity = userId || req.cookies['fcd-session-id']
+  const identity = userId
+  const sessionId = req.cookies['fcd-session-id']
   // TODO check userType and identity are valid befor setting them
-  const logger = getLogger({ worker: 'SESSION', userType, identity })
+  const logger = getLogger({ worker: 'SESSION', userType, identity, sessionId })
   let email, password, teamHandler, orgHandler, dynaUser, user: any = {}
 
   if (!allowedMethods.includes(req.method)) {
@@ -48,8 +49,8 @@ export default withSession(async (req, res) => {
     return res.end()
   }
 
-  if (!identity || !userType) {
-    logger.send({ message: `Access attempt without identity`, severity: 'WARNING' })
+  if (!sessionId || !userType) {
+    logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
     return res.end()
   }
 
@@ -181,6 +182,11 @@ export default withSession(async (req, res) => {
       if (user.data?.status === INVITED) {
         logger.send({ message: `Tried to use an invited account before accepting the invitation` })
         return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })
+      }
+
+      if (user.data?.status === BLOCKED) {
+        logger.send({ message: `Tried to log in using a blocked account` })
+        return res.status(400).json({ message: `066 -- Blocked user`, ...loginLimits })
       }
 
       if (user.data?.status !== CONFIRMED) {

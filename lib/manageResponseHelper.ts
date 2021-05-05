@@ -22,6 +22,8 @@ type ManageResponse = {
   system?: string[]
   existing?: string[]
   delivered?: number
+  exceeding?: number
+  full?: boolean
   user?: {
     name?: any
     teamName?: string
@@ -30,7 +32,7 @@ type ManageResponse = {
     orgHandler?: string
   }
 }
-  export function mapManageResponse({ status, message, teams, team, orgName, failed, system, existing, burner, delivered, user }: ManageResponse) {
+  export function mapManageResponse({ status, message, teams, team, orgName, failed, system, existing, burner, delivered, exceeding, full, user }: ManageResponse) {
   if (status !== 200) {
     const errorCode = message.split(' -- ')[0]
     const errorMessage = errorMap[errorCode]
@@ -58,13 +60,15 @@ type ManageResponse = {
       response = {
         user
       }
-    } else if (delivered || burner || failed || system || existing) {
+    } else if (typeof delivered !== 'undefined' || typeof exceeding !== 'undefined' || typeof full !== 'undefined' || burner || failed || system || existing) {
       response = {
         burner,
         failed,
         system,
         existing,
-        delivered
+        delivered,
+        exceeding,
+        full
       }
     } else { // user successfully removed - no extra response content is sent
       response = {

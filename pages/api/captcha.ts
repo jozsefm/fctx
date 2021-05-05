@@ -12,11 +12,11 @@ const actionTypes = ['SIGNUP', 'CONFIRM_RESEND', 'FORGOT_PASSWORD', 'FORGOT_TEAM
 // TODO signed in users should not be asked captcha questions, so it might be unnecessary ---- RETHINK
 export default withSession(async function (req: NextApiRequest & { session?: Session }, res: NextApiResponse) {
   const userType = 'anonim'
-  const identity = req.cookies['fcd-session-id']
-  const logger = getLogger({ worker: 'CAPTCHA', identity, userType })
+  const sessionId = req.cookies['fcd-session-id']
+  const logger = getLogger({ worker: 'CAPTCHA', sessionId, userType })
   
-  if (!identity) {
-    logger.send({ message: `Access attempt without identity`, severity: 'WARNING' })
+  if (!sessionId) {
+    logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
     return res.end()
   }
 
@@ -93,9 +93,9 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
         if (action === 'SIGNUP') {
           try {
             const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/account/signup`, {
-              body: JSON.stringify({ data, userType, identity }), method: 'POST', headers: {
+              body: JSON.stringify({ data, userType, sessionId }), method: 'POST', headers: {
                 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY,
-                'Cookie': `userType=${userType}; identity=${identity}`
+                'Cookie': `userType=${userType}; sessionId=${sessionId}`
               },
               credentials: 'include'
             })
@@ -108,9 +108,9 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
         } else if (action === 'CONFIRM_RESEND') { // TODO extract these two blocks to a single function
           try {
             const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/account/resend`, {
-              body: JSON.stringify({ data, userType, identity }), method: 'POST', headers: {
+              body: JSON.stringify({ data, userType, sessionId }), method: 'POST', headers: {
                 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY,
-                'Cookie': `userType=${userType}; identity=${identity}`
+                'Cookie': `userType=${userType}; sessionId=${sessionId}`
               },
               credentials: 'include'
             })
@@ -124,9 +124,9 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
         } else if (action === 'FORGOT_PASSWORD') { // TODO extract these three blocks to a single function
           try {
             const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/account/reset`, {
-              body: JSON.stringify({ data, userType, identity }), method: 'POST', headers: {
+              body: JSON.stringify({ data, userType, sessionId }), method: 'POST', headers: {
                 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY,
-                'Cookie': `userType=${userType}; identity=${identity}`
+                'Cookie': `userType=${userType}; sessionId=${sessionId}`
               },
               credentials: 'include'
             })
@@ -140,9 +140,9 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
         } else if (action === 'FORGOT_TEAM') { // TODO extract these three blocks to a single function
           try {
             const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/account/team`, {
-              body: JSON.stringify({ data, userType, identity }), method: 'POST', headers: {
+              body: JSON.stringify({ data, userType, sessionId }), method: 'POST', headers: {
                 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY,
-                'Cookie': `userType=${userType}; identity=${identity}`
+                'Cookie': `userType=${userType}; sessionId=${sessionId}`
               },
               credentials: 'include'
             })
@@ -156,9 +156,9 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
         } else if (action === 'NEW_PASSWORD') {
           try {
             const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/reset`, {
-              body: JSON.stringify({ data, userType, identity }), method: 'POST', headers: {
+              body: JSON.stringify({ data, userType, sessionId }), method: 'POST', headers: {
                 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY,
-                'Cookie': `userType=${userType}; identity=${identity}`
+                'Cookie': `userType=${userType}; sessionId=${sessionId}`
               },
               credentials: 'include'
             })
@@ -172,9 +172,9 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
         } else if (action === 'ACCEPT_INVITE') {
           try {
             const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/invite`, {
-              body: JSON.stringify({ data, userType, identity }), method: 'POST', headers: {
+              body: JSON.stringify({ data, userType, sessionId }), method: 'POST', headers: {
                 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY,
-                'Cookie': `userType=${userType}; identity=${identity}`
+                'Cookie': `userType=${userType}; sessionId=${sessionId}`
               },
               credentials: 'include'
             })

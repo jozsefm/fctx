@@ -54,7 +54,9 @@ export const inviteTeamMembers = async (teamId: string, members: { name?: string
       system: response.system,
       existing: response.existing,
       burner: response.burner,
-      delivered: response.delivered
+      delivered: response.delivered,
+      exceeding: response.exceeding,
+      full: response.full,
     }
     return mapManageResponse(serverAnswer)
   } catch (error) {
@@ -118,7 +120,7 @@ export const getTeamData = async (team: any, force?: boolean) => {
         team: response.team
       }
       teamCache = mapManageResponse(serverAnswer)
-      invalidateTeamCache = false
+      invalidateTeamCache = Boolean(teamCache.status) // status is only returned when an error occured on the backend.
     } catch (error) {
       console.error(error)
       invalidateTeamCache = true
