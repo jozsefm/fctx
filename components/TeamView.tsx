@@ -46,6 +46,8 @@ import { TiArrowDownOutline, TiArrowUpOutline } from 'react-icons/ti'
 import { OrganizationContext } from 'contexts/OrganizationProvider'
 import { BsInfoCircle } from 'react-icons/bs'
 import FocusLock from 'react-focus-lock'
+import { usePagination } from 'hooks/usePagination'
+import PaginationControls from 'elements/PaginationControls'
 
 
 const ActionButton = styled(Button)`
@@ -94,11 +96,12 @@ export function TeamView({ onNavigation }) {
   const [ errorMessage, setErrorMessage ] = useState('')
   const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
   const [ loadingState, setLoadingState ] = useState('initial')
-  const [ teamDetails, setTeamDetails ]: [any, any] = useState(Object.keys(team.members).map(id => ({ email: id })))
+  const [ teamMembers, setTeamMembers ]: [any, any] = useState(Object.keys(team.members).map(id => ({ email: id })))
   const { isOpen, onOpen, onClose } = useDisclosure()
   const toast = useToast()
   const [ isNameTooltipOpen, setIsNameTooltipOpen ]: [any, any] = useState(false)
   const [ nameTimeoutId, setNameTimeoutId ]: [any, any] = useState(0)
+  const [ currentPage, maxPage, onPrevPage, onNextPage ] = usePagination(teamMembers)
 
   useEffect(() => {
     // because storeContext depends on the previous context state through the useCallback dependency in the Provider
@@ -128,9 +131,9 @@ export function TeamView({ onNavigation }) {
     const force = team.forceReload
     if (Object.values(team.members).length) {
       !force && setLoadingState('loading')
-      const { teamDetails, message } = await getTeamData(team, force)
-      if (teamDetails) {
-        setTeamDetails(teamDetails)
+      const { teamMembers, message } = await getTeamData(team, force)
+      if (teamMembers) {
+        setTeamMembers(teamMembers)
       }
       !force && setLoadingState('loaded')
       if (message) {
@@ -143,7 +146,7 @@ export function TeamView({ onNavigation }) {
         })
       }
     } else if (force) {
-      setTeamDetails([]) // to update the UI to empty list state
+      setTeamMembers([]) // to update the UI to empty list state
     }
   }, [team])
 
@@ -241,13 +244,23 @@ export function TeamView({ onNavigation }) {
               </Thead>
               <Tbody>
                 {Boolean(team.members)
-                  ? teamDetails.map((member) => (
-                    <MemberDetails member={member} tooltipStart={tooltipStart} loadingState={loadingState} team={team} toast={toast} storeCtx={storeContext}/>
-                  ))
+                  ? teamMembers.slice(currentPage * 5, (currentPage * 5) + 5).map((member) => (
+                      <MemberDetails key={member.email} member={member} tooltipStart={tooltipStart} loadingState={loadingState} team={team} toast={toast} storeCtx={storeContext} />
+                    ))
                   : null
                 }
               </Tbody>
             </Table>
+            {
+              teamMembers.length > 5
+              ? <PaginationControls
+                  currentPage={currentPage}
+                  maxPage={maxPage}
+                  onPrevPage={onPrevPage}
+                  onNextPage={onNextPage}
+                />
+              : null
+            }
             {!Boolean(membersCount) && ( 
               <Flex justifyContent='center' w='100%' mt='50px' flexDir='column'>
                 <Text textAlign='center'>This team doesn't have any members yet, start inviting them now.</Text>   
@@ -527,13 +540,13 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
   ), [tooltipStart, isRemoveTooltipOpen, openRemoveTooltip, closeRemoveTooltip])
 
   return (
-    <Tr key={member.email} >
+    <Tr>
       <Td textAlign="center">{loadingState === 'loading' ? (
           <Skeleton height="15px" />
         ): (
           member.name ? member.name : <Text color='gray'>N/A</Text>
         )}
-        {working // this must be inside a TD otherwise it would add a new table column and distort the layout
+        {working // this must be inside a TD otherwise it would add a new table column and distort the layout, DOESNT WORK IN CHROME
           ? <Flex  pos='absolute' top='0' bottom='0' left='0' right='0' background='gray.200' opacity='0.6' zIndex='1' justifyContent='center' alignItems='center'>
               <Spinner
                 color="black"

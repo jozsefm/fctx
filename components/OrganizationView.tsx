@@ -202,9 +202,9 @@ export function OrganizationView(props) {
                     {teams.map((team, tIndex) => {
                       const currentMembers = Object.keys(team.members).length
                       return (
-                        <Tr>
+                        <Tr key={tIndex}>
                           <Td textAlign="center">{team.teamDisplayName} (@<Text as='span' fontSize='0.85rem' fontStyle='italic' fontWeight='bold' color='#353535'>{team.teamHandler}</Text>)</Td>
-                          <Td textAlign="center" isNumberic>{currentMembers} / {team.maxMembers}</Td>
+                          <Td textAlign="center">{currentMembers} / {team.maxMembers}</Td>
                           <Td textAlign="center">{team.admins}</Td>
                           <TdCap textAlign="center">{team.status}</TdCap>
                           <Td textAlign="center">

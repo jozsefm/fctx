@@ -54,7 +54,7 @@ type ManageResponse = {
       }
     } else if (team) {
       response = {
-        teamDetails: team
+        teamMembers: team
       }
     } else if (user) {
       response = {

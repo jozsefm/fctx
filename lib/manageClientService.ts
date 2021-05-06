@@ -102,23 +102,47 @@ let invalidateTeamCache = false
 export const getTeamData = async (team: any, force?: boolean) => {
   if (!teamCache || invalidateTeamCache || force) {
     try {
-      const result = await fetch(`/api/manage/team`, {
-        method: 'POST',
-        headers: {
-          'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-        },
-        body: JSON.stringify({
-          memberIds: Object.keys(team.members),
-          teamId: team.teamId
-        })
-      })
+      // const result = await fetch(`/api/manage/team`, {
+      //   method: 'POST',
+      //   headers: {
+      //     'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
+      //   },
+      //   body: JSON.stringify({
+      //     memberIds: Object.keys(team.members),
+      //     teamId: team.teamId
+      //   })
+      // })
       
-      const response = await result.json()
+      // const response = await result.json()
+
+      // const serverAnswer = {
+      //   status: result.status,
+      //   message: response.message,
+      //   team: response.team
+      // }
+
       const serverAnswer = {
-        status: result.status,
-        message: response.message,
-        team: response.team
+        status: 200,
+        message: "OK",
+        team: [
+          { email: "miskolczy.jozsef@pm.me", name: "Holy", accountId: "7372f777-0970-4b83-9c6d-a8d2cd55dcb9@fc.tx", status: "invited", admin: false, time: 1620313709713 },
+          { email: "szemetem@gmail.com", name: "Hali", accountId: "7119f711-c5b1-41de-8ce0-c131a6b0f41d@fc.tx", status: "invited", admin: false, time: 1620327170038 },
+          { email: "kovacs.bela@gmail.com", name: "", accountId: "7119f712-c5b1-41de-8ce0-c131a6b0f41d@fc.tx", status: "invited", admin: false, time: 1620327170038 },
+          { email: "beastmaster64@gmail.com", name: "Beast Master", accountId: "7119f712-c5b1-41de-8ce0-c131a6b0f41d@fc.tx", status: "invited", admin: false, time: 1620327170038 },
+          { email: "power.ranger2T@gmail.com", name: "", accountId: "7119f712-c5b1-41de-8ce0-c131a6b0f41d@fc.tx", status: "invited", admin: false, time: 1620327170038 },
+          { email: "john.kell@yahoo.de", name: "", accountId: "7119f712-c5b1-41de-8ce0-c131a6b0f41d@fc.tx", status: "invited", admin: false, time: 1620327170038 },
+          { email: "abel.kiss@gmail.com", name: "", accountId: "7119f712-c5b1-41de-8ce0-c131a6b0f41d@fc.tx", status: "invited", admin: false, time: 1620327170038 },
+          { email: "hello.kitty@cat.com", name: "", accountId: "7119f712-c5b1-41de-8ce0-c131a6b0f41d@fc.tx", status: "invited", admin: false, time: 1620327170038 },
+          { email: "valdy@puty.in", name: "Vladimir", accountId: "7119f712-c5b1-41de-8ce0-c131a6b0f41d@fc.tx", status: "invited", admin: false, time: 1620327170038 },
+          { email: "lowrider1968@gmail.com", name: "", accountId: "7119f712-c5b1-41de-8ce0-c131a6b0f41d@fc.tx", status: "invited", admin: false, time: 1620327170038 },
+          { email: "streetsamura@gmail.com", name: "", accountId: "7119f712-c5b1-41de-8ce0-c131a6b0f41d@fc.tx", status: "invited", admin: false, time: 1620327170038 },
+          { email: "trash@gmail.com", name: "", accountId: "7119f712-c5b1-41de-8ce0-c131a6b0f41d@fc.tx", status: "invited", admin: false, time: 1620327170038 },
+          { email: "spamtrap2@gmail.com", name: "", accountId: "7119f712-c5b1-41de-8ce0-c131a6b0f41d@fc.tx", status: "invited", admin: false, time: 1620327170038 },
+          { email: "n0k1ll@gmail.com", name: "Pacifist", accountId: "7119f712-c5b1-41de-8ce0-c131a6b0f41d@fc.tx", status: "invited", admin: false, time: 1620327170038 },
+          { email: "temeto.debrecen.kft@citromail.hu", name: "Halottas", accountId: "7119f712-c5b1-41de-8ce0-c131a6b0f41d@fc.tx", status: "invited", admin: false, time: 1620327170038 }
+        ]
       }
+
       teamCache = mapManageResponse(serverAnswer)
       invalidateTeamCache = Boolean(teamCache.status) // status is only returned when an error occured on the backend.
     } catch (error) {
