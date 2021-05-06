@@ -133,7 +133,6 @@ export const dbRollbackTeamMember = async (email, groupId, logger, action = 'rol
     logger.send({ message: `Failure in ${action} the team member in DynamoDB`, email, error, db: 'dynamo', severity: 'FATAL' })
     return { error: true }
   }
-  logger.send({ message: `Success in ${action} the team member in DynamoDB`, email, db: 'dynamo' })
   return { } // otherwise the destructoring dies at the call site
 }
 

@@ -14,6 +14,8 @@ export default async (req, res) => {
   const sessionId = req.cookies['sessionId']
   const logger = getLogger({ worker: 'INVITE' })
 
+  logger.config({action: 'acceptinvite'})
+
   if (req.method !== 'POST') {
     logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
     return res.end()
@@ -160,7 +162,7 @@ export default async (req, res) => {
   }
 
   await resetLimit(inviteToken, 'invite', logger)
-  logger.send({message: `Success setting up the account for the invited user inviteToken: ${inviteToken}`, email: user.data.email})
+  logger.send({message: `Success`, email: user.data.email, inviteToken})
   return res.status(200).end()
   
 }

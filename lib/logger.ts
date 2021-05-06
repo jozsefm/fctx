@@ -1,6 +1,6 @@
-export async function sendLog({
+export function sendLog({
   worker, message, type = 'event', error, userType, identity, sessionId, action, orgId, accountId,
-  severity, accountType, email, teamHandler, orgHandler, groupId, db
+  severity, accountType, email, teamHandler, orgHandler, groupId, db, inviteToken, refId
 }: any) {
   console.log(`log: ${message} - in: ${worker} API${action ? ', action: ' + action : ''}${error ? '. Error: ' + (Boolean(error.stack) ? error.stack : error) : ''}`)
   
@@ -34,6 +34,10 @@ export async function sendLog({
     log.accountId = accountId
   }
 
+  if (refId) {
+    log.refId = refId
+  }
+
   if (userType) {
     log.userType = userType
   }
@@ -48,6 +52,10 @@ export async function sendLog({
 
   if (sessionId) {
     log.sessionId = sessionId
+  }
+
+  if (inviteToken) {
+    log.inviteToken = inviteToken
   }
 
   if (db) {

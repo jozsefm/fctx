@@ -14,8 +14,11 @@ import { dbDeleteUser, dbGetUser, dbQueryUserByAccountId, dbQueryUsersByAccountI
 import { checkEmailParam, EMAIL_ERRORS } from 'lib/emailUtilsServerOnly'
 import { getEmailActionData, sendTeamInvitation, sendTeamUserRemovedNotification } from 'lib/sendEmail'
 import { isValidByProEmailValidator } from 'lib/emailValidator'
+import { authorizeTeamAdmin, checkSessionUser } from 'lib/api/manage/general'
+import { handleResendInvitationRequest } from 'lib/api/manage/resendInviteHandler'
+import { handleChangeAdminRightsRequest } from 'lib/api/manage/adminRightsHandler'
 
-const actionTypes = ['organization', 'invite', 'user', 'team', 'removeuser']
+const actionTypes = ['organization', 'invite', 'user', 'team', 'removeuser', 'resendinvite', 'teamadmin']
 const allowedMethods = ['GET', 'POST']
 
 export default withSession(async (req, res) => {
@@ -56,10 +59,10 @@ export default withSession(async (req, res) => {
   }
 
   if (action === 'organization') {
-    const { error, accountId, orgData } = checkSessionUser(req.session?.get('user'), logger)
+    const { sessionError, accountId, orgData } = checkSessionUser(req.session?.get('user'), logger)
     
-    if (error) {
-      return res.status(400).json({ message: error })
+    if (sessionError) {
+      return res.status(400).json({ message: sessionError })
     }
     
     const { orgId } = orgData
@@ -126,10 +129,10 @@ export default withSession(async (req, res) => {
   // invite members to a team
   if (action === 'invite') {
     //TODO reatelimit this call by session user. 
-    const { error, accountId, orgData, sender } = checkSessionUser(req.session?.get('user'), logger)
+    const { sessionError, accountId, orgData, sender } = checkSessionUser(req.session?.get('user'), logger)
     
-    if (error) {
-      return res.status(400).json({ message: error })
+    if (sessionError) {
+      return res.status(400).json({ message: sessionError })
     }
 
     let data: any
@@ -159,15 +162,8 @@ export default withSession(async (req, res) => {
       return res.status(400).json({ message: `047 -- Invalid request` })
     }
     
-    const { authorized, error: authError, notFound } = await authorizeTeamAdmin(accountId, teamId, logger)
-
-    if (authError) {
-      return res.status(500).json({ message: `051 -- Database error while getting the team data` })
-    } else if (notFound) {
-      return res.status(400).json({ message: `047 -- Not found` })
-    } else if (!authorized) {
-      return res.status(400).json({ message: `064 -- Not authorized` })
-    }
+    let auth = await authorizeTeamAdmin(accountId, teamId, logger)
+    if (!auth.OK) return res.status(auth.status).json({ message: auth.message })
 
     let emails
     // TODO check double inclusions again, like on the client side
@@ -346,10 +342,10 @@ export default withSession(async (req, res) => {
   }
 
   if (action === 'team') {
-    const { error } = checkSessionUser(req.session?.get('user'), logger, 'list team members')
+    const { sessionError } = checkSessionUser(req.session?.get('user'), logger, 'list team members')
     
-    if (error) {
-      return res.status(400).json({ message: error })
+    if (sessionError) {
+      return res.status(400).json({ message: sessionError })
     }
 
     let data: any
@@ -458,10 +454,10 @@ export default withSession(async (req, res) => {
   }
 
   if (action === 'removeuser') {
-    const { error, accountId, sender } = checkSessionUser(req.session?.get('user'), logger)
+    const { sessionError, accountId, sender } = checkSessionUser(req.session?.get('user'), logger)
     
-    if (error) {
-      return res.status(400).json({ message: error })
+    if (sessionError) {
+      return res.status(400).json({ message: sessionError })
     }
 
     let data: any
@@ -491,15 +487,8 @@ export default withSession(async (req, res) => {
       return res.status(400).json({ message: `046 -- Invalid request` })
     }
         
-    const { authorized, error: authError, notFound } = await authorizeTeamAdmin(accountId, teamId, logger)
-
-    if (authError) {
-      return res.status(500).json({ message: `065 -- Database error while removing the user` })
-    } else if (notFound) {
-      return res.status(400).json({ message: `047 -- Not found` })
-    } else if (!authorized) {
-      return res.status(400).json({ message: `064 -- Not authorized` })
-    }
+    let auth = await authorizeTeamAdmin(accountId, teamId, logger)
+    if (!auth.OK) return res.status(auth.status).json({ message: auth.message })
 
     let userToRemove
     try {
@@ -572,44 +561,24 @@ export default withSession(async (req, res) => {
       logger.send({ message: `Failed to deliver team user removal notification email`, email: dynaUser.email.S, error })
     }
 
+    logger.send({ message: `Sucess`, email: dynaUser.email.S, teamHandler: team.data.teamHandler, accountId })
     return res.status(200).json({ message: 'OK' })
+  }
+
+  if (action === 'resendinvite') {
+    const { status, message } = await handleResendInvitationRequest(req, logger)
+    return res.status(status).json({ message })
+  }
+
+  if (action === 'teamadmin') {
+    const { status, message } = await handleChangeAdminRightsRequest(req, logger)
+    return res.status(status).json({ message })
   }
 
   return res.end() // just to make sure it won't hang in some weird an mystical case
 })
 
 // -------------------------- HELPER METHODS -----------------------------
-
-const checkSessionUser = (sessionUser, logger, action: string = 'list team members') => {
-  if (!sessionUser) {
-    logger.send({ message: `Attempt to ${action} without a logged in user`, severity: 'WARNING' })
-    return { error: `032 -- Invalid session data` }
-  }
-
-  const { secret, accountId, orgData, teamData, userEmail } = sessionUser
-
-  if (!secret) {
-    logger.send({ message: `Attempt to ${action} with a logged in user without a secret`, severity: 'WARNING' })
-    return { error: `032 -- Invalid session data` }
-  }
-
-  if (!accountId) {
-    logger.send({ message: `Attempt to ${action} without an accountId`, severity: 'WARNING' })
-    return { error: `032 -- Invalid session data` }
-  }
-
-  if (!orgData) {
-    logger.send({ message: `Attempt to ${action} without organization data`, severity: 'WARNING' })
-    return { error: `032 -- Invalid session data` }
-  }
-
-  if (userEmail && (typeof userEmail !== 'string' || !userEmail.length || userEmail.length > 100) || !isValidByProEmailValidator(userEmail)) {
-    logger.send({ message: 'Bad request - invalid sender email', severity: 'FATAL' })
-    return { error: `032 -- Invalid session data` }
-  }
-
-  return { accountId, orgData, teamData, sender: userEmail }
-}
 
 async function* inviteMembers(members, sender, teamData, orgData, logger) {
   const { orgDisplayName, orgHandler, orgId } = orgData
@@ -624,7 +593,8 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
     // to avoid excessive nested if-else statements and dislocated catch clauses needed by handling the 3 different try statements
     // it's much more readable in this linear fashion even if the labeled statement and break is a bit hacky
     // the problem here is that if we yield earlier then the last statement but keep a general yield at the end
-    // the yield in the error handling would simply resume exectuing from there in the next turn
+    // the yield in the error handling would simply resume exectuing from there in the next turn so we wouldn't get the actual results
+    // for the next member.
     OPERATIONS: {
       try {
         const registered = await dbGetUser(email, groupId)
@@ -653,7 +623,6 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
         team = fTeam
       } catch (error) {
         logger.send({ message: `Failed to create an invited user`, email, error, db: 'fauna' })
-        console.log(error)
         await dbRollbackTeamMember(email, groupId, logger)
         reason = 'DB'
         break OPERATIONS
@@ -669,31 +638,9 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
         break OPERATIONS
       }
 
-      logger.send({ message: `Invitation successful`, email })
+      logger.send({ message: `Success`, email, teamHandler, orgHandler, accountId })
     }
 
     yield { email, error: reason }
-  }
-}
-
-// We need to check the priviliges of the user, not because we can't trust the data stored in the session cookie
-// but because their rights might have changed since the setting of the cookie, which we can't update with something
-// like a server push, nor even if we could should we trust it happens 100% succesfully all the time.
-const authorizeTeamAdmin = async (accountId, teamId, logger) => {
-  try {
-    const user: any = await faunaGetUserByAccountId(accountId)
-    if (!user.data.teams) {
-      logger.send({ message: `Corrupted user data found while checking the team admin authorization: no teams`, db: 'fauna', severity: 'FATAL' })
-      return { error: true }
-    }
-    return { authorized: user.data.teams[teamId].admin }
-  } catch (error) {
-    if (error && error.name === 'NotFound') {
-      logger.send({ message: `Didn't find the user in the DB that initiated the request`, db: 'fauna', severity: 'ERROR' })
-      return { notFound: true }
-    } else {
-      logger.send({ message: `Error while querying team admin user data for authorization checking.`, error, db: 'fauna' })
-      return { error: true }
-    }
   }
 }

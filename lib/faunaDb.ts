@@ -260,8 +260,7 @@ export const faunaRollbackTeamMember = async (user, team, logger, action = 'roll
     logger.send({ message: `Failure in ${action} the member user in FaunaDB`, accountId, error, db: 'fauna', severity: 'FATAL' })
     return { error: true }
   }
-  logger.send({ message: `Success in ${action} the member user in FaunaDB`, accountId, db: 'fauna' })
-  
+
   try {
     await serverClient.query(
       q.Update(
@@ -279,7 +278,6 @@ export const faunaRollbackTeamMember = async (user, team, logger, action = 'roll
     logger.send({ message: `Failure in ${action} membership from the team: ${team.data.teamHandler} `, accountId, error, db: 'fauna', severity: 'FATAL' })
     return { error: true }
   }
-  logger.send({ message: `Success in ${action} membership from the team: ${team.data.teamHandler} in FaunaDB`, accountId, db: 'fauna' })
   return { } // otherwise the destructoring dies at the call site
 }
 
@@ -331,6 +329,54 @@ export const faunaPutTeamMemberBack = async ({
             }
           }
         }
+      )
+    )
+  ])
+}
+
+export const faunaUpdateInvitedUser = async ({
+  user,
+  inviteToken,
+  appEnvironment,
+}) => {
+
+  return Promise.all([
+    serverClient.query(
+      q.Update(
+        user.ref,
+        {
+          data: {
+            status: INVITED,
+            inviteToken,
+            inviteExpiryStart: Date.now(),
+            appEnvironment
+          },
+        },
+      )
+    )
+  ])
+}
+
+
+export const faunaChangeTeamAdminStatus = async ({
+  user,
+  teamId,
+  isAdmin
+}) => {
+
+  return Promise.all([
+    serverClient.query(
+      q.Update(
+        user.ref,
+        {
+          data: {
+            teams: {
+              [teamId]: {
+                admin: isAdmin
+              }
+            },
+          },
+        },
       )
     )
   ])

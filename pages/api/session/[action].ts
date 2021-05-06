@@ -61,12 +61,12 @@ export default withSession(async (req, res) => {
       data = JSON.parse(req.body)
     } catch (error) {
       logger.send({ message: 'Bad request - malformed session data', error, severity: 'WARNING' })
-      return res.status(400).json({message: br('018', 'Malformed session data')})
+      return res.status(400).json({ message: br('018', 'Malformed session data') })
     }
 
     if (!data) {
-      logger.send({message: `Bad request - missing the data parameter`, severity: 'WARNING' })
-      return res.status(400).json({message: br('003', 'Missing parameters')})
+      logger.send({ message: `Bad request - missing the data parameter`, severity: 'WARNING' })
+      return res.status(400).json({ message: br('003', 'Missing parameters') })
     }
 
     email = data.email
@@ -240,7 +240,7 @@ export default withSession(async (req, res) => {
           teamId?: string[];
           teamDisplayName?: string;
           teamHandler?: string;
-        }  
+        }
       } = {
         secret: loginRes.secret,
         ref: loginRes.instance,
@@ -291,14 +291,17 @@ export default withSession(async (req, res) => {
         }
       }
 
+      // @ts-ignore
+      const isTeamAdmin = isInOrg && user.data.isOrgAdmin || Object.values(user.data.teams)[0].admin
       req.session.set("user", sessionUser)
       await req.session.save()
       await resetLimit(email, 'login', logger)
-      logger.send({ message: `Logged in user` })
+      logger.send({ message: `Success`, email })
       return res.status(200).json({
         message: 'LOGGEDIN',
         name: dynaUser.Item.name.S,
         isOrgAdmin: user.data.isOrgAdmin,
+        isTeamAdmin,
         type: sessionUser.type
       })
     }
@@ -334,7 +337,7 @@ export default withSession(async (req, res) => {
       await sessionClient(user.secret).query(q.Logout(false))
       req.session.destroy()
       await resetLimit(email, 'logout', logger)
-      logger.send({ message: `Logged out user`, accountId: id })
+      logger.send({ message: `Success`, refId: id })
       return res.status(200).send('LOGGEDOUT')
     } catch (error) {
       logger.send({ message: `FaunaDB error while trying to log out a user`, accountId: id, error })

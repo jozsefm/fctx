@@ -160,3 +160,62 @@ export const removeUser = async (memberId, teamId) => {
     }
   } 
 }
+
+export const resendInvitation = async (memberId, team) => {
+  try {
+    const result = await fetch(`/api/manage/resendinvite`, {
+      method: 'POST',
+      headers: {
+        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
+      },
+      body: JSON.stringify({
+        memberId,
+        teamId: team.teamId,
+        teamName: team.teamDisplayName
+      })
+    })
+    
+    const response = await result.json()
+    const serverAnswer = {
+      status: result.status,
+      message: response.message
+    }
+    return mapManageResponse(serverAnswer)
+  } catch (error) {
+    console.error(error)
+    return {
+      status: statusMap.ERROR,
+      message: SERVER_ERROR
+    }
+  } 
+}
+
+
+export const changeAdminRights = async (memberId, team, promote) => {
+  try {
+    const result = await fetch(`/api/manage/teamadmin`, {
+      method: 'POST',
+      headers: {
+        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
+      },
+      body: JSON.stringify({
+        promote,
+        memberId,
+        teamId: team.teamId,
+      })
+    })
+    
+    const response = await result.json()
+    const serverAnswer = {
+      status: result.status,
+      message: response.message
+    }
+    return mapManageResponse(serverAnswer)
+  } catch (error) {
+    console.error(error)
+    return {
+      status: statusMap.ERROR,
+      message: SERVER_ERROR
+    }
+  } 
+}

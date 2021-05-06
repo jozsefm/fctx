@@ -72,5 +72,7 @@ export const errorMap = {
   '063': SERVER_ERROR, // Database error while fetching team data
   '064': `Your admin rights to this team has been revoked so you can't do this anymore.`, // Unauthorized attempt to invite team members
   '065': `We faced technical difficulties, please try again later or contact support.`, // Failed to remove a user from a team
-  '066': `The admin of your team has removed your rights to access our services.`, // Failed to remove a user from a team
+  '066': `The admin of your team has removed your rights to access our services.`,
+  '067': SERVER_ERROR, // Database error while resending the invite
+  '068': SERVER_ERROR, // Database error while updating admin rights of a user
 }
