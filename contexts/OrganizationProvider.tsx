@@ -5,7 +5,7 @@ const init = {
   reload: false,
   loading: false,
   updateTeam: false,
-  currentTeam: {},
+  currentTeam: { members: [] },
   closeModal: () => {}
 }
 

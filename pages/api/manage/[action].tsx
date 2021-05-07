@@ -14,11 +14,12 @@ import { dbDeleteUser, dbGetUser, dbQueryUserByAccountId, dbQueryUsersByAccountI
 import { checkEmailParam, EMAIL_ERRORS } from 'lib/emailUtilsServerOnly'
 import { getEmailActionData, sendTeamInvitation, sendTeamUserRemovedNotification } from 'lib/sendEmail'
 import { isValidByProEmailValidator } from 'lib/emailValidator'
-import { authorizeTeamAdmin, checkSessionUser } from 'lib/api/manage/general'
+import { authorizeOrgAdmin, authorizeTeamAdmin, checkSessionUser, getDetailedTeamData } from 'lib/api/manage/general'
 import { handleResendInvitationRequest } from 'lib/api/manage/resendInviteHandler'
 import { handleChangeAdminRightsRequest } from 'lib/api/manage/adminRightsHandler'
+import { handleGetOwnTeamRequest } from 'lib/api/manage/getOwnTeamHandler'
 
-const actionTypes = ['organization', 'invite', 'user', 'team', 'removeuser', 'resendinvite', 'teamadmin']
+const actionTypes = ['organization', 'invite', 'user', 'team', 'ownteam', 'removeuser', 'resendinvite', 'teamadmin']
 const allowedMethods = ['GET', 'POST']
 
 export default withSession(async (req, res) => {
@@ -67,6 +68,9 @@ export default withSession(async (req, res) => {
     
     const { orgId } = orgData
     // TODO maybe check if orgData is valid
+
+    const auth = await authorizeOrgAdmin(accountId, orgId, logger)
+    if (!auth.OK) return res.status(auth.status).json({ message: auth.message })
 
     try {
       org = await faunaGetOrgbyOrgId(orgId)
@@ -342,7 +346,7 @@ export default withSession(async (req, res) => {
   }
 
   if (action === 'team') {
-    const { sessionError } = checkSessionUser(req.session?.get('user'), logger, 'list team members')
+    const { sessionError } = checkSessionUser(req.session?.get('user'), logger)
     
     if (sessionError) {
       return res.status(400).json({ message: sessionError })
@@ -387,64 +391,9 @@ export default withSession(async (req, res) => {
       return res.status(400).json({ message: `046 -- Invalid request` })
     }
 
-    let users
-    try {
-      users = await faunaGetUsersbyAccountIds(memberIds)
-      if (!users?.data?.length) {
-        logger.send({ message: `Didn't find any of the included members`, db: 'fauna', severity: 'FATAL' })
-        return res.status(400).json({ message: `062 -- Bad request` })
-      }
-    } catch (error) {
-      if (error && error.name === 'NotFound') {
-        logger.send({ message: `Didn't find some of the included members`, db: 'fauna', severity: 'ERROR' })
-        return res.status(400).json({ message: `062 -- Bad request` })
-      } else {
-        logger.send({ message: `Error while querying team member data`, error, db: 'fauna' })
-        return res.status(500).json({ message: `063 -- Database error while fetching team data` })
-      }
-    }
-
-    let dynaUsers
-    try {
-      dynaUsers = await dbQueryUsersByAccountIds(users.data.map(user => user.data.email))
-      if (!dynaUsers?.length) {
-        logger.send({ message: `All of the team members exists in FanuaDB but doesn't in Dynamo`, severity: 'FATAL' })
-        return res.status(500).json({ message: `063 -- Database error while fetching team data` })
-      }
-    } catch (error) {
-      logger.send({ message: `Error while querying team member data`, error, db: 'dynamo' })
-      return res.status(500).json({ message: `063 -- Database error while fetching team data` })
-    }
-
-    let team
-    try {
-      const memberStatusById = memberIds.reduce((acc, memberId) => {
-        return {
-          ...acc,
-          [memberId]: {}
-        }
-      }, {})
-
-      users.data.forEach(user => {
-        memberStatusById[user.data.email].status = user.data.status
-        memberStatusById[user.data.email].admin = Boolean(user.data.teams[teamId].admin)
-        memberStatusById[user.data.email].time = user.data.status === 'invited' ? user.data.inviteExpiryStart : user.data.confirmedAt
-      })
-
-      team = dynaUsers.map(dynaUser => {
-        const member = dynaUser.Items[0]
-        return {
-          email: member.email.S,
-          name: member.name.S,
-          accountId: member.accountId.S,
-          status: memberStatusById[member.accountId.S].status,
-          admin: memberStatusById[member.accountId.S].admin,
-          time: memberStatusById[member.accountId.S].time
-        }
-      })
-    } catch (error) {
-      logger.send({ message: `Error while processing team member data`, error, severity: 'FATAL' })
-      return res.status(500).json({ message: `063 -- Data integrity error in stored team data` })
+    const { status, message, team } = await getDetailedTeamData(memberIds, teamId, logger)
+    if (status) {
+      return res.status(status).json({ message })
     }
 
     return res.status(200).json({
@@ -573,6 +522,11 @@ export default withSession(async (req, res) => {
   if (action === 'teamadmin') {
     const { status, message } = await handleChangeAdminRightsRequest(req, logger)
     return res.status(status).json({ message })
+  }
+
+  if (action === 'ownteam') {
+    const { status, message, ownTeam } = await handleGetOwnTeamRequest(req, logger)
+    return res.status(status).json({ message, ownTeam })
   }
 
   return res.end() // just to make sure it won't hang in some weird an mystical case

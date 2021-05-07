@@ -292,7 +292,7 @@ export default withSession(async (req, res) => {
       }
 
       // @ts-ignore
-      const isTeamAdmin = isInOrg && user.data.isOrgAdmin || Object.values(user.data.teams)[0].admin
+      const isTeamAdmin = isInOrg && (user.data.isOrgAdmin || Object.values(user.data.teams)[0].admin)
       req.session.set("user", sessionUser)
       await req.session.save()
       await resetLimit(email, 'login', logger)

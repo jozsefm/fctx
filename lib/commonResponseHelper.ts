@@ -75,4 +75,6 @@ export const errorMap = {
   '066': `The admin of your team has removed your rights to access our services.`,
   '067': SERVER_ERROR, // Database error while resending the invite
   '068': SERVER_ERROR, // Database error while updating admin rights of a user
+  '069': SERVER_ERROR, // Database error while updating admin rights of a user
+  '070': SERVER_ERROR, // Database error while updating admin rights of a user
 }

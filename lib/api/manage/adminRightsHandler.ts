@@ -2,7 +2,7 @@ import { dbQueryUserByAccountId } from "lib/dynamoDb"
 import { faunaGetUserByAccountId, faunaCreateInvitedUser, faunaUpdateInvitedUser, faunaChangeTeamAdminStatus } from "lib/faunaDb"
 import { normalize } from "lib/normalizeString"
 import { getEmailActionData, sendTeamInvitation } from "lib/sendEmail"
-import { authorizeTeamAdmin, checkSessionUser, validateMemberId, validatePromoteParam, validateRequestData, validateTeamDisplayName, validateTeamId } from "./general"
+import { authorizeOrgAdmin, authorizeTeamAdmin, checkSessionUser, validateMemberId, validatePromoteParam, validateRequestData, validateTeamDisplayName, validateTeamId } from "./general"
 
 export const handleChangeAdminRightsRequest = async (req, logger) => {
   let vr //validation result
@@ -29,8 +29,18 @@ export const handleChangeAdminRightsRequest = async (req, logger) => {
   vr = validatePromoteParam(promote, logger)
   if (!vr.OK) return { status: vr.status, message: vr.message }
   
+  vr = await authorizeOrgAdmin(accountId, orgData.orgId, logger)
+  if (!vr.OK) return { status: vr.status, message: vr.message }
+
   vr = await authorizeTeamAdmin(accountId, teamId, logger)
   if (!vr.OK) return { status: vr.status, message: vr.message }
+
+  logger.config({
+    action: (promote ? 'give ' : 'remove ') + 'team admin rights',
+    teamId,
+    on: memberId,
+    by: accountId
+  })
 
   let user
   try {
@@ -48,10 +58,10 @@ export const handleChangeAdminRightsRequest = async (req, logger) => {
   try {
     await faunaChangeTeamAdminStatus({ user, teamId, isAdmin: promote })
   } catch (error) {
-    logger.send({ message: `Failed to update the user`, email: user.data.email, error, db: 'fauna', accountId })
+    logger.send({ message: `Failed to update the user`, error, db: 'fauna' })
     return { status: 500, message: `068 -- Database error` }
   }
 
-  logger.send({ message: `Sucess`, email: user.data.email, accountId })
+  logger.send({ message: `Success` })
   return { status: 200, message: 'OK' }
 }

@@ -30,9 +30,14 @@ type ManageResponse = {
     teamHandler?: string
     orgName?: string
     orgHandler?: string
+  },
+  ownTeam?: {
+    teamDisplayName: string
+    members: any[]
+    maxMembers: number
   }
 }
-  export function mapManageResponse({ status, message, teams, team, orgName, failed, system, existing, burner, delivered, exceeding, full, user }: ManageResponse) {
+  export function mapManageResponse({ status, message, teams, team, orgName, failed, system, existing, burner, delivered, exceeding, full, user, ownTeam }: ManageResponse) {
   if (status !== 200) {
     const errorCode = message.split(' -- ')[0]
     const errorMessage = errorMap[errorCode]
@@ -55,6 +60,10 @@ type ManageResponse = {
     } else if (team) {
       response = {
         teamMembers: team
+      }
+    } else if (ownTeam) {
+      response = {
+        team: ownTeam
       }
     } else if (user) {
       response = {

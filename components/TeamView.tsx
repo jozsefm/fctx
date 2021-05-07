@@ -35,8 +35,9 @@ import { IoPersonRemoveOutline } from 'react-icons/io5'
 import { VscArrowLeft, VscOrganization } from 'react-icons/vsc'
 import { RiUserAddLine } from 'react-icons/ri'
 import styled from '@emotion/styled'
+import { css } from '@emotion/react'
 import Head from './Head'
-import { changeAdminRights, getTeamData, removeUser, resendInvitation } from 'lib/manageClientService'
+import { changeAdminRights, getOwnTeamData, getTeamData, removeUser, resendInvitation } from 'lib/manageClientService'
 import { closeExplanationActiveStyles, closeExplanationHoverStyles } from 'elements/Button'
 import { IoMdClose } from 'react-icons/io'
 import InviteModalContent from './modal/InviteContent'
@@ -81,6 +82,36 @@ const TdCap = styled(Td)`
 const StyledModalContent = styled(ModalContent)`
   background-color: #EEE;
 `
+
+const PaginationCSS = css`
+  button:first-of-type {
+    justify-content: flex-end;
+  }
+  
+  button:last-of-type {
+    justify-content: flex-start;
+  }
+
+  button p {
+    padding: 10px;
+  }
+
+  button:hover {
+    text-decoration: none;
+    
+    & > p {
+      background-color: #f2f2f2;
+      border-radius: 5px;
+    }
+  }
+
+  div {
+    padding-top: 10px;
+  }
+`
+
+const THeadHeight = 42
+
 type Team = {
   members: { [key: string]: any }
   maxMembers: number
@@ -110,6 +141,7 @@ export function TeamView({ onNavigation }) {
     // and as a side note, the storeContext exists this way to avoid the endless useEffect loop that could occur
     // if we put the context as a dependency of it and use the updateContext function,
     // so this is a necessary workaround or I would even call it the official way how this can be achieved.
+    // This is necessary because on view changes ( org <--> team ) it has to be done
     storeContext({ view: 'team' })
     setDelayContextUpdate(true)
   }, [])
@@ -125,7 +157,6 @@ export function TeamView({ onNavigation }) {
     return Object.keys(team.members).length
   }, [team])
 
-  
   // @ts-ignore
   useEffect(async () => {
     const force = team.forceReload
@@ -146,7 +177,10 @@ export function TeamView({ onNavigation }) {
         })
       }
     } else if (force) {
-      setTeamMembers([]) // to update the UI to empty list state
+      // this only happens when we removed every user from the team
+      // so obviously there will be no members but we still want to
+      // update the UI to the new, now empty state.
+      setTeamMembers([])
     }
   }, [team])
 
@@ -164,44 +198,49 @@ export function TeamView({ onNavigation }) {
     setIsNameTooltipOpen(false)
   }, [])
 
+  const  [ w1, w2, w3 ] = useMemo(() => {
+    return loadingState === 'loading'
+      ? ['10%', '80%' ,'10%']
+      : ['33.3333%', '33.3333%' ,'33.3333%']
+  }, [loadingState])
+
   return (
     <>
       <Head title='Manage Team • Full Context Development' />
       <Heading as="h1" size="lg" color='black' textAlign='center' mt='20px' w='100%'>
-        { loadingState === 'loading' ? (
-          <span>Loading the {`${team.teamDisplayName}`} team <Spinner color="black" ml='15px' pos='relative' top='4px' /></span>
-        ) : (
-            <Flex w='100%'>
-              <Flex w='33.3333%'>
-              </Flex>
-              <Flex w='33.3333%' justifyContent='center'>
-                <Text>{team.teamDisplayName}</Text>
-              </Flex>
-              <Flex w='33.3333%' justifyContent='flex-end'>
-                <Flex
-                  as='button'
-                  onClick={onNavigation}
-                  backgroundColor='var(--chakra-colors-blackAlpha-100)'
-                  h='40px'
-                  w='40px'
-                  borderRadius='50%'
-                  justifyContent='center'
-                  alignItems='center'
-                  color='rgb(142, 142, 142)'
-                  _hover={closeExplanationHoverStyles}
-                  _active={closeExplanationActiveStyles}
-                  _focus={closeExplanationActiveStyles}
-                >
-                  <IoMdClose fontSize='1.2em'/>
-                </Flex>
-              </Flex>
+        <Flex w='100%'>
+          <Flex w={w1}></Flex>
+          <Flex w={w2} justifyContent='center'>
+            <Text>{
+              loadingState === 'loading'
+                ? <span>Loading the {`${team.teamDisplayName}`} team <Spinner color="black" ml='15px' pos='relative' top='4px' /></span>
+                : team.teamDisplayName
+            }</Text>
+          </Flex>
+          <Flex w={w3} justifyContent='flex-end'>
+            <Flex
+              as='button'
+              onClick={onNavigation}
+              backgroundColor='var(--chakra-colors-blackAlpha-100)'
+              h='40px'
+              w='40px'
+              borderRadius='50%'
+              justifyContent='center'
+              alignItems='center'
+              color='rgb(142, 142, 142)'
+              _hover={closeExplanationHoverStyles}
+              _active={closeExplanationActiveStyles}
+              _focus={closeExplanationActiveStyles}
+            >
+              <IoMdClose fontSize='1.2em'/>
             </Flex>
-        )}
+          </Flex>
+        </Flex>
       </Heading>
       {Boolean(team)
         ? (
           <>
-            <Heading as='h2' size='md' mb={['25px', '25px']} mt='8px' textTransform='uppercase' fontSize='1rem'>
+            <Heading as='h2' size='md' mb={['25px', '25px']} mt='8px' textTransform='uppercase' fontSize='1rem' textAlign='center'>
               <Icon as={VscOrganization} w='1.5rem' h='1.5rem' m='0 auto' mb='8px' display='block' /><Text as='span' lineHeight='1.5rem'>team overview</Text>
             </Heading>
             <Stack direction="row" spacing={4} mb={['35px', '35px']} justifyContent='space-between' w='100%'>
@@ -219,8 +258,8 @@ export function TeamView({ onNavigation }) {
                 </Button>
               </Flex>
             </Stack>
-            <Table variant="simple" minW='700px'>
-              <Thead>
+            <Table variant="simple" minW='700px' pos='relative'>
+              <Thead height={`${THeadHeight}px`}>
                 <Tr backgroundColor='#f2f2f2'>
                   <Th textAlign="center">
                     <Tooltip
@@ -244,8 +283,17 @@ export function TeamView({ onNavigation }) {
               </Thead>
               <Tbody>
                 {Boolean(team.members)
-                  ? teamMembers.slice(currentPage * 5, (currentPage * 5) + 5).map((member) => (
-                      <MemberDetails key={member.email} member={member} tooltipStart={tooltipStart} loadingState={loadingState} team={team} toast={toast} storeCtx={storeContext} />
+                  ? teamMembers.slice(currentPage * 5, (currentPage * 5) + 5).map((member, nth) => (
+                    <MemberDetails
+                      key={member.email}
+                      member={member}
+                      tooltipStart={tooltipStart}
+                      loadingState={loadingState}
+                      team={team}
+                      toast={toast}
+                      storeCtx={storeContext}
+                      nth={nth}
+                    />
                     ))
                   : null
                 }
@@ -258,6 +306,7 @@ export function TeamView({ onNavigation }) {
                   maxPage={maxPage}
                   onPrevPage={onPrevPage}
                   onNextPage={onNextPage}
+                  customStyles={PaginationCSS}
                 />
               : null
             }
@@ -281,7 +330,7 @@ export function TeamView({ onNavigation }) {
 }
 
 
-const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeCtx }) => {
+const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeCtx, nth }) => {
   const [ isInviteTooltipOpen, setIsInviteTooltipOpen ]: [any, any] = useState(false)
   const [ inviteTimeoutId, setInviteTimeoutId ]: [any, any] = useState(0)
   const [ isAddTooltipOpen, setIsAddTooltipOpen ]: [any, any] = useState(false)
@@ -293,6 +342,8 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
   const [ isRemoveTooltipOpen, setIsRemoveTooltipOpen ]: [any, any] = useState(false)
   const [ removeTimeoutId, setRemoveTimeoutId ]: [any, any] = useState(0)
   const [ working, setWorking ] = useState(false)
+  const rowRef: React.Ref<HTMLTableRowElement> = useRef()
+  const loadingRef: React.Ref<HTMLDivElement> = useRef()
   
   const openInviteTooltip = useCallback(() => {
     setIsInviteTooltipOpen(true)
@@ -450,6 +501,14 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
     }
   }, [member, team, toast, storeCtx])
 
+  useEffect(() => {
+    if (loadingRef.current) {
+      const { width, height, top } = rowRef.current.getBoundingClientRect()
+      loadingRef.current.style.width = `${width}px`
+      loadingRef.current.style.height = `${height}px`
+      loadingRef.current.style.top = `${THeadHeight + (nth * height)}px`
+    }
+  }, [working, rowRef, loadingRef, nth])
 
   const RemoveMemberRenderFn = useCallback(onClick => (
     <Tooltip
@@ -540,20 +599,21 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
   ), [tooltipStart, isRemoveTooltipOpen, openRemoveTooltip, closeRemoveTooltip])
 
   return (
-    <Tr>
+  <>
+    {working // this must be inside a TD otherwise it would add a new table column and distort the layout, DOESNT WORK IN CHROME
+      ? <Flex ref={loadingRef} pos='absolute' top='0' left='0' background='gray.200' opacity='0.6' zIndex='1' justifyContent='center' alignItems='center'>
+          <Spinner
+            color="black"
+          />
+        </Flex>
+      : null
+    }
+    <Tr ref={rowRef}>
       <Td textAlign="center">{loadingState === 'loading' ? (
           <Skeleton height="15px" />
         ): (
           member.name ? member.name : <Text color='gray'>N/A</Text>
         )}
-        {working // this must be inside a TD otherwise it would add a new table column and distort the layout, DOESNT WORK IN CHROME
-          ? <Flex  pos='absolute' top='0' bottom='0' left='0' right='0' background='gray.200' opacity='0.6' zIndex='1' justifyContent='center' alignItems='center'>
-              <Spinner
-                color="black"
-              />
-            </Flex>
-          : null
-        }
       </Td>
       <Td textAlign="center">{loadingState === 'loading' ? (
           <Skeleton height="15px" />
@@ -602,6 +662,7 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
         )}
       </Td>
     </Tr>
+  </>
   )
 }
 
@@ -672,7 +733,7 @@ const AskForConfirmation = ({ children, clickHandler }) => {
             <Button size='sm' colorScheme="green" onClick={onAction}>Yes</Button>
             <Text>Are You sure?</Text>
             <Button size='sm' colorScheme="blue" ref={initialFocusRef} onClick={close}>No</Button>
-            </PopoverHeader>
+          </PopoverHeader>
         </FocusLock>
       </PopoverContent>
     </Popover>

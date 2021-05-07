@@ -2,7 +2,7 @@ import Head from '../components/Head'
 import { Text } from '@chakra-ui/react'
 import styled from '@emotion/styled'
 import { useContext } from 'react'
-import { UserContext } from '../contexts/UserProvider'
+import { UserContext } from 'contexts/UserProvider'
 
 const Dummy = styled.main`
   height: calc(100vh - 146px);;

@@ -177,7 +177,7 @@ export function OrganizationView(props) {
           {Boolean(teams?.length)
             ? (
               <>
-                <Heading as='h2' size='md' mb={['25px', '25px']} mt='8px' textTransform='uppercase' fontSize='1rem'>
+                <Heading as='h2' size='md' mb={['25px', '25px']} mt='8px' textTransform='uppercase' fontSize='1rem' textAlign='center'>
                   <Icon as={BsBuilding} w='1.5rem' h='1.5rem' m='0 auto' mb='8px' display='block' /><Text as='span' lineHeight='1.5rem'>organization overview</Text>
                 </Heading>
                 <Stack direction="row" spacing={4} mb={['35px', '35px']} justifyContent='space-between' w='100%'>

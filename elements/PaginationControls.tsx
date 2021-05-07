@@ -1,9 +1,20 @@
 import { Flex, Text } from "@chakra-ui/react";
+import styled from '@emotion/styled'
 import { TextButtonsActiveStyles, TextButtonsFocusStyles, TextButtonsHoverStyles } from "./Button";
 
-export default function PaginationControls({ currentPage, onPrevPage, maxPage, onNextPage}) {
+const FilteringFlex = ({customStyles, ...restProps}) => <Flex {...restProps} />
+
+const StyledFlexWarpper = styled(FilteringFlex)`
+  ${(props) => {
+    return props.customStyles
+      ? props.customStyles
+      : null
+  }}
+`
+
+export default function PaginationControls({ currentPage, onPrevPage, maxPage, onNextPage, customStyles}) {
   return (
-    <Flex w='100%' pt='20px' justifyContent='space-around'>
+    <StyledFlexWarpper w='100%' pt='20px' justifyContent='space-around' customStyles={customStyles}>
       <Flex
         as='button'
         disabled={currentPage === 0}
@@ -35,6 +46,6 @@ export default function PaginationControls({ currentPage, onPrevPage, maxPage, o
       >
         <Text fontSize={12} color='black' fontWeight='bold'>Next ➞</Text>
       </Flex>
-    </Flex>
-)
+    </StyledFlexWarpper>
+  )
 }

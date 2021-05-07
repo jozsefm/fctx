@@ -1,9 +1,11 @@
-import { useCallback, useContext, useEffect, useState } from 'react'
+import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { getOrganization } from 'lib/manageClientService'
 import { OrganizationView } from 'components/OrganizationView'
 import { TeamView } from 'components/TeamView'
+import { TeamOnlyView } from 'components/TeamOnlyView'
 import { OrganizationProvider, OrganizationContext } from 'contexts/OrganizationProvider'
-
+import { Box } from '@chakra-ui/layout'
+import { UserContext } from 'contexts/UserProvider'
 
 export default function ManageTeamAccounts() {
   return <OrganizationProvider>
@@ -18,6 +20,7 @@ const PageContent = () => {
   const [view, setView] = useState('org')
   const [error, setError] = useState('')
   const {context, updateContext, storeContext} = useContext(OrganizationContext)
+  const { user } = useContext(UserContext)
 
   const loadOrgData = useCallback((force?: boolean) => {
     return getOrganization(force).then((result) => {
@@ -31,8 +34,12 @@ const PageContent = () => {
   }, [])
 
   useEffect(() => {
-    loadOrgData()
-  }, [])
+    if (user.isOrgAdmin) {
+      loadOrgData()
+    } else if (user.isTeamAdmin) {
+      setView('teamOnly')
+    }
+  }, [user])
 
   useEffect(() => {
     // to trigger loading state in orgView if the user tries to reload after a failed network request.
@@ -65,16 +72,22 @@ const PageContent = () => {
     }
   }, [context, teams])
 
-  const onTeamNavigation = useCallback((team) => {
+  const onTeamNavigation = useCallback(() => {
     setView('team')
   }, [teams])
   
-  const onBackNavigation = useCallback((team) => {
-    setView('org')
-  },[])
+  const onBackNavigation = useMemo(() => {
+    return user.isOrgAdmin ? () => {
+      setView('org')
+    } : null
+  }, [user])
+  
+  const teamOnly = useMemo(() => {
+    return !user.isOrgAdmin && user.isTeamAdmin
+  }, [user])
 
   return (
-    <>
+    <Box minW='790px'>
       {view === 'org'
         ? <OrganizationView
             teams={teams}
@@ -82,10 +95,10 @@ const PageContent = () => {
             onNavigation={onTeamNavigation}
             error={error}
           />
-        : <TeamView
-            onNavigation={onBackNavigation}
-          />
+        : view === 'teamOnly'
+          ? <TeamOnlyView />
+          : <TeamView onNavigation={onBackNavigation} />
       }
-    </>
+    </Box>
   )
 }
