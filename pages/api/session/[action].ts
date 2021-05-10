@@ -299,6 +299,7 @@ export default withSession(async (req, res) => {
       logger.send({ message: `Success`, email })
       return res.status(200).json({
         message: 'LOGGEDIN',
+        accountId: dynaUser.Item.accountId.S,
         name: dynaUser.Item.name.S,
         isOrgAdmin: user.data.isOrgAdmin,
         isTeamAdmin,

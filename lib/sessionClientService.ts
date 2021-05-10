@@ -28,7 +28,8 @@ export const login = async ({ email, password, teamHandler, orgHandler } : Login
       isTeamAdmin: response.isTeamAdmin,
       type: response.type,
       remaining: response.remaining,
-      period: response.period
+      period: response.period,
+      accountId: response.accountId
     }
 
     return mapSessionResponse(serverAnswer)

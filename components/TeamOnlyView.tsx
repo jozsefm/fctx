@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Heading,
   Spinner,
@@ -48,6 +48,8 @@ import { BsInfoCircle } from 'react-icons/bs'
 import FocusLock from 'react-focus-lock'
 import { usePagination } from 'hooks/usePagination'
 import PaginationControls from 'elements/PaginationControls'
+import { UserContext } from 'contexts/UserProvider'
+import { OrganizationContext } from 'contexts/OrganizationProvider'
 
 
 const ActionButton = styled(Button)`
@@ -128,14 +130,19 @@ export function TeamOnlyView() {
   const [ nameTimeoutId, setNameTimeoutId ]: [any, any] = useState(0)
   const [ currentPage, maxPage, onPrevPage, onNextPage ] = usePagination(team.members)
   const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
+  const isMobile: boolean = useBreakpointValue({ base: true, sm: false })
   const toast = useToast()
-  
+  const { user } = useContext(UserContext)
+  const { context, updateContext, storeContext } = useContext(OrganizationContext)
+
+
   const membersCount = useMemo(() => {
     return Object.keys(team.members).length
   }, [team])
 
   // @ts-ignore
   useEffect(async () => {
+    storeContext({ closeModal: onClose })
     setLoadingState('loading')
     const { team, message } = await getOwnTeamData()
     if (team) {
@@ -202,7 +209,7 @@ export function TeamOnlyView() {
                 </Button>
               </Flex>
               <Flex w='33.3333%' justifyContent='center'>
-                <Text>Member count: {membersCount}/{team.maxMembers}</Text>
+                <Text>Member count: {membersCount}/{team.maxMembers || 0}</Text>
               </Flex>
               <Flex w='33.3333%' justifyContent='flex-end'>
                 <Button leftIcon={<MdBuild />} variant="outline" size='sm'>
@@ -245,6 +252,8 @@ export function TeamOnlyView() {
                       toast={toast}
                       storeCtx={() => []}
                       nth={nth}
+                      accountId={user.accountId}
+                      isMobile={isMobile}
                     />
                     ))
                   : null
@@ -262,7 +271,7 @@ export function TeamOnlyView() {
                 />
               : null
             }
-            {!Boolean(membersCount) && ( 
+            {loadingState === 'loaded' && !Boolean(membersCount) && ( 
               <Flex justifyContent='center' w='100%' mt='50px' flexDir='column'>
                 <Text textAlign='center'>This team doesn't have any members yet, start inviting them now.</Text>   
               </Flex>)
@@ -282,7 +291,7 @@ export function TeamOnlyView() {
 }
 
 
-const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeCtx, nth }) => {
+const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeCtx, nth, accountId, isMobile }) => {
   const [ isInviteTooltipOpen, setIsInviteTooltipOpen ]: [any, any] = useState(false)
   const [ inviteTimeoutId, setInviteTimeoutId ]: [any, any] = useState(0)
   const [ isAddTooltipOpen, setIsAddTooltipOpen ]: [any, any] = useState(false)
@@ -296,6 +305,9 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
   const [ working, setWorking ] = useState(false)
   const rowRef: React.Ref<HTMLTableRowElement> = useRef()
   const loadingRef: React.Ref<HTMLDivElement> = useRef()
+
+  const isOwnUser = member.accountId === accountId
+  console.log(isMobile)
   
   const openInviteTooltip = useCallback(() => {
     setIsInviteTooltipOpen(true)
@@ -407,52 +419,6 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
     }
   }, [member, team, toast, storeCtx])
 
-  const onPromote = useCallback(async () => {
-    setWorking(true)
-    const { message } = await changeAdminRights(member.accountId, team, true)
-    setWorking(false)
-    if (message === 'OK') {
-      storeCtx({ reload: true, updateTeam: true })
-      toast({
-        title: "Member promoted to admin",
-        status: "success",
-        duration: 9000,
-        isClosable: true,
-      })
-    } else {
-      toast({
-        title: "Failed change the member rights",
-        description: message,
-        status: "error",
-        duration: 9000,
-        isClosable: true,
-      })
-    }
-  }, [member, team, toast, storeCtx])
-
-  const onRevoke = useCallback(async () => {
-    setWorking(true)
-    const { message } = await changeAdminRights(member.accountId, team, false)
-    setWorking(false)
-    if (message === 'OK') {
-      storeCtx({ reload: true, updateTeam: true })
-      toast({
-        title: "Admin rights revoked",
-        status: "success",
-        duration: 9000,
-        isClosable: true,
-      })
-    } else {
-      toast({
-        title: "Failed revoke the admin rights",
-        description: message,
-        status: "error",
-        duration: 9000,
-        isClosable: true,
-      })
-    }
-  }, [member, team, toast, storeCtx])
-
   useEffect(() => {
     if (loadingRef.current) {
       const { width, height, top } = rowRef.current.getBoundingClientRect()
@@ -464,14 +430,15 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
 
   const RemoveMemberRenderFn = useCallback(onClick => (
     <Tooltip
-      label="Remove Member"
-      aria-label="A tooltip saying: Remove Member"
+      label={isOwnUser ? `You can't remove yourself` : 'Remove Member'}
+      aria-label={`A tooltip saying: ${isOwnUser ? `You can't remove yourself` : 'Remove Member'}`}
       fontSize="sm"
       placement={tooltipStart}
       closeOnClick
       isOpen={isDeleteTooltipOpen}
     >
       <ActionButton
+        disabled={isOwnUser}
         leftIcon={<IoPersonRemoveOutline fontSize='1.4rem' />}
         aria-label="Remove Member"
         variant="outline"
@@ -480,13 +447,24 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
         onClick={onClick}
         onMouseEnter={openDeleteTooltip}
         onMouseLeave={closeDeleteTooltip}
-      />
+      >
+        {isOwnUser ? <Box
+          backgroundColor='#1230'
+          w='100%'
+          h='100%'
+          onMouseEnter={openDeleteTooltip}
+          onMouseLeave={closeDeleteTooltip}
+          onClick={openDeleteTooltip}
+          zIndex='1'
+          pos='absolute'
+          /> : null}
+      </ActionButton>
     </Tooltip>
   ), [tooltipStart, isDeleteTooltipOpen, openDeleteTooltip, closeDeleteTooltip])
 
   const ResendInvitationRenderFn = useCallback(onClick => (
     <Tooltip
-      label="Resend invitation"
+      label="Resend Invitation"
       aria-label="A tooltip saying: Resend Invitation"
       fontSize="sm"
       placement={tooltipStart}
@@ -591,12 +569,12 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
         ): (
           <Stack direction="row" spacing={2} justify='center'>
             {member.status === 'invited'
-              ? <AskForConfirmation clickHandler={onResendInvitation}>
+              ? <AskForConfirmation clickHandler={onResendInvitation} action={isMobile ? 'Resend Invitation' : null}>
                   {ResendInvitationRenderFn}
                 </AskForConfirmation>
               : null
             }
-            <AskForConfirmation clickHandler={onRemoveUser}>
+            <AskForConfirmation clickHandler={onRemoveUser} action={isMobile ? 'Remove Member' : null}>
               {RemoveMemberRenderFn}
             </AskForConfirmation>
           </Stack>
@@ -644,7 +622,7 @@ const getDate = (member) => {
 // It uses the render function pattern so I can encapsulate the popover state inside
 // the individual popover components instead of the parent MemberDetails.
 // That would require separately defining it for every button which is tedious and not DRY.
-const AskForConfirmation = ({ children, clickHandler }) => {
+const AskForConfirmation = ({ children, clickHandler, action }: {children, clickHandler, action?}) => {
   const [isOpen, setIsOpen] = useState(false)
   const open = useCallback(() => {
     setIsOpen(!isOpen)
@@ -672,7 +650,7 @@ const AskForConfirmation = ({ children, clickHandler }) => {
         <FocusLock returnFocus persistentFocus={false}>
           <PopoverHeader fontWeight="bold" border="0" d="flex" alignItems="center" justifyContent="space-between">
             <Button size='sm' colorScheme="green" onClick={onAction}>Yes</Button>
-            <Text>Are You sure?</Text>
+            <Text>{action ? action + '?' : 'Are You sure?'}</Text>
             <Button size='sm' colorScheme="blue" ref={initialFocusRef} onClick={close}>No</Button>
           </PopoverHeader>
         </FocusLock>

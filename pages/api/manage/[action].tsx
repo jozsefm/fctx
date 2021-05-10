@@ -435,6 +435,11 @@ export default withSession(async (req, res) => {
       logger.send({ message: 'Bad request - malformed teamId', severity: 'WARNING' })
       return res.status(400).json({ message: `046 -- Invalid request` })
     }
+
+    if (memberId === accountId) {
+      logger.send({ message: 'Bad request - a user tried to remove itself from a team', severity: 'WARNING' })
+      return res.status(400).json({ message: `046 -- Invalid request` })
+    }
         
     let auth = await authorizeTeamAdmin(accountId, teamId, logger)
     if (!auth.OK) return res.status(auth.status).json({ message: auth.message })

@@ -50,6 +50,7 @@ export const handleGetOwnTeamRequest = async (req, logger) => {
     status: 200, message: 'OK', ownTeam: {
       teamDisplayName: dbTeam.data.teamDisplayName,
       maxMembers: dbTeam.data.maxMembers,
-      members: team
+      members: team,
+      teamId,
   } }
 }
