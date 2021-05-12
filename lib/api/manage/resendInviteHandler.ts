@@ -78,6 +78,6 @@ export const handleResendInvitationRequest = async (req, logger) => {
     return { status: 500, message: `068 -- Delivery failed` }
   }
 
-  logger.send({ message: `Sucess`, email: dynaUser.email.S, teamHandler, orgHandler, accountId })
+  logger.send({ message: `Success`, email: dynaUser.email.S, teamHandler, orgHandler, accountId })
   return { status: 200, message: 'OK' }
 }

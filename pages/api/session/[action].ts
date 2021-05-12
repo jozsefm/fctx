@@ -1,5 +1,4 @@
 import { query as q } from 'faunadb'
-import { v4 as uuidv4 } from 'uuid'
 import { isEmailBurner } from 'burner-email-providers'
 import withSession from "../../../lib/session"
 import isAuthorized from '../../../lib/devAuthorizer'

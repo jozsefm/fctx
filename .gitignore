@@ -1,6 +1,14 @@
-node_modules
+node_modules/*
 .next
 .env*
 .vercel
 .vscode
 /email/temp.html
+
+.yarn/*
+!.yarn/patches
+!.yarn/releases
+!.yarn/plugins
+!.yarn/sdks
+!.yarn/versions
+.pnp.*

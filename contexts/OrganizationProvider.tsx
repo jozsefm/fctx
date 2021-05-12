@@ -4,7 +4,7 @@ const init = {
   view: '',
   reload: false,
   loading: false,
-  updateTeam: false,
+
   currentTeam: { members: [] },
   closeModal: () => {}
 }

@@ -1,7 +1,7 @@
 import { query as q } from 'faunadb'
 import { serverClient } from 'lib/faunaDb'
 import { getLogger } from 'lib/logger'
-import { CONFIRMED, TIME_LIMIT } from 'constants/registrationStatus'
+import { TIME_LIMIT } from 'constants/registrationStatus'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import isAuthorized from 'lib/devAuthorizer'
 import br from 'lib/badRequest'

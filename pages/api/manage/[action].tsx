@@ -1,19 +1,11 @@
-import { query as q } from 'faunadb'
-import { v4 as uuidv4 } from 'uuid'
-import { isEmailBurner } from 'burner-email-providers'
 import withSession from "lib/session"
 import isAuthorized from 'lib/devAuthorizer'
 import { getLogger } from 'lib/logger'
-import { faunaGetOrgbyOrgId, faunaGetTeamByTeamId, faunaGetTeamsbyTeamIds, faunaCreateInvitedUser, serverClient, sessionClient, faunaRollbackTeamMember, faunaGetUserByInviteToken, faunaGetUsersbyAccountIds, faunaGetUserByAccountId, faunaPutTeamMemberBack } from 'lib/faunaDb'
-import { CONFIRMED, UNCONFIRMED } from 'constants/registrationStatus'
+import { faunaGetOrgbyOrgId, faunaGetTeamByTeamId, faunaGetTeamsbyTeamIds, faunaCreateInvitedUser, faunaRollbackTeamMember, faunaGetUserByInviteToken, faunaGetUserByAccountId, faunaPutTeamMemberBack } from 'lib/faunaDb'
 import br from 'lib/badRequest'
-import { validPassword } from 'lib/passwordValidator'
-import { isAllowed, resetLimit } from 'lib/rateLimiter'
-import { normalize } from 'lib/normalizeString'
-import { dbDeleteUser, dbGetUser, dbQueryUserByAccountId, dbQueryUsersByAccountIds, dbRollbackTeamMember, dbSignup } from 'lib/dynamoDb'
+import { dbGetUser, dbQueryUserByAccountId, dbRollbackTeamMember, dbSignup } from 'lib/dynamoDb'
 import { checkEmailParam, EMAIL_ERRORS } from 'lib/emailUtilsServerOnly'
 import { getEmailActionData, sendTeamInvitation, sendTeamUserRemovedNotification } from 'lib/sendEmail'
-import { isValidByProEmailValidator } from 'lib/emailValidator'
 import { authorizeOrgAdmin, authorizeTeamAdmin, checkSessionUser, getDetailedTeamData } from 'lib/api/manage/general'
 import { handleResendInvitationRequest } from 'lib/api/manage/resendInviteHandler'
 import { handleChangeAdminRightsRequest } from 'lib/api/manage/adminRightsHandler'
@@ -515,7 +507,7 @@ export default withSession(async (req, res) => {
       logger.send({ message: `Failed to deliver team user removal notification email`, email: dynaUser.email.S, error })
     }
 
-    logger.send({ message: `Sucess`, email: dynaUser.email.S, teamHandler: team.data.teamHandler, accountId })
+    logger.send({ message: `Success`, email: dynaUser.email.S, teamHandler: team.data.teamHandler, accountId })
     return res.status(200).json({ message: 'OK' })
   }
 
@@ -558,12 +550,12 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
       try {
         const registered = await dbGetUser(email, groupId)
         if (registered.Item) {
-          logger.send({ message: `The invited user already exists in the team`, email, db: 'dynamo' })
+          logger.send({ message: `The invited user already exists in the team`, email, db: 'dynamo', groupId })
           reason = 'EXISTS'
           break OPERATIONS
         }
       } catch (error) {
-        logger.send({ message: `Error while checking if invited user already exists`, email, error, db: 'dynamo' })
+        logger.send({ message: `Error while checking if invited user already exists`, email, error, db: 'dynamo', groupId })
         reason = 'DB'
         break OPERATIONS
       }
@@ -571,7 +563,7 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
       try {
         accountId = await dbSignup(email, member.name, groupId)
       } catch (error) {
-        logger.send({ message: `Error while creating a new invited user`, email, error, db: 'dynamo' })
+        logger.send({ message: `Error while creating a new invited user`, email, error, db: 'dynamo', groupId })
         reason = 'DB'
         break OPERATIONS
       }
@@ -581,7 +573,7 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
         user = fUser
         team = fTeam
       } catch (error) {
-        logger.send({ message: `Failed to create an invited user`, email, error, db: 'fauna' })
+        logger.send({ message: `Failed to create an invited user`, email, error, db: 'fauna', groupId })
         await dbRollbackTeamMember(email, groupId, logger)
         reason = 'DB'
         break OPERATIONS
@@ -590,14 +582,14 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
       try {
         await sendTeamInvitation(member.email, member.name, sender, invitationLink, teamDisplayName, teamHandler, orgDisplayName, orgHandler) //TODO add the rest of the parameters
       } catch (error) {
-        logger.send({ message: `Failed to deliver invitation email`, email, error })
+        logger.send({ message: `Failed to deliver invitation email`, email, error, groupId })
         await dbRollbackTeamMember(email, groupId, logger)
         await faunaRollbackTeamMember(user, team, logger)
         reason = 'DELIVERY'
         break OPERATIONS
       }
 
-      logger.send({ message: `Success`, email, teamHandler, orgHandler, accountId })
+      logger.send({ message: `Success`, email, accountId, groupId })
     }
 
     yield { email, error: reason }

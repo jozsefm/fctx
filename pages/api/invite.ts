@@ -6,8 +6,6 @@ import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import isAuthorized from 'lib/devAuthorizer'
 import br from 'lib/badRequest'
 import { validPassword } from 'lib/passwordValidator'
-import { dbQueryUserByAccountId } from 'lib/dynamoDb'
-import { sendPasswordUpdateNotification } from 'lib/sendEmail'
 
 export default async (req, res) => {
   const userType = req.cookies['userType']

@@ -21,13 +21,8 @@ const Dummy = styled.main`
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    -webkit-box-decoration-break: clone;
+    -box-decoration-break: clone;
   }
-`
-
-const Sub = styled(Text)`
-  margin-top: 100px;
-  font-size: 25px;
 `
 
 export default function Index() {

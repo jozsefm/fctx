@@ -24,9 +24,9 @@ const ActionButton = styled(Button)`
   padding-left: 4px;
 `
 
-type InviteModalProps = { memberLimit, teamId, view }
+type InviteModalProps = { memberLimit, teamId }
 
-const InviteModalContent = ({ memberLimit, teamId, view }: InviteModalProps) => {
+const InviteModalContent = ({ memberLimit, teamId }: InviteModalProps) => {
   const { context } = useContext(OrganizationContext)
 
   return (

@@ -87,7 +87,7 @@ export default function InviteTeamMembers({ memberLimit, teamId }) {
             </Text>
           ): null }
           <Box display={showExplanation ? 'none' : null}>
-            <InnerContent memberLimit={memberLimit} teamId={teamId} setShowTitle={setShowTitle} />
+            <InnerContent teamId={teamId} setShowTitle={setShowTitle} />
           </Box>
           <Box display={!showExplanation ? 'none' : null}>
             <Explanation toggleExplanation={toggleExplanation} />
@@ -105,10 +105,9 @@ export default function InviteTeamMembers({ memberLimit, teamId }) {
 }
 
 
-const InnerContent = ({ memberLimit, teamId, setShowTitle }) => {
+const InnerContent = ({ teamId, setShowTitle }) => {
   const emailRef: Ref<HTMLInputElement> = useRef()
   const [sentRequest, setSentRequest] = useState(false)
-  const [updatedRefersh, setUpdatedRefersh] = useState(false)
   const [requestAnswer, setRequestAnswer]: [{
     default?: boolean
     failed?: string[]
@@ -282,7 +281,7 @@ const InnerContent = ({ memberLimit, teamId, setShowTitle }) => {
     setShowTitle(false)
     const results = await inviteTeamMembers(teamId, invitees)
     if (results.delivered) {
-      updateContext(context, { reload: true, updateTeam: context.view === 'team' })
+      updateContext(context, { reload: true })
     }
     setRequestAnswer(results)
   }, [teamId, invitees, context])
@@ -591,7 +590,7 @@ const Invitee = memo(({ invitee, index, update }: any) => {
     }
   }, [nameRef])
 
-  const onDeleteHandler = useCallback((event) => {
+  const onDeleteHandler = useCallback(() => {
     update({
       delete: true
     })

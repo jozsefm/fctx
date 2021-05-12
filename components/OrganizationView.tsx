@@ -6,11 +6,9 @@ import {
   Table,
   Thead,
   Tbody,
-  Tfoot,
   Tr,
   Th,
   Td,
-  TableCaption,
   Button,
   Text,
   Tooltip,
@@ -274,7 +272,7 @@ export function OrganizationView(props) {
           <Modal isOpen={isOpen} onClose={onClose} isCentered size="sm" >
             <ModalOverlay />
             <StyledModalContent>
-              <InviteModalContent memberLimit={memberLimit} teamId={currentTeamId} view='org'/>
+              <InviteModalContent memberLimit={memberLimit} teamId={currentTeamId} />
             </StyledModalContent>
           </Modal>  
         </>

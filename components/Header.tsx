@@ -1,6 +1,5 @@
 import { useState, useCallback, SetStateAction, Dispatch, useEffect, useContext } from 'react'
 import NextLink from 'next/link'
-import Image from 'next/image'
 import {
   Box,
   Flex,
@@ -12,21 +11,6 @@ import {
   ModalOverlay,
   ModalContent,
   useDisclosure,
-  Fade,
-  Alert,
-  AlertIcon,
-  AlertTitle,
-  AlertDescription,
-  HStack,
-  VStack,
-  Heading, 
-  FormControl,
-  FormLabel,
-  InputGroup,
-  Input,
-  FormErrorMessage,
-  InputRightElement,
-  InputLeftElement,
   Menu,
   MenuButton,
   MenuItem,
@@ -34,7 +18,7 @@ import {
   MenuDivider,
   MenuList,
 } from '@chakra-ui/react'
-import { CheckIcon, CloseIcon, EmailIcon, HamburgerIcon } from '@chakra-ui/icons'
+import { CloseIcon, HamburgerIcon } from '@chakra-ui/icons'
 import { BsPeopleCircle, BsBuilding } from 'react-icons/bs'
 import { IoLogOutOutline, IoPersonOutline } from 'react-icons/io5'
 import { VscOrganization } from 'react-icons/vsc'
@@ -97,7 +81,6 @@ ${({ skipStyle }) => {
         border-bottom: solid 3px #64acff;  
         transform: scaleX(0);  
         transition: transform 250ms ease-in-out;
-        // transform-origin:  0% 50%;
       }
       a:hover:after, a:focus:after { transform: scaleX(1); }
     `

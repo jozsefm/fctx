@@ -6,17 +6,14 @@ import {
   Table,
   Thead,
   Tbody,
-  Tfoot,
   Tr,
   Th,
   Td,
-  TableCaption,
   Button,
   Text,
   Tooltip,
   useBreakpointValue,
   Flex,
-  Box,
   Skeleton,
   Icon,
   useDisclosure,
@@ -30,14 +27,13 @@ import {
   PopoverHeader
 } from '@chakra-ui/react'
 import { MdBuild } from 'react-icons/md'
-import { BiPlus, BiEdit } from 'react-icons/bi'
+import { BiPlus } from 'react-icons/bi'
 import { IoPersonRemoveOutline } from 'react-icons/io5'
-import { VscArrowLeft, VscOrganization } from 'react-icons/vsc'
-import { RiUserAddLine } from 'react-icons/ri'
+import { VscOrganization } from 'react-icons/vsc'
 import styled from '@emotion/styled'
 import { css } from '@emotion/react'
 import Head from './Head'
-import { changeAdminRights, getOwnTeamData, getTeamData, removeUser, resendInvitation } from 'lib/manageClientService'
+import { changeAdminRights, getTeamData, removeUser, resendInvitation } from 'lib/manageClientService'
 import { closeExplanationActiveStyles, closeExplanationHoverStyles } from 'elements/Button'
 import { IoMdClose } from 'react-icons/io'
 import InviteModalContent from './modal/InviteContent'
@@ -59,14 +55,6 @@ const ActionButton = styled(Button)`
   padding-right: 5px;
   outline: none;
   border: none;
-`
-
-const AddButton = styled(Button)`
-  span {
-    margin-inline-end: 0;
-  }
-  padding-left: 5px;
-  padding-right: 5px;
 `
 
 const ThTC = styled(Th)`
@@ -121,7 +109,7 @@ type Team = {
 }
 
 export function TeamView({ onNavigation }) {
-  const { context, updateContext, storeContext } = useContext(OrganizationContext)
+  const { context, storeContext } = useContext(OrganizationContext)
   const [ delayContextUpdate, setDelayContextUpdate ] = useState(false)
   const team: Team = context.currentTeam
   const [ errorMessage, setErrorMessage ] = useState('')
@@ -322,7 +310,7 @@ export function TeamView({ onNavigation }) {
       <Modal isOpen={isOpen} onClose={onClose} isCentered size="sm" >
         <ModalOverlay />
         <StyledModalContent>
-          <InviteModalContent memberLimit={team.maxMembers - membersCount} teamId={team.teamId} view='team'/>
+          <InviteModalContent memberLimit={team.maxMembers - membersCount} teamId={team.teamId}/>
         </StyledModalContent>
       </Modal>
     </>
@@ -333,8 +321,6 @@ export function TeamView({ onNavigation }) {
 const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeCtx, nth }) => {
   const [ isInviteTooltipOpen, setIsInviteTooltipOpen ]: [any, any] = useState(false)
   const [ inviteTimeoutId, setInviteTimeoutId ]: [any, any] = useState(0)
-  const [ isAddTooltipOpen, setIsAddTooltipOpen ]: [any, any] = useState(false)
-  const [ addTimeoutId, setAddTimeoutId ]: [any, any] = useState(0)
   const [ isDeleteTooltipOpen, setIsDeleteTooltipOpen ]: [any, any] = useState(false)
   const [ deleteTimeoutId, setDeleteTimeoutId ]: [any, any] = useState(0)
   const [ isAdminTooltipOpen, setIsAdminTooltipOpen ]: [any, any] = useState(false)
@@ -357,20 +343,6 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
 
   const closeInviteTooltip = useCallback(() => {
     setIsInviteTooltipOpen(false)
-  }, [])
-
-  const openAddTooltip = useCallback(() => {
-    setIsAddTooltipOpen(true)
-    clearTimeout(addTimeoutId)
-    const tid = setTimeout(() => {
-      setIsAddTooltipOpen(false)
-    },2000)
-    setAddTimeoutId(tid)
-
-  }, [addTimeoutId])
-
-  const closeAddTooltip = useCallback(() => {
-    setIsAddTooltipOpen(false)
   }, [])
 
   const openDeleteTooltip = useCallback(() => {
@@ -420,7 +392,7 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
     const { message } = await removeUser(member.accountId, team.teamId)
     setWorking(false)
     if (message === 'OK') {
-      storeCtx({ reload: true, updateTeam: true })
+      storeCtx({ reload: true })
     } else {
       toast({
         title: "Failed removing the user",
@@ -437,7 +409,7 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
     const { message } = await resendInvitation(member.accountId, team)
     setWorking(false)
     if (message === 'OK') {
-      storeCtx({ reload: true, updateTeam: true }) // AT date can change so we refresh it.
+      storeCtx({ reload: true }) // AT date can change so we refresh it.
       toast({
         title: "Invitation resent",
         status: "success",
@@ -460,7 +432,7 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
     const { message } = await changeAdminRights(member.accountId, team, true)
     setWorking(false)
     if (message === 'OK') {
-      storeCtx({ reload: true, updateTeam: true })
+      storeCtx({ reload: true })
       toast({
         title: "Member promoted to admin",
         status: "success",
@@ -483,7 +455,7 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
     const { message } = await changeAdminRights(member.accountId, team, false)
     setWorking(false)
     if (message === 'OK') {
-      storeCtx({ reload: true, updateTeam: true })
+      storeCtx({ reload: true })
       toast({
         title: "Admin rights revoked",
         status: "success",

@@ -47,24 +47,27 @@ const PageContent = () => {
     if (context.loading) {
       setTeams([])
       setError('')
-      newContext = { loading: false}
+      newContext = { loading: false }
     }
 
     if (context.reload) {
-      loadOrgData(true).then((teams) => {
-        if (context.updateTeam) {
-          const currentTeam = teams.find(team => team.teamId === context.currentTeam.teamId)
-          storeContext({
-            updateTeam: false,
-            currentTeam: {
-              ...currentTeam,
-              forceReload: true
-            }
-          })
-        }
-      })
-      newContext = newContext || {}
-      newContext.reload = false
+      if (context.view !== 'teamOnly') {
+        //promise form is used to avoid blocking the UI while reloading the data
+        loadOrgData(true).then((teams) => {
+          if (context.view === 'team') {
+            const currentTeam = teams.find(team => team.teamId === context.currentTeam.teamId)
+            storeContext({
+              currentTeam: {
+                ...currentTeam,
+                forceReload: true
+              }
+            })
+          }
+        })
+        
+        newContext = newContext || {}
+        newContext.reload = false
+      }
     }
 
     if (newContext) {
@@ -80,10 +83,6 @@ const PageContent = () => {
     return user.isOrgAdmin ? () => {
       setView('org')
     } : null
-  }, [user])
-  
-  const teamOnly = useMemo(() => {
-    return !user.isOrgAdmin && user.isTeamAdmin
   }, [user])
 
   return (

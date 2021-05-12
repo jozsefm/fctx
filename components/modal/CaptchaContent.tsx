@@ -6,9 +6,6 @@ import {
   Input,
   InputGroup,
   Button,
-  Modal,
-  ModalOverlay,
-  ModalContent,
   ModalHeader,
   ModalFooter,
   ModalBody,
@@ -21,14 +18,13 @@ import {
   Center,
   Fade
 } from '@chakra-ui/react'
-import { getQuestion, sendAnswer } from '../../lib/captchaClientService'
-import { resultMap, statusMap } from '../../lib/captchaResponseHelper'
+import { getQuestion, sendAnswer } from 'lib/captchaClientService'
+import { resultMap, statusMap } from 'lib/captchaResponseHelper'
 import styled from '@emotion/styled'
 import { useContext, useCallback, Ref, useRef, useState, useEffect } from 'react'
-import { CaptchaContext, answerInit, defaultCaptchaState } from '../../contexts/CaptchaProvider'
+import { CaptchaContext, answerInit, defaultCaptchaState } from 'contexts/CaptchaProvider'
 import { ExternalLinkIcon, WarningTwoIcon } from '@chakra-ui/icons'
-import NextLink from 'next/link'
-import { normalize } from '../../lib/normalizeString'
+import { normalize } from 'lib/normalizeString'
 
 const Error = styled(Box)`
   display: flex;

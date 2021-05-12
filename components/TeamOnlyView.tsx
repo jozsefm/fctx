@@ -6,11 +6,9 @@ import {
   Table,
   Thead,
   Tbody,
-  Tfoot,
   Tr,
   Th,
   Td,
-  TableCaption,
   Button,
   Text,
   Tooltip,
@@ -30,20 +28,16 @@ import {
   PopoverHeader
 } from '@chakra-ui/react'
 import { MdBuild } from 'react-icons/md'
-import { BiPlus, BiEdit } from 'react-icons/bi'
+import { BiPlus } from 'react-icons/bi'
 import { IoPersonRemoveOutline } from 'react-icons/io5'
-import { VscArrowLeft, VscOrganization } from 'react-icons/vsc'
-import { RiUserAddLine } from 'react-icons/ri'
+import { VscOrganization } from 'react-icons/vsc'
 import styled from '@emotion/styled'
 import { css } from '@emotion/react'
 import Head from './Head'
-import { changeAdminRights, getOwnTeamData, getTeamData, removeUser, resendInvitation } from 'lib/manageClientService'
-import { closeExplanationActiveStyles, closeExplanationHoverStyles } from 'elements/Button'
-import { IoMdClose } from 'react-icons/io'
+import { getOwnTeamData, removeUser, resendInvitation } from 'lib/manageClientService'
 import InviteModalContent from './modal/InviteContent'
 import { SiMinutemailer } from 'react-icons/si'
 import { INVITE_TIME_LIMIT } from 'constants/registrationStatus'
-import { TiArrowDownOutline, TiArrowUpOutline } from 'react-icons/ti'
 import { BsInfoCircle } from 'react-icons/bs'
 import FocusLock from 'react-focus-lock'
 import { usePagination } from 'hooks/usePagination'
@@ -60,14 +54,6 @@ const ActionButton = styled(Button)`
   padding-right: 5px;
   outline: none;
   border: none;
-`
-
-const AddButton = styled(Button)`
-  span {
-    margin-inline-end: 0;
-  }
-  padding-left: 5px;
-  padding-right: 5px;
 `
 
 const ThTC = styled(Th)`
@@ -113,16 +99,7 @@ const PaginationCSS = css`
 
 const THeadHeight = 42
 
-type Team = {
-  members: { [key: string]: any }
-  maxMembers: number
-  teamId: string
-  teamDisplayName: string
-  forceReload?: boolean
-}
-
 export function TeamOnlyView() {
-  const [ errorMessage, setErrorMessage ] = useState('')
   const [ loadingState, setLoadingState ] = useState('initial')
   const [ team, setTeam ]: [any, any] = useState({ members: []})
   const { isOpen, onOpen, onClose } = useDisclosure()
@@ -133,22 +110,19 @@ export function TeamOnlyView() {
   const isMobile: boolean = useBreakpointValue({ base: true, sm: false })
   const toast = useToast()
   const { user } = useContext(UserContext)
-  const { context, updateContext, storeContext } = useContext(OrganizationContext)
-
+  const { context, storeContext } = useContext(OrganizationContext)
 
   const membersCount = useMemo(() => {
     return Object.keys(team.members).length
   }, [team])
 
-  // @ts-ignore
-  useEffect(async () => {
-    storeContext({ closeModal: onClose })
-    setLoadingState('loading')
-    const { team, message } = await getOwnTeamData()
+  const loadTeam = useCallback(async (inBackground?: boolean) => {
+    !inBackground && setLoadingState('loading')
+    const { team, message } = await getOwnTeamData(inBackground)
     if (team) {
       setTeam(team)
     }
-    setLoadingState('loaded')
+    !inBackground && setLoadingState('loaded')
     if (message) {
       toast({
         title: "Failed to reload team data",
@@ -159,6 +133,18 @@ export function TeamOnlyView() {
       })
     }
   }, [])
+
+  useEffect(() => {
+    storeContext({ closeModal: onClose, view: 'teamOnly' })
+    loadTeam()
+  }, [])
+
+  useEffect(() => {
+    if (context.reload) {
+      loadTeam(true)
+      storeContext({ reload: false })
+    }
+  }, [context])
 
   const openNameTooltip = useCallback(() => {
     setIsNameTooltipOpen(true)
@@ -250,10 +236,10 @@ export function TeamOnlyView() {
                       loadingState={loadingState}
                       team={team}
                       toast={toast}
-                      storeCtx={() => []}
                       nth={nth}
                       accountId={user.accountId}
                       isMobile={isMobile}
+                      storeContext={storeContext}
                     />
                     ))
                   : null
@@ -283,7 +269,7 @@ export function TeamOnlyView() {
       <Modal isOpen={isOpen} onClose={onClose} isCentered size="sm" >
         <ModalOverlay />
         <StyledModalContent>
-          <InviteModalContent memberLimit={team.maxMembers - membersCount} teamId={team.teamId} view='team'/>
+          <InviteModalContent memberLimit={team.maxMembers - membersCount} teamId={team.teamId}/>
         </StyledModalContent>
       </Modal>
     </>
@@ -291,23 +277,15 @@ export function TeamOnlyView() {
 }
 
 
-const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeCtx, nth, accountId, isMobile }) => {
+const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, nth, accountId, isMobile, storeContext }) => {
   const [ isInviteTooltipOpen, setIsInviteTooltipOpen ]: [any, any] = useState(false)
   const [ inviteTimeoutId, setInviteTimeoutId ]: [any, any] = useState(0)
-  const [ isAddTooltipOpen, setIsAddTooltipOpen ]: [any, any] = useState(false)
-  const [ addTimeoutId, setAddTimeoutId ]: [any, any] = useState(0)
   const [ isDeleteTooltipOpen, setIsDeleteTooltipOpen ]: [any, any] = useState(false)
   const [ deleteTimeoutId, setDeleteTimeoutId ]: [any, any] = useState(0)
-  const [ isAdminTooltipOpen, setIsAdminTooltipOpen ]: [any, any] = useState(false)
-  const [ adminTimeoutId, setAdminTimeoutId ]: [any, any] = useState(0)
-  const [ isRemoveTooltipOpen, setIsRemoveTooltipOpen ]: [any, any] = useState(false)
-  const [ removeTimeoutId, setRemoveTimeoutId ]: [any, any] = useState(0)
   const [ working, setWorking ] = useState(false)
   const rowRef: React.Ref<HTMLTableRowElement> = useRef()
   const loadingRef: React.Ref<HTMLDivElement> = useRef()
-
   const isOwnUser = member.accountId === accountId
-  console.log(isMobile)
   
   const openInviteTooltip = useCallback(() => {
     setIsInviteTooltipOpen(true)
@@ -323,20 +301,6 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
     setIsInviteTooltipOpen(false)
   }, [])
 
-  const openAddTooltip = useCallback(() => {
-    setIsAddTooltipOpen(true)
-    clearTimeout(addTimeoutId)
-    const tid = setTimeout(() => {
-      setIsAddTooltipOpen(false)
-    },2000)
-    setAddTimeoutId(tid)
-
-  }, [addTimeoutId])
-
-  const closeAddTooltip = useCallback(() => {
-    setIsAddTooltipOpen(false)
-  }, [])
-
   const openDeleteTooltip = useCallback(() => {
     setIsDeleteTooltipOpen(true)
     clearTimeout(deleteTimeoutId)
@@ -350,41 +314,12 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
   const closeDeleteTooltip = useCallback(() => {
     setIsDeleteTooltipOpen(false)
   }, [])
-
-  const openAdminTooltip = useCallback(() => {
-    setIsAdminTooltipOpen(true)
-    clearTimeout(adminTimeoutId)
-    const tid = setTimeout(() => {
-      setIsAdminTooltipOpen(false)
-    }, 2000)
-    setAdminTimeoutId(tid)
-
-  }, [adminTimeoutId])
-
-  const closeAdminTooltip = useCallback(() => {
-    setIsAdminTooltipOpen(false)
-  }, [])
-
-  const openRemoveTooltip = useCallback(() => {
-    setIsRemoveTooltipOpen(true)
-    clearTimeout(removeTimeoutId)
-    const tid = setTimeout(() => {
-      setIsRemoveTooltipOpen(false)
-    }, 2000)
-    setRemoveTimeoutId(tid)
-
-  }, [removeTimeoutId])
-
-  const closeRemoveTooltip = useCallback(() => {
-    setIsRemoveTooltipOpen(false)
-  }, [])
-
   const onRemoveUser = useCallback(async () => {
     setWorking(true)
     const { message } = await removeUser(member.accountId, team.teamId)
     setWorking(false)
     if (message === 'OK') {
-      storeCtx({ reload: true, updateTeam: true })
+      storeContext({ reload: true })
     } else {
       toast({
         title: "Failed removing the user",
@@ -394,14 +329,14 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
         isClosable: true,
       })
     }
-  }, [member, team, toast, storeCtx])
+  }, [member, team, toast, storeContext])
 
   const onResendInvitation = useCallback(async () => {
     setWorking(true)
     const { message } = await resendInvitation(member.accountId, team)
     setWorking(false)
     if (message === 'OK') {
-      storeCtx({ reload: true, updateTeam: true }) // AT date can change so we refresh it.
+      storeContext({ reload: true }) // AT date can change so we refresh it.
       toast({
         title: "Invitation resent",
         status: "success",
@@ -417,11 +352,11 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
         isClosable: true,
       })
     }
-  }, [member, team, toast, storeCtx])
+  }, [member, team, toast, storeContext])
 
   useEffect(() => {
     if (loadingRef.current) {
-      const { width, height, top } = rowRef.current.getBoundingClientRect()
+      const { width, height } = rowRef.current.getBoundingClientRect()
       loadingRef.current.style.width = `${width}px`
       loadingRef.current.style.height = `${height}px`
       loadingRef.current.style.top = `${THeadHeight + (nth * height)}px`
@@ -483,50 +418,6 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
       />
     </Tooltip>
   ), [tooltipStart, isInviteTooltipOpen, openInviteTooltip, closeInviteTooltip])
-
-  const PromoteAdminRenderFn = useCallback(onClick => (
-    <Tooltip
-      label="Promote To Team Admin"
-      aria-label="A tooltip saying: Promote To Team Admin"
-      fontSize="sm"
-      placement={tooltipStart}
-      closeOnClick
-      isOpen={isAdminTooltipOpen}
-    >
-      <ActionButton
-        leftIcon={<TiArrowUpOutline fontSize='1.35rem' />}
-        aria-label="Promote To Team Admin"
-        variant="outline"
-        size='sm'
-        colorScheme='blue'
-        onClick={onClick}
-        onMouseEnter={openAdminTooltip}
-        onMouseLeave={closeAdminTooltip}
-      />
-    </Tooltip>
-  ), [tooltipStart, isAdminTooltipOpen, openAdminTooltip, closeAdminTooltip])
-
-  const RevokeAdminRenderFn = useCallback(onClick => (
-    <Tooltip
-      label="Remove Admin Rights"
-      aria-label="A tooltip saying: Remove Admin Rights"
-      fontSize="sm"
-      placement={tooltipStart}
-      closeOnClick
-      isOpen={isRemoveTooltipOpen}
-    >
-      <ActionButton
-        leftIcon={<TiArrowDownOutline fontSize='1.35rem' />}
-        aria-label="Remove Admin Rights"
-        variant="outline"
-        size='sm'
-        colorScheme='red'
-        onClick={onClick}
-        onMouseEnter={openRemoveTooltip}
-        onMouseLeave={closeRemoveTooltip}
-      />
-    </Tooltip>
-  ), [tooltipStart, isRemoveTooltipOpen, openRemoveTooltip, closeRemoveTooltip])
 
   return (
   <>
