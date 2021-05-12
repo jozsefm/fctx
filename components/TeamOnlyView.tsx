@@ -31,7 +31,7 @@ import {
 import NextLink from 'next/link'
 import { MdBuild } from 'react-icons/md'
 import { BiPlus } from 'react-icons/bi'
-import { IoPersonRemoveOutline, IoSadOutline } from 'react-icons/io5'
+import { IoPersonRemoveOutline, IoSadOutline, IoSettingsOutline } from 'react-icons/io5'
 import { VscOrganization, VscRefresh } from 'react-icons/vsc'
 import styled from '@emotion/styled'
 import { css } from '@emotion/react'
@@ -112,6 +112,7 @@ export function TeamOnlyView() {
   const { user } = useContext(UserContext)
   const { context, storeContext } = useContext(OrganizationContext)
   const [ error, setError ] = useState('')
+  const [ editing, setEditing ] = useState(false)
   const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
   const isMobile: boolean = useBreakpointValue({ base: true, sm: false })
   const toast = useToast()
@@ -164,7 +165,6 @@ export function TeamOnlyView() {
       setIsNameTooltipOpen(false)
     }, 2200)
     setNameTimeoutId(tid)
-
   }, [nameTimeoutId])
 
   const closeNameTooltip = useCallback(() => {
@@ -181,24 +181,67 @@ export function TeamOnlyView() {
     storeContext({ reload: true, retry: true })
   }, [storeContext])
 
-  return ( error ? (
+  const onSettings = useCallback(() => {
+    setEditing(true)
+  }, [])
+
+  return (<>
+    <Head title='Manage Team • Full Context Development' />
+    {error
+      ? <ErrorState onRetry={onRetry} />
+      : !editing ?
+        <NormalState
+          w1={w1}
+          w2={w2}
+          w3={w3}
+          loadingState={loadingState}
+          team={team}
+          onOpen={onOpen}
+          membersCount={membersCount}
+          onSettings={onSettings}
+          tooltipStart={tooltipStart}
+          isNameTooltipOpen={isNameTooltipOpen}
+          openNameTooltip={openNameTooltip}
+          closeNameTooltip={closeNameTooltip}
+          currentPage={currentPage}
+          toast={toast}
+          isMobile={isMobile}
+          storeContext={storeContext}
+          maxPage={maxPage}
+          onPrevPage={onPrevPage}
+          onNextPage={onNextPage}
+          isOpen={isOpen}
+          onClose={onClose}
+          user={user}
+        />
+      : <EditState team={team}/>
+  }
+  </>)
+}
+
+const ErrorState = ({ onRetry }) => {
+  return (
+    <Flex maxW='800px' mt='100px' flexDirection='column' alignItems='center'>
+      <Icon as={IoSadOutline} h='4rem' w='4rem' />
+      <Text fontSize='2.6rem' textAlign='center'>We are extremly sorry but due to some technical problems we couldn't load your teams's data.</Text>
+      <Text mt='30px' fontSize='1.5rem' color='gray'>
+        Please try again and if the problem persists <Text color='#5a6faf' as='span' _hover={LinkHoverStyle}>
+          <Link href='/support' as={NextLink}>contact support</Link>
+        </Text>.
+      </Text>
+      <Button leftIcon={<VscRefresh fontSize='1.5rem' />} variant="outline" size='md' mt='30px' onClick={onRetry}>
+        Refresh
+      </Button>
+    </Flex>
+  )
+}
+
+const NormalState = ({
+  w1, w2, w3, loadingState, team, onOpen, membersCount, onSettings, tooltipStart, isNameTooltipOpen, openNameTooltip, closeNameTooltip,
+  currentPage, toast, isMobile, storeContext, maxPage, onPrevPage, onNextPage, isOpen, onClose, user
+}) => {
+  return (
     <>
-      <Flex maxW='800px' mt='100px' flexDirection='column' alignItems='center'>
-        <Icon as={IoSadOutline} h='4rem' w='4rem' />
-        <Text fontSize='2.6rem' textAlign='center'>We are extremly sorry but due to some technical problems we couldn't load your teams's data.</Text>
-        <Text mt='30px' fontSize='1.5rem' color='gray'>
-          Please try again and if the problem persists <Text color='#5a6faf' as='span' _hover={LinkHoverStyle}>
-            <Link href='/support' as={NextLink}>contact support</Link>
-          </Text>.
-            </Text>
-        <Button leftIcon={<VscRefresh fontSize='1.5rem' />} variant="outline" size='md' mt='30px' onClick={onRetry}>
-          Refresh
-            </Button>
-      </Flex>
-    </>
-    ) : (
-    <>
-      <Head title='Manage Team • Full Context Development' />
       <Heading as="h1" size="lg" color='black' textAlign='center' mt='20px' w='100%'>
         <Flex w='100%'>
           <Flex w={w1}></Flex>
@@ -215,10 +258,10 @@ export function TeamOnlyView() {
       {Boolean(team)
         ? (
           <>
-            <Heading as='h2' size='md' mb={['25px', '25px']} mt='8px' textTransform='uppercase' fontSize='1rem' textAlign='center'>
+            <Heading as='h2' size='md' mb='25px' mt='8px' textTransform='uppercase' fontSize='1rem' textAlign='center'>
               <Icon as={VscOrganization} w='1.5rem' h='1.5rem' m='0 auto' mb='8px' display='block' /><Text as='span' lineHeight='1.5rem'>team overview</Text>
             </Heading>
-            <Stack direction="row" spacing={4} mb={['35px', '35px']} justifyContent='space-between' w='100%'>
+            <Stack direction="row" spacing={4} mb='35px' justifyContent='space-between' w='100%'>
               <Flex w='33.3333%' justifyContent='flex-start'>
                 <Button leftIcon={<BiPlus />} variant="outline" size='sm' onClick={onOpen}>
                   Invite members
@@ -228,7 +271,7 @@ export function TeamOnlyView() {
                 <Text>Member count: {membersCount}/{team.maxMembers || 0}</Text>
               </Flex>
               <Flex w='33.3333%' justifyContent='flex-end'>
-                <Button leftIcon={<MdBuild />} variant="outline" size='sm'>
+                <Button leftIcon={<MdBuild />} variant="outline" size='sm' onClick={onSettings}>
                   Team Settings
                 </Button>
               </Flex>
@@ -303,10 +346,22 @@ export function TeamOnlyView() {
         </StyledModalContent>
       </Modal>
     </>
-    )
   )
 }
 
+const EditState = ({team}) => {
+  return (
+    <Flex flexDir='column'>
+      <Flex flexDir='row' alignItems='center' h='50px' m='30px 0'>
+        <Icon as={IoSettingsOutline} w='2rem' h='2rem' display='inline-block' mr='15px'/>
+        <Heading as="h1" size="lg" color='black' textAlign='center' w='100%'>
+          <Text>Team Settings - { team.teamDisplayName }</Text>
+        </Heading>
+      </Flex>
+      <Text>Well, this is under active development, so for now the only action possible here is:</Text>
+    </Flex>
+  )
+}
 
 const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, nth, accountId, isMobile, storeContext }) => {
   const [ isInviteTooltipOpen, setIsInviteTooltipOpen ]: [any, any] = useState(false)

@@ -179,7 +179,6 @@ export function TeamView({ onNavigation }) {
       setIsNameTooltipOpen(false)
     }, 2200)
     setNameTimeoutId(tid)
-
   }, [nameTimeoutId])
 
   const closeNameTooltip = useCallback(() => {
@@ -338,7 +337,6 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
       setIsInviteTooltipOpen(false)
     }, 2000)
     setInviteTimeoutId(tid)
-    
   }, [inviteTimeoutId])
 
   const closeInviteTooltip = useCallback(() => {
@@ -352,7 +350,6 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
       setIsDeleteTooltipOpen(false)
     }, 2000)
     setDeleteTimeoutId(tid)
-
   }, [deleteTimeoutId])
 
   const closeDeleteTooltip = useCallback(() => {
@@ -366,7 +363,6 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
       setIsAdminTooltipOpen(false)
     }, 2000)
     setAdminTimeoutId(tid)
-
   }, [adminTimeoutId])
 
   const closeAdminTooltip = useCallback(() => {
@@ -380,7 +376,6 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
       setIsRemoveTooltipOpen(false)
     }, 2000)
     setRemoveTimeoutId(tid)
-
   }, [removeTimeoutId])
 
   const closeRemoveTooltip = useCallback(() => {

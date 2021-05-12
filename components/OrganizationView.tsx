@@ -101,7 +101,6 @@ export function OrganizationView(props) {
       setIsEditTooltipOpen(false)
     }, 2000)
     setEditTimeoutId(tid)
-    
   }, [editTimeoutId])
 
   const closeEditTooltip = useCallback(() => {
@@ -115,7 +114,6 @@ export function OrganizationView(props) {
       setIsAddTooltipOpen(false)
     },2000)
     setAddTimeoutId(tid)
-
   }, [addTimeoutId])
 
   const closeAddTooltip = useCallback(() => {
