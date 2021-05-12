@@ -166,8 +166,8 @@ export function TeamView({ onNavigation }) {
       }
     } else if (force) {
       // this only happens when we removed every user from the team
-      // so obviously there will be no members but we still want to
-      // update the UI to the new, now empty state.
+      // so obviously there will be no members so the previous set will not execute
+      // but we still want to update the UI to the new, now empty state.
       setTeamMembers([])
     }
   }, [team])

@@ -15,11 +15,11 @@ export default function ManageTeamAccounts() {
 
 
 const PageContent = () => {
-  const [teams, setTeams]: [any[], any] = useState([])
-  const [orgName, setOrgName] = useState('')
-  const [view, setView] = useState('org')
-  const [error, setError] = useState('')
-  const {context, updateContext, storeContext} = useContext(OrganizationContext)
+  const [ teams, setTeams ]: [any[], any] = useState([])
+  const [ orgName, setOrgName ] = useState('')
+  const [ view, setView ] = useState('org')
+  const [ error, setError ] = useState('')
+  const { context, updateContext, storeContext } = useContext(OrganizationContext)
   const { user } = useContext(UserContext)
 
   const loadOrgData = useCallback((force?: boolean) => {

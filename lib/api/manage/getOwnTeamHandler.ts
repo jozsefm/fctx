@@ -3,7 +3,7 @@ import { checkSessionUser, authorizeTeamAdmin, getDetailedTeamData } from "./gen
 
 export const handleGetOwnTeamRequest = async (req, logger) => {
   let vr //validation result
-  const { sessionError, accountId, sender, teamData } = checkSessionUser(req.session?.get('user'), logger, true)
+  const { sessionError, accountId, teamData } = checkSessionUser(req.session?.get('user'), logger, true)
   
   if (sessionError) {
     return { status: 400, message: sessionError }

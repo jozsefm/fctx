@@ -29,14 +29,6 @@ import { normalize } from 'lib/normalizeString'
 const Error = styled(Box)`
   display: flex;
 `
-const SignInLink = styled.a`
-  color: #0000c7;
-  
-  &:hover {
-    text-decoration: underline;
-    cursor: pointer;
-  }
-`
 
 const modalCloseHoverStyles = { backgroundColor: '#CCC' }
 

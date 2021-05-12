@@ -32,6 +32,7 @@ import styled from '@emotion/styled'
 import Head from '../components/Head'
 import InviteModalContent from './modal/InviteContent'
 import { OrganizationContext } from 'contexts/OrganizationProvider'
+import { LinkHoverStyle } from 'elements/Link'
 
 const ActionButton = styled(Button)`
   span {
@@ -57,11 +58,6 @@ const StyledModalContent = styled(ModalContent)`
   background-color: #EEE;
 `
 
-const LinkHoverStyle = {
-  color: '#5070ee',
-  textDecor: 'underline'
-}
-
 export function OrganizationView(props) {
   const { teams, orgName, onNavigation, error } = props
   const [ isEditTooltipOpen, setIsEditTooltipOpen ]: [any, any] = useState(false)
@@ -69,12 +65,12 @@ export function OrganizationView(props) {
   const [ isAddTooltipOpen, setIsAddTooltipOpen ]: [any, any] = useState(false)
   const [ addTimeoutId, setAddTimeoutId ]: [any, any] = useState(0)
   const [ isDeleteTooltipOpen, setIsDeleteTooltipOpen ]: [any, any] = useState(false)
-  const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
   const { isOpen, onOpen, onClose } = useDisclosure()
   const [ memberLimit, setMemberLimit ] = useState(0)
-  const [currentTeamId, setCurrentTeamId] = useState('')
+  const [ currentTeamId, setCurrentTeamId ] = useState('')
   const { context, updateContext, storeContext } = useContext(OrganizationContext)
   const [ delayContextUpdate, setDelayContextUpdate ] = useState(false)
+  const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
 
   const onRetry = useCallback(() => {
     updateContext(context, { reload: true, loading: true })

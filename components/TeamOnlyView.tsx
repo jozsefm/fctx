@@ -25,12 +25,14 @@ import {
   Popover,
   PopoverTrigger,
   PopoverContent,
-  PopoverHeader
+  PopoverHeader,
+  Link
 } from '@chakra-ui/react'
+import NextLink from 'next/link'
 import { MdBuild } from 'react-icons/md'
 import { BiPlus } from 'react-icons/bi'
-import { IoPersonRemoveOutline } from 'react-icons/io5'
-import { VscOrganization } from 'react-icons/vsc'
+import { IoPersonRemoveOutline, IoSadOutline } from 'react-icons/io5'
+import { VscOrganization, VscRefresh } from 'react-icons/vsc'
 import styled from '@emotion/styled'
 import { css } from '@emotion/react'
 import Head from './Head'
@@ -44,6 +46,7 @@ import { usePagination } from 'hooks/usePagination'
 import PaginationControls from 'elements/PaginationControls'
 import { UserContext } from 'contexts/UserProvider'
 import { OrganizationContext } from 'contexts/OrganizationProvider'
+import { LinkHoverStyle } from 'elements/Link'
 
 
 const ActionButton = styled(Button)`
@@ -101,36 +104,44 @@ const THeadHeight = 42
 
 export function TeamOnlyView() {
   const [ loadingState, setLoadingState ] = useState('initial')
-  const [ team, setTeam ]: [any, any] = useState({ members: []})
+  const [ team, setTeam ]: [any, any] = useState({ members: [] })
   const { isOpen, onOpen, onClose } = useDisclosure()
   const [ isNameTooltipOpen, setIsNameTooltipOpen ]: [any, any] = useState(false)
   const [ nameTimeoutId, setNameTimeoutId ]: [any, any] = useState(0)
   const [ currentPage, maxPage, onPrevPage, onNextPage ] = usePagination(team.members)
+  const { user } = useContext(UserContext)
+  const { context, storeContext } = useContext(OrganizationContext)
+  const [ error, setError ] = useState('')
   const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
   const isMobile: boolean = useBreakpointValue({ base: true, sm: false })
   const toast = useToast()
-  const { user } = useContext(UserContext)
-  const { context, storeContext } = useContext(OrganizationContext)
 
   const membersCount = useMemo(() => {
     return Object.keys(team.members).length
   }, [team])
 
-  const loadTeam = useCallback(async (inBackground?: boolean) => {
-    !inBackground && setLoadingState('loading')
-    const { team, message } = await getOwnTeamData(inBackground)
+  const loadTeam = useCallback(async (force?: boolean, showLoading?: boolean) => {
+    const firstLoad = loadingState === 'initial'
+    setError('')
+    ;(showLoading || !force) && setLoadingState('loading')
+    const { team, message } = await getOwnTeamData(force)
     if (team) {
       setTeam(team)
     }
-    !inBackground && setLoadingState('loaded')
+    ;(showLoading || !force) && setLoadingState('loaded')
     if (message) {
-      toast({
-        title: "Failed to reload team data",
-        description: message,
-        status: "error",
-        duration: 9000,
-        isClosable: true,
-      })
+      if (firstLoad) {
+        setError(message)
+        setLoadingState('initial')
+      } else {
+        toast({
+          title: "Failed to reload team data",
+          description: message,
+          status: "error",
+          duration: 9000,
+          isClosable: true,
+        })
+      }
     }
   }, [])
 
@@ -141,10 +152,10 @@ export function TeamOnlyView() {
 
   useEffect(() => {
     if (context.reload) {
-      loadTeam(true)
-      storeContext({ reload: false })
+      loadTeam(true, context.retry)
+      storeContext({ reload: false, retry: false })
     }
-  }, [context])
+  }, [context, loadingState])
 
   const openNameTooltip = useCallback(() => {
     setIsNameTooltipOpen(true)
@@ -160,13 +171,32 @@ export function TeamOnlyView() {
     setIsNameTooltipOpen(false)
   }, [])
 
-  const  [ w1, w2, w3 ] = useMemo(() => {
+  const [w1, w2, w3] = useMemo(() => {
     return loadingState === 'loading'
-      ? ['10%', '80%' ,'10%']
-      : ['33.3333%', '33.3333%' ,'33.3333%']
+      ? ['10%', '80%', '10%']
+      : ['33.3333%', '33.3333%', '33.3333%']
   }, [loadingState])
 
-  return (
+  const onRetry = useCallback(() => {
+    storeContext({ reload: true, retry: true })
+  }, [storeContext])
+
+  return ( error ? (
+    <>
+      <Flex maxW='800px' mt='100px' flexDirection='column' alignItems='center'>
+        <Icon as={IoSadOutline} h='4rem' w='4rem' />
+        <Text fontSize='2.6rem' textAlign='center'>We are extremly sorry but due to some technical problems we couldn't load your teams's data.</Text>
+        <Text mt='30px' fontSize='1.5rem' color='gray'>
+          Please try again and if the problem persists <Text color='#5a6faf' as='span' _hover={LinkHoverStyle}>
+            <Link href='/support' as={NextLink}>contact support</Link>
+          </Text>.
+            </Text>
+        <Button leftIcon={<VscRefresh fontSize='1.5rem' />} variant="outline" size='md' mt='30px' onClick={onRetry}>
+          Refresh
+            </Button>
+      </Flex>
+    </>
+    ) : (
     <>
       <Head title='Manage Team • Full Context Development' />
       <Heading as="h1" size="lg" color='black' textAlign='center' mt='20px' w='100%'>
@@ -241,25 +271,25 @@ export function TeamOnlyView() {
                       isMobile={isMobile}
                       storeContext={storeContext}
                     />
-                    ))
+                  ))
                   : null
                 }
               </Tbody>
             </Table>
             {
               team.members.length > 5
-              ? <PaginationControls
-                  currentPage={currentPage}
-                  maxPage={maxPage}
-                  onPrevPage={onPrevPage}
-                  onNextPage={onNextPage}
-                  customStyles={PaginationCSS}
-                />
-              : null
+                ? <PaginationControls
+                    currentPage={currentPage}
+                    maxPage={maxPage}
+                    onPrevPage={onPrevPage}
+                    onNextPage={onNextPage}
+                    customStyles={PaginationCSS}
+                  />
+                : null
             }
-            {loadingState === 'loaded' && !Boolean(membersCount) && ( 
+            {loadingState === 'loaded' && !Boolean(membersCount) && (
               <Flex justifyContent='center' w='100%' mt='50px' flexDir='column'>
-                <Text textAlign='center'>This team doesn't have any members yet, start inviting them now.</Text>   
+                <Text textAlign='center'>This team doesn't have any members yet, start inviting them now.</Text>
               </Flex>)
             }
           </>
@@ -269,10 +299,11 @@ export function TeamOnlyView() {
       <Modal isOpen={isOpen} onClose={onClose} isCentered size="sm" >
         <ModalOverlay />
         <StyledModalContent>
-          <InviteModalContent memberLimit={team.maxMembers - membersCount} teamId={team.teamId}/>
+          <InviteModalContent memberLimit={team.maxMembers - membersCount} teamId={team.teamId} />
         </StyledModalContent>
       </Modal>
     </>
+    )
   )
 }
 
