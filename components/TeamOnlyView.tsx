@@ -26,7 +26,15 @@ import {
   PopoverTrigger,
   PopoverContent,
   PopoverHeader,
-  Link
+  Link,
+  VStack,
+  FormControl,
+  FormLabel,
+  InputGroup,
+  Input,
+  FormErrorMessage,
+  InputRightElement,
+  FormHelperText
 } from '@chakra-ui/react'
 import NextLink from 'next/link'
 import { MdBuild } from 'react-icons/md'
@@ -47,6 +55,8 @@ import PaginationControls from 'elements/PaginationControls'
 import { UserContext } from 'contexts/UserProvider'
 import { OrganizationContext } from 'contexts/OrganizationProvider'
 import { LinkHoverStyle } from 'elements/Link'
+import { CheckIcon } from '@chakra-ui/icons'
+import { inputPlaceholderStyles } from 'elements/Input'
 
 
 const ActionButton = styled(Button)`
@@ -351,14 +361,40 @@ const NormalState = ({
 
 const EditState = ({team}) => {
   return (
-    <Flex flexDir='column'>
-      <Flex flexDir='row' alignItems='center' h='50px' m='30px 0'>
+    <Flex flexDir='column' alignItems='center'>
+      <Flex flexDir='row' alignItems='center' justifyContent='center' h='50px' m='30px 0'>
         <Icon as={IoSettingsOutline} w='2rem' h='2rem' display='inline-block' mr='15px'/>
-        <Heading as="h1" size="lg" color='black' textAlign='center' w='100%'>
+        <Heading as="h1" size="lg" color='black' textAlign='center'>
           <Text>Team Settings - { team.teamDisplayName }</Text>
         </Heading>
       </Flex>
-      <Text>Well, this is under active development, so for now the only action possible here is:</Text>
+      <Text textAlign='center' color='gray'>Well, this is under active development, so for now the only action possible here is:</Text>
+      <Flex backgroundColor='white' border='1px solid #e1e1e1' borderRadius='8px' boxShadow='0px 0px 9px #d5d5d5' mt='50px' maxW='550px'>
+        <VStack spacing='30px'>
+          <Flex flexDir='column'>
+            <Text>Rename team:</Text>
+            <FormControl id="name" isRequired isInvalid={false}>
+                <FormLabel color='white'>Rename team:</FormLabel>
+                <InputGroup>
+                  <Input
+                    pr="4.5rem"
+                    type='text'
+                    placeholder="Enter your name"
+                    color='white'
+                    borderColor={true ? '#31FF91' : 'white'}
+                    required
+                    ref={null}
+                    onBlur={null}
+                    _placeholder={inputPlaceholderStyles}
+                  />
+                  {false && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
+                </InputGroup>
+                <FormErrorMessage>The name is missing or invalid</FormErrorMessage>
+                <FormHelperText color='white'>This is how you will be called in correspondence</FormHelperText>
+              </FormControl>
+          </Flex>
+        </VStack>
+      </Flex>
     </Flex>
   )
 }

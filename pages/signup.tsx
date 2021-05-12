@@ -1,4 +1,4 @@
-import {useState, useCallback, useRef, Ref, useMemo, useContext, useEffect} from 'react'
+import {useState, useCallback, useRef, Ref} from 'react'
 import {
   FormControl,
   FormLabel,
@@ -14,13 +14,6 @@ import {
   Heading,
   Box,
   Link,
-  Spinner,
-  Center,
-  Fade,
-  Alert,
-  AlertTitle,
-  AlertDescription,
-  AlertIcon,
   Container,
   Checkbox,
   Flex,
@@ -33,29 +26,24 @@ import {
   NumberIncrementStepper,
   NumberDecrementStepper
 } from '@chakra-ui/react'
-import { ExternalLinkIcon, WarningTwoIcon, CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
+import { CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
 import { IoPersonOutline } from 'react-icons/io5'
 import { VscOrganization } from 'react-icons/vsc'
 import styled from '@emotion/styled'
 import { useRouter } from 'next/router'
 import NextLink from 'next/link'
 import Head from '../components/Head'
-import { statusMap, resultMap } from '../lib/captchaResponseHelper'
-import { normalize } from '../lib/normalizeString'
+import { resultMap } from '../lib/captchaResponseHelper'
 import { validPassword } from '../lib/passwordValidator'
 import { unselectable } from '../styles/util'
 import { useEmailValidation } from '../hooks/useEmailValidation'
 import { Captcha } from '../components/Captcha'
-import { CaptchaContext } from '../contexts/CaptchaProvider'
 import { CaptchaSuccess } from '../components/success/signup/CaptchaSuccess'
-import { noBg, noOutline } from 'elements/Button'
+import { noBg } from 'elements/Button'
+import { inputPlaceholderStyles } from 'elements/Input'
 
 const SignupButton = styled(Button)`
   width: 100px;
-`
-
-const Error = styled(Box)`
-  display: flex;
 `
 
 const PasswordRequirementsText = styled.details`
@@ -98,15 +86,6 @@ const LegalLink = styled.a`
   }
 `
 
-const SignInLink = styled.a`
-  color: #0000c7;
-  
-  &:hover {
-    text-decoration: underline;
-    cursor: pointer;
-  }
-`
-
 const PassphraseUl = styled.ul`
   margin-top: -8px;
   margin-bottom: 8px;
@@ -116,12 +95,7 @@ const Agreement = styled(Text)`
   ${unselectable}
 `
 
-const modalCloseHoverStyles = { backgroundColor: '#CCC' }
-const inputPlaceholderStyles = { color: 'white' }
 const showPasswordIconHoverStyles = { color: '#319795' }
-
-const questionInit = { status: '', message: '', question: '', tip: '', link: '', number: -1 }
-const answerInit: { status: string; message: string; result?: string } = { status: statusMap.INITIAL, message: '', result: '' }
 
 export default function Signup(props) {
   const teamNameRef: Ref<HTMLInputElement> = useRef()
