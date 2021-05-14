@@ -20,11 +20,7 @@ import {
   Modal,
   ModalOverlay,
   ModalContent,
-  useToast,
-  Popover,
-  PopoverTrigger,
-  PopoverContent,
-  PopoverHeader
+  useToast
 } from '@chakra-ui/react'
 import { MdBuild } from 'react-icons/md'
 import { BiPlus } from 'react-icons/bi'
@@ -42,9 +38,10 @@ import { INVITE_TIME_LIMIT } from 'constants/registrationStatus'
 import { TiArrowDownOutline, TiArrowUpOutline } from 'react-icons/ti'
 import { OrganizationContext } from 'contexts/OrganizationProvider'
 import { BsInfoCircle } from 'react-icons/bs'
-import FocusLock from 'react-focus-lock'
 import { usePagination } from 'hooks/usePagination'
 import PaginationControls from 'elements/PaginationControls'
+import { TeamEditState } from './TeamEditState'
+import { ConfirmAction } from './ConfirmAction'
 
 
 const ActionButton = styled(Button)`
@@ -112,7 +109,6 @@ export function TeamView({ onNavigation }) {
   const { context, storeContext } = useContext(OrganizationContext)
   const [ delayContextUpdate, setDelayContextUpdate ] = useState(false)
   const team: Team = context.currentTeam
-  const [ errorMessage, setErrorMessage ] = useState('')
   const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
   const [ loadingState, setLoadingState ] = useState('initial')
   const [ teamMembers, setTeamMembers ]: [any, any] = useState(Object.keys(team.members).map(id => ({ email: id })))
@@ -121,6 +117,8 @@ export function TeamView({ onNavigation }) {
   const [ isNameTooltipOpen, setIsNameTooltipOpen ]: [any, any] = useState(false)
   const [ nameTimeoutId, setNameTimeoutId ]: [any, any] = useState(0)
   const [ currentPage, maxPage, onPrevPage, onNextPage ] = usePagination(teamMembers)
+  const [ editing, setEditing ] = useState(false)
+  const isMobile: boolean = useBreakpointValue({ base: true, sm: false })
 
   useEffect(() => {
     // because storeContext depends on the previous context state through the useCallback dependency in the Provider
@@ -157,7 +155,7 @@ export function TeamView({ onNavigation }) {
       !force && setLoadingState('loaded')
       if (message) {
         toast({
-          title: "Failed to reload team data",
+          title: "Failed to (re)load team data",
           description: message,
           status: "error",
           duration: 9000,
@@ -191,133 +189,182 @@ export function TeamView({ onNavigation }) {
       : ['33.3333%', '33.3333%' ,'33.3333%']
   }, [loadingState])
 
+  const openSettings = useCallback(() => {
+    setEditing(true)
+  }, [])
+
+  const closeSettings = useCallback(() => {
+    setEditing(false)
+  }, [])
+
+  return (<>
+    <Head title='Manage Team • Full Context Development' />
+    {!editing ?
+      <NormalState
+        w1={w1}
+        w2={w2}
+        w3={w3}
+        loadingState={loadingState}
+        team={team}
+        onOpen={onOpen}
+        membersCount={membersCount}
+        openSettings={openSettings}
+        tooltipStart={tooltipStart}
+        isNameTooltipOpen={isNameTooltipOpen}
+        openNameTooltip={openNameTooltip}
+        closeNameTooltip={closeNameTooltip}
+        currentPage={currentPage}
+        toast={toast}
+        isMobile={isMobile}
+        storeContext={storeContext}
+        maxPage={maxPage}
+        onPrevPage={onPrevPage}
+        onNextPage={onNextPage}
+        isOpen={isOpen}
+        onClose={onClose}
+        teamMembers={teamMembers}
+        onNavigation={onNavigation}
+      />
+    : <TeamEditState
+        team={team}
+        closeSettings={closeSettings}
+        toast={toast}
+        storeContext={storeContext}
+      />
+    }
+  </>)
+}
+
+const NormalState = ({
+  w1, w2, w3, loadingState, team, onOpen, membersCount, openSettings, tooltipStart, isNameTooltipOpen, openNameTooltip, closeNameTooltip,
+  currentPage, toast, isMobile, storeContext, maxPage, onPrevPage, onNextPage, isOpen, onClose, teamMembers, onNavigation
+}) => {
   return (
     <>
-      <Head title='Manage Team • Full Context Development' />
-      <Heading as="h1" size="lg" color='black' textAlign='center' mt='20px' w='100%'>
-        <Flex w='100%'>
-          <Flex w={w1}></Flex>
-          <Flex w={w2} justifyContent='center'>
-            <Text>{
-              loadingState === 'loading'
-                ? <span>Loading the {`${team.teamDisplayName}`} team <Spinner color="black" ml='15px' pos='relative' top='4px' /></span>
-                : team.teamDisplayName
-            }</Text>
-          </Flex>
-          <Flex w={w3} justifyContent='flex-end'>
-            <Flex
-              as='button'
-              onClick={onNavigation}
-              backgroundColor='var(--chakra-colors-blackAlpha-100)'
-              h='40px'
-              w='40px'
-              borderRadius='50%'
-              justifyContent='center'
-              alignItems='center'
-              color='rgb(142, 142, 142)'
-              _hover={closeExplanationHoverStyles}
-              _active={closeExplanationActiveStyles}
-              _focus={closeExplanationActiveStyles}
-            >
-              <IoMdClose fontSize='1.2em'/>
-            </Flex>
+    <Heading as="h1" size="lg" color='black' textAlign='center' mt='20px' w='100%'>
+      <Flex w='100%'>
+        <Flex w={w1}></Flex>
+        <Flex w={w2} justifyContent='center'>
+          <Text>{
+            loadingState === 'loading'
+              ? <span>Loading the {`${team.teamDisplayName}`} team <Spinner color="black" ml='15px' pos='relative' top='4px' /></span>
+              : team.teamDisplayName
+          }</Text>
+        </Flex>
+        <Flex w={w3} justifyContent='flex-end'>
+          <Flex
+            as='button'
+            onClick={onNavigation}
+            backgroundColor='var(--chakra-colors-blackAlpha-100)'
+            h='40px'
+            w='40px'
+            borderRadius='50%'
+            justifyContent='center'
+            alignItems='center'
+            color='rgb(142, 142, 142)'
+            _hover={closeExplanationHoverStyles}
+            _active={closeExplanationActiveStyles}
+            _focus={closeExplanationActiveStyles}
+          >
+            <IoMdClose fontSize='1.2em'/>
           </Flex>
         </Flex>
-      </Heading>
-      {Boolean(team)
-        ? (
-          <>
-            <Heading as='h2' size='md' mb={['25px', '25px']} mt='8px' textTransform='uppercase' fontSize='1rem' textAlign='center'>
-              <Icon as={VscOrganization} w='1.5rem' h='1.5rem' m='0 auto' mb='8px' display='block' /><Text as='span' lineHeight='1.5rem'>team overview</Text>
-            </Heading>
-            <Stack direction="row" spacing={4} mb={['35px', '35px']} justifyContent='space-between' w='100%'>
-              <Flex w='33.3333%' justifyContent='flex-start'>
-                <Button leftIcon={<BiPlus />} variant="outline" size='sm' onClick={onOpen}>
-                  Invite members
-                </Button>
-              </Flex>
-              <Flex w='33.3333%' justifyContent='center'>
-                <Text>Member count: {membersCount}/{team.maxMembers}</Text>
-              </Flex>
-              <Flex w='33.3333%' justifyContent='flex-end'>
-                <Button leftIcon={<MdBuild />} variant="outline" size='sm'>
-                  Team Settings
-                </Button>
-              </Flex>
-            </Stack>
-            <Table variant="simple" minW='700px' pos='relative'>
-              <Thead height={`${THeadHeight}px`}>
-                <Tr backgroundColor='#f2f2f2'>
-                  <Th textAlign="center">
-                    <Tooltip
-                      label="The name can only be changed by the user"
-                      aria-label="A tooltip saying: The name can only be changed by the user"
-                      fontSize="sm"
-                      placement={tooltipStart}
-                      closeOnClick
-                      isOpen={isNameTooltipOpen}
-                    >
-                      <Text onMouseEnter={openNameTooltip} onMouseLeave={closeNameTooltip} onClick={openNameTooltip}>
-                        Name<Icon as={BsInfoCircle} fontSize='0.75rem' ml='3px' pos='relative' top='-2px' />
-                      </Text>
-                    </Tooltip>
-                  </Th>
-                  <ThTC>Email</ThTC>
-                  <Th textAlign="center">Status</Th>
-                  <Th textAlign="center">At</Th>
-                  <Th textAlign="center">Actions</Th>
-                </Tr>
-              </Thead>
-              <Tbody>
-                {Boolean(team.members)
-                  ? teamMembers.slice(currentPage * 5, (currentPage * 5) + 5).map((member, nth) => (
-                    <MemberDetails
-                      key={member.email}
-                      member={member}
-                      tooltipStart={tooltipStart}
-                      loadingState={loadingState}
-                      team={team}
-                      toast={toast}
-                      storeCtx={storeContext}
-                      nth={nth}
-                    />
-                    ))
-                  : null
-                }
-              </Tbody>
-            </Table>
-            {
-              teamMembers.length > 5
-              ? <PaginationControls
-                  currentPage={currentPage}
-                  maxPage={maxPage}
-                  onPrevPage={onPrevPage}
-                  onNextPage={onNextPage}
-                  customStyles={PaginationCSS}
-                />
-              : null
-            }
-            {!Boolean(membersCount) && ( 
-              <Flex justifyContent='center' w='100%' mt='50px' flexDir='column'>
-                <Text textAlign='center'>This team doesn't have any members yet, start inviting them now.</Text>   
-              </Flex>)
-            }
-          </>
-        )
-        : <Text mt='40px'>Something gone wrong on our side, please try again and if the problem persists, contact support.</Text>
-      }
-      <Modal isOpen={isOpen} onClose={onClose} isCentered size="sm" >
-        <ModalOverlay />
-        <StyledModalContent>
-          <InviteModalContent memberLimit={team.maxMembers - membersCount} teamId={team.teamId}/>
-        </StyledModalContent>
-      </Modal>
-    </>
+      </Flex>
+    </Heading>
+    {Boolean(team)
+      ? (
+        <>
+          <Heading as='h2' size='md' mb={['25px', '25px']} mt='8px' textTransform='uppercase' fontSize='1rem' textAlign='center'>
+            <Icon as={VscOrganization} w='1.5rem' h='1.5rem' m='0 auto' mb='8px' display='block' /><Text as='span' lineHeight='1.5rem'>team overview</Text>
+          </Heading>
+          <Stack direction="row" spacing={4} mb={['35px', '35px']} justifyContent='space-between' w='100%'>
+            <Flex w='33.3333%' justifyContent='flex-start'>
+              <Button leftIcon={<BiPlus />} variant="outline" size='sm' onClick={onOpen}>
+                Invite members
+              </Button>
+            </Flex>
+            <Flex w='33.3333%' justifyContent='center'>
+              <Text>Member count: {membersCount}/{team.maxMembers}</Text>
+            </Flex>
+            <Flex w='33.3333%' justifyContent='flex-end'>
+            <Button leftIcon={<MdBuild />} variant="outline" size='sm' onClick={openSettings}>
+              Team Settings
+            </Button>
+            </Flex>
+          </Stack>
+          <Table variant="simple" minW='700px' pos='relative'>
+            <Thead height={`${THeadHeight}px`}>
+              <Tr backgroundColor='#f2f2f2'>
+                <Th textAlign="center">
+                  <Tooltip
+                    label="The name can only be changed by the user"
+                    aria-label="A tooltip saying: The name can only be changed by the user"
+                    fontSize="sm"
+                    placement={tooltipStart}
+                    closeOnClick
+                    isOpen={isNameTooltipOpen}
+                  >
+                    <Text onMouseEnter={openNameTooltip} onMouseLeave={closeNameTooltip} onClick={openNameTooltip}>
+                      Name<Icon as={BsInfoCircle} fontSize='0.75rem' ml='3px' pos='relative' top='-2px' />
+                    </Text>
+                  </Tooltip>
+                </Th>
+                <ThTC>Email</ThTC>
+                <Th textAlign="center">Status</Th>
+                <Th textAlign="center">At</Th>
+                <Th textAlign="center">Actions</Th>
+              </Tr>
+            </Thead>
+            <Tbody>
+              {Boolean(team.members)
+                ? teamMembers.slice(currentPage * 5, (currentPage * 5) + 5).map((member, nth) => (
+                  <MemberDetails
+                    key={member.email}
+                    member={member}
+                    tooltipStart={tooltipStart}
+                    loadingState={loadingState}
+                    team={team}
+                    toast={toast}
+                    storeCtx={storeContext}
+                    nth={nth}
+                    isMobile={isMobile}
+                  />
+                  ))
+                : null
+              }
+            </Tbody>
+          </Table>
+          {
+            teamMembers.length > 5
+            ? <PaginationControls
+                currentPage={currentPage}
+                maxPage={maxPage}
+                onPrevPage={onPrevPage}
+                onNextPage={onNextPage}
+                customStyles={PaginationCSS}
+              />
+            : null
+          }
+          {!Boolean(membersCount) && ( 
+            <Flex justifyContent='center' w='100%' mt='50px' flexDir='column'>
+              <Text textAlign='center'>This team doesn't have any members yet, start inviting them now.</Text>   
+            </Flex>)
+          }
+        </>
+      )
+      : <Text mt='40px'>Something gone wrong on our side, please try again and if the problem persists, contact support.</Text>
+    }
+    <Modal isOpen={isOpen} onClose={onClose} isCentered size="sm" >
+      <ModalOverlay />
+      <StyledModalContent>
+        <InviteModalContent memberLimit={team.maxMembers - membersCount} teamId={team.teamId}/>
+      </StyledModalContent>
+    </Modal>
+  </>
   )
 }
 
-
-const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeCtx, nth }) => {
+const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeCtx, nth, isMobile }) => {
   const [ isInviteTooltipOpen, setIsInviteTooltipOpen ]: [any, any] = useState(false)
   const [ inviteTimeoutId, setInviteTimeoutId ]: [any, any] = useState(0)
   const [ isDeleteTooltipOpen, setIsDeleteTooltipOpen ]: [any, any] = useState(false)
@@ -606,25 +653,25 @@ const MemberDetails = ({ member, tooltipStart, loadingState, team, toast, storeC
         ): (
           <Stack direction="row" spacing={2}>
             {member.status === 'invited'
-              ? <AskForConfirmation clickHandler={onResendInvitation}>
+              ? <ConfirmAction clickHandler={onResendInvitation} action={isMobile ? 'Resend Invitation' : null}>
                   {ResendInvitationRenderFn}
-                </AskForConfirmation>
+                </ConfirmAction>
               : null
             }
             {member.status === 'confirmed'
               ? (
                 !member.admin
-                  ? <AskForConfirmation clickHandler={onPromote}>
+                  ? <ConfirmAction clickHandler={onPromote} action={isMobile ? 'Promote To Team Admin' : null}>
                       {PromoteAdminRenderFn}
-                    </AskForConfirmation>
-                  : <AskForConfirmation clickHandler={onRevoke}>
+                    </ConfirmAction>
+                  : <ConfirmAction clickHandler={onRevoke} action={isMobile ? 'Remove Admin Rights' : null}>
                       {RevokeAdminRenderFn}
-                    </AskForConfirmation>
+                    </ConfirmAction>
                 ) : null
             }
-            <AskForConfirmation clickHandler={onRemoveUser}>
+            <ConfirmAction clickHandler={onRemoveUser} action={isMobile ? 'Remove User' : null}>
               {RemoveMemberRenderFn}
-            </AskForConfirmation>
+            </ConfirmAction>
           </Stack>
         )}
       </Td>
@@ -665,44 +712,4 @@ const getDate = (member) => {
   }
 
   return <>{ NA }</>
-}
-
-// It uses the render function pattern so I can encapsulate the popover state inside
-// the individual popover components instead of the parent MemberDetails.
-// That would require separately defining it for every button which is tedious and not DRY.
-const AskForConfirmation = ({ children, clickHandler }) => {
-  const [isOpen, setIsOpen] = useState(false)
-  const open = useCallback(() => {
-    setIsOpen(!isOpen)
-  }, [isOpen])
-  const close = useCallback(() => setIsOpen(false), [])
-  const initialFocusRef = useRef()
-
-  const onAction = useCallback(() => {
-    close()
-    clickHandler()
-  }, [clickHandler])
-
-  return (
-    <Popover
-      initialFocusRef={initialFocusRef}
-      placement="bottom"
-      closeOnBlur={true}
-      isOpen={isOpen}
-      onClose={close}
-    >
-      <PopoverTrigger>
-        {children(open)}
-      </PopoverTrigger>
-      <PopoverContent color="gray.600" bg="#f2f2f2" borderColor="gray.400" maxW='240px'>
-        <FocusLock returnFocus persistentFocus={false}>
-          <PopoverHeader fontWeight="bold" border="0" d="flex" alignItems="center" justifyContent="space-between">
-            <Button size='sm' colorScheme="green" onClick={onAction}>Yes</Button>
-            <Text>Are You sure?</Text>
-            <Button size='sm' colorScheme="blue" ref={initialFocusRef} onClick={close}>No</Button>
-          </PopoverHeader>
-        </FocusLock>
-      </PopoverContent>
-    </Popover>
-  )
 }
