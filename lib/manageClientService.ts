@@ -214,7 +214,6 @@ export const resendInvitation = async (memberId, team) => {
   } 
 }
 
-
 export const changeAdminRights = async (memberId, team, promote) => {
   try {
     const result = await fetch(`/api/manage/teamadmin`, {
@@ -273,4 +272,32 @@ export const getOwnTeamData = async (force?: boolean) => {
     } 
   }
   return teamCache
+}
+
+export const renameTeam = async (teamId, teamDisplayName) => {
+  try {
+    const result = await fetch(`/api/manage/renameteam`, {
+      method: 'POST',
+      headers: {
+        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
+      },
+      body: JSON.stringify({
+        teamId,
+        teamDisplayName
+      })
+    })
+    
+    const response = await result.json()
+    const serverAnswer = {
+      status: result.status,
+      message: response.message
+    }
+    return mapManageResponse(serverAnswer)
+  } catch (error) {
+    console.error(error)
+    return {
+      status: statusMap.ERROR,
+      message: SERVER_ERROR
+    }
+  } 
 }

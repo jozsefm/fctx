@@ -6,12 +6,14 @@ import br from 'lib/badRequest'
 import { dbGetUser, dbQueryUserByAccountId, dbRollbackTeamMember, dbSignup } from 'lib/dynamoDb'
 import { checkEmailParam, EMAIL_ERRORS } from 'lib/emailUtilsServerOnly'
 import { getEmailActionData, sendTeamInvitation, sendTeamUserRemovedNotification } from 'lib/sendEmail'
-import { authorizeOrgAdmin, authorizeTeamAdmin, checkSessionUser, getDetailedTeamData } from 'lib/api/manage/general'
+import { authorizeOrgAdmin, authorizeTeamAdmin, checkSessionUser } from 'lib/api/general'
+import { getDetailedTeamData } from 'lib/api/manage/general'
 import { handleResendInvitationRequest } from 'lib/api/manage/resendInviteHandler'
 import { handleChangeAdminRightsRequest } from 'lib/api/manage/adminRightsHandler'
 import { handleGetOwnTeamRequest } from 'lib/api/manage/getOwnTeamHandler'
+import { handleRenameTeamRequest } from "lib/api/manage/renameTeamHandler"
 
-const actionTypes = ['organization', 'invite', 'user', 'team', 'ownteam', 'removeuser', 'resendinvite', 'teamadmin']
+const actionTypes = ['organization', 'invite', 'user', 'team', 'ownteam', 'removeuser', 'resendinvite', 'teamadmin', 'renameteam']
 const allowedMethods = ['GET', 'POST']
 
 export default withSession(async (req, res) => {
@@ -524,6 +526,11 @@ export default withSession(async (req, res) => {
   if (action === 'ownteam') {
     const { status, message, ownTeam } = await handleGetOwnTeamRequest(req, logger)
     return res.status(status).json({ message, ownTeam })
+  }
+
+  if (action === 'renameteam') {
+    const { status, message } = await handleRenameTeamRequest(req, logger)
+    return res.status(status).json({ message })
   }
 
   return res.end() // just to make sure it won't hang in some weird an mystical case

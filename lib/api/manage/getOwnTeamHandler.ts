@@ -1,5 +1,6 @@
 import { faunaGetTeamByTeamId } from "lib/faunaDb"
-import { checkSessionUser, authorizeTeamAdmin, getDetailedTeamData } from "./general"
+import { checkSessionUser, authorizeTeamAdmin } from "../general"
+import { getDetailedTeamData } from "./general"
 
 export const handleGetOwnTeamRequest = async (req, logger) => {
   let vr //validation result

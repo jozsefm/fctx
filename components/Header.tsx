@@ -178,12 +178,12 @@ const MenuWithSession = ({onLogout, user}) => (
         </MenuButton>
         <MenuList color='black'>
           <MenuGroup title="Profile">
-            <MenuItem><Icon as={IoPersonOutline} w='1.2rem' h='1.2rem' mr='5px' /><SimpleMenuItem to='/account'> My Account</SimpleMenuItem></MenuItem>
+            <MenuItem as='div'><Icon as={IoPersonOutline} w='1.2rem' h='1.2rem' mr='5px' /><SimpleMenuItem to='/account'> My Account</SimpleMenuItem></MenuItem>
             {user.isOrgAdmin ? (
-              <MenuItem><Icon as={BsBuilding} w='1.2rem' h='1.2rem' mr='5px' pos='relative' left='-2px' /><SimpleMenuItem to='/manage'> Organization</SimpleMenuItem></MenuItem>
+              <MenuItem as='div'><Icon as={BsBuilding} w='1.2rem' h='1.2rem' mr='5px' pos='relative' left='-2px' /><SimpleMenuItem to='/manage'> Organization</SimpleMenuItem></MenuItem>
             ) : null}
               {!user.isOrgAdmin && user.isTeamAdmin ? (
-              <MenuItem><Icon as={VscOrganization} w='1.2rem' h='1.2rem' mr='5px' pos='relative' left='-2px' /><SimpleMenuItem to='/manage'> Team</SimpleMenuItem></MenuItem>
+              <MenuItem as='div'><Icon as={VscOrganization} w='1.2rem' h='1.2rem' mr='5px' pos='relative' left='-2px' /><SimpleMenuItem to='/manage'> Team</SimpleMenuItem></MenuItem>
             ) : null}
             <MenuItem onClick={onLogout}><Icon as={IoLogOutOutline} w='1.2rem' h='1.2rem' mr='5px' /> Sign Out</MenuItem>
           </MenuGroup>

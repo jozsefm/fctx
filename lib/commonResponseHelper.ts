@@ -77,4 +77,6 @@ export const errorMap = {
   '068': SERVER_ERROR, // Database error while updating admin rights of a user
   '069': SERVER_ERROR, // Database error while updating admin rights of a user
   '070': SERVER_ERROR, // Database error while updating admin rights of a user
+  '071': SERVER_ERROR, // Database error while checking if the team handler is unique in a given organization
+  '072': SERVER_ERROR, // Database error while updating team name
 }

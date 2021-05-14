@@ -187,6 +187,19 @@ export const faunaCheckIfOrgIsUnique = async (orgHandler) => {
   }
 }
 
+export const faunaCheckIfTeamHandlerIsUnique = async (orgId, teamHandler) => {
+  try {
+    await serverClient.query(q.Get(q.Match(q.Index('team_by_orgId_and_teamHandler'), orgId, teamHandler)))
+    return false
+  } catch (error) {
+    if (error && error.name === 'NotFound') {
+      return true
+    } else {
+      throw error
+    }
+  }
+}
+
 export const faunaGetOrgsbyOrgIds = async (orgIds) => {
   return Promise.all(orgIds.map(async (id) => {
     return faunaGetOrgbyOrgId(id)
@@ -357,27 +370,38 @@ export const faunaUpdateInvitedUser = async ({
   ])
 }
 
-
 export const faunaChangeTeamAdminStatus = async ({
   user,
   teamId,
   isAdmin
 }) => {
-
-  return Promise.all([
-    serverClient.query(
-      q.Update(
-        user.ref,
-        {
-          data: {
-            teams: {
-              [teamId]: {
-                admin: isAdmin
-              }
-            },
+  return serverClient.query(
+    q.Update(
+      user.ref,
+      {
+        data: {
+          teams: {
+            [teamId]: {
+              admin: isAdmin
+            }
           },
         },
-      )
+      },
     )
-  ])
+  )
+}
+
+export const faunaRenameTeam = async ( teamId, teamDisplayName, teamHandler ) => {
+  const team: any = await faunaGetTeamByTeamId(teamId)
+  return serverClient.query(
+    q.Update(
+      team.ref,
+      {
+        data: {
+          teamDisplayName,
+          teamHandler
+        }
+      },
+    )
+  )
 }

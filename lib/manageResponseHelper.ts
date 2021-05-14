@@ -1,14 +1,9 @@
-import { CLIENT_ERROR, errorMap, SERVER_ERROR } from "./commonResponseHelper"
+import { CLIENT_ERROR, errorMap } from "./commonResponseHelper"
 
 export const INVALID = 'INVALID'
 export const statusMap = {
   ERROR: 'ERROR',
   OK: 'OK'
-}
-
-function mapServerMessage (serverMessage) {
-  const clientMessage = statusMap[serverMessage]
-  return clientMessage || INVALID
 }
 
 type ManageResponse = {
@@ -37,7 +32,7 @@ type ManageResponse = {
     maxMembers: number
   }
 }
-  export function mapManageResponse({ status, message, teams, team, orgName, failed, system, existing, burner, delivered, exceeding, full, user, ownTeam }: ManageResponse) {
+export function mapManageResponse({ status, message, teams, team, orgName, failed, system, existing, burner, delivered, exceeding, full, user, ownTeam }: ManageResponse) {
   if (status !== 200) {
     const errorCode = message.split(' -- ')[0]
     const errorMessage = errorMap[errorCode]
@@ -79,7 +74,9 @@ type ManageResponse = {
         exceeding,
         full
       }
-    } else { // user successfully removed - no extra response content is sent
+    } else {
+      // user successfully removed - no extra response content is sent
+      // same goes for succesful team renaming
       response = {
         message
       }

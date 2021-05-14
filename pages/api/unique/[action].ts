@@ -1,0 +1,52 @@
+import withSession from "lib/session"
+import isAuthorized from 'lib/devAuthorizer'
+import { getLogger } from 'lib/logger'
+import br from 'lib/badRequest'
+import { handleTeamUniquenessCheckRequest } from "lib/api/unique/handleTeamUniquenessCheckRequest"
+
+const actionTypes = ['organization', 'team']
+const allowedMethods = ['POST']
+
+export default withSession(async (req, res) => {
+  const action = req.query?.action as string // It can be a string[] as well per official type declaration
+  const userId = req.session?.get('user')?.accountId
+  const userType = userId ? 'registered' : 'anonim'
+  const identity = userId
+  const sessionId = req.cookies['fcd-session-id']
+  // TODO check identity is valid befor setting it
+  const logger = getLogger({ worker: 'UNIQUE CHECK', userType, identity, sessionId })
+
+  if (!allowedMethods.includes(req.method)) {
+    logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
+    return res.end()
+  }
+
+  if (!action) {
+    logger.send({message: `Access attempt without action`, severity: 'WARNING' })
+    return res.end()
+  }
+
+  if (!actionTypes.includes(action)) {
+    logger.send({ message: `Bad request - wrong action: ${action.slice(0, 30)}`, severity: 'WARNING' })
+    return res.status(400).json({message: br('004', 'Wrong action')})
+  }
+  
+  logger.config({action})
+
+  if (!isAuthorized(req)) {
+    logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
+    return res.end()
+  }
+
+  if (!sessionId || !userType) {
+    logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
+    return res.end()
+  }
+
+  if (action === 'team') {
+    const { status, message, unique } = await handleTeamUniquenessCheckRequest(req, logger)
+    return res.status(status).json({ message, unique })
+  }
+
+  return res.end() // just to make sure it won't hang in some weird an mystical case
+})

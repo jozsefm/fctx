@@ -12,39 +12,25 @@ import {
   useDisclosure,
   Text,
   Heading,
-  Box,
   Link,
-  Spinner,
-  Center,
-  Fade,
-  Alert,
-  AlertTitle,
-  AlertDescription,
-  AlertIcon,
   Container,
-  Checkbox,
   Flex,
   SkeletonText
 } from '@chakra-ui/react'
-import { ExternalLinkIcon, WarningTwoIcon, CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
+import { CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
 import styled from '@emotion/styled'
 import { useRouter } from 'next/router'
-import NextLink from 'next/link'
 import Head from 'components/Head'
-import { statusMap, resultMap } from 'lib/captchaResponseHelper'
-import { normalize } from 'lib/normalizeString'
+import { resultMap } from 'lib/captchaResponseHelper'
 import { validPassword } from 'lib/passwordValidator'
 import { unselectable } from 'styles/util'
-import { useEmailValidation } from 'hooks/useEmailValidation'
 import { Captcha } from 'components/Captcha'
-import { CaptchaContext } from 'contexts/CaptchaProvider'
 import { CaptchaSuccess } from 'components/success/newPassword/CaptchaSuccess'
-import { noBg, noOutline } from 'elements/Button'
+import { noBg } from 'elements/Button'
 import { UserContext } from 'contexts/UserProvider'
 import { logout } from 'lib/sessionClientService'
-import { dbQueryUserByAccountId } from 'lib/dynamoDb'
-import { faunaGetUserByInviteToken } from 'lib/faunaDb'
 import { getInvitedUserData } from 'lib/manageClientService'
+import { inputPlaceholderStyles } from 'elements/Input'
 
 
 const SendButton = styled(Button)`
@@ -79,14 +65,9 @@ const ContentFooter = styled(Flex)`
   color: gray;
 `
 
-const modalCloseHoverStyles = { backgroundColor: '#CCC' }
-const inputPlaceholderStyles = { color: 'white' }
 const showPasswordIconHoverStyles = { color: '#319795' }
 
-const questionInit = { status: '', message: '', question: '', tip: '', link: '', number: -1 }
-const answerInit: { status: string; message: string; result?: string } = { status: statusMap.INITIAL, message: '', result: '' }
-
-export default function Signup(props) {
+export default function Signup() {
   const { loggedOut } = useContext(UserContext)
   const passwordRef: Ref<HTMLInputElement> = useRef()
   const [errorState, setErrorState] = useState('')
@@ -224,7 +205,8 @@ export default function Signup(props) {
                 </i>)
               </Heading>
             </>
-            : <SkeletonText mt="-10px" mb="40px" noOfLines={3} spacing="4" w='55%' />}
+            : <SkeletonText mt="-10px" mb="40px" noOfLines={3} spacing="4" w='55%' />
+          }
           <Text mb='40px' maxW='600px'>
               I hope you will like the Full Context Development training and other services!
               Here you only need to set a password to create your account.

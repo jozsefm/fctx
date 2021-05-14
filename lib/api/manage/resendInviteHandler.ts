@@ -1,8 +1,8 @@
 import { dbQueryUserByAccountId } from "lib/dynamoDb"
-import { faunaGetUserByAccountId, faunaCreateInvitedUser, faunaUpdateInvitedUser } from "lib/faunaDb"
+import { faunaGetUserByAccountId, faunaUpdateInvitedUser } from "lib/faunaDb"
 import { normalize } from "lib/normalizeString"
 import { getEmailActionData, sendTeamInvitation } from "lib/sendEmail"
-import { authorizeTeamAdmin, checkSessionUser, validateMemberId, validateRequestData, validateTeamDisplayName, validateTeamId } from "./general"
+import { authorizeTeamAdmin, checkSessionUser, validateMemberId, validateRequestData, validateTeamDisplayName, validateTeamId } from "../general"
 
 export const handleResendInvitationRequest = async (req, logger) => {
   let vr //validation result
@@ -62,7 +62,7 @@ export const handleResendInvitationRequest = async (req, logger) => {
   dynaUser = dynaUser.Items[0]
   
   const { appEnvironment, id: inviteToken, link: invitationLink } = getEmailActionData('invite')
-  const { orgId, orgDisplayName, orgHandler } = orgData
+  const { orgDisplayName, orgHandler } = orgData
 
   try {
     await faunaUpdateInvitedUser({ appEnvironment, user, inviteToken })

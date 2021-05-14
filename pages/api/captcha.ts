@@ -4,13 +4,12 @@ import { getLogger } from '../../lib/logger'
 import isAuthorized from '../../lib/devAuthorizer'
 import br from '../../lib/badRequest'
 import { qa } from '../../constants/QandA'
-import withSession from '../../lib/session'
 import { normalize } from '../../lib/normalizeString'
 
 const allowedRequestTypes = ['GET', 'POST']
 const actionTypes = ['SIGNUP', 'CONFIRM_RESEND', 'FORGOT_PASSWORD', 'FORGOT_TEAM', 'NEW_PASSWORD', 'ACCEPT_INVITE']
-// TODO signed in users should not be asked captcha questions, so it might be unnecessary ---- RETHINK
-export default withSession(async function (req: NextApiRequest & { session?: Session }, res: NextApiResponse) {
+
+export default async function (req: NextApiRequest & { session?: Session }, res: NextApiResponse) {
   const userType = 'anonim'
   const sessionId = req.cookies['fcd-session-id']
   const logger = getLogger({ worker: 'CAPTCHA', sessionId, userType })
@@ -120,7 +119,6 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
             logger.send({ message: `Error calling the Account API.`, error })
             return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
           }
-          return res.status(200).json({ result: 'CORRECT' })
         } else if (action === 'FORGOT_PASSWORD') { // TODO extract these three blocks to a single function
           try {
             const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/account/reset`, {
@@ -136,7 +134,6 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
             logger.send({ message: `Error calling the Account API.`, error })
             return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
           }
-          return res.status(200).json({ result: 'CORRECT' })
         } else if (action === 'FORGOT_TEAM') { // TODO extract these three blocks to a single function
           try {
             const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/account/team`, {
@@ -152,7 +149,6 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
             logger.send({ message: `Error calling the Account API.`, error })
             return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
           }
-          return res.status(200).json({ result: 'CORRECT' })
         } else if (action === 'NEW_PASSWORD') {
           try {
             const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/reset`, {
@@ -168,7 +164,6 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
             logger.send({ message: `Error calling the Reset API.`, error })
             return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
           }
-          return res.status(200).json({ result: 'CORRECT' })
         } else if (action === 'ACCEPT_INVITE') {
           try {
             const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/invite`, {
@@ -184,7 +179,6 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
             logger.send({ message: `Error calling the Invite API.`, error })
             return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
           }
-          return res.status(200).json({ result: 'CORRECT' })
         } else {
           logger.send({ message: `Correct answer was sent with an unknown action` })
           return res.status(400).json({ message: br('009', 'Unknown action') })
@@ -198,6 +192,5 @@ export default withSession(async function (req: NextApiRequest & { session?: Ses
       return res.status(500).json({ message: `010 -- ${error.message}` })
     }
   }
-
   return res.end() // just to make sure it won't hang in some weird an mystical case
-})
+}

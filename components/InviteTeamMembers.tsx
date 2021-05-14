@@ -21,12 +21,6 @@ const EmailInputGroup = styled(InputGroup)`
   }
 `
 
-const Sup = styled.sup`
-  top: 0;
-  line-height: 1rem;
-  padding-left: 1px;
-`
-
 const ProcessList = styled.ol`
   padding-left: 20px;
 `

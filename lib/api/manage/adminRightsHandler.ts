@@ -1,12 +1,9 @@
-import { dbQueryUserByAccountId } from "lib/dynamoDb"
-import { faunaGetUserByAccountId, faunaCreateInvitedUser, faunaUpdateInvitedUser, faunaChangeTeamAdminStatus } from "lib/faunaDb"
-import { normalize } from "lib/normalizeString"
-import { getEmailActionData, sendTeamInvitation } from "lib/sendEmail"
-import { authorizeOrgAdmin, authorizeTeamAdmin, checkSessionUser, validateMemberId, validatePromoteParam, validateRequestData, validateTeamDisplayName, validateTeamId } from "./general"
+import { faunaGetUserByAccountId, faunaChangeTeamAdminStatus } from "lib/faunaDb"
+import { authorizeOrgAdmin, authorizeTeamAdmin, checkSessionUser, validateMemberId, validatePromoteParam, validateRequestData, validateTeamId } from "../general"
 
 export const handleChangeAdminRightsRequest = async (req, logger) => {
   let vr //validation result
-  const { sessionError, accountId, sender, orgData } = checkSessionUser(req.session?.get('user'), logger)
+  const { sessionError, accountId, orgData } = checkSessionUser(req.session?.get('user'), logger)
   
   if (sessionError) {
     return { status: 400, message: sessionError }

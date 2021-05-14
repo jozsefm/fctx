@@ -97,7 +97,7 @@ const Agreement = styled(Text)`
 
 const showPasswordIconHoverStyles = { color: '#319795' }
 
-export default function Signup(props) {
+export default function Signup() {
   const teamNameRef: Ref<HTMLInputElement> = useRef()
   const membersRef: Ref<HTMLInputElement> = useRef()
   const orgNameRef: Ref<HTMLInputElement> = useRef()

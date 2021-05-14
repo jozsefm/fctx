@@ -13,7 +13,6 @@ export default function ManageTeamAccounts() {
   </OrganizationProvider>
 }
 
-
 const PageContent = () => {
   const [ teams, setTeams ]: [any[], any] = useState([])
   const [ orgName, setOrgName ] = useState('')

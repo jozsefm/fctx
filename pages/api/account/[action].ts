@@ -259,6 +259,16 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
         Template: isTeamAccount ? 'TeamConfirm' : 'Confirm'
       })
       logger.send({ message: `Confirm email successfully sent` })
+
+      try {
+        await resetLimit(email, 'signup', logger)
+      } catch (error) {
+        logger.send({ // Panic
+          message: `Failed to reset signup limit`,
+          error,
+        })
+      }
+      
       return res.status(200).send('SUCCESS')
     } catch (error) {
       logger.send({ message: `Error while sending signup confirmation email`, error })
@@ -287,15 +297,6 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       }
 
       return res.status(500).send(`012 -- Failed to send confirm email`)
-    }
-
-    try {
-      await resetLimit(email, 'signup', logger)
-    } catch (error) {
-      logger.send({ // Panic
-        message: `Failed to reset signup limit`,
-        error,
-      })
     }
   } else if (action === 'resend') {
     // we do not give feedback to the user about the status of the operation unless a limit is breached,
