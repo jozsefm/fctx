@@ -391,8 +391,7 @@ export const faunaChangeTeamAdminStatus = async ({
   )
 }
 
-export const faunaRenameTeam = async ( teamId, teamDisplayName, teamHandler ) => {
-  const team: any = await faunaGetTeamByTeamId(teamId)
+export const faunaRenameTeam = async ( team, teamDisplayName, teamHandler ) => {
   return serverClient.query(
     q.Update(
       team.ref,

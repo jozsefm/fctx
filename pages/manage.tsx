@@ -51,15 +51,15 @@ const PageContent = () => {
 
     if (context.reload) {
       if (context.view !== 'teamOnly') {
-        //promise form is used to avoid blocking the UI while reloading the data
         loadOrgData(true).then((teams) => {
           if (context.view === 'team') {
             const currentTeam = teams.find(team => team.teamId === context.currentTeam.teamId)
             storeContext({
               currentTeam: {
                 ...currentTeam,
-                forceReload: true
-              }
+                forceReload: true,
+              },
+              reload:false
             })
           }
         })
@@ -76,7 +76,7 @@ const PageContent = () => {
 
   const onTeamNavigation = useCallback(() => {
     setView('team')
-  }, [teams])
+  }, [])
   
   const onBackNavigation = useMemo(() => {
     return user.isOrgAdmin ? () => {

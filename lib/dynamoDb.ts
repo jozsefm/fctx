@@ -1,8 +1,6 @@
-import { DynamoDBClient, PutItemCommand, GetItemCommand, DeleteItemCommand, QueryCommand, BatchGetItemCommand } from '@aws-sdk/client-dynamodb'
+import { DynamoDBClient, PutItemCommand, GetItemCommand, DeleteItemCommand, QueryCommand, UpdateItemCommand } from '@aws-sdk/client-dynamodb'
 import { v4 as uuidv4 } from 'uuid'
-import { sendLog } from './logger'
-import { navConfig } from 'constants/pageIds';
-import { DEFAULT_GROUP_ID, USER_TYPES } from 'constants/generic';
+import { DEFAULT_GROUP_ID } from 'constants/generic';
 
 const db = new DynamoDBClient({
   credentials: {
@@ -80,21 +78,6 @@ export const dbDeleteUser = async (email, groupId = DEFAULT_GROUP_ID) => {
   return db.send(new DeleteItemCommand(params))
 }
 
-// this delete doesn't clean up after the organization in the related users and teams
-export const dbDeleteOrganization = async (orgId) => {
-  const command = new DeleteItemCommand({
-    TableName: 'organizations',
-    Key: {
-      orgId: {
-        S: orgId
-      }
-    }
-  })
-
-  return db.send(command)
-}
-
-
 export const dbGetTeamUserByEmail = async (email) => {
   const command = new QueryCommand({
     TableName: 'users',
@@ -108,22 +91,6 @@ export const dbGetTeamUserByEmail = async (email) => {
   })
 
   return db.send(command)
-}
-
-const rollBackOrg = async (orgId) => {
-  try {
-    await dbDeleteOrganization(orgId)
-  } catch (error) {
-    sendLog({
-      worker: 'DYNAMO-DB',
-      action: 'TEAM SIGNUP',
-      message: 'Failed to roll back the organization after failed team creation',
-      userType: 'anonimus',
-      severity: 'FATAL',
-      error
-    })
-    throw error
-  }
 }
 
 export const dbRollbackTeamMember = async (email, groupId, logger, action = 'rolling back') => {
@@ -140,4 +107,42 @@ export const dbQueryUsersByAccountIds = (accountIds) => {
   return Promise.all(accountIds.map(async (id) => {
     return dbQueryUserByAccountId(id)
   }))
+}
+
+export const dynamoRenameTeam = async (orgHandler, newTeamHandler, oldTeamHandler, logger, LastEvaluatedKey?) => {
+  const queryCommand = new QueryCommand({
+    TableName: 'users',
+    IndexName: 'groupId-index',
+    KeyConditionExpression: 'groupId = :id',
+    ExpressionAttributeValues : {
+      ':id': { S: `${orgHandler}/${oldTeamHandler}` }
+    }
+  })
+
+  if (LastEvaluatedKey) {
+    queryCommand['ExclusiveStartKey'] = LastEvaluatedKey
+  }
+
+  const users = await db.send(queryCommand)
+
+  if (users?.Items?.length) {
+    await Promise.all(users.Items.map((dynaUser: any) => {
+      return dbDeleteUser(dynaUser.email.S, dynaUser.groupId.S)
+    }))
+
+    await Promise.all(users.Items.map((dynaUser: any) => {
+      return db.send(new PutItemCommand({
+        TableName: 'users',
+        Item: {
+          ...dynaUser,
+          groupId: { S: `${orgHandler}/${newTeamHandler}` }
+        },
+      }))
+    }))
+  }
+  
+  if (users.LastEvaluatedKey) {
+    logger.send({ message: 'More users are in a team while renaming it, than a single page', severity: 'INFO' })
+    return await dynamoRenameTeam(orgHandler, newTeamHandler, oldTeamHandler, logger, LastEvaluatedKey)
+  }
 }
