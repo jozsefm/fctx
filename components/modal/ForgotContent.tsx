@@ -170,8 +170,8 @@ const ForgotModalContent = ({onNavigation}) => {
               <Box w='100%' mb={isMember? '0' : '12px'}>
                 <AdminCheckbox color='#6f6f6f' isChecked={isMember} onChange={onCheckboxChange} mr='5px'>This is a team account</AdminCheckbox>
                 <Tooltip
-                  label="Whether it's a normal team member or an admin if the account belongs to a team please check this box."
-                  aria-label="A tooltip saying: Whether it's a normal team member or an admin if the account belongs to a team please check this box."
+                  label="Whether it's a team member or an organization admin please check this box."
+                  aria-label="A tooltip saying: Whether it's a team member or an organization admin please check this box."
                   fontSize="sm"
                   placement={tooltipStart}
                   closeOnClick

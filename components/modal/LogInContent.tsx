@@ -1,14 +1,11 @@
 import styled from '@emotion/styled'
 import {
-  ModalContent,
-  ModalOverlay,
   ModalHeader,
   ModalFooter,
   ModalBody,
   ModalCloseButton,
   HStack,
   VStack,
-  Fade,
   Text,
   Heading,
   FormControl,
@@ -26,7 +23,7 @@ import {
 import Image from 'next/image'
 import { BsAt, BsShieldLock, BsBuilding } from 'react-icons/bs'
 import { VscOrganization } from 'react-icons/vsc'
-import { CheckIcon, ViewIcon, ViewOffIcon, InfoOutlineIcon } from '@chakra-ui/icons'
+import { ViewIcon, ViewOffIcon, InfoOutlineIcon } from '@chakra-ui/icons'
 import { Ref, useCallback, useRef, useState, useContext, useEffect } from 'react'
 import { ModalViews } from '../../constants/singInModal'
 import { login } from '../../lib/sessionClientService'
@@ -265,7 +262,7 @@ const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
             <AdminCheckbox color='#6f6f6f' isChecked={isMember} onChange={onCheckboxChange} mr='5px'>This is a team account</AdminCheckbox>
             <Tooltip
               label="Whether it's a team member or an organization admin please check this box."
-              aria-label="A tooltip saying: Whether it's a normal team member or an admin if the account belongs to a team please check this box."
+              aria-label="A tooltip saying: Whether it's a team member or an organization admin please check this box."
               fontSize="sm"
               placement={tooltipStart}
               closeOnClick
