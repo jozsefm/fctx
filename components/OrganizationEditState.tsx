@@ -102,9 +102,9 @@ export const OrganizationEditState = ({ orgDisplayName, closeSettings, toast, st
         </Heading>
       </Flex>
       <Text textAlign='center' color='gray'>This is under active development, so for now the only action possible here is:</Text>
-      <Flex backgroundColor='#F0F0F0' border='1px solid #c1c1c1' borderRadius='8px' boxShadow='0px 0px 30px #d7d7d7' mt='50px' maxW='800px' p='25px 25px 20px 25px'>
+      <Flex backgroundColor='#F0F0F0' border='1px solid #c1c1c1' borderRadius='8px' boxShadow='0px 0px 30px #d7d7d7' mt='50px' mb='30px' maxW='800px' p='25px 25px 20px 25px'>
         <VStack spacing='30px'>
-          <Flex flexDir='row' mb='-10px'>
+          <Flex flexDir='row'>
             <Flex mr='15px' pos='relative' top='4px'>
               <Icon as={FaRegEdit} h='1.75rem' w='1.75rem' display='inline-block' mr='5px' />
               <Text pos='relative' top='2px'>Rename:</Text>
@@ -142,14 +142,14 @@ export const OrganizationEditState = ({ orgDisplayName, closeSettings, toast, st
               </FormHelperText>
             </FormControl>
           </Flex>
-          <Text textAlign='center' color='#444' maxW='400px' fontSize='0.9rem'>
-            <sup>*</sup>The generated handler has to be: unique in our system, 1 to 100 characters long.
-            <Text textAlign='center' color='#444' maxW='400px' fontSize='0.9rem'>
-              <sup>*</sup>Let the members know about the change because they won't be able to log in with the old name/handler.
-            </Text>
-          </Text>
         </VStack>
       </Flex>
+      <Text textAlign='center' maxW='520px' fontSize='0.9rem'>
+        <sup>*</sup>The generated handler has to be: unique in our system, 1 to 100 characters long.
+      </Text>
+      <Text textAlign='center' maxW='520px' fontSize='0.9rem' mt='10px'>
+        <sup>*</sup>Let the members know about the change because they won't be able to log in with the old name/handler.
+      </Text>
       <Flex w='60%' mt='50px'>
         <Flex w='33.333%' justifyContent='flex-start'>
           <Button leftIcon={<FiCheckCircle />} variant="outline" size='sm' onClick={onSave} disabled={!filledName || !isNameUnique || checkState !== 'checked' || saveState === 'saved'}
