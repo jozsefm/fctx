@@ -52,16 +52,14 @@ const PageContent = () => {
     if (context.reload) {
       if (context.view !== 'teamOnly') {
         loadOrgData(true).then((teams) => {
-          if (context.view === 'team') {
-            const currentTeam = teams.find(team => team.teamId === context.currentTeam.teamId)
-            storeContext({
-              currentTeam: {
-                ...currentTeam,
-                forceReload: true,
-              },
-              reload:false
-            })
-          }
+          const currentTeam = teams.find(team => team.teamId === context.currentTeam.teamId)
+          storeContext({
+            currentTeam: {
+              ...currentTeam,
+              forceReload: true,
+            },
+            reload:false
+          })
         })
         
         newContext = newContext || {}

@@ -123,7 +123,14 @@ export function OrganizationView(props) {
   const onTeamEditCbs = useMemo(() => {
     return teams?.map((team) => {
       return () => {
-        updateContext(context, { currentTeam: team })
+        updateContext(context, {
+          currentTeam: !context.currentTeam.forceReload
+            ? team
+            : {
+              ...team,
+              forceReload: true
+            }
+        })
         onNavigation()
       }
     })

@@ -106,7 +106,7 @@ type Team = {
 }
 
 export function TeamView({ onNavigation }) {
-  const { context, storeContext } = useContext(OrganizationContext)
+  const { context, storeContext, updateContext } = useContext(OrganizationContext)
   const [ delayContextUpdate, setDelayContextUpdate ] = useState(false)
   const team: Team = context.currentTeam
   const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
@@ -169,6 +169,17 @@ export function TeamView({ onNavigation }) {
       setTeamMembers([])
     }
   }, [team])
+
+  useEffect(() => {
+    if (context.currentTeam.forceReload) {
+      updateContext(context, {
+        currentTeam: {
+          ...context.currentTeam,
+          forceReload: false
+        }
+      })
+    }
+  }, [context])
 
   const openNameTooltip = useCallback(() => {
     setIsNameTooltipOpen(true)
