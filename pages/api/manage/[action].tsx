@@ -1,7 +1,7 @@
 import withSession from "lib/session"
 import isAuthorized from 'lib/devAuthorizer'
 import { getLogger } from 'lib/logger'
-import { faunaGetOrgbyOrgId, faunaGetTeamByTeamId, faunaGetTeamsbyTeamIds, faunaCreateInvitedUser, faunaRollbackTeamMember, faunaGetUserByInviteToken, faunaGetUserByAccountId, faunaPutTeamMemberBack } from 'lib/faunaDb'
+import { faunaGetOrgByOrgId, faunaGetTeamByTeamId, faunaGetTeamsByTeamIds, faunaCreateInvitedUser, faunaRollbackTeamMember, faunaGetUserByInviteToken, faunaGetUserByAccountId, faunaPutTeamMemberBack } from 'lib/faunaDb'
 import br from 'lib/badRequest'
 import { dbGetUser, dbQueryUserByAccountId, dbRollbackTeamMember, dbSignup } from 'lib/dynamoDb'
 import { checkEmailParam, EMAIL_ERRORS } from 'lib/emailUtilsServerOnly'
@@ -12,8 +12,9 @@ import { handleResendInvitationRequest } from 'lib/api/manage/resendInviteHandle
 import { handleChangeAdminRightsRequest } from 'lib/api/manage/adminRightsHandler'
 import { handleGetOwnTeamRequest } from 'lib/api/manage/getOwnTeamHandler'
 import { handleRenameTeamRequest } from "lib/api/manage/renameTeamHandler"
+import { handleRenameOrgRequest } from "lib/api/manage/renameOrgHandler"
 
-const actionTypes = ['organization', 'invite', 'user', 'team', 'ownteam', 'removeuser', 'resendinvite', 'teamadmin', 'renameteam']
+const actionTypes = ['organization', 'invite', 'user', 'team', 'ownteam', 'removeuser', 'resendinvite', 'teamadmin', 'renameteam', 'renameorg']
 const allowedMethods = ['GET', 'POST']
 
 export default withSession(async (req, res) => {
@@ -67,7 +68,7 @@ export default withSession(async (req, res) => {
     if (!auth.OK) return res.status(auth.status).json({ message: auth.message })
 
     try {
-      org = await faunaGetOrgbyOrgId(orgId)
+      org = await faunaGetOrgByOrgId(orgId)
       if (!Object.keys(org?.data?.teams)?.length) {
         logger.send({ message: `Invalid organization data`, db: 'fauna', severity: 'FATAL' })
         return res.status(500).json({ message: `035 -- Invalid org data in FaunaDB` })
@@ -83,7 +84,7 @@ export default withSession(async (req, res) => {
     }
 
     try {
-      teams = await faunaGetTeamsbyTeamIds(Object.keys(org.data.teams))
+      teams = await faunaGetTeamsByTeamIds(Object.keys(org.data.teams))
       if (!teams.length) {
         logger.send({ message: `No teams were present on organization admin user`, severity: 'FATAL', db: 'fauna' })
         return res.status(500).json({ message: `035 -- Invalid org data` })
@@ -303,7 +304,7 @@ export default withSession(async (req, res) => {
 
     let org
     try {
-      org = await faunaGetOrgbyOrgId(team.data.orgId)
+      org = await faunaGetOrgByOrgId(team.data.orgId)
     } catch (error) {
       if (error && error.name === 'NotFound') {
         logger.send({ message: `The organization stored for the invited user's team doesn't exists`, db: 'fauna', severity: 'FATAL' })
@@ -526,6 +527,11 @@ export default withSession(async (req, res) => {
   if (action === 'ownteam') {
     const { status, message, ownTeam } = await handleGetOwnTeamRequest(req, logger)
     return res.status(status).json({ message, ownTeam })
+  }
+
+  if (action === 'renameorg') {
+    const { status, message } = await handleRenameOrgRequest(req, logger)
+    return res.status(status).json({ message })
   }
 
   if (action === 'renameteam') {

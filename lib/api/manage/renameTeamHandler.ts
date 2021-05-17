@@ -1,11 +1,12 @@
-import { dynamoRenameTeam } from "lib/dynamoDb"
-import { faunaRenameTeam, faunaGetTeamByTeamId } from "lib/faunaDb"
-import { normalize } from "lib/normalizeString"
-import { checkSessionUser, authorizeTeamAdmin, validateTeamDisplayName, validateRequestData, validateTeamId } from "../general"
+import { dynamoRenameTeam } from 'lib/dynamoDb'
+import { faunaRenameTeam, faunaGetTeamByTeamId } from 'lib/faunaDb'
+import { normalize } from 'lib/normalizeString'
+import { checkSessionUser, authorizeTeamAdmin, validateDisplayName, validateRequestData, validateTeamId } from '../general'
 
 export const handleRenameTeamRequest = async (req, logger) => {
   let vr //validation result
-  const { sessionError, accountId, orgData } = checkSessionUser(req.session?.get('user'), logger)
+  const sessionUser = req.session?.get('user')
+  const { sessionError, accountId, orgData } = checkSessionUser(sessionUser, logger)
 
   if (sessionError) {
     return { status: 400, message: sessionError }
@@ -25,7 +26,7 @@ export const handleRenameTeamRequest = async (req, logger) => {
   vr = await authorizeTeamAdmin(accountId, teamId, logger)
   if (!vr.OK) return { status: vr.status, message: vr.message }
 
-  vr = validateTeamDisplayName(teamDisplayName, logger)
+  vr = validateDisplayName(teamDisplayName, logger)
   if (!vr.OK) return { status: vr.status, message: vr.message }
 
   logger.config({
@@ -39,7 +40,7 @@ export const handleRenameTeamRequest = async (req, logger) => {
     team = await faunaGetTeamByTeamId(teamId)
     await faunaRenameTeam(team, teamDisplayName, teamHandler)
   } catch (error) {
-    logger.send({ message: `Failed to update`, error, db: 'fauna' })
+    logger.send({ message: `Failed to get or update team data`, error, db: 'fauna' })
     return { status: 500, message: '072 -- Database error' }
   }
 
@@ -53,9 +54,19 @@ export const handleRenameTeamRequest = async (req, logger) => {
     } catch (error) {
       logger.send({ message: `Failed roll back fauna team data after failed dynamo db update`, error, db: 'fauna', severity: 'FATAL' })
     }
-    
+
     return { status: 500, message: '072 -- Database error' }
   }
+
+  req.session.set('user', {
+    ...sessionUser,
+    teamData: {
+      ...sessionUser.teamData,
+      teamDisplayName,
+      teamHandler
+    }
+  })
+  await req.session.save()
 
   logger.send({ message: `Success` })
   return { status: 200, message: 'OK' }

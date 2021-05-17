@@ -202,12 +202,12 @@ export const faunaCheckIfTeamHandlerIsUnique = async (orgId, teamHandler) => {
 
 export const faunaGetOrgsbyOrgIds = async (orgIds) => {
   return Promise.all(orgIds.map(async (id) => {
-    return faunaGetOrgbyOrgId(id)
+    return faunaGetOrgByOrgId(id)
   }))
   // return await serverClient.query(q.Map(q.Paginate(q.Union(orgIds.map(id => q.Match(q.Index('organization_by_orgId'), id)))), q.Lambda('ref', q.Get(q.Var('ref')))))
 }
 
-export const faunaGetTeamsbyTeamIds = async (teamIds) => {
+export const faunaGetTeamsByTeamIds = async (teamIds) => {
   return Promise.all(teamIds.map((id) => {
     return faunaGetTeamByTeamId(id)
   }))
@@ -215,7 +215,7 @@ export const faunaGetTeamsbyTeamIds = async (teamIds) => {
 
 export const faunaGetTeamByTeamId = async teamId => serverClient.query(q.Get(q.Match(q.Index('team_by_teamId'), teamId)))
 
-export const faunaGetOrgbyOrgId = async orgId => serverClient.query(q.Get(q.Match(q.Index('organization_by_orgId'), orgId)))
+export const faunaGetOrgByOrgId = async orgId => serverClient.query(q.Get(q.Match(q.Index('organization_by_orgId'), orgId)))
 
 export const faunaCreateInvitedUser = async ({
   orgId,
@@ -399,6 +399,20 @@ export const faunaRenameTeam = async ( team, teamDisplayName, teamHandler ) => {
         data: {
           teamDisplayName,
           teamHandler
+        }
+      },
+    )
+  )
+}
+
+export const faunaRenameOrg = async ( org, orgDisplayName, orgHandler ) => {
+  return serverClient.query(
+    q.Update(
+      org.ref,
+      {
+        data: {
+          orgDisplayName,
+          orgHandler
         }
       },
     )

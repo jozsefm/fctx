@@ -301,3 +301,30 @@ export const renameTeam = async (teamId, teamDisplayName) => {
     }
   } 
 }
+
+export const renameOrg = async (orgDisplayName) => {
+  try {
+    const result = await fetch(`/api/manage/renameorg`, {
+      method: 'POST',
+      headers: {
+        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
+      },
+      body: JSON.stringify({
+        orgDisplayName
+      })
+    })
+    
+    const response = await result.json()
+    const serverAnswer = {
+      status: result.status,
+      message: response.message
+    }
+    return mapManageResponse(serverAnswer)
+  } catch (error) {
+    console.error(error)
+    return {
+      status: statusMap.ERROR,
+      message: SERVER_ERROR
+    }
+  } 
+}

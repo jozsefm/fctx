@@ -4,7 +4,7 @@ import { v4 as uuidv4 } from 'uuid'
 import { isEmailBurner } from 'burner-email-providers'
 import isAuthorized from 'lib/devAuthorizer'
 import { getLogger } from 'lib/logger'
-import { faunaSignUp, faunaDeleteUserRecords, serverClient, faunaCheckIfOrgIsUnique, faunaGetOrgsbyOrgIds, faunaGetTeamsbyTeamIds } from 'lib/faunaDb'
+import { faunaSignUp, faunaDeleteUserRecords, serverClient, faunaCheckIfOrgIsUnique, faunaGetOrgsbyOrgIds, faunaGetTeamsByTeamIds } from 'lib/faunaDb'
 import { INVITED, UNCONFIRMED } from 'constants/registrationStatus'
 import { sendSignUpConfirmation, sendPasswordReset, sendTeamReminder, getEmailActionData } from 'lib/sendEmail'
 import br from 'lib/badRequest'
@@ -610,7 +610,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
 
     try {
-      teams = await faunaGetTeamsbyTeamIds(groups.teamIds)
+      teams = await faunaGetTeamsByTeamIds(groups.teamIds)
       teams = teams.map(team => team.data)
     } catch (error) {
       if (error && error.name === 'NotFound') {

@@ -1,6 +1,6 @@
-import { DynamoDBClient, PutItemCommand, GetItemCommand, DeleteItemCommand, QueryCommand, UpdateItemCommand } from '@aws-sdk/client-dynamodb'
+import { DynamoDBClient, PutItemCommand, GetItemCommand, DeleteItemCommand, QueryCommand } from '@aws-sdk/client-dynamodb'
 import { v4 as uuidv4 } from 'uuid'
-import { DEFAULT_GROUP_ID } from 'constants/generic';
+import { DEFAULT_GROUP_ID, DEFAULT_GROUP_NAME } from 'constants/generic';
 
 const db = new DynamoDBClient({
   credentials: {
@@ -127,6 +127,34 @@ export const dynamoRenameTeam = async (members, orgHandler, newTeamHandler) => {
         Item: {
           ...user,
           groupId: { S: `${orgHandler}/${newTeamHandler}` }
+        },
+      }))
+    }))
+  }
+}
+
+export const dynamoRenameOrg = async (members, newOrgHandler) => {
+  const users = await Promise.all(Object.keys(members).map(accountId => {
+    return dbQueryUserByAccountId(accountId)
+  }))
+
+  if (users.length) {
+    await Promise.all(users.map((dynaUser: any) => {
+      const user = dynaUser.Items[0]
+      return dbDeleteUser(user.email.S, user.groupId.S)
+    }))
+
+    await Promise.all(users.map((dynaUser: any) => {
+      const user = dynaUser.Items[0]
+      const teamHandler = members[user.accountId.S] // orgAdmins are indicated in this map so we can know which handle to choose
+        ? DEFAULT_GROUP_NAME
+        : user.groupId.S.split('/')[1]
+      
+      return db.send(new PutItemCommand({
+        TableName: 'users',
+        Item: {
+          ...user,
+          groupId: { S: `${newOrgHandler}/${teamHandler}` }
         },
       }))
     }))

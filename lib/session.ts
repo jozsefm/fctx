@@ -1,5 +1,5 @@
 // this file is a wrapper with defaults to be used in both API routes and `getServerSideProps` functions
-import { withIronSession, Session } from "next-iron-session";
+import { withIronSession, Session } from 'next-iron-session';
 import { NextApiRequest, NextApiResponse } from 'next'
 
 type WithSession<T> = T & {session?: Session}
@@ -9,11 +9,11 @@ export type SSRHandlerWithSession = (props: SSRHandlerParam) => Promise<{props: 
 export default function withSession(handler: HandlerWithSession | SSRHandlerWithSession) : HandlerWithSession | SSRHandlerWithSession {
   return withIronSession(handler, {
     password: process.env.IRON_COOKIE_PASSWORD,
-    cookieName: "metal-session",
+    cookieName: 'metal-session',
     cookieOptions: {
       // the next line allows to use the session in non-https environements like
       // Next.js dev mode (http://localhost:3000)
-      secure: process.env.NODE_ENV === "production",
+      secure: process.env.NODE_ENV === 'production',
     },
   });
 }

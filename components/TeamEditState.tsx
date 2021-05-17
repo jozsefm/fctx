@@ -107,7 +107,7 @@ export const TeamEditState = ({ team, closeSettings, toast, storeContext }) => {
           <Flex flexDir='row' mb='-10px'>
             <Flex mr='15px' pos='relative' top='4px'>
               <Icon as={FaRegEdit} h='1.75rem' w='1.75rem' display='inline-block' mr='5px' />
-              <Text pos='relative' top='2px'>Rename team:</Text>
+              <Text pos='relative' top='2px'>Rename:</Text>
             </Flex>
             <FormControl id="name" isInvalid={false} w='unset'>
               <InputGroup>
@@ -142,7 +142,12 @@ export const TeamEditState = ({ team, closeSettings, toast, storeContext }) => {
               </FormHelperText>
             </FormControl>
           </Flex>
-          <Text textAlign='center' color='#444' maxW='400px' fontSize='0.9rem'><sup>*</sup>The generated handler has to be unique inside the organization and between 1 to 100 characters long.</Text>
+          <Text textAlign='center' color='#444' maxW='400px' fontSize='0.9rem'>
+            <sup>*</sup>The generated handler has to be: unique in the organization, 1 to 100 characters long.
+            <Text textAlign='center' color='#444' maxW='400px' fontSize='0.9rem'>
+              <sup>*</sup>Let the members know about the change because they won't be able to log in with the old name/handler.
+            </Text>
+          </Text>
         </VStack>
       </Flex>
       <Flex w='60%' mt='50px'>
@@ -166,7 +171,7 @@ export const TeamEditState = ({ team, closeSettings, toast, storeContext }) => {
           <Button leftIcon={<ImCancelCircle />} variant="outline" size='sm' onClick={closeSettings}
             {...(saveState === 'saved' ? { colorScheme: 'blue' } : null)}
           >
-            Cancel
+            Close
           </Button>
         </Flex>
       </Flex>

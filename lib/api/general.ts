@@ -91,7 +91,7 @@ export const authorizeOrgAdmin = async (accountId, orgId, logger) => {
   return { OK: true }
 }
 
-export const validateTeamDisplayName = (teamDisplayName, logger) => {
+export const validateDisplayName = (teamDisplayName, logger) => {
   if (!teamDisplayName || typeof teamDisplayName !== 'string' || teamDisplayName.length > 100) {
     logger.send({ message: `Bad request - invalid team name - likely a bot or attacker`, severity: 'WARNING' })
     return { status: 400, message: '037 -- Wrong request'}

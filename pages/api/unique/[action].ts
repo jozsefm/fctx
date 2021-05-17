@@ -3,6 +3,7 @@ import isAuthorized from 'lib/devAuthorizer'
 import { getLogger } from 'lib/logger'
 import br from 'lib/badRequest'
 import { handleTeamUniquenessCheckRequest } from "lib/api/unique/handleTeamUniquenessCheckRequest"
+import { handleOrgUniquenessCheckRequest } from "lib/api/unique/handleOrgUniquenessCheckRequest"
 
 const actionTypes = ['organization', 'team']
 const allowedMethods = ['POST']
@@ -41,6 +42,11 @@ export default withSession(async (req, res) => {
   if (!sessionId || !userType) {
     logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
     return res.end()
+  }
+
+  if (action === 'organization') {
+    const { status, message, unique } = await handleOrgUniquenessCheckRequest(req, logger)
+    return res.status(status).json({ message, unique })
   }
 
   if (action === 'team') {

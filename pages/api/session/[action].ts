@@ -3,7 +3,7 @@ import { isEmailBurner } from 'burner-email-providers'
 import withSession from "../../../lib/session"
 import isAuthorized from '../../../lib/devAuthorizer'
 import { getLogger } from '../../../lib/logger'
-import { faunaGetOrgbyOrgId, faunaGetTeamByTeamId, serverClient, sessionClient } from '../../../lib/faunaDb'
+import { faunaGetOrgByOrgId, faunaGetTeamByTeamId, serverClient, sessionClient } from '../../../lib/faunaDb'
 import { BLOCKED, CONFIRMED, INVITED, UNCONFIRMED } from '../../../constants/registrationStatus'
 import br from '../../../lib/badRequest'
 import { isValidByProEmailValidator } from '../../../lib/emailValidator'
@@ -13,7 +13,7 @@ import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
 import { DEFAULT_GROUP_ID, DEFAULT_GROUP_NAME, USER_TYPES } from 'constants/generic'
 
-const actionTypes = ['login', 'logout', 'details']
+const actionTypes = ['login', 'logout']
 const allowedMethods = ['POST', 'GET']
 
 export default withSession(async (req, res) => {
@@ -272,7 +272,7 @@ export default withSession(async (req, res) => {
       if (isInOrg) {
         let dbOrg
         try {
-          dbOrg = await faunaGetOrgbyOrgId(user.data.orgId)
+          dbOrg = await faunaGetOrgByOrgId(user.data.orgId)
         } catch (error) {
           if (error && error.name === 'NotFound') {
             logger.send({ message: `The organization was not found in the database`, db: 'fauna', severity: 'FATAL' })

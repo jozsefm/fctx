@@ -2,7 +2,7 @@ import { dbQueryUserByAccountId } from "lib/dynamoDb"
 import { faunaGetUserByAccountId, faunaUpdateInvitedUser } from "lib/faunaDb"
 import { normalize } from "lib/normalizeString"
 import { getEmailActionData, sendTeamInvitation } from "lib/sendEmail"
-import { authorizeTeamAdmin, checkSessionUser, validateMemberId, validateRequestData, validateTeamDisplayName, validateTeamId } from "../general"
+import { authorizeTeamAdmin, checkSessionUser, validateMemberId, validateRequestData, validateDisplayName, validateTeamId } from "../general"
 
 export const handleResendInvitationRequest = async (req, logger) => {
   let vr //validation result
@@ -26,7 +26,7 @@ export const handleResendInvitationRequest = async (req, logger) => {
   vr = validateTeamId(teamId, logger)
   if (!vr.OK) return { status: vr.status, message: vr.message }
 
-  vr = validateTeamDisplayName(teamDisplayName, logger)
+  vr = validateDisplayName(teamDisplayName, logger)
   if (!vr.OK) return { status: vr.status, message: vr.message }
   
   vr = await authorizeTeamAdmin(accountId, teamId, logger)

@@ -4,15 +4,15 @@ import Redis from 'ioredis'
 // but it's defenseless against random payloads because the lack of client identification as of now.
 const MIN_IN_MS = 60000
 const maxAttempts = {
-  signup: 3,
+  signup: 5,
   login: 6,
-  logout: 3,
-  confirm: 3,
-  invite: 3,
-  reset: 3,
-  resend: 3,
-  forgot: 3,
-  team: 3,
+  logout: 20,
+  confirm: 5,
+  invite: 5,
+  reset: 5,
+  resend: 5,
+  forgot: 5,
+  team: 5,
 }
 const limitMap = {
   signup: {

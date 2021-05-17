@@ -70,7 +70,7 @@ const ErrorMessage = styled(Text)`
 `
 
 const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
-  const { user, loggedIn, loggedOut } = useContext(UserContext)
+  const { loggedIn } = useContext(UserContext)
   const [ isTooltipOpen, setIsTooltipOpen ] = useState(false)
   const [ isMember, setIsMember ] = useState(false)
   const [ fillTeamData, setFillTeamData ] = useState(false)
