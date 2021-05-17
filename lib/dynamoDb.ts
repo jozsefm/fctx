@@ -109,40 +109,26 @@ export const dbQueryUsersByAccountIds = (accountIds) => {
   }))
 }
 
-export const dynamoRenameTeam = async (orgHandler, newTeamHandler, oldTeamHandler, logger, LastEvaluatedKey?) => {
-  const queryCommand = new QueryCommand({
-    TableName: 'users',
-    IndexName: 'groupId-index',
-    KeyConditionExpression: 'groupId = :id',
-    ExpressionAttributeValues : {
-      ':id': { S: `${orgHandler}/${oldTeamHandler}` }
-    }
-  })
+export const dynamoRenameTeam = async (members, orgHandler, newTeamHandler) => {
+  const users = await Promise.all(Object.keys(members).map(accountId => {
+    return dbQueryUserByAccountId(accountId)
+  }))
 
-  if (LastEvaluatedKey) {
-    queryCommand['ExclusiveStartKey'] = LastEvaluatedKey
-  }
-
-  const users = await db.send(queryCommand)
-
-  if (users?.Items?.length) {
-    await Promise.all(users.Items.map((dynaUser: any) => {
-      return dbDeleteUser(dynaUser.email.S, dynaUser.groupId.S)
+  if (users.length) {
+    await Promise.all(users.map((dynaUser: any) => {
+      const user = dynaUser.Items[0]
+      return dbDeleteUser(user.email.S, user.groupId.S)
     }))
 
-    await Promise.all(users.Items.map((dynaUser: any) => {
+    await Promise.all(users.map((dynaUser: any) => {
+      const user = dynaUser.Items[0]
       return db.send(new PutItemCommand({
         TableName: 'users',
         Item: {
-          ...dynaUser,
+          ...user,
           groupId: { S: `${orgHandler}/${newTeamHandler}` }
         },
       }))
     }))
-  }
-  
-  if (users.LastEvaluatedKey) {
-    logger.send({ message: 'More users are in a team while renaming it, than a single page', severity: 'INFO' })
-    return await dynamoRenameTeam(orgHandler, newTeamHandler, oldTeamHandler, logger, LastEvaluatedKey)
   }
 }

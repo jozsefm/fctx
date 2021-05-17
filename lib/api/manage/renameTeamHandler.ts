@@ -44,7 +44,7 @@ export const handleRenameTeamRequest = async (req, logger) => {
   }
 
   try {
-    await dynamoRenameTeam(orgHandler, teamHandler, team.data.teamHandler, logger)
+    await dynamoRenameTeam(team.data.members, orgHandler, teamHandler)
   } catch (error) {
     logger.send({ message: `Failed to update`, error, db: 'dynamo' })
 
