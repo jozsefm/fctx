@@ -30,7 +30,7 @@ import styled from '@emotion/styled'
 import { css } from '@emotion/react'
 import Head from './Head'
 import { changeAdminRights, getTeamData, removeUser, resendInvitation } from 'lib/services/manageClientService'
-import { closeExplanationActiveStyles, closeExplanationHoverStyles } from 'elements/Button'
+import { ActionButton, closeExplanationActiveStyles, closeExplanationHoverStyles } from 'elements/Button'
 import { IoMdClose } from 'react-icons/io'
 import InviteModalContent from './modal/InviteContent'
 import { SiMinutemailer } from 'react-icons/si'
@@ -43,16 +43,6 @@ import PaginationControls from 'elements/PaginationControls'
 import { TeamEditState } from './TeamEditState'
 import { ConfirmAction } from './ConfirmAction'
 
-
-const ActionButton = styled(Button)`
-  span {
-    margin-inline-end: 0;
-  }
-  padding-left: 5px;
-  padding-right: 5px;
-  outline: none;
-  border: none;
-`
 
 const ThTC = styled(Th)`
   text-align: center !important;

@@ -26,7 +26,11 @@ export const getProfile = async (force?: boolean): Promise<{ error?: string; ema
         setCacheEntry('profile', errorResponse)
       } else {
         setCacheEntry('profile', {
-          email: response.email
+          email: response.email,
+          orgName: response.orgDisplayName,
+          orgHanlder: response.orgHandler,
+          teamName: response.teamDisplayName,
+          teamHandler: response.teamHandler
         })
       }
       clearInvalidationMark('profile')

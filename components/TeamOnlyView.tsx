@@ -42,17 +42,8 @@ import { OrganizationContext } from 'contexts/OrganizationProvider'
 import { TeamEditState } from './TeamEditState'
 import { ConfirmAction } from './ConfirmAction'
 import { GroupLoadErrorState } from './GroupLoadErrorState'
+import { ActionButton } from 'elements/Button'
 
-
-const ActionButton = styled(Button)`
-  span {
-    margin-inline-end: 0;
-  }
-  padding-left: 5px;
-  padding-right: 5px;
-  outline: none;
-  border: none;
-`
 
 const ThTC = styled(Th)`
   text-align: center !important;

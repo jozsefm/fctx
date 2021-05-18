@@ -31,16 +31,7 @@ import InviteModalContent from './modal/InviteContent'
 import { OrganizationContext } from 'contexts/OrganizationProvider'
 import { GroupLoadErrorState } from './GroupLoadErrorState'
 import { OrganizationEditState } from './OrganizationEditState'
-
-const ActionButton = styled(Button)`
-  span {
-    margin-inline-end: 0;
-  }
-  padding-left: 5px;
-  padding-right: 5px;
-  outline: none;
-  border: none;
-`
+import { ActionButton } from 'elements/Button'
 
 const ThTC = styled(Th)`
   text-align: center !important;

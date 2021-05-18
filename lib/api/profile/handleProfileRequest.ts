@@ -1,8 +1,8 @@
 import { checkSessionUser } from '../general'
 
-export const handleProfileRequest = async (req, logger) => {
-  const { sessionError, accountId, userEmail } = checkSessionUser(req.session?.get('user'), logger)
-  
+export const handleProfileRequest = async (req, logger): Promise<any> => {
+  const { sessionError, accountId, userEmail, orgData, teamData } = checkSessionUser(req.session?.get('user'), logger)
+
   if (sessionError) {
     return { status: 400, message: sessionError }
   }
@@ -11,6 +11,18 @@ export const handleProfileRequest = async (req, logger) => {
     by: accountId
   })
 
+  const response = { status: 200, message: 'OK', email: userEmail }
+
+  if (orgData) {
+    response['orgDisplayName'] = orgData.orgDisplayName
+    response['orgHandler'] = orgData.orgHandler
+  }
+
+  if (teamData) {
+    response['teamDisplayName'] = teamData.teamDisplayName
+    response['teamHandler'] = teamData.teamHandler
+  }
+
   logger.send({ message: `Success` })
-  return { status: 200, message: 'OK', email: userEmail }
+  return response
 }
