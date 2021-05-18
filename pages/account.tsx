@@ -1,4 +1,4 @@
-import { Flex, Heading, Spinner, Text, Icon, Divider, Stack, Tooltip, useBreakpointValue } from '@chakra-ui/react'
+import { Flex, Heading, Spinner, Text, Icon, Tooltip, useBreakpointValue } from '@chakra-ui/react'
 import withSession, { SSRHandlerWithSession } from 'lib/session'
 import Head from 'components/Head'
 import { useCallback, useContext, useEffect, useState } from 'react'
@@ -21,14 +21,28 @@ export const getServerSideProps = withSession(async function (props) {
     res.end()
   }
   
-  return { props: {} }
+  return {
+    props: {
+      ssrUser: {
+        name: user.name,
+        email: user.userEmail,
+        type: user.type,
+        isOrgAdmin: user.orgData?.isOrgAdmin || null,
+        isTeamAdmin: user.teamData?.isTeamAdmin || null,
+      }
+    }
+  }
   
 } as SSRHandlerWithSession)
 
-export default function MyAccount() {
-  const [loadingState, setLoadingState] = useState('loading')
+export default function MyAccount({ ssrUser }) {
+  const [loadingState, setLoadingState] = useState('loaded')
   const [error, setError] = useState(false)
-  const [profile, setProfile] = useState(null)
+  const [profile, setProfile] = useState({
+    name: ssrUser.name,
+    email: ssrUser.email,
+    type: getUserType(ssrUser)
+  })
   const { user } = useContext(UserContext)
   const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
   const [ isNameTooltipOpen, setIsNameTooltipOpen ]: [any, any] = useState(false)
@@ -36,7 +50,7 @@ export default function MyAccount() {
   const [ isEmailTooltipOpen, setIsEmailTooltipOpen ]: [any, any] = useState(false)
   const [ emailTimeoutId, setEmailTimeoutId ]: [any, any] = useState(0)
 
-  const loadProfile = useCallback(async () => {
+  const loadProfile = useCallback(async (user) => {
     setLoadingState('loading')
     const { error, email } = await getProfile()
     if (error) {
@@ -45,22 +59,17 @@ export default function MyAccount() {
       setProfile({
         name: user.userName,
         email,
-        type: user.type === 'personal'
-          ? 'Personal'
-          : user.isOrgAdmin
-            ? 'Organization Admin'
-            : user.isTeamAdmin
-              ? 'Team Admin'
-              : 'Team Member'
+        type: getUserType(user)
       })
       setError(false) // after a failed attempt we need to set it otherwise the error screen won't go away.
     }
     setLoadingState('loaded')
-  }, [user])
+  }, [])
 
   useEffect(() => {
-    loadProfile()
-  }, [])
+    // TODO reload the data later after it's updated. maybe update it in the session as well
+    // loadProfile(user)
+  }, [user])
 
   const openNameTooltip = useCallback(() => {
     setIsNameTooltipOpen(true)
@@ -88,8 +97,6 @@ export default function MyAccount() {
     setIsEmailTooltipOpen(false)
   }, [])
 
-  console.log(profile?.name)
-
   return <>
     <Head title='My Account • Full Context Development' />
     <Flex minW='790px' justifyContent='center' flexDir='column'>
@@ -97,13 +104,13 @@ export default function MyAccount() {
         ? <GroupLoadErrorState groupType='account' onRetry={loadProfile} />
         : <>
           <Heading as="h1" size="lg" color='black' textAlign='center' mt='20px'>
-            {Boolean(loadingState === 'loading') ? (
+            {loadingState === 'loading' ? (
                 <span>Loading account data <Spinner color="black" ml='15px' pos='relative' top='4px' /></span>
               ) : (
               <Text>Your Profile</Text>
             )}
           </Heading>
-          {Boolean(profile)
+          {Boolean(profile) && loadingState === 'loaded'
             ? (
               <>
                 <Heading as='h2' size='md' mb={['25px', '25px']} mt='8px' textTransform='uppercase' fontSize='1rem' textAlign='center'>
@@ -142,24 +149,24 @@ export default function MyAccount() {
                       minW='50px'
                       alignItems='center'
                     >
-                        <Tooltip
-                          label="Edit Name"
-                          aria-label="A tooltip saying: Edit Name"
-                          fontSize="sm"
-                          placement={tooltipStart}
-                          closeOnClick
-                          isOpen={isNameTooltipOpen}
-                        >
-                          <ActionButton
-                            leftIcon={<BiEdit fontSize='1.4rem' />}
-                            variant="outline"
-                            size='sm'
-                            colorScheme='green'
-                            onMouseEnter={openNameTooltip}
-                            onMouseLeave={closeEditTooltip}
-                            onClick={null}
-                          />
-                        </Tooltip>
+                      <Tooltip
+                        label="Edit Name"
+                        aria-label="A tooltip saying: Edit Name"
+                        fontSize="sm"
+                        placement={tooltipStart}
+                        closeOnClick
+                        isOpen={isNameTooltipOpen}
+                      >
+                        <ActionButton
+                          leftIcon={<BiEdit fontSize='1.4rem' />}
+                          variant="outline"
+                          size='sm'
+                          colorScheme='green'
+                          onMouseEnter={openNameTooltip}
+                          onMouseLeave={closeEditTooltip}
+                          onClick={null}
+                        />
+                      </Tooltip>
                     </Flex>
                   </Flex>
                   <Flex w='100%' justifyContent='space-between' h='35px'>
@@ -180,24 +187,24 @@ export default function MyAccount() {
                       minW='50px'
                       alignItems='center'
                     >
-                        <Tooltip
-                          label="Edit Email"
-                          aria-label="A tooltip saying: Edit Email"
-                          fontSize="sm"
-                          placement={tooltipStart}
-                          closeOnClick
-                          isOpen={isEmailTooltipOpen}
-                        >
-                          <ActionButton
-                            leftIcon={<BiEdit fontSize='1.4rem' />}
-                            variant="outline"
-                            size='sm'
-                            colorScheme='green'
-                            onMouseEnter={openEmailTooltip}
-                            onMouseLeave={closeEmailTooltip}
-                            onClick={null}
-                          />
-                        </Tooltip>
+                      <Tooltip
+                        label="Edit Email"
+                        aria-label="A tooltip saying: Edit Email"
+                        fontSize="sm"
+                        placement={tooltipStart}
+                        closeOnClick
+                        isOpen={isEmailTooltipOpen}
+                      >
+                        <ActionButton
+                          leftIcon={<BiEdit fontSize='1.4rem' />}
+                          variant="outline"
+                          size='sm'
+                          colorScheme='green'
+                          onMouseEnter={openEmailTooltip}
+                          onMouseLeave={closeEmailTooltip}
+                          onClick={null}
+                        />
+                      </Tooltip>
                     </Flex>
                   </Flex>
                 </Flex>
@@ -208,4 +215,15 @@ export default function MyAccount() {
       }
     </Flex>
   </>
+}
+
+function getUserType(user) {
+  console.log(user)
+  return user.type === 'personal'
+  ? 'Personal'
+  : user.isOrgAdmin
+    ? 'Organization Admin'
+    : user.isTeamAdmin
+      ? 'Team Admin'
+      : 'Team Member'
 }

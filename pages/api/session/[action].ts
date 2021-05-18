@@ -80,7 +80,6 @@ export default withSession(async (req, res) => {
 
     const rateLimitStatus = await isAllowed(email, 'login', logger)
     let remaining, period
-    // console.log('allowed: ', rateLimitStatus)
 
     if (!rateLimitStatus.allow) {
       const result: { message: string; period?: string; } = { message: '027 -- Ratelimit exceeded' }
@@ -200,6 +199,8 @@ export default withSession(async (req, res) => {
       return res.status(400).json({ message: `024 -- I don't understand yet`, ...loginLimits })
     } else {
       const isTeam = isInTeam && Boolean(Object.keys(user.data.teams).length)
+      // @ts-ignore
+      const isTeamAdmin = isInOrg && (user.data.isOrgAdmin || Object.values(user.data.teams)[0].admin)
       // https://docs.fauna.com/fauna/current/api/fql/functions/login?lang=javascript
       // needed to later authorize and look up the logged in user from the DB
       const sessionUser: {
@@ -208,6 +209,7 @@ export default withSession(async (req, res) => {
         accountId: string;
         type: 'personal' | 'team';
         userEmail: string;
+        name: string;
         orgData?: {
           orgId?: string;
           isOrgAdmin?: boolean;
@@ -216,6 +218,7 @@ export default withSession(async (req, res) => {
         }
         teamData?: {
           teamId?: string[];
+          isTeamAdmin?: boolean;
           teamDisplayName?: string;
           teamHandler?: string;
         }
@@ -224,7 +227,8 @@ export default withSession(async (req, res) => {
         ref: loginRes.instance,
         type: isInOrg ? 'team' : 'personal',
         accountId: dynaUser.Item.accountId.S,
-        userEmail: email
+        userEmail: email,
+        name: dynaUser.Item.name.S,
       }
 
       if (isTeam) {
@@ -242,6 +246,7 @@ export default withSession(async (req, res) => {
         }
 
         sessionUser.teamData = {
+          isTeamAdmin,
           teamId: dbTeam.data.teamId,
           teamHandler: dbTeam.data.teamHandler,
           teamDisplayName: dbTeam.data.teamDisplayName
@@ -263,14 +268,13 @@ export default withSession(async (req, res) => {
         }
 
         sessionUser.orgData = {
+          isOrgAdmin: user.data.isOrgAdmin,
           orgId: dbOrg.data.orgId,
           orgHandler: dbOrg.data.orgHandler,
           orgDisplayName: dbOrg.data.orgDisplayName
         }
       }
 
-      // @ts-ignore
-      const isTeamAdmin = isInOrg && (user.data.isOrgAdmin || Object.values(user.data.teams)[0].admin)
       req.session.set("user", sessionUser)
       await req.session.save()
       await resetLimit(email, 'login', logger)
