@@ -1,5 +1,5 @@
-import { checkUniqueOrg } from "lib/checkUniqueService"
-import { renameOrg } from "lib/manageClientService"
+import { checkUniqueOrg } from "lib/services/checkUniqueService"
+import { renameOrg } from "lib/services/manageClientService"
 import { normalize } from "lib/normalizeString"
 import { Ref, useCallback, useEffect, useRef, useState } from "react"
 import {

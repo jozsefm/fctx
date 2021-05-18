@@ -163,5 +163,5 @@ export default async (req, res) => {
     }
   }
 
-  return res.end() // just to make sure it won't hang in some weird an mystical case
+  return res.end() // just to make sure it won't hang in some weird and mystical case
 }

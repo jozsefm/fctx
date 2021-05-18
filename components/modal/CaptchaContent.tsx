@@ -18,8 +18,8 @@ import {
   Center,
   Fade
 } from '@chakra-ui/react'
-import { getQuestion, sendAnswer } from 'lib/captchaClientService'
-import { resultMap, statusMap } from 'lib/captchaResponseHelper'
+import { getQuestion, sendAnswer } from 'lib/services/captchaClientService'
+import { resultMap, statusMap } from 'lib/services/captchaResponseHelper'
 import styled from '@emotion/styled'
 import { useContext, useCallback, Ref, useRef, useState, useEffect } from 'react'
 import { CaptchaContext, answerInit, defaultCaptchaState } from 'contexts/CaptchaProvider'

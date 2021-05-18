@@ -1,6 +1,8 @@
-import { isValidByProEmailValidator } from "lib/emailValidator"
-import { faunaGetUserByAccountId } from "lib/faunaDb"
-import { normalize } from "lib/normalizeString"
+import isAuthorized from 'lib/devAuthorizer'
+import { isValidByProEmailValidator } from 'lib/emailValidator'
+import { faunaGetUserByAccountId } from 'lib/faunaDb'
+import { getLogger } from 'lib/logger'
+import { normalize } from 'lib/normalizeString'
 
 export const checkSessionUser = (sessionUser, logger, checkTeam?) => {
   if (!sessionUser) {
@@ -8,7 +10,7 @@ export const checkSessionUser = (sessionUser, logger, checkTeam?) => {
     return { sessionError: `032 -- Invalid session data` }
   }
 
-  const { secret, accountId, orgData, teamData, userEmail } = sessionUser
+  const { secret, accountId, orgData, teamData, userEmail, type } = sessionUser
 
   if (!secret) {
     logger.send({ message: `Attempt with a logged in user without a secret`, severity: 'WARNING' })
@@ -20,22 +22,22 @@ export const checkSessionUser = (sessionUser, logger, checkTeam?) => {
     return { sessionError: `032 -- Invalid session data` }
   }
 
-  if (!orgData) {
+  if (type === 'team' && !orgData) {
     logger.send({ message: `Attempt without organization data`, severity: 'WARNING' })
     return { sessionError: `032 -- Invalid session data` }
   }
 
-  if (checkTeam && !teamData) {
+  if (checkTeam && type === 'team' && !teamData) {
     logger.send({ message: `Attempt without team data`, severity: 'WARNING' })
     return { sessionError: `032 -- Invalid session data` }
   }
 
   if (userEmail && (typeof userEmail !== 'string' || !userEmail.length || userEmail.length > 100) || !isValidByProEmailValidator(userEmail)) {
-    logger.send({ message: 'Bad request - invalid sender email', severity: 'FATAL' })
+    logger.send({ message: 'Bad request - invalid user email', severity: 'FATAL' })
     return { sessionError: `032 -- Invalid session data` }
   }
 
-  return { accountId, orgData, teamData, sender: userEmail }
+  return { accountId, orgData, teamData, userEmail }
 }
 
 // We need to check the priviliges of the user, not because we can't trust the data stored in the session cookie
@@ -149,4 +151,55 @@ export const validatePromoteParam = (promote, logger) => {
   }
 
   return { OK: true }
+}
+
+type GeneralRequestParams = {
+  req,
+  allowedMethods,
+  actionTypes?,
+  worker
+}
+
+export const generalRequestHandler = ({
+  req,
+  allowedMethods,
+  actionTypes,
+  worker
+}: GeneralRequestParams) => {
+  const action = req.query?.action as string // It can be a string[] as well per official type declaration
+  const userId = req.session?.get('user')?.accountId
+  const userType = userId ? 'registered' : 'anonim'
+  const identity = userId
+  const sessionId = req.cookies['fcd-session-id']
+  // TODO check userType and identity are valid befor setting them
+  const logger = getLogger({ worker, userType, identity, sessionId })
+
+  if (!allowedMethods.includes(req.method)) {
+    logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
+    return { end: true }
+  }
+
+  if (actionTypes && !action) {
+    logger.send({message: `Access attempt without action`, severity: 'WARNING' })
+    return { end: true }
+  }
+
+  if (actionTypes && !actionTypes.includes(action)) {
+    logger.send({ message: `Bad request - wrong action: ${action.slice(0, 30)}`, severity: 'WARNING' })
+    return { status: 400, message: '004 -- Wrong action'}
+  }
+
+  logger.config({action})
+
+  if (!isAuthorized(req)) {
+    logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
+    return { end: true }
+  }
+
+  if (!sessionId || !userType) {
+    logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
+    return { end: true }
+  }
+
+  return { action, logger }
 }

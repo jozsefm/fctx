@@ -1,10 +1,10 @@
+import { clearInvalidationMark, getCacheEntry, markForInvalidation, setCacheEntry } from 'lib/clientCache'
 import { SERVER_ERROR } from './commonResponseHelper'
 import { mapManageResponse, statusMap } from './manageResponseHelper'
 
-let orgCache = null
-let invalidateCache = false
 export const getOrganization = async (force) => {
-  if (!orgCache || invalidateCache || force) {
+  const { cachedValue, invalidate } = getCacheEntry('organization')
+  if (!cachedValue || invalidate || force) {
     try {
       const result = await fetch(`/api/manage/organization`, {
         method: 'GET',
@@ -20,18 +20,18 @@ export const getOrganization = async (force) => {
         teams: response.teams,
         orgName: response.orgName
       }
-      orgCache = mapManageResponse(serverAnswer)
-      invalidateCache = false
+      setCacheEntry('organization', mapManageResponse(serverAnswer))
+      clearInvalidationMark('organization')
     } catch (error) {
       console.error(error)
-      invalidateCache = true
+      markForInvalidation('organization')
       return {
         status: statusMap.ERROR,
         message: SERVER_ERROR
       }
     } 
   }
-  return orgCache
+  return getCacheEntry('organization').cachedValue
 }
 
 export const inviteTeamMembers = async (teamId: string, members: { name?: string; email: string }[]) => {
@@ -96,11 +96,10 @@ export const getInvitedUserData = async (inviteToken, token) => {
   } 
 }
 
-let teamCache = null
-let invalidateTeamCache = false
 
 export const getTeamData = async (team: any, force?: boolean) => {
-  if (!teamCache || invalidateTeamCache || force) {
+  const { cachedValue, invalidate } = getCacheEntry('team')
+  if (!cachedValue || invalidate || force) {
     try {
       const result = await fetch(`/api/manage/team`, {
         method: 'POST',
@@ -143,18 +142,24 @@ export const getTeamData = async (team: any, force?: boolean) => {
       //   ]
       // }
 
-      teamCache = mapManageResponse(serverAnswer)
-      invalidateTeamCache = Boolean(teamCache.status) // status is only returned when an error occured on the backend.
+      const teamResponse = mapManageResponse(serverAnswer)
+      setCacheEntry('team', teamResponse)
+      if (Boolean(teamResponse.status)) { // status is only returned when an error occured on the backend.
+        markForInvalidation('team')
+      } else {
+        clearInvalidationMark('team')
+      }
+
     } catch (error) {
       console.error(error)
-      invalidateTeamCache = true
+      markForInvalidation('team')
       return {
         status: statusMap.ERROR,
         message: SERVER_ERROR
       }
     } 
   }
-  return teamCache
+  return getCacheEntry('team').cachedValue
 }
 
 export const removeUser = async (memberId, teamId) => {
@@ -244,7 +249,8 @@ export const changeAdminRights = async (memberId, team, promote) => {
 }
 
 export const getOwnTeamData = async (force?: boolean) => {
-  if (!teamCache || invalidateTeamCache || force) {
+  const { cachedValue, invalidate } = getCacheEntry('team')
+  if (!cachedValue || invalidate || force) {
     try {
       const result = await fetch(`/api/manage/ownteam`, {
         method: 'POST',
@@ -260,18 +266,23 @@ export const getOwnTeamData = async (force?: boolean) => {
         message: response.message,
         ownTeam: response.ownTeam
       }
-      teamCache = mapManageResponse(serverAnswer)
-      invalidateTeamCache = Boolean(teamCache.status) // status is only returned when an error occured on the backend.
+      const teamResponse = mapManageResponse(serverAnswer)
+      setCacheEntry('team', teamResponse)
+      if (Boolean(teamResponse.status)) { // status is only returned when an error occured on the backend.
+        markForInvalidation('team')
+      } else {
+        clearInvalidationMark('team')
+      }
     } catch (error) {
       console.error(error)
-      invalidateTeamCache = true
+      markForInvalidation('team')
       return {
         status: statusMap.ERROR,
         message: SERVER_ERROR
       }
     } 
   }
-  return teamCache
+  return getCacheEntry('team').cachedValue
 }
 
 export const renameTeam = async (teamId, teamDisplayName) => {

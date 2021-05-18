@@ -1,5 +1,5 @@
 import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { getOrganization } from 'lib/manageClientService'
+import { getOrganization } from 'lib/services/manageClientService'
 import { OrganizationView } from 'components/OrganizationView'
 import { TeamView } from 'components/TeamView'
 import { TeamOnlyView } from 'components/TeamOnlyView'

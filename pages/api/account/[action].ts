@@ -20,8 +20,8 @@ const actionTypes = ['signup', 'resend', 'reset', 'team']
 const accountTypes = ['personal', 'team']
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
-  const action = req.query?.action as string // It can be a string[] as well per official type declaration
   let email, name, password, accountType, teamDisplayName, members, orgDisplayName, orgHandler, teamHandler, groupId, dynaUser, user, org, team
+  const action = req.query?.action as string // It can be a string[] as well per official type declaration
   const userType = req.cookies['userType']
   const sessionId = req.cookies['sessionId']
   // TODO check userType and sessionId are valid befor setting them
@@ -196,7 +196,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.status(500).send('014 -- Database error at signup.')
     }
 
-    let userId, teamId, orgId
+    let userId
 
     try {
       userId = await dbSignup(email, name, groupId)
@@ -207,7 +207,6 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
 
     const { appEnvironment, id: confirmToken, link: confirmLink } = getEmailActionData('confirm')
-    const now = Date.now()
 
     try {
       const [fUser, fOrg, fTeam] = await await faunaSignUp({
@@ -574,7 +573,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
     //-------------- RATE LIMITING END -------------------
 
-    let collection, teams, orgs, userName
+    let collection, teams, orgs
 
     try {
       collection = await dbGetTeamUserByEmail(email)
@@ -646,9 +645,5 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
   }
 
-  return res.end() // just to make sure it won't hang in some weird an mystical case
-}
-
-function isTeam(teamHandler) {
-  return teamHandler && teamHandler !== DEFAULT_GROUP_NAME
+  return res.end() // just to make sure it won't hang in some weird and mystical case
 }

@@ -192,5 +192,5 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
       return res.status(500).json({ message: `010 -- ${error.message}` })
     }
   }
-  return res.end() // just to make sure it won't hang in some weird an mystical case
+  return res.end() // just to make sure it won't hang in some weird and mystical case
 }

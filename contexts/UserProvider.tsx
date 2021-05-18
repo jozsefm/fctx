@@ -45,6 +45,8 @@ export const UserProvider = ({ children }) => {
       window.localStorage.removeItem('loggedinUser')
     }
     !skipNavigation && router.push('/')
+
+    window.dispatchEvent(new CustomEvent('logout'))
   }, [router])
 
   useEffect(() => {

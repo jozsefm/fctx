@@ -1,5 +1,5 @@
-import { checkUniqueTeam } from "lib/checkUniqueService"
-import { renameTeam } from "lib/manageClientService"
+import { checkUniqueTeam } from "lib/services/checkUniqueService"
+import { renameTeam } from "lib/services/manageClientService"
 import { normalize } from "lib/normalizeString"
 import { Ref, useCallback, useEffect, useRef, useState } from "react"
 import {

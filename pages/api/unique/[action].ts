@@ -54,5 +54,5 @@ export default withSession(async (req, res) => {
     return res.status(status).json({ message, unique })
   }
 
-  return res.end() // just to make sure it won't hang in some weird an mystical case
+  return res.end() // just to make sure it won't hang in some weird and mystical case
 })

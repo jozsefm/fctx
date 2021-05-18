@@ -1,57 +1,34 @@
-import withSession from "lib/session"
-import isAuthorized from 'lib/devAuthorizer'
-import { getLogger } from 'lib/logger'
+import withSession from 'lib/session'
 import { faunaGetOrgByOrgId, faunaGetTeamByTeamId, faunaGetTeamsByTeamIds, faunaCreateInvitedUser, faunaRollbackTeamMember, faunaGetUserByInviteToken, faunaGetUserByAccountId, faunaPutTeamMemberBack } from 'lib/faunaDb'
-import br from 'lib/badRequest'
 import { dbGetUser, dbQueryUserByAccountId, dbRollbackTeamMember, dbSignup } from 'lib/dynamoDb'
 import { checkEmailParam, EMAIL_ERRORS } from 'lib/emailUtilsServerOnly'
 import { getEmailActionData, sendTeamInvitation, sendTeamUserRemovedNotification } from 'lib/sendEmail'
-import { authorizeOrgAdmin, authorizeTeamAdmin, checkSessionUser } from 'lib/api/general'
+import { authorizeOrgAdmin, authorizeTeamAdmin, checkSessionUser, generalRequestHandler } from 'lib/api/general'
 import { getDetailedTeamData } from 'lib/api/manage/general'
 import { handleResendInvitationRequest } from 'lib/api/manage/resendInviteHandler'
 import { handleChangeAdminRightsRequest } from 'lib/api/manage/adminRightsHandler'
 import { handleGetOwnTeamRequest } from 'lib/api/manage/getOwnTeamHandler'
-import { handleRenameTeamRequest } from "lib/api/manage/renameTeamHandler"
-import { handleRenameOrgRequest } from "lib/api/manage/renameOrgHandler"
+import { handleRenameTeamRequest } from 'lib/api/manage/renameTeamHandler'
+import { handleRenameOrgRequest } from 'lib/api/manage/renameOrgHandler'
 
 const actionTypes = ['organization', 'invite', 'user', 'team', 'ownteam', 'removeuser', 'resendinvite', 'teamadmin', 'renameteam', 'renameorg']
 const allowedMethods = ['GET', 'POST']
 
 export default withSession(async (req, res) => {
-  const action = req.query?.action as string // It can be a string[] as well per official type declaration
-  const userId = req.session?.get('user')?.accountId
-  const userType = userId ? 'registered' : 'anonim'
-  const identity = userId
-  const sessionId = req.cookies['fcd-session-id']
-  // TODO check userType and identity are valid befor setting them
-  const logger = getLogger({ worker: 'MANAGEMENT', userType, identity, sessionId })
   let org, teams, admins
+  const { end, status, message, action, logger } = generalRequestHandler({
+    req,
+    actionTypes,
+    allowedMethods,
+    worker: 'MANAGE'
+  })
 
-  if (!allowedMethods.includes(req.method)) {
-    logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
+  if (end) {
     return res.end()
   }
 
-  if (!action) {
-    logger.send({message: `Access attempt without action`, severity: 'WARNING' })
-    return res.end()
-  }
-
-  if (!actionTypes.includes(action)) {
-    logger.send({ message: `Bad request - wrong action: ${action.slice(0, 30)}`, severity: 'WARNING' })
-    return res.status(400).json({message: br('004', 'Wrong action')})
-  }
-
-  logger.config({action})
-
-  if (!isAuthorized(req)) {
-    logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
-    return res.end()
-  }
-
-  if (!sessionId || !userType) {
-    logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
-    return res.end()
+  if (status) {
+    return res.status(status).json({ message })
   }
 
   if (action === 'organization') {
@@ -128,7 +105,7 @@ export default withSession(async (req, res) => {
   // invite members to a team
   if (action === 'invite') {
     //TODO reatelimit this call by session user. 
-    const { sessionError, accountId, orgData, sender } = checkSessionUser(req.session?.get('user'), logger)
+    const { sessionError, accountId, orgData, userEmail } = checkSessionUser(req.session?.get('user'), logger)
     
     if (sessionError) {
       return res.status(400).json({ message: sessionError })
@@ -222,7 +199,7 @@ export default withSession(async (req, res) => {
           teamId: team.data.teamId
         }
 
-        for await (let result of inviteMembers(emails.valid, sender, teamData, orgData, logger)) {
+        for await (let result of inviteMembers(emails.valid, userEmail, teamData, orgData, logger)) {
           const { email, error } = result
           if (error) {
             if (error === 'DELIVERY') {
@@ -398,7 +375,7 @@ export default withSession(async (req, res) => {
   }
 
   if (action === 'removeuser') {
-    const { sessionError, accountId, sender } = checkSessionUser(req.session?.get('user'), logger)
+    const { sessionError, accountId, userEmail } = checkSessionUser(req.session?.get('user'), logger)
     
     if (sessionError) {
       return res.status(400).json({ message: sessionError })
@@ -505,7 +482,7 @@ export default withSession(async (req, res) => {
     }
 
     try {
-      await sendTeamUserRemovedNotification(dynaUser.email.S, dynaUser.name.S, sender, team.data.teamHandler)
+      await sendTeamUserRemovedNotification(dynaUser.email.S, dynaUser.name.S, userEmail, team.data.teamHandler)
     } catch (error) {
       logger.send({ message: `Failed to deliver team user removal notification email`, email: dynaUser.email.S, error })
     }
@@ -539,7 +516,7 @@ export default withSession(async (req, res) => {
     return res.status(status).json({ message })
   }
 
-  return res.end() // just to make sure it won't hang in some weird an mystical case
+  return res.end() // just to make sure it won't hang in some weird and mystical case
 })
 
 // -------------------------- HELPER METHODS -----------------------------

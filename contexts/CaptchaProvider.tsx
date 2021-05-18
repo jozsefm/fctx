@@ -1,6 +1,6 @@
 
 import { createContext, useCallback, useEffect, useState } from 'react'
-import { statusMap } from '../lib/captchaResponseHelper'
+import { statusMap } from '../lib/services/captchaResponseHelper'
 export const questionInit = { status: '', message: '', question: '', tip: '', link: '', number: -1 }
 export const answerInit: { status: string; message: string; result?: string } = { status: statusMap.INITIAL, message: '', result: '' }
 

@@ -6,7 +6,7 @@ import { authorizeTeamAdmin, checkSessionUser, validateMemberId, validateRequest
 
 export const handleResendInvitationRequest = async (req, logger) => {
   let vr //validation result
-  const { sessionError, accountId, sender, orgData } = checkSessionUser(req.session?.get('user'), logger)
+  const { sessionError, accountId, userEmail, orgData } = checkSessionUser(req.session?.get('user'), logger)
   
   if (sessionError) {
     return { status: 400, message: sessionError }
@@ -72,7 +72,7 @@ export const handleResendInvitationRequest = async (req, logger) => {
   }
 
   try {
-    sendTeamInvitation(dynaUser.email.S, dynaUser.name.S, sender, invitationLink, teamDisplayName, teamHandler, orgDisplayName, orgHandler)
+    sendTeamInvitation(dynaUser.email.S, dynaUser.name.S, userEmail, invitationLink, teamDisplayName, teamHandler, orgDisplayName, orgHandler)
   } catch (error) {
     logger.send({ message: `Failed to deliver the invitation email`, email: dynaUser.email.S, error, teamHandler, orgHandler, accountId })
     return { status: 500, message: `068 -- Delivery failed` }

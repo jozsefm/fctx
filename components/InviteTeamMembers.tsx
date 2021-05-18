@@ -12,7 +12,7 @@ import { SiMinutemailer } from 'react-icons/si'
 import styled from '@emotion/styled'
 import { getDuplicatedAddresses, getEmailList } from "lib/emailUtils"
 import { closeExplanationActiveStyles, closeExplanationHoverStyles, TextButtonsActiveStyles, TextButtonsFocusStyles, TextButtonsHoverStyles } from 'elements/Button'
-import { inviteTeamMembers } from "lib/manageClientService"
+import { inviteTeamMembers } from "lib/services/manageClientService"
 import { OrganizationContext } from 'contexts/OrganizationProvider'
 
 const EmailInputGroup = styled(InputGroup)`

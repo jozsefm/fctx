@@ -1,7 +1,4 @@
-import { resolveNotionPage } from 'lib/notion/resolve-notion-page'
-import { NotionPage } from 'components/notion/NotionPage'
 import withSession, { SSRHandlerWithSession } from 'lib/session'
-import { pageIds } from 'constants/pageIds'
 
 export const getServerSideProps = withSession(async function (props) {
   const { req, res } = props
@@ -17,6 +14,6 @@ export const getServerSideProps = withSession(async function (props) {
   
 } as SSRHandlerWithSession)
 
-export default function TrainingDashboardPage(props) {
+export default function TrainingDashboardPage() {
   return <h1>DASHBOARD</h1>
 }
