@@ -6,7 +6,7 @@ import { IoPersonOutline, IoTrashBinSharp } from 'react-icons/io5'
 import { UserContext } from 'contexts/UserProvider'
 import { getProfile } from 'lib/services/profileClientService'
 import { GroupLoadErrorState } from 'components/GroupLoadErrorState'
-import { BiEdit, BiIdCard } from 'react-icons/bi'
+import { BiEdit, BiIdCard, BiQuestionMark } from 'react-icons/bi'
 import { HiOutlineMail } from 'react-icons/hi'
 import { ActionButton } from 'elements/Button'
 import { VscAccount } from 'react-icons/vsc'
@@ -57,10 +57,6 @@ export default function MyAccount({ ssrUser }) {
   const nameRef: Ref<HTMLInputElement> = useRef()
   const emailRef: Ref<HTMLInputElement> = useRef()
   const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
-  const [ isNameTooltipOpen, setIsNameTooltipOpen ]: [any, any] = useState(false)
-  const [ nameTimeoutId, setNameTimeoutId ]: [any, any] = useState(0)
-  const [ isEmailTooltipOpen, setIsEmailTooltipOpen ]: [any, any] = useState(false)
-  const [ emailTimeoutId, setEmailTimeoutId ]: [any, any] = useState(0)
   const [ editingName, setEditingName ] = useState(false)
   const [ editingEmail, setEditingEmail ] = useState(false)
   const [ isNameValid, setIsNameValid ] = useState(true)
@@ -88,32 +84,6 @@ export default function MyAccount({ ssrUser }) {
     // loadProfile(user)
   }, [user])
 
-  const openNameTooltip = useCallback(() => {
-    setIsNameTooltipOpen(true)
-    clearTimeout(nameTimeoutId)
-    const tid = setTimeout(() => {
-      setIsNameTooltipOpen(false)
-    }, 2000)
-    setNameTimeoutId(tid)
-  }, [nameTimeoutId])
-
-  const closeEditTooltip = useCallback(() => {
-    setIsNameTooltipOpen(false)
-  }, [])
-
-  const openEmailTooltip = useCallback(() => {
-    setIsEmailTooltipOpen(true)
-    clearTimeout(emailTimeoutId)
-    const tid = setTimeout(() => {
-      setIsEmailTooltipOpen(false)
-    }, 2000)
-    setEmailTimeoutId(tid)
-  }, [emailTimeoutId])
-
-  const closeEmailTooltip = useCallback(() => {
-    setIsEmailTooltipOpen(false)
-  }, [])
-
   const DeleteAccountRenderFn = useCallback(onClick => (
     <Button
       leftIcon={<IoTrashBinSharp fontSize='1.4rem' />}
@@ -140,45 +110,115 @@ export default function MyAccount({ ssrUser }) {
 
   const SaveNameChangesRenderFn = useCallback((openTooltip, closeTooltip) => {
     return <ActionButton
-      leftIcon={<FiCheckCircle fontSize='1.2rem' />}
+    leftIcon={<FiCheckCircle fontSize='1.2rem' />}
+    variant="outline"
+    size='sm'
+    colorScheme='green'
+    onMouseEnter={openTooltip}
+    onMouseLeave={closeTooltip}
+    onClick={onEditName}
+    disabled={!isNameValid || !isNameValidated}
+    />
+  }, [isNameValidated, isNameValid])
+  
+  const CancelNameChangesRenderFn = useCallback((openTooltip, closeTooltip) => {
+    return <ActionButton
+    leftIcon={<ImCancelCircle fontSize='1.2rem' />}
+    variant="outline"
+    size='sm'
+    colorScheme='black'
+    onMouseEnter={openTooltip}
+    onMouseLeave={closeTooltip}
+    onClick={onCancelEditName}
+    />
+  }, [])
+  
+  const EditEmailRenderFn = useCallback((openTooltip, closeTooltip) => {
+    return <ActionButton
+      leftIcon={<BiEdit fontSize='1.4rem' />}
       variant="outline"
       size='sm'
       colorScheme='green'
       onMouseEnter={openTooltip}
       onMouseLeave={closeTooltip}
-      onClick={onEditName}
-      disabled
+      onClick={onEditEmail}
+    />
+  }, [])
+  
+  const SaveEmailChangesRenderFn = useCallback((openTooltip, closeTooltip) => {
+    return <ActionButton
+    leftIcon={<FiCheckCircle fontSize='1.2rem' />}
+    variant="outline"
+    size='sm'
+    colorScheme='green'
+    onMouseEnter={openTooltip}
+    onMouseLeave={closeTooltip}
+    onClick={onEditEmail}
+    disabled={!isEmailValid || !isEmailValidated}
+    />
+  }, [isEmailValidated, isEmailValid])
+  
+  const CancelEmailChangesRenderFn = useCallback((openTooltip, closeTooltip) => {
+    return <ActionButton
+    leftIcon={<ImCancelCircle fontSize='1.2rem' />}
+    variant="outline"
+    size='sm'
+    colorScheme='black'
+    onMouseEnter={openTooltip}
+    onMouseLeave={closeTooltip}
+    onClick={onCancelEditEmail}
     />
   }, [])
 
-  const CancelNameChangesRenderFn = useCallback((openTooltip, closeTooltip) => {
+  const ExplainNameRenderFn = useCallback((openTooltip, closeTooltip) => {
     return <ActionButton
-      leftIcon={<ImCancelCircle fontSize='1.2rem' />}
+      leftIcon={<BiQuestionMark fontSize='1.3rem' />}
       variant="outline"
       size='sm'
       colorScheme='black'
       onMouseEnter={openTooltip}
       onMouseLeave={closeTooltip}
-      onClick={onCancelEditName}
+      onClick={onExplainName}
+    />
+  }, [])
+
+  const ExplainEmailRenderFn = useCallback((openTooltip, closeTooltip) => {
+    return <ActionButton
+      leftIcon={<BiQuestionMark fontSize='1.3rem' />}
+      variant="outline"
+      size='sm'
+      colorScheme='black'
+      onMouseEnter={openTooltip}
+      onMouseLeave={closeTooltip}
+      onClick={onExplainEmail}
     />
   }, [])
 
   const onDeleteAccount = useCallback(() => { }, [])
-
+  
   const onEditName = useCallback(() => { setEditingName(true) }, [])
   const onEditEmail = useCallback(() => { setEditingEmail(true) }, [])
-
+  
   const onCancelEditName = useCallback(() => { setEditingName(false) }, [])
   const onCancelEditEmail = useCallback(() => { setEditingEmail(false) }, [])
-
+  
+  const onExplainName = useCallback(() => { }, [])
+  const onExplainEmail = useCallback(() => { }, [])
+  
   useEffect(() => {
     if (editingName) {
       nameRef.current.value = profile.name
+    } else {
+      setIsNameValid(true)
+      setIsNameValidated(false)
     }
   }, [editingName, nameRef, profile])
+
   useEffect(() => {
     if (editingEmail) {
       emailRef.current.value = profile.email
+    } else {
+      setEmailValidity({ reset: true })
     }
   }, [editingEmail, emailRef, profile])
   
@@ -191,7 +231,7 @@ export default function MyAccount({ ssrUser }) {
     }
     setIsNameValidated(true)
   }, [nameRef, setIsNameValid, setIsNameValidated])
-
+  
   return <>
     <Head title='My Account • Full Context Development' />
     <Flex minW='790px' justifyContent='center' flexDir='column'>
@@ -252,9 +292,8 @@ export default function MyAccount({ ssrUser }) {
                                 color='black'
                                 required
                                 ref={nameRef}
-                                onBlur={setNameValidity}
+                                onChange={setNameValidity}
                               />
-                              {isNameValidated && isNameValid && <InputRightElement children={<CheckIcon color="green.500" />} />}
                             </InputGroup>
                             <FormErrorMessage>The name is missing or invalid</FormErrorMessage>
                           </FormControl>
@@ -288,15 +327,26 @@ export default function MyAccount({ ssrUser }) {
                               {CancelNameChangesRenderFn}
                             </ControlledTooltip>
                         </>
-                        : <ControlledTooltip
-                            label="Edit Name"
-                            aria-label="A tooltip saying: Edit Name"
-                            fontSize="sm"
-                            placement={tooltipStart}
-                            closeOnClick
-                          >
-                            {EditNameRenderFn}
-                          </ControlledTooltip>
+                        : <>
+                            <ControlledTooltip
+                              label="Edit Name"
+                              aria-label="A tooltip saying: Edit Name"
+                              fontSize="sm"
+                              placement={tooltipStart}
+                              closeOnClick
+                            >
+                              {EditNameRenderFn}
+                            </ControlledTooltip>
+                            <ControlledTooltip
+                              label="How does it work?"
+                              aria-label="A tooltip saying: How does it work?"
+                              fontSize="sm"
+                              placement={tooltipStart}
+                              closeOnClick
+                            >
+                              {ExplainNameRenderFn}
+                            </ControlledTooltip>
+                          </>
                     }
                     </Flex>
                   </Flex>
@@ -316,7 +366,7 @@ export default function MyAccount({ ssrUser }) {
                     <Flex w='100%' justifyContent='left' alignItems='center' pl='20px'>{
                       editingEmail
                         ? <>
-                          <FormControl id="name" isRequired isInvalid={!isNameValid}>
+                          <FormControl id="name" isRequired isInvalid={!isEmailValid}>
                             <InputGroup>
                               <Input
                                 pr="4.5rem"
@@ -325,9 +375,8 @@ export default function MyAccount({ ssrUser }) {
                                 color='black'
                                 required
                                 ref={emailRef}
-                                onBlur={setEmailValidity}
+                                onChange={setEmailValidity}
                               />
-                              {isEmailValidated && isEmailValid && <InputRightElement children={<CheckIcon color="green.500" />} />}
                             </InputGroup>
                             <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
                           </FormControl>
@@ -335,28 +384,52 @@ export default function MyAccount({ ssrUser }) {
                         : <Flex h='40px' alignItems='center'>{profile.email}</Flex>}</Flex>
                     <Flex
                       h='40px'
-                      pl='12px'
+                      pl={editingEmail ? '3px' : '12px'}
                       minW='50px'
                       alignItems='center'
-                    >
-                      <Tooltip
-                        label="Edit Email"
-                        aria-label="A tooltip saying: Edit Email"
-                        fontSize="sm"
-                        placement={tooltipStart}
-                        closeOnClick
-                        isOpen={isEmailTooltipOpen}
-                      >
-                        <ActionButton
-                          leftIcon={<BiEdit fontSize='1.4rem' />}
-                          variant="outline"
-                          size='sm'
-                          colorScheme='green'
-                          onMouseEnter={openEmailTooltip}
-                          onMouseLeave={closeEmailTooltip}
-                          onClick={onEditEmail}
-                        />
-                      </Tooltip>
+                    >{
+                      editingEmail
+                      ? <>
+                          <ControlledTooltip
+                            label="Save Changes"
+                            aria-label="A tooltip saying: Save Changes"
+                            fontSize="sm"
+                            placement={tooltipStart}
+                            closeOnClick
+                          >
+                            {SaveEmailChangesRenderFn}
+                          </ControlledTooltip>
+                          <ControlledTooltip
+                            label="Cancel Editing"
+                            aria-label="A tooltip saying: Cancel Editing"
+                            fontSize="sm"
+                            placement={tooltipStart}
+                            closeOnClick
+                          >
+                            {CancelEmailChangesRenderFn}
+                          </ControlledTooltip>
+                        </>
+                      : <>
+                          <ControlledTooltip
+                            label="Edit Email"
+                            aria-label="A tooltip saying: Edit Email"
+                            fontSize="sm"
+                            placement={tooltipStart}
+                            closeOnClick
+                          >
+                            {EditEmailRenderFn}
+                          </ControlledTooltip>
+                          <ControlledTooltip
+                            label="How does it work?"
+                            aria-label="A tooltip saying: How does it work?"
+                            fontSize="sm"
+                            placement={tooltipStart}
+                            closeOnClick
+                          >
+                            {ExplainEmailRenderFn}
+                          </ControlledTooltip>
+                        </>
+                    }
                     </Flex>
                   </Flex>
                   <Flex w='100%' justifyContent='center' mt='50px' alignItems='center'>
