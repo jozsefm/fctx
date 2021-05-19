@@ -15,6 +15,7 @@ import { CheckIcon } from '@chakra-ui/icons'
 import { useEmailValidation } from 'hooks/useEmailValidation'
 import { ImCancelCircle } from 'react-icons/im'
 import { FiCheckCircle } from 'react-icons/fi'
+import { ControlledTooltip } from 'components/ControlledTooltip'
 
 const deleteButtonHoverStyles = {
   opacity: 1
@@ -125,6 +126,43 @@ export default function MyAccount({ ssrUser }) {
     >Delete Account</Button>
   ), [])
 
+  const EditNameRenderFn = useCallback((openTooltip, closeTooltip) => {
+    return <ActionButton
+      leftIcon={<BiEdit fontSize='1.4rem' />}
+      variant="outline"
+      size='sm'
+      colorScheme='green'
+      onMouseEnter={openTooltip}
+      onMouseLeave={closeTooltip}
+      onClick={onEditName}
+    />
+  }, [])
+
+  const SaveNameChangesRenderFn = useCallback((openTooltip, closeTooltip) => {
+    return <ActionButton
+      leftIcon={<FiCheckCircle fontSize='1.2rem' />}
+      variant="outline"
+      size='sm'
+      colorScheme='green'
+      onMouseEnter={openTooltip}
+      onMouseLeave={closeTooltip}
+      onClick={onEditName}
+      disabled
+    />
+  }, [])
+
+  const CancelNameChangesRenderFn = useCallback((openTooltip, closeTooltip) => {
+    return <ActionButton
+      leftIcon={<ImCancelCircle fontSize='1.2rem' />}
+      variant="outline"
+      size='sm'
+      colorScheme='black'
+      onMouseEnter={openTooltip}
+      onMouseLeave={closeTooltip}
+      onClick={onCancelEditName}
+    />
+  }, [])
+
   const onDeleteAccount = useCallback(() => { }, [])
 
   const onEditName = useCallback(() => { setEditingName(true) }, [])
@@ -216,7 +254,7 @@ export default function MyAccount({ ssrUser }) {
                                 ref={nameRef}
                                 onBlur={setNameValidity}
                               />
-                              {isNameValidated && isNameValid && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
+                              {isNameValidated && isNameValid && <InputRightElement children={<CheckIcon color="green.500" />} />}
                             </InputGroup>
                             <FormErrorMessage>The name is missing or invalid</FormErrorMessage>
                           </FormControl>
@@ -231,62 +269,34 @@ export default function MyAccount({ ssrUser }) {
                     >{
                       editingName
                         ? <>
-                            <Tooltip
+                            <ControlledTooltip
                               label="Save Changes"
                               aria-label="A tooltip saying: Save Changes"
                               fontSize="sm"
                               placement={tooltipStart}
                               closeOnClick
-                              isOpen={isNameTooltipOpen}
                             >
-                              <ActionButton
-                                leftIcon={<FiCheckCircle fontSize='1.2rem' />}
-                                variant="outline"
-                                size='sm'
-                                colorScheme='green'
-                                onMouseEnter={openNameTooltip}
-                                onMouseLeave={closeEditTooltip}
-                                onClick={onEditName}
-                                disabled
-                              />
-                            </Tooltip>
-                            <Tooltip
-                              label="Cancel"
-                              aria-label="A tooltip saying: Edit Name"
+                              {SaveNameChangesRenderFn}
+                            </ControlledTooltip>
+                            <ControlledTooltip
+                              label="Cancel Editing"
+                              aria-label="A tooltip saying: Cancel Editing"
                               fontSize="sm"
                               placement={tooltipStart}
                               closeOnClick
-                              isOpen={isNameTooltipOpen}
                             >
-                              <ActionButton
-                                leftIcon={<ImCancelCircle fontSize='1.2rem' />}
-                                variant="outline"
-                                size='sm'
-                                colorScheme='black'
-                                onMouseEnter={openNameTooltip}
-                                onMouseLeave={closeEditTooltip}
-                                onClick={onCancelEditName}
-                              />
-                            </Tooltip>
+                              {CancelNameChangesRenderFn}
+                            </ControlledTooltip>
                         </>
-                        : <Tooltip
+                        : <ControlledTooltip
                             label="Edit Name"
                             aria-label="A tooltip saying: Edit Name"
                             fontSize="sm"
                             placement={tooltipStart}
                             closeOnClick
-                            isOpen={isNameTooltipOpen}
                           >
-                            <ActionButton
-                              leftIcon={<BiEdit fontSize='1.4rem' />}
-                              variant="outline"
-                              size='sm'
-                              colorScheme='green'
-                              onMouseEnter={openNameTooltip}
-                              onMouseLeave={closeEditTooltip}
-                              onClick={onEditName}
-                            />
-                          </Tooltip>
+                            {EditNameRenderFn}
+                          </ControlledTooltip>
                     }
                     </Flex>
                   </Flex>
@@ -317,7 +327,7 @@ export default function MyAccount({ ssrUser }) {
                                 ref={emailRef}
                                 onBlur={setEmailValidity}
                               />
-                              {isEmailValidated && isEmailValid && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
+                              {isEmailValidated && isEmailValid && <InputRightElement children={<CheckIcon color="green.500" />} />}
                             </InputGroup>
                             <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
                           </FormControl>
