@@ -103,10 +103,8 @@ export default function Signup() {
       try {
         const { inviteToken, token } = getActionTokens()
         getInvitedUserData(inviteToken, token)
-          .then(({
-            user
-          }) => {
-            if (!user) {
+          .then(({ user, status }) => {
+            if (status === 'ERROR') {
               setErrorState('USED')
             } else {
               setFirstName(user.name)
@@ -189,37 +187,46 @@ export default function Signup() {
         action ? action === 'reset' ? 'CREATE A NEW PASSWORD' : 'CREATE A NEW ACCOUNT' : null
       }</Heading>
       {action === 'invite' ? (
-        <>
-          {firstName ? <Heading as="h2" size="lg" color='black' mt='-20px' mb='10px' maxW='600px' textAlign='center'>Hi <Text as='span' color='#4b5c92'>{firstName}</Text></Heading> : null}
-          <Heading as="h2" size="md" color='black' mb={group ? null : '40px'} mt={firstName ? null : '-20px'} maxW='600px' textAlign='center'>Thanks for accepting the invitation</Heading>
-          {group ?
-            <>
-              <Heading as="h2" size="md" color='black' maxW='600px' textAlign='center'>
-                to join the <Text as='span' color='#4b5c92' fontWeight='800'>{group.teamName}</Text> team (<i>
-                  <Text as='span' color='#4b5c92'>@{group.teamHandler}</Text>
-                </i>)
-              </Heading>
-              <Heading as="h2" size="md" color='black' mb='40px' maxW='600px' textAlign='center'>
-                of the <Text as='span' color='#4b5c92' fontWeight='800'>{group.orgName}</Text> organization (<i>
-                  <Text as='span' color='#4b5c92'>@{group.orgHandler}</Text>
-                </i>)
-              </Heading>
+        errorState
+          ? <>
+              <Heading as="h2" size="md" color='black' mt='-20px' mb='40px' maxW='600px' textAlign='center'>The invitation token is already used or expired!</Heading>
+              <Text mb='40px' maxW='600px' textAlign='center'>
+                  Please contact the team administrator who sent the invitation.
+                  You can find their address in the email you just used.
+              </Text>
             </>
-            : <SkeletonText mt="-10px" mb="40px" noOfLines={3} spacing="4" w='55%' />
-          }
-          <Text mb='40px' maxW='600px'>
-              I hope you will like the Full Context Development training and other services!
-              Here you only need to set a password to create your account.
-              The email address where you received the invitation will be used for logging in.
-              The organization and team name or handler will also be required so keep them around in the future.
-          </Text>
-        </>
+          : <>
+              {firstName ? <Heading as="h2" size="lg" color='black' mt='-20px' mb='10px' maxW='600px' textAlign='center'>Hi <Text as='span' color='#4b5c92'>{firstName}</Text></Heading> : null}
+              <Heading as="h2" size="md" color='black' mb={group ? null : '40px'} mt={firstName ? null : '-20px'} maxW='600px' textAlign='center'>Thanks for accepting the invitation</Heading>
+              {group ?
+                <>
+                  <Heading as="h2" size="md" color='black' maxW='600px' textAlign='center'>
+                    to join the <Text as='span' color='#4b5c92' fontWeight='800'>{group.teamName}</Text> team (<i>
+                      <Text as='span' color='#4b5c92'>@{group.teamHandler}</Text>
+                    </i>)
+                  </Heading>
+                  <Heading as="h2" size="md" color='black' mb='40px' maxW='600px' textAlign='center'>
+                    of the <Text as='span' color='#4b5c92' fontWeight='800'>{group.orgName}</Text> organization (<i>
+                      <Text as='span' color='#4b5c92'>@{group.orgHandler}</Text>
+                    </i>)
+                  </Heading>
+                </>
+                : <SkeletonText mt="-10px" mb="40px" noOfLines={3} spacing="4" w='55%' />
+              }
+              <Text mb='40px' maxW='600px'>
+                  I hope you will like the Full Context Development training and other services!
+                  Here you only need to set a password to create your account.
+                  The email address where you received the invitation will be used for logging in.
+                  The organization and team name or handler will also be required so keep them around in the future.
+              </Text>
+            </>
       ) : null}
       <Stack direction='column' spacing='24px' align='center' backgroundColor='#5635ca' p='20px' borderRadius='10px' zIndex={1} boxShadow={['0 0 4px black', '5px 5px 30px black']}>
         <FormControl id="password" isRequired isInvalid={!isPasswordValid}>
           <FormLabel color='white'>Password</FormLabel>
           <InputGroup>
             <Input
+              disabled={Boolean(errorState)}
               colorScheme='white'
               pr="5.8rem"
               type={show ? "text" : "password"}

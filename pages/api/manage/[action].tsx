@@ -422,7 +422,7 @@ export default withSession(async (req, res) => {
     } catch (error) {
       if (error && error.name === 'NotFound') {
         logger.send({ message: `The user to remove was not found`, db: 'fauna', severity: 'FATAL' })
-        return res.status(400).json({ message: `056 -- Bad request` })
+        return res.status(400).json({ message: `075 -- Bad request` })
       } else {
         logger.send({ message: `Error while querying the user to remove`, error, db: 'fauna' })
         return res.status(500).json({ message: `065 -- Database error while removing the user` })

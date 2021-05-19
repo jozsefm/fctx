@@ -81,4 +81,5 @@ export const errorMap = {
   '072': SERVER_ERROR, // Database error while updating team name
   '073': SERVER_ERROR, // Failed gathering org members by combining the data from the DB, maybe data corruptions.
   '074': SERVER_ERROR, // Database error while updating organization name
+  '075': CLIENT_ERROR, // The user to remove doesn't exist in the database
 }
