@@ -4,37 +4,38 @@ import { faunaGetSessionsByRef, faunaGetUserByAccountId, faunaGetUserByRef } fro
 import { dbQueryUserByAccountId } from 'lib/dynamoDb'
 import { getLogger } from 'lib/logger'
 import { normalize } from 'lib/normalizeString'
+import { isEmailBurner } from 'burner-email-providers'
 
 export const checkSessionUser = (sessionUser, logger, checkTeam?) => {
   if (!sessionUser) {
-    logger.send({ message: `Attempt without a logged in user`, severity: 'WARNING' })
+    logger.send({ message: `Attempt without a logged in user`, severity: 'ATTACK' })
     return { sessionError: `032 -- Invalid session data` }
   }
 
   const { secret, accountId, orgData, teamData, userEmail, type, ref } = sessionUser
 
   if (!secret) {
-    logger.send({ message: `Attempt with a logged in user without a secret`, severity: 'WARNING' })
+    logger.send({ message: `Attempt with a logged in user without a secret`, severity: 'ATTACK' })
     return { sessionError: `032 -- Invalid session data` }
   }
 
   if (!accountId) {
-    logger.send({ message: `Attempt without an accountId`, severity: 'WARNING' })
+    logger.send({ message: `Attempt without an accountId`, severity: 'ATTACK' })
     return { sessionError: `032 -- Invalid session data` }
   }
 
   if (type === 'team' && !orgData) {
-    logger.send({ message: `Attempt without organization data`, severity: 'WARNING' })
+    logger.send({ message: `Attempt without organization data`, severity: 'ATTACK' })
     return { sessionError: `032 -- Invalid session data` }
   }
 
   if (checkTeam && type === 'team' && !teamData) {
-    logger.send({ message: `Attempt without team data`, severity: 'WARNING' })
+    logger.send({ message: `Attempt without team data`, severity: 'ATTACK' })
     return { sessionError: `032 -- Invalid session data` }
   }
 
   if (userEmail && (typeof userEmail !== 'string' || !userEmail.length || userEmail.length > 100) || !isValidByProEmailValidator(userEmail)) {
-    logger.send({ message: 'Bad request - invalid user email', severity: 'FATAL' })
+    logger.send({ message: 'Bad request - invalid user email', severity: 'ATTACK' })
     return { sessionError: `032 -- Invalid session data` }
   }
 
@@ -96,7 +97,7 @@ export const authorizeOrgAdmin = async (accountId, orgId, logger) => {
 
 export const validateDisplayName = (teamDisplayName, logger) => {
   if (!teamDisplayName || typeof teamDisplayName !== 'string' || teamDisplayName.length > 100) {
-    logger.send({ message: `Bad request - invalid team name - likely a bot or attacker`, severity: 'WARNING' })
+    logger.send({ message: `Bad request - invalid team name - likely a bot or attacker`, severity: 'ATTACK' })
     return { status: 400, message: '037 -- Wrong request'}
   }
 
@@ -105,7 +106,7 @@ export const validateDisplayName = (teamDisplayName, logger) => {
 
 export const validateMemberId = (memberId, logger) => {
   if (!memberId || typeof memberId !== 'string' || memberId.length !== 42) {
-    logger.send({ message: 'Bad request - malformed memberId', severity: 'WARNING' })
+    logger.send({ message: 'Bad request - malformed memberId', severity: 'ATTACK' })
     return { status: 400, message: `046 -- Invalid request` }
   }
 
@@ -114,7 +115,7 @@ export const validateMemberId = (memberId, logger) => {
 
 export const validateTeamId = (teamId, logger) => {
   if (!teamId || typeof teamId !== 'string' || teamId.length !== 40) {
-    logger.send({ message: 'Bad request - malformed teamId', severity: 'WARNING' })
+    logger.send({ message: 'Bad request - malformed teamId', severity: 'ATTACK' })
     return { status: 400, message: `046 -- Invalid request` }
   }
 
@@ -123,7 +124,7 @@ export const validateTeamId = (teamId, logger) => {
 
 export const validateHandler = (handler, type, logger) => {
   if (typeof handler === 'undefined' || typeof handler !== 'string' || handler.length > 100 || handler !== normalize(handler)) {
-    logger.send({ message: `Bad request - malformed ${type} handler`, severity: 'WARNING' })
+    logger.send({ message: `Bad request - malformed ${type} handler`, severity: 'ATTACK' })
     return { status: 400, message: `039 -- Malformed ${type} handler` }
   }
   return { OK: true }
@@ -134,20 +135,21 @@ export const validateRequestData = (req, logger) => {
   try {
     data = JSON.parse(req.body)
   } catch (error) {
-    logger.send({ message: 'Bad request - malformed request data', error, severity: 'WARNING' })
+    logger.send({ message: 'Bad request - malformed request data', error, severity: 'ATTACK' })
     return { status: 400, message: `045 -- Invalid request data` }
   }
 
   if (!data) {
-    logger.send({ message: `Bad request - missing the data parameter`, severity: 'WARNING' })
+    logger.send({ message: `Bad request - missing the data parameter`, severity: 'ATTACK' })
     return { status: 400, message: `003 -- Missing parameters` }
   }
+  
   return { OK: true, data }
 }
 
 export const validatePromoteParam = (promote, logger) => {
   if (typeof promote === 'undefined' || typeof promote !== 'boolean') {
-    logger.send({ message: 'Bad request - invalid promote parameter', severity: 'WARNING' })
+    logger.send({ message: 'Bad request - invalid promote parameter', severity: 'ATTACK' })
     return { status: 400, message: `046 -- Invalid request` }
   }
 
@@ -266,6 +268,30 @@ export const validateName = (name, logger) => {
   if (!name || typeof name !== 'string' || name.length > 100) {
     logger.send({ message: `Bad request - invalid name - likely a bot or attacker`, severity: 'ATTACK' })
     return { status: 400, message: '037 -- Wrong request'}
+  }
+
+  return { OK: true }
+}
+
+export const validateEmail = (email, logger) => {
+  if (typeof email !== 'string') {
+    logger.send({ message: `Wrong type of email param: ${typeof email}`, severity: 'ATTACK' })
+    return { status: 400, message: '019 -- Wrong email' }
+  }
+
+  if (!email.length || email.length > 100) {
+    logger.send({ message: `Out of bounds email length. Length: ${email.length}. First 30 chars: ${email.slice(0, 30)}`, severity: 'ATTACK' })
+    return { status: 400, message: '019 -- Wrong email' }
+  }
+  
+  if (!isValidByProEmailValidator(email)) {
+    logger.send({ message: `Invalid email address was used: ${email}`, severity: 'ATTACK' })
+    return { status: 403, message: '015 -- Stop right there criminal scum!' }
+  }
+  
+  if (isEmailBurner(email)) {
+    logger.send({ message: `One time email address was used: ${email}`, severity: 'WARNING' })
+    return { status: 400, message: '016 -- Burner email address detected' }
   }
 
   return { OK: true }

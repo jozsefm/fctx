@@ -181,3 +181,14 @@ export const dynamoUpdateUserName = async (name, dynaUser) => {
     }
   }))
 }
+
+export const dynamoUpdateEmailAddress = async (emial, dynaUser) => {
+  await dbDeleteUser(dynaUser.email.S, dynaUser.groupId.S)
+  return db.send(new PutItemCommand({
+    TableName: 'users',
+    Item: {
+      ...dynaUser,
+      email: { S: emial}
+    },
+  }))
+}

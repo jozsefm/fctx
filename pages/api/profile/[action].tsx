@@ -2,6 +2,7 @@ import withSession from 'lib/session'
 import { handleProfileRequest } from 'lib/api/profile/handleProfileRequest'
 import { generalRequestHandler } from 'lib/api/general'
 import { handleUpdateUserNameRequest } from 'lib/api/profile/handleUpdateUserNameRequest'
+import { handleUpdateEmailRequest } from 'lib/api/profile/handleUpdateEmailRequest'
 
 const actionTypes = ['get', 'update-name', 'update-email', 'delete-account']
 const allowedMethods = ['POST']
@@ -29,6 +30,11 @@ export default withSession(async (req, res) => {
 
   if (action === 'update-name') {
     const { status, message } = await handleUpdateUserNameRequest(req, logger)
+    return res.status(status).json({ message })
+  }
+
+  if (action === 'update-email') {
+    const { status, message } = await handleUpdateEmailRequest(req, logger)
     return res.status(status).json({ message })
   }
 

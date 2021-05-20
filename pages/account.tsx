@@ -65,7 +65,7 @@ export default function MyAccount({ ssrUser }) {
   const [ isNameValidated, setIsNameValidated ] = useState(false)
   const [ isEmailValid, isEmailValidated, setEmailValidity ] = useEmailValidation(emailRef)
   const [ savingName, setSavingName ] = useState(false)
-  const [savingEmail, setSavingEmail] = useState(false)
+  const [ savingEmail, setSavingEmail ] = useState(false)
   const toast = useToast()
 
   const loadProfile = useCallback(async (user) => {
@@ -223,7 +223,8 @@ export default function MyAccount({ ssrUser }) {
 
   const onSaveEmail = useCallback(async () => {
     setSavingEmail(true)
-    const { error } = await updateEmailAddress(emailRef.current.value)
+    const email = emailRef.current.value
+    const { error } = await updateEmailAddress(email)
     if (error) {
       toast({
         title: 'Failed to update email address',
@@ -232,10 +233,15 @@ export default function MyAccount({ ssrUser }) {
         duration: 9000,
         isClosable: true,
       })
+    } else {
+      setProfile({
+        ...profile,
+        email,
+      })
     }
     setSavingEmail(false)
     setEditingEmail(false)
-  }, [])
+  }, [profile])
   
   useEffect(() => {
     if (editingName) {
@@ -318,7 +324,6 @@ export default function MyAccount({ ssrUser }) {
                           <FormControl id='name' isRequired isInvalid={!isNameValid}>
                             <InputGroup>
                               <Input
-                                pr='4.5rem'
                                 type='text'
                                 placeholder='Enter your name'
                                 color='black'
@@ -341,15 +346,17 @@ export default function MyAccount({ ssrUser }) {
                     >{
                       editingName
                         ? !savingName ? <>
-                            <ControlledTooltip
-                              label='Save Changes'
-                              aria-label='A tooltip saying: Save Changes'
-                              fontSize='sm'
-                              placement={tooltipStart}
-                              closeOnClick
-                            >
-                              {SaveNameChangesRenderFn}
-                            </ControlledTooltip>
+                            {!isNameValid || !isNameValidated ? SaveNameChangesRenderFn(null, null)
+                            : <ControlledTooltip
+                                label='Save Changes'
+                                aria-label='A tooltip saying: Save Changes'
+                                fontSize='sm'
+                                placement={tooltipStart}
+                                closeOnClick
+                              >
+                                {SaveNameChangesRenderFn}
+                              </ControlledTooltip>
+                            }
                             <ControlledTooltip
                               label='Cancel Editing'
                               aria-label='A tooltip saying: Cancel Editing'
@@ -400,7 +407,6 @@ export default function MyAccount({ ssrUser }) {
                           <FormControl id='name' isRequired isInvalid={!isEmailValid}>
                             <InputGroup>
                               <Input
-                                pr='4.5rem'
                                 type='email'
                                 placeholder='Enter email address'
                                 color='black'
@@ -422,15 +428,17 @@ export default function MyAccount({ ssrUser }) {
                     >{
                       editingEmail
                       ? !savingEmail ? <>
-                          <ControlledTooltip
-                            label='Save Changes'
-                            aria-label='A tooltip saying: Save Changes'
-                            fontSize='sm'
-                            placement={tooltipStart}
-                            closeOnClick
-                          >
-                            {SaveEmailChangesRenderFn}
-                          </ControlledTooltip>
+                          {!isEmailValid || !isEmailValidated ? SaveEmailChangesRenderFn(null, null)
+                          : <ControlledTooltip
+                              label='Save Changes'
+                              aria-label='A tooltip saying: Save Changes'
+                              fontSize='sm'
+                              placement={tooltipStart}
+                              closeOnClick
+                            >
+                              {SaveEmailChangesRenderFn}
+                            </ControlledTooltip>
+                          }
                           <ControlledTooltip
                             label='Cancel Editing'
                             aria-label='A tooltip saying: Cancel Editing'
