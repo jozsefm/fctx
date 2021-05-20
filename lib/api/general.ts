@@ -1,6 +1,7 @@
 import isAuthorized from 'lib/devAuthorizer'
 import { isValidByProEmailValidator } from 'lib/emailValidator'
-import { faunaGetUserByAccountId } from 'lib/faunaDb'
+import { faunaGetSessionsByRef, faunaGetUserByAccountId, faunaGetUserByRef } from 'lib/faunaDb'
+import { dbQueryUserByAccountId } from 'lib/dynamoDb'
 import { getLogger } from 'lib/logger'
 import { normalize } from 'lib/normalizeString'
 
@@ -10,7 +11,7 @@ export const checkSessionUser = (sessionUser, logger, checkTeam?) => {
     return { sessionError: `032 -- Invalid session data` }
   }
 
-  const { secret, accountId, orgData, teamData, userEmail, type } = sessionUser
+  const { secret, accountId, orgData, teamData, userEmail, type, ref } = sessionUser
 
   if (!secret) {
     logger.send({ message: `Attempt with a logged in user without a secret`, severity: 'WARNING' })
@@ -37,7 +38,7 @@ export const checkSessionUser = (sessionUser, logger, checkTeam?) => {
     return { sessionError: `032 -- Invalid session data` }
   }
 
-  return { accountId, orgData, teamData, userEmail }
+  return { accountId, orgData, teamData, userEmail, ref }
 }
 
 // We need to check the priviliges of the user, not because we can't trust the data stored in the session cookie
@@ -202,4 +203,70 @@ export const generalRequestHandler = ({
   }
 
   return { action, logger }
+}
+
+export const authorizeOwnUser = async ({ ref, accountId, email, logger }) => {
+  try {
+    const sessions: any = await faunaGetSessionsByRef(ref)
+    if (!sessions?.data?.length) {
+      logger.send({ message: `No user session was found in the DB for the ref from request session`, severity: 'ATTACK'})
+      return { status: 400, message: `076 -- Invalid data` }
+    }
+  } catch (error) {
+    if (error && error.name === 'NotFound') {
+      logger.send({ message: `Didn't find a session in the DB for the user that initiated the request`, db: 'fauna', severity: 'ATTACK' })
+      return { status: 400, message: `076 -- Not found` }
+    } else {
+      logger.send({ message: `Error while querying session data for own user authorization check.`, error, db: 'fauna' })
+      return { status: 500, message: `077 -- Database error` }
+    }
+  }
+
+  let user
+  try {
+    user = await faunaGetUserByRef(ref)
+  } catch (error) {
+    if (error && error.name === 'NotFound') {
+      logger.send({ message: `Didn't find the user in the DB that initiated the request`, db: 'fauna', severity: 'ERROR' })
+      return { status: 400, message: `047 -- Not found` }
+    } else {
+      logger.send({ message: `Error while querying user data for own user authorization check.`, error, db: 'fauna' })
+      return { status: 500, message: `077 -- Database error` }
+    }
+  }
+
+  if (user.data.email !== accountId) {
+    logger.send({ message: `User accountId stored in Fauna doesn't match accountId in session`, severity: 'ATTACK' })
+    return { status: 400, message: `078 -- Not found` }
+  }
+
+  let dynamoUser
+  try {
+    dynamoUser = await dbQueryUserByAccountId(accountId)
+    if (!dynamoUser?.Items?.[0]) {
+      logger.send({ message: `Didn't find the user in Dynamo that is stored and verified in Fanuna`, severity: 'FATAL' })
+      return { status: 400, message: `078 -- Not found` }
+    }
+
+    const dynamoUserData = dynamoUser.Items[0]
+
+    if (dynamoUserData.email.S !== email) {
+      logger.send({ message: `Email address stored in DynamoDB doesn't match email in session`, severity: 'ATTACK' })
+      return { status: 400, message: `078 -- Not found` }
+    }
+  } catch (error) {
+    logger.send({ message: `Error while querying user data for own user authorization check.`, error, db: 'dynamo' })
+    return { status: 500, message: `077 -- Database error` }
+  }
+
+  return { OK: true, dynamoUser }
+}
+
+export const validateName = (name, logger) => {
+  if (!name || typeof name !== 'string' || name.length > 100) {
+    logger.send({ message: `Bad request - invalid name - likely a bot or attacker`, severity: 'ATTACK' })
+    return { status: 400, message: '037 -- Wrong request'}
+  }
+
+  return { OK: true }
 }

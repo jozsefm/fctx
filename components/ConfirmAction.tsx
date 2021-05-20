@@ -1,5 +1,5 @@
 
-import { useCallback, useRef, useState } from "react"
+import { useCallback, useRef, useState } from 'react'
 import {
   Popover,
   PopoverTrigger,
@@ -31,7 +31,7 @@ export const ConfirmAction = ({ children, clickHandler, action, longText }: {chi
   return (
     <Popover
       initialFocusRef={initialFocusRef}
-      placement="bottom"
+      placement='bottom'
       closeOnBlur={true}
       isOpen={isOpen}
       onClose={close}
@@ -39,25 +39,25 @@ export const ConfirmAction = ({ children, clickHandler, action, longText }: {chi
       <PopoverTrigger>
         {children(open)}
       </PopoverTrigger>
-      <PopoverContent color="gray.600" bg="#f2f2f2" borderColor="gray.400" maxW={longText ? '400px' : '240px'}>
+      <PopoverContent color='gray.600' bg='#f2f2f2' borderColor='gray.400' maxW={longText ? '400px' : '240px'}>
         <FocusLock returnFocus persistentFocus={false}>
           {longText
             ? <>
-              <PopoverHeader fontWeight="bold" border="0" d="flex" alignItems="center" justifyContent="space-between">
+              <PopoverHeader fontWeight='bold' border='0' d='flex' alignItems='center' justifyContent='space-between'>
                 <Text fontSize='0.8rem' textAlign='center'>{action}</Text>
               </PopoverHeader>
-              <PopoverBody fontWeight="bold" border="0" d="flex" alignItems="center" justifyContent="space-between">
+              <PopoverBody fontWeight='bold' border='0' d='flex' alignItems='center' justifyContent='space-between'>
                 <Flex w='100%' justifyContent='space-around'>
-                  <Button size='sm' colorScheme="green" onClick={onAction}>Yes</Button>
+                  <Button size='sm' colorScheme='green' onClick={onAction}>Yes</Button>
                   <Text>Do You want to continue?</Text>
-                  <Button size='sm' colorScheme="blue" ref={initialFocusRef} onClick={close}>No</Button>
+                  <Button size='sm' colorScheme='blue' ref={initialFocusRef} onClick={close}>No</Button>
                 </Flex>
               </PopoverBody>
             </> : <>
-              <PopoverHeader fontWeight="bold" border="0" d="flex" alignItems="center" justifyContent="space-between">
-                <Button size='sm' colorScheme="green" onClick={onAction}>Yes</Button>
+              <PopoverHeader fontWeight='bold' border='0' d='flex' alignItems='center' justifyContent='space-between'>
+                <Button size='sm' colorScheme='green' onClick={onAction}>Yes</Button>
                 <Text>{action ? action + '?' : 'Are You sure?'}</Text>
-                <Button size='sm' colorScheme="blue" ref={initialFocusRef} onClick={close}>No</Button>
+                <Button size='sm' colorScheme='blue' ref={initialFocusRef} onClick={close}>No</Button>
               </PopoverHeader>
           </>}
         </FocusLock>

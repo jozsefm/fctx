@@ -43,3 +43,49 @@ export const getProfile = async (force?: boolean): Promise<{ error?: string; ema
   
   return getCacheEntry('profile').cachedValue
 }
+
+export const updateUserName = async (name): Promise<{ error?: string; }> => {
+  try {
+    const result = await fetch(`/api/profile/update-name`, {
+      method: 'POST',
+      headers: {
+        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
+      },
+      body: JSON.stringify({
+        name
+      }) 
+    })
+  
+    if (result.status !== 200) {
+      return errorResponse
+    } else {
+      return {}
+    }
+  } catch (error) {
+    console.error(error)
+    return errorResponse
+  }
+}
+
+export const updateEmailAddress = async (email): Promise<{ error?: string; }> => {
+  try {
+    const result = await fetch(`/api/profile/update-email`, {
+      method: 'POST',
+      headers: {
+        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
+      },
+      body: JSON.stringify({
+        email
+      }) 
+    })
+  
+    if (result.status !== 200) {
+      return errorResponse
+    } else {
+      return {}
+    }
+  } catch (error) {
+    console.error(error)
+    return errorResponse
+  }
+}

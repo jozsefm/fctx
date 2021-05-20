@@ -1,7 +1,7 @@
 import { query as q } from 'faunadb'
 import { isEmailBurner } from 'burner-email-providers'
 import withSession from "lib/session"
-import { faunaGetOrgByOrgId, faunaGetTeamByTeamId, serverClient, sessionClient } from 'lib/faunaDb'
+import { faunaGetOrgByOrgId, faunaGetSessionsByRef, faunaGetTeamByTeamId, serverClient, sessionClient } from 'lib/faunaDb'
 import { BLOCKED, CONFIRMED, INVITED, UNCONFIRMED } from 'constants/registrationStatus'
 import br from 'lib/badRequest'
 import { isValidByProEmailValidator } from 'lib/emailValidator'
@@ -171,7 +171,7 @@ export default withSession(async (req, res) => {
         return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })
       }
 
-      let sessions: any = await serverClient.query(q.Paginate(q.Match(q.Index('tokens_by_instance'), user.ref)))
+      let sessions: any = await faunaGetSessionsByRef(user.ref)
       if (sessions?.data?.length >= 4) {
         logger.send({ message: `Tried to log in to the account from more than 4 devices.` })
         return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })

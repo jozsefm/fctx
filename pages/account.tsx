@@ -1,24 +1,26 @@
-import { Flex, Heading, Spinner, Text, Icon, Tooltip, useBreakpointValue, Button, FormControl, InputGroup, Input, FormErrorMessage, InputRightElement } from '@chakra-ui/react'
+import { Flex, Heading, Spinner, Text, Icon, useBreakpointValue, Button, FormControl, InputGroup, Input, FormErrorMessage, InputRightElement, useToast } from '@chakra-ui/react'
 import withSession, { SSRHandlerWithSession } from 'lib/session'
 import Head from 'components/Head'
 import { Ref, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { IoPersonOutline, IoTrashBinSharp } from 'react-icons/io5'
 import { UserContext } from 'contexts/UserProvider'
-import { getProfile } from 'lib/services/profileClientService'
+import { getProfile, updateEmailAddress, updateUserName } from 'lib/services/profileClientService'
 import { GroupLoadErrorState } from 'components/GroupLoadErrorState'
 import { BiEdit, BiIdCard, BiQuestionMark } from 'react-icons/bi'
 import { HiOutlineMail } from 'react-icons/hi'
 import { ActionButton } from 'elements/Button'
 import { VscAccount } from 'react-icons/vsc'
 import { ConfirmAction } from 'components/ConfirmAction'
-import { CheckIcon } from '@chakra-ui/icons'
 import { useEmailValidation } from 'hooks/useEmailValidation'
 import { ImCancelCircle } from 'react-icons/im'
 import { FiCheckCircle } from 'react-icons/fi'
 import { ControlledTooltip } from 'components/ControlledTooltip'
+import { Explanation } from 'components/Explanation'
 
 const deleteButtonHoverStyles = {
-  opacity: 1
+  opacity: 1,
+  color: 'red.500',
+  borderColor: 'red.500'
 }
 
 export const getServerSideProps = withSession(async function (props) {
@@ -46,9 +48,9 @@ export const getServerSideProps = withSession(async function (props) {
 } as SSRHandlerWithSession)
 
 export default function MyAccount({ ssrUser }) {
-  const [loadingState, setLoadingState] = useState('loaded')
-  const [error, setError] = useState(false)
-  const [profile, setProfile] = useState({
+  const [ loadingState, setLoadingState ] = useState('loaded')
+  const [ error, setError ] = useState(false)
+  const [ profile, setProfile ] = useState({
     name: ssrUser.name,
     email: ssrUser.email,
     type: getUserType(ssrUser)
@@ -62,6 +64,9 @@ export default function MyAccount({ ssrUser }) {
   const [ isNameValid, setIsNameValid ] = useState(true)
   const [ isNameValidated, setIsNameValidated ] = useState(false)
   const [ isEmailValid, isEmailValidated, setEmailValidity ] = useEmailValidation(emailRef)
+  const [ savingName, setSavingName ] = useState(false)
+  const [savingEmail, setSavingEmail] = useState(false)
+  const toast = useToast()
 
   const loadProfile = useCallback(async (user) => {
     setLoadingState('loading')
@@ -89,7 +94,7 @@ export default function MyAccount({ ssrUser }) {
       leftIcon={<IoTrashBinSharp fontSize='1.4rem' />}
       variant="outline"
       size='sm'
-      colorScheme='red'
+      colorScheme='gray'
       opacity='0.5'
       _hover={deleteButtonHoverStyles}
       onClick={onClick}
@@ -110,26 +115,26 @@ export default function MyAccount({ ssrUser }) {
 
   const SaveNameChangesRenderFn = useCallback((openTooltip, closeTooltip) => {
     return <ActionButton
-    leftIcon={<FiCheckCircle fontSize='1.2rem' />}
-    variant="outline"
-    size='sm'
-    colorScheme='green'
-    onMouseEnter={openTooltip}
-    onMouseLeave={closeTooltip}
-    onClick={onEditName}
-    disabled={!isNameValid || !isNameValidated}
+      leftIcon={<FiCheckCircle fontSize='1.2rem' />}
+      variant="outline"
+      size='sm'
+      colorScheme='green'
+      onMouseEnter={openTooltip}
+      onMouseLeave={closeTooltip}
+      onClick={onSaveName}
+      disabled={!isNameValid || !isNameValidated}
     />
   }, [isNameValidated, isNameValid])
   
   const CancelNameChangesRenderFn = useCallback((openTooltip, closeTooltip) => {
     return <ActionButton
-    leftIcon={<ImCancelCircle fontSize='1.2rem' />}
-    variant="outline"
-    size='sm'
-    colorScheme='black'
-    onMouseEnter={openTooltip}
-    onMouseLeave={closeTooltip}
-    onClick={onCancelEditName}
+      leftIcon={<ImCancelCircle fontSize='1.2rem' />}
+      variant="outline"
+      size='sm'
+      colorScheme='black'
+      onMouseEnter={openTooltip}
+      onMouseLeave={closeTooltip}
+      onClick={onCancelEditName}
     />
   }, [])
   
@@ -147,50 +152,46 @@ export default function MyAccount({ ssrUser }) {
   
   const SaveEmailChangesRenderFn = useCallback((openTooltip, closeTooltip) => {
     return <ActionButton
-    leftIcon={<FiCheckCircle fontSize='1.2rem' />}
-    variant="outline"
-    size='sm'
-    colorScheme='green'
-    onMouseEnter={openTooltip}
-    onMouseLeave={closeTooltip}
-    onClick={onEditEmail}
-    disabled={!isEmailValid || !isEmailValidated}
+      leftIcon={<FiCheckCircle fontSize='1.2rem' />}
+      variant="outline"
+      size='sm'
+      colorScheme='green'
+      onMouseEnter={openTooltip}
+      onMouseLeave={closeTooltip}
+      onClick={onSaveEmail}
+      disabled={!isEmailValid || !isEmailValidated}
     />
   }, [isEmailValidated, isEmailValid])
   
   const CancelEmailChangesRenderFn = useCallback((openTooltip, closeTooltip) => {
     return <ActionButton
-    leftIcon={<ImCancelCircle fontSize='1.2rem' />}
-    variant="outline"
-    size='sm'
-    colorScheme='black'
-    onMouseEnter={openTooltip}
-    onMouseLeave={closeTooltip}
-    onClick={onCancelEditEmail}
-    />
-  }, [])
-
-  const ExplainNameRenderFn = useCallback((openTooltip, closeTooltip) => {
-    return <ActionButton
-      leftIcon={<BiQuestionMark fontSize='1.3rem' />}
+      leftIcon={<ImCancelCircle fontSize='1.2rem' />}
       variant="outline"
       size='sm'
       colorScheme='black'
       onMouseEnter={openTooltip}
       onMouseLeave={closeTooltip}
-      onClick={onExplainName}
+      onClick={onCancelEditEmail}
     />
   }, [])
 
-  const ExplainEmailRenderFn = useCallback((openTooltip, closeTooltip) => {
+  const ExplainNameRenderFn = useCallback((openPopup) => {
     return <ActionButton
       leftIcon={<BiQuestionMark fontSize='1.3rem' />}
       variant="outline"
       size='sm'
       colorScheme='black'
-      onMouseEnter={openTooltip}
-      onMouseLeave={closeTooltip}
-      onClick={onExplainEmail}
+      onClick={openPopup}
+    />
+  }, [])
+
+  const ExplainEmailRenderFn = useCallback((openPopup) => {
+    return <ActionButton
+      leftIcon={<BiQuestionMark fontSize='1.3rem' />}
+      variant="outline"
+      size='sm'
+      colorScheme='black'
+      onClick={openPopup}
     />
   }, [])
 
@@ -202,8 +203,37 @@ export default function MyAccount({ ssrUser }) {
   const onCancelEditName = useCallback(() => { setEditingName(false) }, [])
   const onCancelEditEmail = useCallback(() => { setEditingEmail(false) }, [])
   
-  const onExplainName = useCallback(() => { }, [])
-  const onExplainEmail = useCallback(() => { }, [])
+  const onSaveName = useCallback(async () => {
+    setSavingName(true)
+    const { error } = await updateUserName(nameRef.current.value)
+    if (error) {
+      toast({
+        title: "Failed to update name",
+        description: 'Please try again later! If the problem persists contact support!',
+        status: "error",
+        duration: 9000,
+        isClosable: true,
+      })
+    }
+    setSavingName(false)
+    setEditingName(false)
+  }, [])
+
+  const onSaveEmail = useCallback(async () => {
+    setSavingEmail(true)
+    const { error } = await updateEmailAddress(emailRef.current.value)
+    if (error) {
+      toast({
+        title: "Failed to update email address",
+        description: 'Please try again later! If the problem persists contact support!',
+        status: "error",
+        duration: 9000,
+        isClosable: true,
+      })
+    }
+    setSavingEmail(false)
+    setEditingEmail(false)
+  }, [])
   
   useEffect(() => {
     if (editingName) {
@@ -295,6 +325,7 @@ export default function MyAccount({ ssrUser }) {
                                 onChange={setNameValidity}
                               />
                             </InputGroup>
+                            {savingName ? <InputRightElement padding='8px 10px 0 0' children={<Spinner color="blue.600" size='md' />} /> : null }
                             <FormErrorMessage>The name is missing or invalid</FormErrorMessage>
                           </FormControl>
                         </>
@@ -302,12 +333,12 @@ export default function MyAccount({ ssrUser }) {
                     }</Flex>
                     <Flex
                       h='40px'
-                      pl={editingName ? '3px' : '12px'}
-                      minW='50px'
+                      pl='12px'
+                      minW='80px'
                       alignItems='center'
                     >{
                       editingName
-                        ? <>
+                        ? !savingName ? <>
                             <ControlledTooltip
                               label="Save Changes"
                               aria-label="A tooltip saying: Save Changes"
@@ -326,7 +357,7 @@ export default function MyAccount({ ssrUser }) {
                             >
                               {CancelNameChangesRenderFn}
                             </ControlledTooltip>
-                        </>
+                          </> : null
                         : <>
                             <ControlledTooltip
                               label="Edit Name"
@@ -337,15 +368,12 @@ export default function MyAccount({ ssrUser }) {
                             >
                               {EditNameRenderFn}
                             </ControlledTooltip>
-                            <ControlledTooltip
-                              label="How does it work?"
-                              aria-label="A tooltip saying: How does it work?"
-                              fontSize="sm"
-                              placement={tooltipStart}
-                              closeOnClick
+                            <Explanation
+                              explanation="Changing you first name only affects what you will see in correspondence and on the website, it won't make a difference anywhere else.
+                              Oh and by the way, we don't require your real first name, use whatever you want."
                             >
                               {ExplainNameRenderFn}
-                            </ControlledTooltip>
+                            </Explanation>
                           </>
                     }
                     </Flex>
@@ -378,18 +406,19 @@ export default function MyAccount({ ssrUser }) {
                                 onChange={setEmailValidity}
                               />
                             </InputGroup>
+                            {savingEmail ? <InputRightElement padding='8px 10px 0 0' children={<Spinner color="blue.600" size='sm' />} /> : null }
                             <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
                           </FormControl>
                         </>
                         : <Flex h='40px' alignItems='center'>{profile.email}</Flex>}</Flex>
                     <Flex
                       h='40px'
-                      pl={editingEmail ? '3px' : '12px'}
-                      minW='50px'
+                      pl='12px'
+                      minW='80px'
                       alignItems='center'
                     >{
                       editingEmail
-                      ? <>
+                      ? !savingEmail ? <>
                           <ControlledTooltip
                             label="Save Changes"
                             aria-label="A tooltip saying: Save Changes"
@@ -408,7 +437,7 @@ export default function MyAccount({ ssrUser }) {
                           >
                             {CancelEmailChangesRenderFn}
                           </ControlledTooltip>
-                        </>
+                        </> : null
                       : <>
                           <ControlledTooltip
                             label="Edit Email"
@@ -419,15 +448,15 @@ export default function MyAccount({ ssrUser }) {
                           >
                             {EditEmailRenderFn}
                           </ControlledTooltip>
-                          <ControlledTooltip
-                            label="How does it work?"
-                            aria-label="A tooltip saying: How does it work?"
-                            fontSize="sm"
-                            placement={tooltipStart}
-                            closeOnClick
+                          <Explanation
+                            explanation="Changing your email address is a multi step process.
+                              You start by setting the new one here. We will send a confirmation email to that address.
+                              Once you validate the change by using the link in the message, you will be able to
+                              log in to your account with the new email.
+                              If the process fails you can try again by changing the address here."
                           >
                             {ExplainEmailRenderFn}
-                          </ControlledTooltip>
+                          </Explanation>
                         </>
                     }
                     </Flex>

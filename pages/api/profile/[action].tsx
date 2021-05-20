@@ -1,8 +1,9 @@
 import withSession from 'lib/session'
 import { handleProfileRequest } from 'lib/api/profile/handleProfileRequest'
 import { generalRequestHandler } from 'lib/api/general'
+import { handleUpdateUserNameRequest } from 'lib/api/profile/handleUpdateUserNameRequest'
 
-const actionTypes = ['get']
+const actionTypes = ['get', 'update-name', 'update-email', 'delete-account']
 const allowedMethods = ['POST']
 
 export default withSession(async (req, res) => {
@@ -24,6 +25,11 @@ export default withSession(async (req, res) => {
   if (action === 'get') {
     const { status, message, email } = await handleProfileRequest(req, logger)
     return res.status(status).json({ message, email })
+  }
+
+  if (action === 'update-name') {
+    const { status, message } = await handleUpdateUserNameRequest(req, logger)
+    return res.status(status).json({ message })
   }
 
   return res.end() // just to make sure it won't hang in some weird and mystical case

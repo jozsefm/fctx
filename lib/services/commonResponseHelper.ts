@@ -81,5 +81,8 @@ export const errorMap = {
   '072': SERVER_ERROR, // Database error while updating team name
   '073': SERVER_ERROR, // Failed gathering org members by combining the data from the DB, maybe data corruptions.
   '074': SERVER_ERROR, // Database error while updating organization name
-  '075': CLIENT_ERROR, // The user to remove doesn't exist in the database
+  '075': CLIENT_ERROR, // The user to remove doesn't exist in th e database
+  '076': CLIENT_ERROR, // No user session was found in the DB for the ref from request session
+  '077': SERVER_ERROR, // Database error while checking own user authorization
+  '078': CLIENT_ERROR, // User accountId stored in Fauna doesn't match accountId in session
 }

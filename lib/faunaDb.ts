@@ -418,3 +418,13 @@ export const faunaRenameOrg = async ( org, orgDisplayName, orgHandler ) => {
     )
   )
 }
+
+export const faunaGetSessionsByRef = async (ref) => {
+  return serverClient.query(q.Paginate(q.Match(q.Index('tokens_by_instance'), ref)))
+}
+
+export const faunaGetUserByRef = async ( ref ) => {
+  return serverClient.query(
+    q.Get(ref)
+  )
+}

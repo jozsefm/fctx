@@ -1,4 +1,4 @@
-import { DynamoDBClient, PutItemCommand, GetItemCommand, DeleteItemCommand, QueryCommand } from '@aws-sdk/client-dynamodb'
+import { DynamoDBClient, PutItemCommand, GetItemCommand, DeleteItemCommand, QueryCommand, UpdateItemCommand } from '@aws-sdk/client-dynamodb'
 import { v4 as uuidv4 } from 'uuid'
 import { DEFAULT_GROUP_ID, DEFAULT_GROUP_NAME } from 'constants/generic';
 
@@ -9,6 +9,7 @@ const db = new DynamoDBClient({
   },
   region: process.env.OWN_AWS_REGION
 })
+
 export const dbSignup = async (email, name, groupId) => {
   const accountId = uuidv4() + '@fc.tx'
 
@@ -159,4 +160,10 @@ export const dynamoRenameOrg = async (members, newOrgHandler) => {
       }))
     }))
   }
+}
+
+export const updateUserName = async (name) => {
+  // return db.send(new UpdateItemCommand({
+
+  // }))
 }
