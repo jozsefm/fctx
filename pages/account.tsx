@@ -55,7 +55,7 @@ export default function MyAccount({ ssrUser }) {
     email: ssrUser.email,
     type: getUserType(ssrUser)
   })
-  const { user } = useContext(UserContext)
+  const { user, updateUser } = useContext(UserContext)
   const nameRef: Ref<HTMLInputElement> = useRef()
   const emailRef: Ref<HTMLInputElement> = useRef()
   const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
@@ -84,15 +84,10 @@ export default function MyAccount({ ssrUser }) {
     setLoadingState('loaded')
   }, [])
 
-  useEffect(() => {
-    // TODO reload the data later after it's updated. maybe update it in the session as well
-    // loadProfile(user)
-  }, [user])
-
   const DeleteAccountRenderFn = useCallback(onClick => (
     <Button
       leftIcon={<IoTrashBinSharp fontSize='1.4rem' />}
-      variant="outline"
+      variant='outline'
       size='sm'
       colorScheme='gray'
       opacity='0.5'
@@ -104,7 +99,7 @@ export default function MyAccount({ ssrUser }) {
   const EditNameRenderFn = useCallback((openTooltip, closeTooltip) => {
     return <ActionButton
       leftIcon={<BiEdit fontSize='1.4rem' />}
-      variant="outline"
+      variant='outline'
       size='sm'
       colorScheme='green'
       onMouseEnter={openTooltip}
@@ -116,7 +111,7 @@ export default function MyAccount({ ssrUser }) {
   const SaveNameChangesRenderFn = useCallback((openTooltip, closeTooltip) => {
     return <ActionButton
       leftIcon={<FiCheckCircle fontSize='1.2rem' />}
-      variant="outline"
+      variant='outline'
       size='sm'
       colorScheme='green'
       onMouseEnter={openTooltip}
@@ -129,7 +124,7 @@ export default function MyAccount({ ssrUser }) {
   const CancelNameChangesRenderFn = useCallback((openTooltip, closeTooltip) => {
     return <ActionButton
       leftIcon={<ImCancelCircle fontSize='1.2rem' />}
-      variant="outline"
+      variant='outline'
       size='sm'
       colorScheme='black'
       onMouseEnter={openTooltip}
@@ -141,7 +136,7 @@ export default function MyAccount({ ssrUser }) {
   const EditEmailRenderFn = useCallback((openTooltip, closeTooltip) => {
     return <ActionButton
       leftIcon={<BiEdit fontSize='1.4rem' />}
-      variant="outline"
+      variant='outline'
       size='sm'
       colorScheme='green'
       onMouseEnter={openTooltip}
@@ -153,7 +148,7 @@ export default function MyAccount({ ssrUser }) {
   const SaveEmailChangesRenderFn = useCallback((openTooltip, closeTooltip) => {
     return <ActionButton
       leftIcon={<FiCheckCircle fontSize='1.2rem' />}
-      variant="outline"
+      variant='outline'
       size='sm'
       colorScheme='green'
       onMouseEnter={openTooltip}
@@ -166,7 +161,7 @@ export default function MyAccount({ ssrUser }) {
   const CancelEmailChangesRenderFn = useCallback((openTooltip, closeTooltip) => {
     return <ActionButton
       leftIcon={<ImCancelCircle fontSize='1.2rem' />}
-      variant="outline"
+      variant='outline'
       size='sm'
       colorScheme='black'
       onMouseEnter={openTooltip}
@@ -178,7 +173,7 @@ export default function MyAccount({ ssrUser }) {
   const ExplainNameRenderFn = useCallback((openPopup) => {
     return <ActionButton
       leftIcon={<BiQuestionMark fontSize='1.3rem' />}
-      variant="outline"
+      variant='outline'
       size='sm'
       colorScheme='black'
       onClick={openPopup}
@@ -188,7 +183,7 @@ export default function MyAccount({ ssrUser }) {
   const ExplainEmailRenderFn = useCallback((openPopup) => {
     return <ActionButton
       leftIcon={<BiQuestionMark fontSize='1.3rem' />}
-      variant="outline"
+      variant='outline'
       size='sm'
       colorScheme='black'
       onClick={openPopup}
@@ -205,28 +200,35 @@ export default function MyAccount({ ssrUser }) {
   
   const onSaveName = useCallback(async () => {
     setSavingName(true)
-    const { error } = await updateUserName(nameRef.current.value)
+    const name = nameRef.current.value
+    const { error } = await updateUserName(name)
     if (error) {
       toast({
-        title: "Failed to update name",
+        title: 'Failed to update name',
         description: 'Please try again later! If the problem persists contact support!',
-        status: "error",
+        status: 'error',
         duration: 9000,
         isClosable: true,
       })
+    } else {
+      setProfile({
+        ...profile,
+        name,
+      })
+      updateUser({ userName: name })
     }
     setSavingName(false)
     setEditingName(false)
-  }, [])
+  }, [profile])
 
   const onSaveEmail = useCallback(async () => {
     setSavingEmail(true)
     const { error } = await updateEmailAddress(emailRef.current.value)
     if (error) {
       toast({
-        title: "Failed to update email address",
+        title: 'Failed to update email address',
         description: 'Please try again later! If the problem persists contact support!',
-        status: "error",
+        status: 'error',
         duration: 9000,
         isClosable: true,
       })
@@ -268,9 +270,9 @@ export default function MyAccount({ ssrUser }) {
       {error
         ? <GroupLoadErrorState groupType='account' onRetry={loadProfile} />
         : <>
-          <Heading as="h1" size="lg" color='black' textAlign='center' mt='20px'>
+          <Heading as='h1' size='lg' color='black' textAlign='center' mt='20px'>
             {loadingState === 'loading' ? (
-                <span>Loading account data <Spinner color="black" ml='15px' pos='relative' top='4px' /></span>
+                <span>Loading account data <Spinner color='black' ml='15px' pos='relative' top='4px' /></span>
               ) : (
               <Text>Your Profile</Text>
             )}
@@ -313,19 +315,19 @@ export default function MyAccount({ ssrUser }) {
                     <Flex w='100%' justifyContent='left' alignItems='center' pl='20px'>{
                       editingName
                         ? <>
-                          <FormControl id="name" isRequired isInvalid={!isNameValid}>
+                          <FormControl id='name' isRequired isInvalid={!isNameValid}>
                             <InputGroup>
                               <Input
-                                pr="4.5rem"
+                                pr='4.5rem'
                                 type='text'
-                                placeholder="Enter your name"
+                                placeholder='Enter your name'
                                 color='black'
                                 required
                                 ref={nameRef}
                                 onChange={setNameValidity}
                               />
                             </InputGroup>
-                            {savingName ? <InputRightElement padding='8px 10px 0 0' children={<Spinner color="blue.600" size='md' />} /> : null }
+                            {savingName ? <InputRightElement padding='8px 10px 0 0' children={<Spinner color='blue.600' size='md' />} /> : null }
                             <FormErrorMessage>The name is missing or invalid</FormErrorMessage>
                           </FormControl>
                         </>
@@ -340,18 +342,18 @@ export default function MyAccount({ ssrUser }) {
                       editingName
                         ? !savingName ? <>
                             <ControlledTooltip
-                              label="Save Changes"
-                              aria-label="A tooltip saying: Save Changes"
-                              fontSize="sm"
+                              label='Save Changes'
+                              aria-label='A tooltip saying: Save Changes'
+                              fontSize='sm'
                               placement={tooltipStart}
                               closeOnClick
                             >
                               {SaveNameChangesRenderFn}
                             </ControlledTooltip>
                             <ControlledTooltip
-                              label="Cancel Editing"
-                              aria-label="A tooltip saying: Cancel Editing"
-                              fontSize="sm"
+                              label='Cancel Editing'
+                              aria-label='A tooltip saying: Cancel Editing'
+                              fontSize='sm'
                               placement={tooltipStart}
                               closeOnClick
                             >
@@ -360,17 +362,18 @@ export default function MyAccount({ ssrUser }) {
                           </> : null
                         : <>
                             <ControlledTooltip
-                              label="Edit Name"
-                              aria-label="A tooltip saying: Edit Name"
-                              fontSize="sm"
+                              label='Edit Name'
+                              aria-label='A tooltip saying: Edit Name'
+                              fontSize='sm'
                               placement={tooltipStart}
                               closeOnClick
                             >
                               {EditNameRenderFn}
                             </ControlledTooltip>
                             <Explanation
-                              explanation="Changing you first name only affects what you will see in correspondence and on the website, it won't make a difference anywhere else.
-                              Oh and by the way, we don't require your real first name, use whatever you want."
+                              explanation="Changing you first name only affects what you will see in
+                                correspondence and on the website, it won't make a difference anywhere else.
+                                Oh and by the way, we don't require your real first name, use whatever you want."
                             >
                               {ExplainNameRenderFn}
                             </Explanation>
@@ -394,19 +397,19 @@ export default function MyAccount({ ssrUser }) {
                     <Flex w='100%' justifyContent='left' alignItems='center' pl='20px'>{
                       editingEmail
                         ? <>
-                          <FormControl id="name" isRequired isInvalid={!isEmailValid}>
+                          <FormControl id='name' isRequired isInvalid={!isEmailValid}>
                             <InputGroup>
                               <Input
-                                pr="4.5rem"
+                                pr='4.5rem'
                                 type='email'
-                                placeholder="Enter email address"
+                                placeholder='Enter email address'
                                 color='black'
                                 required
                                 ref={emailRef}
                                 onChange={setEmailValidity}
                               />
                             </InputGroup>
-                            {savingEmail ? <InputRightElement padding='8px 10px 0 0' children={<Spinner color="blue.600" size='sm' />} /> : null }
+                            {savingEmail ? <InputRightElement padding='8px 10px 0 0' children={<Spinner color='blue.600' size='sm' />} /> : null }
                             <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
                           </FormControl>
                         </>
@@ -420,18 +423,18 @@ export default function MyAccount({ ssrUser }) {
                       editingEmail
                       ? !savingEmail ? <>
                           <ControlledTooltip
-                            label="Save Changes"
-                            aria-label="A tooltip saying: Save Changes"
-                            fontSize="sm"
+                            label='Save Changes'
+                            aria-label='A tooltip saying: Save Changes'
+                            fontSize='sm'
                             placement={tooltipStart}
                             closeOnClick
                           >
                             {SaveEmailChangesRenderFn}
                           </ControlledTooltip>
                           <ControlledTooltip
-                            label="Cancel Editing"
-                            aria-label="A tooltip saying: Cancel Editing"
-                            fontSize="sm"
+                            label='Cancel Editing'
+                            aria-label='A tooltip saying: Cancel Editing'
+                            fontSize='sm'
                             placement={tooltipStart}
                             closeOnClick
                           >
@@ -440,20 +443,20 @@ export default function MyAccount({ ssrUser }) {
                         </> : null
                       : <>
                           <ControlledTooltip
-                            label="Edit Email"
-                            aria-label="A tooltip saying: Edit Email"
-                            fontSize="sm"
+                            label='Edit Email'
+                            aria-label='A tooltip saying: Edit Email'
+                            fontSize='sm'
                             placement={tooltipStart}
                             closeOnClick
                           >
                             {EditEmailRenderFn}
                           </ControlledTooltip>
                           <Explanation
-                            explanation="Changing your email address is a multi step process.
+                            explanation='Changing your email address is a multi step process.
                               You start by setting the new one here. We will send a confirmation email to that address.
                               Once you validate the change by using the link in the message, you will be able to
                               log in to your account with the new email.
-                              If the process fails you can try again by changing the address here."
+                              If the process fails you can try again by changing the address here.'
                           >
                             {ExplainEmailRenderFn}
                           </Explanation>

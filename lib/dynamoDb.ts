@@ -162,8 +162,22 @@ export const dynamoRenameOrg = async (members, newOrgHandler) => {
   }
 }
 
-export const updateUserName = async (name) => {
-  // return db.send(new UpdateItemCommand({
-
-  // }))
+export const dynamoUpdateUserName = async (name, dynaUser) => {
+  return db.send(new UpdateItemCommand({
+    TableName: 'users',
+    Key: {
+      email: {
+        S: dynaUser.email.S
+      },
+      groupId: {
+        S: dynaUser.groupId.S
+      }
+    },
+    AttributeUpdates: {
+      name: {
+        Action: 'PUT',
+        Value: { S: name }
+      }
+    }
+  }))
 }

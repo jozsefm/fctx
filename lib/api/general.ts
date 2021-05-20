@@ -240,15 +240,15 @@ export const authorizeOwnUser = async ({ ref, accountId, email, logger }) => {
     return { status: 400, message: `078 -- Not found` }
   }
 
-  let dynamoUser
+  let dynamoUserData
   try {
-    dynamoUser = await dbQueryUserByAccountId(accountId)
+    const dynamoUser = await dbQueryUserByAccountId(accountId)
     if (!dynamoUser?.Items?.[0]) {
       logger.send({ message: `Didn't find the user in Dynamo that is stored and verified in Fanuna`, severity: 'FATAL' })
       return { status: 400, message: `078 -- Not found` }
     }
 
-    const dynamoUserData = dynamoUser.Items[0]
+    dynamoUserData = dynamoUser.Items[0]
 
     if (dynamoUserData.email.S !== email) {
       logger.send({ message: `Email address stored in DynamoDB doesn't match email in session`, severity: 'ATTACK' })
@@ -259,7 +259,7 @@ export const authorizeOwnUser = async ({ ref, accountId, email, logger }) => {
     return { status: 500, message: `077 -- Database error` }
   }
 
-  return { OK: true, dynamoUser }
+  return { OK: true, dynaUser: dynamoUserData }
 }
 
 export const validateName = (name, logger) => {

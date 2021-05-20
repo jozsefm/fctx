@@ -82,8 +82,15 @@ export const UserProvider = ({ children }) => {
     }
   }, [])
 
+  const updateUser = useCallback((update) => {
+    setUser({
+      ...user,
+      ...update
+    })
+  }, [user])
+
   return (
-    <UserContext.Provider value={{ user, loggedIn, loggedOut }}>
+    <UserContext.Provider value={{ user, loggedIn, loggedOut, updateUser }}>
       {children}
     </UserContext.Provider>
   )
