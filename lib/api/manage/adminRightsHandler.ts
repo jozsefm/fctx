@@ -3,7 +3,7 @@ import { authorizeOrgAdmin, authorizeTeamAdmin, checkSessionUser, validateMember
 
 export const handleChangeAdminRightsRequest = async (req, logger) => {
   let vr //validation result
-  const { sessionError, accountId, orgData } = checkSessionUser(req.session?.get('user'), logger)
+  const { sessionError, accountId, orgData } = checkSessionUser({ sessionUser: req.session?.get('user'), logger })
   
   if (sessionError) {
     return { status: 400, message: sessionError }

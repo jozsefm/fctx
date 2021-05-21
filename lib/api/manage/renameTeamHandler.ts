@@ -6,7 +6,7 @@ import { checkSessionUser, authorizeTeamAdmin, validateDisplayName, validateRequ
 export const handleRenameTeamRequest = async (req, logger) => {
   let vr //validation result
   const sessionUser = req.session?.get('user')
-  const { sessionError, accountId, orgData } = checkSessionUser(sessionUser, logger)
+  const { sessionError, accountId, orgData } = checkSessionUser({ sessionUser, logger })
 
   if (sessionError) {
     return { status: 400, message: sessionError }

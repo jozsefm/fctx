@@ -1,6 +1,6 @@
 import withSession from 'lib/session'
 import { faunaGetOrgByOrgId, faunaGetTeamByTeamId, faunaGetTeamsByTeamIds, faunaCreateInvitedUser, faunaRollbackTeamMember, faunaGetUserByInviteToken, faunaGetUserByAccountId, faunaPutTeamMemberBack } from 'lib/faunaDb'
-import { dbGetUser, dbQueryUserByAccountId, dbRollbackTeamMember, dbSignup } from 'lib/dynamoDb'
+import { dynamoGetUser, dbQueryUserByAccountId, dbRollbackTeamMember, dbSignup } from 'lib/dynamoDb'
 import { checkEmailParam, EMAIL_ERRORS } from 'lib/emailUtilsServerOnly'
 import { getEmailActionData, sendTeamInvitation, sendTeamUserRemovedNotification } from 'lib/sendEmail'
 import { authorizeOrgAdmin, authorizeTeamAdmin, checkSessionUser, generalRequestHandler } from 'lib/api/general'
@@ -32,7 +32,7 @@ export default withSession(async (req, res) => {
   }
 
   if (action === 'organization') {
-    const { sessionError, accountId, orgData } = checkSessionUser(req.session?.get('user'), logger)
+    const { sessionError, accountId, orgData } = checkSessionUser({sessionUser: req.session?.get('user'), logger})
     
     if (sessionError) {
       return res.status(400).json({ message: sessionError })
@@ -105,7 +105,7 @@ export default withSession(async (req, res) => {
   // invite members to a team
   if (action === 'invite') {
     //TODO reatelimit this call by session user. 
-    const { sessionError, accountId, orgData, userEmail } = checkSessionUser(req.session?.get('user'), logger)
+    const { sessionError, accountId, orgData, userEmail } = checkSessionUser({ sessionUser: req.session?.get('user'), logger })
     
     if (sessionError) {
       return res.status(400).json({ message: sessionError })
@@ -318,7 +318,7 @@ export default withSession(async (req, res) => {
   }
 
   if (action === 'team') {
-    const { sessionError } = checkSessionUser(req.session?.get('user'), logger)
+    const { sessionError } = checkSessionUser({ sessionUser: req.session?.get('user'), logger })
     
     if (sessionError) {
       return res.status(400).json({ message: sessionError })
@@ -375,7 +375,7 @@ export default withSession(async (req, res) => {
   }
 
   if (action === 'removeuser') {
-    const { sessionError, accountId, userEmail } = checkSessionUser(req.session?.get('user'), logger)
+    const { sessionError, accountId, userEmail } = checkSessionUser({ sessionUser: req.session?.get('user'), logger })
     
     if (sessionError) {
       return res.status(400).json({ message: sessionError })
@@ -538,7 +538,7 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
     // for the next member.
     OPERATIONS: {
       try {
-        const registered = await dbGetUser(email, groupId)
+        const registered = await dynamoGetUser(email, groupId)
         if (registered.Item) {
           logger.send({ message: `The invited user already exists in the team`, email, db: 'dynamo', groupId })
           reason = 'EXISTS'

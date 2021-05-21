@@ -7,12 +7,13 @@ const maxAttempts = {
   signup: 5,
   login: 6,
   logout: 20,
-  confirm: 5,
+  confirm: 4,
   invite: 5,
   reset: 5,
   resend: 5,
   forgot: 5,
   team: 5,
+  updateEmail: 4,
 }
 const limitMap = {
   signup: {
@@ -56,6 +57,11 @@ const limitMap = {
     3: 24 * 60 * MIN_IN_MS
   },
   invite: {
+    1: 1 * MIN_IN_MS,
+    2: 60 * MIN_IN_MS,
+    3: 24 * 60 * MIN_IN_MS
+  },
+  updateEmail: {
     1: 1 * MIN_IN_MS,
     2: 60 * MIN_IN_MS,
     3: 24 * 60 * MIN_IN_MS
@@ -122,6 +128,7 @@ export const isAllowed = async (id, type, logger): Promise<{ allow: boolean; cas
             const nextLevel = level + 1
             await redis.hset(key, 'start', Date.now(), 'attempts', 0, 'level', nextLevel)
             redis.disconnect()
+            logger.send({ message: `Rate limited user`, type, level: nextLevel })
             return { allow: false, case: 'limit-exceeded', period: blockPeriods[nextLevel]}
           } catch (error) {
             redis.disconnect()

@@ -1,7 +1,7 @@
 import { checkSessionUser } from '../general'
 
 export const handleProfileRequest = async (req, logger): Promise<any> => {
-  const { sessionError, accountId, userEmail, orgData, teamData } = checkSessionUser(req.session?.get('user'), logger)
+  const { sessionError, accountId, userEmail, orgData, teamData } = checkSessionUser({ sessionUser: req.session?.get('user'), logger })
 
   if (sessionError) {
     return { status: 400, message: sessionError }

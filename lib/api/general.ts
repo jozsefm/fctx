@@ -6,9 +6,13 @@ import { getLogger } from 'lib/logger'
 import { normalize } from 'lib/normalizeString'
 import { isEmailBurner } from 'burner-email-providers'
 
-export const checkSessionUser = (sessionUser, logger, checkTeam?) => {
+type CheckSessionUserParams = {
+  sessionUser, logger, checkTeam?, noAttack?
+}
+
+export const checkSessionUser = ({ sessionUser, logger, checkTeam, noAttack } : CheckSessionUserParams) => {
   if (!sessionUser) {
-    logger.send({ message: `Attempt without a logged in user`, severity: 'ATTACK' })
+    logger.send({ message: `Attempt without a logged in user`, severity: noAttack ? 'WARNING' : 'ATTACK' })
     return { sessionError: `032 -- Invalid session data` }
   }
 
@@ -261,7 +265,7 @@ export const authorizeOwnUser = async ({ ref, accountId, email, logger }) => {
     return { status: 500, message: `077 -- Database error` }
   }
 
-  return { OK: true, dynaUser: dynamoUserData }
+  return { OK: true, dynaUser: dynamoUserData, faunaUser: user }
 }
 
 export const validateName = (name, logger) => {

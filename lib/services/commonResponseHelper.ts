@@ -86,4 +86,6 @@ export const errorMap = {
   '077': SERVER_ERROR, // Database error while checking own user authorization
   '078': CLIENT_ERROR, // User accountId stored in Fauna doesn't match accountId in session
   '079': SERVER_ERROR, // Database error while updating username
+  '080': SERVER_ERROR, // Failed to deliver the email
+  '081': `There's already an account registered with this address. Please use another one.`, // At updating email address the new one is in use in the same org/team situation as the current account
 }

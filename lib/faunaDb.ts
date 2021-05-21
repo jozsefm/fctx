@@ -353,21 +353,19 @@ export const faunaUpdateInvitedUser = async ({
   appEnvironment,
 }) => {
 
-  return Promise.all([
-    serverClient.query(
-      q.Update(
-        user.ref,
-        {
-          data: {
-            status: INVITED,
-            inviteToken,
-            inviteExpiryStart: Date.now(),
-            appEnvironment
-          },
+  return serverClient.query(
+    q.Update(
+      user.ref,
+      {
+        data: {
+          status: INVITED,
+          inviteToken,
+          inviteExpiryStart: Date.now(),
+          appEnvironment
         },
-      )
+      },
     )
-  ])
+  )
 }
 
 export const faunaChangeTeamAdminStatus = async ({
@@ -426,5 +424,40 @@ export const faunaGetSessionsByRef = async (ref) => {
 export const faunaGetUserByRef = async ( ref ) => {
   return serverClient.query(
     q.Get(ref)
+  )
+}
+
+export const faunaStoreEmailUpdateData = async ({
+  user,
+  updateEmailToken,
+  appEnvironment,
+}) => {
+
+  return serverClient.query(
+    q.Update(
+      user.ref,
+      {
+        data: {
+          updateEmailToken,
+          updateEmailExpiryStart: Date.now(),
+          appEnvironment
+        },
+      },
+    )
+  )
+}
+
+export const faunaRemoveEmailUpdateData = async (user) => {
+  return serverClient.query(
+    q.Update(
+      user.ref,
+      {
+        data: {
+          appEnvironment: null,
+          updateEmailToken: null,
+          updateEmailExpiryStart: null
+        }
+      }
+    )
   )
 }

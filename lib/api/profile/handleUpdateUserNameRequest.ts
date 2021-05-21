@@ -5,7 +5,7 @@ import { dynamoUpdateUserName } from 'lib/dynamoDb'
 export const handleUpdateUserNameRequest = async (req, logger): Promise<any> => {
   let vr //validation result
   const sessionUser = req.session?.get('user')
-  const { sessionError, accountId, userEmail, ref } = checkSessionUser(sessionUser, logger)
+  const { sessionError, accountId, userEmail, ref } = checkSessionUser({ sessionUser, logger })
 
   if (sessionError) {
     return { status: 400, message: sessionError }

@@ -87,6 +87,12 @@ export const UserProvider = ({ children }) => {
       ...user,
       ...update
     })
+    
+    const loggedinUser = JSON.parse(window.localStorage.getItem('loggedinUser'))
+    window.localStorage.setItem('loggedinUser', JSON.stringify({
+      ...loggedinUser,
+      ...update
+    }))
   }, [user])
 
   return (

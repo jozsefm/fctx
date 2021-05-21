@@ -6,7 +6,7 @@ import { authorizeTeamAdmin, checkSessionUser, validateMemberId, validateRequest
 
 export const handleResendInvitationRequest = async (req, logger) => {
   let vr //validation result
-  const { sessionError, accountId, userEmail, orgData } = checkSessionUser(req.session?.get('user'), logger)
+  const { sessionError, accountId, userEmail, orgData } = checkSessionUser({ sessionUser: req.session?.get('user'), logger })
   
   if (sessionError) {
     return { status: 400, message: sessionError }

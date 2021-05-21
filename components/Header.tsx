@@ -318,7 +318,7 @@ const Header = (props) => {
           pt={[4, 4, 0, 0]}
           fontStyles={fontStyles} //custom stuff used in the styled component
         >
-          {!user.loggedIn ? (<MenuWithoutSession onOpen={onOpen} />) : (<MenuWithSession onLogout={onLogout} user={user}/>) }
+          {!user.loggedIn ? <MenuWithoutSession onOpen={onOpen} /> : <MenuWithSession onLogout={onLogout} user={user}/> }
         </MenuFlexContainer>
       </Box>
       <Modal isOpen={isOpen} onClose={onClose} isCentered size={modalContent === ModalViews.CAPTCHA_VIEW ? 'xl' : 'sm'} >

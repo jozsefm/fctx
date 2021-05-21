@@ -10,23 +10,26 @@ export default async (req, res) => {
   const logger = getLogger({ worker: 'CONFIRM' })
 
   if (req.method !== 'GET') {
-    logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
+    logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'ATTACK' })
     return res.end()
   }
 
-  // TODO no logging for these event for now - it might overwhelm the logger service
   if (!confirmToken || !emailToken) {
-    logger.send({ message: `Confirm attempt without confirmToken: ${!confirmToken} and/or emailToken: ${!emailToken}`, severity: 'WARNING'})
+    logger.send({ message: `Confirm attempt without confirmToken: ${!confirmToken} and/or emailToken: ${!emailToken}`, severity: 'ATTACK'})
     return res.end()
   }
 
   if (!confirmToken.length || confirmToken.length > 36) {
-    logger.send({ message: `Confirm attempt with invalid confirmToken.`, severity: 'WARNING'})
+    logger.send({ message: `Confirm attempt with invalid confirmToken.`, severity: 'ATTACK'})
     return res.end()
   }
 
+  logger.config({
+    confirmToken
+  })
+
   if (emailToken !== process.env.EMAIL_TOKEN) {
-    logger.send({ message: `Confirm attempt with wrong emailToken`, severity: 'WARNING'})
+    logger.send({ message: `Confirm attempt with wrong emailToken`, severity: 'ATTACK'})
     return res.end()
   }
 
@@ -42,13 +45,13 @@ export default async (req, res) => {
 
   let user: any
   try {
-    user = await serverClient.query(q.Get(q.Match(q.Index('user_by_confirmToken'), confirmToken)))
+    user = await serverClient.query(q.Get(q.Match(q.Index('user_by_confirmToken'))))
     const expiryStart = user.data?.confirmExpiryStart
     const now = Date.now()
     const expired = (now - expiryStart) > TIME_LIMIT
     if (expired) {
       // TODO on that page offer to resend a confirmation email
-      logger.send({message: `The user: ${user?.data?.email} tried to confirm their account using an expired link with start time: ${expiryStart} - by confirmToken: ${confirmToken}`})
+      logger.send({message: `The user: ${user?.data?.email} tried to confirm their account using an expired link`, expiryStart})
       return res.redirect(`../../error/confirm-expired`)
     }
     try {
@@ -67,18 +70,18 @@ export default async (req, res) => {
         )
       )
       await resetLimit(confirmToken, 'confirm', logger)
-      logger.send({message: `Confirmed user: ${user?.data?.email} by confirmToken: ${confirmToken}`})
+      logger.send({message: `Confirmed user: ${user?.data?.email}`})
       return res.redirect(`../../?action=confirm`) // TODO programmatically open the login dialog
     } catch (error) {
-      logger.send({message: `FaunaDB error while updating user status to confirmed by confirmToken: ${confirmToken}` , error})
+      logger.send({message: `Error while updating user status to confirmed`, error, db: 'fauna'})
       return res.redirect('../../error/confirm-email')
     }
   } catch (error) {
     if (error && error.name === 'NotFound') {
-      logger.send({message: `Attempt to confirm an account using a non-existent confirmToken: ${confirmToken}`, error})
+      logger.send({message: `Attempt to confirm an account using a non-existent confirmToken`, error, db: 'fauna'})
       return res.redirect('../../error/confirm-email')
     } else {
-      logger.send({message: `FaunaDB error while querying the user by confirmToken: ${confirmToken}` , error})
+      logger.send({message: `Error while querying the user`, error, db: 'fauna'})
       return res.redirect('../../error/confirm-email')
     }
   }

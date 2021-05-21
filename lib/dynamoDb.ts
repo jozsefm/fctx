@@ -34,7 +34,7 @@ export const dbSignup = async (email, name, groupId) => {
   return Promise.resolve(accountId)
 }
 
-export const dbGetUser = async (email, groupId = DEFAULT_GROUP_ID) => {
+export const dynamoGetUser = async (email, groupId = DEFAULT_GROUP_ID) => {
   const params = {
     TableName: 'users',
     Key: {
@@ -182,13 +182,52 @@ export const dynamoUpdateUserName = async (name, dynaUser) => {
   }))
 }
 
-export const dynamoUpdateEmailAddress = async (emial, dynaUser) => {
-  await dbDeleteUser(dynaUser.email.S, dynaUser.groupId.S)
+export const dynamoSetNewEmail = async ({email, dynaUser, remove} : { email?, dynaUser, remove?}) => {
+  const AttributeUpdates = remove
+    ? {
+        newEmail: {
+          Action: 'DELETE'
+        }
+      }
+    : {
+      newEmail: {
+        Action: 'PUT',
+        Value: { S: email }
+      }
+    }
+  return db.send(new UpdateItemCommand({
+    TableName: 'users',
+    Key: {
+      email: {
+        S: dynaUser.email.S
+      },
+      groupId: {
+        S: dynaUser.groupId.S
+      }
+    },
+    AttributeUpdates
+  }))
+}
+
+export const dynamoUpdateEmailAddress = async (dynaUser, restoreEmail?) => {
+  await dbDeleteUser(restoreEmail || dynaUser.email.S, dynaUser.groupId.S)
+  
+  const { newEmail, ...userData } = dynaUser
+  let Item
+
+  if (restoreEmail) {
+    Item = {
+      ...dynaUser
+    }
+  } else {
+    Item = {
+      ...userData,
+      email: { S: newEmail.S }
+    }
+  }
+
   return db.send(new PutItemCommand({
     TableName: 'users',
-    Item: {
-      ...dynaUser,
-      email: { S: emial}
-    },
+    Item,
   }))
 }

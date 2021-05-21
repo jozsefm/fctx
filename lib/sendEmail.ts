@@ -25,7 +25,6 @@ type SignupConfirmParams = {
 }
 export const sendSignUpConfirmation = async ({ email: address, name, confirmLink, teamDisplayName, teamHandler, orgDisplayName, orgHandler, Template } : SignupConfirmParams) => {
   const templateData = { name, confirmLink }
-  const isTeamAccount = teamHandler !== DEFAULT_GROUP_NAME
   if (teamTemplates.includes(Template)) {
     templateData['teamHandler'] = teamHandler
     templateData['orgHandler'] = orgHandler
@@ -135,6 +134,19 @@ export const sendTeamUserRemovedNotification = async (address, name, admin, team
   return ses.send(email)
 }
 
+export const sendUpdateEmailConfirmation = async (address, name, updateEmailLink) => {
+  const email = new SendTemplatedEmailCommand({
+    Template: 'UpdateEmail',
+    Destination: {
+      ToAddresses: [address]
+    },
+    Source: EMAIL_FROM,
+    ConfigurationSetName: 'fullcontextdevelopment',
+    TemplateData: JSON.stringify({ name, link: updateEmailLink })
+  })
+
+  return ses.send(email)
+}
 
 export function getEmailActionData(action) {
   const appEnvironment = process.env.VERCEL_URL

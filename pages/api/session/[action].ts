@@ -6,7 +6,7 @@ import { BLOCKED, CONFIRMED, INVITED, UNCONFIRMED } from 'constants/registration
 import br from 'lib/badRequest'
 import { isValidByProEmailValidator } from 'lib/emailValidator'
 import { validPassword } from 'lib/passwordValidator'
-import { dbGetUser } from 'lib/dynamoDb'
+import { dynamoGetUser } from 'lib/dynamoDb'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
 import { DEFAULT_GROUP_ID, DEFAULT_GROUP_NAME, USER_TYPES } from 'constants/generic'
@@ -137,7 +137,7 @@ export default withSession(async (req, res) => {
     }
 
     try {
-      dynaUser = await dbGetUser(email, groupId)
+      dynaUser = await dynamoGetUser(email, groupId)
       if (!dynaUser.Item) {
         logger.send({ message: `Tried to use an unregistered email address` })
         return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })
@@ -209,6 +209,7 @@ export default withSession(async (req, res) => {
         accountId: string;
         type: 'personal' | 'team';
         userEmail: string;
+        newEmail: string | null;
         name: string;
         orgData?: {
           orgId?: string;
@@ -228,6 +229,7 @@ export default withSession(async (req, res) => {
         type: isInOrg ? 'team' : 'personal',
         accountId: dynaUser.Item.accountId.S,
         userEmail: email,
+        newEmail: dynaUser.Item.newEmail?.S || null,
         name: dynaUser.Item.name.S,
       }
 

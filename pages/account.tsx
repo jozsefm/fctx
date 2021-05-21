@@ -41,6 +41,7 @@ export const getServerSideProps = withSession(async function (props) {
         type: user.type,
         isOrgAdmin: user.orgData?.isOrgAdmin || null,
         isTeamAdmin: user.teamData?.isTeamAdmin || null,
+        newEmail: user.newEmail || null
       }
     }
   }
@@ -53,7 +54,8 @@ export default function MyAccount({ ssrUser }) {
   const [ profile, setProfile ] = useState({
     name: ssrUser.name,
     email: ssrUser.email,
-    type: getUserType(ssrUser)
+    type: getUserType(ssrUser),
+    newEmail: ssrUser.newEmail
   })
   const { user, updateUser } = useContext(UserContext)
   const nameRef: Ref<HTMLInputElement> = useRef()
@@ -77,7 +79,8 @@ export default function MyAccount({ ssrUser }) {
       setProfile({
         name: user.userName,
         email,
-        type: getUserType(user)
+        type: getUserType(user),
+        newEmail: user.newEmail,
       })
       setError(false) // after a failed attempt we need to set it otherwise the error screen won't go away.
     }
@@ -224,11 +227,11 @@ export default function MyAccount({ ssrUser }) {
   const onSaveEmail = useCallback(async () => {
     setSavingEmail(true)
     const email = emailRef.current.value
-    const { error } = await updateEmailAddress(email)
-    if (error) {
+    const { message } = await updateEmailAddress(email)
+    if (message) {
       toast({
         title: 'Failed to update email address',
-        description: 'Please try again later! If the problem persists contact support!',
+        description: `${message ? message : 'Please try again later! If the problem persists contact support!'}`,
         status: 'error',
         duration: 9000,
         isClosable: true,
@@ -236,7 +239,7 @@ export default function MyAccount({ ssrUser }) {
     } else {
       setProfile({
         ...profile,
-        email,
+        newEmail: email
       })
     }
     setSavingEmail(false)
@@ -254,7 +257,7 @@ export default function MyAccount({ ssrUser }) {
 
   useEffect(() => {
     if (editingEmail) {
-      emailRef.current.value = profile.email
+      emailRef.current.value = profile.newEmail || profile.email
     } else {
       setEmailValidity({ reset: true })
     }
@@ -330,6 +333,7 @@ export default function MyAccount({ ssrUser }) {
                                 required
                                 ref={nameRef}
                                 onChange={setNameValidity}
+                                pr={savingName ? '40px' : null}
                               />
                             </InputGroup>
                             {savingName ? <InputRightElement padding='8px 10px 0 0' children={<Spinner color='blue.600' size='md' />} /> : null }
@@ -401,7 +405,7 @@ export default function MyAccount({ ssrUser }) {
                     >
                       <Icon as={HiOutlineMail} mr='5px' /><Text>Email:</Text>
                     </Flex>
-                    <Flex w='100%' justifyContent='left' alignItems='center' pl='20px'>{
+                    <Flex w='100%' justifyContent='left' alignItems='center' pl='20px' flexDir='column'>{
                       editingEmail
                         ? <>
                           <FormControl id='name' isRequired isInvalid={!isEmailValid}>
@@ -413,13 +417,18 @@ export default function MyAccount({ ssrUser }) {
                                 required
                                 ref={emailRef}
                                 onChange={setEmailValidity}
+                                pr={savingEmail ? '40px' : null}
                               />
                             </InputGroup>
-                            {savingEmail ? <InputRightElement padding='8px 10px 0 0' children={<Spinner color='blue.600' size='sm' />} /> : null }
+                            {savingEmail ? <InputRightElement padding='8px 10px 0 0' children={<Spinner color='blue.600' size='md' />} /> : null }
                             <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
                           </FormControl>
                         </>
-                        : <Flex h='40px' alignItems='center'>{profile.email}</Flex>}</Flex>
+                        : <>
+                            <Flex h='40px' alignItems='center' color={profile.newEmail ? 'gray' : 'black'}>{profile.newEmail || profile.email}</Flex>
+                            {profile.newEmail ? <Text fontSize='0.75rem'><sup>*</sup> pending confirmation</Text> : null}
+                          </>
+                    }</Flex>
                     <Flex
                       h='40px'
                       pl='12px'

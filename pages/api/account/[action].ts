@@ -10,7 +10,7 @@ import { sendSignUpConfirmation, sendPasswordReset, sendTeamReminder, getEmailAc
 import br from 'lib/badRequest'
 import { isValidByProEmailValidator } from 'lib/emailValidator'
 import { validPassword } from 'lib/passwordValidator'
-import { dbGetUser, dbSignup, dbDeleteUser, dbGetTeamUserByEmail } from 'lib/dynamoDb'
+import { dynamoGetUser, dbSignup, dbDeleteUser, dbGetTeamUserByEmail } from 'lib/dynamoDb'
 import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
 import { DEFAULT_GROUP_ID, DEFAULT_GROUP_NAME, USER_TYPES } from 'constants/generic'
@@ -186,7 +186,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
     
     try {
-      dynaUser = await dbGetUser(email, groupId)
+      dynaUser = await dynamoGetUser(email, groupId)
       if (dynaUser.Item) {
         logger.send({ message: `Tried to re-register an email address` })
         return res.status(422).send(`${groupId !== DEFAULT_GROUP_ID ? '038' : '011'} -- The email address is already in use`)
@@ -364,7 +364,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     groupId = orgHandler + '/' + teamHandler
 
     try {
-      dynaUser = await dbGetUser(email, groupId)
+      dynaUser = await dynamoGetUser(email, groupId)
       if (!dynaUser.Item) {
         logger.send({ message: `Tried to use an unregistered email address` })
         return res.end()
@@ -479,7 +479,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     groupId = orgHandler + '/' + teamHandler
 
     try {
-      dynaUser = await dbGetUser(email, groupId)
+      dynaUser = await dynamoGetUser(email, groupId)
       if (!dynaUser.Item) {
         logger.send({ message: `Tried to use an unregistered email address`, groupId })
         return res.end()

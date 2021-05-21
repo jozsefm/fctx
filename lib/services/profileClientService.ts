@@ -1,5 +1,6 @@
 import { clearInvalidationMark, getCacheEntry, markForInvalidation, setCacheEntry } from 'lib/clientCache'
 import { SERVER_ERROR } from './commonResponseHelper'
+import { mapProfileResponse } from './profileResponseHelper'
 
 export const statusMap = {
   ERROR: 'ERROR',
@@ -67,7 +68,7 @@ export const updateUserName = async (name): Promise<{ error?: string; }> => {
   }
 }
 
-export const updateEmailAddress = async (email): Promise<{ error?: string; }> => {
+export const updateEmailAddress = async (email): Promise<any> => {
   try {
     const result = await fetch(`/api/profile/update-email`, {
       method: 'POST',
@@ -79,11 +80,12 @@ export const updateEmailAddress = async (email): Promise<{ error?: string; }> =>
       }) 
     })
   
-    if (result.status !== 200) {
-      return errorResponse
-    } else {
-      return {}
+    const response = await result.json()
+    const serverAnswer = {
+      status: result.status,
+      message: response.message,
     }
+    return mapProfileResponse(serverAnswer)
   } catch (error) {
     console.error(error)
     return errorResponse
