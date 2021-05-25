@@ -4,20 +4,13 @@ import {
   Button,
   Icon,
   Table,
-  Thead,
-  Tbody,
-  Tfoot,
   Tr,
   Th,
   Td,
-  TableCaption,
-  Link,
   Text,
   Box,
 } from '@chakra-ui/react'
-import { CgPushChevronLeft, CgPushChevronRight } from 'react-icons/cg'
 import { IoSunnyOutline, IoMoonSharp } from 'react-icons/io5'
-import { BsPeopleCircle } from 'react-icons/bs'
 import { FaBook, FaBookReader } from 'react-icons/fa'
 import { HiSpeakerphone } from 'react-icons/hi'
 import { ChevronDownIcon, ChevronUpIcon } from '@chakra-ui/icons'

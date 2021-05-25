@@ -1,8 +1,10 @@
-import { useEffect, useMemo } from 'react'
+import { useMemo } from 'react'
 import { Flex } from '@chakra-ui/react'
 import styled from '@emotion/styled'
 import Header from './Header'
 import { useRouter } from 'next/router'
+import { SiteFooter } from './SiteFooter'
+import { footerHeight } from 'constants/footer'
 
 const wavyPaths = ['/', '/signup']
 
@@ -11,7 +13,7 @@ const WaveContainer = styled.div`
 
   .custom-shape-divider-bottom {
     position: absolute;
-    bottom: 0;
+    top: 26vh;
     left: 0;
     width: 100%;
     overflow: hidden;
@@ -48,23 +50,36 @@ export default function SiteLayout(props) {
     }
   }, [router.pathname])
 
-  return (
+  return (<>
     <Flex
       direction='column'
       align='center'
       w='100%'
-      h={isWavy ? '42vh' : '99.5px'}
-      m='0 auto'
-      {...(isWavy ? headerBackground : defaultHeaderBackground)}
-      
+      h='100vh'
+      mb={footerHeight}
+      background='white'
+      pos='relative'
+      zIndex='0'
+      boxShadow='0 0 30px #2b2b2bb9'
     >
-      <Header />
+      <Header background='black'/>
+      {isWavy && <Flex
+        direction='column'
+        align='center'
+        w='100%'
+        h='42vh'
+        m='0 auto'
+        pos='absolute'
+        zIndex='-1'
+        {...(isWavy ? headerBackground : defaultHeaderBackground)} >
+      </Flex>}
       <Flex
         direction='column'
         align='center'
         maxW={pageMaxWidth}
         w={width}
         m='0 auto'
+        h='100vh'
         {...props}
       >
         {props.children}
@@ -77,5 +92,7 @@ export default function SiteLayout(props) {
         </div>
       </WaveContainer>}
     </Flex>
+    <SiteFooter />
+  </>
   )
 }
