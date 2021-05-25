@@ -508,13 +508,12 @@ export default function Signup() {
                     </Heading>
                     <br/>
                     <Text fontSize='1.1rem'>
-                      For kjdhsfkjahsdf kjahsdf kjadshf
-                      kadjshfksadljhfkjsdhafjsadvgyuerthbesihfvdf ugbgi ouboreguhbdzofygurbohjdbfsgusb
-                      uarh  eargiu3tieg sidjfgnds fiugiresubsdfpig bdsfipgbsdfigbdsfigb dsfkgb aipu q34tui ag
-                      j4ntsdf jnbguiosdng u5nyt psidfjgnpo35ty hsdifjnhpq34oth g[seuhgipur ghtw35uihgui ehfgkjdfshg 35u
-                      jasfgh oguq34ntiafn guseng sdjfng ien5 tusdfg uisdfng j;kw45t o
-                      lkdsnfg sdnfg
-                      43jgn sdofgiusdfngkjbw5euigsnsdfkgjbsi5utbskdfjg
+                      Registration is a 2 step process on our site. The first step is to create a user account.
+                      Once confirmed you will be able to log in and gain full access to the products after completing the payment step.
+                      <br />
+                      <br />
+                      The personal account type is suitable for individuals who want to access the training and/or track the context of
+                      their own solo projects.
                     </Text>
                   </>)
                 : (<>
@@ -530,13 +529,12 @@ export default function Signup() {
                     </Heading>
                     <br/>
                     <Text fontSize='1.1rem'>
-                      For kjdhsfkjahsdf kjahsdf kjadshf
-                      kadjshfksadljhfkjsdhafjsadvgyuerthbesihfvdf ugbgi ouboreguhbdzofygurbohjdbfsgusb
-                      uarh  eargiu3tieg sidjfgnds fiugiresubsdfpig bdsfipgbsdfigbdsfigb dsfkgb aipu q34tui ag
-                      j4ntsdf jnbguiosdng u5nyt psidfjgnpo35ty hsdifjnhpq34oth g[seuhgipur ghtw35uihgui ehfgkjdfshg 35u
-                      jasfgh oguq34ntiafn guseng sdjfng ien5 tusdfg uisdfng j;kw45t o
-                      lkdsnfg sdnfg
-                      43jgn sdofgiusdfngkjbw5euigsnsdfkgjbsi5utbskdfjg
+                      Registration is a 2 step process on our site. The first step is to create a user account.
+                      Once confirmed you will be able to log in and gain full access to the products after completing the payment step.
+                      <br />
+                      <br />
+                      The team accunt type is suitable for groups of 3 or more to get access to the training and/or context map for a discounted price
+                      and share their data inside the team.
                     </Text>
                   </>)
               }

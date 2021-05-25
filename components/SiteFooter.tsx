@@ -2,7 +2,7 @@ import { Flex, Icon, Text } from '@chakra-ui/react'
 import { footerHeight, footerTop } from 'constants/footer'
 import { BiSupport } from 'react-icons/bi'
 import { FaReddit } from 'react-icons/fa'
-import { IoLogoReddit, IoLogoTwitter, IoLogoYoutube } from 'react-icons/io'
+import { IoLogoTwitter, IoLogoYoutube } from 'react-icons/io'
 
 const wrapperDirection = ['column', 'column', 'row'] as any
 const footerSectionWidth = ['100%', '100%', '33.3333%']
@@ -24,9 +24,9 @@ export const SiteFooter = () => {
         <Text>József Miskolczy</Text>
       </Flex>
       <Flex w={footerSectionWidth} h='100%' flexDir='column' justifyContent='space-between' color='#515151'>
-        <Flex w='100%' flexDir='column' justifyContent='center' alignItems='center' mt='40px' fontSize='0.8rem'>
-          <Text fontSize='1.25rem'>Find us on</Text>
-          <Flex w='100%' flexDir='row' justifyContent='center' mt='12px' fontSize='0.8rem'>
+        <Flex w='100%' flexDir='column' justifyContent='center' alignItems='center' mt='30px' fontSize='0.8rem'>
+          <Text fontSize='1.25rem'>FIND US ON</Text>
+          <Flex w='100%' flexDir='row' justifyContent='center' mt='25px' fontSize='0.8rem'>
             <Text fontSize='1.25rem'>YouTube</Text>
             <Icon as={IoLogoYoutube} fontSize='1.75rem' mr='15px' ml='5px' pos='relative' top='3px'/>
             <Text fontSize='1.25rem'>Twitter</Text>
