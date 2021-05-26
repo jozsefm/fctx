@@ -38,6 +38,7 @@ import { statusMap } from '../lib/services/sessionResponseHelper'
 import ForgotModalContent from './modal/ForgotContent'
 import { normalize } from 'lib/normalizeString'
 import { useRouter } from 'next/router'
+import { HeaderProvider, HeaderContext } from 'contexts/HeaderProvider'
 
 const getSuccessMessage = action => {
   switch (action) {
@@ -56,11 +57,14 @@ const getSuccessMessage = action => {
 
 const SimpleMenuItem = (props) => {
   const { children, isLast, to = '/', icon, noNav, ...rest } = props
+  const { context } = useContext(HeaderContext)
+  const { onClick } = context
   return (
       <Text
         mb={{ base: isLast ? 0 : 8, sm: 0 }}
         mr={{ base: 0, sm: isLast ? 0 : 8 }}
         display='block'
+        onClick={onClick}
         {...rest}
     >{noNav ? children : <Link href={to} as={NextLink}>{children}</Link>}
       </Text>
@@ -214,6 +218,10 @@ const MenuWithSession = ({onLogout, user}) => (
 const justifyHeaders = ['space-between', 'space-between', 'center', 'space-between']
 const logoMinW = [null, null, '300px', null]
 
+const HeaderWithProvider = (props) => <HeaderProvider>
+  <Header {...props}/>
+</HeaderProvider>
+
 const Header = (props) => {
   const { background, padding, fontStyles } = props
   const { user, loggedOut } = useContext(UserContext)
@@ -224,9 +232,18 @@ const Header = (props) => {
   const [ team, setTeam ] = useState('')
   const [ org, setOrg ] = useState('')
   const [ modalContent, setModalContent ] : [ModalViewValues, Dispatch<SetStateAction<ModalViewValues>>] = useState(ModalViews.SIGNIN_VIEW as ModalViewValues)
-  const toggleMenu = useCallback(() => setShow(!show), [show])
+  const toggleMenu = useCallback(() => {
+    const root = document.getElementById('root')
+      if (!show) {
+        root.style.marginTop='90.5px'
+      } else {
+        root.style.marginTop='0'
+      }
+    setShow(!show)
+  }, [show])
   const { isOpen, onOpen, onClose } = useDisclosure()
   const router = useRouter()
+  const { storeContext } = useContext(HeaderContext)
 
   useEffect(() => {
     const { action, u, o, t } = router.query
@@ -235,6 +252,10 @@ const Header = (props) => {
       onOpen()
     }
   }, [router.query])
+
+  useEffect(() => {
+    storeContext({ onClick: toggleMenu })
+  }, [toggleMenu])
 
   const onLogout = useCallback(async () => {
     const result = await logout()
@@ -297,7 +318,7 @@ const Header = (props) => {
       bg={background || 'transparent'}
       color='white'
       zIndex='4'
-      pos='relative'
+      pos={show ? 'fixed' : 'relative'}
       {...props}
     >
       <Flex align='center' minW={logoMinW}>
@@ -337,4 +358,4 @@ const Header = (props) => {
   )
 }
  
-export default Header
+export default HeaderWithProvider

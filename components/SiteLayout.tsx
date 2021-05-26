@@ -58,6 +58,7 @@ export default function SiteLayout(props) {
       align='center'
       w='100%'
       h='100%'
+      minH='100vh'
       mb={footerHeight}
       background='white'
       pos='relative'
@@ -85,6 +86,7 @@ export default function SiteLayout(props) {
         {...(headerBackground)} >
       </Flex>}
       <Flex
+        id='root'
         direction='column'
         align='center'
         maxW={pageMaxWidth}
