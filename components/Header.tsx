@@ -1,4 +1,4 @@
-import { useState, useCallback, SetStateAction, Dispatch, useEffect, useContext } from 'react'
+import { useState, useCallback, SetStateAction, Dispatch, useEffect, useContext, forwardRef } from 'react'
 import NextLink from 'next/link'
 import {
   Box,
@@ -17,6 +17,7 @@ import {
   MenuGroup,
   MenuDivider,
   MenuList,
+  useBreakpointValue,
 } from '@chakra-ui/react'
 import { CloseIcon, HamburgerIcon } from '@chakra-ui/icons'
 import { BsPeopleCircle, BsBuilding } from 'react-icons/bs'
@@ -39,6 +40,7 @@ import ForgotModalContent from './modal/ForgotContent'
 import { normalize } from 'lib/normalizeString'
 import { useRouter } from 'next/router'
 import { HeaderProvider, HeaderContext } from 'contexts/HeaderProvider'
+import useClickOutside from 'hooks/useClickOutside'
 
 const getSuccessMessage = action => {
   switch (action) {
@@ -53,7 +55,6 @@ const getSuccessMessage = action => {
     }
   }
 }
-
 
 const SimpleMenuItem = (props) => {
   const { children, isLast, to = '/', icon, noNav, ...rest } = props
@@ -70,7 +71,6 @@ const SimpleMenuItem = (props) => {
       </Text>
   )
 }
-
 
 const FilteringSimpleMenuItem = ({ skipStyle, ...restProps }: {skipStyle?: boolean, [key: string] : any}) => <SimpleMenuItem {...restProps} />
 
@@ -105,7 +105,7 @@ ${({ skipStyle }) => {
 }}
 `
 
-const FilteringFlex = ({ fontStyles, ...restProps }) => <Flex {...restProps} />
+const FilteringFlex = forwardRef(({ fontStyles, ...restProps }: any, ref) => <Flex ref={ref} {...restProps} />)
 
 const MenuFlexContainer = styled(FilteringFlex)`
   > * {
@@ -232,18 +232,28 @@ const Header = (props) => {
   const [ team, setTeam ] = useState('')
   const [ org, setOrg ] = useState('')
   const [ modalContent, setModalContent ] : [ModalViewValues, Dispatch<SetStateAction<ModalViewValues>>] = useState(ModalViews.SIGNIN_VIEW as ModalViewValues)
-  const toggleMenu = useCallback(() => {
-    const root = document.getElementById('root')
-      if (!show) {
-        root.style.marginTop='90.5px'
-      } else {
-        root.style.marginTop='0'
-      }
-    setShow(!show)
-  }, [show])
   const { isOpen, onOpen, onClose } = useDisclosure()
   const router = useRouter()
+  const isMobile: boolean = useBreakpointValue({ base: true, sm: true, md: false })
   const { storeContext } = useContext(HeaderContext)
+  
+  const toggleMenu = useCallback(({ close }) => {
+    if (isMobile) {
+      const root = document.getElementById('root')
+        if (!show && !close) {
+          root.style.marginTop='90.5px'
+        } else {
+          root.style.marginTop='0'
+        }
+      setShow(close ? false: !show)
+    }
+  }, [show, isMobile])
+
+  const handleClickOutside = useCallback(contains => {
+    !contains && toggleMenu({ close: true })
+  }, [toggleMenu])
+  
+  const { targetRef } = useClickOutside(handleClickOutside)
 
   useEffect(() => {
     const { action, u, o, t } = router.query
@@ -309,6 +319,7 @@ const Header = (props) => {
  
   return (
     <FilteringFlex
+      ref={targetRef}
       as='nav'
       align='center'
       justify={justifyHeaders}

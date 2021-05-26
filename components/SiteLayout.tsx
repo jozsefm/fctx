@@ -63,7 +63,7 @@ export default function SiteLayout(props) {
       background='white'
       pos='relative'
       zIndex='0'
-      boxShadow='0 0 30px #2b2b2bb9'
+      boxShadow={isMobile ? null : '0 0 30px #2b2b2bb9'}
     >
       <Header background='black'/>
       {!isMobile && isWavy && <Flex
