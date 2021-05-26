@@ -43,3 +43,16 @@ export const ActionButton = styled(Button)`
   outline: none;
   border: none;
 `
+
+export const TransparentButtonHoverStyles = {
+  bg: 'none',
+  cursor: 'pointer'
+}
+
+export const TransparentButtonFocusStyles = {
+  outline: 'none'
+}
+
+export const TransparentButtonActiveStyles = {
+  bg: 'none'
+}

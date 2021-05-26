@@ -1,29 +1,9 @@
 import Head from '../components/Head'
-import { Text } from '@chakra-ui/react'
-import styled from '@emotion/styled'
 import { useContext } from 'react'
 import { UserContext } from 'contexts/UserProvider'
+import { Flex, Heading } from '@chakra-ui/react'
 
-const Dummy = styled.main`
-  height: calc(100vh - 146px);;
-  max-width: 100%;
-  background-color: transparent;
-  text-align: center;
-  color: white;
-  margin-top:10px;
-  letter-spacing: 1px;
-
-  h1 {
-    font: bold 80px Poppins, sans-serif;
-    margin: 10px 0;
-    text-decoration: none;
-    background: linear-gradient(-70deg,#a2facf,#64acff);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    -box-decoration-break: clone;
-  }
-`
+const fontSizes = ['3rem', '3rem', '65px', '80px']
 
 export default function Index() {
   const { user } = useContext(UserContext)
@@ -31,14 +11,58 @@ export default function Index() {
     <>
       <Head />
       {!user.loggedIn && (
-        <Dummy>
-          <h1>Full Context Software Development</h1>
-        </Dummy>
+        <Flex
+          h='calc(100vh - 146px)'
+          w='100%'
+          bg='transparent'
+          mt='10px'
+        >
+          <Heading
+            as='h1'
+            color='white'
+            textAlign='center'
+            letterSpacing='1px'
+            fontFamily='Poppins, sans-serif'
+            fontSize={fontSizes}
+            fontWeight='bold'
+            m='10px 0'
+            textDecoration='none'
+            bg='linear-gradient(-70deg,#a2facf,#64acff)'
+            bgClip='text'
+            {...({
+              ['-webkit-background-clip']: 'text',
+              ['-webkit-text-fill-color']: 'transparent',
+              ['-box-decoration-break']: 'clone',
+            })}
+          >Full Context Software Development</Heading>
+        </Flex>
       )}
       {user.loggedIn && (
-        <Dummy>
-          <h1>Welcome to your dashboard</h1>
-        </Dummy>
+        <Flex
+        h='calc(100vh - 146px)'
+        w='100%'
+        bg='transparent'
+        mt='10px'
+      >
+        <Heading
+          as='h1'
+          color='white'
+          textAlign='center'
+          letterSpacing='1px'
+          fontFamily='Poppins, sans-serif'
+          fontSize={fontSizes}
+          fontWeight='bold'
+          m='10px 0'
+          textDecoration='none'
+          bg='linear-gradient(-70deg,#a2facf,#64acff)'
+          bgClip='text'
+          {...({
+            ['-webkit-background-clip']: 'text',
+            ['-webkit-text-fill-color']: 'transparent',
+            ['-box-decoration-break']: 'clone',
+          })}
+        >Welcome Inside Developer</Heading>
+      </Flex>
       )}
     </>
   )

@@ -3,6 +3,8 @@ import { Flex, Text, Icon, Box } from '@chakra-ui/react'
 // import Svg from 'public/fullctx-round.svg'
 
 const logoHeight = { sm: '300px' }
+const logoMarginB = ['0', '0', '20px', '0']
+
 export default function Logo(props) {
   return (
     <Flex
@@ -10,6 +12,7 @@ export default function Logo(props) {
       align='center'
       maxW={logoHeight}
       m='0 auto'
+      mb={logoMarginB}
       position='relative'
       {...props}
     >

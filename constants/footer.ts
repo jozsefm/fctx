@@ -1,2 +1,2 @@
-export const footerHeight = ['600px', '600px', '200px']
-export const footerTop = ['calc(100vh - 600px)', 'calc(100vh - 600px)', 'calc(100vh - 200px)']
+export const footerHeight = ['350px', '350px', '200px']
+export const footerTop = ['calc(100% - 350px)', 'calc(100% - 350px)', 'calc(100% - 200px)']

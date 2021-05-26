@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Flex } from '@chakra-ui/react'
+import { Flex, useBreakpointValue } from '@chakra-ui/react'
 import styled from '@emotion/styled'
 import Header from './Header'
 import { useRouter } from 'next/router'
@@ -13,7 +13,7 @@ const WaveContainer = styled.div`
 
   .custom-shape-divider-bottom {
     position: absolute;
-    top: 26vh;
+    top: 265px;
     left: 0;
     width: 100%;
     overflow: hidden;
@@ -40,22 +40,24 @@ const defaultHeaderBackground = {
   background: 'black'
 }
 
+const backgroundHeights = ['0', '0', '425px'] // only the 3rd will have effect as the bg is not visible on mobile
+
 export default function SiteLayout(props) {
   const router = useRouter()
-  const { isWavy, pageMaxWidth, width } = useMemo(() => {
+  const { isWavy, pageMaxWidth } = useMemo(() => {
     return {
       isWavy: wavyPaths.includes(router.pathname),
-      pageMaxWidth: { xl: router.pathname === '/signup' ? '100%' : '1200px' },
-      width: { xl: router.pathname === '/signup' ? '100%' : null }
+      pageMaxWidth: { xl: router.pathname === '/signup' ? '100%' : '1200px' }
     }
   }, [router.pathname])
+  const isMobile: boolean = useBreakpointValue({ base: true, sm: true, md: false })
 
   return (<>
     <Flex
       direction='column'
       align='center'
       w='100%'
-      h='100vh'
+      h='100%'
       mb={footerHeight}
       background='white'
       pos='relative'
@@ -63,28 +65,37 @@ export default function SiteLayout(props) {
       boxShadow='0 0 30px #2b2b2bb9'
     >
       <Header background='black'/>
-      {isWavy && <Flex
+      {!isMobile && isWavy && <Flex
         direction='column'
         align='center'
         w='100%'
-        h='42vh'
+        h={backgroundHeights}
         m='0 auto'
         pos='absolute'
         zIndex='-1'
         {...(isWavy ? headerBackground : defaultHeaderBackground)} >
       </Flex>}
+      {isMobile && isWavy && <Flex
+        w='100%'
+        h={['400px', '340px', '300px']}
+        m='0 auto'
+        pos='absolute'
+        zIndex='-1'
+        transform='skewY(-11deg)'
+        {...(headerBackground)} >
+      </Flex>}
       <Flex
         direction='column'
         align='center'
         maxW={pageMaxWidth}
-        w={width}
+        w='100%'
         m='0 auto'
-        h='100vh'
+        h='100%'
         {...props}
       >
         {props.children}
       </Flex>
-      {isWavy && <WaveContainer>
+      {!isMobile && isWavy && <WaveContainer>
         <div className="custom-shape-divider-bottom">
           <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
             <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" className="shape-fill"></path>

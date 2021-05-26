@@ -211,6 +211,9 @@ const MenuWithSession = ({onLogout, user}) => (
   </>
 )
 
+const justifyHeaders = ['space-between', 'space-between', 'center', 'space-between']
+const logoMinW = [null, null, '300px', null]
+
 const Header = (props) => {
   const { background, padding, fontStyles } = props
   const { user, loggedOut } = useContext(UserContext)
@@ -287,7 +290,7 @@ const Header = (props) => {
     <FilteringFlex
       as='nav'
       align='center'
-      justify='space-between'
+      justify={justifyHeaders}
       wrap='wrap'
       w='100%'
       p={padding || 8}
@@ -297,7 +300,7 @@ const Header = (props) => {
       pos='relative'
       {...props}
     >
-      <Flex align='center'>
+      <Flex align='center' minW={logoMinW}>
         <Logo
           color={'white'}
         />
