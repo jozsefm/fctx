@@ -10,8 +10,10 @@ function useClickOutside(handler) {
  
   useEffect(() => {
     document.addEventListener('mousedown', handleClickOutside, true)
+    document.addEventListener('touchstart', handleClickOutside, true)
     return () => {
       document.removeEventListener('mousedown', handleClickOutside, true)
+      document.removeEventListener('touchstart', handleClickOutside, true)
     }
   }, [])
  

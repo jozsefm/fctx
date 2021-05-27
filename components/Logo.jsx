@@ -6,6 +6,7 @@ const logoHeight = { sm: '300px' }
 const logoMarginB = ['0', '0', '20px', '0']
 
 export default function Logo(props) {
+  const textFontSize = props.fontSize || '1rem'
   return (
     <Flex
       direction='row'
@@ -22,7 +23,7 @@ export default function Logo(props) {
       </Box>
       <Text
         ml='50px'
-        fontSize="1rem"
+        fontSize={textFontSize}
         fontWeight='500'
         fontFamily='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif'
         letterSpacing='-.015em'

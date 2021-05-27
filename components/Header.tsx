@@ -1,4 +1,4 @@
-import { useState, useCallback, SetStateAction, Dispatch, useEffect, useContext, forwardRef } from 'react'
+import { useState, useCallback, SetStateAction, Dispatch, useEffect, useContext, forwardRef, useMemo } from 'react'
 import NextLink from 'next/link'
 import {
   Box,
@@ -56,16 +56,22 @@ const getSuccessMessage = action => {
   }
 }
 
+const menuTextFontSizes = ['1.25rem', '1.25rem', '1rem']
+
 const SimpleMenuItem = (props) => {
   const { children, isLast, to = '/', icon, noNav, ...rest } = props
   const { context } = useContext(HeaderContext)
   const { onClick } = context
+  const mbs = useMemo(() => ({ base: isLast ? 0 : 8, sm: isLast ? 0 : 8, md: 0 }), [isLast])
+  const mrs = useMemo(() => ({ base: 0, sm: 0, md: isLast ? 0 : 8 }), [isLast])
+
   return (
       <Text
-        mb={{ base: isLast ? 0 : 8, sm: 0 }}
-        mr={{ base: 0, sm: isLast ? 0 : 8 }}
+        mb={mbs}
+        mr={mrs}
         display='block'
         onClick={onClick}
+        fontSize={menuTextFontSizes}
         {...rest}
     >{noNav ? children : <Link href={to} as={NextLink}>{children}</Link>}
       </Text>
@@ -140,7 +146,7 @@ const CreateAccountButtonHoverStyles = {
 
 type ModalViewValues = keyof typeof ModalViews
 
-const MenuWithoutSession = ({onOpen}) => (
+const MenuWithoutSession = ({onOpen, isMobile}) => (
   <>
     <HeaderMenuItem to='/'>Home</HeaderMenuItem>
     <HeaderMenuItem to='/features'>Features </HeaderMenuItem>
@@ -149,21 +155,23 @@ const MenuWithoutSession = ({onOpen}) => (
     <HeaderMenuItem to='/blog'>Blog </HeaderMenuItem>
     <HeaderMenuItem noNav>
       <Button
-        size='sm'
+        fontSize={menuTextFontSizes}
+        size={isMobile ? 'md' : 'sm'}
         variant='outline'
-          rounded='md'
-          color={['white', 'white', 'white', 'white']}
-          onClick={onOpen}
-          _hover={SignInButtonHoverStyles}
-        >
-        Log In <Icon as={BsPeopleCircle} w='1.2rem' h='1.2rem' ml='5px' />
+        rounded='md'
+        color='white'
+        onClick={onOpen}
+        _hover={SignInButtonHoverStyles}
+      >
+        Log In <Icon as={BsPeopleCircle} w={isMobile ? '1.4rem' : '1.2rem'} h={isMobile ? '1.4rem' : '1.2rem'} ml='5px' />
       </Button>
     </HeaderMenuItem>
     <HeaderMenuItem to='/signup' isLast>
       <Button
-        size='sm'
+        fontSize={menuTextFontSizes}
+        size={isMobile ? 'md' : 'sm'}
         rounded='md'
-        color={['white', 'white', 'white', 'white']}
+        color='white'
         bg='#64acff'
         _hover={CreateAccountButtonHoverStyles}
       >
@@ -173,7 +181,7 @@ const MenuWithoutSession = ({onOpen}) => (
   </>
 )
 
-const MenuWithSession = ({onLogout, user}) => (
+const MenuWithSession = ({onLogout, user, isMobile}) => (
   <>
     <HeaderMenuItem to='/'>Home </HeaderMenuItem>
     <HeaderMenuItem to='/training'>Training </HeaderMenuItem>
@@ -185,10 +193,11 @@ const MenuWithSession = ({onLogout, user}) => (
       <Menu placement='bottom-start'>
         <MenuButton
           as={Button}
-          size='sm'
+          fontSize={menuTextFontSizes}
+          size={isMobile ? 'md' : 'sm'}
           variant='outline'
           rounded='md'
-          color={['white', 'white', 'white', 'white']}
+          color='white'
           _hover={SignInButtonHoverStyles}
           _active={SignInButtonHoverStyles}>
            <Icon as={BsPeopleCircle} w='1.2rem' h='1.2rem' mr='5px' /> {user.userName || 'Hi!'}
@@ -217,6 +226,11 @@ const MenuWithSession = ({onLogout, user}) => (
 
 const justifyHeaders = ['space-between', 'space-between', 'center', 'space-between']
 const logoMinW = [null, null, '300px', null]
+const menuToggleDisplays = { base: 'block', md: 'none' }
+const menuContainerFlexBasis = { base: '100%', md: 'auto' }
+const menuFlexContainerJustifys = ['center', 'center', 'flex-end', 'flex-end']
+const menuFlexContainerDirections = ['column', 'column', 'row', 'row']
+const menuFlexContainerPaddingTs = [4, 4, 0, 0]
 
 const HeaderWithProvider = (props) => <HeaderProvider>
   <Header {...props}/>
@@ -236,6 +250,7 @@ const Header = (props) => {
   const router = useRouter()
   const isMobile: boolean = useBreakpointValue({ base: true, sm: true, md: false })
   const { storeContext } = useContext(HeaderContext)
+  const menuContainerDispalys = useMemo(() => ({ base: show ? 'block' : 'none', md: 'block' }), [show])
   
   const toggleMenu = useCallback(({ close }) => {
     if (isMobile) {
@@ -334,26 +349,28 @@ const Header = (props) => {
     >
       <Flex align='center' minW={logoMinW}>
         <Logo
+          fontSize={isMobile ? '1.1rem' : null}
           color={'white'}
         />
       </Flex>
  
-      <Box display={{ base: 'block', md: 'none' }} onClick={toggleMenu}>
+      <Box display={menuToggleDisplays} onClick={toggleMenu}>
         {show ? <CloseIcon w={6} h={6} /> : <HamburgerIcon w={6} h={6} />}
       </Box>
  
       <Box
-        display={{ base: show ? 'block' : 'none', md: 'block' }}
-        flexBasis={{ base: '100%', md: 'auto' }}
+        display={menuContainerDispalys}
+        flexBasis={menuContainerFlexBasis}
       >
         <MenuFlexContainer
-          align={['center', 'center', 'center', 'center']}
-          justify={['center', 'space-between', 'flex-end', 'flex-end']}
-          direction={['column', 'row', 'row', 'row']}
-          pt={[4, 4, 0, 0]}
+          align='center'
+          justify={menuFlexContainerJustifys}
+          direction={menuFlexContainerDirections}
+          pt={menuFlexContainerPaddingTs}
+          mt={isMobile ? '10px' : null}
           fontStyles={fontStyles} //custom stuff used in the styled component
         >
-          {!user.loggedIn ? <MenuWithoutSession onOpen={onOpen} /> : <MenuWithSession onLogout={onLogout} user={user}/> }
+          {!user.loggedIn ? <MenuWithoutSession onOpen={onOpen} isMobile={isMobile} /> : <MenuWithSession onLogout={onLogout} user={user} isMobile={isMobile}/> }
         </MenuFlexContainer>
       </Box>
       <Modal isOpen={isOpen} onClose={onClose} isCentered size={modalContent === ModalViews.CAPTCHA_VIEW ? 'xl' : 'sm'} >
