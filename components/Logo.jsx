@@ -4,6 +4,7 @@ import { Flex, Text, Icon, Box } from '@chakra-ui/react'
 
 const logoHeight = { sm: '300px' }
 const logoMarginB = ['0', '0', '20px', '0']
+const logoMarginT = ['5px', '5px', null]
 
 export default function Logo(props) {
   const textFontSize = props.fontSize || '1rem'
@@ -15,6 +16,7 @@ export default function Logo(props) {
       m='0 auto'
       mb={logoMarginB}
       position='relative'
+      mt={logoMarginT}
       {...props}
     >
       <Box w='45px' pos='absolute' left='0'>

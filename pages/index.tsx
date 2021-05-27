@@ -39,30 +39,31 @@ export default function Index() {
       )}
       {user.loggedIn && (
         <Flex
-        h='calc(100vh - 146px)'
-        w='100%'
-        bg='transparent'
-        mt='10px'
-      >
-        <Heading
-          as='h1'
-          color='white'
-          textAlign='center'
-          letterSpacing='1px'
-          fontFamily='Poppins, sans-serif'
-          fontSize={fontSizes}
-          fontWeight='bold'
-          m='10px 0'
-          textDecoration='none'
-          bg='linear-gradient(-70deg,#a2facf,#64acff)'
-          bgClip='text'
-          {...({
-            ['-webkit-background-clip']: 'text',
-            ['-webkit-text-fill-color']: 'transparent',
-            ['-box-decoration-break']: 'clone',
-          })}
-        >Welcome Inside Developer</Heading>
-      </Flex>
+          h='calc(100vh - 146px)'
+          w='100%'
+          bg='transparent'
+          mt='10px'
+          justify='center'
+        >
+          <Heading
+            as='h1'
+            color='white'
+            textAlign='center'
+            letterSpacing='1px'
+            fontFamily='Poppins, sans-serif'
+            fontSize={fontSizes}
+            fontWeight='bold'
+            m='10px 0'
+            textDecoration='none'
+            bg='linear-gradient(-70deg,#a2facf,#64acff)'
+            bgClip='text'
+            {...({
+              ['-webkit-background-clip']: 'text',
+              ['-webkit-text-fill-color']: 'transparent',
+              ['-box-decoration-break']: 'clone',
+            })}
+          >Welcome Inside Developer</Heading>
+        </Flex>
       )}
     </>
   )

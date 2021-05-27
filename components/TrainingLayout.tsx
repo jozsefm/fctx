@@ -332,7 +332,7 @@ export default function TrainingLayout(props) {
       return new IntersectionObserver((entries) => {
         const currentChapter = TOC.current.find((entry) => entry?.current?.actual)
         const chapterTOC = currentChapter.current.children['toc-content']
-        entries.forEach(({ isIntersecting, target, boundingClientRect }) => {
+        entries.forEach(({ target, boundingClientRect }) => {
           if (!manualContentNavigation) {
             const { y } = boundingClientRect
             const leaving = y < 0

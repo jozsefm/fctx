@@ -126,13 +126,15 @@ const StyledModalContent = styled(ModalContent)`
 `
 
 const SignInButtonHoverStyles = {
-  bg: [
-    'blue.100',
-    'blue.100',
-    'blue.600',
-    'blue.600',
-  ],
-  borderColor: 'transparent'
+  bg: 'blue.600',
+  borderColor: 'blue.600',
+  transition: 'none'
+}
+
+const SignInButtonScrolledHoverStyles = {
+  bg: '#64acff',
+  borderColor: '#64acff',
+  transition: 'none'
 }
 
 const CreateAccountButtonHoverStyles = {
@@ -146,7 +148,7 @@ const CreateAccountButtonHoverStyles = {
 
 type ModalViewValues = keyof typeof ModalViews
 
-const MenuWithoutSession = ({onOpen, isMobile}) => (
+const MenuWithoutSession = ({onOpen, isMobile, atTop, show, isNavigating}) => (
   <>
     <HeaderMenuItem to='/'>Home</HeaderMenuItem>
     <HeaderMenuItem to='/features'>Features </HeaderMenuItem>
@@ -159,9 +161,12 @@ const MenuWithoutSession = ({onOpen, isMobile}) => (
         size={isMobile ? 'md' : 'sm'}
         variant='outline'
         rounded='md'
-        color='white'
+        color={(isMobile && show) ? 'white' : !atTop ? 'black' : 'white'}
+        borderColor={(isMobile && show) ? 'white' : !atTop ? 'black' : 'white'}
         onClick={onOpen}
-        _hover={SignInButtonHoverStyles}
+        _hover={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
+        _active={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
+        transition={!isNavigating ? 'color 0.6s ease, border-color 0.6s ease' : null}
       >
         Log In <Icon as={BsPeopleCircle} w={isMobile ? '1.4rem' : '1.2rem'} h={isMobile ? '1.4rem' : '1.2rem'} ml='5px' />
       </Button>
@@ -181,7 +186,7 @@ const MenuWithoutSession = ({onOpen, isMobile}) => (
   </>
 )
 
-const MenuWithSession = ({onLogout, user, isMobile}) => (
+const MenuWithSession = ({onLogout, user, isMobile, atTop, show, isNavigating}) => (
   <>
     <HeaderMenuItem to='/'>Home </HeaderMenuItem>
     <HeaderMenuItem to='/training'>Training </HeaderMenuItem>
@@ -197,9 +202,12 @@ const MenuWithSession = ({onLogout, user, isMobile}) => (
           size={isMobile ? 'md' : 'sm'}
           variant='outline'
           rounded='md'
-          color='white'
-          _hover={SignInButtonHoverStyles}
-          _active={SignInButtonHoverStyles}>
+          color={(isMobile && show) ? 'white' : !atTop ? 'black' : 'white'}
+          borderColor={(isMobile && show) ? 'white' : !atTop ? 'black' : 'white'}
+          _hover={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
+          _active={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
+          transition={!isNavigating ? 'color 0.6s ease, border-color 0.6s ease' : null}
+        >
            <Icon as={BsPeopleCircle} w='1.2rem' h='1.2rem' mr='5px' /> {user.userName || 'Hi!'}
         </MenuButton>
         <MenuList color='black'>
@@ -240,7 +248,9 @@ const Header = (props) => {
   const { background, padding, fontStyles } = props
   const { user, loggedOut } = useContext(UserContext)
   const [ loginParams, setLoginParams ] = useState(null)
+  const [ isNavigating, setIsNavigating ] = useState(false)
   const [ show, setShow ] = useState(false)
+  const [ atTop, setAtTop ] = useState(true)
   const [ email, setEmail ] = useState('')
   const [ action, setAction ] = useState('')
   const [ team, setTeam ] = useState('')
@@ -254,12 +264,6 @@ const Header = (props) => {
   
   const toggleMenu = useCallback(({ close }) => {
     if (isMobile) {
-      const root = document.getElementById('root')
-        if (!show && !close) {
-          root.style.marginTop='90.5px'
-        } else {
-          root.style.marginTop='0'
-        }
       setShow(close ? false: !show)
     }
   }, [show, isMobile])
@@ -281,6 +285,42 @@ const Header = (props) => {
   useEffect(() => {
     storeContext({ onClick: toggleMenu })
   }, [toggleMenu])
+
+  useEffect(() => {
+    const onScroll = function () {
+      const deltaY = window.pageYOffset
+      if (deltaY < 5) {
+        setAtTop(true)
+      } else {
+        setAtTop(false)
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+
+  useEffect(() => {
+    const handleRouteChangeComplete = () => {
+      setTimeout(() => {
+        setIsNavigating(false)
+      }, 600) // the duration of the animation
+    }
+    router.events.on('routeChangeComplete', handleRouteChangeComplete)
+
+    const handleRouteChangeStart = () => {
+      console.log('start')
+      setIsNavigating(true)
+    }
+    router.events.on('routeChangeStart', handleRouteChangeStart)
+
+    return () => {
+      router.events.off('routeChangeComplete', handleRouteChangeComplete)
+      router.events.off('routeChangeStart', handleRouteChangeStart)
+    }
+  }, [router])
 
   const onLogout = useCallback(async () => {
     const result = await logout()
@@ -340,17 +380,19 @@ const Header = (props) => {
       justify={justifyHeaders}
       wrap='wrap'
       w='100%'
-      p={padding || 8}
-      bg={background || 'transparent'}
-      color='white'
+      p={padding || (atTop || show ? 8 : 4)}
+      borderBottom={!atTop ? '1px solid rgba(150,150,150,0.7)' : null}
+      bg={null}
+      backgroundColor={((atTop || show) ? background : 'white') + ' !important'}
+      color={atTop || show ? 'white' : 'black'}
       zIndex='4'
-      pos={show ? 'fixed' : 'relative'}
+      pos='fixed'
+      transition={!show && !isNavigating ? 'color 0.6s ease, padding 0.6s ease, background 0.6s ease' : null}
       {...props}
     >
       <Flex align='center' minW={logoMinW}>
         <Logo
           fontSize={isMobile ? '1.1rem' : null}
-          color={'white'}
         />
       </Flex>
  
@@ -370,7 +412,10 @@ const Header = (props) => {
           mt={isMobile ? '10px' : null}
           fontStyles={fontStyles} //custom stuff used in the styled component
         >
-          {!user.loggedIn ? <MenuWithoutSession onOpen={onOpen} isMobile={isMobile} /> : <MenuWithSession onLogout={onLogout} user={user} isMobile={isMobile}/> }
+          {!user.loggedIn
+            ? <MenuWithoutSession onOpen={onOpen} isMobile={isMobile} atTop={atTop} show={show} isNavigating={isNavigating}/>
+            : <MenuWithSession onLogout={onLogout} user={user} isMobile={isMobile} atTop={atTop} show={show} isNavigating={isNavigating}/>
+          }
         </MenuFlexContainer>
       </Box>
       <Modal isOpen={isOpen} onClose={onClose} isCentered size={modalContent === ModalViews.CAPTCHA_VIEW ? 'xl' : 'sm'} >
