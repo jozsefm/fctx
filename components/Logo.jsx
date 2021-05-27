@@ -15,8 +15,8 @@ export default function Logo(props) {
       maxW={logoHeight}
       m='0 auto'
       mb={logoMarginB}
-      position='relative'
       mt={logoMarginT}
+      pos='relative'
       {...props}
     >
       <Box w='45px' pos='absolute' left='0'>
@@ -29,6 +29,8 @@ export default function Logo(props) {
         fontWeight='500'
         fontFamily='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif'
         letterSpacing='-.015em'
+        pos='relative'
+        top='-3px'
       >Full Context Development</Text>
     </Flex>
   )

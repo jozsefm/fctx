@@ -41,6 +41,7 @@ import { normalize } from 'lib/normalizeString'
 import { useRouter } from 'next/router'
 import { HeaderProvider, HeaderContext } from 'contexts/HeaderProvider'
 import useClickOutside from 'hooks/useClickOutside'
+import { useScrollTracking } from 'hooks/useScrollTracking'
 
 const getSuccessMessage = action => {
   switch (action) {
@@ -151,10 +152,10 @@ type ModalViewValues = keyof typeof ModalViews
 const MenuWithoutSession = ({onOpen, isMobile, atTop, show, isNavigating}) => (
   <>
     <HeaderMenuItem to='/'>Home</HeaderMenuItem>
-    <HeaderMenuItem to='/features'>Features </HeaderMenuItem>
-    <HeaderMenuItem to='/pricing'>Pricing </HeaderMenuItem>
-    <HeaderMenuItem to='/contributors'>Contributors </HeaderMenuItem>
-    <HeaderMenuItem to='/blog'>Blog </HeaderMenuItem>
+    <HeaderMenuItem to='/features'>Features</HeaderMenuItem>
+    <HeaderMenuItem to='/pricing'>Pricing</HeaderMenuItem>
+    <HeaderMenuItem to='/contributors'>Contributors</HeaderMenuItem>
+    <HeaderMenuItem to='/blog'>Blog</HeaderMenuItem>
     <HeaderMenuItem noNav>
       <Button
         fontSize={menuTextFontSizes}
@@ -166,7 +167,7 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, show, isNavigating}) => (
         onClick={onOpen}
         _hover={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
         _active={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
-        transition={!isNavigating ? 'color 0.6s ease, border-color 0.6s ease' : null}
+        transition={!isNavigating ? 'color 0.6s ease-out, border-color 0.6s ease-out' : null}
       >
         Log In <Icon as={BsPeopleCircle} w={isMobile ? '1.4rem' : '1.2rem'} h={isMobile ? '1.4rem' : '1.2rem'} ml='5px' />
       </Button>
@@ -188,12 +189,12 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, show, isNavigating}) => (
 
 const MenuWithSession = ({onLogout, user, isMobile, atTop, show, isNavigating}) => (
   <>
-    <HeaderMenuItem to='/'>Home </HeaderMenuItem>
-    <HeaderMenuItem to='/training'>Training </HeaderMenuItem>
-    <HeaderMenuItem to='/map'>Map </HeaderMenuItem>
-    <HeaderMenuItem to='/contributors'>Contributors </HeaderMenuItem>
-    <HeaderMenuItem to='/blog'>Blog </HeaderMenuItem>
-    <HeaderMenuItem to='/blog'>Forum </HeaderMenuItem>
+    <HeaderMenuItem to='/'>Home</HeaderMenuItem>
+    <HeaderMenuItem to='/training'>Training</HeaderMenuItem>
+    <HeaderMenuItem to='/map'>Map</HeaderMenuItem>
+    <HeaderMenuItem to='/contributors'>Contributors</HeaderMenuItem>
+    <HeaderMenuItem to='/blog'>Blog</HeaderMenuItem>
+    <HeaderMenuItem to='/blog'>Forum</HeaderMenuItem>
     <HeaderMenuItem noNav skipStyle>
       <Menu placement='bottom-start'>
         <MenuButton
@@ -206,7 +207,7 @@ const MenuWithSession = ({onLogout, user, isMobile, atTop, show, isNavigating}) 
           borderColor={(isMobile && show) ? 'white' : !atTop ? 'black' : 'white'}
           _hover={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
           _active={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
-          transition={!isNavigating ? 'color 0.6s ease, border-color 0.6s ease' : null}
+          transition={!isNavigating ? 'color 0.6s ease-out, border-color 0.6s ease-out' : null}
         >
            <Icon as={BsPeopleCircle} w='1.2rem' h='1.2rem' mr='5px' /> {user.userName || 'Hi!'}
         </MenuButton>
@@ -261,6 +262,7 @@ const Header = (props) => {
   const isMobile: boolean = useBreakpointValue({ base: true, sm: true, md: false })
   const { storeContext } = useContext(HeaderContext)
   const menuContainerDispalys = useMemo(() => ({ base: show ? 'block' : 'none', md: 'block' }), [show])
+  const { isScrolling } = useScrollTracking()
   
   const toggleMenu = useCallback(({ close }) => {
     if (isMobile) {
@@ -311,7 +313,6 @@ const Header = (props) => {
     router.events.on('routeChangeComplete', handleRouteChangeComplete)
 
     const handleRouteChangeStart = () => {
-      console.log('start')
       setIsNavigating(true)
     }
     router.events.on('routeChangeStart', handleRouteChangeStart)
@@ -387,7 +388,7 @@ const Header = (props) => {
       color={atTop || show ? 'white' : 'black'}
       zIndex='4'
       pos='fixed'
-      transition={!show && !isNavigating ? 'color 0.6s ease, padding 0.6s ease, background 0.6s ease' : null}
+      transition={getTransition(isNavigating, isScrolling, isMobile)}
       {...props}
     >
       <Flex align='center' minW={logoMinW}>
@@ -432,3 +433,15 @@ const Header = (props) => {
 }
  
 export default HeaderWithProvider
+
+function getTransition(isNavigating, isScrolling, isMobile) {
+  if (isNavigating) {
+    return null
+  }
+
+  if (!isScrolling && isMobile) {
+    return 'padding 0.2s ease-out'
+  }
+
+  return 'color 0.6s ease-out, padding 0.6s ease-out, background 0.6s ease-out'
+}
