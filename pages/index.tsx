@@ -4,6 +4,13 @@ import { UserContext } from 'contexts/UserProvider'
 import { Flex, Heading } from '@chakra-ui/react'
 
 const fontSizes = ['3rem', '3rem', '65px', '80px']
+const headingTextStyles = {
+  ['-webkit-background-clip']: 'text',
+  ['background-clip']: 'text',
+  ['-webkit-box-decoration-break']: 'clone',
+  ['box-decoration-break']: 'clone',
+  ['-webkit-text-fill-color']: 'transparent',
+}
 
 export default function Index() {
   const { user } = useContext(UserContext)
@@ -19,7 +26,7 @@ export default function Index() {
         >
           <Heading
             as='h1'
-            color='white'
+            color='transparent'
             textAlign='center'
             letterSpacing='1px'
             fontFamily='Poppins, sans-serif'
@@ -29,11 +36,7 @@ export default function Index() {
             textDecoration='none'
             bg='linear-gradient(-70deg,#a2facf,#64acff)'
             bgClip='text'
-            {...({
-              ['-webkit-background-clip']: 'text',
-              ['-webkit-text-fill-color']: 'transparent',
-              ['-box-decoration-break']: 'clone',
-            })}
+            {...(headingTextStyles)}
           >Full Context Software Development</Heading>
         </Flex>
       )}
@@ -47,7 +50,7 @@ export default function Index() {
         >
           <Heading
             as='h1'
-            color='white'
+            color='transparent'
             textAlign='center'
             letterSpacing='1px'
             fontFamily='Poppins, sans-serif'
@@ -57,11 +60,7 @@ export default function Index() {
             textDecoration='none'
             bg='linear-gradient(-70deg,#a2facf,#64acff)'
             bgClip='text'
-            {...({
-              ['-webkit-background-clip']: 'text',
-              ['-webkit-text-fill-color']: 'transparent',
-              ['-box-decoration-break']: 'clone',
-            })}
+            {...(headingTextStyles)}
           >Welcome Inside Developer</Heading>
         </Flex>
       )}

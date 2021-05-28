@@ -55,6 +55,7 @@ export default function SiteLayout(props) {
 
   return (<>
     <Flex
+      id='root'
       direction='column'
       align='center'
       w='100%'
@@ -87,7 +88,6 @@ export default function SiteLayout(props) {
         {...(headerBackground)} >
       </Flex>}
       <Flex
-        id='root'
         direction='column'
         align='center'
         maxW={pageMaxWidth}

@@ -30,10 +30,6 @@ import { VscOrganization } from 'react-icons/vsc'
 import { InfoOutlineIcon } from '@chakra-ui/icons'
 import { TextButtonsActiveStyles, TextButtonsFocusStyles, TextButtonsHoverStyles } from 'elements/Button'
 
-const StyledModalContent = styled(ModalContent)`
-  background-color: #EEE;
-`
-
 const SendButtonHoverStyles = {
   bg: [
     'blue.100',
@@ -49,10 +45,9 @@ const ConfirmModalContent = ({onNavigation}) => {
   const orgRef: Ref<HTMLInputElement> = useRef()
   const [ isTooltipOpen, setIsTooltipOpen ] = useState(false)
   const [ isMember, setIsMember ] = useState(false)
-  const [ showPw, setShowPw ] = useState(false)
   const [ isTeamValid, setIsTeamValid ] = useState(true)
   const [ isOrgValid, setIsOrgValid ] = useState(true)
-  const [ isEmailValid, isEmailValidated, setEmailValidity ] = useEmailValidation(emailRef)
+  const [ isEmailValid, _, setEmailValidity ] = useEmailValidation(emailRef)
 
   const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
 
@@ -228,7 +223,7 @@ const ConfirmModalContent = ({onNavigation}) => {
             _hover={TextButtonsHoverStyles}
             _focus={TextButtonsFocusStyles}
             _active={TextButtonsActiveStyles}>
-            <Text fontSize={12} color='#6f6f6f;' fontWeight='bold'>🠬 Back</Text>
+            <Text fontSize={12} color='#6f6f6f;' fontWeight='bold'>&larr; Back</Text>
           </Button>
         </HStack>
       </ModalFooter>

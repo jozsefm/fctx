@@ -149,7 +149,7 @@ const CreateAccountButtonHoverStyles = {
 
 type ModalViewValues = keyof typeof ModalViews
 
-const MenuWithoutSession = ({onOpen, isMobile, atTop, show, isNavigating}) => (
+const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, isNavigating}) => (
   <>
     <HeaderMenuItem to='/'>Home</HeaderMenuItem>
     <HeaderMenuItem to='/features'>Features</HeaderMenuItem>
@@ -162,8 +162,8 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, show, isNavigating}) => (
         size={isMobile ? 'md' : 'sm'}
         variant='outline'
         rounded='md'
-        color={(isMobile && show) ? 'white' : !atTop ? 'black' : 'white'}
-        borderColor={(isMobile && show) ? 'white' : !atTop ? 'black' : 'white'}
+        color={(isMobile && showMenu) ? 'white' : !atTop ? 'black' : 'white'}
+        borderColor={(isMobile && showMenu) ? 'white' : !atTop ? 'black' : 'white'}
         onClick={onOpen}
         _hover={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
         _active={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
@@ -187,7 +187,7 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, show, isNavigating}) => (
   </>
 )
 
-const MenuWithSession = ({onLogout, user, isMobile, atTop, show, isNavigating}) => (
+const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, isNavigating}) => (
   <>
     <HeaderMenuItem to='/'>Home</HeaderMenuItem>
     <HeaderMenuItem to='/training'>Training</HeaderMenuItem>
@@ -203,8 +203,8 @@ const MenuWithSession = ({onLogout, user, isMobile, atTop, show, isNavigating}) 
           size={isMobile ? 'md' : 'sm'}
           variant='outline'
           rounded='md'
-          color={(isMobile && show) ? 'white' : !atTop ? 'black' : 'white'}
-          borderColor={(isMobile && show) ? 'white' : !atTop ? 'black' : 'white'}
+          color={(isMobile && showMenu) ? 'white' : !atTop ? 'black' : 'white'}
+          borderColor={(isMobile && showMenu) ? 'white' : !atTop ? 'black' : 'white'}
           _hover={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
           _active={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
           transition={!isNavigating ? 'color 0.6s ease-out, border-color 0.6s ease-out' : null}
@@ -250,7 +250,7 @@ const Header = (props) => {
   const { user, loggedOut } = useContext(UserContext)
   const [ loginParams, setLoginParams ] = useState(null)
   const [ isNavigating, setIsNavigating ] = useState(false)
-  const [ show, setShow ] = useState(false)
+  const [ showMenu, setShowMenu ] = useState(false)
   const [ atTop, setAtTop ] = useState(true)
   const [ email, setEmail ] = useState('')
   const [ action, setAction ] = useState('')
@@ -261,20 +261,14 @@ const Header = (props) => {
   const router = useRouter()
   const isMobile: boolean = useBreakpointValue({ base: true, sm: true, md: false })
   const { storeContext } = useContext(HeaderContext)
-  const menuContainerDispalys = useMemo(() => ({ base: show ? 'block' : 'none', md: 'block' }), [show])
+  const menuContainerDispalys = useMemo(() => ({ base: showMenu ? 'block' : 'none', md: 'block' }), [showMenu])
   const { isScrolling } = useScrollTracking()
   
-  const toggleMenu = useCallback(({ close }) => {
+  const toggleMenu = useCallback(() => {
     if (isMobile) {
-      setShow(close ? false: !show)
+      setShowMenu(!showMenu)
     }
-  }, [show, isMobile])
-
-  const handleClickOutside = useCallback(contains => {
-    !contains && toggleMenu({ close: true })
-  }, [toggleMenu])
-  
-  const { targetRef } = useClickOutside(handleClickOutside)
+  }, [showMenu, isMobile])
 
   useEffect(() => {
     const { action, u, o, t } = router.query
@@ -375,17 +369,16 @@ const Header = (props) => {
  
   return (
     <FilteringFlex
-      ref={targetRef}
       as='nav'
       align='center'
       justify={justifyHeaders}
       wrap='wrap'
       w='100%'
-      p={padding || (atTop || show ? 8 : 4)}
+      p={padding || (atTop || showMenu ? 8 : 4)}
       borderBottom={!atTop ? '1px solid rgba(150,150,150,0.7)' : null}
       bg={null}
-      backgroundColor={((atTop || show) ? background : 'white') + ' !important'}
-      color={atTop || show ? 'white' : 'black'}
+      backgroundColor={((atTop || showMenu) ? background : 'white') + ' !important'}
+      color={atTop || showMenu ? 'white' : 'black'}
       zIndex='4'
       pos='fixed'
       transition={getTransition(isNavigating, isScrolling, isMobile)}
@@ -398,7 +391,7 @@ const Header = (props) => {
       </Flex>
  
       <Box display={menuToggleDisplays} onClick={toggleMenu}>
-        {show ? <CloseIcon w={6} h={6} /> : <HamburgerIcon w={6} h={6} />}
+        {showMenu ? <CloseIcon w={6} h={6} /> : <HamburgerIcon w={6} h={6} />}
       </Box>
  
       <Box
@@ -414,8 +407,8 @@ const Header = (props) => {
           fontStyles={fontStyles} //custom stuff used in the styled component
         >
           {!user.loggedIn
-            ? <MenuWithoutSession onOpen={onOpen} isMobile={isMobile} atTop={atTop} show={show} isNavigating={isNavigating}/>
-            : <MenuWithSession onLogout={onLogout} user={user} isMobile={isMobile} atTop={atTop} show={show} isNavigating={isNavigating}/>
+            ? <MenuWithoutSession onOpen={onOpen} isMobile={isMobile} atTop={atTop} showMenu={showMenu} isNavigating={isNavigating}/>
+            : <MenuWithSession onLogout={onLogout} user={user} isMobile={isMobile} atTop={atTop} showMenu={showMenu} isNavigating={isNavigating}/>
           }
         </MenuFlexContainer>
       </Box>

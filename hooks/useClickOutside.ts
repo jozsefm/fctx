@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react'
+import { useRef, useCallback } from 'react'
  
 function useClickOutside(handler) {
   const targetRef = useRef(null)
@@ -8,16 +8,17 @@ function useClickOutside(handler) {
     handler(contains)
   }
  
-  useEffect(() => {
-    document.addEventListener('mousedown', handleClickOutside, true)
-    document.addEventListener('touchstart', handleClickOutside, true)
+  const setup = useCallback(() => {
+    const root = document.querySelector('#root')
+    root.addEventListener('mousedown', handleClickOutside, true)
+    root.addEventListener('touchstart', handleClickOutside, true)
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside, true)
-      document.removeEventListener('touchstart', handleClickOutside, true)
+      root.removeEventListener('mousedown', handleClickOutside, true)
+      root.removeEventListener('touchstart', handleClickOutside, true)
     }
   }, [])
  
-  return { targetRef }
+  return { targetRef, setup }
 }
  
 export default useClickOutside

@@ -310,6 +310,7 @@ const NavTable = memo(({ route, addRef }: { route: string, addRef: (string) => v
     </Table>
   )
 })
+
 export default function TrainingLayout(props) {
   const [readMode, setReadMode] = useState(false)
   const TOC = useRef([])

@@ -100,20 +100,19 @@ const Agreement = styled(Text)`
 const showPasswordIconHoverStyles = { color: '#319795' }
 
 const flexDirections: any = ['column', 'column', 'row']
-const flexOrders: any = ['-1', '-1', '2', null]
-const firstColWidths = ['100%', '100%', '40%']
-const secondColWidths = ['100%', '100%', '60%']
-const thanksMarginTs = [ null, null, '20px']
-const thanksFontSizes = ['35px', '35px', '65px', '85px']
+const flexOrders: any = ['-1', '-1', '2', '-1']
+const firstColWidths = ['100%', '100%', '45%', '40%']
+const secondColWidths = ['100%', '100%', '55%', '60%']
+const thanksMarginTs = [ null, null, null, '20px']
+const thanksFontSizes = ['35px', '35px', '50px', '65px', '85px']
 const headingTextAligns: any = ['center', 'center', null]
-const firstColPaddingLs: any = [null, null, '50px']
-const firstHeadingMarginTs = [null, null, '20px']
-const firstHeadingMarginBs = ['35px', '35px', '50px']
-const typeChooserMarginBs = ['80px', '80px', '50px']
+const firstHeadingMarginTs = [null, null, '20px', '20px', '60px']
+const firstHeadingMarginBs = ['35px', '35px', '30px', '35px', '50px']
+const firstColPaddingLs: any = [null, null, '50px', '0']
+const typeChooserMarginBs = ['80px', '80px', '30px', '50px', '50px']
 const signupFormBoxShadows = [null, null, '5px 5px 30px black']
-const signupFormMarginBs = ['80px', '80px', '50px']
-const descriptionWidths = ['calc(100% - 16px)', 'calc(100% - 16px)', '880px']
-const descriptionMargins = ['58px 8px 80px 8px', '58px 8px 80px 8px', '58px 0 0 0']
+const descriptionWidths = ['calc(100% - 16px)', 'calc(100% - 16px)', '80%', '90%', null]
+const descriptionMargins = ['58px 8px 80px 8px', '58px 8px 80px 8px', '50px 0 0 0', '70px 0 0 0', '50px 0 0 0']
 const descriptionBoxShadows = ['0 0 30px black', '0 0 30px black', null]
 
 export default function Signup() {
@@ -291,10 +290,10 @@ export default function Signup() {
   }, [])
   
   return (
-    <Box w='100%'>
+    <Box w='100%' marginBottom='80px'>
       <Head title='Signup • Full Context Development' />
       <Flex direction={flexDirections}>
-        {showDescription ? null : <Flex flexDir='column' alignItems='center' w={firstColWidths} pl={firstColPaddingLs}>
+        {isMobile && showDescription ? null : <Flex flexDir='column' alignItems='center' w={firstColWidths} pl={firstColPaddingLs}>
           <Heading as="h1" size="lg" color='white' mb={firstHeadingMarginBs} mt={firstHeadingMarginTs} textAlign={headingTextAligns}>CHOOSE THE ACCOUNT TYPE</Heading>
           <RadioGroup onChange={onRadioChange} value={accountType} color='white' mb={typeChooserMarginBs}>
             <Stack direction="row" fontWeight='bold' fontSize='0.5rem'>
@@ -308,7 +307,6 @@ export default function Signup() {
             align='center'
             backgroundColor='#5635ca'
             p='20px'
-            mb={signupFormMarginBs}
             minW='352px'
             borderRadius='10px'
             zIndex='1'
@@ -492,7 +490,7 @@ export default function Signup() {
                     color='white'
                     pos='absolute'
                     left='0'>
-                    🠬 Previous
+                    &larr; Previous
                   </Button>
                 ) : null}
                 <SignupButton colorScheme="teal" variant="solid" onClick={onSignup} disabled={!isAgreed}>
@@ -515,12 +513,11 @@ export default function Signup() {
             <Captcha isOpen={isOpen} onClose={onModalClose} getCaptchaData={getCaptchaData} successMessage={CaptchaSuccess} />
           </Stack>
         </Flex>}
-        <Flex w={secondColWidths} order={flexOrders}>
-          <Box w='100%' zIndex='1'>
+        <Flex w={secondColWidths} h='100%' order={flexOrders} zIndex='1' direction='column' justify='center' align='center'>
             <Heading as="h1" size="lg" mt={thanksMarginTs} color='rgb(53, 61, 77)' fontSize={thanksFontSizes} textAlign={headingTextAligns}>{
               isMobile
                 ? 'SIGN UP'
-                : 'Thanks for signing up'
+                : 'About signing up'
             }</Heading>
             {isMobile
               ? <Flex
@@ -551,7 +548,8 @@ export default function Signup() {
             }
             {isMobile && !showDescription ? null : <Box
               w={descriptionWidths}
-              h='500px'
+              maxW='880px'
+              minH='500px'
               m={descriptionMargins}
               borderRadius='10px'
               backgroundColor='white'
@@ -574,14 +572,22 @@ export default function Signup() {
                     <br />
                     <Text fontSize='1rem' fontWeight='bold'>GENERAL</Text>
                     <Text fontSize='1.1rem'>
-                      Registration is a 2 step process on our site. The first step is to create a user account.
-                      Once confirmed you will be able to log in and gain full access to the products after completing the payment step.
+                      Registration is a 2 step process on our site. The first step is to create a user account here.
+                      Once confirmed you will be able to log in and complete the payment step to gain full access to the products.
                     </Text>
                     <br />
-                    <Text fontSize='1rem' fontWeight='bold'>ACCOUNT TYPE</Text>
+                    <Text fontSize='1rem' fontWeight='bold'>PERSONAL ACCOUNT TYPE</Text>
                     <Text fontSize='1.1rem'>
                       The personal account type is suitable for individuals who want to access the training and/or track the context of
                       their own solo projects.
+                    </Text>
+                    <br />
+                    <Text fontSize='1rem' fontWeight='bold'>PRICING</Text>
+                    <Text fontSize='1.1rem'>
+                      The basic personal account costs 50$/€.
+                      You can get the premium category for an extra 10$/€.
+                      For a better price, consider buying a team account instead.
+                      To see what's included in the price and other details check out our Pricing page.
                     </Text>
                   </>)
                 : (<>
@@ -598,19 +604,25 @@ export default function Signup() {
                     <br />
                     <Text fontSize='1rem' fontWeight='bold'>GENERAL</Text>
                     <Text fontSize='1.1rem'>
-                      Registration is a 2 step process on our site. The first step is to create a user account.
-                      Once confirmed you will be able to log in and gain full access to the products after completing the payment step.
+                      Registration is a 2 step process on our site. The first step is to create a user account here.
+                      Once confirmed you will be able to log in and complete the payment step to gain full access to the products.
                     </Text>
                     <br />
-                    <Text fontSize='1rem' fontWeight='bold'>ACCOUNT TYPE</Text>
+                    <Text fontSize='1rem' fontWeight='bold'>TEAM ACCOUNT TYPE</Text>
                     <Text fontSize='1.1rem'>
                       The team accunt type is suitable for groups of 3 or more to get access to the training and/or context map for a discounted price
                       and share their data inside the team.
                     </Text>
+                    <br />
+                    <Text fontSize='1rem' fontWeight='bold'>PRICING</Text>
+                    <Text fontSize='1.1rem'>
+                      The team account is starting from 45$/€ per account and decreases in multiple steps to 35$/€ per account at or above 100 seats.
+                      The cost premium accounts is starting from an extra 10$/€ per account and ends at plus 5$/€.
+                      To see what's included in the price and other details check out our Pricing page.
+                    </Text>
                   </>)
               }
             </Box>}
-          </Box>
         </Flex>
       </Flex>
     </Box>

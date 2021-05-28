@@ -28,7 +28,7 @@ export default function PaginationControls({ currentPage, onPrevPage, maxPage, o
         _active={TextButtonsActiveStyles}
         _focus={TextButtonsFocusStyles}
       >
-        <Text fontSize={12} color='black' fontWeight='bold'>🠬 Previous</Text>
+        <Text fontSize={12} color='black' fontWeight='bold'>&larr; Previous</Text>
       </Flex>
       <Flex w='100%' justifyContent='center'>{`Page ${currentPage + 1} of ${maxPage}`}</Flex>
       <Flex

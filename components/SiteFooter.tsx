@@ -31,14 +31,14 @@ export const SiteFooter = () => {
       </Flex>
       <Flex w={footerSectionWidth2} h={footerSectionsHeight} flexDir='column' justifyContent='space-between' color='#515151'>
         <Flex w='100%' flexDir='column' justifyContent='center' alignItems='center' mt={midTopMarginTs} fontSize='0.8rem'>
-          <Text fontSize='1.25rem'>FIND US ON</Text>
+          <Text fontSize='1.25rem'>Find us on</Text>
           <Flex w='100%' flexDir='row' justifyContent='center' mt={midMarginTs} mb={midMarginBs} fontSize='0.8rem'>
             <Text fontSize='1.25rem'>YouTube</Text>
-            <Icon as={IoLogoYoutube} fontSize='1.75rem' mr='15px' ml='5px' pos='relative' top='3px'/>
+            <Icon as={IoLogoYoutube} color='#FF0000' fontSize='1.75rem' mr='15px' ml='5px' pos='relative' top='3px' filter='saturate(70%)'/>
             <Text fontSize='1.25rem'>Twitter</Text>
-            <Icon as={IoLogoTwitter} fontSize='1.75rem' mr='15px' ml='5px' pos='relative' top='3px'/>
+            <Icon as={IoLogoTwitter} color='rgb(29, 161, 242)' fontSize='1.75rem' mr='15px' ml='5px' pos='relative' top='3px' filter='saturate(70%)'/>
             <Text fontSize='1.25rem'>Reddit</Text>
-            <Icon as={FaReddit} fontSize='1.75rem' ml='5px' pos='relative' top='3px'/>
+            <Icon as={FaReddit} color='#FF4500' fontSize='1.75rem' ml='5px' pos='relative' top='3px' filter='saturate(70%)'/>
           </Flex>
         </Flex>
         <Flex w='100%' flexDir='row' justifyContent='center' mb='12px' fontSize='0.8rem' p={['0 20px', null]}>

@@ -257,7 +257,7 @@ const ForgotModalContent = ({onNavigation}) => {
             _hover={TextButtonsHoverStyles}
             _focus={TextButtonsFocusStyles}
             _active={TextButtonsActiveStyles}>
-            <Text fontSize={12} color='#6f6f6f;' fontWeight='bold'>🠬 Back</Text>
+            <Text fontSize={12} color='#6f6f6f;' fontWeight='bold'>&larr; Back</Text>
           </Button>
         </HStack>
       </ModalFooter>
