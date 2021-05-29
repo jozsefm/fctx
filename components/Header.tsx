@@ -126,6 +126,8 @@ const StyledModalContent = styled(ModalContent)`
   background-color: #EEE;
 `
 
+const modalWidths = ['95%']
+
 const SignInButtonHoverStyles = {
   bg: 'blue.600',
   borderColor: 'blue.600',
@@ -414,7 +416,7 @@ const Header = (props) => {
       </Box>
       <Modal isOpen={isOpen} onClose={onClose} isCentered size={modalContent === ModalViews.CAPTCHA_VIEW ? 'xl' : 'sm'} >
         <ModalOverlay />
-        <StyledModalContent>
+        <StyledModalContent w={modalWidths}>
           {(modalContent === ModalViews.SIGNIN_VIEW) && <LogInModalContent onNavigation={setModalContent} onModalClose={onModalClose} loginParams={loginParams}/>}
           {(modalContent === ModalViews.CONFIRM_VIEW) && <ConfirmModalContent onNavigation={setModalContentOnNavigation} />}
           {(modalContent === ModalViews.FORGOT_VIEW) && <ForgotModalContent onNavigation={setModalContentOnNavigation} />}

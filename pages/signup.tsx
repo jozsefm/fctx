@@ -617,7 +617,7 @@ export default function Signup() {
                     <Text fontSize='1rem' fontWeight='bold'>PRICING</Text>
                     <Text fontSize='1.1rem'>
                       The team account is starting from 45$/€ per account and decreases in multiple steps to 35$/€ per account at or above 100 seats.
-                      The cost premium accounts is starting from an extra 10$/€ per account and ends at plus 5$/€.
+                      The cost of the premium package is starting from an extra 10$/€ per account and ends at plus 5$/€.
                       To see what's included in the price and other details check out our Pricing page.
                     </Text>
                   </>)

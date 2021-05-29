@@ -8,6 +8,9 @@ const StyledModalContent = styled(ModalContent)`
   background-color: #EEE;
 `
 
+const modalMarginLefts = ['10px', '10px', '0']
+const modalMarginRights = ['10px', '10px', '0']
+
 type CaptchaProps = { 
   isOpen: boolean
   onClose: (...args) => void
@@ -25,7 +28,7 @@ export function Captcha({ isOpen, onClose, getCaptchaData, successMessage }: Cap
   return (
     <Modal isOpen={isOpen} onClose={handleClose} isCentered size='xl'>
       <ModalOverlay />
-      <StyledModalContent>
+      <StyledModalContent marginLeft={modalMarginLefts} marginRight={modalMarginRights}>
         {<CaptchaModalContent isOpen={isOpen} handleClose={handleClose} getCaptchaData={getCaptchaData} successMessage={successMessage}/>}
       </StyledModalContent>
     </Modal>
