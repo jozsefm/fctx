@@ -40,7 +40,6 @@ import ForgotModalContent from './modal/ForgotContent'
 import { normalize } from 'lib/normalizeString'
 import { useRouter } from 'next/router'
 import { HeaderProvider, HeaderContext } from 'contexts/HeaderProvider'
-import useClickOutside from 'hooks/useClickOutside'
 import { useScrollTracking } from 'hooks/useScrollTracking'
 import { MobileContext } from 'contexts/MobileProvider'
 
@@ -383,6 +382,7 @@ const Header = (props) => {
       color={atTop || showMenu ? 'white' : 'black'}
       zIndex='4'
       pos='fixed'
+      maxW='100vw'
       transition={getTransition(isNavigating, isScrolling, isMobile)}
       {...props}
     >
