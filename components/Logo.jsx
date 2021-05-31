@@ -1,29 +1,35 @@
 import Image from 'next/image'
 import { Flex, Text, Icon, Box } from '@chakra-ui/react'
+import { useContext } from 'react'
+import { MobileContext } from 'contexts/MobileProvider'
 // import Svg from 'public/fullctx-round.svg'
 
-const logoHeight = { sm: '300px' }
-const logoMarginB = ['0', '0', '20px', '0']
+const logoWidths = { sm: '300px' }
 const logoMarginT = ['5px', '5px', null]
+const logoTextDisplay = ['initial', 'initial', 'none', 'initial']
+const logoImgPos = ['absolute', 'absolute', 'static', 'absolute']
+const logoImgMarginRs = ['0', '0', '10px', '0']
 
 export default function Logo(props) {
+  const { isMobile, isMedium } = useContext(MobileContext)
+
   const textFontSize = props.fontSize || '1rem'
   return (
     <Flex
       direction='row'
       align='center'
-      maxW={logoHeight}
+      maxW={logoWidths}
       m='0 auto'
-      mb={logoMarginB}
       mt={logoMarginT}
       pos='relative'
       {...props}
     >
-      <Box w='45px' pos='absolute' left='0'>
+      <Box w='45px' pos={logoImgPos} left='0' mr={logoImgMarginRs}>
         <Image priority src='/fullctx-round.svg' width={45} height={45} alt='The logo of full context development. A frame that represents the context sorrounding development.'/>
         {/* <Svg /> */}
       </Box>
       <Text
+        display={logoTextDisplay}
         ml='50px'
         fontSize={textFontSize}
         fontWeight='500'
@@ -31,7 +37,7 @@ export default function Logo(props) {
         letterSpacing='-.015em'
         pos='relative'
         top='-3px'
-      >Full Context Development</Text>
+      >{isMobile ? 'FCD' : 'Full Context Development'}</Text>
     </Flex>
   )
 }

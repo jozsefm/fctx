@@ -40,6 +40,7 @@ const defaultHeaderBackground = {
   background: 'black'
 }
 
+const mobileBackgroundHeight = ['340px', '280px']
 const backgroundHeights = ['0', '0', '425px'] // only the 3rd will have effect as the bg is not visible on mobile
 const marginTops = ['95px !important', '95px !important', '140px !important', '90.5px !important']
 
@@ -80,7 +81,7 @@ export default function SiteLayout(props) {
       </Flex>}
       {isMobile && isWavy && <Flex
         w='100%'
-        h={['400px', '340px', '300px']}
+        h={mobileBackgroundHeight}
         m='0 auto'
         pos='absolute'
         zIndex='-1'

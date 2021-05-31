@@ -6,6 +6,7 @@ import TrainingLayout from 'components/TrainingLayout'
 import setSession from 'lib/anonimusSession'
 import { CaptchaProvider } from 'contexts/CaptchaProvider'
 import { UserProvider } from 'contexts/UserProvider'
+import { MobileProvider } from 'contexts/MobileProvider'
 import 'styles/global.css'
 import 'styles/notion.css'
 import 'react-notion-x/src/styles.css'
@@ -24,11 +25,13 @@ function FullContextDevelopment({ Component, pageProps }) {
     <ChakraProvider theme={theme}>
       <UserProvider>
         <CaptchaProvider>
-          {isLoading ? 'LOADING' : (
-            <Layout>
-              <Component {...pageProps} />
-            </Layout>
-          )}
+          <MobileProvider>
+            {isLoading ? 'LOADING' : (
+              <Layout>
+                <Component {...pageProps} />
+              </Layout>
+            )}
+          </MobileProvider>
         </CaptchaProvider>
       </UserProvider>
     </ChakraProvider>

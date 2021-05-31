@@ -42,6 +42,7 @@ import { useRouter } from 'next/router'
 import { HeaderProvider, HeaderContext } from 'contexts/HeaderProvider'
 import useClickOutside from 'hooks/useClickOutside'
 import { useScrollTracking } from 'hooks/useScrollTracking'
+import { MobileContext } from 'contexts/MobileProvider'
 
 const getSuccessMessage = action => {
   switch (action) {
@@ -236,7 +237,6 @@ const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, isNavigatin
 )
 
 const justifyHeaders = ['space-between', 'space-between', 'center', 'space-between']
-const logoMinW = [null, null, '300px', null]
 const menuToggleDisplays = { base: 'block', md: 'none' }
 const menuContainerFlexBasis = { base: '100%', md: 'auto' }
 const menuFlexContainerJustifys = ['center', 'center', 'flex-end', 'flex-end']
@@ -261,7 +261,7 @@ const Header = (props) => {
   const [ modalContent, setModalContent ] : [ModalViewValues, Dispatch<SetStateAction<ModalViewValues>>] = useState(ModalViews.SIGNIN_VIEW as ModalViewValues)
   const { isOpen, onOpen, onClose } = useDisclosure()
   const router = useRouter()
-  const isMobile: boolean = useBreakpointValue({ base: true, sm: true, md: false })
+  const { isMobile, isMedium } = useContext(MobileContext)
   const { storeContext } = useContext(HeaderContext)
   const menuContainerDispalys = useMemo(() => ({ base: showMenu ? 'block' : 'none', md: 'block' }), [showMenu])
   const { isScrolling } = useScrollTracking()
@@ -376,7 +376,7 @@ const Header = (props) => {
       justify={justifyHeaders}
       wrap='wrap'
       w='100%'
-      p={padding || (atTop || showMenu ? 8 : 4)}
+      p={padding || (atTop || showMenu ? 8 : isMedium ? 1 : 4)}
       borderBottom={!atTop ? '1px solid rgba(150,150,150,0.7)' : null}
       bg={null}
       backgroundColor={((atTop || showMenu) ? background : 'white') + ' !important'}
@@ -386,7 +386,7 @@ const Header = (props) => {
       transition={getTransition(isNavigating, isScrolling, isMobile)}
       {...props}
     >
-      <Flex align='center' minW={logoMinW}>
+      <Flex align='center'>
         <Logo
           fontSize={isMobile ? '1.1rem' : null}
         />
