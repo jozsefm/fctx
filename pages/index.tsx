@@ -1,16 +1,22 @@
 import Head from '../components/Head'
 import { useContext, useEffect, useState } from 'react'
 import { UserContext } from 'contexts/UserProvider'
-import { Flex, Heading, Text } from '@chakra-ui/react'
+import { Flex, Heading, Text, Icon } from '@chakra-ui/react'
 import styled from '@emotion/styled'
-import Fade from 'react-reveal/Fade'
+import { motion, AnimatePresence } from 'framer-motion'
+import { FaBalanceScale, FaMoneyBill, FaStreetView } from 'react-icons/fa'
+import { BsClockHistory, BsGraphUp } from 'react-icons/bs'
+import { GiStack } from 'react-icons/gi'
+import { AiOutlineLaptop } from 'react-icons/ai'
+import { IoSpeedometerOutline } from 'react-icons/io5'
+import { RiUserFollowLine } from 'react-icons/ri'
 
-const Transitions = styled(Flex)`
-  div.react-reveal {
-    position: absolute;
-    left:0;
-    right: 0;
-  }
+const Presence = styled(motion.div)`
+  display: flex;
+  flex-direction: column;
+  height: 200px;
+  justify-content: center;
+  align-items: center;
 `
 
 const fontSizes = ['3rem', '2.8rem', '65px', '80px']
@@ -25,7 +31,8 @@ const headingMts = {base: null, lg: '25px'}
 const spacerHeights = ['110px', '125px', '175px']
 const forThoseMb = ['30px', '30px']
 const initAnimationState = {
-  1: true,
+  0: true,
+  1: false,
   2: false,
   3: false,
   4: false,
@@ -33,42 +40,62 @@ const initAnimationState = {
   6: false,
   7: false,
   8: false,
-  9: false,
+}
+
+const transitionDurations = [
+  { out: 4000, in: 1100 },
+  { out: 5000, in: 1100 },
+  { out: 4500, in: 1100 },
+  { out: 4500, in: 1100 },
+  { out: 4500, in: 1100 },
+  { out: 4500, in: 1100 },
+  { out: 4500, in: 1100 },
+  { out: 4500, in: 1100 },
+  { out: 4500, in: 1100 },
+]
+
+const animationInitial = { x: -200, opacity: 0 }
+const animationAnimate = { x: 0, opacity: 1 }
+const animationExit = { x: 200, opacity: 0 }
+const animationTransition = {
+  x: { type: "spring", stiffness: 300, damping: 30 },
+  opacity: { duration: 0.2 }
 }
 
 export default function Index() {
   const { user } = useContext(UserContext)
-  const [animationState, setAnimationState] = useState(initAnimationState)
+  const [ carouselCounter, setCarouselCounter ] = useState(0)
+  const [ animationTimoutId, setAnimationTimeoutId ] = useState(0 as any)
+  const [ animationState, setAnimationState ] = useState(initAnimationState)
   
   useEffect(() => {
-    let counter = 1
-    const setTimer = () => setTimeout(() => {
-      const next = counter === 9 ? 1 : counter + 1
+    const currentTimeoutId = setTimeout(() => {
+      const next = carouselCounter === 8 ? 0 : carouselCounter + 1
+
       setAnimationState({
         ...initAnimationState,
-        1: false,
-        [counter]: false
+        0: false,
+        [carouselCounter]: false
       })
 
       setTimeout(() => {
         setAnimationState({
           ...initAnimationState,
-          1: false,
+          0: false,
           [next]: true
         } as any)
-      }, 1000)
+      }, transitionDurations[carouselCounter].in)
 
-      if (counter >= 9) {
-        counter = 1
+      if (carouselCounter >= 8) {
+        setCarouselCounter(0)
       } else {
-        counter++
+        setCarouselCounter(carouselCounter + 1)
       }
+    }, transitionDurations[carouselCounter].out)
 
-    setTimer()
-    }, 3000)
-
-    setTimer()
-  }, [])
+    setAnimationTimeoutId(currentTimeoutId)
+    
+  }, [carouselCounter])
 
   return (
     <>
@@ -79,8 +106,10 @@ export default function Index() {
           w='100%'
           bg='transparent'
           direction='column'
+          align='center'
         >
           <Heading
+            maxW='1200px'
             as='h1'
             mt={headingMts}
             color='transparent'
@@ -96,64 +125,146 @@ export default function Index() {
           >
             Full Context Software Development
           </Heading>
+          <Flex></Flex>
           <Flex h={spacerHeights}></Flex>
-          <Text textAlign='center' fontWeight='700' fontSize='1.2rem' color='rgb(53, 61, 77)' mb={forThoseMb}>For anyone who wants to</Text>
-          <Transitions direction='column' maxW='100vw'>
-            <Fade top opposite when={animationState['1']}>
-              <Flex direction='column' h='150px' justify='center'>
-                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#4ffbc2'>LEAD</Text>
-                <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#555' p='0 15px'>successful development projects</Text>
-              </Flex>
-            </Fade>
-            <Fade top opposite when={animationState['2']}>
-              <Flex direction='column' h='150px' justify='center'>
-                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#77b6ff'>EVALUATE</Text>
-                <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#555' p='0 15px'>the impact of a code change on the financial success of the product</Text>
-              </Flex>
-            </Fade>
-            <Fade top opposite when={animationState['3']}>
-              <Flex direction='column' h='150px' justify='center'>
-                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#fb4fe0'>KNOW</Text>
-                <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#555' p='0 15px'>how to make optimal tech decisions</Text>
-              </Flex>
-            </Fade>
-            <Fade top opposite when={animationState['4']}>
-              <Flex direction='column' h='150px' justify='center'>
-                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#fbc04f'>UNDERSTAND</Text>
-                <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#555' p='0 15px'>what the heck is business value and how to deliver it</Text>
-              </Flex>
-            </Fade>
-            <Fade top opposite when={animationState['5']}>
-              <Flex direction='column' h='150px' justify='center'>
-                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#8d40d9'>GAIN</Text>
-                <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#555' p='0 15px'>timeless knowledge in the ever changing field of programming</Text>
-              </Flex>
-            </Fade>
-            <Fade top opposite when={animationState['6']}>
-              <Flex direction='column' h='150px' justify='center'>
-                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#ff6c00'>INCREASE</Text>
-                <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#555' p='0 15px'>their delivery performance as sofware developers</Text>
-              </Flex>
-            </Fade>
-            <Fade top opposite when={animationState['7']}>
-              <Flex direction='column' h='150px' justify='center'>
-                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#40d9d9'>CHANGE</Text>
-                <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#555' p='0 15px'>the industry of software engineering for the better</Text>
-              </Flex>
-            </Fade>
-            <Fade top opposite when={animationState['8']}>
-              <Flex direction='column' h='150px' justify='center'>
-                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#411be7'>SATISFY</Text>
-                <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#555' p='0 15px'>the real needs of their users</Text>
-              </Flex>
-            </Fade>
-            <Fade top opposite when={animationState['9']}>
-              <Flex direction='column' h='150px' justify='center'>
-                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#45d940'>OPTIMIZE</Text>
-                <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#555' p='0 15px'>the performance of the development process</Text>
-              </Flex>
-            </Fade>
-          </Transitions>
+          <Text textAlign='center' fontWeight='700' fontSize='1.2rem' color='rgb(53, 61, 77)' mb={forThoseMb}>For those who want to</Text>
+          <Flex direction='column' maxW='100vw' overflow='hidden' h='200px'>
+            <AnimatePresence>{
+              animationState['0']
+                ? <Presence
+                    key='0'
+                    initial={animationInitial}
+                    animate={animationAnimate}
+                    exit={animationExit}
+                    transition={animationTransition}
+                >
+                    <Icon as={FaStreetView} fontSize='2rem'/>
+                    <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#4ffbc2'>LEAD</Text>
+                    <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#555' p='0 25px'>successful development projects</Text>
+                  </Presence>
+                : null
+            }</AnimatePresence>
+            <AnimatePresence>{
+              animationState['1']
+                ? <Presence
+                    key='1'
+                    initial={animationInitial}
+                    animate={animationAnimate}
+                    exit={animationExit}
+                    transition={animationTransition}
+                  >
+                    <Icon as={FaBalanceScale} fontSize='2rem'/>
+                    <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#77b6ff'>EVALUATE</Text>
+                    <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#555' p='0 25px'>the impact of a code change on the financial success of the product</Text>
+                  </Presence>
+                : null
+            }</AnimatePresence>
+            <AnimatePresence>{
+              animationState['2']
+                ? <Presence
+                    key='2'
+                    initial={animationInitial}
+                    animate={animationAnimate}
+                    exit={animationExit}
+                    transition={animationTransition}
+                >
+                    <Icon as={GiStack} fontSize='2rem'/>
+                    <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#fb4fe0'>KNOW</Text>
+                    <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#555' p='0 25px'>how to make optimal tech decisions</Text>
+                  </Presence>
+                : null
+            }</AnimatePresence>
+            <AnimatePresence>{
+              animationState['3']
+                ? <Presence
+                    key='3'
+                    initial={animationInitial}
+                    animate={animationAnimate}
+                    exit={animationExit}
+                    transition={animationTransition}
+                  >
+                    <Icon as={FaMoneyBill} fontSize='2rem'/>
+                    <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#fbc04f'>UNDERSTAND</Text>
+                    <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#555' p='0 25px'>what the heck is business value and how to deliver it</Text>
+                  </Presence>
+                : null
+            }</AnimatePresence>
+            <AnimatePresence>{
+              animationState['4']
+                ? <Presence
+                    key='4'
+                    initial={animationInitial}
+                    animate={animationAnimate}
+                    exit={animationExit}
+                    transition={animationTransition}
+                  >
+                    <Icon as={BsClockHistory} fontSize='2rem'/>
+                    <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#8d40d9'>GAIN</Text>
+                    <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#555' p='0 25px'>timeless knowledge in the ever changing field of programming</Text>
+                  </Presence>
+                : null
+            }</AnimatePresence>
+            <AnimatePresence>{
+              animationState['5']
+                ? <Presence
+                    key='5'
+                    initial={animationInitial}
+                    animate={animationAnimate}
+                    exit={animationExit}
+                    transition={animationTransition}
+                  >
+                    <Icon as={BsGraphUp} fontSize='2rem'/>
+                    <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#ff6c00'>INCREASE</Text>
+                    <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#555' p='0 25px'>their delivery performance as sofware developers</Text>
+                  </Presence>
+                : null
+            }</AnimatePresence>
+            <AnimatePresence>{
+              animationState['6']
+                ? <Presence
+                    key='6'
+                    initial={animationInitial}
+                    animate={animationAnimate}
+                    exit={animationExit}
+                    transition={animationTransition}
+                  >
+                    <Icon as={AiOutlineLaptop} fontSize='2rem'/>
+                    <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#40d9d9'>CHANGE</Text>
+                    <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#555' p='0 25px'>the industry of software engineering for the better</Text>
+                  </Presence>
+                : null
+            }</AnimatePresence>
+            <AnimatePresence>{
+              animationState['7']
+                ? <Presence
+                    key='7'
+                    initial={animationInitial}
+                    animate={animationAnimate}
+                    exit={animationExit}
+                    transition={animationTransition}
+                  >
+                    <Icon as={RiUserFollowLine} fontSize='2rem'/>
+                    <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#411be7'>SATISFY</Text>
+                    <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#555' p='0 25px'>the real needs of their users</Text>
+                  </Presence>
+                : null
+            }</AnimatePresence>
+            <AnimatePresence>{
+              animationState['8']
+                ? <Presence
+                    key='8'
+                    initial={animationInitial}
+                    animate={animationAnimate}
+                    exit={animationExit}
+                    transition={animationTransition}
+                  >
+                    <Icon as={IoSpeedometerOutline} fontSize='2rem'/>
+                    <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#45d940'>OPTIMIZE</Text>
+                    <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#555' p='0 25px'>the performance of the development process</Text>
+                  </Presence>
+                : null
+            }</AnimatePresence>
+          </Flex>
         </Flex>
       )}
       {user.loggedIn && (

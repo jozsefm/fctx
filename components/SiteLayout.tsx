@@ -49,7 +49,7 @@ export default function SiteLayout(props) {
   const { isWavy, pageMaxWidth } = useMemo(() => {
     return {
       isWavy: wavyPaths.includes(router.pathname),
-      pageMaxWidth: { xl: router.pathname === '/signup' ? '100%' : '1200px' }
+      pageMaxWidth: { xl: '100%' }
     }
   }, [router.pathname])
   const isMobile: boolean = useBreakpointValue({ base: true, sm: true, md: false })
