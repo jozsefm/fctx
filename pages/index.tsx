@@ -51,7 +51,7 @@ const AnimatedText = styled(Text)`
     display: block;
     text-align: center;
     font-weight: 700;
-    font-size: 1.9rem;
+    font-size: 2rem;
     line-height: 3rem;
     font-family: Courier New;
     color: #4b90eacf;
@@ -65,9 +65,21 @@ const Presence: any = styled(motion.div)`
   height: 200px;
   justify-content: center;
   align-items: center;
-  background-color: ${({ bgc }: any) => bgc};
+  background-color: white;
   padding: 10px;
-  width: 100%;
+  width: 90%;
+  box-shadow: 0 20px 25px -5px rgba(0,0,0,.12),0 10px 10px -5px rgba(0,0,0,.02);
+  margin: 15px 0;
+  border-radius: 8px;
+  transform: skewY(11deg) !important;
+
+  &:first-of-type {
+    margin-top: 120px
+  }
+
+  &:last-of-type {
+    margin-bottom: 120px
+  }
 `
 
 const animationInitial = { x: -200, opacity: 0 }
@@ -92,7 +104,7 @@ const spacerMts = ['0', '30px', '30px']
 const forThoseMt = ['40px', '30px', '50px']
 const forThoseMb = ['50px', '30px']
 const opacityRange: any = [0, 1]
-const yOpacityRange = [350, 0];
+const yOpacityRange = [200, 0];
 
 export default function Index() {
   const { user } = useContext(UserContext)
@@ -138,11 +150,11 @@ export default function Index() {
             </ImgWrapper>
           </Flex>
 
-          <AnimatedText textAlign='center' fontWeight='700' fontSize='1.4rem' color='#000' mt={forThoseMt}  lineHeight='2rem'>Is a new system for</AnimatedText>
-          <Text textAlign='center' fontWeight='700' fontSize='1.4rem' color='#000' mb={forThoseMb} lineHeight='1.4rem'>who want to ...</Text>
+          <AnimatedText textAlign='center' fontWeight='700' fontSize='1.5rem' color='#000' mt={forThoseMt}  lineHeight='2rem'>Is a new system for</AnimatedText>
+          <Text textAlign='center' fontWeight='700' fontSize='1.5rem' color='#000' mb={forThoseMb} lineHeight='1.4rem'>who want to ...</Text>
           <ScrollIndicator style={{ opacity }}/>
 
-          <Flex direction='column' maxW='100vw' overflow='hidden' justify='center' align='center' mt='10vh'>
+          <Flex direction='column' maxW='100vw' overflow='hidden' justify='center' align='center' mt='10vh' bg='#f7f5f594' transform='skewY(-11deg)'>
             <AnimatePresence>{
               <Presence
                 key='0'
@@ -152,9 +164,9 @@ export default function Index() {
                 transition={animationTransition}
                 bgc='#4d1bff'
               >
-                <Icon color='white' as={FaStreetView} fontSize='2rem'/>
-                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#4ffbc2'>LEAD</Text>
-                <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#fff'>successful development projects</Text>
+                <Icon color='black' as={FaStreetView} fontSize='2rem'/>
+                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#4ffbc2' textShadow='1px 1px 3px #000'>LEAD</Text>
+                <Text as='span' textAlign='center' fontWeight='600' fontSize='1.1rem' color='#626262'>Successful development projects</Text>
               </Presence>
             }</AnimatePresence>
             <AnimatePresence>{
@@ -167,8 +179,8 @@ export default function Index() {
                 bgc='#2edfb6'
               >
                 <Icon color='black' as={GiStack} fontSize='2rem'/>
-                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#fb4fe0'>KNOW</Text>
-                <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#000'>how to make optimal tech decisions</Text>
+                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#fb4fe0' textShadow='1px 1px 3px #df0606'>KNOW</Text>
+                <Text as='span' textAlign='center' fontWeight='600' fontSize='1.1rem' color='#626262'>How to make optimal tech decisions</Text>
               </Presence>
             }</AnimatePresence>
             <AnimatePresence>{
@@ -180,9 +192,9 @@ export default function Index() {
                 transition={animationTransition}
                 bgc='#64acff'
               >
-                <Icon color='black' as={FaMoneyBill} fontSize='2rem'/>
-                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#fbc04f'>UNDERSTAND</Text>
-                <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#000'>what the heck is business value and how to deliver it</Text>
+                <Icon color='#000' as={FaMoneyBill} fontSize='2rem'/>
+                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#fbc04f' textShadow='1px 1px 3px #000'>UNDERSTAND</Text>
+                <Text as='span' textAlign='center' fontWeight='600' fontSize='1.1rem' color='#626262'>What the heck is business value and how to affect it</Text>
               </Presence>
             }</AnimatePresence>
             <AnimatePresence>{
@@ -192,11 +204,11 @@ export default function Index() {
                 animate={animationAnimate}
                 exit={animationExit}
                 transition={animationTransition}
-                bgc='#ff77255e'
+                bgc='#000000ab'
               >
-                <Icon color='black' as={FaBalanceScale} fontSize='2rem'/>
-                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#77b6ff'>EVALUATE</Text>
-                <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#000'>the impact of a code change on the financial success of the product</Text>
+                <Icon color='#000' as={FaBalanceScale} fontSize='2rem'/>
+                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#e662f9' textShadow='1px 1px 3px #710082'>EVALUATE</Text>
+                <Text as='span' textAlign='center' fontWeight='600' fontSize='1.1rem' color='#626262'>The impact of a code change on the financial success of the product</Text>
               </Presence>
             }</AnimatePresence>
             <AnimatePresence>{
@@ -209,8 +221,8 @@ export default function Index() {
                   bgc='#f2f2f2'
                 >
                   <Icon color='black' as={BsGraphUp} fontSize='2rem'/>
-                  <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#ff6c00'>INCREASE</Text>
-                  <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#000'>their delivery performance</Text>
+                  <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#ff6c00' textShadow='1px 1px 3px #000'>INCREASE</Text>
+                  <Text as='span' textAlign='center' fontWeight='600' fontSize='1.1rem' color='#626262'>Their delivery performance</Text>
                 </Presence>
               }</AnimatePresence>
             <AnimatePresence>{
@@ -222,8 +234,8 @@ export default function Index() {
                 transition={animationTransition}
               >
                 <Icon color='black' as={BsClockHistory} fontSize='2rem'/>
-                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#8d40d9'>GAIN</Text>
-                <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#000'>something that is timeless on the ever changing field of programming</Text>
+                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#8d40d9' textShadow='1px 1px 3px #000'>GAIN</Text>
+                <Text as='span' textAlign='center' fontWeight='600' fontSize='1.1rem' color='#626262'>Timeless and technology independent professional knowledge</Text>
               </Presence>
             }</AnimatePresence>
             <AnimatePresence>{
@@ -236,7 +248,7 @@ export default function Index() {
               >
                 <Icon color='black' as={AiOutlineLaptop} fontSize='2rem'/>
                 <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#40d9d9'>CHANGE</Text>
-                <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#000'>the industry of software engineering for the better</Text>
+                <Text as='span' textAlign='center' fontWeight='600' fontSize='1.1rem' color='#626262'>The industry of software engineering for the better</Text>
               </Presence>
             }</AnimatePresence>
             <AnimatePresence>{
@@ -249,7 +261,7 @@ export default function Index() {
               >
                 <Icon color='black' as={RiUserFollowLine} fontSize='2rem'/>
                 <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#411be7'>SATISFY</Text>
-                <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#000'>the real needs of their users</Text>
+                <Text as='span' textAlign='center' fontWeight='600' fontSize='1.1rem' color='#626262'>The real needs of their users</Text>
               </Presence>
             }</AnimatePresence>
             <AnimatePresence>{
@@ -262,7 +274,7 @@ export default function Index() {
               >
                 <Icon color='black' as={IoSpeedometerOutline} fontSize='2rem'/>
                 <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#45d940'>OPTIMIZE</Text>
-                <Text as='span' textAlign='center' fontWeight='700' fontSize='1.4rem' color='#000'>the performance of the development process</Text>
+                <Text as='span' textAlign='center' fontWeight='600' fontSize='1.1rem' color='#626262'>The performance of the development process</Text>
               </Presence>
             }</AnimatePresence>
           </Flex>
