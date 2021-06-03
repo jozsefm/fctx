@@ -32,6 +32,7 @@ const WaveContainer = styled.div`
     fill: #FFFFFF;
   }
 `
+
 const headerBackground = {
   background: 'linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 40%, rgba(51,51,51,1) 100%)'
 }
@@ -40,7 +41,7 @@ const defaultHeaderBackground = {
   background: 'black'
 }
 
-const mobileBackgroundHeight = ['360px', '280px']
+const mobileBackgroundHeight = ['400px', '350px']
 const backgroundHeights = ['0', '0', '425px'] // only the 3rd will have effect as the bg is not visible on mobile
 const marginTops = ['95px !important', '95px !important', '140px !important', '90.5px !important']
 

@@ -379,7 +379,7 @@ const Header = (props) => {
       borderBottom={!atTop ? '1px solid rgba(150,150,150,0.7)' : null}
       bg={null}
       backgroundColor={((atTop || showMenu) ? background : 'white') + ' !important'}
-      color={atTop || showMenu ? 'white' : 'black'}
+      color={(isMobile && showMenu) || (!isMobile && atTop) ? 'white' : 'black'}
       zIndex='4'
       pos='fixed'
       maxW='100vw'
@@ -392,7 +392,7 @@ const Header = (props) => {
         />
       </Flex>
  
-      <Box display={menuToggleDisplays} onClick={toggleMenu}>
+      <Box display={menuToggleDisplays} onClick={toggleMenu} color={atTop || showMenu ? 'white' : 'black'}>
         {showMenu ? <CloseIcon w={6} h={6} /> : <HamburgerIcon w={6} h={6} />}
       </Box>
  

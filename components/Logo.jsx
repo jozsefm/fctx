@@ -37,7 +37,7 @@ export default function Logo(props) {
         letterSpacing='-.015em'
         pos='relative'
         top='-3px'
-      >{isMobile ? 'FCD' : 'Full Context Development'}</Text>
+      >Full Context Development</Text>
     </Flex>
   )
 }
