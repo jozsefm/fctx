@@ -1,54 +1,47 @@
 import Head from '../components/Head'
 import { useContext, useEffect, useState } from 'react'
 import { UserContext } from 'contexts/UserProvider'
-import { Flex, Heading, Text } from '@chakra-ui/react'
+import { Flex, Heading, Text, useBreakpointValue } from '@chakra-ui/react'
 import styled from '@emotion/styled'
-import { motion, useViewportScroll, useTransform } from 'framer-motion'
+import { useViewportScroll, useTransform } from 'framer-motion'
 import { FaBalanceScale, FaMoneyBill, FaStreetView } from 'react-icons/fa'
-import { BsClockHistory } from 'react-icons/bs'
+import { BsClockHistory, BsGraphUp } from 'react-icons/bs'
 import { GiStack } from 'react-icons/gi'
 import { AiOutlineLaptop } from 'react-icons/ai'
 import { IoSpeedometerOutline } from 'react-icons/io5'
 import Image from 'next/image'
 import { ScrollIndicator } from 'components/ScrollIndicator'
 import { FeatureBox } from 'components/FeatureBox'
-import { HiOutlineDotsHorizontal } from 'react-icons/hi'
-
-const ImgWrapper = styled.div`
-  display: flex;
-  width: 280px;
-  height: 200px;
-`
 
 const AnimatedText = styled(Text)`
   @keyframes textChange {
     0%{
-      content: 'Freelancers';
+      content: 'Programmers';
     }
 
-    15%{
-      content: 'All Programmers';
-    }
-
-    30%{
+    25%{
       content: 'CTOs';
     }
 
-    45%{
+    40%{
       content: 'Software Architects';
     }
 
-    60%{
+    55%{
       content: 'Entrepreneurs';
     }
 
-    75%{
+    70%{
       content: 'IT Managers';
+    }
+
+    85%{
+      content: 'Freelancers';
     }
   }
 
   &:after {
-    content: 'Freelancers';
+    content: 'Programmers';
     display: block;
     text-align: center;
     font-weight: 700;
@@ -74,16 +67,21 @@ const spacerMts = ['0', '30px', '30px']
 const forThoseMt = ['40px', '30px', '50px']
 const forThoseMb = ['50px', '30px']
 const opacityRange: any = [0, 1]
-const yOpacityRange = [200, 0];
+const yOpacityRange = [200, 0]
+const featuresW = ['100%']
+const headerImgW = { base: 280, sm: 280 * 1.15, md: 280 * 1.25 }
+const headerImgH = { base: 200, sm: 200 * 1.15, md: 200 * 1.25 }
 
 export default function Index() {
-  const [ clientHeight, setClientHeight ] = useState(0)
+  const [ windowHeight, setWindowHeight ] = useState(0)
   const { user } = useContext(UserContext)
   const { scrollY } = useViewportScroll()
+  const w = useBreakpointValue(headerImgW)
+  const h = useBreakpointValue(headerImgH)
 
   useEffect(() => {
     const setValues = () => {
-      setClientHeight(document.documentElement.scrollHeight)
+      setWindowHeight(window.innerHeight)
     }
 
     setValues()
@@ -131,18 +129,18 @@ export default function Index() {
             Full Context Software Development
           </Heading>
           <Flex h={spacerHeights} mt={spacerMts} justify='center' align='center' zIndex='1'>
-            <ImgWrapper>
-              <Image priority src='/blogging.svg' width={280} height={200} alt='Image of software code displayed on a monitor'/>
-            </ImgWrapper>
+            <Flex w={w} h={h} >
+              <Image priority src='/blogging.svg' width={w || 1} height={h || 1} alt='Image of software code displayed on a monitor'/>
+            </Flex>
           </Flex>
 
           <AnimatedText textAlign='center' fontWeight='700' fontSize='1.5rem' color='#000' mt={forThoseMt}  lineHeight='2rem'>Is a new system for</AnimatedText>
           <Text textAlign='center' fontWeight='700' fontSize='1.5rem' color='#000' mb={forThoseMb} lineHeight='1.4rem'>who want to ...</Text>
           <ScrollIndicator style={{ opacity }}/>
 
-          <Flex direction='column' maxW='100vw' overflow='hidden' justify='center' align='center' m='10vh 0' p='75px 0' bg='#484848' transform='skewY(-11deg)'>
+          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' m='12vh 0 2vh 0' p='75px 0 55px 0' bg='#484848' transform='skewY(-11deg)'>
             <FeatureBox
-              clientHeight={clientHeight}
+              windowHeight={windowHeight}
               hc='#4ffbc2'
               heading='LEAD'
               hts='1px 1px 3px #000'
@@ -152,10 +150,11 @@ export default function Index() {
               ic='#fff'
               bg='#0d0d0d'
               bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
-              text='Successful development projects'                
+              text='Successful development projects'
+              maxW='375px'
             />
             <FeatureBox
-              clientHeight={clientHeight}
+              windowHeight={windowHeight}
               hc='#fb4fe0'
               heading='KNOW'
               hts='1px 1px 3px #df0606'
@@ -168,7 +167,7 @@ export default function Index() {
               text='How to make optimal tech decisions'                
             />
             <FeatureBox
-              clientHeight={clientHeight}
+              windowHeight={windowHeight}
               hc='#fbc04f'
               heading='UNDERSTAND'
               hts='1px 1px 3px #000'
@@ -178,10 +177,10 @@ export default function Index() {
               ic='#000'
               bg='white'
               bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
-              text='What the heck is business value and how to affect it as developers'                
+              text="What the heck is business value and how you create it"                
             />
-            <FeatureBox
-              clientHeight={clientHeight}
+            <FeatureBox 
+              windowHeight={windowHeight}
               hc='#e662f9'
               heading='EVALUATE'
               hts='1px 1px 3px #710082'
@@ -194,7 +193,7 @@ export default function Index() {
               text='The impact of a code change on the financial success of the product'                
             />
             <FeatureBox
-              clientHeight={clientHeight}
+              windowHeight={windowHeight}
               hc='#45d940'
               heading='OPTIMIZE'
               hts='1px 1px 3px #000'
@@ -207,7 +206,7 @@ export default function Index() {
               text='The performance of the development process'                
             />
             <FeatureBox
-              clientHeight={clientHeight}
+              windowHeight={windowHeight}
               hc='#ff6c00'
               heading='GAIN'
               hts='1px 1px 3px #000'
@@ -220,7 +219,20 @@ export default function Index() {
               text='Timeless and technology independent professional knowledge'                
             />
             <FeatureBox
-              clientHeight={clientHeight}
+              windowHeight={windowHeight}
+              hc='#411be7'
+              heading='LEVEL UP'
+              hts={null}
+              icon={BsGraphUp}
+              scrollY={scrollY}
+              tc='#000'
+              ic='#000'
+              bg='white'
+              bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
+              text='To the next stage of their IT career'               
+            />
+            <FeatureBox
+              windowHeight={windowHeight}
               hc='#40d9d9'
               heading='CHANGE'
               hts={null}
@@ -232,19 +244,30 @@ export default function Index() {
               bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
               text='The industry of software engineering for the better'                
             />
-            <FeatureBox
-              clientHeight={clientHeight}
-              hc='#411be7'
-              heading='AND MUCH MORE'
-              hts={null}
-              icon={HiOutlineDotsHorizontal}
-              scrollY={scrollY}
-              tc='#000'
-              ic='#000'
-              bg='white'
-              bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
-              text='To help You create amazing code'                
-            />
+            <Text
+              fontSize='2.25rem'
+              fontWeight='700'
+              fontFamily='Poppins,sans-serif'
+              color='#fff'
+              textShadow='2px 2px 4px black'
+              transform='skewY(11deg)'
+              mt='30px'
+            >It's here because
+            </Text>
+          </Flex>
+          <Flex direction='column' mb='150px'>
+            <Text
+              fontSize='1.175rem'
+              fontWeight='700'
+              fontFamily='Poppins,sans-serif'
+              color='black'
+              mt='55px'
+              p='0 35px'
+              textAlign='center'
+            >
+              There has been no system established to help in identifying the exact connections between business results and software technology properties
+              that drive them.
+            </Text>
           </Flex>
         </Flex>
       )}

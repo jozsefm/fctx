@@ -4,7 +4,7 @@ import { motion, useTransform } from 'framer-motion'
 import { forwardRef, Ref, useEffect, useMemo, useRef, useState } from 'react'
 
 const FilteringDiv = ({ transform, ...rest }) => <div {...rest} />
-const FilteringMotionDiv: any = forwardRef(({ bg, bs, ...rest }: any, ref) => <motion.div ref={ref} {...rest} />)
+const FilteringMotionDiv: any = forwardRef(({ bg, bs, maxW, ...rest }: any, ref) => <motion.div ref={ref} {...rest} />)
 
 const Transformer = styled(FilteringDiv)`
   transform: ${({ transform }: { transform: string }) => transform};
@@ -23,6 +23,7 @@ const BoxWrapper: any = styled(FilteringMotionDiv)`
   width: 90%;
   background-color: ${({ bg }: {bg: string}) => bg};
   box-shadow: ${({ bs }: {bs: string}) => bs};
+  max-width: ${({ maxW }: {maxW: string}) => maxW};
   margin: 18px 0;
   border-radius: 8px;
 `
@@ -44,7 +45,8 @@ export function FeatureBox({
   ic,
   transform = 'skewY(11deg)',
   scrollY,
-  clientHeight,
+  windowHeight,
+  maxW = '375px',
   bg = 'white',
   bs = '0 20px 25px -5px rgba(0,0,0,.12),0 10px 10px -5px rgba(0,0,0,.02)'
 }) {
@@ -52,8 +54,8 @@ export function FeatureBox({
   const [elementTop, setElementTop] = useState(0)
 
   const scrollRange = useMemo(() => {
-    return [0, elementTop - 600, elementTop - 600, elementTop - 375]
-  }, [elementTop, clientHeight])
+    return [0, elementTop - (windowHeight * 0.89), elementTop - (windowHeight * 0.89), elementTop  - (windowHeight * 0.5)]
+  }, [elementTop, windowHeight])
 
   const scale = useTransform(scrollY, scrollRange, scaleRange)
   const opacity = useTransform(scrollY, scrollRange, opacityRange)
@@ -83,6 +85,7 @@ export function FeatureBox({
         bs={bs}
         initial={boxInitial}
         style={{ scale, opacity }}
+        maxW={maxW}
       >
         <Icon color={ic} as={icon} fontSize='2rem'/>
         <Text textAlign='center' fontWeight='700' fontSize='2rem' color={hc} textShadow={hts}>{heading}</Text>
