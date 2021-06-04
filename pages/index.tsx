@@ -1,17 +1,18 @@
 import Head from '../components/Head'
-import { Ref, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { UserContext } from 'contexts/UserProvider'
-import { Flex, Heading, Text, Icon } from '@chakra-ui/react'
+import { Flex, Heading, Text } from '@chakra-ui/react'
 import styled from '@emotion/styled'
-import { motion, AnimatePresence, useViewportScroll, useTransform } from 'framer-motion'
+import { motion, useViewportScroll, useTransform } from 'framer-motion'
 import { FaBalanceScale, FaMoneyBill, FaStreetView } from 'react-icons/fa'
-import { BsClockHistory, BsGraphUp } from 'react-icons/bs'
+import { BsClockHistory } from 'react-icons/bs'
 import { GiStack } from 'react-icons/gi'
 import { AiOutlineLaptop } from 'react-icons/ai'
 import { IoSpeedometerOutline } from 'react-icons/io5'
-import { RiUserFollowLine } from 'react-icons/ri'
 import Image from 'next/image'
 import { ScrollIndicator } from 'components/ScrollIndicator'
+import { FeatureBox } from 'components/FeatureBox'
+import { HiOutlineDotsHorizontal } from 'react-icons/hi'
 
 const ImgWrapper = styled.div`
   display: flex;
@@ -22,11 +23,11 @@ const ImgWrapper = styled.div`
 const AnimatedText = styled(Text)`
   @keyframes textChange {
     0%{
-      content: 'All Programmers';
+      content: 'Freelancers';
     }
 
     15%{
-      content: 'Freelancers';
+      content: 'All Programmers';
     }
 
     30%{
@@ -34,7 +35,7 @@ const AnimatedText = styled(Text)`
     }
 
     45%{
-      content: 'System Architects';
+      content: 'Software Architects';
     }
 
     60%{
@@ -47,48 +48,17 @@ const AnimatedText = styled(Text)`
   }
 
   &:after {
-    content: 'All Programmers';
+    content: 'Freelancers';
     display: block;
     text-align: center;
     font-weight: 700;
-    font-size: 2rem;
+    font-size: 1.9rem;
     line-height: 3rem;
-    font-family: Courier New;
+    font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
     color: #4b90eacf;
     animation: textChange infinite 13s linear 2s;
   }
 `
-
-const Presence: any = styled(motion.div)`
-  display: flex;
-  flex-direction: column;
-  height: 200px;
-  justify-content: center;
-  align-items: center;
-  background-color: white;
-  padding: 10px;
-  width: 90%;
-  box-shadow: 0 20px 25px -5px rgba(0,0,0,.12),0 10px 10px -5px rgba(0,0,0,.02);
-  margin: 15px 0;
-  border-radius: 8px;
-  transform: skewY(11deg) !important;
-
-  &:first-of-type {
-    margin-top: 120px
-  }
-
-  &:last-of-type {
-    margin-bottom: 120px
-  }
-`
-
-const animationInitial = { x: -200, opacity: 0 }
-const animationAnimate = { x: 0, opacity: 1 }
-const animationExit = { x: 200, opacity: 0 }
-const animationTransition = {
-  x: { type: 'spring', stiffness: 300, damping: 30 },
-  opacity: { duration: 0.2 }
-}
 
 const fontSizes = ['3rem', '2.8rem', '65px', '80px']
 const headingTextStyles = {
@@ -107,8 +77,24 @@ const opacityRange: any = [0, 1]
 const yOpacityRange = [200, 0];
 
 export default function Index() {
+  const [ clientHeight, setClientHeight ] = useState(0)
   const { user } = useContext(UserContext)
-  const { scrollY } = useViewportScroll();
+  const { scrollY } = useViewportScroll()
+
+  useEffect(() => {
+    const setValues = () => {
+      setClientHeight(document.documentElement.scrollHeight)
+    }
+
+    setValues()
+    document.addEventListener('load', setValues)
+    window.addEventListener('resize', setValues)
+
+    return () => {
+      document.removeEventListener('load', setValues)
+      window.removeEventListener('resize', setValues)
+    }
+  }, [])
 
   const opacity = useTransform(
     scrollY,
@@ -154,129 +140,111 @@ export default function Index() {
           <Text textAlign='center' fontWeight='700' fontSize='1.5rem' color='#000' mb={forThoseMb} lineHeight='1.4rem'>who want to ...</Text>
           <ScrollIndicator style={{ opacity }}/>
 
-          <Flex direction='column' maxW='100vw' overflow='hidden' justify='center' align='center' mt='10vh' bg='#f7f5f594' transform='skewY(-11deg)'>
-            <AnimatePresence>{
-              <Presence
-                key='0'
-                initial={animationInitial}
-                animate={animationAnimate}
-                exit={animationExit}
-                transition={animationTransition}
-                bgc='#4d1bff'
-              >
-                <Icon color='black' as={FaStreetView} fontSize='2rem'/>
-                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#4ffbc2' textShadow='1px 1px 3px #000'>LEAD</Text>
-                <Text as='span' textAlign='center' fontWeight='600' fontSize='1.1rem' color='#626262'>Successful development projects</Text>
-              </Presence>
-            }</AnimatePresence>
-            <AnimatePresence>{
-              <Presence
-                key='1'
-                initial={animationInitial}
-                animate={animationAnimate}
-                exit={animationExit}
-                transition={animationTransition}
-                bgc='#2edfb6'
-              >
-                <Icon color='black' as={GiStack} fontSize='2rem'/>
-                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#fb4fe0' textShadow='1px 1px 3px #df0606'>KNOW</Text>
-                <Text as='span' textAlign='center' fontWeight='600' fontSize='1.1rem' color='#626262'>How to make optimal tech decisions</Text>
-              </Presence>
-            }</AnimatePresence>
-            <AnimatePresence>{
-              <Presence
-                key='2'
-                initial={animationInitial}
-                animate={animationAnimate}
-                exit={animationExit}
-                transition={animationTransition}
-                bgc='#64acff'
-              >
-                <Icon color='#000' as={FaMoneyBill} fontSize='2rem'/>
-                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#fbc04f' textShadow='1px 1px 3px #000'>UNDERSTAND</Text>
-                <Text as='span' textAlign='center' fontWeight='600' fontSize='1.1rem' color='#626262'>What the heck is business value and how to affect it</Text>
-              </Presence>
-            }</AnimatePresence>
-            <AnimatePresence>{
-              <Presence
-                key='3'
-                initial={animationInitial}
-                animate={animationAnimate}
-                exit={animationExit}
-                transition={animationTransition}
-                bgc='#000000ab'
-              >
-                <Icon color='#000' as={FaBalanceScale} fontSize='2rem'/>
-                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#e662f9' textShadow='1px 1px 3px #710082'>EVALUATE</Text>
-                <Text as='span' textAlign='center' fontWeight='600' fontSize='1.1rem' color='#626262'>The impact of a code change on the financial success of the product</Text>
-              </Presence>
-            }</AnimatePresence>
-            <AnimatePresence>{
-               <Presence
-                  key='4'
-                  initial={animationInitial}
-                  animate={animationAnimate}
-                  exit={animationExit}
-                  transition={animationTransition}
-                  bgc='#f2f2f2'
-                >
-                  <Icon color='black' as={BsGraphUp} fontSize='2rem'/>
-                  <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#ff6c00' textShadow='1px 1px 3px #000'>INCREASE</Text>
-                  <Text as='span' textAlign='center' fontWeight='600' fontSize='1.1rem' color='#626262'>Their delivery performance</Text>
-                </Presence>
-              }</AnimatePresence>
-            <AnimatePresence>{
-              <Presence
-                key='5'
-                initial={animationInitial}
-                animate={animationAnimate}
-                exit={animationExit}
-                transition={animationTransition}
-              >
-                <Icon color='black' as={BsClockHistory} fontSize='2rem'/>
-                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#8d40d9' textShadow='1px 1px 3px #000'>GAIN</Text>
-                <Text as='span' textAlign='center' fontWeight='600' fontSize='1.1rem' color='#626262'>Timeless and technology independent professional knowledge</Text>
-              </Presence>
-            }</AnimatePresence>
-            <AnimatePresence>{
-              <Presence
-                key='6'
-                initial={animationInitial}
-                animate={animationAnimate}
-                exit={animationExit}
-                transition={animationTransition}
-              >
-                <Icon color='black' as={AiOutlineLaptop} fontSize='2rem'/>
-                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#40d9d9'>CHANGE</Text>
-                <Text as='span' textAlign='center' fontWeight='600' fontSize='1.1rem' color='#626262'>The industry of software engineering for the better</Text>
-              </Presence>
-            }</AnimatePresence>
-            <AnimatePresence>{
-              <Presence
-                key='7'
-                initial={animationInitial}
-                animate={animationAnimate}
-                exit={animationExit}
-                transition={animationTransition}
-              >
-                <Icon color='black' as={RiUserFollowLine} fontSize='2rem'/>
-                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#411be7'>SATISFY</Text>
-                <Text as='span' textAlign='center' fontWeight='600' fontSize='1.1rem' color='#626262'>The real needs of their users</Text>
-              </Presence>
-            }</AnimatePresence>
-            <AnimatePresence>{
-              <Presence
-                key='8'
-                initial={animationInitial}
-                animate={animationAnimate}
-                exit={animationExit}
-                transition={animationTransition}
-              >
-                <Icon color='black' as={IoSpeedometerOutline} fontSize='2rem'/>
-                <Text textAlign='center' fontWeight='700' fontSize='2rem' color='#45d940'>OPTIMIZE</Text>
-                <Text as='span' textAlign='center' fontWeight='600' fontSize='1.1rem' color='#626262'>The performance of the development process</Text>
-              </Presence>
-            }</AnimatePresence>
+          <Flex direction='column' maxW='100vw' overflow='hidden' justify='center' align='center' m='10vh 0' p='75px 0' bg='#484848' transform='skewY(-11deg)'>
+            <FeatureBox
+              clientHeight={clientHeight}
+              hc='#4ffbc2'
+              heading='LEAD'
+              hts='1px 1px 3px #000'
+              icon={FaStreetView}
+              scrollY={scrollY}
+              tc='#fff'
+              ic='#fff'
+              bg='#0d0d0d'
+              bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
+              text='Successful development projects'                
+            />
+            <FeatureBox
+              clientHeight={clientHeight}
+              hc='#fb4fe0'
+              heading='KNOW'
+              hts='1px 1px 3px #df0606'
+              icon={GiStack}
+              scrollY={scrollY}
+              tc='#fff'
+              ic='#fff'
+              bg='#0d0d0d'
+              bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
+              text='How to make optimal tech decisions'                
+            />
+            <FeatureBox
+              clientHeight={clientHeight}
+              hc='#fbc04f'
+              heading='UNDERSTAND'
+              hts='1px 1px 3px #000'
+              icon={FaMoneyBill}
+              scrollY={scrollY}
+              tc='#000'
+              ic='#000'
+              bg='white'
+              bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
+              text='What the heck is business value and how to affect it as developers'                
+            />
+            <FeatureBox
+              clientHeight={clientHeight}
+              hc='#e662f9'
+              heading='EVALUATE'
+              hts='1px 1px 3px #710082'
+              icon={FaBalanceScale}
+              scrollY={scrollY}
+              tc='#000'
+              ic='#000'
+              bg='white'
+              bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
+              text='The impact of a code change on the financial success of the product'                
+            />
+            <FeatureBox
+              clientHeight={clientHeight}
+              hc='#45d940'
+              heading='OPTIMIZE'
+              hts='1px 1px 3px #000'
+              icon={IoSpeedometerOutline}
+              scrollY={scrollY}
+              tc='#fff'
+              ic='#fff'
+              bg='#0d0d0d'
+              bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
+              text='The performance of the development process'                
+            />
+            <FeatureBox
+              clientHeight={clientHeight}
+              hc='#ff6c00'
+              heading='GAIN'
+              hts='1px 1px 3px #000'
+              icon={BsClockHistory}
+              scrollY={scrollY}
+              tc='#fff'
+              ic='#fff'
+              bg='#0d0d0d'
+              bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
+              text='Timeless and technology independent professional knowledge'                
+            />
+            <FeatureBox
+              clientHeight={clientHeight}
+              hc='#40d9d9'
+              heading='CHANGE'
+              hts={null}
+              icon={AiOutlineLaptop}
+              scrollY={scrollY}
+              tc='#000'
+              ic='#000'
+              bg='white'
+              bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
+              text='The industry of software engineering for the better'                
+            />
+            <FeatureBox
+              clientHeight={clientHeight}
+              hc='#411be7'
+              heading='AND MUCH MORE'
+              hts={null}
+              icon={HiOutlineDotsHorizontal}
+              scrollY={scrollY}
+              tc='#000'
+              ic='#000'
+              bg='white'
+              bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
+              text='To help You create amazing code'                
+            />
           </Flex>
         </Flex>
       )}
