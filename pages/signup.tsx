@@ -290,7 +290,7 @@ export default function Signup() {
   }, [])
   
   return (
-    <Box w='100%' marginBottom='80px'>
+    <Box w='100%' marginBottom='80px' pointerEvents='auto'>
       <Head title='Signup • Full Context Development' />
       <Flex direction={flexDirections}>
         {isMobile && showDescription ? null : <Flex flexDir='column' alignItems='center' w={firstColWidths} pl={firstColPaddingLs}>
@@ -570,16 +570,16 @@ export default function Signup() {
                       />{isMobile? 'Personal account' : 'To a personal account'}
                     </Heading>
                     <br />
+                    <Text fontSize='1rem' fontWeight='bold'>DESCRIPTION</Text>
+                    <Text fontSize='1.1rem'>
+                      The personal account type is suitable for individuals who want to access the training and/or track the context of
+                      their own solo projects.
+                    </Text>
+                    <br />
                     <Text fontSize='1rem' fontWeight='bold'>GENERAL</Text>
                     <Text fontSize='1.1rem'>
                       Registration is a 2 step process on our site. The first step is to create a user account here.
                       Once confirmed you will be able to log in and complete the payment step to gain full access to the products.
-                    </Text>
-                    <br />
-                    <Text fontSize='1rem' fontWeight='bold'>PERSONAL ACCOUNT TYPE</Text>
-                    <Text fontSize='1.1rem'>
-                      The personal account type is suitable for individuals who want to access the training and/or track the context of
-                      their own solo projects.
                     </Text>
                     <br />
                     <Text fontSize='1rem' fontWeight='bold'>PRICING</Text>
@@ -602,16 +602,22 @@ export default function Signup() {
                       />{isMobile? 'Team account' : 'To a team account'}
                     </Heading>
                     <br />
+                    <Text fontSize='1rem' fontWeight='bold'>DESCRIPTION</Text>
+                    <Text fontSize='1.1rem'>
+                      The team accunt type is suitable for groups of 3 or more to get access to the training and/or context map for a discounted price
+                      and share their project data with the team.
+                    </Text>
+                    <br />
+                    <Text fontSize='1rem' fontWeight='bold'>HOW IT WORKS</Text>
+                    <Text fontSize='1.1rem'>
+                      By registering you will create an organization that can actually host many teams and the first team inside it.
+                      You will be able to invite people to your team via email up to the member limit.
+                    </Text>
+                    <br />
                     <Text fontSize='1rem' fontWeight='bold'>GENERAL</Text>
                     <Text fontSize='1.1rem'>
                       Registration is a 2 step process on our site. The first step is to create a user account here.
                       Once confirmed you will be able to log in and complete the payment step to gain full access to the products.
-                    </Text>
-                    <br />
-                    <Text fontSize='1rem' fontWeight='bold'>TEAM ACCOUNT TYPE</Text>
-                    <Text fontSize='1.1rem'>
-                      The team accunt type is suitable for groups of 3 or more to get access to the training and/or context map for a discounted price
-                      and share their data inside the team.
                     </Text>
                     <br />
                     <Text fontSize='1rem' fontWeight='bold'>PRICING</Text>

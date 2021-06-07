@@ -222,7 +222,7 @@ export default function Signup() {
               </Text>
             </>
       ) : null}
-      <Stack margin={passwordMargin} direction='column' spacing='24px' align='center' backgroundColor='#5635ca' p='20px' borderRadius='10px' zIndex={1} boxShadow={['0 0 4px black', '5px 5px 30px black']}>
+      <Stack pointerEvents='auto' margin={passwordMargin} direction='column' spacing='24px' align='center' backgroundColor='#5635ca' p='20px' borderRadius='10px' zIndex={1} boxShadow={['0 0 4px black', '5px 5px 30px black']}>
         <FormControl id="password" isRequired isInvalid={!isPasswordValid}>
           <FormLabel color='white'>Password</FormLabel>
           <InputGroup>

@@ -235,6 +235,7 @@ const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, isNavigatin
   </>
 )
 
+const alignHeaders = ['flex-start', 'flex-start', 'center' ]
 const justifyHeaders = ['space-between', 'space-between', 'center', 'space-between']
 const menuToggleDisplays = { base: 'block', md: 'none' }
 const menuContainerFlexBasis = { base: '100%', md: 'auto' }
@@ -371,10 +372,11 @@ const Header = (props) => {
   return (
     <FilteringFlex
       as='nav'
-      align='center'
+      align={alignHeaders}
       justify={justifyHeaders}
       wrap='wrap'
       w='100%'
+      h={isMobile && showMenu ? '100%' : null}
       p={padding || (atTop || showMenu ? 8 : isMedium ? 1 : 4)}
       borderBottom={!atTop ? '1px solid rgba(150,150,150,0.7)' : null}
       bg={null}
@@ -386,15 +388,16 @@ const Header = (props) => {
       transition={getTransition(isNavigating, isScrolling, isMobile)}
       {...props}
     >
-      <Flex align='center'>
+      <Flex align='center' justify='space-between' w={isMobile ? '100%' : null}>
         <Logo
           fontSize={isMobile ? '1.1rem' : null}
         />
+        <Box display={menuToggleDisplays} onClick={toggleMenu} color={atTop || showMenu ? 'white' : 'black'}>
+          {showMenu ? <CloseIcon w={6} h={6} /> : <HamburgerIcon w={6} h={6} />}
+        </Box>
       </Flex>
  
-      <Box display={menuToggleDisplays} onClick={toggleMenu} color={atTop || showMenu ? 'white' : 'black'}>
-        {showMenu ? <CloseIcon w={6} h={6} /> : <HamburgerIcon w={6} h={6} />}
-      </Box>
+      
  
       <Box
         display={menuContainerDispalys}

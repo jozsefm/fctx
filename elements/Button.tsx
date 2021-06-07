@@ -24,6 +24,11 @@ export const TextButtonsActiveStyles = {
   bottom: '-1px'
 }
 
+export const carouselControlHoverStyles = {
+  backgroundColor: 'var(--chakra-colors-blackAlpha-500)',
+  color: '#000000'
+}
+
 export const closeExplanationHoverStyles = {
   backgroundColor: 'var(--chakra-colors-blackAlpha-300)',
   color: '#727272'

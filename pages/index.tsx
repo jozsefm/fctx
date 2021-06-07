@@ -1,7 +1,7 @@
 import Head from '../components/Head'
 import { useContext, useEffect, useState } from 'react'
 import { UserContext } from 'contexts/UserProvider'
-import { Flex, Heading, Text, useBreakpointValue } from '@chakra-ui/react'
+import { Box, Flex, Heading, List, ListItem, Text, UnorderedList, useBreakpointValue } from '@chakra-ui/react'
 import styled from '@emotion/styled'
 import { useViewportScroll, useTransform } from 'framer-motion'
 import { FaBalanceScale, FaMoneyBill, FaStreetView } from 'react-icons/fa'
@@ -12,6 +12,8 @@ import { IoSpeedometerOutline } from 'react-icons/io5'
 import Image from 'next/image'
 import { ScrollIndicator } from 'components/ScrollIndicator'
 import { FeatureBox } from 'components/FeatureBox'
+import { closeExplanationActiveStyles, carouselControlHoverStyles } from 'elements/Button'
+import { IoMdArrowDropleft, IoMdArrowDropright } from 'react-icons/io'
 
 const AnimatedText = styled(Text)`
   @keyframes textChange {
@@ -50,6 +52,29 @@ const AnimatedText = styled(Text)`
     font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
     color: #4b90eacf;
     animation: textChange infinite 13s linear 2s;
+  }
+`
+
+const CarouselSection = styled(Flex)`
+  &:after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #00000008;
+    clip-path: polygon(106% 0%, 0% 100%, 100% 100%);
+    top: 0px;
+    z-index: -1;
+  }
+  &:before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #42424208;
+    clip-path: polygon(102% 0%, 0% 200%, 100% 100%);
+    top: 0px;
+    z-index: -1;
   }
 `
 
@@ -177,7 +202,7 @@ export default function Index() {
               ic='#000'
               bg='white'
               bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
-              text="What the heck is business value and how you create it"                
+              text="What the heck is business value and how to deliver it"                
             />
             <FeatureBox 
               windowHeight={windowHeight}
@@ -190,7 +215,7 @@ export default function Index() {
               ic='#000'
               bg='white'
               bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
-              text='The impact of a code change on the financial success of the product'                
+              text='The impact of a code change on the financial results of the product'                
             />
             <FeatureBox
               windowHeight={windowHeight}
@@ -252,23 +277,104 @@ export default function Index() {
               textShadow='2px 2px 4px black'
               transform='skewY(11deg)'
               mt='30px'
-            >It's here because
+            >It helps you to
             </Text>
           </Flex>
-          <Flex direction='column' mb='150px'>
-            <Text
-              fontSize='1.175rem'
-              fontWeight='700'
-              fontFamily='Poppins,sans-serif'
-              color='black'
-              mt='55px'
-              p='0 35px'
-              textAlign='center'
+          <CarouselSection
+            direction='column'
+            mb='150px'
+            backgroundColor='#2cbaff'
+            paddingTop='100px'
+            position='relative'
+            top='-100px'
+            zIndex='-1'
+            minH='90vh'
+            w='100%'
+            pointerEvents='auto'
+          >
+            <Flex
+              as='button'
+              onClick={null}
+              backgroundColor='var(--chakra-colors-blackAlpha-300)'
+              h='40px'
+              w='40px'
+              borderRadius='50%'
+              justifyContent='center'
+              alignItems='center'
+              color='rgb(234, 234, 234)'
+              _hover={carouselControlHoverStyles}
+              _active={closeExplanationActiveStyles}
+              _focus={closeExplanationActiveStyles}
+              pos='absolute'
+              right='10px'
+              top='calc(50% + 50px)'
             >
-              There has been no system established to help in identifying the exact connections between business results and software technology properties
-              that drive them.
-            </Text>
-          </Flex>
+              <IoMdArrowDropright fontSize='1.2em'/>
+            </Flex>
+            <Flex
+              as='button'
+              onClick={null}
+              backgroundColor='var(--chakra-colors-blackAlpha-300)'
+              h='40px'
+              w='40px'
+              borderRadius='50%'
+              justifyContent='center'
+              alignItems='center'
+              color='rgb(234, 234, 234)'
+              _hover={carouselControlHoverStyles}
+              _active={closeExplanationActiveStyles}
+              _focus={closeExplanationActiveStyles}
+              pos='absolute'
+              left='10px'
+              top='calc(50% + 50px)'
+            >
+              <IoMdArrowDropleft fontSize='1.2em'/>
+            </Flex>
+            <CarouselItem>
+              <Text
+                fontSize='1.85rem'
+                fontWeight='700'
+                fontFamily='Poppins,sans-serif'
+                color='white'
+                mt='55px'
+                p='0 15px'
+                textAlign='center'
+                textShadow='2px 2px 4px #8a8a8a'
+              >
+                Fully understand how developer decisions affect
+              </Text>
+              <UnorderedList
+                fontSize='1.4rem'
+                fontWeight='600'
+                fontFamily='Poppins,sans-serif'
+                color='white'
+                mt='60px'
+                p='0 35px'
+                spacing={2.5}
+                textShadow='1px 1px 1px #8a8a8a'
+                textAlign='left'
+                maxW='270px'
+              >
+                <ListItem>User satisfaction</ListItem>
+                <ListItem>Organizational performance</ListItem>
+                <ListItem>Financial success</ListItem>
+              </UnorderedList>
+              <Text
+                fontSize='1.5rem'
+                fontWeight='700'
+                fontFamily='Poppins,sans-serif'
+                color='white'
+                mt='60px'
+                mb='60px'
+                p='0 15px'
+                textAlign='center'
+                textShadow='2px 2px 4px #8a8a8a'
+              >
+                So you can make <br />
+                rock solid technical choices
+              </Text>
+            </CarouselItem>
+          </CarouselSection>
         </Flex>
       )}
       {user.loggedIn && (
@@ -281,7 +387,7 @@ export default function Index() {
           <Heading
             as='h1'
             color='transparent'
-           textAlign='center'
+            textAlign='center'
             letterSpacing='1px'
             fontFamily='Poppins, sans-serif'
             fontSize={fontSizes}
@@ -295,4 +401,10 @@ export default function Index() {
       )}
     </>
   )
+}
+
+function CarouselItem({ children }) {
+  return <Flex direction='column' align='center'>
+    {children}
+  </Flex>
 }

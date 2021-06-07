@@ -18,8 +18,9 @@ export default function Logo(props) {
     <Flex
       direction='row'
       align='center'
+      justify='flext-start'
       maxW={logoWidths}
-      m='0 auto'
+      m={!isMobile ? '0 auto' : null}
       mt={logoMarginT}
       pos='relative'
       {...props}

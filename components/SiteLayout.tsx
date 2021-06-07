@@ -97,6 +97,7 @@ export default function SiteLayout(props) {
         m='0 auto'
         mt={marginTops}
         h='100%'
+        pointerEvents='none'
         {...props}
       >
         {props.children}
