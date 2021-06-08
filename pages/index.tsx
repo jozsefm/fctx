@@ -1,9 +1,9 @@
 import Head from '../components/Head'
-import { useContext, useEffect, useState } from 'react'
+import { useCallback, useContext, useEffect, useState } from 'react'
 import { UserContext } from 'contexts/UserProvider'
-import { Flex, Heading, List, ListIcon, ListItem, Text, UnorderedList, useBreakpointValue } from '@chakra-ui/react'
+import { Flex, Heading, List, ListIcon, ListItem, Text, useBreakpointValue } from '@chakra-ui/react'
 import styled from '@emotion/styled'
-import { useViewportScroll, useTransform, AnimatePresence } from 'framer-motion'
+import { motion, useViewportScroll, useTransform, AnimatePresence } from 'framer-motion'
 import { FaBalanceScale, FaMoneyBill, FaStreetView } from 'react-icons/fa'
 import { BsClockHistory, BsGraphUp } from 'react-icons/bs'
 import { GiStack } from 'react-icons/gi'
@@ -57,7 +57,12 @@ const AnimatedText = styled(Text)`
 `
 
 const CarouselSection = styled(Flex)`
-  
+  overflow: hidden;
+`
+
+const MotionDiv = styled(motion.div)`
+  min-width: 100%;
+  min-height: 90vh;
 `
 
 const fontSizes = ['2.85rem', '2.8rem', '65px', '80px']
@@ -78,6 +83,46 @@ const yOpacityRange = [200, 0]
 const featuresW = ['100%']
 const headerImgW = { base: 280, sm: 280 * 1.15, md: 280 * 1.25 }
 const headerImgH = { base: 200, sm: 200 * 1.15, md: 200 * 1.25 }
+const carouselSecondaryW = ['280px']
+
+const carouselVariants = {
+  visible: {
+    x: 0,
+    opacity: 1,
+    transition: {
+      x: {
+        type: 'tween',
+        ease: 'easeIn',
+        duration: 0.3,
+        delay: 0.5,
+      },
+      default: {
+        duration: 0.3,
+        delay: 0.5,
+      },
+    }
+  },
+  hidden: {
+    x: 400,
+    opacity: 0,
+    
+  },
+  leave: {
+    x: -400,
+    opacity: 0,
+    transition: {
+      x: {
+        type: 'tween',
+        ease: 'easeOut',
+        duration: 0.2
+      },
+      default: {
+        duration: 0.2
+      },
+    }
+  }
+}
+const maxCarousel = 1
 
 export default function Index() {
   const [windowHeight, setWindowHeight] = useState(0)
@@ -106,7 +151,15 @@ export default function Index() {
     scrollY,
     yOpacityRange,
     opacityRange
-  ) 
+  )
+  
+  const nextCarousel = useCallback(() => {
+    setActiveCarousel(activeCarousel === maxCarousel ? 0 : activeCarousel + 1 )
+  }, [activeCarousel])
+  
+  const prevCarousel = useCallback(() => {
+    setActiveCarousel(activeCarousel === 0 ? maxCarousel : activeCarousel - 1 )
+  }, [activeCarousel])
 
   return (
     <>
@@ -128,7 +181,7 @@ export default function Index() {
             letterSpacing='1px'
             fontFamily='Inter, sans-serif'
             fontSize={fontSizes}
-            fontWeight='500'
+            fontWeight='700'
             textDecoration='none'
             bg='linear-gradient(-70deg,#a2facf,#64acff)'
             bgClip='text'
@@ -255,7 +308,7 @@ export default function Index() {
             <Text
               fontSize='2.25rem'
               fontWeight='700'
-              fontFamily='Poppins,sans-serif'
+              fontFamily='Inter,sans-serif'
               color='#fff'
               textShadow='2px 2px 4px black'
               transform='skewY(11deg)'
@@ -267,9 +320,9 @@ export default function Index() {
             direction='column'
             mb='150px'
             backgroundColor='#353535'
-            paddingTop='100px'
+            paddingTop='20vh'
             position='relative'
-            top='-100px'
+            top='-20vh'
             zIndex='-1'
             minH='90vh'
             w='100%'
@@ -277,7 +330,7 @@ export default function Index() {
           >
             <Flex
               as='button'
-              onClick={null}
+              onClick={nextCarousel}
               backgroundColor='#FFFFFF24'
               h='40px'
               w='40px'
@@ -296,7 +349,7 @@ export default function Index() {
             </Flex>
             <Flex
               as='button'
-              onClick={null}
+              onClick={prevCarousel}
               backgroundColor='#FFFFFF24'
               h='40px'
               w='40px'
@@ -313,50 +366,133 @@ export default function Index() {
             >
               <IoMdArrowDropleft fontSize='1.2em'/>
             </Flex>
-            <CarouselItem>
-              <Text
-                fontSize='1.85rem'
-                fontWeight='200'
-                fontFamily='Inter,sans-serif'
-                color='white'
-                mt='55px'
-                p='0 15px'
-                textAlign='center'
-              >
-                Fully understand how developer decisions affect
-              </Text>
-              <List
-                fontSize='1.15rem'
-                fontWeight='400'
-                fontFamily='Inter,sans-serif'
-                color='white'
-                mt='60px'
-                p='0 35px'
-                spacing={2.5}
-                textAlign='left'
-                maxW='360px'
-              >
-                <ListItem><ListIcon as={MdCheckCircle} color="#64acff" />User satisfaction</ListItem>
-                <ListItem><ListIcon as={MdCheckCircle} color="#64acff" />Delivery performance</ListItem>
-                <ListItem><ListIcon as={MdCheckCircle} color="#64acff" />Financial success</ListItem>
-              </List>
-              <Text
-                fontSize='1.5rem'
-                fontWeight='200'
-                fontFamily='Inter,sans-serif'
-                color='white'
-                mt='60px'
-                mb='60px'
-                p='0 15px'
-                textAlign='center'
-              >
-                So you can make <br />
-                rock solid technical choices big and small
-              </Text>
-            </CarouselItem>
-            <Flex w='100%' h='20px' align='center' justify='center' mb='15px'>
-              <Flex as='button' w='25px' h='10px' borderRadius='5px' bg={activeCarousel === 0 ? '#000000a8' : '#FFFFFF24'} mr='10px'/>
-              <Flex as='button' w='25px' h='10px' borderRadius='5px' bg={activeCarousel === 1 ? '#000000a8' : '#FFFFFF24'}/>
+            <Flex w='100%' h='100%'>
+              <AnimatePresence exitBeforeEnter>
+                {activeCarousel === 0 ? <CarouselItem animKey='0'>
+                  <Flex w='auto' m='0 auto' direction='column' align='flex-start'>
+                    <Text
+                      fontSize='2.2rem'
+                      fontWeight='700'
+                      fontFamily='Inter,sans-serif'
+                      letterSpacing='0.02rem'
+                      mt='55px'
+                      p='0 15px'
+                      textAlign='start'
+                      color='#64acff'
+                    >
+                      Fully understand
+                    </Text>
+                    <Text
+                      fontSize='1.85rem'
+                      fontWeight='700'
+                      fontFamily='Inter,sans-serif'
+                      letterSpacing='0.02rem'
+                      color='white'
+                      p='0 15px'
+                      textAlign='start'
+                      w={carouselSecondaryW}
+                    >
+                      how developer decisions affect
+                    </Text>
+                  </Flex>
+                  <List
+                    fontSize='1.2rem'
+                    fontWeight='400'
+                    fontFamily='Inter,sans-serif'
+                    color='white'
+                    mt='60px'
+                    w={carouselSecondaryW}
+                    spacing={2.5}
+                    textAlign='start'
+                    pl='20px'
+                  >
+                    <ListItem><ListIcon as={MdCheckCircle} color="#64acff" />User satisfaction</ListItem>
+                    <ListItem><ListIcon as={MdCheckCircle} color="#64acff" />Delivery performance</ListItem>
+                    <ListItem><ListIcon as={MdCheckCircle} color="#64acff" />Financial success</ListItem>
+                  </List>
+                  <Text
+                    fontSize='1.5rem'
+                    fontWeight='200'
+                    fontFamily='Inter,sans-serif'
+                    color='white'
+                    mt='60px'
+                    mb='60px'
+                    w={carouselSecondaryW}
+                    textAlign='start'
+                  >
+                    So you can make <Text
+                      as='span'
+                      color='white'
+                      textDecoration='underline'
+                    >rock solid</Text> technical choices big and small
+                  </Text>
+                </CarouselItem> : null}
+              </AnimatePresence>
+              <AnimatePresence exitBeforeEnter>
+                {activeCarousel === 1 ? <CarouselItem animKey='1'>
+                  <Flex w='auto' m='0 auto' direction='column' align='flex-start'>
+                    <Text
+                      fontSize='2.2rem'
+                      fontWeight='700'
+                      fontFamily='Inter,sans-serif'
+                      letterSpacing='0.02rem'
+                      mt='55px'
+                      p='0 15px'
+                      textAlign='start'
+                      color='#64acff'
+                    >
+                      Develop a unique mentality
+                    </Text>
+                    <Text
+                      fontSize='1.85rem'
+                      fontWeight='700'
+                      fontFamily='Inter,sans-serif'
+                      letterSpacing='0.02rem'
+                      color='white'
+                      p='0 15px'
+                      textAlign='start'
+                      w={carouselSecondaryW}
+                    >
+                      about software development
+                    </Text>
+                  </Flex>
+                  <List
+                    fontSize='1.2rem'
+                    fontWeight='400'
+                    fontFamily='Inter,sans-serif'
+                    color='white'
+                    mt='60px'
+                    w={carouselSecondaryW}
+                    spacing={2.5}
+                    textAlign='start'
+                    pl='20px'
+                  >
+                    <ListItem><ListIcon as={MdCheckCircle} color="#64acff" />Senior 100X developers</ListItem>
+                    <ListItem><ListIcon as={MdCheckCircle} color="#64acff" />Unformulated yet known</ListItem>
+                    <ListItem><ListIcon as={MdCheckCircle} color="#64acff" />Leads to optimal results</ListItem>
+                  </List>
+                  <Text
+                    fontSize='1.5rem'
+                    fontWeight='200'
+                    fontFamily='Inter,sans-serif'
+                    color='white'
+                    mt='60px'
+                    mb='60px'
+                    w={carouselSecondaryW}
+                    textAlign='start'
+                  >
+                    So you can make <Text
+                      as='span'
+                      color='white'
+                      textDecoration='underline'
+                    >rock solid</Text> technical choices big and small
+                  </Text>
+                </CarouselItem> : null}
+              </AnimatePresence>
+            </Flex>
+            <Flex w='100%' h='20px' align='center' justify='center' mb='40px'>
+              <Flex as='button' w='25px' h='10px' borderRadius='5px' bg={activeCarousel === 0 ? '#000' : '#FFFFFF24'} mr='10px'/>
+              <Flex as='button' w='25px' h='10px' borderRadius='5px' bg={activeCarousel === 1 ? '#000' : '#FFFFFF24'}/>
             </Flex>
           </CarouselSection>
         </Flex>
@@ -373,7 +509,7 @@ export default function Index() {
             color='transparent'
             textAlign='center'
             letterSpacing='1px'
-            fontFamily='Poppins, sans-serif'
+            fontFamily='Inter,sans-serif'
             fontSize={fontSizes}
             fontWeight='bold'
             textDecoration='none'
@@ -387,10 +523,16 @@ export default function Index() {
   )
 }
 
-function CarouselItem({ children }) {
-  return <AnimatePresence>
-    <Flex direction='column' align='center'>
+function CarouselItem({ children, animKey }) {
+  return <MotionDiv
+    key={animKey}
+    variants={{...carouselVariants}}
+    initial='hidden'           
+    animate='visible'
+    exit='leave'
+  >
+    <Flex direction='column' align='center' w='100%' h='100%'>
       {children}
     </Flex>
-  </AnimatePresence>
+  </MotionDiv>
 }

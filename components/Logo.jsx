@@ -34,7 +34,7 @@ export default function Logo(props) {
         ml='50px'
         fontSize={textFontSize}
         fontWeight='500'
-        fontFamily='Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif'
+        fontFamily='Rubik, Helvetica Neue, Helvetica, Arial, sans-serif;'
         letterSpacing='-.015em'
         pos='relative'
         top='-3px'

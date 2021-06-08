@@ -9,7 +9,8 @@ export default function SiteHead({title = 'Full Context Development'}) {
       <link rel="shortcut icon" type="image/png" href="/favicon-small3.png" />
       <link rel="preload" href="inter.ttf" as="font" type="font/ttf" />
       <link rel="preconnect" href="https://fonts.gstatic.com" />
-      <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500&display=swap" rel="stylesheet" /> 
+      <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&display=swap" rel="stylesheet" />
+      <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet" /> 
     </Head>
   )
 }

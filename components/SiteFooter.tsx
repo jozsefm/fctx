@@ -10,8 +10,9 @@ const footerSectionWidth1 = ['100%', '100%', '25%', '30%']
 const footerSectionWidth2 = ['100%', '100%', '50%', '40%']
 const footerSectionWidth3 = ['100%', '100%', '25%', '30%']
 const midTopMarginTs = ['15px', '15px', '30px']
-const midMarginTs = [null, null, '25px']
-const midMarginBs = ['8px', '8px', null]
+const midMarginTs = ['20px', '20px', '25px']
+const midMarginBs = ['15px', '15px', null]
+const linksP = ['0 20px', null]
 
 export const SiteFooter = () => {
   return <Flex
@@ -41,7 +42,7 @@ export const SiteFooter = () => {
             <Icon as={FaReddit} color='#FF4500' fontSize='1.75rem' ml='5px' pos='relative' top='3px' filter='saturate(70%)'/>
           </Flex>
         </Flex>
-        <Flex w='100%' flexDir='row' justifyContent='center' mb='12px' fontSize='0.8rem' p={['0 20px', null]}>
+        <Flex w='100%' flexDir='row' justifyContent='center' mb='12px' fontSize='0.8rem' p={linksP} textAlign='center'>
           <Text>Terms of Use</Text>
           <Text p='0 10px'>|</Text>
           <Text>Privacy Policy</Text>

@@ -164,6 +164,7 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, isNavigating}) =
         size={isMobile ? 'md' : 'sm'}
         variant='outline'
         rounded='md'
+        fontWeight='500'
         color={(isMobile && showMenu) ? 'white' : !atTop ? 'black' : 'white'}
         borderColor={(isMobile && showMenu) ? 'white' : !atTop ? 'black' : 'white'}
         onClick={onOpen}
@@ -179,6 +180,7 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, isNavigating}) =
         fontSize={menuTextFontSizes}
         size={isMobile ? 'md' : 'sm'}
         rounded='md'
+        fontWeight='500'
         color='white'
         bg='#64acff'
         _hover={CreateAccountButtonHoverStyles}
@@ -396,13 +398,7 @@ const Header = (props) => {
           {showMenu ? <CloseIcon w={6} h={6} /> : <HamburgerIcon w={6} h={6} />}
         </Box>
       </Flex>
- 
-      
- 
-      <Box
-        display={menuContainerDispalys}
-        flexBasis={menuContainerFlexBasis}
-      >
+      <Box display={menuContainerDispalys} flexBasis={menuContainerFlexBasis}>
         <MenuFlexContainer
           align='center'
           justify={menuFlexContainerJustifys}
@@ -410,6 +406,8 @@ const Header = (props) => {
           pt={menuFlexContainerPaddingTs}
           mt={isMobile ? '10px' : null}
           fontStyles={fontStyles} //custom stuff used in the styled component
+          fontFamily='Rubik, Helvetica Neue, Helvetica, Arial, sans-serif;'
+          fontWeight='500'
         >
           {!user.loggedIn
             ? <MenuWithoutSession onOpen={onOpen} isMobile={isMobile} atTop={atTop} showMenu={showMenu} isNavigating={isNavigating}/>
