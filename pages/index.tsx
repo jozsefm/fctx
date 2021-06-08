@@ -1,9 +1,9 @@
 import Head from '../components/Head'
 import { useContext, useEffect, useState } from 'react'
 import { UserContext } from 'contexts/UserProvider'
-import { Box, Flex, Heading, List, ListItem, Text, UnorderedList, useBreakpointValue } from '@chakra-ui/react'
+import { Flex, Heading, List, ListIcon, ListItem, Text, UnorderedList, useBreakpointValue } from '@chakra-ui/react'
 import styled from '@emotion/styled'
-import { useViewportScroll, useTransform } from 'framer-motion'
+import { useViewportScroll, useTransform, AnimatePresence } from 'framer-motion'
 import { FaBalanceScale, FaMoneyBill, FaStreetView } from 'react-icons/fa'
 import { BsClockHistory, BsGraphUp } from 'react-icons/bs'
 import { GiStack } from 'react-icons/gi'
@@ -14,6 +14,7 @@ import { ScrollIndicator } from 'components/ScrollIndicator'
 import { FeatureBox } from 'components/FeatureBox'
 import { closeExplanationActiveStyles, carouselControlHoverStyles } from 'elements/Button'
 import { IoMdArrowDropleft, IoMdArrowDropright } from 'react-icons/io'
+import { MdCheckCircle } from 'react-icons/md'
 
 const AnimatedText = styled(Text)`
   @keyframes textChange {
@@ -46,39 +47,20 @@ const AnimatedText = styled(Text)`
     content: 'Programmers';
     display: block;
     text-align: center;
-    font-weight: 700;
+    font-weight: 500;
     font-size: 1.9rem;
     line-height: 3rem;
-    font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+    font-family: Rubik, Helvetica Neue, Helvetica, Arial, sans-serif;
     color: #4b90eacf;
     animation: textChange infinite 13s linear 2s;
   }
 `
 
 const CarouselSection = styled(Flex)`
-  &:after {
-    content: '';
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background: #00000008;
-    clip-path: polygon(106% 0%, 0% 100%, 100% 100%);
-    top: 0px;
-    z-index: -1;
-  }
-  &:before {
-    content: '';
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background: #42424208;
-    clip-path: polygon(102% 0%, 0% 200%, 100% 100%);
-    top: 0px;
-    z-index: -1;
-  }
+  
 `
 
-const fontSizes = ['3rem', '2.8rem', '65px', '80px']
+const fontSizes = ['2.85rem', '2.8rem', '65px', '80px']
 const headingTextStyles = {
   ['-webkit-background-clip']: 'text',
   ['background-clip']: 'text',
@@ -98,7 +80,8 @@ const headerImgW = { base: 280, sm: 280 * 1.15, md: 280 * 1.25 }
 const headerImgH = { base: 200, sm: 200 * 1.15, md: 200 * 1.25 }
 
 export default function Index() {
-  const [ windowHeight, setWindowHeight ] = useState(0)
+  const [windowHeight, setWindowHeight] = useState(0)
+  const [ activeCarousel, setActiveCarousel ] = useState(0)
   const { user } = useContext(UserContext)
   const { scrollY } = useViewportScroll()
   const w = useBreakpointValue(headerImgW)
@@ -143,9 +126,9 @@ export default function Index() {
             color='transparent'
             textAlign='center'
             letterSpacing='1px'
-            fontFamily='Poppins, sans-serif'
+            fontFamily='Inter, sans-serif'
             fontSize={fontSizes}
-            fontWeight='bold'
+            fontWeight='500'
             textDecoration='none'
             bg='linear-gradient(-70deg,#a2facf,#64acff)'
             bgClip='text'
@@ -182,7 +165,7 @@ export default function Index() {
               windowHeight={windowHeight}
               hc='#fb4fe0'
               heading='KNOW'
-              hts='1px 1px 3px #df0606'
+              hts={null}
               icon={GiStack}
               scrollY={scrollY}
               tc='#fff'
@@ -195,7 +178,7 @@ export default function Index() {
               windowHeight={windowHeight}
               hc='#fbc04f'
               heading='UNDERSTAND'
-              hts='1px 1px 3px #000'
+              hts={null}
               icon={FaMoneyBill}
               scrollY={scrollY}
               tc='#000'
@@ -208,7 +191,7 @@ export default function Index() {
               windowHeight={windowHeight}
               hc='#e662f9'
               heading='EVALUATE'
-              hts='1px 1px 3px #710082'
+              hts={null}
               icon={FaBalanceScale}
               scrollY={scrollY}
               tc='#000'
@@ -283,7 +266,7 @@ export default function Index() {
           <CarouselSection
             direction='column'
             mb='150px'
-            backgroundColor='#2cbaff'
+            backgroundColor='#353535'
             paddingTop='100px'
             position='relative'
             top='-100px'
@@ -295,7 +278,7 @@ export default function Index() {
             <Flex
               as='button'
               onClick={null}
-              backgroundColor='var(--chakra-colors-blackAlpha-300)'
+              backgroundColor='#FFFFFF24'
               h='40px'
               w='40px'
               borderRadius='50%'
@@ -314,7 +297,7 @@ export default function Index() {
             <Flex
               as='button'
               onClick={null}
-              backgroundColor='var(--chakra-colors-blackAlpha-300)'
+              backgroundColor='#FFFFFF24'
               h='40px'
               w='40px'
               borderRadius='50%'
@@ -333,47 +316,48 @@ export default function Index() {
             <CarouselItem>
               <Text
                 fontSize='1.85rem'
-                fontWeight='700'
-                fontFamily='Poppins,sans-serif'
+                fontWeight='200'
+                fontFamily='Inter,sans-serif'
                 color='white'
                 mt='55px'
                 p='0 15px'
                 textAlign='center'
-                textShadow='2px 2px 4px #8a8a8a'
               >
                 Fully understand how developer decisions affect
               </Text>
-              <UnorderedList
-                fontSize='1.4rem'
-                fontWeight='600'
-                fontFamily='Poppins,sans-serif'
+              <List
+                fontSize='1.15rem'
+                fontWeight='400'
+                fontFamily='Inter,sans-serif'
                 color='white'
                 mt='60px'
                 p='0 35px'
                 spacing={2.5}
-                textShadow='1px 1px 1px #8a8a8a'
                 textAlign='left'
-                maxW='270px'
+                maxW='360px'
               >
-                <ListItem>User satisfaction</ListItem>
-                <ListItem>Organizational performance</ListItem>
-                <ListItem>Financial success</ListItem>
-              </UnorderedList>
+                <ListItem><ListIcon as={MdCheckCircle} color="#64acff" />User satisfaction</ListItem>
+                <ListItem><ListIcon as={MdCheckCircle} color="#64acff" />Delivery performance</ListItem>
+                <ListItem><ListIcon as={MdCheckCircle} color="#64acff" />Financial success</ListItem>
+              </List>
               <Text
                 fontSize='1.5rem'
-                fontWeight='700'
-                fontFamily='Poppins,sans-serif'
+                fontWeight='200'
+                fontFamily='Inter,sans-serif'
                 color='white'
                 mt='60px'
                 mb='60px'
                 p='0 15px'
                 textAlign='center'
-                textShadow='2px 2px 4px #8a8a8a'
               >
                 So you can make <br />
-                rock solid technical choices
+                rock solid technical choices big and small
               </Text>
             </CarouselItem>
+            <Flex w='100%' h='20px' align='center' justify='center' mb='15px'>
+              <Flex as='button' w='25px' h='10px' borderRadius='5px' bg={activeCarousel === 0 ? '#000000a8' : '#FFFFFF24'} mr='10px'/>
+              <Flex as='button' w='25px' h='10px' borderRadius='5px' bg={activeCarousel === 1 ? '#000000a8' : '#FFFFFF24'}/>
+            </Flex>
           </CarouselSection>
         </Flex>
       )}
@@ -404,7 +388,9 @@ export default function Index() {
 }
 
 function CarouselItem({ children }) {
-  return <Flex direction='column' align='center'>
-    {children}
-  </Flex>
+  return <AnimatePresence>
+    <Flex direction='column' align='center'>
+      {children}
+    </Flex>
+  </AnimatePresence>
 }
