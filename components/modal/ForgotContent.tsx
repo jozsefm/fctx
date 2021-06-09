@@ -2,14 +2,12 @@ import { Ref, useCallback, useRef, useState } from 'react'
 import styled from '@emotion/styled'
 import {
   ModalContent,
-  ModalOverlay,
   ModalHeader,
   ModalFooter,
   ModalBody,
   ModalCloseButton,
   HStack,
   VStack,
-  Fade,
   Text,
   Heading,
   FormControl,
@@ -18,7 +16,6 @@ import {
   Icon,
   Input,
   FormErrorMessage,
-  InputRightElement,
   Button,
   RadioGroup,
   Radio,
@@ -29,8 +26,7 @@ import {
   Tooltip
 } from '@chakra-ui/react'
 import Image from 'next/image'
-import { BsAt, BsShieldLock, BsBuilding } from 'react-icons/bs'
-import { CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
+import { BsAt, BsBuilding } from 'react-icons/bs'
 import { ModalViews } from '../../constants/singInModal'
 import { useEmailValidation } from '../../hooks/useEmailValidation'
 import { AdminCheckbox } from 'elements/AdminCheckbox'
@@ -126,7 +122,7 @@ const ForgotModalContent = ({onNavigation}) => {
             height={32}
             priority
           />
-          <Text fontFamily='Inter' letterSpacing='-.015em'>Full Context Development</Text>
+           <Text fontWeight='500' fontFamily='Rubik, Helvetica Neue, Helvetica, Arial, sans-serif;' letterSpacing='-.015em'>Full Context Development</Text>
         </HStack>
       </ModalHeader>
 

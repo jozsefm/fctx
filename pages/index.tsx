@@ -5,9 +5,7 @@ import { Flex, Heading, List, ListIcon, ListItem, Text, useBreakpointValue } fro
 import styled from '@emotion/styled'
 import { motion, useViewportScroll, useTransform, MotionStyle, MotionValue, useMotionValue, AnimationOptions, animate } from 'framer-motion'
 import { FaBalanceScale, FaMoneyBill, FaStreetView } from 'react-icons/fa'
-import { BsClockHistory, BsGraphUp } from 'react-icons/bs'
 import { GiStack } from 'react-icons/gi'
-import { AiOutlineLaptop } from 'react-icons/ai'
 import { IoSpeedometerOutline } from 'react-icons/io5'
 import Image from 'next/image'
 import { ScrollIndicator } from 'components/ScrollIndicator'
@@ -27,7 +25,7 @@ const AnimatedText = styled(Text)`
     }
 
     40%{
-      content: 'Software Architects';
+      content: 'Software Engineers';
     }
 
     55%{
@@ -35,7 +33,7 @@ const AnimatedText = styled(Text)`
     }
 
     70%{
-      content: 'IT Managers';
+      content: 'Software Architects';
     }
 
     85%{
@@ -204,7 +202,7 @@ export default function Index() {
       </List>
       <Text
         fontSize='1.5rem'
-        fontWeight='200'
+         
         fontFamily='Inter,sans-serif'
         color='white'
         mt='60px'
@@ -258,13 +256,13 @@ export default function Index() {
         textAlign='start'
         pl='15px'
       >
-        <ListItem><ListIcon as={MdCheckCircle} color='#8b6bff' />Owned by the best seniors</ListItem>
-        <ListItem><ListIcon as={MdCheckCircle} color='#8b6bff' />Known but not formalized</ListItem>
+        <ListItem><ListIcon as={MdCheckCircle} color='#8b6bff' />The own of the best seniors</ListItem>
+        <ListItem><ListIcon as={MdCheckCircle} color='#8b6bff' />Never been formalized</ListItem>
         <ListItem><ListIcon as={MdCheckCircle} color='#8b6bff' />A key to career progress</ListItem>
       </List>
       <Text
         fontSize='1.5rem'
-        fontWeight='200'
+        fontWeight='400'
         fontFamily='Inter,sans-serif'
         color='white'
         mt='60px'
@@ -324,7 +322,7 @@ export default function Index() {
       </List>
       <Text
         fontSize='1.5rem'
-        fontWeight='200'
+        fontWeight='400'
         fontFamily='Inter,sans-serif'
         color='white'
         mt='60px'
@@ -382,21 +380,7 @@ export default function Index() {
           <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' m='12vh 0 2vh 0' p='75px 0 55px 0' bg='#484848' transform='skewY(-11deg)'>
             <FeatureBox
               windowHeight={windowHeight}
-              hc='#4ffbc2'
-              heading='LEAD'
-              hts='1px 1px 3px #000'
-              icon={FaStreetView}
-              scrollY={scrollY}
-              tc='#fff'
-              ic='#fff'
-              bg='#0d0d0d'
-              bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
-              text='Successful development projects'
-              maxW='375px'
-            />
-            <FeatureBox
-              windowHeight={windowHeight}
-              hc='#fb4fe0'
+              hc='#45d940'
               heading='KNOW'
               hts={null}
               icon={GiStack}
@@ -409,27 +393,27 @@ export default function Index() {
             />
             <FeatureBox
               windowHeight={windowHeight}
-              hc='#fbc04f'
+              hc='#ff6c00'
               heading='UNDERSTAND'
               hts={null}
               icon={FaMoneyBill}
               scrollY={scrollY}
-              tc='#000'
-              ic='#000'
-              bg='white'
+              tc='#fff'
+              ic='#fff'
+              bg='#0d0d0d'
               bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
               text='What the heck is business value and how to deliver it'                
             />
             <FeatureBox 
               windowHeight={windowHeight}
-              hc='#e662f9'
+              hc='#fb4fe0'
               heading='EVALUATE'
               hts={null}
               icon={FaBalanceScale}
               scrollY={scrollY}
-              tc='#000'
-              ic='#000'
-              bg='white'
+              tc='#fff'
+              ic='#fff'
+              bg='#0d0d0d'
               bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
               text='The impact of a code change on the financial results of the product'                
             />
@@ -448,42 +432,17 @@ export default function Index() {
             />
             <FeatureBox
               windowHeight={windowHeight}
-              hc='#ff6c00'
-              heading='GAIN'
+              hc='#4ffbc2'
+              heading='LEAD'
               hts='1px 1px 3px #000'
-              icon={BsClockHistory}
+              icon={FaStreetView}
               scrollY={scrollY}
               tc='#fff'
               ic='#fff'
               bg='#0d0d0d'
               bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
-              text='Timeless and technology independent professional knowledge'                
-            />
-            <FeatureBox
-              windowHeight={windowHeight}
-              hc='#411be7'
-              heading='LEVEL UP'
-              hts={null}
-              icon={BsGraphUp}
-              scrollY={scrollY}
-              tc='#000'
-              ic='#000'
-              bg='white'
-              bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
-              text='To the next stage of their IT career'               
-            />
-            <FeatureBox
-              windowHeight={windowHeight}
-              hc='#40d9d9'
-              heading='CHANGE'
-              hts={null}
-              icon={AiOutlineLaptop}
-              scrollY={scrollY}
-              tc='#000'
-              ic='#000'
-              bg='white'
-              bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
-              text='The industry of software engineering for the better'                
+              text='Successful IT projects'
+              maxW='375px'
             />
             <Text
               fontSize='2.25rem'

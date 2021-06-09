@@ -107,7 +107,7 @@ const ConfirmModalContent = ({onNavigation}) => {
             height={32}
             priority
           />
-          <Text fontFamily='Inter' letterSpacing='-.015em'>Full Context Development</Text>
+          <Text fontWeight='500' fontFamily='Rubik, Helvetica Neue, Helvetica, Arial, sans-serif;' letterSpacing='-.015em'>Full Context Development</Text>
         </HStack>
       </ModalHeader>
 
