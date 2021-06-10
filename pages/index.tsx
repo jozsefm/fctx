@@ -13,6 +13,8 @@ import { FeatureBox } from 'components/FeatureBox'
 import { closeExplanationActiveStyles, carouselControlHoverStyles } from 'elements/Button'
 import { IoMdArrowDropleft, IoMdArrowDropright } from 'react-icons/io'
 import { MdCheckCircle } from 'react-icons/md'
+import { RevealBox } from 'components/RevealBox'
+import { IntersectionObserver } from 'contexts/IntersectionProvider'
 
 const AnimatedText = styled(Text)`
   @keyframes textChange {
@@ -160,183 +162,195 @@ export default function Index() {
   }, [activeCarousel])
 
   const CarouselOne = useMemo(() => {
-    return () => <Flex direction='column' maxW={carouselWrapMaxW} pl={carouselWrapPaddingL} m='0 auto'>
-      <Flex direction='column' align='flex-start'>
-        <Text
-          fontSize='2.2rem'
-          fontWeight='700'
-          fontFamily='Inter,sans-serif'
-          letterSpacing='0.02rem'
-          mt='55px'
-          textAlign='start'
-          color='#64acff'
-        >
-          Fully understand
-        </Text>
-        <Text
-          fontSize='1.85rem'
-          fontWeight='700'
-          fontFamily='Inter,sans-serif'
-          letterSpacing='0.02rem'
-          color='white'
-          textAlign='start'
-          w={carouselSecondaryW}
-        >
-          how developer decisions affect
-        </Text>
-      </Flex>
-      <List
-        fontSize='1.2rem'
-        fontWeight='400'
-        fontFamily='Inter,sans-serif'
-        color='white'
-        mt='60px'
-        w={carouselSecondaryW}
-        spacing={2.5}
-        textAlign='start'
-        pl='40px'
-      >
-        <ListItem><ListIcon as={MdCheckCircle} color='#64acff' />User satisfaction</ListItem>
-        <ListItem><ListIcon as={MdCheckCircle} color='#64acff' />Delivery performance</ListItem>
-        <ListItem><ListIcon as={MdCheckCircle} color='#64acff' />Financial success</ListItem>
-      </List>
-      <Text
-        fontSize='1.5rem'
-         
-        fontFamily='Inter,sans-serif'
-        color='white'
-        mt='60px'
-        mb='60px'
-        w={carouselSecondaryW}
-        textAlign='start'
-      >
-        So you can make <Text
-          as='span'
-          color='white'
-          textDecoration='underline'
-        >rock solid</Text> technical choices big and small
-      </Text>
-    </Flex>
+    return () => <IntersectionObserver key='c1'>
+      <RevealBox delayOrder={0}>
+        <Flex direction='column' maxW={carouselWrapMaxW} pl={carouselWrapPaddingL} m='0 auto'>
+          <Flex direction='column' align='flex-start'>
+            <Text
+              fontSize='2.4rem'
+              fontWeight='700'
+              fontFamily='Inter,sans-serif'
+              letterSpacing='0.02rem'
+              mt='55px'
+              textAlign='start'
+              color='#64acff'
+            >
+              Fully understand
+            </Text>
+            <Text
+              fontSize='1.85rem'
+              fontWeight='700'
+              fontFamily='Inter,sans-serif'
+              letterSpacing='0.02rem'
+              color='white'
+              textAlign='start'
+              w={carouselSecondaryW}
+            >
+              how developer decisions affect
+            </Text>
+          </Flex>
+          <List
+            fontSize='1.2rem'
+            fontWeight='400'
+            fontFamily='Inter,sans-serif'
+            color='white'
+            mt='60px'
+            w={carouselSecondaryW}
+            spacing={2.5}
+            textAlign='start'
+            pl='40px'
+          >
+            <ListItem><ListIcon as={MdCheckCircle} color='#64acff' />User satisfaction</ListItem>
+            <ListItem><ListIcon as={MdCheckCircle} color='#64acff' />Delivery performance</ListItem>
+            <ListItem><ListIcon as={MdCheckCircle} color='#64acff' />Financial success</ListItem>
+          </List>
+          <Text
+            fontSize='1.5rem'
+            
+            fontFamily='Inter,sans-serif'
+            color='white'
+            mt='60px'
+            mb='60px'
+            w={carouselSecondaryW}
+            textAlign='start'
+          >
+            So you can make <Text
+              as='span'
+              color='white'
+              textDecoration='underline'
+            >rock solid</Text> technical choices big and small
+          </Text>
+        </Flex>
+      </RevealBox>
+    </IntersectionObserver>
   }, [carouselSecondaryW, carouselWrapMaxW, carouselWrapPaddingL])
 
   const CarouselTwo = useMemo(() => {
-    return () => <Flex direction='column' maxW={carouselWrapMaxW} pl={carouselWrapPaddingL} m='0 auto'>
-      <Flex direction='column' align='flex-start'>
-        <Text
-          fontSize='2.2rem'
-          fontWeight='700'
-          fontFamily='Inter,sans-serif'
-          letterSpacing='0.02rem'
-          mt='55px'
-          textAlign='start'
-          color='#8b6bff'
-        >
-          Gain a unique
-        </Text>
-        <Text
-          fontSize='1.85rem'
-          fontWeight='700'
-          fontFamily='Inter,sans-serif'
-          letterSpacing='0.02rem'
-          color='white'
-          textAlign='start'
-          w={carouselSecondaryW}
-        >
-          perspective on development that's
-        </Text>
-      </Flex>
-      <List
-        fontSize='1.2rem'
-        fontWeight='400'
-        fontFamily='Inter,sans-serif'
-        color='white'
-        mt='60px'
-        w={carouselSecondaryW}
-        spacing={2.5}
-        textAlign='start'
-        pl='15px'
-      >
-        <ListItem><ListIcon as={MdCheckCircle} color='#8b6bff' />The own of the best seniors</ListItem>
-        <ListItem><ListIcon as={MdCheckCircle} color='#8b6bff' />Never been formalized</ListItem>
-        <ListItem><ListIcon as={MdCheckCircle} color='#8b6bff' />A key to career progress</ListItem>
-      </List>
-      <Text
-        fontSize='1.5rem'
-        fontWeight='400'
-        fontFamily='Inter,sans-serif'
-        color='white'
-        mt='60px'
-        mb='60px'
-        w={carouselSecondaryW}
-        textAlign='start'
-      >
-        So you can deliver <Text
-          as='span'
-          color='white'
-          textDecoration='underline'
-        >better solutions</Text> to the real business problems.
-      </Text>
-    </Flex>
+    return () => <IntersectionObserver key='c2'>
+      <RevealBox delayOrder={1}>
+        <Flex direction='column' maxW={carouselWrapMaxW} pl={carouselWrapPaddingL} m='0 auto'>
+          <Flex direction='column' align='flex-start'>
+            <Text
+              fontSize='2.4rem'
+              fontWeight='700'
+              fontFamily='Inter,sans-serif'
+              letterSpacing='0.02rem'
+              mt='55px'
+              textAlign='start'
+              color='#8b6bff'
+            >
+              Gain a unique
+            </Text>
+            <Text
+              fontSize='1.85rem'
+              fontWeight='700'
+              fontFamily='Inter,sans-serif'
+              letterSpacing='0.02rem'
+              color='white'
+              textAlign='start'
+              w={carouselSecondaryW}
+            >
+              perspective on development that's
+            </Text>
+          </Flex>
+          <List
+            fontSize='1.2rem'
+            fontWeight='400'
+            fontFamily='Inter,sans-serif'
+            color='white'
+            mt='60px'
+            w={carouselSecondaryW}
+            spacing={2.5}
+            textAlign='start'
+            pl='15px'
+          >
+            <ListItem><ListIcon as={MdCheckCircle} color='#8b6bff' />The own of the best seniors</ListItem>
+            <ListItem><ListIcon as={MdCheckCircle} color='#8b6bff' />Never been formalized</ListItem>
+            <ListItem><ListIcon as={MdCheckCircle} color='#8b6bff' />A key to career progress</ListItem>
+          </List>
+          <Text
+            fontSize='1.5rem'
+            fontWeight='400'
+            fontFamily='Inter,sans-serif'
+            color='white'
+            mt='60px'
+            mb='60px'
+            w={carouselSecondaryW}
+            textAlign='start'
+          >
+            So you can deliver <Text
+              as='span'
+              color='white'
+              textDecoration='underline'
+            >better solutions</Text> to the real business problems.
+          </Text>
+        </Flex>
+      </RevealBox>
+    </IntersectionObserver>
   }, [carouselSecondaryW, carouselWrapMaxW, carouselWrapPaddingL])
 
   const CarouselThree = useMemo(() => {
-    return () => <Flex direction='column' maxW={carouselWrapMaxW} pl={carouselWrapPaddingL} m='0 auto'>
-      <Flex direction='column' align='flex-start'>
-        <Text
-          fontSize='2.2rem'
-          fontWeight='700'
-          fontFamily='Inter,sans-serif'
-          letterSpacing='0.02rem'
-          mt='55px'
-          textAlign='start'
-          color='#45d940'
-        >
-          Learn the timeless
-        </Text>
-        <Text
-          fontSize='1.85rem'
-          fontWeight='700'
-          fontFamily='Inter,sans-serif'
-          letterSpacing='0.02rem'
-          color='white'
-          textAlign='start'
-          w={carouselSecondaryW}
-        >
-          and technology independent aspects of the
-        </Text>
-      </Flex>
-      <List
-        fontSize='1.2rem'
-        fontWeight='400'
-        fontFamily='Inter,sans-serif'
-        color='white'
-        mt='60px'
-        w={carouselSecondaryW}
-        spacing={2.5}
-        textAlign='start'
-        pl='35px'
-      >
-        <ListItem><ListIcon as={MdCheckCircle} color='#45d940' />Development process</ListItem>
-        <ListItem><ListIcon as={MdCheckCircle} color='#45d940' />Programming tools</ListItem>
-        <ListItem><ListIcon as={MdCheckCircle} color='#45d940' />Business environment</ListItem>
-      </List>
-      <Text
-        fontSize='1.5rem'
-        fontWeight='400'
-        fontFamily='Inter,sans-serif'
-        color='white'
-        mt='60px'
-        mb='60px'
-        w={carouselSecondaryW}
-        textAlign='start'
-      >
-        So you can become <Text
-          as='span'
-          color='white'
-          textDecoration='underline'
-        >more productive</Text> regardless the tools you use
-      </Text>
-    </Flex>
+    return () => <IntersectionObserver key='c3'>
+      <RevealBox delayOrder={1}>
+        <Flex direction='column' maxW={carouselWrapMaxW} pl={carouselWrapPaddingL} m='0 auto'>
+          <Flex direction='column' align='flex-start'>
+            <Text
+              fontSize='2.2rem'
+              fontWeight='700'
+              fontFamily='Inter,sans-serif'
+              letterSpacing='0.02rem'
+              mt='55px'
+              textAlign='start'
+              color='#45d940'
+            >
+              Learn the timeless
+            </Text>
+            <Text
+              fontSize='1.85rem'
+              fontWeight='700'
+              fontFamily='Inter,sans-serif'
+              letterSpacing='0.02rem'
+              color='white'
+              textAlign='start'
+              w={carouselSecondaryW}
+            >
+              and technology independent aspects of the
+            </Text>
+          </Flex>
+          <List
+            fontSize='1.2rem'
+            fontWeight='400'
+            fontFamily='Inter,sans-serif'
+            color='white'
+            mt='60px'
+            w={carouselSecondaryW}
+            spacing={2.5}
+            textAlign='start'
+            pl='35px'
+          >
+            <ListItem><ListIcon as={MdCheckCircle} color='#45d940' />Development process</ListItem>
+            <ListItem><ListIcon as={MdCheckCircle} color='#45d940' />Programming tools</ListItem>
+            <ListItem><ListIcon as={MdCheckCircle} color='#45d940' />Business environment</ListItem>
+          </List>
+          <Text
+            fontSize='1.5rem'
+            fontWeight='400'
+            fontFamily='Inter,sans-serif'
+            color='white'
+            mt='60px'
+            mb='60px'
+            w={carouselSecondaryW}
+            textAlign='start'
+          >
+            So you can become <Text
+              as='span'
+              color='white'
+              textDecoration='underline'
+            >more productive</Text> regardless the tools you use
+          </Text>
+        </Flex>
+      </RevealBox>
+    </IntersectionObserver>
   }, [carouselSecondaryW, carouselWrapMaxW, carouselWrapPaddingL])
 
   return (
@@ -373,8 +387,8 @@ export default function Index() {
             </Flex>
           </Flex>
 
-          <AnimatedText textAlign='center' fontWeight='700' fontSize='1.5rem' color='#000' mt={forThoseMt}  lineHeight='2rem'>Is a new system for</AnimatedText>
-          <Text textAlign='center' fontWeight='700' fontSize='1.5rem' color='#000' mb={forThoseMb} lineHeight='1.4rem'>who want to ...</Text>
+          <AnimatedText textAlign='center' fontWeight='600' fontSize='1.8rem' color='#000' mt={forThoseMt} lineHeight='2rem'>Is a new system for</AnimatedText>
+          <Text textAlign='center' fontWeight='600' fontSize='1.8rem' color='#000' mb={forThoseMb} lineHeight='1.8rem'>who want to ...</Text>
           <ScrollIndicator style={{ opacity }}/>
 
           <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' m='12vh 0 2vh 0' p='75px 0 55px 0' bg='#484848' transform='skewY(-11deg)'>
