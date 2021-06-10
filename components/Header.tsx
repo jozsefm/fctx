@@ -17,7 +17,6 @@ import {
   MenuGroup,
   MenuDivider,
   MenuList,
-  useBreakpointValue,
 } from '@chakra-ui/react'
 import { CloseIcon, HamburgerIcon } from '@chakra-ui/icons'
 import { BsPeopleCircle, BsBuilding } from 'react-icons/bs'

@@ -1,4 +1,4 @@
-import {useState, useCallback, useRef, Ref} from 'react'
+import {useState, useCallback, useRef, Ref, useEffect} from 'react'
 import {
   FormControl,
   FormLabel,
@@ -100,7 +100,7 @@ const Agreement = styled(Text)`
 const showPasswordIconHoverStyles = { color: '#319795' }
 
 const flexDirections: any = ['column', 'column', 'row']
-const flexOrders: any = ['-1', '-1', '2', '-1']
+const flexOrders: any = ['-1', '-1', '2', '2']
 const firstColWidths = ['100%', '100%', '45%', '40%']
 const secondColWidths = ['100%', '100%', '55%', '60%']
 const thanksMarginTs = [ null, null, null, '20px']
@@ -112,8 +112,8 @@ const firstColPaddingLs: any = [null, null, '50px', '0']
 const typeChooserMarginBs = ['80px', '80px', '30px', '50px', '50px']
 const signupFormBoxShadows = [null, null, '5px 5px 30px black']
 const descriptionWidths = ['calc(100% - 16px)', 'calc(100% - 16px)', '80%', '90%', null]
-const descriptionMargins = ['58px 8px 80px 8px', '58px 8px 80px 8px', '50px 0 0 0', '70px 0 0 0', '50px 0 0 0']
-const descriptionBoxShadows = ['0 0 30px black', '0 0 30px black', null]
+const descriptionMargins = ['58px 8px 80px 8px', '58px 8px 80px 8px', '50px 0 0 0', '70px 0 0 0', '130px 0 0 0']
+const descriptionBoxShadows = ['0 0 30px black', '0 0 30px black', 'none']
 
 export default function Signup() {
   const teamNameRef: Ref<HTMLInputElement> = useRef()
@@ -288,10 +288,31 @@ export default function Signup() {
   const onPrevPage = useCallback(() => {
     setSCurrentStep(1)
   }, [])
+
+  useEffect(() => {
+    if (process.browser) {
+      const Paddle = (window as any).Paddle
+      Paddle.Setup({
+        vendor: 117982
+      });
+
+      Paddle.Checkout.open({
+        method: 'inline',
+        email: 'szemetem@gmail.com',
+        title: 'Full Context Development Book - Personal Plan',
+        product: 600033,
+        allowQuantity: false,
+        disableLogout: true,
+        frameTarget: 'paddle-checkout',
+        frameInitialHeight: 416,
+        frameStyle: 'width:100%; min-width:312px; background-color: white; border: none;'
+      })
+    }
+  }, [])
   
   return (
     <Box w='100%' marginBottom='80px' pointerEvents='auto'>
-      <Head title='Signup • Full Context Development' />
+      <Head title='Signup • Full Context Development' loadPaddle/>
       <Flex direction={flexDirections}>
         {isMobile && showDescription ? null : <Flex flexDir='column' alignItems='center' w={firstColWidths} pl={firstColPaddingLs}>
           <Heading as="h1" size="lg" color='white' mb={firstHeadingMarginBs} mt={firstHeadingMarginTs} textAlign={headingTextAligns}>CHOOSE THE ACCOUNT TYPE</Heading>
@@ -552,7 +573,7 @@ export default function Signup() {
               minH='500px'
               m={descriptionMargins}
               borderRadius='10px'
-              backgroundColor='white'
+              backgroundColor='transparent'
               p='25px'
               color='#6a6a6a'
               boxShadow={descriptionBoxShadows}
@@ -567,7 +588,7 @@ export default function Signup() {
                         mr='11px'
                         pos='relative'
                         top='-1px'
-                      />{isMobile? 'Personal account' : 'To a personal account'}
+                      /><br/>{isMobile? 'Personal account' : 'To a personal account'}
                     </Heading>
                     <br />
                     <Text fontSize='1rem' fontWeight='bold'>DESCRIPTION</Text>
@@ -629,6 +650,7 @@ export default function Signup() {
                   </>)
               }
             </Box>}
+          <Box className="paddle-checkout" minW='500px' display='none'/>
         </Flex>
       </Flex>
     </Box>

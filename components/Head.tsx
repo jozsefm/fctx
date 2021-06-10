@@ -1,7 +1,6 @@
 import Head from 'next/head'
-import styled from '@emotion/styled'
 
-export default function SiteHead({title = 'Full Context Development'}) {
+export default function SiteHead({title = 'Full Context Development', loadPaddle = false}) {
   return (
     <Head>
       <title>{title}</title>
@@ -10,7 +9,8 @@ export default function SiteHead({title = 'Full Context Development'}) {
       <link rel="preload" href="inter.ttf" as="font" type="font/ttf" />
       <link rel="preconnect" href="https://fonts.gstatic.com" />
       <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&display=swap" rel="stylesheet" />
-      <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet" /> 
+      <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet" />
+      {loadPaddle && <script src="https://cdn.paddle.com/paddle/paddle.js"></script>}
     </Head>
   )
 }
