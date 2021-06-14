@@ -670,13 +670,13 @@ export default function Signup() {
 const RegStepper = ({ currentStep }) => {
   return <>
     <HStack justify='center'>
-      <Icon as={currentStep === 1 ? FaRegDotCircle : FaCircle} color='rgba(53, 61, 77, 0.8)'></Icon>
+      <Icon as={currentStep === 1 ? FaRegDotCircle : MdCheckCircle} color='rgba(53, 61, 77, 0.8)' fontSize={currentStep === 1 ? null : '1.25rem'} ></Icon>
       <Text color='rgb(53, 61, 77, 0.8)'>Step 1: Account info</Text>
       <Progress value={currentStep >= 2 ? 100 : 0} w='10%' colorScheme='blackAlpha' size='xs'/>
-      <Icon as={currentStep < 2 ? FaRegCircle : currentStep === 2 ? FaRegDotCircle : FaCircle} color='rgb(53, 61, 77, 0.8)'></Icon>
+      <Icon as={currentStep < 2 ? FaRegCircle : currentStep === 2 ? FaRegDotCircle : MdCheckCircle} color='rgb(53, 61, 77, 0.8)' fontSize={currentStep < 2 ? null : currentStep === 2 ? null : '1.25rem'}></Icon>
       <Text color='rgb(53, 61, 77, 0.8)'>Step 2: Payment</Text>
       <Progress value={currentStep === 3 ? 100 : 0} w='10%' colorScheme='blackAlpha' size='xs'/>
-      <Icon as={currentStep < 3 ? FaRegCircle : FaCircle} color='rgb(53, 61, 77, 0.8)'></Icon>
+      <Icon as={currentStep < 3 ? FaRegCircle : MdCheckCircle} color='rgb(53, 61, 77, 0.8)' fontSize={currentStep < 3 ? null : '1.25rem'}></Icon>
       <Text color='rgb(53, 61, 77, 0.8)'>Step 3: Start reading</Text>
     </HStack>
   </>
