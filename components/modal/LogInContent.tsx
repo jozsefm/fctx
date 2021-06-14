@@ -24,7 +24,7 @@ import Image from 'next/image'
 import { BsAt, BsShieldLock, BsBuilding } from 'react-icons/bs'
 import { VscOrganization } from 'react-icons/vsc'
 import { ViewIcon, ViewOffIcon, InfoOutlineIcon } from '@chakra-ui/icons'
-import { Ref, useCallback, useRef, useState, useContext, useEffect } from 'react'
+import { Ref, useCallback, useRef, useState, useContext, useEffect, useMemo } from 'react'
 import { ModalViews } from '../../constants/singInModal'
 import { login } from '../../lib/services/sessionClientService'
 import { UserContext } from '../../contexts/UserProvider'
@@ -68,15 +68,15 @@ const ErrorMessage = styled(Text)`
 
 const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
   const { loggedIn } = useContext(UserContext)
-  const [ isTooltipOpen, setIsTooltipOpen ] = useState(false)
-  const [ isMember, setIsMember ] = useState(false)
-  const [ fillTeamData, setFillTeamData ] = useState(false)
-  const [ actionType, setActionType ] = useState(null)
-  const [ showPw, setShowPw ] = useState(false)
-  const [ isPasswordValid, setIsPasswordValid ] = useState(true)
-  const [ isOrgValid, setIsOrgValid ] = useState(true)
-  const [ errorMessage, setErrorMessage ] = useState('')
-  const [ loginProgress, setLoginProgress ] = useState(false)
+  const [isTooltipOpen, setIsTooltipOpen] = useState(false)
+  const [isMember, setIsMember] = useState(false)
+  const [fillTeamData, setFillTeamData] = useState(false)
+  const [actionType, setActionType] = useState(null)
+  const [showPw, setShowPw] = useState(false)
+  const [isPasswordValid, setIsPasswordValid] = useState(true)
+  const [isOrgValid, setIsOrgValid] = useState(true)
+  const [errorMessage, setErrorMessage] = useState('')
+  const [loginProgress, setLoginProgress] = useState(false)
   const handleShowPasswordClick = useCallback(() => setShowPw(!showPw), [showPw])
   const emailRef: Ref<HTMLInputElement> = useRef()
   const orgRef: Ref<HTMLInputElement> = useRef()
@@ -84,8 +84,8 @@ const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
   const passwordRef: Ref<HTMLInputElement> = useRef()
   const [isEmailValid, , setEmailValidity] = useEmailValidation(emailRef)
   const router = useRouter()
-  
-  const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
+  const isMobile: boolean = useBreakpointValue({ base: true, sm: true, md: false })
+  const tooltipStart: any = useBreakpointValue({ base: 'auto-end', md: 'right-end' })
 
   const onConfirmationNavigation = useCallback(() => {
     onNavigation(ModalViews.CONFIRM_VIEW)
@@ -190,6 +190,21 @@ const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
       setOrgValidity()
     }
   }, [fillTeamData, loginParams, teamRef, orgRef, router])
+
+  const tooltipTriggers = useMemo(() => {
+    if (isMobile) {
+      return {
+        onTouchStart: openTooltip,
+        onTouchEnd: closeTooltip
+      }
+    } else {
+      return {
+        onMouseEnter: openTooltip,
+        onMouseLeave: closeTooltip
+
+      }
+    }
+  }, [isMobile, openTooltip, closeTooltip])
   
   return (
     <>
@@ -270,13 +285,12 @@ const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
               <Button
                 as={InfoOutlineIcon}
                 onClick={toggleTooltip}
-                onMouseEnter={openTooltip}
-                onMouseLeave={closeTooltip}
                 width='15px'
                 minWidth='15px'
                 padding='0'
                 height='15px'
                 backgroundColor='transparent'
+                {...tooltipTriggers}
               />
             </Tooltip>
           </Box>

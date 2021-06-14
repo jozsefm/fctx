@@ -25,7 +25,12 @@ import {
   NumberInputStepper,
   NumberIncrementStepper,
   NumberDecrementStepper,
-  useBreakpointValue
+  useBreakpointValue,
+  List,
+  ListItem,
+  ListIcon,
+  HStack,
+  Progress
 } from '@chakra-ui/react'
 import { CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
 import { IoPersonOutline } from 'react-icons/io5'
@@ -43,6 +48,9 @@ import { Captcha } from 'components/Captcha'
 import { CaptchaSuccess } from 'components/success/signup/CaptchaSuccess'
 import { noBg, TransparentButtonActiveStyles, TransparentButtonFocusStyles, TransparentButtonHoverStyles } from 'elements/Button'
 import { inputPlaceholderStyles } from 'elements/Input'
+import { MdCheckCircle } from 'react-icons/md'
+import { FaCircle, FaRegCircle, FaRegDotCircle } from 'react-icons/fa'
+import { GiCheckMark } from 'react-icons/gi'
 
 const SignupButton = styled(Button)`
   width: 100px;
@@ -104,7 +112,7 @@ const flexOrders: any = ['-1', '-1', '2', '2']
 const firstColWidths = ['100%', '100%', '45%', '40%']
 const secondColWidths = ['100%', '100%', '55%', '60%']
 const thanksMarginTs = [ null, null, null, '20px']
-const thanksFontSizes = ['35px', '35px', '50px', '65px', '85px']
+const thanksFontSizes = ['35px', '35px', '50px', '65px', '70px']
 const headingTextAligns: any = ['center', 'center', null]
 const firstHeadingMarginTs = [null, null, '20px', '20px', '60px']
 const firstHeadingMarginBs = ['35px', '35px', '30px', '35px', '50px']
@@ -112,8 +120,9 @@ const firstColPaddingLs: any = [null, null, '50px', '0']
 const typeChooserMarginBs = ['80px', '80px', '30px', '50px', '50px']
 const signupFormBoxShadows = [null, null, '5px 5px 30px black']
 const descriptionWidths = ['calc(100% - 16px)', 'calc(100% - 16px)', '80%', '90%', null]
-const descriptionMargins = ['58px 8px 80px 8px', '58px 8px 80px 8px', '50px 0 0 0', '70px 0 0 0', '130px 0 0 0']
+const descriptionMargins = ['58px 8px 80px 8px', '58px 8px 80px 8px', '50px 0 0 0', '70px 0 0 0', '180px 0 0 0']
 const descriptionBoxShadows = ['0 0 30px black', '0 0 30px black', 'none']
+const descriptionPl = ['25px', '0']
 
 export default function Signup() {
   const teamNameRef: Ref<HTMLInputElement> = useRef()
@@ -290,36 +299,46 @@ export default function Signup() {
   }, [])
 
   useEffect(() => {
-    if (process.browser) {
+    let i = 1
+    const waitForPaddleAndSetup = () => {
       const Paddle = (window as any).Paddle
-      Paddle.Setup({
-        vendor: 117982
-      });
+      if (Paddle) {
+        Paddle.Setup({
+          vendor: 117982
+        });
+        
+        Paddle.Checkout.open({
+          method: 'inline',
+          email: 'szemetem@gmail.com',
+          title: 'Full Context Development Book - Personal Plan',
+          product: 600033,
+          allowQuantity: false,
+          disableLogout: true,
+          frameTarget: 'paddle-checkout',
+          frameInitialHeight: 416,
+          frameStyle: 'width:100%; min-width:312px; background-color: white; border: none;'
+        })
+      } else if ( i <= 100 ) {
+        setTimeout(waitForPaddleAndSetup, 100)
+        i++
+      }
+    }
 
-      Paddle.Checkout.open({
-        method: 'inline',
-        email: 'szemetem@gmail.com',
-        title: 'Full Context Development Book - Personal Plan',
-        product: 600033,
-        allowQuantity: false,
-        disableLogout: true,
-        frameTarget: 'paddle-checkout',
-        frameInitialHeight: 416,
-        frameStyle: 'width:100%; min-width:312px; background-color: white; border: none;'
-      })
+    if (process.browser) {
+      waitForPaddleAndSetup()
     }
   }, [])
   
   return (
     <Box w='100%' marginBottom='80px' pointerEvents='auto'>
-      <Head title='Signup • Full Context Development' loadPaddle/>
+      <Head title='Signup • Full Context Development' loadPaddle={true}/>
       <Flex direction={flexDirections}>
         {isMobile && showDescription ? null : <Flex flexDir='column' alignItems='center' w={firstColWidths} pl={firstColPaddingLs}>
           <Heading as="h1" size="lg" color='white' mb={firstHeadingMarginBs} mt={firstHeadingMarginTs} textAlign={headingTextAligns}>CHOOSE THE ACCOUNT TYPE</Heading>
           <RadioGroup onChange={onRadioChange} value={accountType} color='white' mb={typeChooserMarginBs}>
             <Stack direction="row" fontWeight='bold' fontSize='0.5rem'>
               <Radio value="personal">PERSONAL</Radio>
-              <Radio value="team">TEAM</Radio>
+              <Radio value="team">ORGANIZATION</Radio>
             </Stack>
           </RadioGroup>
           <Stack
@@ -338,12 +357,11 @@ export default function Signup() {
               spacing='24px'
               display={currentStep === 2 || accountType === 'personal' ? 'initial' : 'none'} minW='312px'>
               <FormControl id="name" isRequired isInvalid={!isNameValid}>
-                <FormLabel color='white'>{accountType === 'team' ? 'Your f' : 'F'}irst name</FormLabel>
+                <FormLabel fontWeight='600' color='white'>{accountType === 'team' ? 'Your d' : 'D'}isplay name</FormLabel>
                 <InputGroup>
                   <Input
                     pr="4.5rem"
                     type='text'
-                    placeholder="Enter your name"
                     color='white'
                     borderColor={isNameValidated && isNameValid ? '#31FF91' : 'white'}
                     required
@@ -354,15 +372,14 @@ export default function Signup() {
                   {isNameValidated && isNameValid && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
                 </InputGroup>
                 <FormErrorMessage>The name is missing or invalid</FormErrorMessage>
-                <FormHelperText color='white'>This is how you will be called in correspondence</FormHelperText>
+                <FormHelperText color='#cacaca'>This is how you will be called by us</FormHelperText>
               </FormControl>
               <FormControl id="email" isRequired isInvalid={!isEmailValid}>
-                <FormLabel color='white'>Email</FormLabel>
+                <FormLabel fontWeight='600' color='white'>Email</FormLabel>
                 <InputGroup>
                   <Input
                     pr="4.5rem"
                     type='email'
-                    placeholder="Enter email address"
                     color='white'
                     borderColor={isEmailValidated && isEmailValid ? '#31FF91' : 'white'}
                     required
@@ -373,16 +390,15 @@ export default function Signup() {
                   {isEmailValidated && isEmailValid && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
                 </InputGroup>
                 <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
-                <FormHelperText color='white'>We won't share it with anyone</FormHelperText>
+                <FormHelperText color='#cacaca'>We won't share it with anyone</FormHelperText>
               </FormControl>
               <FormControl id="password" isRequired isInvalid={!isPasswordValid}>
-                <FormLabel color='white'>Password</FormLabel>
+                <FormLabel fontWeight='600' color='white'>Password</FormLabel>
                 <InputGroup>
                   <Input
                     colorScheme='white'
                     pr="5.8rem"
                     type={show ? "text" : "password"}
-                    placeholder="Enter password"
                     color='white'
                     borderColor={isPasswordValidated && isPasswordValid ? '#31FF91' : 'white'}
                     required
@@ -405,7 +421,7 @@ export default function Signup() {
                   </InputRightElement>
                 </InputGroup>
                 <FormErrorMessage>The password is missing or invalid</FormErrorMessage>
-                <FormHelperText color='white'>
+                <FormHelperText color='#cacaca'>
                   <PasswordRequirementsText
                     onToggle={togglePwRequirementsList}
                   >
@@ -441,12 +457,11 @@ export default function Signup() {
               minW='312px'
             >
               <FormControl id="orgName" isRequired isInvalid={!isOrgNameValid}>
-                <FormLabel color='white'>Organization name</FormLabel>
+                <FormLabel fontWeight='600' color='white'>Organization name</FormLabel>
                 <InputGroup>
                   <Input
                     pr="4.5rem"
                     type='text'
-                    placeholder="Enter a name"
                     color='white'
                     borderColor={isOrgNameValidated && isOrgNameValid ? '#31FF91' : 'white'}
                     required
@@ -457,15 +472,14 @@ export default function Signup() {
                   {isOrgNameValidated && isOrgNameValid && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
                 </InputGroup>
                 <FormErrorMessage>The name is missing or invalid</FormErrorMessage>
-                <FormHelperText color='white'>It has to be unique in our system</FormHelperText>
+                <FormHelperText color='#cacaca'>It has to be unique in our system</FormHelperText>
               </FormControl>
               <FormControl id="teamName" isRequired isInvalid={!isTeamNameValid}>
-                <FormLabel color='white'>Team name</FormLabel>
+                <FormLabel fontWeight='600' color='white'>Team name</FormLabel>
                 <InputGroup>
                   <Input
                     pr="4.5rem"
                     type='text'
-                    placeholder="Enter a name"
                     color='white'
                     borderColor={isTeamNameValidated && isTeamNameValid ? '#31FF91' : 'white'}
                     required
@@ -476,10 +490,10 @@ export default function Signup() {
                   {isTeamNameValidated && isTeamNameValid && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
                 </InputGroup>
                 <FormErrorMessage>The name is missing or invalid</FormErrorMessage>
-                <FormHelperText color='white'>This will be displayed for every member</FormHelperText>
+                <FormHelperText color='#cacaca'>It will be used to create the first team for you</FormHelperText>
               </FormControl>
               <FormControl id="members" isRequired isInvalid={!isMembersValid}>
-                <FormLabel color='white'># of members</FormLabel>
+                <FormLabel fontWeight='600' color='white'># of members</FormLabel>
                 <NumberInput defaultValue={3} min={3} max={50000} onBlur={setMembersValidity} borderColor={isMembersValidated && isMembersValid ? '#31FF91' : 'white'}>
                   <NumberInputField color='white' ref={membersRef} />
                   <NumberInputStepper>
@@ -488,7 +502,7 @@ export default function Signup() {
                   </NumberInputStepper>
                 </NumberInput>
                 <FormErrorMessage>You must provide a number between 3 and 50.000</FormErrorMessage>
-                <FormHelperText color='white'>The number of accounts that will use the services</FormHelperText>
+                <FormHelperText color='#cacaca'>The number of accounts that will use the services</FormHelperText>
               </FormControl>
             </Stack>
             <Stack
@@ -515,7 +529,7 @@ export default function Signup() {
                   </Button>
                 ) : null}
                 <SignupButton colorScheme="teal" variant="solid" onClick={onSignup} disabled={!isAgreed}>
-                  Signup
+                  To pay
                 </SignupButton>
               </Flex>
             </Stack>)
@@ -534,12 +548,13 @@ export default function Signup() {
             <Captcha isOpen={isOpen} onClose={onModalClose} getCaptchaData={getCaptchaData} successMessage={CaptchaSuccess} />
           </Stack>
         </Flex>}
-        <Flex w={secondColWidths} h='100%' order={flexOrders} zIndex='1' direction='column' justify='center' align='center'>
+        <Flex w={secondColWidths} h='100%' order={flexOrders} zIndex='1' direction='column' justify='center' align='flex-start' pl='50px'>
             <Heading as="h1" size="lg" mt={thanksMarginTs} color='rgb(53, 61, 77)' fontSize={thanksFontSizes} textAlign={headingTextAligns}>{
               isMobile
                 ? 'SIGN UP'
-                : 'About signing up'
+                : 'Full Context Development'
             }</Heading>
+            <Heading as="h2" size="2xl" mt={thanksMarginTs} color='rgb(53, 61, 77)' textAlign='center' fontStyle='italic' pl='60px'>The way to create value with code</Heading>
             {isMobile
               ? <Flex
                   pos='relative'
@@ -570,89 +585,99 @@ export default function Signup() {
             {isMobile && !showDescription ? null : <Box
               w={descriptionWidths}
               maxW='880px'
-              minH='500px'
+              minH='490px'
               m={descriptionMargins}
               borderRadius='10px'
               backgroundColor='transparent'
-              p='25px'
+              pl={descriptionPl}
               color='#6a6a6a'
               boxShadow={descriptionBoxShadows}
             >
               {accountType === 'personal'
                 ? (<>
-                    <Heading as="h2" size="lg">
+                    <Heading as="h2" size="xl" textAlign='center'>
                       <Icon
                         as={IoPersonOutline}
-                        w='1.9rem'
-                        h='1.9rem'
+                        w='2.5rem'
+                        h='2.5rem'
                         mr='11px'
                         pos='relative'
-                        top='-1px'
-                      /><br/>{isMobile? 'Personal account' : 'To a personal account'}
+                        top='-3px'
+                      />The Personal Account
                     </Heading>
-                    <br />
-                    <Text fontSize='1rem' fontWeight='bold'>DESCRIPTION</Text>
-                    <Text fontSize='1.1rem'>
-                      The personal account type is suitable for individuals who want to access the training and/or track the context of
-                      their own solo projects.
-                    </Text>
-                    <br />
-                    <Text fontSize='1rem' fontWeight='bold'>GENERAL</Text>
-                    <Text fontSize='1.1rem'>
-                      Registration is a 2 step process on our site. The first step is to create a user account here.
-                      Once confirmed you will be able to log in and complete the payment step to gain full access to the products.
-                    </Text>
-                    <br />
-                    <Text fontSize='1rem' fontWeight='bold'>PRICING</Text>
-                    <Text fontSize='1.1rem'>
-                      The basic personal account costs 50$/€.
-                      You can get the premium category for an extra 10$/€.
-                      For a better price, consider buying a team account instead.
-                      To see what's included in the price and other details check out our Pricing page.
-                    </Text>
+
+                    <Text fontSize='1.4rem' fontWeight='bold' textAlign='center'>GIVES YOU</Text>
+                    <List
+                      fontSize='1.3rem'
+                      fontWeight='400'
+                      fontFamily='Inter,sans-serif'
+                      m='15px auto 0 auto'
+                      w='430px'
+                      spacing={2.5}
+                      textAlign='start'
+                      
+                    >
+                      <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem'/>Lifetime access to the online book</ListItem>
+                      <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem'/>Simultanious login from up to 4 devices</ListItem>
+                      <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem'/>Membership in our closed communities</ListItem>
+                      <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem'/>The right to contribute to the material</ListItem>
+                      <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem'/>A public showcase of your contributions</ListItem>
+                      <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem'/>All future updates</ListItem>
+                    </List>
+                    <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>See the Features page for an in depth explanation of how contribution work</Text>
                   </>)
                 : (<>
-                    <Heading as="h2" size="lg">
-                      <Icon
-                        as={VscOrganization}
-                        w='1.9rem'
-                        h='1.9rem'
-                        mr='11px'
-                        pos='relative'
-                        top='-1px'
-                      />{isMobile? 'Team account' : 'To a team account'}
-                    </Heading>
-                    <br />
-                    <Text fontSize='1rem' fontWeight='bold'>DESCRIPTION</Text>
-                    <Text fontSize='1.1rem'>
-                      The team accunt type is suitable for groups of 3 or more to get access to the training and/or context map for a discounted price
-                      and share their project data with the team.
-                    </Text>
-                    <br />
-                    <Text fontSize='1rem' fontWeight='bold'>HOW IT WORKS</Text>
-                    <Text fontSize='1.1rem'>
-                      By registering you will create an organization that can actually host many teams and the first team inside it.
-                      You will be able to invite people to your team via email up to the member limit.
-                    </Text>
-                    <br />
-                    <Text fontSize='1rem' fontWeight='bold'>GENERAL</Text>
-                    <Text fontSize='1.1rem'>
-                      Registration is a 2 step process on our site. The first step is to create a user account here.
-                      Once confirmed you will be able to log in and complete the payment step to gain full access to the products.
-                    </Text>
-                    <br />
-                    <Text fontSize='1rem' fontWeight='bold'>PRICING</Text>
-                    <Text fontSize='1.1rem'>
-                      The team account is starting from 45$/€ per account and decreases in multiple steps to 35$/€ per account at or above 100 seats.
-                      The cost of the premium package is starting from an extra 10$/€ per account and ends at plus 5$/€.
-                      To see what's included in the price and other details check out our Pricing page.
-                    </Text>
-                  </>)
+                  <Heading as="h2" size="xl" textAlign='center'>
+                    <Icon
+                      as={VscOrganization}
+                      w='2.5rem'
+                      h='2.5rem'
+                      mr='11px'
+                      pos='relative'
+                      top='-3px'
+                    />The Organization Account
+                  </Heading>
+
+                  <Text fontSize='1.4rem' fontWeight='bold' textAlign='center'>GIVES YOU</Text>
+                  <List
+                    fontSize='1.3rem'
+                    fontWeight='400'
+                    fontFamily='Inter,sans-serif'
+                    m='15px auto 0 auto'
+                    w='520px'
+                    spacing={2.5}
+                    textAlign='start' 
+                  >
+                    <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem'/>A discounted per member price</ListItem>
+                    <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem'/>An organization admin account</ListItem>
+                    <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem'/>Creating teams inside your organization</ListItem>
+                    <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem'/>Inviting users to your teams</ListItem>
+                    <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem'/>Allowing them lifetime access to the online book</ListItem>
+                    <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem'/>All future updates</ListItem>
+                  </List>
+                  <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>See the Features page for an in depth explanation of how teams work</Text>
+                </>)
               }
             </Box>}
           <Box className="paddle-checkout" minW='500px' display='none'/>
         </Flex>
       </Flex>
+      <RegStepper currentStep={2}/>
     </Box>
   )
+}
+
+const RegStepper = ({ currentStep }) => {
+  return <>
+    <HStack justify='center'>
+      <Icon as={currentStep === 1 ? FaRegDotCircle : FaCircle} color='rgba(53, 61, 77, 0.8)'></Icon>
+      <Text color='rgb(53, 61, 77, 0.8)'>Step 1: Account info</Text>
+      <Progress value={currentStep >= 2 ? 100 : 0} w='10%' colorScheme='blackAlpha' size='xs'/>
+      <Icon as={currentStep < 2 ? FaRegCircle : currentStep === 2 ? FaRegDotCircle : FaCircle} color='rgb(53, 61, 77, 0.8)'></Icon>
+      <Text color='rgb(53, 61, 77, 0.8)'>Step 2: Payment</Text>
+      <Progress value={currentStep === 3 ? 100 : 0} w='10%' colorScheme='blackAlpha' size='xs'/>
+      <Icon as={currentStep < 3 ? FaRegCircle : FaCircle} color='rgb(53, 61, 77, 0.8)'></Icon>
+      <Text color='rgb(53, 61, 77, 0.8)'>Step 3: Start reading</Text>
+    </HStack>
+  </>
 }

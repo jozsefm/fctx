@@ -24,6 +24,7 @@ export const SiteFooter = () => {
     top={footerTop}
     justifyContent='center'
     alignItems='center'
+    fontFamily='Rubik, Helvetica Neue, Helvetica, Arial, sans-serif;'
   >
     <Flex flexDirection={wrapperDirection} w='100%' h='100%'>
       <Flex w={footerSectionWidth1} h={footerSectionsHeight} flexDir='column' justifyContent='center' alignItems='center' color='#515151' textAlign='center'>
