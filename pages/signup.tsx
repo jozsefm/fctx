@@ -754,7 +754,10 @@ export default function Signup() {
                   minH='500px'
                   borderRadius='8px'
                 >
-                  <motion.div>
+                  <motion.div
+                    animate={{ scale: [0.8, 1.2], opacity: [0.3, 1] }}
+                    transition={{ repeat: Infinity, repeatType: "reverse", duration: 0.6 }}
+                  >
                     <Icon as={GoCreditCard} fontSize='4rem' color='rgb(53, 61, 77)'/>
                   </motion.div>
                 </Flex> : null}
