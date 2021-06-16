@@ -32,7 +32,8 @@ import {
   ListIcon,
   HStack,
   Progress,
-  Image
+  Image,
+  Skeleton
 } from '@chakra-ui/react'
 import { CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
 import { IoPersonOutline, IoShieldCheckmarkOutline } from 'react-icons/io5'
@@ -51,8 +52,10 @@ import { CaptchaSuccess } from 'components/success/signup/CaptchaSuccess'
 import { noBg, TransparentButtonActiveStyles, TransparentButtonFocusStyles, TransparentButtonHoverStyles } from 'elements/Button'
 import { inputPlaceholderStyles } from 'elements/Input'
 import { MdCheckCircle } from 'react-icons/md'
-import { FaRegCircle, FaRegDotCircle } from 'react-icons/fa'
+import { FaBook, FaRegCircle, FaRegDotCircle } from 'react-icons/fa'
 import { GiCheckMark } from 'react-icons/gi'
+import { FiShoppingCart } from 'react-icons/fi'
+import { IoMdCheckmarkCircleOutline } from 'react-icons/io'
 
 const SignupButton = styled(Button)`
   width: 100px;
@@ -107,7 +110,9 @@ const Agreement = styled(Text)`
   ${unselectable}
 `
 
-const PaddleWrapper = styled(Box)`
+const FilteringBox = ({ hideContent, ...rest }) => <Box {...rest}/>
+
+const PaddleWrapper = styled(FilteringBox)`
   border-radius: 8px;
 
   ${({ hideContent }: any) => {
@@ -137,8 +142,11 @@ const typeChooserMarginBs = ['80px', '80px', '30px', '50px', '50px']
 const signupFormBoxShadows = [null, null, '5px 5px 30px black']
 const descriptionWidths = ['calc(100% - 16px)', 'calc(100% - 16px)', '80%', '90%', null]
 const descriptionMargins = ['58px 8px 80px 8px', '58px 8px 80px 8px', '50px 0 0 0', '70px 0 0 0', '180px 0 0 0']
+const priceMargins = ['58px 8px 80px 8px', '58px 8px 80px 8px', '50px 0 0 0', '70px 0 0 0', '160px 0 0 0']
 const descriptionBoxShadows = ['0 0 30px black', '0 0 30px black', 'none']
 const descriptionPl = ['25px', '0']
+
+const accountInfoInit = { email: '', type: '', quantity: '', name: '', orgName: '', teamName: '', password: '' }
 
 export default function Signup() {
   const teamNameRef: Ref<HTMLInputElement> = useRef()
@@ -151,7 +159,7 @@ export default function Signup() {
   const [show, setShow] = useState(false)
   const [currentStep, setSCurrentStep] = useState(1)
   const [currentPage, setCurrentPage] = useState(1)
-  const [paddleData, setPaddleData] = useState({email: '', type: '', quantity: ''})
+  const [accountData, setAccountData] = useState(accountInfoInit)
   const [isAgreed, setIsAgreed] = useState(false)
   const [isTeamNameValid, setIsTeamNameValid] = useState(true)
   const [isTeamNameValidated, setIsTeamNameValidated] = useState(false)
@@ -173,6 +181,11 @@ export default function Signup() {
   const isMobile: boolean = useBreakpointValue({ base: true, sm: true, md: false })
   const [showDescription, setShowDescription] = useState(false)
   const [paddleLoading, setPaddleLoading] = useState(false)
+  const [perMemberPrice, setPerMemberPrice] = useState(55)
+  const [subTotal, setSubTotal] = useState(0)
+  const [tax, setTax] = useState(0)
+  const [total, setTotal] = useState(0)
+  const [initCheckout, setInitCheckout] = useState(false)
 
   const toggleDescription = useCallback(() => {
     setShowDescription(!showDescription)
@@ -309,12 +322,21 @@ export default function Signup() {
     //TODO reset validation state for unfilled fields.
   }, [])
   
-  const onNextPage = useCallback(() => {
+  const onNextStep = useCallback(() => {
     setSCurrentStep(2)
   }, [])
   
-  const onPrevPage = useCallback(() => {
+  const onPrevStep = useCallback(() => {
     setSCurrentStep(1)
+  }, [])
+   
+  const paddleSuccessHandler = useCallback((data) => {
+    const Paddle = (window as any).Paddle
+    const checkoutId = data.checkout.id
+
+    console.log(data)
+
+    setCurrentPage(3)
   }, [])
 
   useEffect(() => {
@@ -322,14 +344,28 @@ export default function Signup() {
     const waitForPaddleAndSetup = () => {
       const Paddle = (window as any).Paddle
       if (Paddle) {
+        const eventCallback = (data) => {
+          if (data.event === 'Checkout.Loaded') {
+            setPaddleLoading(false)
+          }
+          const tax = data.eventData.checkout.prices.customer.total_tax
+          const total = data.eventData.checkout.prices.customer.total
+          const sub = total - tax
+          setSubTotal(sub)
+          setTax(tax)
+          setTotal(total)
+        }
+
         if (process.env.NEXT_PUBLIC_DEV) {
           Paddle.Environment.set('sandbox')
           Paddle.Setup({
-            vendor: 2447
+            vendor: 2447,
+            eventCallback
           })
         } else {
           Paddle.Setup({
-            vendor: 117982
+            vendor: 117982,
+            eventCallback
           })
         }
       } else if ( i <= 100 ) {
@@ -344,55 +380,95 @@ export default function Signup() {
   }, [])
 
   const toPayClickHandler = useCallback(() => {
-    setCurrentPage(2)
-    setPaddleData({
-      email: emailRef.current.value,
-      type: accountType,
-      quantity: membersRef.current.value
-    })
-    setPaddleLoading(true)
-  }, [emailRef, membersRef, accountType])
-  
-  useEffect(() => {
-    if (currentPage === 2) { // to only run it when the page has changed
-      const Paddle = (window as any).Paddle
-      const { email, type, quantity } = paddleData
-
-      const loadedCallback = () => {
-        setPaddleLoading(false)
-      }
-
-      if (process.env.NEXT_PUBLIC_DEV) {
-        Paddle.Checkout.open({
-          method: 'inline',
-          email,
-          title: 'Full Context Development Book - Personal Plan',
-          product: 12736,
-          allowQuantity: type === 'team',
-          quantity: type === 'team' ? quantity : 1,
-          disableLogout: true,
-          frameTarget: 'paddle-checkout',
-          frameInitialHeight: 600,
-          frameStyle: 'width:100%; min-width:312px; background-color: white; border: none;',
-          loadCallback: loadedCallback
-        })
+    const next = () => {
+      setCurrentPage(2)
+      setAccountData({
+        type: accountType,
+        name: nameRef.current.value,
+        email: emailRef.current.value,
+        password: passwordRef.current.value,
+        orgName: orgNameRef.current.value,
+        teamName: teamNameRef.current.value,
+        quantity: membersRef.current.value,
+      })
+      setPerMemberPrice(getMemberPrice(membersRef.current.value))
+      setPaddleLoading(true)
+      setInitCheckout(true)
+    }
+    const commonFieldsAreValid = isNameValid && isEmailValid && isPasswordValid && nameRef.current.value && emailRef.current.value && passwordRef.current.value
+    const teamFieldsAreValid = isTeamNameValid && teamNameRef.current.value && isOrgNameValid && orgNameRef.current.value && isMembersValid && membersRef.current.value
+    
+    if (accountType === 'personal') {
+      if (commonFieldsAreValid) {
+        next()
       } else {
-        Paddle.Checkout.open({
-          method: 'inline',
-          email,
-          title: 'Full Context Development Book - Personal Plan',
-          product: type === 'personal' ? 600033 : 600033,
-          allowQuantity: type === 'team',
-          quantity: type === 'team' ? quantity : 1,
-          disableLogout: true,
-          frameTarget: 'paddle-checkout',
-          frameInitialHeight: 416,
-          frameStyle: 'width:100%; min-width:312px; background-color: white; border: none;',
-          loadCallback: loadedCallback
-        })
+        setNameValidity()
+        setEmailValidity()
+        setPasswordValidity()
       }
     }
-  }, [currentPage, paddleData])
+
+    if (accountType === 'team') {
+      if (commonFieldsAreValid && teamFieldsAreValid) {
+        next()
+      } else {
+        setTeamNameValidity()
+        setOrgNameValidity()
+        setMembersValidity()
+        setNameValidity()
+        setEmailValidity()
+        setPasswordValidity()
+        if (!teamFieldsAreValid) {
+          setSCurrentStep(1)
+        }
+      }
+    }
+  }, [isTeamNameValid, isOrgNameValid, isMembersValid, isNameValid, isEmailValid, isPasswordValid, teamNameRef, orgNameRef, membersRef, nameRef, emailRef, passwordRef, onOpen, accountType])
+
+  useEffect(() => {
+    if (initCheckout) { // to only run it when the page has rendered the paddle container
+      const Paddle = (window as any).Paddle
+      const { email, type, quantity } = accountData
+
+      const loadedCallback = (data) => {
+        // setPaddleLoading(false)
+      }
+
+      Paddle.Checkout.open({
+        method: 'inline',
+        email,
+        title: 'Full Context Development Book - Personal Plan',
+        product: getProductId(type, quantity, process.env.NEXT_PUBLIC_DEV) ,
+        allowQuantity: type === 'team',
+        quantity: type === 'team' ? quantity : 1,
+        disableLogout: true,
+        frameTarget: 'paddle-checkout',
+        frameInitialHeight: 600,
+        frameStyle: 'width:100%; min-width:312px; background-color: white; border: none;',
+        loadCallback: loadedCallback,
+        successCallback: paddleSuccessHandler
+      })
+
+      setInitCheckout(false)
+    }
+  }, [initCheckout, accountData])
+
+  const onPrevStepClick = useCallback(() => {
+    setCurrentPage(1)
+  }, [])
+
+  useEffect(() => {
+    if (currentPage === 1 && accountData.type !== '') {
+      const { name, email, password, orgName, teamName, quantity } = accountData
+      nameRef.current.value = name
+      emailRef.current.value = email
+      passwordRef.current.value = password
+      orgNameRef.current.value = orgName
+      teamNameRef.current.value = teamName
+      membersRef.current.value = quantity
+      setIsAgreed(true)
+    }
+  }, [currentPage, accountData, nameRef, emailRef, passwordRef, orgNameRef, teamNameRef, membersRef])
   
   return (
     <Box w='100%' marginBottom='80px' pointerEvents='auto'>
@@ -562,14 +638,14 @@ export default function Signup() {
                 </FormControl>
                 <FormControl id="members" isRequired isInvalid={!isMembersValid}>
                   <FormLabel fontWeight='600' color='white'># of members</FormLabel>
-                  <NumberInput defaultValue={3} min={3} max={50000} onBlur={setMembersValidity} borderColor={isMembersValidated && isMembersValid ? '#31FF91' : 'white'}>
+                  <NumberInput defaultValue={3} min={3} max={100} onBlur={setMembersValidity} borderColor={isMembersValidated && isMembersValid ? '#31FF91' : 'white'}>
                     <NumberInputField color='white' ref={membersRef} />
                     <NumberInputStepper>
                       <NumberIncrementStepper color='white' />
                       <NumberDecrementStepper color='white' />
                     </NumberInputStepper>
                   </NumberInput>
-                  <FormErrorMessage>You must provide a number between 3 and 50.000</FormErrorMessage>
+                  <FormErrorMessage>You must provide a number between 3 and 100</FormErrorMessage>
                   <FormHelperText color='#cacaca'>The number of accounts that will use the services</FormHelperText>
                 </FormControl>
               </Stack>
@@ -580,7 +656,7 @@ export default function Signup() {
                 w='100%'
               >
                 <Flex direction='row' justifyContent='center'>
-                  <Checkbox size='md' mr='6px' onChange={handleAgreedClick} />
+                  <Checkbox size='md' mr='6px' onChange={handleAgreedClick} isChecked={isAgreed}/>
                   <Agreement color='white' fontSize='0.7rem'>I read and agree to the <Link href='/legal' as={NextLink} isExternal passHref><LegalLink target='_blank'>legal stuff</LegalLink></Link></Agreement>
                 </Flex>
                 <Flex direction='row' justifyContent='center' alignItems='center' w='100%' pos='relative' mt='24px'>
@@ -588,7 +664,7 @@ export default function Signup() {
                     <Button
                       h="1.75rem"
                       size="sm"
-                      onClick={onPrevPage}
+                      onClick={onPrevStep}
                       _hover={showPasswordIconHoverStyles}
                       _active={noBg}
                       variant='ghost'
@@ -607,7 +683,7 @@ export default function Signup() {
                 <Button
                   h="1.75rem"
                   size="sm"
-                  onClick={onNextPage}
+                  onClick={onNextStep}
                   _hover={showPasswordIconHoverStyles}
                   _active={noBg}
                   variant='ghost'
@@ -774,35 +850,100 @@ export default function Signup() {
                 w={descriptionWidths}
                 maxW='880px'
                 minH='490px'
-                m={descriptionMargins}
+                m={priceMargins}
                 borderRadius='10px'
                 backgroundColor='transparent'
                 pl={descriptionPl}
                 color='#6a6a6a'
                 boxShadow={descriptionBoxShadows}
-              ></Box>
+              >
+                <Flex w='100%' maxW='470px' fontFamily='Inter, sans-serif' m='0 auto 0 auto' justify='center' align='center' direction='column'>
+                  <Icon as={FiShoppingCart} fontSize='2.2rem' />
+                  <Text fontSize='2rem'>You are purchasing</Text>
+                </Flex>
+                <Flex w='100%' maxW='470px' fontFamily='Inter, sans-serif' m='20px auto 0 auto' bg='#eee' p='20px' borderRadius='8px' border='1px solid #dbdbdb' color='black'>
+                  <Flex direction='column' w={accountType === 'personal' ? '90%' : '70%'} justify='flex-start' align='flex-start'>
+                    <Text fontSize='2rem' lineHeight='2.2rem' fontWeight='bold' color='#64acff'><Icon as={FaBook} mr='10px' pos='relative' top='-3px'/>The Online Book</Text>
+                    <Text mt='20px'>Account type: {accountType === 'personal' ? 'Personal' : 'Organization'}</Text>
+                    {accountType === 'team' ? <Text>Team size: {accountData.quantity}</Text> : null}
+                    <Box w='100%' m='25px 0 20px 0' borderBottom='2px solid #8e8e8e59'></Box>
+                    {paddleLoading ? <Skeleton h='10px' w='90%' mb='15px'/> : <Text>Tax:</Text>}
+                    {paddleLoading ? <Skeleton h='10px' w='90%' mb='15px' /> : <Text>Subtotal:</Text>}
+                    {paddleLoading ? <Skeleton h='10px' w='90%' /> : <Text fontWeight='bold'>Final price:</Text>}
+                  </Flex>
+                  <Flex direction='column' w={accountType === 'personal' ? '10%' : '30%'} justify='flex-start' align='flex-end'>
+                    <Text lineHeight='2.2rem'>Price</Text>
+                    <Text mt='20px'>${accountType === 'personal' ? '65' : `${perMemberPrice} / member`}</Text>
+                    {accountType === 'team' ? <Text>${parseInt('' + accountData.quantity) * perMemberPrice}</Text> : null}
+                    <Box w='100%' m='25px 0 20px 0' borderBottom='2px solid #8e8e8e59'></Box>
+                    {paddleLoading ? <Skeleton h='10px' w='90%' mb='15px' /> : <Text>${tax}</Text>}
+                    {paddleLoading ? <Skeleton h='10px' w='90%' mb='15px' /> : <Text>${subTotal}</Text>}
+                    {paddleLoading ? <Skeleton h='10px' w='90%' /> : <Text fontWeight='bold'>${total}</Text>}
+                  </Flex>
+                </Flex>
+              </Box>
             </Flex>
         </>
         : <>
+          <Flex direction='column' align='center' w='100%' minH='86vh'>
+            <Icon as={IoMdCheckmarkCircleOutline} fontSize='4rem' color='#44ff41' mt='20px'/>
+            <Heading size='2xl' color='white' mt='30px'>Thank you for your purchase</Heading>
+            <Text color='white' mt='30px' fontSize='1.2rem'>The payment was successful</Text>
+          </Flex>
         </>
       }
       </Flex>
-      <RegStepper currentPage={currentPage}/>
+      <RegStepper currentPage={currentPage} goBack={onPrevStepClick}/>
     </Box>
   )
 }
 
-const RegStepper = ({ currentPage }) => {
+const RegStepper = ({ currentPage, goBack }) => {
   return <>
     <HStack justify='center'>
-      <Icon as={currentPage === 1 ? FaRegDotCircle : MdCheckCircle} color='rgba(53, 61, 77, 0.8)' fontSize={currentPage === 1 ? null : '1.25rem'} ></Icon>
+      {currentPage === 2 ? 
+        <Button mr='15px' variant="outline" size='sm' onClick={goBack}>
+          <Text fontSize={12} color='#6f6f6f;' fontWeight='bold'>&larr; Previous Step</Text>
+        </Button>
+      : null}
+      <Icon as={currentPage === 1 ? FaRegDotCircle : MdCheckCircle} color={currentPage > 1 ? 'green.500' : 'rgb(53, 61, 77, 0.8)'} fontSize={currentPage === 1 ? null : '1.25rem'} ></Icon>
       <Text color='rgb(53, 61, 77, 0.8)'>Step 1: Account info</Text>
       <Progress value={currentPage >= 2 ? 100 : 0} w='10%' colorScheme='blackAlpha' size='xs'/>
-      <Icon as={currentPage < 2 ? FaRegCircle : currentPage === 2 ? FaRegDotCircle : MdCheckCircle} color='rgb(53, 61, 77, 0.8)' fontSize={currentPage < 2 ? null : currentPage === 2 ? null : '1.25rem'}></Icon>
+      <Icon as={currentPage < 2 ? FaRegCircle : currentPage === 2 ? FaRegDotCircle : MdCheckCircle} color={currentPage === 3 ? 'green.500' : 'rgb(53, 61, 77, 0.8)'} fontSize={currentPage < 2 ? null : currentPage === 2 ? null : '1.25rem'}></Icon>
       <Text color='rgb(53, 61, 77, 0.8)'>Step 2: Payment</Text>
       <Progress value={currentPage === 3 ? 100 : 0} w='10%' colorScheme='blackAlpha' size='xs'/>
-      <Icon as={currentPage < 3 ? FaRegCircle : MdCheckCircle} color='rgb(53, 61, 77, 0.8)' fontSize={currentPage < 3 ? null : '1.25rem'}></Icon>
+      <Icon as={currentPage < 3 ? FaRegCircle : MdCheckCircle} color={currentPage === 3 ? 'green.500' : 'rgb(53, 61, 77, 0.8)'} fontSize={currentPage < 3 ? null : '1.25rem'}></Icon>
       <Text color='rgb(53, 61, 77, 0.8)'>Step 3: Start reading</Text>
     </HStack>
   </>
+}
+
+const getMemberPrice = (memberCount) => {
+  if (memberCount <= 6) {
+    return 54
+  }
+  if (memberCount <= 15) {
+    return 50
+  }
+  if (memberCount <= 50) {
+    return 47.5
+  }
+  return 45
+}
+
+const getProductId = (type, quantiy, isDev) => {
+  if (type === 'personal') {
+    return isDev ? 12736 : 600033
+  } else {
+    if (quantiy <= 6) {
+      return isDev ? 12736 : 600033
+    }
+    if (quantiy <= 15) {
+      return isDev ? 12736 : 600033
+    }
+    if (quantiy <= 50) {
+      return isDev ? 12736 : 600033
+    }
+    return isDev ? 12736 : 600033
+  }
 }

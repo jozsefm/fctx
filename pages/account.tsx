@@ -382,9 +382,9 @@ export default function MyAccount({ ssrUser }) {
                               {EditNameRenderFn}
                             </ControlledTooltip>
                             <Explanation
-                              explanation="Changing you first name only affects what you will see in
+                              explanation="Changing you display name only affects what you will see in
                                 correspondence and on the website, it won't make a difference anywhere else.
-                                Oh and by the way, we don't require your real first name, use whatever you want."
+                                By the way, we don't require your real name, use whatever you want."
                             >
                               {ExplainNameRenderFn}
                             </Explanation>
