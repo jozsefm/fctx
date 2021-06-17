@@ -27,7 +27,6 @@ import Logo from './Logo'
 import { unselectable } from '../styles/util'
 import LogInModalContent from './modal/LogInContent'
 import { ModalViews } from '../constants/singInModal'
-import ConfirmModalContent from './modal/ConfirmContent'
 import { CaptchaModalContent } from './modal/CaptchaContent'
 import { CaptchaSuccess as ConfirmCaptchaSuccess } from './success/confirm/CaptchaSuccess'
 import { CaptchaSuccess as ResetCaptchaSuccess } from './success/reset/CaptchaSuccess'
@@ -418,7 +417,6 @@ const Header = (props) => {
         <ModalOverlay />
         <StyledModalContent w={modalWidths}>
           {(modalContent === ModalViews.SIGNIN_VIEW) && <LogInModalContent onNavigation={setModalContent} onModalClose={onModalClose} loginParams={loginParams}/>}
-          {(modalContent === ModalViews.CONFIRM_VIEW) && <ConfirmModalContent onNavigation={setModalContentOnNavigation} />}
           {(modalContent === ModalViews.FORGOT_VIEW) && <ForgotModalContent onNavigation={setModalContentOnNavigation} />}
           {(modalContent === ModalViews.CAPTCHA_VIEW) && <CaptchaModalContent isOpen={isOpen} handleClose={onClose} getCaptchaData={getCaptchaData} successMessage={getSuccessMessage(action)} />}
         </StyledModalContent>

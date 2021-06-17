@@ -22,8 +22,8 @@ const accountTypes = ['personal', 'team']
 export default async (req: NextApiRequest, res: NextApiResponse) => {
   let email, name, password, accountType, teamDisplayName, members, orgDisplayName, orgHandler, teamHandler, groupId, dynaUser, user, org, team
   const action = req.query?.action as string // It can be a string[] as well per official type declaration
-  const userType = req.cookies['userType']
-  const sessionId = req.cookies['sessionId']
+  const userType = req.cookies['userType'] || 'anonim' // the second option is for signup which is called from the client and doesn't follow the structure of the internal calls from the Captcha API 
+  const sessionId = req.cookies['sessionId'] || req.cookies['fcd-session-id']  // the second option is for signup which is called from the client and doesn't follow the structure of the internal calls from the Captcha API
   // TODO check userType and sessionId are valid befor setting them
   const logger = getLogger({ worker: 'ACCOUNT', userType, sessionId })
 
@@ -257,7 +257,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
         orgHandler,
         Template: isTeamAccount ? 'TeamConfirm' : 'Confirm'
       })
-      logger.send({ message: `Confirm email successfully sent` })
+      logger.send({ message: `Signup notification email successfully sent` })
 
       try {
         await resetLimit(email, 'signup', logger)
@@ -270,32 +270,9 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       
       return res.status(200).send('SUCCESS')
     } catch (error) {
-      logger.send({ message: `Error while sending signup confirmation email`, error })
+      logger.send({ message: `Error while sending signup notification email`, error })
       // roll back user from DBs
-      try {
-        await dbDeleteUser(email, groupId)
-        logger.send({ message: `Removed the account from DynamoDB belonging to the address that failed confirm delivery` })
-      } catch (error) {
-        logger.send({ // Panic
-          message: `Failed to remove the account from DynamoDB belonging to the address that failed confirm delivery`,
-          error,
-          severity: 'FATAL'
-        })
-      }
-
-      if (team) {
-        try {
-          await faunaDeleteUserRecords(sessionId, 'email delivery', user, org, team)
-          logger.send({ message: `Removed the user records from FaunaDB belonging to the address that failed confirm delivery` })
-        } catch (error) {
-          logger.send({ // Panic
-            message: `Failed to remove the user records from FaunaDB belonging to the address that failed confirm delivery`,
-            severity: 'ERROR'
-          })
-        }
-      }
-
-      return res.status(500).send(`012 -- Failed to send confirm email`)
+      return res.status(200).send(`SUCCESS`)
     }
   } else if (action === 'resend') {
     // we do not give feedback to the user about the status of the operation unless a limit is breached,

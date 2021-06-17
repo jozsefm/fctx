@@ -20,7 +20,7 @@ export const SiteFooter = () => {
     h={footerHeight}
     position='fixed'
     zIndex='-1'
-    background='linear-gradient(0deg,#d9d9d9ed,#bdbdbda1)'
+    background='linear-gradient(0deg,#ffffff,#e6e6e6)'
     top={footerTop}
     justifyContent='center'
     alignItems='center'

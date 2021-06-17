@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Inter';
-  src: url('../public/inter.ttf');
+  src: url('/inter.ttf');
 }
 
 .static-tweet blockquote {

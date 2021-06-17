@@ -10,7 +10,6 @@ import {
   InputRightElement,
   Button,
   Stack,
-  useDisclosure,
   Text,
   Heading,
   Box,
@@ -33,22 +32,19 @@ import {
   HStack,
   Progress,
   Image,
-  Skeleton
+  Skeleton,
+  ScaleFade
 } from '@chakra-ui/react'
 import { CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
 import { IoPersonOutline, IoShieldCheckmarkOutline } from 'react-icons/io5'
 import { VscOrganization } from 'react-icons/vsc'
 import { GoCreditCard, GoQuestion, GoX } from 'react-icons/go'
 import styled from '@emotion/styled'
-import { useRouter } from 'next/router'
 import NextLink from 'next/link'
 import Head from 'components/Head'
-import { resultMap } from 'lib/services/captchaResponseHelper'
 import { validPassword } from 'lib/passwordValidator'
 import { unselectable } from 'styles/util'
 import { useEmailValidation } from 'hooks/useEmailValidation'
-import { Captcha } from 'components/Captcha'
-import { CaptchaSuccess } from 'components/success/signup/CaptchaSuccess'
 import { noBg, TransparentButtonActiveStyles, TransparentButtonFocusStyles, TransparentButtonHoverStyles } from 'elements/Button'
 import { inputPlaceholderStyles } from 'elements/Input'
 import { MdCheckCircle } from 'react-icons/md'
@@ -56,6 +52,7 @@ import { FaBook, FaRegCircle, FaRegDotCircle } from 'react-icons/fa'
 import { GiCheckMark } from 'react-icons/gi'
 import { FiShoppingCart } from 'react-icons/fi'
 import { IoMdCheckmarkCircleOutline } from 'react-icons/io'
+import { clientSignup } from 'lib/services/signupClientService'
 
 const SignupButton = styled(Button)`
   width: 100px;
@@ -148,6 +145,22 @@ const descriptionPl = ['25px', '0']
 
 const accountInfoInit = { email: '', type: '', quantity: '', name: '', orgName: '', teamName: '', password: '' }
 
+const eventCallback = (data) => {
+  const win = window as any
+
+  if (data.event === 'Checkout.Loaded') {
+    win.FCD.setPaddleLoading(false)
+  }
+
+  const tax = data.eventData.checkout.prices.customer.total_tax
+  const total = data.eventData.checkout.prices.customer.total
+  const sub = total - tax
+
+  win.FCD.setSubTotal(sub)
+  win.FCD.setTax(tax)
+  win.FCD.setTotal(total)
+}
+
 export default function Signup() {
   const teamNameRef: Ref<HTMLInputElement> = useRef()
   const membersRef: Ref<HTMLInputElement> = useRef()
@@ -176,8 +189,6 @@ export default function Signup() {
   const [pwReqFocus, setPwReqFocus] = useState(false)
   const handleShowPasswordClick = useCallback(() => setShow(!show), [show])
   const handleAgreedClick = useCallback(() => setIsAgreed(!isAgreed), [isAgreed])
-  const { isOpen, onOpen, onClose } = useDisclosure()
-  const router = useRouter()
   const isMobile: boolean = useBreakpointValue({ base: true, sm: true, md: false })
   const [showDescription, setShowDescription] = useState(false)
   const [paddleLoading, setPaddleLoading] = useState(false)
@@ -186,18 +197,28 @@ export default function Signup() {
   const [tax, setTax] = useState(0)
   const [total, setTotal] = useState(0)
   const [initCheckout, setInitCheckout] = useState(false)
+  const [isGenerating, setIsGenerating] = useState(true)
+  const [revealWelcome, setRevealWelcome] = useState(false)
+  const [generationError, setGenerationError] = useState(0)
+
+  useEffect(() => {
+    const win = window as any
+    win.FCD = {
+      setSubTotal,
+      setTax,
+      setTotal,
+      setPaddleLoading
+    }
+
+    return () => {
+      win.FCD = null
+      delete win.FCD
+    }
+  }, [])
 
   const toggleDescription = useCallback(() => {
     setShowDescription(!showDescription)
   }, [showDescription])
-
-  const onModalClose = useCallback((answerState, captchaError) => {
-    if (answerState.result === resultMap.CORRECT && !captchaError) {
-      // router.push(`/?action=signup&u=${emailRef.current.value}${accountType === 'personal' ? '' : `&o=${orgNameRef.current.value}&t=${teamNameRef.current.value}`}`)
-      router.push('/')
-    }
-    onClose()
-  }, [onClose, router, emailRef])
 
   const setTeamNameValidity = useCallback(() => {
     const teamName = teamNameRef.current?.value
@@ -250,46 +271,10 @@ export default function Signup() {
     setIsPasswordValidated(true)
   }, [passwordRef, setIsPasswordValid])
 
-  const onSignup = useCallback(() => {
-    const commonFieldsAreValid = isNameValid && isEmailValid && isPasswordValid && nameRef.current.value && emailRef.current.value && passwordRef.current.value
-    const teamFieldsAreValid = isTeamNameValid && teamNameRef.current.value && isOrgNameValid && orgNameRef.current.value && isMembersValid && membersRef.current.value
-    
-    if (accountType === 'personal') {
-      if (commonFieldsAreValid) {
-        onOpen()
-      } else {
-        setNameValidity()
-        setEmailValidity()
-        setPasswordValidity()
-      }
-    }
-
-    if (accountType === 'team') {
-      if (commonFieldsAreValid && teamFieldsAreValid) {
-        onOpen()
-      } else {
-        setTeamNameValidity()
-        setOrgNameValidity()
-        setMembersValidity()
-        setNameValidity()
-        setEmailValidity()
-        setPasswordValidity()
-        if (!teamFieldsAreValid) {
-          setSCurrentStep(1)
-        }
-      }
-    }
-  }, [isTeamNameValid, isOrgNameValid, isMembersValid, isNameValid, isEmailValid, isPasswordValid, teamNameRef, orgNameRef, membersRef, nameRef, emailRef, passwordRef, onOpen, accountType])
-
-  const getCaptchaData = useCallback(() => {
-    const teamName = teamNameRef.current?.value
-    const organizationName = orgNameRef.current?.value
-    const members = membersRef.current?.value
-    const name = nameRef.current.value
-    const email = emailRef.current.value
-    const password = passwordRef.current.value
-    const capthaData: any = {
-      action: 'SIGNUP',
+  const finishSignup = useCallback(async () => {
+    const win = window as any
+    const { name, email, password, orgName, teamName, quantity } = win.FCD.accountData
+    const signupData: any = {
       name,
       email,
       password,
@@ -297,13 +282,29 @@ export default function Signup() {
     }
 
     if (accountType === 'team') {
-      capthaData.teamName = teamName
-      capthaData.organizationName = organizationName
-      capthaData.members = parseInt(members)
+      signupData.teamName = teamName
+      signupData.organizationName = orgName
+      signupData.members = parseInt(quantity)
     }
     
-    return capthaData
-  }, [teamNameRef.current, orgNameRef.current, membersRef.current, nameRef.current, emailRef.current, passwordRef.current, accountType])
+    try {
+      setIsGenerating(true)
+      const fiveSec = setTimeout(() => {
+        setGenerationError(5)
+      }, 5000)
+
+      const thirtySec = setTimeout(() => {
+        setGenerationError(30)
+      }, 30000)
+      await clientSignup(signupData)
+      clearTimeout(fiveSec)
+      clearTimeout(thirtySec)
+      setIsGenerating(false)
+      setGenerationError(0)
+    } catch (error) {
+      // TODO
+    }
+  }, [accountData, accountType])
   
   const togglePwReqHighlight = useCallback(() => {
     setPwReqFocus(!pwReqFocus)
@@ -331,12 +332,12 @@ export default function Signup() {
   }, [])
    
   const paddleSuccessHandler = useCallback((data) => {
-    const Paddle = (window as any).Paddle
     const checkoutId = data.checkout.id
 
     console.log(data)
 
     setCurrentPage(3)
+    finishSignup()
   }, [])
 
   useEffect(() => {
@@ -344,18 +345,6 @@ export default function Signup() {
     const waitForPaddleAndSetup = () => {
       const Paddle = (window as any).Paddle
       if (Paddle) {
-        const eventCallback = (data) => {
-          if (data.event === 'Checkout.Loaded') {
-            setPaddleLoading(false)
-          }
-          const tax = data.eventData.checkout.prices.customer.total_tax
-          const total = data.eventData.checkout.prices.customer.total
-          const sub = total - tax
-          setSubTotal(sub)
-          setTax(tax)
-          setTotal(total)
-        }
-
         if (process.env.NEXT_PUBLIC_DEV) {
           Paddle.Environment.set('sandbox')
           Paddle.Setup({
@@ -381,8 +370,9 @@ export default function Signup() {
 
   const toPayClickHandler = useCallback(() => {
     const next = () => {
-      setCurrentPage(2)
-      setAccountData({
+      const win = window as any
+      
+      const accountData = {
         type: accountType,
         name: nameRef.current.value,
         email: emailRef.current.value,
@@ -390,7 +380,11 @@ export default function Signup() {
         orgName: orgNameRef.current.value,
         teamName: teamNameRef.current.value,
         quantity: membersRef.current.value,
-      })
+      }
+      win.FCD.accountData = accountData
+      
+      setAccountData(accountData)
+      setCurrentPage(2)
       setPerMemberPrice(getMemberPrice(membersRef.current.value))
       setPaddleLoading(true)
       setInitCheckout(true)
@@ -423,16 +417,12 @@ export default function Signup() {
         }
       }
     }
-  }, [isTeamNameValid, isOrgNameValid, isMembersValid, isNameValid, isEmailValid, isPasswordValid, teamNameRef, orgNameRef, membersRef, nameRef, emailRef, passwordRef, onOpen, accountType])
+  }, [isTeamNameValid, isOrgNameValid, isMembersValid, isNameValid, isEmailValid, isPasswordValid, teamNameRef, orgNameRef, membersRef, nameRef, emailRef, passwordRef, accountType])
 
   useEffect(() => {
     if (initCheckout) { // to only run it when the page has rendered the paddle container
       const Paddle = (window as any).Paddle
-      const { email, type, quantity } = accountData
-
-      const loadedCallback = (data) => {
-        // setPaddleLoading(false)
-      }
+      const { email, type, quantity } = accountData 
 
       Paddle.Checkout.open({
         method: 'inline',
@@ -445,7 +435,6 @@ export default function Signup() {
         frameTarget: 'paddle-checkout',
         frameInitialHeight: 600,
         frameStyle: 'width:100%; min-width:312px; background-color: white; border: none;',
-        loadCallback: loadedCallback,
         successCallback: paddleSuccessHandler
       })
 
@@ -467,6 +456,11 @@ export default function Signup() {
       teamNameRef.current.value = teamName
       membersRef.current.value = quantity
       setIsAgreed(true)
+    }
+    if (currentPage === 3) {
+      setTimeout(() => {
+        setRevealWelcome(true)
+      }, 1000)
     }
   }, [currentPage, accountData, nameRef, emailRef, passwordRef, orgNameRef, teamNameRef, membersRef])
   
@@ -691,7 +685,6 @@ export default function Signup() {
                   Next ➞
                 </Button>
               </Flex>
-              <Captcha isOpen={isOpen} onClose={onModalClose} getCaptchaData={getCaptchaData} successMessage={CaptchaSuccess} />
             </Stack>
           </Flex>}
           <Flex w={secondColWidths} h='100%' order={flexOrders} zIndex='1' direction='column' justify='center' align='flex-start' pl='50px'>
@@ -889,6 +882,24 @@ export default function Signup() {
             <Icon as={IoMdCheckmarkCircleOutline} fontSize='4rem' color='#44ff41' mt='20px'/>
             <Heading size='2xl' color='white' mt='30px'>Thank you for your purchase</Heading>
             <Text color='white' mt='30px' fontSize='1.2rem'>The payment was successful</Text>
+            <ScaleFade in={revealWelcome} initialScale={0.7}>
+              <Flex direction='column' align='center'>
+                <Text color='black' mt='160px' fontSize='1.8rem'>Welcome in our community {accountData.name}!</Text>
+                {/* <Text color='black' mt='30px' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center'>We are really glad you joined us on the journey of improving the software engineering industry. Our hope is that you will find a lot of valuable information through the book you just bought, we are sure it will help you to become a better and more successful developer.</Text> */}
+                <Text color='black' mt='30px' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>Your account is being generated</Text>
+                <Text color='black' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>Once done you can log in automatically using the button below.</Text>
+                <Text color='black' mt='10px' fontSize='0.95rem' maxW='700px' w='90%' textAlign='center' fontStyle='italic'><sup>*</sup>Our payment provider Paddle sent the receipt to your email address.</Text>
+                {generationError === 5
+                  ? <Text color='#64acff' mt='20px' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>The process seems to take more time than usual but it's still normal, please wait a bit more.</Text>
+                  : generationError === 30
+                    ? <Text color='red.500' mt='20px' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>It's so emberassing but our system likely run into a major technical issue. Don't worry, your payment is recorded. Please contact support and we will fix your account manually.</Text>  
+                    : null
+                }
+                <Button m='50px' variant="solid" size='md' onClick={null} colorScheme='purple' isLoading={isGenerating} loadingText='We are working'>
+                  <Text fontWeight='bold'>Get Started</Text>
+                </Button>  
+              </Flex>
+            </ScaleFade>  
           </Flex>
         </>
       }
@@ -912,7 +923,7 @@ const RegStepper = ({ currentPage, goBack }) => {
       <Icon as={currentPage < 2 ? FaRegCircle : currentPage === 2 ? FaRegDotCircle : MdCheckCircle} color={currentPage === 3 ? 'green.500' : 'rgb(53, 61, 77, 0.8)'} fontSize={currentPage < 2 ? null : currentPage === 2 ? null : '1.25rem'}></Icon>
       <Text color='rgb(53, 61, 77, 0.8)'>Step 2: Payment</Text>
       <Progress value={currentPage === 3 ? 100 : 0} w='10%' colorScheme='blackAlpha' size='xs'/>
-      <Icon as={currentPage < 3 ? FaRegCircle : MdCheckCircle} color={currentPage === 3 ? 'green.500' : 'rgb(53, 61, 77, 0.8)'} fontSize={currentPage < 3 ? null : '1.25rem'}></Icon>
+      <Icon as={currentPage < 3 ? FaRegCircle : FaRegDotCircle} color='rgb(53, 61, 77, 0.8)' fontSize={currentPage < 3 ? null : '1.25rem'}></Icon>
       <Text color='rgb(53, 61, 77, 0.8)'>Step 3: Start reading</Text>
     </HStack>
   </>

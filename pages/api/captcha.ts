@@ -7,7 +7,7 @@ import { qa } from '../../constants/QandA'
 import { normalize } from '../../lib/normalizeString'
 
 const allowedRequestTypes = ['GET', 'POST']
-const actionTypes = ['SIGNUP', 'CONFIRM_RESEND', 'FORGOT_PASSWORD', 'FORGOT_TEAM', 'NEW_PASSWORD', 'ACCEPT_INVITE']
+const actionTypes = ['FORGOT_PASSWORD', 'FORGOT_TEAM', 'NEW_PASSWORD', 'ACCEPT_INVITE']
 
 export default async function (req: NextApiRequest & { session?: Session }, res: NextApiResponse) {
   const userType = 'anonim'
@@ -89,37 +89,7 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
       if (question && question[3] === answer) {
         logger.send({ message: `Correct answer identified.` })
 
-        if (action === 'SIGNUP') {
-          try {
-            const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/account/signup`, {
-              body: JSON.stringify({ data, userType, sessionId }), method: 'POST', headers: {
-                'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY,
-                'Cookie': `userType=${userType}; sessionId=${sessionId}`
-              },
-              credentials: 'include'
-            })
-            const message = await result.text()
-            return res.status(result.status).json({ result: 'CORRECT', message })
-          } catch (error) {
-            logger.send({ message: `Error calling the Account API.`, error })
-            return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
-          }
-        } else if (action === 'CONFIRM_RESEND') { // TODO extract these two blocks to a single function
-          try {
-            const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/account/resend`, {
-              body: JSON.stringify({ data, userType, sessionId }), method: 'POST', headers: {
-                'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY,
-                'Cookie': `userType=${userType}; sessionId=${sessionId}`
-              },
-              credentials: 'include'
-            })
-            const message = await result.text()
-            return res.status(result.status).json({ result: 'CORRECT', message })
-          } catch (error) {
-            logger.send({ message: `Error calling the Account API.`, error })
-            return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
-          }
-        } else if (action === 'FORGOT_PASSWORD') { // TODO extract these three blocks to a single function
+        if (action === 'FORGOT_PASSWORD') { // TODO extract these three blocks to a single function
           try {
             const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/account/reset`, {
               body: JSON.stringify({ data, userType, sessionId }), method: 'POST', headers: {

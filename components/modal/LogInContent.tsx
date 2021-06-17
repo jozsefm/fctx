@@ -87,10 +87,6 @@ const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
   const isMobile: boolean = useBreakpointValue({ base: true, sm: true, md: false })
   const tooltipStart: any = useBreakpointValue({ base: 'auto-end', md: 'right-end' })
 
-  const onConfirmationNavigation = useCallback(() => {
-    onNavigation(ModalViews.CONFIRM_VIEW)
-  }, [onNavigation])
-
   const onForgotNavigation = useCallback(() => {
     onNavigation(ModalViews.FORGOT_VIEW)
   }, [onNavigation])
@@ -364,7 +360,7 @@ const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
       </ModalBody>
 
       <ModalFooter mb='5px'>
-        <HStack justify='space-between' w='100%' p='0 5px'>
+        <HStack justify='center' w='100%' p='0 5px'>
           <Button
             size='sm'
             bg='transparent'
@@ -373,15 +369,6 @@ const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
             _focus={TextButtonsFocusStyles}
             _active={TextButtonsActiveStyles}>
             <Text fontSize={12} color='#6f6f6f;' fontWeight='bold'>Forgot something ➞</Text>
-          </Button>
-          <Button
-            size='sm'
-            bg='transparent'
-            onClick={onConfirmationNavigation}
-            _hover={TextButtonsHoverStyles}
-            _focus={TextButtonsFocusStyles}
-            _active={TextButtonsActiveStyles}>
-            <Text fontSize={12} color='#6f6f6f;' fontWeight='bold'>Resend confirmation ➞</Text>
           </Button>
         </HStack>
       </ModalFooter>
