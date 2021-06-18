@@ -27,7 +27,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     return res.end()
   }
 
-  logger.send({ message: `Paddle webhook notification received`, data: JSON.stringify(data) })
+  logger.send({ message: `Processed Paddle webhook notification`, data: JSON.stringify(data) })
   return res.send(200)
 }
 
