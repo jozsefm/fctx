@@ -35,9 +35,9 @@ export function getLogger(config) {
   let _config = { ...config }
 
   const logger = {
-    send: async params => {
+    send: params => {
       try {
-        await sendLog({
+        return sendLog({
           ..._config,
           ...params
         })

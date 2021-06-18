@@ -15,17 +15,17 @@ export default async (req, res) => {
   logger.config({action: 'acceptinvite'})
 
   if (req.method !== 'POST') {
-    logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
+    await logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
     return res.end()
   }
 
   if (!isAuthorized(req)) {
-    logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
+    await logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
     return res.end()
   }
 
   if (!sessionId || !userType) {
-    logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
+    await logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
     return res.end()
   }
 
@@ -34,12 +34,12 @@ export default async (req, res) => {
   try {
     data = JSON.parse(req.body).data
   } catch (error) {
-    logger.send({ message: 'Bad request - malformed action data', error, severity: 'WARNING' })
+    await logger.send({ message: 'Bad request - malformed action data', error, severity: 'WARNING' })
     return res.status(400).send(br('018', 'Malformed action data'))
   }
 
   if (!data) {
-    logger.send({message: `Bad request - missing the data parameter`, severity: 'WARNING' })
+    await logger.send({message: `Bad request - missing the data parameter`, severity: 'WARNING' })
     return res.status(400).send(br('003', 'Missing parameters'))
   }
 
@@ -49,17 +49,17 @@ export default async (req, res) => {
 
   // TODO no logging for these event for now - it might overwhelm the logger service
   if (!inviteToken || !emailToken) {
-    logger.send({ message: `Creating invited user attempt without inviteToken: ${!inviteToken} and/or emailToken: ${!emailToken}`, severity: 'WARNING'})
+    await logger.send({ message: `Creating invited user attempt without inviteToken: ${!inviteToken} and/or emailToken: ${!emailToken}`, severity: 'WARNING'})
     return res.end()
   }
 
   if (!inviteToken.length || inviteToken.length > 36) {
-    logger.send({ message: `Creating invited user attempt with invalid inviteToken. First 36 characters: ${inviteToken.slice(0, 36)}`, severity: 'WARNING'})
+    await logger.send({ message: `Creating invited user attempt with invalid inviteToken. First 36 characters: ${inviteToken.slice(0, 36)}`, severity: 'WARNING'})
     return res.end()
   }
 
   if (emailToken !== process.env.EMAIL_TOKEN) {
-    logger.send({ message: `Creating invited user attempt with wrong emailToken`, severity: 'WARNING'})
+    await logger.send({ message: `Creating invited user attempt with wrong emailToken`, severity: 'WARNING'})
     return res.end()
   }
 
@@ -74,13 +74,13 @@ export default async (req, res) => {
   //-------------- RATE LIMITING END -------------------
 
   if (!password.length || password.length > 100) {
-    logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length} - likely a bot or attacker`, severity: 'WARNING' })
+    await logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length} - likely a bot or attacker`, severity: 'WARNING' })
     return res.status(400).send((br('020', 'Wrong password')))
   }
   
   const passwordTestResult = validPassword(password)
   if (passwordTestResult?.errors?.length) {
-    logger.send({ message: `Invalid password was used - likely a bot or attacker`, severity: 'WARNING' })
+    await logger.send({ message: `Invalid password was used - likely a bot or attacker`, severity: 'WARNING' })
     return res.status(403).send('015 -- Stop right there criminal scum!')
   }
 
@@ -90,10 +90,10 @@ export default async (req, res) => {
   } catch (error) {
     if (error && error.name === 'NotFound') {
       // TODO inform the user that the invitation has been already used
-      logger.send({message: `Attempt to accept an invitation using a non-existent inviteToken: ${inviteToken}`, severity: 'ERROR'})
+      await logger.send({message: `Attempt to accept an invitation using a non-existent inviteToken: ${inviteToken}`, severity: 'ERROR'})
       return res.status(400).send('030 -- Incorrect token')
     } else {
-      logger.send({message: `FaunaDB error while querying the user by inviteToken: ${inviteToken}`, db: 'fauna', error})
+      await logger.send({message: `FaunaDB error while querying the user by inviteToken: ${inviteToken}`, db: 'fauna', error})
       return res.status(500).send('057 -- Database error while fetching invited user data')
     }
   }
@@ -103,7 +103,7 @@ export default async (req, res) => {
   const expired = (now - expiryStart) > INVITE_TIME_LIMIT
   if (expired) {
     // Display a message on the UI so the users would know what's the case
-    logger.send({message: `The user: ${user?.data?.email} tried to accept their invitation using an expired link with start time: ${expiryStart} - by inviteToken: ${inviteToken}`})
+    await logger.send({message: `The user: ${user?.data?.email} tried to accept their invitation using an expired link with start time: ${expiryStart} - by inviteToken: ${inviteToken}`})
     return res.status(400).send(`060 -- Invite link expired`)
   }
 
@@ -124,7 +124,7 @@ export default async (req, res) => {
       )
     )
   } catch (error) {
-    logger.send({message: `Error while storing the acceptance of an invitation by inviteToken: ${inviteToken}`, db: 'fauna', error})
+    await logger.send({message: `Error while storing the acceptance of an invitation by inviteToken: ${inviteToken}`, db: 'fauna', error})
     return res.status(500).send('061 -- DB error while updating status')
   }
 
@@ -133,10 +133,10 @@ export default async (req, res) => {
     team = await faunaGetTeamByTeamId(Object.keys(user.data.teams)[0])
   } catch (error) {
     if (error && error.name === 'NotFound') {
-      logger.send({ message: `The team stored for invited user doesn't exists`, db: 'fauna', severity: 'FATAL' })
+      await logger.send({ message: `The team stored for invited user doesn't exists`, db: 'fauna', severity: 'FATAL' })
       return res.status(400).json({ message: `058 -- Internal error` })
     } else {
-      logger.send({ message: `Error while querying the team for invited user of inviteToken: ${inviteToken}`, error, db: 'fauna' })
+      await logger.send({ message: `Error while querying the team for invited user of inviteToken: ${inviteToken}`, error, db: 'fauna' })
       return res.status(500).json({ message: `059 -- Database error while fetching invited user data` })
     }
   }
@@ -155,12 +155,12 @@ export default async (req, res) => {
       )
     )
   } catch (error) {
-    logger.send({message: `Error while storing the acceptance of an invitation by inviteToken: ${inviteToken}`, db: 'fauna', error})
+    await logger.send({message: `Error while storing the acceptance of an invitation by inviteToken: ${inviteToken}`, db: 'fauna', error})
     return res.status(500).send('061 -- DB error while updating status')
   }
 
   await resetLimit(inviteToken, 'invite', logger)
-  logger.send({message: `Success`, email: user.data.email, inviteToken})
+  await logger.send({message: `Success`, email: user.data.email, inviteToken})
   return res.status(200).end()
   
 }

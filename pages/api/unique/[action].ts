@@ -18,29 +18,29 @@ export default withSession(async (req, res) => {
   const logger = getLogger({ worker: 'UNIQUE CHECK', userType, identity, sessionId })
 
   if (!allowedMethods.includes(req.method)) {
-    logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
+    await logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
     return res.end()
   }
 
   if (!action) {
-    logger.send({message: `Access attempt without action`, severity: 'WARNING' })
+    await logger.send({message: `Access attempt without action`, severity: 'WARNING' })
     return res.end()
   }
 
   if (!actionTypes.includes(action)) {
-    logger.send({ message: `Bad request - wrong action: ${action.slice(0, 30)}`, severity: 'WARNING' })
+    await logger.send({ message: `Bad request - wrong action: ${action.slice(0, 30)}`, severity: 'WARNING' })
     return res.status(400).json({message: br('004', 'Wrong action')})
   }
   
   logger.config({action})
 
   if (!isAuthorized(req)) {
-    logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
+    await logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
     return res.end()
   }
 
   if (!sessionId || !userType) {
-    logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
+    await logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
     return res.end()
   }
 

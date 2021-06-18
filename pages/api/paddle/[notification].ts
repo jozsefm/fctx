@@ -1,6 +1,6 @@
 import { NextApiRequest, NextApiResponse } from 'next'
 import crypto from 'crypto'
-import Serialize from 'php-serialize'
+import { serialize } from 'php-serialize'
 import { getLogger } from 'lib/logger'
 
 const notificationTypes = ['purchase', 'alert']
@@ -11,23 +11,17 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   const notification = req.query?.notification as string // It can be a string[] as well per official type declaration
   
   if (!validSource) {
-    logger.send({ message: 'Non Paddle initiated webhook API call', severity: 'ATTACK' })
+    await logger.send({ message: 'Non Paddle initiated webhook API call', severity: 'ATTACK' })
     return res.end()
   }
 
   if (!notificationTypes.includes(notification)) {
-    logger.send({ message: 'Paddle initiated wrong webhook API call', severity: 'ATTACK' })
+    await logger.send({ message: 'Paddle initiated wrong webhook API call', severity: 'ATTACK' })
   }
 
-  let data
-  try {
-    data = JSON.parse(req.body)
-  } catch (error) {
-    logger.send({ message: 'Failed to parse Paddle webhook request body', error })
-    return res.end()
-  }
+  let data = req.body
 
-  logger.send({ message: `Paddle webhook notification received`, data: JSON.stringify(data) })
+  await logger.send({ message: `Processed Paddle webhook notification`, data: JSON.stringify(data) })
   return res.send(200)
 }
 
@@ -70,26 +64,26 @@ function ksort(obj){
 
 function validateWebhook(jsonObj, logger) {
   try {
-    const mySig = Buffer.from(jsonObj.p_signature, 'base64')
+    const paddleSignature = Buffer.from(jsonObj.p_signature, 'base64')
     delete jsonObj.p_signature
-    jsonObj = ksort(jsonObj)
+    jsonObj = ksort(jsonObj) // it's a side effect that replaces the orignial req.body
     for (let property in jsonObj) {
       if (jsonObj.hasOwnProperty(property) && (typeof jsonObj[property]) !== 'string') {
-            if (Array.isArray(jsonObj[property])) {
-                jsonObj[property] = jsonObj[property].toString()
-            } else {
-                jsonObj[property] = JSON.stringify(jsonObj[property])
-            }
+        if (Array.isArray(jsonObj[property])) {
+            jsonObj[property] = jsonObj[property].toString()
+        } else {
+            jsonObj[property] = JSON.stringify(jsonObj[property])
         }
+      }
     }
-    const serialized = Serialize.serialize(jsonObj)
+    const serialized = serialize(jsonObj)
     const verifier = crypto.createVerify('sha1')
     verifier.update(serialized)
     verifier.end()
-    const verification = verifier.verify(publicKey, mySig)
+    const verification = verifier.verify(publicKey, paddleSignature)
     return verification
   } catch (error) {
-    logger.send({ message: 'Verifying Paddle Webhook thrown an error', severity: 'FATAL', error})
+    logger.send({ message: 'Verifying Paddle Webhook thrown an error', error})
     return false
   }
 }

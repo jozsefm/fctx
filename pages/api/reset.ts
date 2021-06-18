@@ -15,17 +15,17 @@ export default async (req, res) => {
   const logger = getLogger({ worker: 'RESET' })
 
   if (req.method !== 'POST') {
-    logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
+    await logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
     return res.end()
   }
 
   if (!isAuthorized(req)) {
-    logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
+    await logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
     return res.end()
   }
 
   if (!sessionId || !userType) {
-    logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
+    await logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
     return res.end()
   }
 
@@ -34,12 +34,12 @@ export default async (req, res) => {
   try {
     data = JSON.parse(req.body).data
   } catch (error) {
-    logger.send({ message: 'Bad request - malformed action data', error, severity: 'WARNING' })
+    await logger.send({ message: 'Bad request - malformed action data', error, severity: 'WARNING' })
     return res.status(400).send(br('018', 'Malformed action data'))
   }
 
   if (!data) {
-    logger.send({message: `Bad request - missing the data parameter`, severity: 'WARNING' })
+    await logger.send({message: `Bad request - missing the data parameter`, severity: 'WARNING' })
     return res.status(400).send(br('003', 'Missing parameters'))
   }
 
@@ -49,17 +49,17 @@ export default async (req, res) => {
 
   // TODO no logging for these event for now - it might overwhelm the logger service
   if (!resetToken || !token) {
-    logger.send({ message: `Reset password attempt without resetToken: ${!resetToken} and/or token: ${!token}`, severity: 'WARNING'})
+    await logger.send({ message: `Reset password attempt without resetToken: ${!resetToken} and/or token: ${!token}`, severity: 'WARNING'})
     return res.end()
   }
 
   if (!resetToken.length || resetToken.length > 36) {
-    logger.send({ message: `Reset password attempt with invalid resetToken. First 36 characters: ${resetToken.slice(0, 36)}`, severity: 'WARNING'})
+    await logger.send({ message: `Reset password attempt with invalid resetToken. First 36 characters: ${resetToken.slice(0, 36)}`, severity: 'WARNING'})
     return res.end()
   }
 
   if (token !== process.env.EMAIL_TOKEN) {
-    logger.send({ message: `Reset password attempt with wrong token`, severity: 'WARNING'})
+    await logger.send({ message: `Reset password attempt with wrong token`, severity: 'WARNING'})
     return res.end()
   }
 
@@ -74,13 +74,13 @@ export default async (req, res) => {
   //-------------- RATE LIMITING END -------------------
 
   if (!password.length || password.length > 100) {
-    logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length} - likely a bot or attacker`, severity: 'WARNING' })
+    await logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length} - likely a bot or attacker`, severity: 'WARNING' })
     return res.status(400).send((br('020', 'Wrong password')))
   }
   
   const passwordTestResult = validPassword(password)
   if (passwordTestResult?.errors?.length) {
-    logger.send({ message: `Invalid password was used - likely a bot or attacker`, severity: 'WARNING' })
+    await logger.send({ message: `Invalid password was used - likely a bot or attacker`, severity: 'WARNING' })
     return res.status(403).send('015 -- Stop right there criminal scum!')
   }
 
@@ -91,7 +91,7 @@ export default async (req, res) => {
     const now = Date.now()
     const expired = (now - expiryStart) > TIME_LIMIT
     if (expired) {
-      logger.send({message: `The user: ${user?.data?.email} tried to reset their password using an expired link with start time: ${expiryStart} - by resetToken: ${resetToken}`})
+      await logger.send({message: `The user: ${user?.data?.email} tried to reset their password using an expired link with start time: ${expiryStart} - by resetToken: ${resetToken}`})
       return res.status(400).send(`028 -- Reset link expired`)
     }
     try {
@@ -105,7 +105,7 @@ export default async (req, res) => {
             q.Delete(token)
           )
         } catch (error) {
-          logger.send({message: `FaunaDB error while deleting session tokens for password reset by resetToken: ${resetToken}` , error})
+          await logger.send({message: `FaunaDB error while deleting session tokens for password reset by resetToken: ${resetToken}` , error})
         }
       })
 
@@ -129,36 +129,36 @@ export default async (req, res) => {
         const collection = await dbQueryUserByAccountId(user.data.email)
         dynaUser = collection?.Items && collection.Items[0]
       } catch (error) {
-        logger.send({ message: `DynamoDB error  while checking if an account exists for: ${user.data.email}`, error })
+        await logger.send({ message: `DynamoDB error  while checking if an account exists for: ${user.data.email}`, error })
         // In this case I let the code further execute, because even if we can't send a notification the operation was successful
       }
 
       if (!(dynaUser) ) {
         // this really shouldn't happen
-        logger.send({ message: `Tried to reset password for an account that's in FaunaDB but doesn't exist in DynamoDB: ${user.data.email}, resetToken: ${resetToken}`, db: 'dynamo', severity: 'FATAL' })
+        await logger.send({ message: `Tried to reset password for an account that's in FaunaDB but doesn't exist in DynamoDB: ${user.data.email}, resetToken: ${resetToken}`, db: 'dynamo', severity: 'FATAL' })
       } else {
         try {
           await sendPasswordUpdateNotification(dynaUser.email.S, dynaUser.name.S)
-          logger.send({message: `New password notification email sent to: ${user?.data?.email} by resetToken: ${resetToken}`})
+          await logger.send({message: `New password notification email sent to: ${user?.data?.email} by resetToken: ${resetToken}`})
         } catch (error) {
-          logger.send({message: `Failed to deliver new password notification email to: ${user?.data?.email} by resetToken: ${resetToken}`, error})
+          await logger.send({message: `Failed to deliver new password notification email to: ${user?.data?.email} by resetToken: ${resetToken}`, error})
         }
       }
 
       await resetLimit(resetToken, 'reset', logger)
       await resetLimit(resetToken, 'login', logger)
-      logger.send({message: `Password reset by resetToken: ${resetToken}`, email: dynaUser.email.S})
+      await logger.send({message: `Password reset by resetToken: ${resetToken}`, email: dynaUser.email.S})
       return res.status(200).end()
     } catch (error) {
-      logger.send({message: `FaunaDB error while updating password reset status by resetToken: ${resetToken}` , error})
+      await logger.send({message: `FaunaDB error while updating password reset status by resetToken: ${resetToken}` , error})
       return res.status(500).send('029 -- DB error while updating status')
     }
   } catch (error) {
     if (error && error.name === 'NotFound') {
-      logger.send({message: `Attempt to reset password for an account using a non-existent resetToken: ${resetToken}`, error})
+      await logger.send({message: `Attempt to reset password for an account using a non-existent resetToken: ${resetToken}`, error})
       return res.status(400).send('030 -- Incorrect token')
     } else {
-      logger.send({message: `FaunaDB error while querying the user by resetToken: ${resetToken}` , error})
+      await logger.send({message: `FaunaDB error while querying the user by resetToken: ${resetToken}` , error})
       return res.status(500).send('029 -- DB error while updating status')
     }
   }

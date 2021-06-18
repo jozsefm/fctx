@@ -47,15 +47,15 @@ export default withSession(async (req, res) => {
     try {
       org = await faunaGetOrgByOrgId(orgId)
       if (!Object.keys(org?.data?.teams)?.length) {
-        logger.send({ message: `Invalid organization data`, db: 'fauna', severity: 'FATAL' })
+        await logger.send({ message: `Invalid organization data`, db: 'fauna', severity: 'FATAL' })
         return res.status(500).json({ message: `035 -- Invalid org data in FaunaDB` })
       }
     } catch (error) {
       if (error && error.name === 'NotFound') {
-        logger.send({ message: `The organization saved in user session was not found in the database`, orgId, accountId, severity: 'FATAL' })
+        await logger.send({ message: `The organization saved in user session was not found in the database`, orgId, accountId, severity: 'FATAL' })
         return res.status(400).json({ message: `042 -- Non existing organization` })
       } else {
-        logger.send({ message: `Error while querying organization`, orgId, accountId, error, db: 'fauna' })
+        await logger.send({ message: `Error while querying organization`, orgId, accountId, error, db: 'fauna' })
         return res.status(500).json({ message: `033 -- Database error while getting organization data` })
       }
     }
@@ -63,15 +63,15 @@ export default withSession(async (req, res) => {
     try {
       teams = await faunaGetTeamsByTeamIds(Object.keys(org.data.teams))
       if (!teams.length) {
-        logger.send({ message: `No teams were present on organization admin user`, severity: 'FATAL', db: 'fauna' })
+        await logger.send({ message: `No teams were present on organization admin user`, severity: 'FATAL', db: 'fauna' })
         return res.status(500).json({ message: `035 -- Invalid org data` })
       }
     } catch (error) {
       if (error && error.name === 'NotFound') {
-        logger.send({ message: `Some teams were not found in the database`, severity: 'FATAL', db: 'fauna' })
+        await logger.send({ message: `Some teams were not found in the database`, severity: 'FATAL', db: 'fauna' })
         return res.status(400).json({ message: `034 -- Non existing team` })
       } else {
-        logger.send({ message: `Error while querying the teams of the organization`, orgId, accountId, error, db: 'fauna' })
+        await logger.send({ message: `Error while querying the teams of the organization`, orgId, accountId, error, db: 'fauna' })
         return res.status(500).json({ message: `043 -- Database error while getting the team data` })
       }
     }
@@ -83,7 +83,7 @@ export default withSession(async (req, res) => {
         }))
       }))
       if (!admins.length || !admins[0][0]?.Items?.length) {
-        logger.send({ message: `No users were found in DynamoDB that are stored as team admins in FaunaDB`, severity: 'FATAL' })
+        await logger.send({ message: `No users were found in DynamoDB that are stored as team admins in FaunaDB`, severity: 'FATAL' })
         return res.status(500).json({ message: `044 -- Invalid team data` })
       }
       teams = teams.map((team, ti) => {
@@ -95,7 +95,7 @@ export default withSession(async (req, res) => {
         }
       })
     } catch (error) {
-      logger.send({ message: `Error while querying the teams of the organization`, orgId, accountId, error, db: 'dynamo' })
+      await logger.send({ message: `Error while querying the teams of the organization`, orgId, accountId, error, db: 'dynamo' })
       return res.status(500).json({ message: `043 -- Database error while getting the team data` })
     }
 
@@ -116,12 +116,12 @@ export default withSession(async (req, res) => {
     try {
       data = JSON.parse(req.body)
     } catch (error) {
-      logger.send({ message: 'Bad request - malformed request data', error, severity: 'WARNING' })
+      await logger.send({ message: 'Bad request - malformed request data', error, severity: 'WARNING' })
       return res.status(400).json({ message: `045 -- Invalid request data` })
     }
 
     if (!data) {
-      logger.send({message: `Bad request - missing the data parameter`, severity: 'WARNING' })
+      await logger.send({message: `Bad request - missing the data parameter`, severity: 'WARNING' })
       return res.status(400).json({ message: `003 -- Missing parameters` })
     }
 
@@ -129,12 +129,12 @@ export default withSession(async (req, res) => {
     const members = data.members
 
     if (!teamId || typeof teamId !== 'string' || teamId.length !== 40) {
-      logger.send({ message: 'Bad request - malformed teamId', severity: 'WARNING' })
+      await logger.send({ message: 'Bad request - malformed teamId', severity: 'WARNING' })
       return res.status(400).json({ message: `046 -- Invalid request` })
     }
 
     if (!members || !Array.isArray(members) || !members.length || members.length > 50000 || typeof members[0].email !== 'string') {
-      logger.send({ message: 'Bad request - invalid members data', severity: 'WARNING' })
+      await logger.send({ message: 'Bad request - invalid members data', severity: 'WARNING' })
       return res.status(400).json({ message: `047 -- Invalid request` })
     }
     
@@ -162,7 +162,7 @@ export default withSession(async (req, res) => {
       if (error.message === 'invalid request') {
         return res.end() // non burner issues should be caught client side, it's likely an attack attempt
       } else {
-        logger.send({ message: 'Unexpected error while validating team invitiation list', error, severity: 'FATAL' })
+        await logger.send({ message: 'Unexpected error while validating team invitiation list', error, severity: 'FATAL' })
         return res.status(400).json({ message: `048 -- Invalid request` })
       }
     }
@@ -172,17 +172,17 @@ export default withSession(async (req, res) => {
       team = await faunaGetTeamByTeamId(teamId)
     } catch (error) {
       if (error && error.name === 'NotFound') {
-        logger.send({ message: `The team was not found in the database`, db: 'fauna', severity: 'FATAL' })
+        await logger.send({ message: `The team was not found in the database`, db: 'fauna', severity: 'FATAL' })
         return res.status(400).json({ message: `050 -- Non existing team` })
       } else {
-        logger.send({ message: `Error while querying a team`, error, db: 'fauna' })
+        await logger.send({ message: `Error while querying a team`, error, db: 'fauna' })
         return res.status(500).json({ message: `051 -- Database error while getting the team data` })
       }
     }
 
     const remainingPlaces = team.data.maxMembers - Object.values(team.data.members).length
     if (remainingPlaces < 0) {
-      logger.send({ message: `A team has more members than it's max capacity would allow!`, db: 'fauna', severity: 'FATAL' })
+      await logger.send({ message: `A team has more members than it's max capacity would allow!`, db: 'fauna', severity: 'FATAL' })
       return res.status(400).json({ message: `051 -- Database error while getting the team data` })
     }
 
@@ -226,12 +226,12 @@ export default withSession(async (req, res) => {
     try {
       data = JSON.parse(req.body)
     } catch (error) {
-      logger.send({ message: 'Bad request - malformed request data', error, severity: 'WARNING' })
+      await logger.send({ message: 'Bad request - malformed request data', error, severity: 'WARNING' })
       return res.status(400).json({ message: `045 -- Invalid request data` })
     }
  
     if (!data) {
-      logger.send({ message: `Bad request - missing the data parameter`, severity: 'WARNING' })
+      await logger.send({ message: `Bad request - missing the data parameter`, severity: 'WARNING' })
       return res.status(400).json({ message: `003 -- Missing parameters` })
     }
  
@@ -239,17 +239,17 @@ export default withSession(async (req, res) => {
     const emailToken = data.token
 
     if (!inviteToken || !emailToken) {
-      logger.send({ message: `Fetching invited user data attempt without inviteToken: ${!inviteToken} and/or emailToken: ${!emailToken}`, severity: 'WARNING' })
+      await logger.send({ message: `Fetching invited user data attempt without inviteToken: ${!inviteToken} and/or emailToken: ${!emailToken}`, severity: 'WARNING' })
       return res.end()
     }
   
     if (!inviteToken.length || inviteToken.length > 36) {
-      logger.send({ message: `Fetching invited user data attempt with invalid inviteToken. First 36 characters: ${inviteToken.slice(0, 36)}`, severity: 'WARNING' })
+      await logger.send({ message: `Fetching invited user data attempt with invalid inviteToken. First 36 characters: ${inviteToken.slice(0, 36)}`, severity: 'WARNING' })
       return res.end()
     }
   
     if (emailToken !== process.env.EMAIL_TOKEN) {
-      logger.send({ message: `Fetching invited user data attempt with wrong emailToken`, severity: 'WARNING' })
+      await logger.send({ message: `Fetching invited user data attempt with wrong emailToken`, severity: 'WARNING' })
       return res.end()
     }
     
@@ -258,10 +258,10 @@ export default withSession(async (req, res) => {
       user = await faunaGetUserByInviteToken(inviteToken)
     } catch (error) {
       if (error && error.name === 'NotFound') {
-        logger.send({ message: `The inviteToken used to fetch the user has been used or hasn't existed at all`, db: 'fauna', severity: 'ERROR' })
+        await logger.send({ message: `The inviteToken used to fetch the user has been used or hasn't existed at all`, db: 'fauna', severity: 'ERROR' })
         return res.status(400).json({ message: `056 -- Bad request` })
       } else {
-        logger.send({ message: `Error while querying invited user by inviteToken: ${inviteToken}`, error, db: 'fauna' })
+        await logger.send({ message: `Error while querying invited user by inviteToken: ${inviteToken}`, error, db: 'fauna' })
         return res.status(500).json({ message: `057 -- Database error while fetching invited user data` })
       }
     }
@@ -271,10 +271,10 @@ export default withSession(async (req, res) => {
       team = await faunaGetTeamByTeamId(Object.keys(user.data.teams)[0])
     } catch (error) {
       if (error && error.name === 'NotFound') {
-        logger.send({ message: `The team stored for invited user doesn't exists`, db: 'fauna', severity: 'FATAL' })
+        await logger.send({ message: `The team stored for invited user doesn't exists`, db: 'fauna', severity: 'FATAL' })
         return res.status(400).json({ message: `058 -- Internal error` })
       } else {
-        logger.send({ message: `Error while querying the team for invited user of inviteToken: ${inviteToken}`, error, db: 'fauna' })
+        await logger.send({ message: `Error while querying the team for invited user of inviteToken: ${inviteToken}`, error, db: 'fauna' })
         return res.status(500).json({ message: `059 -- Database error while fetching invited user data` })
       }
     }
@@ -284,10 +284,10 @@ export default withSession(async (req, res) => {
       org = await faunaGetOrgByOrgId(team.data.orgId)
     } catch (error) {
       if (error && error.name === 'NotFound') {
-        logger.send({ message: `The organization stored for the invited user's team doesn't exists`, db: 'fauna', severity: 'FATAL' })
+        await logger.send({ message: `The organization stored for the invited user's team doesn't exists`, db: 'fauna', severity: 'FATAL' })
         return res.status(400).json({ message: `058 -- Internal error` })
       } else {
-        logger.send({ message: `Error while querying the organization of the invited user's team by inviteToken: ${inviteToken}`, error, db: 'fauna' })
+        await logger.send({ message: `Error while querying the organization of the invited user's team by inviteToken: ${inviteToken}`, error, db: 'fauna' })
         return res.status(500).json({ message: `059 -- Database error while fetching invited user data` })
       }
     }
@@ -296,11 +296,11 @@ export default withSession(async (req, res) => {
     try {
       dynaUser = await dbQueryUserByAccountId(user.data.email)
       if (!dynaUser.Items[0]) {
-        logger.send({ message: `The invited user exists in FanuaDB but doesn't in Dynamo`, severity: 'FATAL' })
+        await logger.send({ message: `The invited user exists in FanuaDB but doesn't in Dynamo`, severity: 'FATAL' })
         return res.status(500).json({ message: `057 -- Database error while fetching invited user data` })
       }
     } catch (error) {
-      logger.send({ message: `Error while querying invited user by inviteToken: ${inviteToken}`, error, db: 'dynamo' })
+      await logger.send({ message: `Error while querying invited user by inviteToken: ${inviteToken}`, error, db: 'dynamo' })
       return res.status(500).json({ message: `057 -- Database error while fetching invited user data` })
     }
 
@@ -329,12 +329,12 @@ export default withSession(async (req, res) => {
     try {
       data = JSON.parse(req.body)
     } catch (error) {
-      logger.send({ message: 'Bad request - malformed request data', error, severity: 'WARNING' })
+      await logger.send({ message: 'Bad request - malformed request data', error, severity: 'WARNING' })
       return res.status(400).json({ message: `045 -- Invalid request data` })
     }
  
     if (!data) {
-      logger.send({ message: `Bad request - missing the data parameter`, severity: 'WARNING' })
+      await logger.send({ message: `Bad request - missing the data parameter`, severity: 'WARNING' })
       return res.status(400).json({ message: `003 -- Missing parameters` })
     }
  
@@ -342,12 +342,12 @@ export default withSession(async (req, res) => {
     const teamId = data.teamId
 
     if (!memberIds || !Array.isArray(memberIds) || memberIds.length === 0) {
-      logger.send({ message: 'Bad request - malformed memberIds', severity: 'WARNING' })
+      await logger.send({ message: 'Bad request - malformed memberIds', severity: 'WARNING' })
       return res.status(400).json({ message: `046 -- Invalid request` })
     }
 
     if (!teamId || typeof teamId !== 'string' || teamId.length !== 40) {
-      logger.send({ message: 'Bad request - malformed teamId', severity: 'WARNING' })
+      await logger.send({ message: 'Bad request - malformed teamId', severity: 'WARNING' })
       return res.status(400).json({ message: `046 -- Invalid request` })
     }
 
@@ -359,7 +359,7 @@ export default withSession(async (req, res) => {
     }, true)
 
     if (!areMembersValid) {
-      logger.send({ message: 'Bad request - malformed teamId(s) are included', severity: 'WARNING' })
+      await logger.send({ message: 'Bad request - malformed teamId(s) are included', severity: 'WARNING' })
       return res.status(400).json({ message: `046 -- Invalid request` })
     }
 
@@ -386,12 +386,12 @@ export default withSession(async (req, res) => {
     try {
       data = JSON.parse(req.body)
     } catch (error) {
-      logger.send({ message: 'Bad request - malformed request data', error, severity: 'WARNING' })
+      await logger.send({ message: 'Bad request - malformed request data', error, severity: 'WARNING' })
       return res.status(400).json({ message: `045 -- Invalid request data` })
     }
  
     if (!data) {
-      logger.send({ message: `Bad request - missing the data parameter`, severity: 'WARNING' })
+      await logger.send({ message: `Bad request - missing the data parameter`, severity: 'WARNING' })
       return res.status(400).json({ message: `003 -- Missing parameters` })
     }
  
@@ -399,17 +399,17 @@ export default withSession(async (req, res) => {
     const teamId = data.teamId
 
     if (!memberId || typeof memberId !== 'string' || memberId.length !== 42) {
-      logger.send({ message: 'Bad request - malformed memberId', severity: 'WARNING' })
+      await logger.send({ message: 'Bad request - malformed memberId', severity: 'WARNING' })
       return res.status(400).json({ message: `046 -- Invalid request` })
     }
 
     if (!teamId || typeof teamId !== 'string' || teamId.length !== 40) {
-      logger.send({ message: 'Bad request - malformed teamId', severity: 'WARNING' })
+      await logger.send({ message: 'Bad request - malformed teamId', severity: 'WARNING' })
       return res.status(400).json({ message: `046 -- Invalid request` })
     }
 
     if (memberId === accountId) {
-      logger.send({ message: 'Bad request - a user tried to remove itself from a team', severity: 'WARNING' })
+      await logger.send({ message: 'Bad request - a user tried to remove itself from a team', severity: 'WARNING' })
       return res.status(400).json({ message: `046 -- Invalid request` })
     }
         
@@ -421,10 +421,10 @@ export default withSession(async (req, res) => {
       userToRemove = await faunaGetUserByAccountId(memberId)
     } catch (error) {
       if (error && error.name === 'NotFound') {
-        logger.send({ message: `The user to remove was not found`, db: 'fauna', severity: 'FATAL' })
+        await logger.send({ message: `The user to remove was not found`, db: 'fauna', severity: 'FATAL' })
         return res.status(400).json({ message: `075 -- Bad request` })
       } else {
-        logger.send({ message: `Error while querying the user to remove`, error, db: 'fauna' })
+        await logger.send({ message: `Error while querying the user to remove`, error, db: 'fauna' })
         return res.status(500).json({ message: `065 -- Database error while removing the user` })
       }
     }
@@ -434,10 +434,10 @@ export default withSession(async (req, res) => {
       team = await faunaGetTeamByTeamId(teamId)
     } catch (error) {
       if (error && error.name === 'NotFound') {
-        logger.send({ message: `The team to remove the user from doesn't exists`, db: 'fauna', severity: 'FATAL' })
+        await logger.send({ message: `The team to remove the user from doesn't exists`, db: 'fauna', severity: 'FATAL' })
         return res.status(400).json({ message: `058 -- Internal error` })
       } else {
-        logger.send({ message: `Error while querying the user to be removed`, error, db: 'fauna' })
+        await logger.send({ message: `Error while querying the user to be removed`, error, db: 'fauna' })
         return res.status(500).json({ message: `065 -- Database error while removing the user` })
       }
     }
@@ -446,11 +446,11 @@ export default withSession(async (req, res) => {
     try {
       dynaUser = await dbQueryUserByAccountId(userToRemove.data.email)
       if (!dynaUser.Items[0]) {
-        logger.send({ message: `The user to remove exists in FanuaDB but doesn't in Dynamo`, severity: 'FATAL' })
+        await logger.send({ message: `The user to remove exists in FanuaDB but doesn't in Dynamo`, severity: 'FATAL' })
         return res.status(500).json({ message: `065 -- Database error while removing user` })
       }
     } catch (error) {
-      logger.send({ message: `Error while querying the user to be removed`, error, db: 'dynamo' })
+      await logger.send({ message: `Error while querying the user to be removed`, error, db: 'dynamo' })
       return res.status(500).json({ message: `065 -- Database error while removing the user` })
     }
 
@@ -476,7 +476,7 @@ export default withSession(async (req, res) => {
           team
         })
       } catch (error) {
-        logger.send({ message: `Failed to put back team member to FaunaDB after failed removal from DynamoDB`, error, db: 'fauna', severity: 'FATAL' })
+        await logger.send({ message: `Failed to put back team member to FaunaDB after failed removal from DynamoDB`, error, db: 'fauna', severity: 'FATAL' })
       }
       return res.status(500).json({ message: `065 -- Database error while removing the user` })
     }
@@ -484,10 +484,10 @@ export default withSession(async (req, res) => {
     try {
       await sendTeamUserRemovedNotification(dynaUser.email.S, dynaUser.name.S, userEmail, team.data.teamHandler)
     } catch (error) {
-      logger.send({ message: `Failed to deliver team user removal notification email`, email: dynaUser.email.S, error })
+      await logger.send({ message: `Failed to deliver team user removal notification email`, email: dynaUser.email.S, error })
     }
 
-    logger.send({ message: `Success`, email: dynaUser.email.S, teamHandler: team.data.teamHandler, accountId })
+    await logger.send({ message: `Success`, email: dynaUser.email.S, teamHandler: team.data.teamHandler, accountId })
     return res.status(200).json({ message: 'OK' })
   }
 
@@ -540,12 +540,12 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
       try {
         const registered = await dynamoGetUser(email, groupId)
         if (registered.Item) {
-          logger.send({ message: `The invited user already exists in the team`, email, db: 'dynamo', groupId })
+          await logger.send({ message: `The invited user already exists in the team`, email, db: 'dynamo', groupId })
           reason = 'EXISTS'
           break OPERATIONS
         }
       } catch (error) {
-        logger.send({ message: `Error while checking if invited user already exists`, email, error, db: 'dynamo', groupId })
+        await logger.send({ message: `Error while checking if invited user already exists`, email, error, db: 'dynamo', groupId })
         reason = 'DB'
         break OPERATIONS
       }
@@ -553,7 +553,7 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
       try {
         accountId = await dbSignup(email, member.name, groupId)
       } catch (error) {
-        logger.send({ message: `Error while creating a new invited user`, email, error, db: 'dynamo', groupId })
+        await logger.send({ message: `Error while creating a new invited user`, email, error, db: 'dynamo', groupId })
         reason = 'DB'
         break OPERATIONS
       }
@@ -563,7 +563,7 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
         user = fUser
         team = fTeam
       } catch (error) {
-        logger.send({ message: `Failed to create an invited user`, email, error, db: 'fauna', groupId })
+        await logger.send({ message: `Failed to create an invited user`, email, error, db: 'fauna', groupId })
         await dbRollbackTeamMember(email, groupId, logger)
         reason = 'DB'
         break OPERATIONS
@@ -572,14 +572,14 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
       try {
         await sendTeamInvitation(member.email, member.name, sender, invitationLink, teamDisplayName, teamHandler, orgDisplayName, orgHandler) //TODO add the rest of the parameters
       } catch (error) {
-        logger.send({ message: `Failed to deliver invitation email`, email, error, groupId })
+        await logger.send({ message: `Failed to deliver invitation email`, email, error, groupId })
         await dbRollbackTeamMember(email, groupId, logger)
         await faunaRollbackTeamMember(user, team, logger)
         reason = 'DELIVERY'
         break OPERATIONS
       }
 
-      logger.send({ message: `Success`, email, accountId, groupId })
+      await logger.send({ message: `Success`, email, accountId, groupId })
     }
 
     yield { email, error: reason }
