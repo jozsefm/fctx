@@ -33,31 +33,24 @@ export function sendLog({ worker, message, action, error, ...rest }: any) {
 
 export function getLogger(config) {
   let _config = { ...config }
-  let queue = []
 
   const logger = {
-    send: async params => {
+    send: params => {
       try {
-        queue.push(await sendLog({
+        return sendLog({
           ..._config,
           ...params
-        }))
+        })
       } catch (e) {
         // TODO maybe let me know somehow
         console.error('logging failed with: ', e)
       }
-      return queue
     },
     config: newConfig => {
       _config = {
         ..._config,
         ...newConfig
       }
-    },
-    flush: async () => {
-      const progress = Promise.all([...queue])
-      queue = []
-      return progress
     }
   }
 

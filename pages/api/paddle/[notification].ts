@@ -11,19 +11,18 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   const notification = req.query?.notification as string // It can be a string[] as well per official type declaration
   
   if (!validSource) {
-    logger.send({ message: 'Non Paddle initiated webhook API call', severity: 'ATTACK' })
+    await logger.send({ message: 'Non Paddle initiated webhook API call', severity: 'ATTACK' })
     return res.end()
   }
 
   if (!notificationTypes.includes(notification)) {
-    logger.send({ message: 'Paddle initiated wrong webhook API call', severity: 'ATTACK' })
+    await logger.send({ message: 'Paddle initiated wrong webhook API call', severity: 'ATTACK' })
   }
 
   let data = req.body
 
-  logger.send({ message: `Processed Paddle webhook notification`, data: JSON.stringify(data) })
+  await logger.send({ message: `Processed Paddle webhook notification`, data: JSON.stringify(data) })
 
-  await logger.flush()
   return res.send(200)
 }
 
