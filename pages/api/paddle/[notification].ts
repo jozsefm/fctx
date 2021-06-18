@@ -22,7 +22,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   let data = req.body
 
   logger.send({ message: `Processed Paddle webhook notification`, data: JSON.stringify(data) })
-  
+
   await logger.flush()
   return res.send(200)
 }
@@ -66,26 +66,26 @@ function ksort(obj){
 
 function validateWebhook(jsonObj, logger) {
   try {
-    const mySig = Buffer.from(jsonObj.p_signature, 'base64')
+    const paddleSignature = Buffer.from(jsonObj.p_signature, 'base64')
     delete jsonObj.p_signature
     jsonObj = ksort(jsonObj) // it's a side effect that replaces the orignial req.body
     for (let property in jsonObj) {
       if (jsonObj.hasOwnProperty(property) && (typeof jsonObj[property]) !== 'string') {
-            if (Array.isArray(jsonObj[property])) {
-                jsonObj[property] = jsonObj[property].toString()
-            } else {
-                jsonObj[property] = JSON.stringify(jsonObj[property])
-            }
+        if (Array.isArray(jsonObj[property])) {
+            jsonObj[property] = jsonObj[property].toString()
+        } else {
+            jsonObj[property] = JSON.stringify(jsonObj[property])
         }
+      }
     }
     const serialized = serialize(jsonObj)
     const verifier = crypto.createVerify('sha1')
     verifier.update(serialized)
     verifier.end()
-    const verification = verifier.verify(publicKey, mySig)
+    const verification = verifier.verify(publicKey, paddleSignature)
     return verification
   } catch (error) {
-    logger.send({ message: 'Verifying Paddle Webhook thrown an error', severity: 'FATAL', error})
+    logger.send({ message: 'Verifying Paddle Webhook thrown an error', error})
     return false
   }
 }

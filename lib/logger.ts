@@ -36,9 +36,9 @@ export function getLogger(config) {
   let queue = []
 
   const logger = {
-    send: params => {
+    send: async params => {
       try {
-        queue.push(sendLog({
+        queue.push(await sendLog({
           ..._config,
           ...params
         }))
@@ -54,7 +54,11 @@ export function getLogger(config) {
         ...newConfig
       }
     },
-    flush: () => Promise.all(queue)
+    flush: async () => {
+      const progress = Promise.all([...queue])
+      queue = []
+      return progress
+    }
   }
 
   return logger
