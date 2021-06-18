@@ -1,6 +1,6 @@
 import { NextApiRequest, NextApiResponse } from 'next'
 import crypto from 'crypto'
-import Serialize from 'php-serialize'
+import { serialize } from 'php-serialize'
 import { getLogger } from 'lib/logger'
 
 const notificationTypes = ['purchase', 'alert']
@@ -82,7 +82,7 @@ function validateWebhook(jsonObj, logger) {
             }
         }
     }
-    const serialized = Serialize.serialize(jsonObj)
+    const serialized = serialize(jsonObj)
     const verifier = crypto.createVerify('sha1')
     verifier.update(serialized)
     verifier.end()
