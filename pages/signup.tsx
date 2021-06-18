@@ -884,7 +884,7 @@ export default function Signup() {
             <Text color='white' mt='30px' fontSize='1.2rem'>The payment was successful</Text>
             <ScaleFade in={revealWelcome} initialScale={0.7}>
               <Flex direction='column' align='center'>
-                <Text color='black' mt='160px' fontSize='1.8rem'>Welcome in our community {accountData.name}!</Text>
+                <Text color='black' mt='160px' fontSize='1.8rem'>Welcome in the Full Context Development community {accountData.name}!</Text>
                 {/* <Text color='black' mt='30px' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center'>We are really glad you joined us on the journey of improving the software engineering industry. Our hope is that you will find a lot of valuable information through the book you just bought, we are sure it will help you to become a better and more successful developer.</Text> */}
                 <Text color='black' mt='30px' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>Your account is being generated</Text>
                 <Text color='black' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>Once done you can log in automatically using the button below.</Text>
@@ -896,7 +896,7 @@ export default function Signup() {
                     : null
                 }
                 <Button m='50px' variant="solid" size='md' onClick={null} colorScheme='purple' isLoading={isGenerating} loadingText='We are working'>
-                  <Text fontWeight='bold'>Get Started</Text>
+                  <Text fontWeight='bold'>Get Started!</Text>
                 </Button>  
               </Flex>
             </ScaleFade>  

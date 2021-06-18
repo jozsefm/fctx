@@ -4,12 +4,20 @@ import { serialize } from 'php-serialize'
 import { getLogger } from 'lib/logger'
 
 const notificationTypes = ['purchase', 'alert']
+const allowedIps = process.env.PADDLE_DEV ? ['34.194.127.46', '54.234.237.108', '3.208.120.145'] : ['34.232.58.13', '34.195.105.136', '34.237.3.244']
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
   const logger = getLogger({ worker: 'PADDLE' })
+  const clientIp = req.headers['cf-connecting-ip'] as string
+
+  if (!allowedIps.includes(clientIp)) {
+    await logger.send({ message: 'Non Paddle IP origin for webhook API call', severity: 'ATTACK', clientIp })
+    return res.end()
+  }
+
   const validSource = validateWebhook(req.body, logger)
   const notification = req.query?.notification as string // It can be a string[] as well per official type declaration
-  
+
   if (!validSource) {
     await logger.send({ message: 'Non Paddle initiated webhook API call', severity: 'ATTACK' })
     return res.end()
@@ -21,7 +29,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
   let data = req.body
 
-  await logger.send({ message: `Processed Paddle webhook notification`, data: JSON.stringify(data) })
+  await logger.send({ message: `Processed Paddle webhook notification`, data: JSON.stringify(data), headers: JSON.stringify(req.headers) })
   return res.send(200)
 }
 
