@@ -21,7 +21,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
   let data = req.body
 
-  await logger.send({ message: `Processed Paddle webhook notification`, data: JSON.stringify(data) })
+  await logger.send({ message: `Processed Paddle webhook notification`, data, headers: req.headers })
 
   return res.send(200)
 }
