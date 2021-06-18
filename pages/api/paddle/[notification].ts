@@ -19,13 +19,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     logger.send({ message: 'Paddle initiated wrong webhook API call', severity: 'ATTACK' })
   }
 
-  let data
-  try {
-    data = JSON.parse(req.body)
-  } catch (error) {
-    logger.send({ message: 'Failed to parse Paddle webhook request body', error })
-    return res.end()
-  }
+  let data = req.body
 
   logger.send({ message: `Processed Paddle webhook notification`, data: JSON.stringify(data) })
   return res.send(200)
@@ -72,7 +66,7 @@ function validateWebhook(jsonObj, logger) {
   try {
     const mySig = Buffer.from(jsonObj.p_signature, 'base64')
     delete jsonObj.p_signature
-    jsonObj = ksort(jsonObj)
+    jsonObj = ksort(jsonObj) // it's a side effect that replaces the orignial req.body
     for (let property in jsonObj) {
       if (jsonObj.hasOwnProperty(property) && (typeof jsonObj[property]) !== 'string') {
             if (Array.isArray(jsonObj[property])) {
