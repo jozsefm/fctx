@@ -48,7 +48,7 @@ const readModeScrollerSize = {
 const headingFontStyles = `
   a {
     font-size: 0.9rem;
-    font-weight: 600;
+    font-weight: 400;
   }
 `
   
@@ -90,11 +90,11 @@ const globalCss = css`
 
   #page-header {
     width: 100%;
-    height: 3.2rem;
+    height: 3.5rem;
     background-color: white;
     border-bottom: 1px solid rgba(150,150,150,0.3);
     position: sticky;
-    top: -1px;
+    top: 60px;
     z-index: 1;
 
     display: flex;
@@ -124,7 +124,8 @@ const globalCss = css`
       width: auto;
       height: 3.2rem;
       min-height: 3.2rem;
-      background: none;
+      backdrop-filter: none !important;
+      background: none !important;
       
       .nav-header {
         height: 3.2rem;
@@ -167,7 +168,7 @@ const Aside = styled.aside`
 
   tr.active {
     background-color: #ececec;
-    border-right: 1px solid #dbdbdb;
+    border-right: 2px solid #d8d8d8;
     user-select: none;
 
     &.collapsed ul {
@@ -468,7 +469,7 @@ export default function TrainingLayout(props) {
   return (
     <>
       <Global styles={globalCss} />
-      <Header background='rgb(36, 41, 46)' padding='14px' fontStyles={headingFontStyles}/>
+      <Header background='rgb(36, 41, 46)' padding='14px' fontStyles={headingFontStyles} noTransitions/>
       <Flex
         direction='row'
         align='center'

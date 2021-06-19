@@ -8,7 +8,7 @@ import { CONFIRMED } from 'constants/registrationStatus'
 
 const notificationTypes = ['purchase']
 const allowedIps = process.env.PADDLE_DEV ? ['34.194.127.46', '54.234.237.108', '3.208.120.145'] : ['34.232.58.13', '34.195.105.136', '34.237.3.244']
-const retries = [100, 250, 700, 1500, 3000, 5000, 10000]
+const retries = [1500, 3000, 5000, 10000, 30000]
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
   const logger = getLogger({ worker: 'PADDLE', action: 'CONFIRM' })
@@ -39,27 +39,24 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     checkoutId: confirmToken, transactionId: req.body.transactionId
   })
 
-  let i = 0
-
-  const confirmUser = async () => {
-    console.log('confirm attempt: ', i)
-    if (i <= (retries.length - 1)) {
-      let user: any
-      try {
-        user = await serverClient.query(q.Get(q.Match(q.Index('user_by_confirmToken'), confirmToken)))
-      } catch (error) {
-        if (error && error.name === 'NotFound') {
-          await logger.send({ message: `Attempt to confirm an account using a non-existent checkoutId`, severity: 'WARNING'})
-        } else {
-          await logger.send({message: `Error while querying the user`, error, db: 'fauna'})
-        }
-        setTimeout(confirmUser, retries[i++]) // important to use postfix increment to always access current i value as the array index and then increment it.
+  for await (let attempt of confirmAttempts(retries)) {
+    let user: any, retry
+    try {
+      user = await serverClient.query(q.Get(q.Match(q.Index('user_by_confirmToken'), confirmToken)))
+    } catch (error) {
+      if (error && error.name === 'NotFound') {
+        await logger.send({ message: `Attempt to confirm an account using a non-existent checkoutId`, severity: 'WARNING', attempt})
+      } else {
+        await logger.send({message: `Error while querying the user`, error, db: 'fauna', attempt})
       }
+      retry = true
+    }
 
+    if (!retry) {
       logger.config({
         userId: user.data.email
       })
-
+  
       try {
         await serverClient.query(
           q.Update(
@@ -72,17 +69,18 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
             }
           )
         )
-        await logger.send({message: `Confirmed user`})
-        return res.send(200)
       } catch (error) {
         await logger.send({message: `Error while updating user status to confirmed`, error, db: 'fauna'})
         return res.end()
       }
-    } else {
-      await logger.send({message: `Paddle product purchase notification didn't arrive during confirm retries`, severity: 'FATAL'})
-      return res.end()
+
+      await logger.send({message: `Confirmed user`})
+      return res.send(200)
     }
   }
+  
+  await logger.send({message: `Failed to confirm user`})
+  return res.end()
 }
 
 const publicKey = process.env.PADDLE_DEV ? `-----BEGIN PUBLIC KEY-----
@@ -145,5 +143,12 @@ function validateWebhook(jsonObj, logger) {
   } catch (error) {
     logger.send({ message: 'Verifying Paddle Webhook thrown an error', error})
     return false
+  }
+}
+
+async function* confirmAttempts(retries) {
+  for (let i = 0; i < retries.length; i++) {
+    await new Promise(resolve => setTimeout(resolve, retries[i]))
+    yield i + 1
   }
 }
