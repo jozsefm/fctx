@@ -6,21 +6,21 @@ import isAuthorized from 'lib/devAuthorizer'
 import { getLogger } from 'lib/logger'
 import { faunaSignUp, serverClient, faunaCheckIfOrgIsUnique, faunaGetOrgsbyOrgIds, faunaGetTeamsByTeamIds } from 'lib/faunaDb'
 import { INVITED, UNCONFIRMED } from 'constants/registrationStatus'
-import { sendSignUpConfirmation, sendPasswordReset, sendTeamReminder, getEmailActionData } from 'lib/sendEmail'
+import { sendPasswordReset, sendTeamReminder, getEmailActionData } from 'lib/sendEmail'
 import br from 'lib/badRequest'
 import { isValidByProEmailValidator } from 'lib/emailValidator'
 import { validPassword } from 'lib/passwordValidator'
 import { dynamoGetUser, dbSignup, dbDeleteUser, dbGetTeamUserByEmail } from 'lib/dynamoDb'
-import { isAllowed, resetLimit } from 'lib/rateLimiter'
+import { isAllowed } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
 import { DEFAULT_GROUP_ID, DEFAULT_GROUP_NAME, USER_TYPES } from 'constants/generic'
 import { checkEmailParam } from 'lib/emailUtilsServerOnly'
 
-const actionTypes = ['signup', 'resend', 'reset', 'team']
+const actionTypes = ['signup', 'reset', 'team']
 const accountTypes = ['personal', 'team']
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
-  let email, name, password, accountType, teamDisplayName, members, orgDisplayName, orgHandler, teamHandler, groupId, dynaUser, user, org, team
+  let email, name, password, accountType, teamDisplayName, members, orgDisplayName, orgHandler, teamHandler, groupId, dynaUser, user, org, team, checkoutId
   const action = req.query?.action as string // It can be a string[] as well per official type declaration
   const userType = req.cookies['userType'] || 'anonim' // the second option is for signup which is called from the client and doesn't follow the structure of the internal calls from the Captcha API 
   const sessionId = req.cookies['sessionId'] || req.cookies['fcd-session-id']  // the second option is for signup which is called from the client and doesn't follow the structure of the internal calls from the Captcha API
@@ -77,6 +77,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   members = data.members
   orgDisplayName = data.organizationName
   orgHandler = data.orgHandler
+  checkoutId = data.checkoutId
 
   if (action === 'signup') {
     if (!name || !email || !password || !accountType) {
@@ -206,12 +207,9 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.status(500).send('014 -- Database error at signup.')
     }
 
-    const { appEnvironment, id: confirmToken, link: confirmLink } = getEmailActionData('confirm')
-
     try {
       const [fUser, fOrg, fTeam] = await await faunaSignUp({
-        appEnvironment,
-        confirmToken,
+        confirmToken: checkoutId,
         password,
         userId,
         groupId,
@@ -245,168 +243,8 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       }
       return res.status(500).send('014 -- Database error at signup.')
     }
-    
-    try {
-      await sendSignUpConfirmation({
-        email,
-        name,
-        confirmLink,
-        teamDisplayName,
-        teamHandler,
-        orgDisplayName,
-        orgHandler,
-        Template: isTeamAccount ? 'TeamConfirm' : 'Confirm'
-      })
-      await logger.send({ message: `Signup notification email successfully sent` })
 
-      try {
-        await resetLimit(email, 'signup', logger)
-      } catch (error) {
-        await logger.send({ // Panic
-          message: `Failed to reset signup limit`,
-          error,
-        })
-      }
-      
-      return res.status(200).send('SUCCESS')
-    } catch (error) {
-      await logger.send({ message: `Error while sending signup notification email`, error })
-      // roll back user from DBs
-      return res.status(200).send(`SUCCESS`)
-    }
-  } else if (action === 'resend') {
-    // we do not give feedback to the user about the status of the operation unless a limit is breached,
-    // for security reasons and they don't need to know either.
-    // They will either receive a confirmation email or need to request a new one after a while.
-    if (!email) {
-      await logger.send({ message: `Bad request - missing address: ${!email}`, severity: 'WARNING' })
-      return res.end()
-    }
-  
-    if (!email.length || email.length > 100) {
-      await logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars: ${email.slice(0, 30)} - likely a bot or attacker`, severity: 'WARNING' })
-      return res.end()
-    }
-  
-    if (!isValidByProEmailValidator(email)) {
-      await logger.send({ message: `Invalid email address was used: ${email} - likely a bot or attacker`, severity: 'WARNING' })
-      return res.end()
-    }
-  
-    if (isEmailBurner(email)) {
-      await logger.send({ message: `One time email address was used: ${email}`, severity: 'WARNING' })
-      return res.end()
-    }
-
-    logger.config({
-      email: email
-    })
-
-    //-------------- RATE LIMITING START -----------------
-
-    const { allow } = await isAllowed(email, 'resend', logger)
-
-    if (!allow) {
-      return res.status(400).send('027 -- Ratelimit exceeded')
-    }
-
-    //-------------- RATE LIMITING END -------------------
-
-    if (typeof teamHandler !== 'undefined' && (typeof teamHandler !== 'string' || teamHandler.length > 100 || teamHandler !== normalize(teamHandler))) {
-      await logger.send({ message: `Invalid teamHandler was used, hopefully a typo`, severity: 'WARNING' })
-      return res.status(400).send(br('039', 'Malformed teamHandler'))
-    }
-
-    if (typeof orgHandler !== 'undefined' && (typeof orgHandler !== 'string' || orgHandler.length > 100 || orgHandler !== normalize(orgHandler))) {
-      await logger.send({ message: `Invalid orgHandler was used, hopefully a typo`, severity: 'WARNING' })
-      return res.status(400).send(br('04ö', 'Malformed orgHandler'))
-    }
-
-    orgHandler = orgHandler || DEFAULT_GROUP_NAME
-    teamHandler = teamHandler || DEFAULT_GROUP_NAME
-    const isTeamAccount = orgHandler !== DEFAULT_GROUP_NAME
-
-    if (isTeamAccount) {
-      logger.config({
-        accountType: USER_TYPES.TEAM,
-        teamHandler,
-        orgHandler
-      })
-    } else {
-      logger.config({
-        accountType: USER_TYPES.PERSONAL
-      })
-    }
-
-    groupId = orgHandler + '/' + teamHandler
-
-    try {
-      dynaUser = await dynamoGetUser(email, groupId)
-      if (!dynaUser.Item) {
-        await logger.send({ message: `Tried to use an unregistered email address` })
-        return res.end()
-      }
-    } catch (error) {
-      await logger.send({ message: `DynamoDB error while checking if an account exists`, error })
-      return res.status(500).send('014 -- Database error at signup.')
-    }
-
-    try {
-      user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), dynaUser.Item.accountId.S)))
-    } catch (error) {
-        await logger.send({ message: `FaunaDB error while querying the user`, error })
-        return res.end()
-    }
-
-    if (user.data.status !== UNCONFIRMED) {
-      await logger.send({ message: `Requested confirmation resend to an already activated account` })
-      return res.end()
-    }
-
-    if (user.data.status !== INVITED) {
-      await logger.send({ message: `Requested confirmation resend for an account that didn't accept the invitation yet` })
-      return res.end()
-    }
-
-    const { appEnvironment, id: confirmToken, link: confirmLink } = getEmailActionData('confirm')
-    const name = dynaUser.Item.name.S
-    
-    try {
-      // try to update the user in the db before sending an email
-      // TODO: I should store the recent resend attempts and block on too many requests 
-      await serverClient.query(
-        q.Update(
-          user.ref,
-          {
-            data: {
-              confirmToken,
-              confirmExpiryStart: Date.now(),
-              appEnvironment
-            }
-          }
-        )
-      )
-      try {
-        await sendSignUpConfirmation({
-          email,
-          name,
-          confirmLink,
-          teamHandler,
-          orgHandler,
-          Template: isTeamAccount ? 'TeamConfirmResend' : 'ConfirmResend'
-        })
-        await logger.send({ message: `Confirm email successfully resent` })
-      } catch (error) {
-        await logger.send({ message: `Error while resending signup confirmation email`, error })
-      }
-    } catch (error) {
-      await logger.send({
-        message: `Failed to update the confirmation resend data`,
-        error
-      })
-    } finally {
-      return res.end()
-    }
+    return res.status(200).send('SUCCESS')
   } else if (action === 'reset') {
     const { error } = checkEmailParam(email, logger)
 

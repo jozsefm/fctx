@@ -15,17 +15,17 @@ export default async (req, res) => {
   const logger = getLogger({ worker: 'RESET' })
 
   if (req.method !== 'POST') {
-    await logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
+    await logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'ATTACK' })
     return res.end()
   }
 
   if (!isAuthorized(req)) {
-    await logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
+    await logger.send({ message: `Unauthorized access attempt`, severity: 'ATTACK' })
     return res.end()
   }
 
   if (!sessionId || !userType) {
-    await logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
+    await logger.send({ message: `Access attempt without sessionId: ${Boolean(sessionId)} and/or userType: ${Boolean(userType)}`, severity: 'ATTACK' })
     return res.end()
   }
 
@@ -34,12 +34,12 @@ export default async (req, res) => {
   try {
     data = JSON.parse(req.body).data
   } catch (error) {
-    await logger.send({ message: 'Bad request - malformed action data', error, severity: 'WARNING' })
+    await logger.send({ message: 'Bad request - malformed action data', error, severity: 'ATTACK' })
     return res.status(400).send(br('018', 'Malformed action data'))
   }
 
   if (!data) {
-    await logger.send({message: `Bad request - missing the data parameter`, severity: 'WARNING' })
+    await logger.send({message: `Bad request - missing the data parameter`, severity: 'ATTACK' })
     return res.status(400).send(br('003', 'Missing parameters'))
   }
 
@@ -49,17 +49,17 @@ export default async (req, res) => {
 
   // TODO no logging for these event for now - it might overwhelm the logger service
   if (!resetToken || !token) {
-    await logger.send({ message: `Reset password attempt without resetToken: ${!resetToken} and/or token: ${!token}`, severity: 'WARNING'})
+    await logger.send({ message: `Reset password attempt without resetToken: ${!resetToken} and/or token: ${!token}`, severity: 'ATTACK'})
     return res.end()
   }
 
   if (!resetToken.length || resetToken.length > 36) {
-    await logger.send({ message: `Reset password attempt with invalid resetToken. First 36 characters: ${resetToken.slice(0, 36)}`, severity: 'WARNING'})
+    await logger.send({ message: `Reset password attempt with invalid resetToken. First 36 characters: ${resetToken.slice(0, 36)}`, severity: 'ATTACK'})
     return res.end()
   }
 
   if (token !== process.env.EMAIL_TOKEN) {
-    await logger.send({ message: `Reset password attempt with wrong token`, severity: 'WARNING'})
+    await logger.send({ message: `Reset password attempt with wrong token`, severity: 'ATTACK'})
     return res.end()
   }
 

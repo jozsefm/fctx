@@ -1,7 +1,6 @@
 import { SESClient, SendTemplatedEmailCommand } from '@aws-sdk/client-ses'
 import { v4 as uuidv4 } from 'uuid'
-import { DEFAULT_GROUP_ID, DEFAULT_GROUP_NAME, EMAIL_FROM } from '../constants/generic'
-import { sendLog } from './logger'
+import { DEFAULT_GROUP_NAME, EMAIL_FROM } from '../constants/generic'
 
 const ses = new SESClient({
   credentials: {
@@ -10,41 +9,6 @@ const ses = new SESClient({
   },
   region: process.env.OWN_AWS_REGION
 })
-
-const teamTemplates = ['TeamConfirm', 'TeamConfirmResend']
-
-type SignupConfirmParams = {
-  email
-  name
-  confirmLink
-  teamDisplayName?: string
-  teamHandler?: string
-  orgDisplayName?: string
-  orgHandler?: string
-  Template: 'TeamConfirm' | 'TeamConfirmResend' | 'Confirm' | 'ConfirmResend'
-}
-export const sendSignUpConfirmation = async ({ email: address, name, confirmLink, teamDisplayName, teamHandler, orgDisplayName, orgHandler, Template } : SignupConfirmParams) => {
-  const templateData = { name, confirmLink }
-  if (teamTemplates.includes(Template)) {
-    templateData['teamHandler'] = teamHandler
-    templateData['orgHandler'] = orgHandler
-  }
-  if (Template === 'TeamConfirm') {
-    templateData['teamDisplayName'] = teamDisplayName
-    templateData['organizationDisplayName'] = orgDisplayName
-  }
-  const email = new SendTemplatedEmailCommand({
-    Template,
-    Destination: {
-      ToAddresses: [address]
-    },
-    Source: EMAIL_FROM,
-    ConfigurationSetName: 'fullcontextdevelopment',
-    TemplateData: JSON.stringify(templateData)
-  })
-
-  return ses.send(email)
-}
 
 type PasswordResetParams = {
   address: string

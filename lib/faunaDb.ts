@@ -18,7 +18,6 @@ export const faunaSignUp = async ({
   password,
   userId,
   confirmToken,
-  appEnvironment,
   groupId,
   orgId,
   orgHandler,
@@ -95,9 +94,7 @@ export const faunaSignUp = async ({
     data: {
       status: UNCONFIRMED,
       email: userId,
-      confirmToken,
-      confirmExpiryStart: Date.now(),
-      appEnvironment
+      confirmToken
     },
   }
 

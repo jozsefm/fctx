@@ -2,21 +2,27 @@ import { NextApiRequest, NextApiResponse } from 'next'
 import crypto from 'crypto'
 import { serialize } from 'php-serialize'
 import { getLogger } from 'lib/logger'
+import { query as q } from 'faunadb'
+import { serverClient } from 'lib/faunaDb'
+import { CONFIRMED } from 'constants/registrationStatus'
 
-const notificationTypes = ['purchase', 'alert']
+const notificationTypes = ['purchase']
 const allowedIps = process.env.PADDLE_DEV ? ['34.194.127.46', '54.234.237.108', '3.208.120.145'] : ['34.232.58.13', '34.195.105.136', '34.237.3.244']
+const retries = [100, 250, 700, 1500, 3000, 5000, 10000]
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
-  const logger = getLogger({ worker: 'PADDLE' })
+  const logger = getLogger({ worker: 'PADDLE', action: 'CONFIRM' })
   const clientIp = req.headers['cf-connecting-ip'] as string
 
+  logger.config({ clientIp })
+
   if (!allowedIps.includes(clientIp)) {
-    await logger.send({ message: 'Non Paddle IP origin for webhook API call', severity: 'ATTACK', clientIp })
+    await logger.send({ message: 'Non Paddle IP origin for webhook API call', severity: 'ATTACK' })
     return res.end()
   }
 
   const validSource = validateWebhook(req.body, logger)
-  const notification = req.query?.notification as string // It can be a string[] as well per official type declaration
+  const notification = req.query.notification as string // It can be a string[] as well per official type declaration
 
   if (!validSource) {
     await logger.send({ message: 'Non Paddle initiated webhook API call', severity: 'ATTACK' })
@@ -27,10 +33,56 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     await logger.send({ message: 'Paddle initiated wrong webhook API call', severity: 'ATTACK' })
   }
 
-  let data = req.body
+  const confirmToken = req.body.checkoutHash
+    
+  logger.config({
+    checkoutId: confirmToken, transactionId: req.body.transactionId
+  })
 
-  await logger.send({ message: `Processed Paddle webhook notification`, data: JSON.stringify(data), headers: JSON.stringify(req.headers) })
-  return res.send(200)
+  let i = 0
+
+  const confirmUser = async () => {
+    console.log('confirm attempt: ', i)
+    if (i <= (retries.length - 1)) {
+      let user: any
+      try {
+        user = await serverClient.query(q.Get(q.Match(q.Index('user_by_confirmToken'), confirmToken)))
+      } catch (error) {
+        if (error && error.name === 'NotFound') {
+          await logger.send({ message: `Attempt to confirm an account using a non-existent checkoutId`, severity: 'WARNING'})
+        } else {
+          await logger.send({message: `Error while querying the user`, error, db: 'fauna'})
+        }
+        setTimeout(confirmUser, retries[i++]) // important to use postfix increment to always access current i value as the array index and then increment it.
+      }
+
+      logger.config({
+        userId: user.data.email
+      })
+
+      try {
+        await serverClient.query(
+          q.Update(
+            user.ref,
+            {
+              data: {
+                status: CONFIRMED,
+                confirmToken: null
+              }
+            }
+          )
+        )
+        await logger.send({message: `Confirmed user`})
+        return res.send(200)
+      } catch (error) {
+        await logger.send({message: `Error while updating user status to confirmed`, error, db: 'fauna'})
+        return res.end()
+      }
+    } else {
+      await logger.send({message: `Paddle product purchase notification didn't arrive during confirm retries`, severity: 'FATAL'})
+      return res.end()
+    }
+  }
 }
 
 const publicKey = process.env.PADDLE_DEV ? `-----BEGIN PUBLIC KEY-----

@@ -271,17 +271,19 @@ export default function Signup() {
     setIsPasswordValidated(true)
   }, [passwordRef, setIsPasswordValid])
 
-  const finishSignup = useCallback(async () => {
+  const finishSignup = useCallback(async (checkoutId) => {
     const win = window as any
-    const { name, email, password, orgName, teamName, quantity } = win.FCD.accountData
+    const { type, name, email, password, orgName, teamName, quantity } = win.FCD.accountData
+
     const signupData: any = {
       name,
       email,
       password,
-      accountType
+      checkoutId,
+      accountType: type
     }
 
-    if (accountType === 'team') {
+    if (type === 'team') {
       signupData.teamName = teamName
       signupData.organizationName = orgName
       signupData.members = parseInt(quantity)
@@ -304,7 +306,7 @@ export default function Signup() {
     } catch (error) {
       // TODO
     }
-  }, [accountData, accountType])
+  }, [])
   
   const togglePwReqHighlight = useCallback(() => {
     setPwReqFocus(!pwReqFocus)
@@ -337,7 +339,7 @@ export default function Signup() {
     console.log(data)
 
     setCurrentPage(3)
-    finishSignup()
+    finishSignup(checkoutId)
   }, [])
 
   useEffect(() => {
