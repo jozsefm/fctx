@@ -200,7 +200,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     let userId
 
     try {
-      userId = await dbSignup(email, name, groupId)
+      userId = await dbSignup(email, name, groupId, checkoutId)
       await logger.send({ message: `Success creating the DynamoDB record of a new account` })
     } catch (error) {
       await logger.send({ message: `DynamoDB error while creating a new account`, error })

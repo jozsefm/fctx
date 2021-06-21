@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef, Ref, useEffect } from 'react'
+import { useState, useCallback, useRef, Ref, useEffect, useContext } from 'react'
 import { motion } from 'framer-motion'
 import {
   FormControl,
@@ -33,12 +33,14 @@ import {
   Progress,
   Image,
   Skeleton,
-  ScaleFade
+  ScaleFade,
+  useToast
 } from '@chakra-ui/react'
 import { CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
 import { IoPersonOutline, IoShieldCheckmarkOutline } from 'react-icons/io5'
 import { VscOrganization } from 'react-icons/vsc'
 import { GoCreditCard, GoQuestion, GoX } from 'react-icons/go'
+import { IoMdLogIn } from 'react-icons/io'
 import styled from '@emotion/styled'
 import NextLink from 'next/link'
 import Head from 'components/Head'
@@ -53,6 +55,11 @@ import { GiCheckMark } from 'react-icons/gi'
 import { FiShoppingCart } from 'react-icons/fi'
 import { IoMdCheckmarkCircleOutline } from 'react-icons/io'
 import { clientSignup } from 'lib/services/signupClientService'
+import { login } from 'lib/services/sessionClientService'
+import { normalize } from 'lib/normalizeString'
+import { statusMap } from 'lib/services/sessionResponseHelper'
+import { UserContext } from 'contexts/UserProvider'
+import { useRouter } from 'next/router'
 
 const SignupButton = styled(Button)`
   width: 100px;
@@ -200,6 +207,10 @@ export default function Signup() {
   const [isGenerating, setIsGenerating] = useState(true)
   const [revealWelcome, setRevealWelcome] = useState(false)
   const [generationError, setGenerationError] = useState(0)
+  const [loginProgress, setLoginProgress] = useState(false)
+  const { loggedIn } = useContext(UserContext)
+  const toast = useToast()
+  const router = useRouter()
 
   useEffect(() => {
     const win = window as any
@@ -296,6 +307,7 @@ export default function Signup() {
       }, 5000)
 
       const thirtySec = setTimeout(() => {
+        setIsGenerating(false)
         setGenerationError(30)
       }, 30000)
       await clientSignup(signupData)
@@ -462,6 +474,31 @@ export default function Signup() {
       }, 1200)
     }
   }, [currentPage, accountData, nameRef, emailRef, passwordRef, orgNameRef, teamNameRef, membersRef])
+
+  const onLogin = useCallback(async () => {
+    const { email, password, orgName, teamName, type } = accountData
+    setLoginProgress(true)
+    const loginParams = { email, password }
+    if (type === 'team') {
+      loginParams['teamHandler'] = normalize(teamName)
+      loginParams['orgHandler'] = normalize(orgName)
+    }
+    const result = await login(loginParams)
+    setLoginProgress(false)
+    if (result.status === statusMap.LOGGEDIN) {
+      loggedIn(result.data)
+      router.push('/')
+    } else if (result.status === statusMap.ERROR) {
+      toast({
+        title: "Failed to log in",
+        description: 'We are extremly sorry to fail you at the first time! Please try again later and if the problem persists contact support.',
+        status: "error",
+        duration: 9000,
+        isClosable: true,
+      })
+    }
+    
+  }, [router, accountData])
   
   return (
     <Box w='100%' marginBottom='80px' pointerEvents='auto'>
@@ -883,18 +920,20 @@ export default function Signup() {
             <Text color='white' mt='30px' fontSize='1.2rem'>The payment was successful</Text>
             <ScaleFade in={revealWelcome} initialScale={0.7}>
               <Flex direction='column' align='center'>
-                <Text color='black' mt='160px' mb='30px' fontSize='1.8rem'>Welcome in the Full Context Development community {accountData.name}!</Text>
-                {isGenerating && <Text color='black' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>Your account is being generated.</Text>}
-                <Text color='black' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>{isGenerating ? 'Once done ' : null}You can log in automatically using the button below.</Text>
-                <Text color='black' mt='10px' fontSize='0.95rem' maxW='700px' w='90%' textAlign='center' fontStyle='italic'><sup>*</sup>Our payment provider Paddle sent the receipt to your email address.</Text>
+                <Text color='#585e75' mt='250px' mb='50px' fontSize='2.5rem' fontWeight='600' maxW='1000px' textAlign='center' lineHeight='3rem'>Welcome in the <Text as='span' whiteSpace='nowrap'>Full Context Development</Text> community!</Text>
+                {isGenerating && <Text color='#585e75' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>Your account is being generated.</Text>}
+                <Text color='#585e75' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>{isGenerating ? 'Once done ' : null}You can log in automatically using the button below.</Text>
                 {generationError === 5
-                  ? <Text color='#64acff' mt='20px' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>The process seems to take more time than usual but it's still normal, please wait a bit more.</Text>
+                  ? <Text color='#64acff' mt='20px' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>The process seems to take more time than usual but it's still normal, please wait a bit more, for maximum a half minute.</Text>
                   : generationError === 30
-                    ? <Text color='red.500' mt='20px' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>It's so emberassing but our system likely run into a major technical issue. Don't worry, your payment is recorded. Please contact support and we will fix your account manually.</Text>  
-                    : null
+                  ? <Text color='red.500' mt='20px' fontSize='1.1rem' lineHeight='1.5rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>It's so emberassing but our system likely run into a major technical issue. Don't worry, your payment is recorded. Try logging in manually in a minute, our auto recovery might be able to solve the problem by then, if not please contact support and we will fix your account asap.</Text>  
+                  : null
                 }
-                <Button m='50px' variant="solid" size='md' onClick={null} colorScheme='green' isLoading={isGenerating} loadingText='We are working'>
-                  <Text fontWeight='bold'>Get Started!</Text>
+                {!isGenerating &&
+                  <Text color='#585e75' mt='10px' fontSize='0.95rem' maxW='700px' w='90%' textAlign='center' fontStyle='italic'>Our payment provider Paddle sent the receipt to your email address.</Text>
+                }
+                <Button m='50px' variant="solid" size='md' onClick={onLogin} colorScheme='green' isLoading={isGenerating || loginProgress} loadingText={isGenerating ? 'We are working' : 'Logging in'} leftIcon={<Icon as={IoMdLogIn} fontSize='1.5rem' m='0 -3px'/>}>
+                  <Text fontWeight='bold'>Get Started</Text>
                 </Button>  
               </Flex>
             </ScaleFade>  

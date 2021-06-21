@@ -10,7 +10,7 @@ const db = new DynamoDBClient({
   region: process.env.OWN_AWS_REGION
 })
 
-export const dbSignup = async (email, name, groupId) => {
+export const dbSignup = async (email, name, groupId, checkoutId) => {
   const accountId = uuidv4() + '@fc.tx'
 
   const userParams = {
@@ -20,6 +20,7 @@ export const dbSignup = async (email, name, groupId) => {
       email: { S: email },
       groupId: { S: groupId },
       accountId: { S: accountId },
+      checkoutId: { S: checkoutId },
       registeredAt: { S: `${Date.now()}` }
     },
     Expected: {

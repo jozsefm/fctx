@@ -551,7 +551,7 @@ async function* inviteMembers(members, sender, teamData, orgData, logger) {
       }
 
       try {
-        accountId = await dbSignup(email, member.name, groupId)
+        accountId = await dbSignup(email, member.name, groupId, '')
       } catch (error) {
         await logger.send({ message: `Error while creating a new invited user`, email, error, db: 'dynamo', groupId })
         reason = 'DB'

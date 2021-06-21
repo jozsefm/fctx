@@ -1,4 +1,4 @@
-import Head from '../components/Head'
+import Head from 'components/Head'
 import { FunctionComponent, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { UserContext } from 'contexts/UserProvider'
 import { Flex, Heading, List, ListIcon, ListItem, Text, useBreakpointValue } from '@chakra-ui/react'

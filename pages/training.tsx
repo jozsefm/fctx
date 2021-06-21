@@ -1,4 +1,5 @@
 import withSession, { SSRHandlerWithSession } from 'lib/session'
+import Head from 'components/Head'
 
 export const getServerSideProps = withSession(async function (props) {
   const { req, res } = props
@@ -15,5 +16,8 @@ export const getServerSideProps = withSession(async function (props) {
 } as SSRHandlerWithSession)
 
 export default function TrainingDashboardPage() {
-  return <h1>DASHBOARD</h1>
+  return <>
+    <Head />
+    <h1>DASHBOARD</h1>
+  </>
 }

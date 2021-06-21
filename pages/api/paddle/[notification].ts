@@ -6,9 +6,9 @@ import { query as q } from 'faunadb'
 import { serverClient } from 'lib/faunaDb'
 import { CONFIRMED } from 'constants/registrationStatus'
 
-const notificationTypes = ['purchase', 'alert']
+const notificationTypes = ['purchase']
 const allowedIps = process.env.PADDLE_DEV ? ['34.194.127.46', '54.234.237.108', '3.208.120.145'] : ['34.232.58.13', '34.195.105.136', '34.237.3.244']
-const retries = [1500, 3000, 5000, 10000, 30000]
+const retries = [500, 1000, 1500, 2000, 1000]
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
   const logger = getLogger({ worker: 'PADDLE' })
@@ -33,16 +33,16 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     await logger.send({ message: 'Paddle initiated wrong webhook API call', severity: 'ATTACK' })
   }
 
-  const confirmToken = req.body.checkoutHash
-    
-  logger.config({
-    action: notification,
-    checkoutId: confirmToken,
-    transactionId: req.body.transactionId
-  })
-
   if (notification === 'purchase') {
-    for await (let attempt of confirmAttempts(retries)) {
+    const confirmToken = req.body.checkoutHash
+    
+    logger.config({
+      action: notification.toUpperCase(),
+      checkoutId: confirmToken,
+      transactionId: req.body.transactionId
+    })
+    
+    for await (let attempt of getRetries(retries)) {
       let user: any, retry
       try {
         user = await serverClient.query(q.Get(q.Match(q.Index('user_by_confirmToken'), confirmToken)))
@@ -83,8 +83,6 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
 
     await logger.send({ message: `Failed to confirm user` })
-  } else if (notification === 'alert') {
-    await logger.send({ message: `Alert call`, ...req.body })
   }
 
   return res.send(200) // we need to signal we managed to process the call so they won't try to resend it
@@ -153,7 +151,7 @@ function validateWebhook(jsonObj, logger) {
   }
 }
 
-async function* confirmAttempts(retries) {
+async function* getRetries(retries) {
   for (let i = 0; i < retries.length; i++) {
     await new Promise(resolve => setTimeout(resolve, retries[i]))
     yield i + 1
