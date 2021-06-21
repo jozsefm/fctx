@@ -6,12 +6,12 @@ import { query as q } from 'faunadb'
 import { serverClient } from 'lib/faunaDb'
 import { CONFIRMED } from 'constants/registrationStatus'
 
-const notificationTypes = ['purchase']
+const notificationTypes = ['purchase', 'alert']
 const allowedIps = process.env.PADDLE_DEV ? ['34.194.127.46', '54.234.237.108', '3.208.120.145'] : ['34.232.58.13', '34.195.105.136', '34.237.3.244']
 const retries = [1500, 3000, 5000, 10000, 30000]
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
-  const logger = getLogger({ worker: 'PADDLE', action: 'CONFIRM' })
+  const logger = getLogger({ worker: 'PADDLE' })
   const clientIp = req.headers['cf-connecting-ip'] as string
 
   logger.config({ clientIp })
@@ -36,51 +36,58 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   const confirmToken = req.body.checkoutHash
     
   logger.config({
-    checkoutId: confirmToken, transactionId: req.body.transactionId
+    action: notification,
+    checkoutId: confirmToken,
+    transactionId: req.body.transactionId
   })
 
-  for await (let attempt of confirmAttempts(retries)) {
-    let user: any, retry
-    try {
-      user = await serverClient.query(q.Get(q.Match(q.Index('user_by_confirmToken'), confirmToken)))
-    } catch (error) {
-      if (error && error.name === 'NotFound') {
-        await logger.send({ message: `Attempt to confirm an account using a non-existent checkoutId`, severity: 'WARNING', attempt})
-      } else {
-        await logger.send({message: `Error while querying the user`, error, db: 'fauna', attempt})
-      }
-      retry = true
-    }
-
-    if (!retry) {
-      logger.config({
-        userId: user.data.email
-      })
-  
+  if (notification === 'purchase') {
+    for await (let attempt of confirmAttempts(retries)) {
+      let user: any, retry
       try {
-        await serverClient.query(
-          q.Update(
-            user.ref,
-            {
-              data: {
-                status: CONFIRMED,
-                confirmToken: null
-              }
-            }
-          )
-        )
+        user = await serverClient.query(q.Get(q.Match(q.Index('user_by_confirmToken'), confirmToken)))
       } catch (error) {
-        await logger.send({message: `Error while updating user status to confirmed`, error, db: 'fauna'})
-        return res.end()
+        if (error && error.name === 'NotFound') {
+          await logger.send({ message: `Attempt to confirm an account using a non-existent checkoutId`, severity: 'WARNING', attempt })
+        } else {
+          await logger.send({ message: `Error while querying the user`, error, db: 'fauna', attempt })
+        }
+        retry = true
       }
-
-      await logger.send({message: `Confirmed user`})
-      return res.send(200)
-    }
-  }
   
-  await logger.send({message: `Failed to confirm user`})
-  return res.end()
+      if (!retry) {
+        logger.config({
+          userId: user.data.email
+        })
+    
+        try {
+          await serverClient.query(
+            q.Update(
+              user.ref,
+              {
+                data: {
+                  status: CONFIRMED,
+                  confirmToken: null
+                }
+              }
+            )
+          )
+        } catch (error) {
+          await logger.send({ message: `Error while updating user status to confirmed`, error, db: 'fauna' })
+          return res.send(200) // we need to signal we managed to process the call so they won't try to resend it
+        }
+  
+        await logger.send({ message: `Confirmed user` })
+        return res.send(200) // we need to signal we managed to process the call so they won't try to resend it
+      }
+    }
+
+    await logger.send({ message: `Failed to confirm user` })
+  } else if (notification === 'alert') {
+    await logger.send({ message: `Alert call`, ...req.body })
+  }
+
+  return res.send(200) // we need to signal we managed to process the call so they won't try to resend it
 }
 
 const publicKey = process.env.PADDLE_DEV ? `-----BEGIN PUBLIC KEY-----

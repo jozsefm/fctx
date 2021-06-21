@@ -334,12 +334,9 @@ export default function Signup() {
   }, [])
    
   const paddleSuccessHandler = useCallback((data) => {
-    const checkoutId = data.checkout.id
-
-    console.log(data)
-
     setCurrentPage(3)
-    finishSignup(checkoutId)
+
+    finishSignup(data.checkout.id)
   }, [])
 
   useEffect(() => {
@@ -462,7 +459,7 @@ export default function Signup() {
     if (currentPage === 3) {
       setTimeout(() => {
         setRevealWelcome(true)
-      }, 1000)
+      }, 1200)
     }
   }, [currentPage, accountData, nameRef, emailRef, passwordRef, orgNameRef, teamNameRef, membersRef])
   
@@ -886,10 +883,9 @@ export default function Signup() {
             <Text color='white' mt='30px' fontSize='1.2rem'>The payment was successful</Text>
             <ScaleFade in={revealWelcome} initialScale={0.7}>
               <Flex direction='column' align='center'>
-                <Text color='black' mt='160px' fontSize='1.8rem'>Welcome in the Full Context Development community {accountData.name}!</Text>
-                {/* <Text color='black' mt='30px' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center'>We are really glad you joined us on the journey of improving the software engineering industry. Our hope is that you will find a lot of valuable information through the book you just bought, we are sure it will help you to become a better and more successful developer.</Text> */}
-                <Text color='black' mt='30px' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>Your account is being generated</Text>
-                <Text color='black' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>Once done you can log in automatically using the button below.</Text>
+                <Text color='black' mt='160px' mb='30px' fontSize='1.8rem'>Welcome in the Full Context Development community {accountData.name}!</Text>
+                {isGenerating && <Text color='black' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>Your account is being generated.</Text>}
+                <Text color='black' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>{isGenerating ? 'Once done ' : null}You can log in automatically using the button below.</Text>
                 <Text color='black' mt='10px' fontSize='0.95rem' maxW='700px' w='90%' textAlign='center' fontStyle='italic'><sup>*</sup>Our payment provider Paddle sent the receipt to your email address.</Text>
                 {generationError === 5
                   ? <Text color='#64acff' mt='20px' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>The process seems to take more time than usual but it's still normal, please wait a bit more.</Text>
@@ -897,7 +893,7 @@ export default function Signup() {
                     ? <Text color='red.500' mt='20px' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>It's so emberassing but our system likely run into a major technical issue. Don't worry, your payment is recorded. Please contact support and we will fix your account manually.</Text>  
                     : null
                 }
-                <Button m='50px' variant="solid" size='md' onClick={null} colorScheme='purple' isLoading={isGenerating} loadingText='We are working'>
+                <Button m='50px' variant="solid" size='md' onClick={null} colorScheme='green' isLoading={isGenerating} loadingText='We are working'>
                   <Text fontWeight='bold'>Get Started!</Text>
                 </Button>  
               </Flex>
