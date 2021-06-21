@@ -120,6 +120,7 @@ const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
         if (result.status === statusMap.LOGGEDIN) {
           loggedIn(result.data)
           onModalClose()
+          router.push('/')
         } else if (result.status === statusMap.ERROR) {
           setErrorMessage(result.message)
         }
@@ -131,7 +132,7 @@ const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
         setOrgValidity()
       }
     }
-  }, [emailRef, orgRef, teamRef, passwordRef, onModalClose, isMember, isOrgValid])
+  }, [emailRef, orgRef, teamRef, passwordRef, onModalClose, isMember, isOrgValid, router])
 
   const onPasswordFocus = useCallback(() => {
     setErrorMessage('')

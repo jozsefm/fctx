@@ -152,8 +152,46 @@ export default withSession(async (req, res) => {
     try {
       user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), dynaUser.Item.accountId.S)))
       if (user.data?.status === UNCONFIRMED) {
-        await logger.send({ message: `Tried to use an unconfirmed account` })
-        return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })
+        let result
+        try {
+          result = await fetch(`https://${process.env.PADDLE_DEV ? 'sandbox-' : ''}checkout.paddle.com/api/1.0/order?checkout_id=${dynaUser.Item.checkoutId.S}`, {
+           method: 'GET'
+          })
+        } catch (error) {
+          await logger.send({ message: `Failed to fetch checkout data from Paddle`, error })
+          return res.status(500).json({ message: `022 -- Database error while logging in`, ...loginLimits })
+        }
+
+        let response
+        try {
+          response = await result.json()
+        } catch (error) {
+          await logger.send({ message: `Failed to parse checkout data from Paddle`, error })
+          return res.status(500).json({ message: `022 -- Database error while logging in`, ...loginLimits })
+        }
+
+        if (response?.order?.customer?.email === dynaUser.Item.email.S) {
+          try {
+            await serverClient.query(
+              q.Update(
+                user.ref,
+                {
+                  data: {
+                    status: CONFIRMED,
+                    confirmToken: null
+                  }
+                }
+              )
+            )
+            user.data.status = CONFIRMED // to work around my last check
+            await logger.send({ message: `Validated user at login time` })
+          } catch (error) {
+            await logger.send({ message: `Error while updating user status to confirmed`, error, db: 'fauna' })
+            return res.status(500).json({ message: `022 -- Database error while logging in`, ...loginLimits })
+          }
+        } else {
+          return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })
+        }
       }
 
       if (user.data?.status === INVITED) {

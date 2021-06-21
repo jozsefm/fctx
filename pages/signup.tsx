@@ -497,7 +497,6 @@ export default function Signup() {
         isClosable: true,
       })
     }
-    
   }, [router, accountData])
   
   return (
