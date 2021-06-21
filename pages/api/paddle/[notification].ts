@@ -8,7 +8,7 @@ import { CONFIRMED } from 'constants/registrationStatus'
 
 const notificationTypes = ['purchase', 'alert']
 const allowedIps = process.env.PADDLE_DEV ? ['34.194.127.46', '54.234.237.108', '3.208.120.145'] : ['34.232.58.13', '34.195.105.136', '34.237.3.244']
-const retries = [1500, 3000, 5000, 10000, 30000]
+const retries = [1000, 1500, 2000, 3000, 10000]
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
   const logger = getLogger({ worker: 'PADDLE' })
