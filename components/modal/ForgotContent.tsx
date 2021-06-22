@@ -53,7 +53,6 @@ const ForgotModalContent = ({onNavigation}) => {
   const orgRef: Ref<HTMLInputElement> = useRef()
   const [ isTooltipOpen, setIsTooltipOpen ] = useState(false)
   const [ isMember, setIsMember ] = useState(false)
-  const [ showPw, setShowPw ] = useState(false)
   const [ isTeamValid, setIsTeamValid ] = useState(true)
   const [ isOrgValid, setIsOrgValid ] = useState(true)
   const [ forgotten, setForgotten ] = useState('password')

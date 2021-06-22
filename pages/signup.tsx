@@ -54,7 +54,7 @@ import { FaBook, FaRegCircle, FaRegDotCircle } from 'react-icons/fa'
 import { GiCheckMark } from 'react-icons/gi'
 import { FiShoppingCart } from 'react-icons/fi'
 import { IoMdCheckmarkCircleOutline } from 'react-icons/io'
-import { clientSignup } from 'lib/services/signupClientService'
+import { checkAccountData, clientSignup } from 'lib/services/signupClientService'
 import { login } from 'lib/services/sessionClientService'
 import { normalize } from 'lib/normalizeString'
 import { statusMap } from 'lib/services/sessionResponseHelper'
@@ -62,7 +62,7 @@ import { UserContext } from 'contexts/UserProvider'
 import { useRouter } from 'next/router'
 
 const SignupButton = styled(Button)`
-  width: 100px;
+  min-width: 100px;
 `
 
 const PasswordRequirementsText = styled.details`
@@ -177,7 +177,7 @@ export default function Signup() {
   const passwordRef: Ref<HTMLInputElement> = useRef()
   const [accountType, setAccountType]: [string, any] = useState('personal')
   const [show, setShow] = useState(false)
-  const [currentStep, setSCurrentStep] = useState(1)
+  const [currentStep, setCurrentStep] = useState(1)
   const [currentPage, setCurrentPage] = useState(1)
   const [accountData, setAccountData] = useState(accountInfoInit)
   const [isAgreed, setIsAgreed] = useState(false)
@@ -208,9 +208,11 @@ export default function Signup() {
   const [revealWelcome, setRevealWelcome] = useState(false)
   const [generationError, setGenerationError] = useState(0)
   const [loginProgress, setLoginProgress] = useState(false)
-  const { loggedIn } = useContext(UserContext)
+  const {loggedIn} = useContext(UserContext)
   const toast = useToast()
   const router = useRouter()
+  const [checkingAccountData, setCheckingAccountData] = useState(false)
+  const [signupIssues, setSignupIssues] = useState(null)
 
   useEffect(() => {
     const win = window as any
@@ -300,23 +302,27 @@ export default function Signup() {
       signupData.members = parseInt(quantity)
     }
     
+    const fiveSec = setTimeout(() => {
+      setGenerationError(5)
+    }, 5000)
+
+    const thirtySec = setTimeout(() => {
+      setIsGenerating(false)
+      setGenerationError(30)
+    }, 30000)
+
     try {
       setIsGenerating(true)
-      const fiveSec = setTimeout(() => {
-        setGenerationError(5)
-      }, 5000)
-
-      const thirtySec = setTimeout(() => {
-        setIsGenerating(false)
-        setGenerationError(30)
-      }, 30000)
       await clientSignup(signupData)
       clearTimeout(fiveSec)
       clearTimeout(thirtySec)
       setIsGenerating(false)
       setGenerationError(0)
     } catch (error) {
-      // TODO
+      clearTimeout(fiveSec)
+      clearTimeout(thirtySec)
+      setIsGenerating(false)
+      setGenerationError(30)
     }
   }, [])
   
@@ -332,17 +338,45 @@ export default function Signup() {
   const onRadioChange = useCallback((radioValue) => {
     setAccountType(radioValue)
     if (radioValue === 'team') {
-      setSCurrentStep(1)
+      setCurrentStep(1)
     }
     //TODO reset validation state for unfilled fields.
-  }, [])
+    setSignupIssues(null)
+    if (!nameRef.current.value) {
+      setIsNameValid(true)
+      setIsNameValidated(false)
+    }
+    if (!emailRef.current.value || signupIssues?.email || signupIssues?.burner) {
+      if (emailRef.current.value) {
+        setEmailValidity()
+      } else {
+        setEmailValidity({ reset: true })
+      }
+    }
+    if (!passwordRef.current.value) {
+      setIsPasswordValid(true)
+      setIsPasswordValidated(false)
+    }
+    if (!orgNameRef.current.value || signupIssues?.org) {
+      setIsOrgNameValid(true)
+      setIsOrgNameValidated(false)
+    }
+    if (!teamNameRef.current.value) {
+      setIsTeamNameValid(true)
+      setIsTeamNameValidated(false)
+    }
+    if (!membersRef.current.value) {
+      setIsMembersValid(true)
+      setIsMembersValidated(false)
+    }
+  }, [signupIssues, nameRef, emailRef, passwordRef, orgNameRef, teamNameRef, membersRef])
   
   const onNextStep = useCallback(() => {
-    setSCurrentStep(2)
+    setCurrentStep(2)
   }, [])
   
   const onPrevStep = useCallback(() => {
-    setSCurrentStep(1)
+    setCurrentStep(1)
   }, [])
    
   const paddleSuccessHandler = useCallback((data) => {
@@ -380,9 +414,7 @@ export default function Signup() {
   }, [])
 
   const toPayClickHandler = useCallback(() => {
-    const next = () => {
-      const win = window as any
-      
+    const next = async () => {
       const accountData = {
         type: accountType,
         name: nameRef.current.value,
@@ -392,14 +424,48 @@ export default function Signup() {
         teamName: teamNameRef.current.value,
         quantity: membersRef.current.value,
       }
-      win.FCD.accountData = accountData
-      
-      setAccountData(accountData)
-      setCurrentPage(2)
-      setPerMemberPrice(getMemberPrice(membersRef.current.value))
-      setPaddleLoading(true)
-      setInitCheckout(true)
+      setSignupIssues(null)
+      setCheckingAccountData(true)
+      const { message, issues } = await checkAccountData({
+        accountType,
+        email: accountData.email,
+        organizationName: accountData.orgName
+      })
+      setCheckingAccountData(false)
+
+      if (message) {
+        toast({
+          title: 'Error',
+          description: message,
+          status: 'error',
+          duration: 9000,
+          isClosable: true,
+        })
+      } else if (issues) {
+        setSignupIssues(issues)
+        if (issues.burner) {
+          setEmailValidity({ force: { value: false } })
+        }
+        if (issues.email) {
+          setEmailValidity({ force: { value: false } })
+        }
+        if (issues.org) {
+          setIsOrgNameValid(false)
+          setIsOrgNameValidated(true)
+          setCurrentStep(1)
+        }
+      } else {
+        const win = window as any
+        win.FCD.accountData = accountData
+
+        setAccountData(accountData)
+        setPerMemberPrice(getMemberPrice(accountData.quantity))
+        setCurrentPage(2)
+        setPaddleLoading(true)
+        setInitCheckout(true)
+      }
     }
+
     const commonFieldsAreValid = isNameValid && isEmailValid && isPasswordValid && nameRef.current.value && emailRef.current.value && passwordRef.current.value
     const teamFieldsAreValid = isTeamNameValid && teamNameRef.current.value && isOrgNameValid && orgNameRef.current.value && isMembersValid && membersRef.current.value
     
@@ -424,7 +490,7 @@ export default function Signup() {
         setEmailValidity()
         setPasswordValidity()
         if (!teamFieldsAreValid) {
-          setSCurrentStep(1)
+          setCurrentStep(1)
         }
       }
     }
@@ -490,9 +556,9 @@ export default function Signup() {
       router.push('/')
     } else if (result.status === statusMap.ERROR) {
       toast({
-        title: "Failed to log in",
+        title: 'Failed to log in',
         description: 'We are extremly sorry to fail you at the first time! Please try again later and if the problem persists contact support.',
-        status: "error",
+        status: 'error',
         duration: 9000,
         isClosable: true,
       })
@@ -521,6 +587,7 @@ export default function Signup() {
               minW='352px'
               borderRadius='10px'
               zIndex='1'
+              mb='60px'
               boxShadow={signupFormBoxShadows}
             >
               <Stack
@@ -601,7 +668,7 @@ export default function Signup() {
                       <summary>Show requirements</summary>
                     </PasswordRequirementsText>
                     {showPwRequirements && (
-                      <Container pl='1.7rem' mt='20px' bg='#00000057' pt='10px' pb='10px' mw='284px'>
+                      <Container pl='1.7rem' mt='20px' bg='#00000057' pt='10px' pb='10px' maxW='284px' color='white' borderRadius='5px'>
                         <Text pos='relative' left='-1.1rem' mt='5px' fontWeight='600' maxW='264px' mb='10px'>
                           You can use a passphrase:<br />
                         </Text>
@@ -619,6 +686,7 @@ export default function Signup() {
                         </ul>
                       </Container>
                     )}
+                    {signupIssues && <SignupIssuesInfo issues={signupIssues} />}
                   </FormHelperText>
                 </FormControl>
               </Stack>
@@ -677,6 +745,7 @@ export default function Signup() {
                   <FormErrorMessage>You must provide a number between 3 and 100</FormErrorMessage>
                   <FormHelperText color='#cacaca'>The number of accounts that will use the services</FormHelperText>
                 </FormControl>
+                {signupIssues && <SignupIssuesInfo issues={signupIssues} />}
               </Stack>
               <Stack
                 direction='column'
@@ -703,7 +772,7 @@ export default function Signup() {
                       &larr; Previous
                     </Button>
                   ) : null}
-                  <SignupButton colorScheme="teal" variant="solid" onClick={toPayClickHandler} disabled={!isAgreed}>
+                  <SignupButton colorScheme="teal" variant="solid" onClick={toPayClickHandler} disabled={!isAgreed} isLoading={checkingAccountData} loadingText='Processing'>
                     To pay
                   </SignupButton>
                 </Flex>
@@ -925,7 +994,7 @@ export default function Signup() {
                 {generationError === 5
                   ? <Text color='#64acff' mt='20px' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>The process seems to take more time than usual but it's still normal, please wait a bit more, for maximum a half minute.</Text>
                   : generationError === 30
-                  ? <Text color='red.500' mt='20px' fontSize='1.1rem' lineHeight='1.5rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>It's so emberassing but our system likely run into a major technical issue. Don't worry, your payment is recorded. Try logging in manually in a minute, our auto recovery might be able to solve the problem by then, if not please contact support and we will fix your account asap.</Text>  
+                  ? <Text color='red.500' mt='20px' fontSize='1.1rem' lineHeight='1.5rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>It's so emberassing but our system likely run into a major technical issue. Don't worry, your payment is recorded. Try logging in manually in a minute, our auto recovery might be able to solve the problem by then, if not please contact support and we will get your account ready asap.</Text>  
                   : null
                 }
                 {!isGenerating &&
@@ -993,4 +1062,21 @@ const getProductId = (type, quantiy, isDev) => {
     }
     return isDev ? 12736 : 600033
   }
+}
+
+const SignupIssuesInfo = ({ issues }) => {
+  return (
+    <Container pl='1.7rem' mt='20px' bg='teal.500' pt='10px' pb='10px' maxW='300px' color='white' borderRadius='5px' fontSize='var(--chakra-fontSizes-sm)' lineHeight='1.1rem'>
+      <Text pos='relative' left='-1.1rem' mt='5px' fontWeight='600' mb='10px'>
+        There are some problems:<br />
+      </Text>
+      <ul>
+        {issues.limit && <li>You exceeded the maximum signup attempts for a while.</li>}
+        {issues.org && <li>The organization name is already in use.</li>}
+        {issues.email && <li>The email address is already in use{issues.email === 'team' ? ' in the given organization': ''}.</li>}
+        {issues.email && issues.email === 'team' && <li>However you can register it again with a new organization.</li>}
+        {issues.burner && <li>You tried to use a burner or low reputation email provider.</li>}
+      </ul>
+    </Container>
+  )
 }

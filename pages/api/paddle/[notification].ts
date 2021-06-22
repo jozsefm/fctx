@@ -37,7 +37,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     const confirmToken = req.body.checkoutHash
     
     logger.config({
-      action: notification.toUpperCase(),
+      action: notification,
       checkoutId: confirmToken,
       transactionId: req.body.transactionId
     })

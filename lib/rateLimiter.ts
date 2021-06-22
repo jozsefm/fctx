@@ -4,7 +4,7 @@ import Redis from 'ioredis'
 // but it's defenseless against random payloads because the lack of client identification as of now.
 const MIN_IN_MS = 60000
 const maxAttempts = {
-  signup: 5,
+  signup: 30,
   login: 6,
   logout: 20,
   confirm: 4,
@@ -92,7 +92,7 @@ export const isAllowed = async (id, type, logger): Promise<{ allow: boolean; cas
       try {
         limitRecord = await redis.hgetall(key)
       } catch (error) {
-        logger.send({ message: `Redis failure to get record for: ${id}`, error })
+        await logger.send({ message: `Redis failure to get record for: ${id}`, error })
         redis.disconnect()
         return { allow: true, case: 'error' }  // if redis is down, risk higher traffic than to block the site
       }
@@ -111,7 +111,7 @@ export const isAllowed = async (id, type, logger): Promise<{ allow: boolean; cas
         const MAX_ATTEMPTS = maxAttempts[type]
         if ((!attempts && attempts !== 0) || attempts > MAX_ATTEMPTS) {
           redis.disconnect()
-          logger.send({ message: `Rate limit attempt number of ${type} type is out of bounds somehow for account: ${id} - number: ${attempts}`, severity: 'ERROR' })
+          await logger.send({ message: `Rate limit attempt number of ${type} type is out of bounds somehow for account: ${id} - number: ${attempts}`, severity: 'ERROR' })
           return { allow: true, case: 'error' } // probably a programmer error let them forward
         }
         if (attempts === MAX_ATTEMPTS) {
@@ -121,18 +121,18 @@ export const isAllowed = async (id, type, logger): Promise<{ allow: boolean; cas
                 .hset(key, 'banned', true)
                 .expire(key, TTL) // reset the 24 hour TTL to cover the banning period
                 .exec()
-              logger.send({ message: `Rate limit ${type} banned the account: ${id}`, severity: 'WARNING' })
+              await logger.send({ message: `Rate limit ${type} banned the account: ${id}`, severity: 'WARNING' })
               redis.disconnect()
               return { allow: false, case: 'got-banned', period: blockPeriods[level]}
             }
             const nextLevel = level + 1
             await redis.hset(key, 'start', Date.now(), 'attempts', 0, 'level', nextLevel)
             redis.disconnect()
-            logger.send({ message: `Rate limited user`, type, level: nextLevel })
+            await logger.send({ message: `Rate limited user`, type, level: nextLevel })
             return { allow: false, case: 'limit-exceeded', period: blockPeriods[nextLevel]}
           } catch (error) {
             redis.disconnect()
-            logger.send({ message: `Redis error while updating ${type} limits for user: ${id}. It should have been banned: ${level === 3}`, error })
+            await logger.send({ message: `Redis error while updating ${type} limits for user: ${id}. It should have been banned: ${level === 3}`, error })
             return { allow: true, case: 'error' }  // if redis is down, risk higher traffic than to block the site
           }
         } else if (attempts === 0 && level > 0) {
@@ -157,7 +157,7 @@ export const isAllowed = async (id, type, logger): Promise<{ allow: boolean; cas
           }
           return answer
         } catch (error) {
-          logger.send({ message: `Redis error while updating ${type} access number for user: ${id}`, error })
+          await logger.send({ message: `Redis error while updating ${type} access number for user: ${id}`, error })
           redis.disconnect()
           return { allow: true, case: 'error' }  // if redis is down, risk higher traffic than to block the site
         }
@@ -171,7 +171,7 @@ export const isAllowed = async (id, type, logger): Promise<{ allow: boolean; cas
           return { allow: true, case: 'normal'}
         } catch (error) {
           redis.disconnect()
-          logger.send({ message: `Redis failure to set record for: ${id}`, error })
+          await logger.send({ message: `Redis failure to set record for: ${id}`, error })
           return { allow: true, case: 'error' } // if redis is down, risk higher traffic than to block the site
         }
       }
@@ -196,7 +196,7 @@ export const resetLimit = async (id, type, logger) => {
     try {
       await redis.del(key)
     } catch (error) {
-      logger.send({ message: `Redis failure to delete ${type} record for: ${id}`, error })
+      await logger.send({ message: `Redis failure to delete ${type} record for: ${id}`, error })
     }
   } finally {
     redis?.disconnect()
@@ -213,9 +213,9 @@ export const clearRedis = async (logger) => {
     })
     
     await redis.flushdb()
-    logger.send({ message: `Redis delete all keys - success` })
+    await logger.send({ message: `Redis delete all keys - success` })
   } catch (error) {
-    logger.send({ message: `Redis delete all keys - error`, error })
+    await logger.send({ message: `Redis delete all keys - error`, error })
     return true // if redis is down, risk higher traffic than to block the site
   } finally {
     redis?.disconnect()

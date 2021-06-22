@@ -16,7 +16,7 @@ import { normalize } from 'lib/normalizeString'
 import { DEFAULT_GROUP_ID, DEFAULT_GROUP_NAME, USER_TYPES } from 'constants/generic'
 import { checkEmailParam } from 'lib/emailUtilsServerOnly'
 
-const actionTypes = ['signup', 'reset', 'team']
+const actionTypes = ['signup', 'reset', 'team', 'check']
 const accountTypes = ['personal', 'team']
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
@@ -81,23 +81,23 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
   if (action === 'signup') {
     if (!name || !email || !password || !accountType) {
-      await logger.send({ message: `Bad request - missing name: ${!name} and/or address: ${!email} and/or password: ${!password}`, severity: 'WARNING' })
-      return res.status(400).send((br('003', 'Missing signup data')))
+      await logger.send({ message: `Bad request - missing name: ${!name} and/or address: ${!email} and/or password: ${!password} and/or account type: ${!accountType}`, severity: 'ATTACK' })
+      return res.status(403).send('015 -- Stop right there criminal scum!')
     }
     
     if (!email.length || email.length > 100) {
-      await logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars: ${email.slice(0, 30)} - likely a bot or attacker`, severity: 'WARNING' })
-      return res.status(400).send((br('019', 'Wrong email')))
+      await logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars attached.`, email: `${email.slice(0, 30)}`, severity: 'ATTACK' })
+      return res.status(403).send('015 -- Stop right there criminal scum!')
     }
     
     if (!isValidByProEmailValidator(email)) {
-      await logger.send({ message: `Invalid email address was use to sign up: ${email} - likely a bot or attacker`, severity: 'WARNING' })
+      await logger.send({ message: `Invalid email address was use to check sign up data`, email, severity: 'ATTACK' })
       return res.status(403).send('015 -- Stop right there criminal scum!')
     }
     
     if (isEmailBurner(email)) {
-      await logger.send({ message: `One time email address was used to sign up: ${email}`, severity: 'WARNING' })
-      return res.status(400).send('016 -- Burner email address detected')
+      await logger.send({ message: `One time email address was used to sign up`, email, severity: 'WARNING' })
+      return res.status(403).send('015 -- Stop right there criminal scum!')
     }
 
     logger.config({
@@ -115,29 +115,29 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     //-------------- RATE LIMITING END -------------------
     
     if (!name.length || name.length > 100) {
-      await logger.send({ message: `Bad request - out of bounds name length. Length: ${name.length}. First 30 chars: ${name.slice(0, 30)} - likely a bot or attacker`, severity: 'WARNING' })
+      await logger.send({ message: `Bad request - out of bounds name length. Length: ${name.length}. First 30 chars: ${name.slice(0, 30)}`, severity: 'ATTACK' })
       return res.status(400).send((br('021', 'Wrong name')))
     }
 
     if (!accountTypes.includes(accountType)) {
-      await logger.send({ message: `Bad request - invalid account type. First 30 chars: ${accountType.slice(0, 30)} - likely a bot or attacker`, severity: 'WARNING' })
+      await logger.send({ message: `Bad request - invalid account type. First 30 chars: ${accountType.slice(0, 30)}`, severity: 'ATTACK' })
       return res.status(400).send((br('033', 'Wrong accountType')))
     }
 
     if (!password.length || password.length > 100) {
-      await logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length} - likely a bot or attacker`, severity: 'WARNING' })
+      await logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length}`, severity: 'ATTACK' })
       return res.status(400).send((br('020', 'Wrong password')))
     }
     
     const passwordTestResult = validPassword(password)
     if (passwordTestResult?.errors?.length) {
-      await logger.send({ message: `Invalid password was used - likely a bot or attacker`, severity: 'WARNING' })
+      await logger.send({ message: `Invalid password was used`, severity: 'ATTACK' })
       return res.status(403).send('015 -- Stop right there criminal scum!')
     }
 
     if (accountType === USER_TYPES.PERSONAL) {
       if (members || teamDisplayName || orgDisplayName) {
-        await logger.send({ message: `Bad request - team data sent with personal account type - likely a bot or attacker`, severity: 'WARNING' })
+        await logger.send({ message: `Bad request - team data sent with personal account type`, severity: 'ATTACK' })
         return res.status(400).send((br('034', 'Wrong request')))
       }
       logger.config({
@@ -147,22 +147,22 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
     if (accountType === USER_TYPES.TEAM) {
       if (!members || typeof members !== 'number' || members < 3 || members > 50000) {
-        await logger.send({ message: `Bad request - invalid mebmers number - likely a bot or attacker`, severity: 'WARNING' })
+        await logger.send({ message: `Bad request - invalid mebmers number`, severity: 'ATTACK' })
         return res.status(400).send((br('036', 'Wrong request')))
       }
 
       if (!teamDisplayName || typeof teamDisplayName !== 'string' || teamDisplayName.length > 100) {
-        await logger.send({ message: `Bad request - invalid team name - likely a bot or attacker`, severity: 'WARNING' })
+        await logger.send({ message: `Bad request - invalid team name`, severity: 'ATTACK' })
         return res.status(400).send((br('037', 'Wrong request')))
       }
 
       if (!orgDisplayName || typeof orgDisplayName !== 'string' || orgDisplayName.length > 100) {
-        await logger.send({ message: `Bad request - invalid organizayion name - likely a bot or attacker`, severity: 'WARNING' })
+        await logger.send({ message: `Bad request - invalid organization name`, severity: 'ATTACK' })
         return res.status(400).send((br('037', 'Wrong request')))
       }
     }
     
-    orgHandler = (orgDisplayName && normalize(orgDisplayName)) || DEFAULT_GROUP_NAME
+    orgHandler = accountType === USER_TYPES.PERSONAL ? DEFAULT_GROUP_NAME : (orgDisplayName && normalize(orgDisplayName))
     teamHandler = (teamDisplayName && normalize(teamDisplayName)) || DEFAULT_GROUP_NAME
     groupId = orgHandler + '/' + DEFAULT_GROUP_NAME
     const isTeamAccount = orgHandler !== DEFAULT_GROUP_NAME
@@ -245,6 +245,93 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
 
     return res.status(200).send('SUCCESS')
+  } else if (action === 'check') {
+    const errors = {}
+    if (!email || !accountType) {
+      await logger.send({ message: `Bad request - address: ${!email} and/or account type: ${!accountType}`, severity: 'ATTACK' })
+      return res.status(403).send('015 -- Stop right there criminal scum!')
+    }
+    
+    if (!email.length || email.length > 100) {
+      await logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars attached.`, email: `${email.slice(0, 30)}`, severity: 'ATTACK' })
+      return res.status(403).send('015 -- Stop right there criminal scum!')
+    }
+    
+    if (!isValidByProEmailValidator(email)) {
+      await logger.send({ message: `Invalid email address was use to check sign up data`, email, severity: 'ATTACK' })
+      return res.status(403).send('015 -- Stop right there criminal scum!')
+    }
+    
+    if (isEmailBurner(email)) {
+      errors['burner'] = true
+    }
+
+    logger.config({
+      email: email
+    })
+    
+    //-------------- RATE LIMITING START -----------------
+    
+    const rateLimitStatus = await isAllowed(email, 'signup', logger)
+    
+    if (!rateLimitStatus.allow) {
+      errors['limited'] = true
+      return res.status(400).send(`082 -- ${JSON.stringify(errors)}`)
+    }
+    
+    //-------------- RATE LIMITING END -------------------
+    
+    if (!accountTypes.includes(accountType)) {
+      await logger.send({ message: `Bad request - invalid account type. First 30 chars: ${accountType.slice(0, 30)}`, severity: 'ATTACK' })
+      return res.status(400).send((br('033', 'Wrong accountType')))
+    }
+
+    if (accountType === USER_TYPES.PERSONAL) {
+      logger.config({
+        accountType: USER_TYPES.PERSONAL
+      })
+    }
+
+    if (accountType === USER_TYPES.TEAM) {
+      if (!orgDisplayName || typeof orgDisplayName !== 'string' || orgDisplayName.length > 100) {
+        await logger.send({ message: `Bad request - invalid organization name`, severity: 'ATTACK' })
+        return res.status(400).send((br('037', 'Wrong request')))
+      }
+    }
+    
+    orgHandler = accountType === USER_TYPES.PERSONAL ? DEFAULT_GROUP_NAME : (orgDisplayName && normalize(orgDisplayName))
+    groupId = orgHandler + '/' + DEFAULT_GROUP_NAME
+    const isTeamAccount = orgHandler !== DEFAULT_GROUP_NAME
+
+    if (isTeamAccount) {
+      logger.config({
+        accountType: USER_TYPES.TEAM,
+        orgHandler
+      })
+      
+      try {
+        const isUnique = await faunaCheckIfOrgIsUnique(orgHandler)
+        if (!isUnique) {
+          errors['org'] = true
+        }
+      } catch (error) {
+        await logger.send({ message: `Error while checking if the organization is unique`, db: 'fauna' })
+        return res.status(500).send('014 -- Database error at check.')
+      }
+    }
+    
+    try {
+      dynaUser = await dynamoGetUser(email, groupId)
+      if (dynaUser.Item) {
+        errors['email'] = groupId !== DEFAULT_GROUP_ID ? 'team' : 'personal'
+      }
+    } catch (error) {
+      await logger.send({ message: `Error while checking if the account exists`, error, db: 'dynamo' })
+      return res.status(500).send('014 -- Database error at check.')
+    }
+
+    const noIssues = !Object.keys(errors).length
+    return res.status(noIssues ? 200 : 400).send(`${noIssues ? '' : '082 -- ' + JSON.stringify(errors)}`)
   } else if (action === 'reset') {
     const { error } = checkEmailParam(email, logger)
 
@@ -359,12 +446,12 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
   
     if (!email.length || email.length > 100) {
-      await logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars: ${email.slice(0, 30)} - likely a bot or attacker`, severity: 'WARNING' })
+      await logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars: ${email.slice(0, 30)}`, severity: 'ATTACK' })
       return res.end()
     }
   
     if (!isValidByProEmailValidator(email)) {
-      await logger.send({ message: `Invalid email address was used: ${email} - likely a bot or attacker`, severity: 'WARNING' })
+      await logger.send({ message: `Invalid email address was used: ${email}`, severity: 'ATTACK' })
       return res.end()
     }
   

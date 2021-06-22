@@ -16,7 +16,7 @@ export const errorMap = {
   '008': SERVER_ERROR,
   '009': CLIENT_ERROR,
   '010': SERVER_ERROR,
-  '011': `This address is already registered as a personal user. You can only have 1 personal account per email.`,
+  '011': CLIENT_ERROR,
   '012': SERVER_ERROR,
   '013': SERVER_ERROR,
   '014': SERVER_ERROR,
@@ -44,7 +44,7 @@ export const errorMap = {
   '035': SERVER_ERROR,
   '036': CLIENT_ERROR,
   '037': CLIENT_ERROR,
-  '038': `This address is already registered as a team user with the same organization handler. Choose a unique name for it.`,
+  '038': CLIENT_ERROR,
   '039': CLIENT_ERROR,
   '040': CLIENT_ERROR,
   '041': 'This organization handler is already taken. Please choose another one.',
@@ -88,4 +88,5 @@ export const errorMap = {
   '079': SERVER_ERROR, // Database error while updating username
   '080': SERVER_ERROR, // Failed to deliver the email
   '081': `There's already an account registered with this address. Please use another one.`, // At updating email address the new one is in use in the same org/team situation as the current account
+  '082': CLIENT_ERROR, // Signup data checking found some issues
 }
