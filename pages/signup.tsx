@@ -196,9 +196,9 @@ const thanksMarginTs = [ '0', '0', '50px', '20px']
 const thanksFontSizes = ['45px', '45px', '50px', '65px', '70px']
 const headingTextAligns: any = ['center', 'center', null]
 const firstHeadingMarginTs = ['0', '0', '20px', '20px', '60px']
-const firstHeadingMarginBs = ['25px', '25px', '30px', '35px', '50px']
+const firstHeadingMarginBs = ['35px', '35px', '30px', '35px', '50px']
 const firstColPaddingLs: any = [null, null, '50px', '0']
-const typeChooserMarginBs = ['15px', '15px', '30px', '50px', '50px']
+const typeChooserMarginBs = ['20px', '20px', '30px', '50px', '50px']
 const signupFormBoxShadows = [null, null, '5px 5px 30px black']
 const descriptionWidths = ['100%', '100%', '80%', '90%', null]
 const descriptionMargins = ['10px 0', '10px 0', '50px 0 0 0', '70px 0 0 0', '180px 0 0 0']
@@ -211,7 +211,7 @@ const subTextW = { base: '100%', 'lg': 'auto'}
 const subTextMarginTs = { base: '30px', lg: '20px'}
 const thanksPadding = { base: '0', lg: null }
 const descriptionBg = ['transparent']
-const descIconSize = { base: '1.6rem', lg: '2.5rem'}
+const descIconSize = { base: '1.8rem', lg: '2.5rem'}
 
 const accountInfoInit = { email: '', type: '', quantity: '', name: '', orgName: '', teamName: '', password: '' }
 
@@ -661,7 +661,7 @@ export default function Signup() {
                 />
               </motion.div>
               <motion.div style={{ display: (!isMobile || mobileStep === 2) ? 'block' : 'none' }}>
-                {isMobile && <Heading as="h1" size="lg" color='white' mb='30px' textAlign='center'>Enter Account Data</Heading>}
+                {isMobile && <Heading as="h1" size="lg" color='white' mb='30px' textAlign='center'>CREATE ACCOUNT</Heading>}
                 <Stack
                   direction='column'
                   spacing='24px'
@@ -874,7 +874,7 @@ export default function Signup() {
                     </Button>
                   </Flex>
                 </Stack>
-                {isMobile && <Flex direction='column' pos='absolute' bottom='70px' left='0' justify='center' w='100%'>
+                {isMobile && <Flex direction='column' pos='absolute' bottom='80px' left='0' justify='center' w='100%'>
                   <MobileStepper currentPage={mobileStep} goForward={forwardMobileStep} goBack={backwardMobileStep} />
                 </Flex>}
               </motion.div>
@@ -919,7 +919,7 @@ export default function Signup() {
                 >
                   {accountType === 'personal'
                     ? (<>
-                      <Heading as="h2" size={isMobile ? 'md' : 'xl'} textAlign='center' mb={isMobile ? '10px' : null}>
+                      <Heading as="h2" size={isMobile ? 'lg' : 'xl'} textAlign='center' mb={isMobile ? '10px' : null}>
                         <Icon
                           as={IoPersonOutline}
                           w={descIconSize}
@@ -932,12 +932,12 @@ export default function Signup() {
 
                       <Text fontSize={isMobile ? '1.1rem' : '1.4rem'} fontWeight='bold' textAlign='center'>GIVES YOU</Text>
                       <List
-                        fontSize={isMobile ? '0.9rem' : '1.3rem'}
+                        fontSize={isMobile ? '1rem' : '1.3rem'}
                         pl={isMobile ? '15px' : null}
                         fontWeight='400'
                         fontFamily='Inter,sans-serif'
                         m='15px auto 0 auto'
-                        w={isMobile ? '330px' : '430px'}
+                        w={isMobile ? '360px' : '430px'}
                         spacing={2.5}
                         textAlign='start'
                           
@@ -952,7 +952,7 @@ export default function Signup() {
                       {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>See the Features page for an in depth explanation of how contribution work</Text>}
                     </>)
                     : (<>
-                      <Heading as="h2" size={isMobile ? 'md' : 'xl'} textAlign='center' mb={isMobile ? '10px' : null}>
+                      <Heading as="h2" size={isMobile ? 'lg' : 'xl'} textAlign='center' mb={isMobile ? '10px' : null}>
                         <Icon
                           as={VscOrganization}
                           w={descIconSize}
@@ -965,12 +965,12 @@ export default function Signup() {
 
                       <Text fontSize={isMobile ? '1.1rem' : '1.4rem'} fontWeight='bold' textAlign='center'>GIVES YOU</Text>
                       <List
-                        fontSize={isMobile ? '0.9rem' : '1.3rem'}
+                        fontSize={isMobile ? '1rem' : '1.3rem'}
                         pl={isMobile ? '15px' : null}
                         fontWeight='400'
                         fontFamily='Inter,sans-serif'
                         m='15px auto 0 auto'
-                        w={isMobile ? '330px' : '520px'}
+                        w={isMobile ? '360px' : '520px'}
                         spacing={2.5}
                         textAlign='start'
                       >
@@ -985,7 +985,7 @@ export default function Signup() {
                     </>)
                   }
                 </Box>
-                {isMobile && <Text textAlign='center' mt='30px' color='#757575' p='0 40px' fontSize='0.9rem'><sup>*</sup>See the Features page for an in depth explanation of how {accountType === 'personal' ? 'contribution' : 'teams'} work</Text>}
+                {isMobile && <Text textAlign='center' mt='30px' color='#757575' p='0 40px'><sup>*</sup>See the Features page for an in depth explanation of how {accountType === 'personal' ? 'contribution' : 'teams'} work</Text>}
                 {isMobile && <Flex direction='column' pos='absolute' bottom='80px' justify='center' w='100%'>
                   <MobileStepper currentPage={mobileStep} goForward={forwardMobileStep} goBack={backwardMobileStep} />
                 </Flex>}
