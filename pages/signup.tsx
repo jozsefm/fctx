@@ -210,7 +210,6 @@ const subTextPl = { base: 0, lg: '60px'}
 const subTextW = { base: '100%', 'lg': 'auto'}
 const subTextMarginTs = { base: '30px', lg: '20px'}
 const thanksPadding = { base: '0', lg: null }
-const helpTextMt = ['80px', '120px']
 const descriptionBg = ['transparent']
 const descIconSize = { base: '1.8rem', lg: '2.5rem'}
 
@@ -291,6 +290,7 @@ export default function Signup() {
     return () => {
       win.FCD = null
       delete win.FCD
+      setBgView('default') // to make sure it's cleaned up on back navigation 
     }
   }, [])
 
@@ -629,6 +629,8 @@ export default function Signup() {
   const forwardMobileStep = useCallback(() => {
     if (mobileStep + 1 === 2) {
       setBgView('accountType')
+    } else {
+      setBgView('default')
     }
     setMobileStep(mobileStep + 1)
     window.scrollTo(0, 0)
@@ -637,13 +639,15 @@ export default function Signup() {
   const backwardMobileStep = useCallback(() => {
     if (mobileStep - 1 === 2) {
       setBgView('accountType')
+    } else {
+      setBgView('default')
     }
     setMobileStep(mobileStep - 1)
     window.scrollTo(0, 0)
   }, [mobileStep])
   
   return (
-    <Box w='100%' marginBottom='80px' pointerEvents='auto' minH={mobileStep === 1 ? '525px' : '570px'}>
+    <Box w='100%' mb='120px' pointerEvents='auto' minH={mobileStep === 1 ? '525px' : '570px'}>
       <Head title='Signup • Full Context Development' loadPaddle={true}/>
       <Flex direction={flexDirections}>
         {currentPage === 1 ? <>
@@ -873,7 +877,7 @@ export default function Signup() {
                     </Button>
                   </Flex>
                 </Stack>
-                {isMobile && <Flex direction='column' pos='absolute' bottom='40px' left='0' justify='center' w='100%'>
+                {isMobile && <Flex direction='column' pos='absolute' bottom='50px' left='0' justify='center' w='100%'>
                   <MobileStepper currentPage={mobileStep} goForward={forwardMobileStep} goBack={backwardMobileStep} />
                 </Flex>}
               </motion.div>
@@ -888,6 +892,7 @@ export default function Signup() {
                       <Text
                         fontSize='48px'
                         lineHeight='48px'
+                        p='0 20px'
                       >Thanks for signing up to</Text>
                       <Text
                         fontSize='40px'
@@ -900,8 +905,8 @@ export default function Signup() {
                     : 'Full Context Development'
                 }</Heading>
                 <Heading as="h2" size={isMobile ? 'lg' : '2xl'} mt={subTextMarginTs} color={isMobile ? 'rgb(105, 113, 132)' : 'rgb(53, 61, 77)'} textAlign='center' fontStyle='italic' pl={subTextPl} w={subTextW}>The way to create value with code</Heading>
-                {isMobile && <Flex direction='column' pos='absolute' bottom='40px'>
-                  <Text textAlign='center' mt={helpTextMt} p='0 20px'>We are launching in <Text as='span' textDecor='underline'>early access</Text>, click the link to learn what does it mean. TLDR: Cheap prices and some expected issues.</Text>
+                {isMobile && <Flex direction='column' pos='absolute' bottom='50px'>
+                  <Text textAlign='center' p='0 20px' fontSize='1.1rem'>We are launching in <Text as='span' textDecor='underline'>early access</Text>, click the link to learn what does it mean. TLDR: Cheap prices and some expected issues.</Text>
                   <MobileStepper currentPage={mobileStep} goForward={forwardMobileStep} goBack={backwardMobileStep} />
                 </Flex>}
               </motion.div>
@@ -984,7 +989,7 @@ export default function Signup() {
                   }
                 </Box>
                 {isMobile && <Text textAlign='center' mt='30px' color='#757575' p='0 40px'><sup>*</sup>See the Features page for an in depth explanation of how {accountType === 'personal' ? 'contribution' : 'teams'} work</Text>}
-                {isMobile && <Flex direction='column' pos='absolute' bottom='40px' justify='center' w='100%'>
+                {isMobile && <Flex direction='column' pos='absolute' bottom='50px' justify='center' w='100%'>
                   <MobileStepper currentPage={mobileStep} goForward={forwardMobileStep} goBack={backwardMobileStep} />
                 </Flex>}
               </motion.div>
