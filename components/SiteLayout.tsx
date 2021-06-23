@@ -1,10 +1,11 @@
-import { useMemo } from 'react'
+import { useContext, useMemo } from 'react'
 import { Flex, useBreakpointValue } from '@chakra-ui/react'
 import styled from '@emotion/styled'
 import Header from './Header'
 import { useRouter } from 'next/router'
 import { SiteFooter } from './SiteFooter'
 import { footerHeight } from 'constants/footer'
+import { BackgroundContext } from 'contexts/BackgroundProvider'
 
 const wavyPaths = ['/', '/signup']
 
@@ -41,7 +42,7 @@ const defaultHeaderBackground = {
   background: 'black'
 }
 
-const mobileBackgroundHeight = ['80vh']
+const mobileBackgroundHeight = { default: ['435px'], accountType: ['520px'] }
 const backgroundHeights = ['0', '0', '425px'] // only the 3rd will have effect as the bg is not visible on mobile
 const marginTops = ['95px !important', '95px !important', '140px !important', '90.5px !important']
 
@@ -54,6 +55,7 @@ export default function SiteLayout(props) {
     }
   }, [router.pathname])
   const isMobile: boolean = useBreakpointValue({ base: true, sm: true, md: false })
+  const { bgView } = useContext(BackgroundContext)
 
   return (<>
     <Flex
@@ -82,7 +84,7 @@ export default function SiteLayout(props) {
       </Flex>}
       {isMobile && isWavy && <Flex
         w='100%'
-        h={mobileBackgroundHeight}
+        h={mobileBackgroundHeight[bgView]}
         m='0 auto'
         pos='absolute'
         zIndex='-1'

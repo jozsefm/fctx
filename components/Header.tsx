@@ -386,6 +386,7 @@ const Header = (props) => {
       zIndex='4'
       pos='fixed'
       maxW='100vw'
+      maxH={!showMenu ? '91px' : null}
       transition={getTransition(isNavigating, isScrolling, isMobile)}
       {...props}
     >
@@ -437,5 +438,5 @@ function getTransition(isNavigating, isScrolling, isMobile) {
     return 'padding 0.2s ease-out'
   }
 
-  return 'color 0.6s ease-out, padding 0.6s ease-out, background 0.6s ease-out'
+  return 'color 0.6s ease-out, padding 0.6s ease-out'
 }
