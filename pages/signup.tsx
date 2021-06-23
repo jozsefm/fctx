@@ -195,7 +195,7 @@ const secondColWidths = ['100%', '100%', '55%', '60%']
 const thanksMarginTs = [ '0', '0', '50px', '20px']
 const thanksFontSizes = ['45px', '45px', '50px', '65px', '70px']
 const headingTextAligns: any = ['center', 'center', null]
-const firstHeadingMarginTs = ['20px', '20px', '20px', '20px', '60px']
+const firstHeadingMarginTs = ['0', '0', '20px', '20px', '60px']
 const firstHeadingMarginBs = ['35px', '35px', '30px', '35px', '50px']
 const firstColPaddingLs: any = [null, null, '50px', '0']
 const typeChooserMarginBs = ['20px', '20px', '30px', '50px', '50px']
@@ -286,6 +286,7 @@ export default function Signup() {
       setTotal,
       setPaddleLoading
     }
+    setBgView('accountType') // for mobile
 
     return () => {
       win.FCD = null
@@ -627,17 +628,13 @@ export default function Signup() {
   }, [router, accountData])
 
   const forwardMobileStep = useCallback(() => {
-    if (mobileStep + 1 === 2) {
-      setBgView('accountType')
-    } else {
-      setBgView('default')
-    }
+    setBgView('default')
     setMobileStep(mobileStep + 1)
     window.scrollTo(0, 0)
   }, [mobileStep])
 
   const backwardMobileStep = useCallback(() => {
-    if (mobileStep - 1 === 2) {
+    if (mobileStep - 1 === 1) {
       setBgView('accountType')
     } else {
       setBgView('default')
@@ -647,13 +644,13 @@ export default function Signup() {
   }, [mobileStep])
   
   return (
-    <Box w='100%' mb='120px' pointerEvents='auto' minH={mobileStep === 1 ? '525px' : '570px'}>
+    <Box w='100%' mb='120px' pointerEvents='auto' minH={mobileStep === 0 ? '525px' : '570px'}>
       <Head title='Signup • Full Context Development' loadPaddle={true}/>
       <Flex direction={flexDirections}>
         {currentPage === 1 ? <>
-          {<StyledMotionDivOne style={{ display: (!isMobile || mobileStep === 2 || mobileStep === 3) ? 'flex' : 'none' }}>
+          {<StyledMotionDivOne style={{ display: (!isMobile || mobileStep === 1 || mobileStep === 2) ? 'flex' : 'none' }}>
             <Flex flexDir='column' alignItems='center'>
-              <motion.div style={{ display: (!isMobile || mobileStep === 2) ? 'block' : 'none' }}>
+              <motion.div style={{ display: (!isMobile || mobileStep === 1) ? 'block' : 'none' }}>
                 <AccountChooser
                   headingMb={firstHeadingMarginBs}
                   headingTa={headingTextAligns}
@@ -663,7 +660,7 @@ export default function Signup() {
                   radioValue={accountType}
                 />
               </motion.div>
-              <motion.div style={{ display: (!isMobile || mobileStep === 3) ? 'block' : 'none' }}>
+              <motion.div style={{ display: (!isMobile || mobileStep === 2) ? 'block' : 'none' }}>
                 {isMobile && <Heading as="h1" size="lg" color='white' mb='30px' textAlign='center'>Enter Account Data</Heading>}
                 <Stack
                   direction='column'
@@ -885,7 +882,7 @@ export default function Signup() {
           </StyledMotionDivOne>}
           <StyledMotionDivTwo>
             <Flex h='100%' direction='column' justify='center' align='flex-start'>
-              <motion.div style={{ display: !isMobile || mobileStep === 1 ? 'block' : 'none' }}>
+              <motion.div style={{ display: !isMobile || mobileStep === 0 ? 'block' : 'none' }}>
                 <Heading as="h1" size="lg" mt={thanksMarginTs} color={isMobile ? 'rgb(91, 99, 117)' : 'rgb(53, 61, 77)'} fontSize={thanksFontSizes} textAlign={headingTextAligns} p={thanksPadding}>{
                   isMobile
                     ? <>
@@ -910,7 +907,7 @@ export default function Signup() {
                   <MobileStepper currentPage={mobileStep} goForward={forwardMobileStep} goBack={backwardMobileStep} />
                 </Flex>}
               </motion.div>
-              <motion.div style={{ display: !isMobile || mobileStep === 2 ? 'block' : 'none', width: isMobile ? '100%' : null }}>
+              <motion.div style={{ display: !isMobile || mobileStep === 1 ? 'block' : 'none', width: isMobile ? '100%' : null }}>
                 <Box
                   w={descriptionWidths}
                   maxW='880px'
@@ -989,7 +986,7 @@ export default function Signup() {
                   }
                 </Box>
                 {isMobile && <Text textAlign='center' mt='30px' color='#757575' p='0 40px'><sup>*</sup>See the Features page for an in depth explanation of how {accountType === 'personal' ? 'contribution' : 'teams'} work</Text>}
-                {isMobile && <Flex direction='column' pos='absolute' bottom='50px' justify='center' w='100%'>
+                {isMobile && <Flex direction='column' pos='absolute' bottom='70px' justify='center' w='100%'>
                   <MobileStepper currentPage={mobileStep} goForward={forwardMobileStep} goBack={backwardMobileStep} />
                 </Flex>}
               </motion.div>
@@ -1127,17 +1124,17 @@ const RegStepper = ({ currentPage, goBack }) => {
 const MobileStepper = ({ currentPage, goBack, goForward }) => {
   return <>
     <VStack justify='center' mt='30px'>
-      {currentPage === 3 ? 
+      {currentPage === 2 ? 
         <Button  variant="outline" size='md' onClick={goBack}>
           <Text fontSize={12} color='#6f6f6f;' fontWeight='bold'>&larr; Previous</Text>
         </Button>
       : null}
-      {currentPage < 3 ? 
+      {currentPage === 1 ? 
         <Button variant="outline" size='md' onClick={goForward}>
           <Text fontSize={14} color='#6f6f6f;' fontWeight='bold'>{currentPage === 1 ? 'Get Started' : 'Next'} &rarr;</Text>
         </Button>
       : null}
-      <Text color='rgb(53, 61, 77, 0.8)'>Step {currentPage} / 5</Text>
+      <Text color='rgb(53, 61, 77, 0.8)'>Step {currentPage} / 4</Text>
     </VStack>
   </>
 }

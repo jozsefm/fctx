@@ -42,7 +42,7 @@ const defaultHeaderBackground = {
   background: 'black'
 }
 
-const mobileBackgroundHeight = { default: ['435px'], accountType: ['520px'] }
+const mobileBackgroundHeight = { default: ['435px'], accountType: ['500px'] }
 const backgroundHeights = ['0', '0', '425px'] // only the 3rd will have effect as the bg is not visible on mobile
 const marginTops = ['95px !important', '95px !important', '140px !important', '90.5px !important']
 
