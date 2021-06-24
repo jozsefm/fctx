@@ -214,7 +214,7 @@ const eventCallback = (data) => {
   win.FCD.setTotal(total)
 }
 
-export default function Signup({atTop}) {
+export default function Signup() {
   const teamNameRef: Ref<HTMLInputElement> = useRef()
   const membersRef: Ref<HTMLInputElement> = useRef()
   const orgNameRef: Ref<HTMLInputElement> = useRef()
@@ -333,6 +333,7 @@ export default function Signup({atTop}) {
 
   const finishSignup = useCallback(async (checkoutId) => {
     setBgView('finishSignup')
+    window.scrollTo(0, 0)
     const win = window as any
     const { type, name, email, password, orgName, teamName, quantity } = win.FCD.accountData
 
@@ -462,8 +463,6 @@ export default function Signup({atTop}) {
 
   const toPayClickHandler = useCallback(() => {
     const next = async () => {
-      setBgView('default')
-      setMobileStep(3)
       const accountData = {
         type: accountType,
         name: nameRef.current.value,
@@ -508,6 +507,9 @@ export default function Signup({atTop}) {
         const win = window as any
         win.FCD.accountData = accountData
 
+        setBgView('default')
+        setMobileStep(3)
+        window.scrollTo(0, 0)
         setAccountData(accountData)
         setPerMemberPrice(getMemberPrice(accountData.quantity))
         setCurrentPage(2)
@@ -655,9 +657,9 @@ export default function Signup({atTop}) {
   }, [cartOpen])
   
   return (
-    <Box w='100%' mb={!isMobile ? '120px' : null} pointerEvents='auto' minH={mobileStep === 0 ? '525px' : mobileStep === 3 ? '770px' : '570px'} mt={isMobile && currentPage !== 3 ? '91px' : null}>
+    <Box w='100%' mb={!isMobile ? '120px' : null} pointerEvents='auto' minH={mobileStep === 0 ? '525px' : mobileStep === 3 ? '770px' : '570px'} mt={isMobile && currentPage !== 3 ? '75px' : null}>
       <Head title='Signup • Full Context Development' loadPaddle={true} />
-      {isMobile && currentPage !== 3 && <Flex w='100%' h={!cartOpen ? '60px' : accountType === 'team' ? '260px' : '220px'} align='flex-start' justify='space-between' pos='fixed' top={atTop ? siteMarginTops : marginTopsNotAtTop} transition='top 0.5s ease-in-out, height 0.2s ease-out' zIndex='2' bg='#215dcce6' p='18px 20px 0 20px' backdropFilter='blur(3px)' wrap='wrap'>
+      {isMobile && currentPage !== 3 && <Flex w='100%' h={!cartOpen ? '60px' : accountType === 'team' ? '260px' : '220px'} align='flex-start' justify='space-between' pos='fixed' top={marginTopsNotAtTop} transition='top 0.5s ease-in-out, height 0.2s ease-out' zIndex='2' bg='#215dcce6' p='18px 20px 0 20px' backdropFilter='blur(3px)' wrap='wrap'>
         <Flex w={mobileStep === 3 ? '60%' : '90%'} align='center'>
           <Text color='white'>Sign up</Text>
           <Text color='white' m='0 12px'>/</Text>
@@ -965,7 +967,7 @@ export default function Signup({atTop}) {
                   <MobileStepper currentPage={mobileStep} goForward={forwardMobileStep} goBack={backwardMobileStep} />
                 </Flex>}
               </motion.div>
-              <motion.div style={{ display: !isMobile || mobileStep === 1 ? 'block' : 'none', width: isMobile ? '100%' : null }}>
+              <motion.div style={{ display: !isMobile || mobileStep === 1 ? 'block' : 'none', width: '100%' }}>
                 <Box
                   w={descriptionWidths}
                   maxW='880px'
@@ -1028,7 +1030,7 @@ export default function Signup({atTop}) {
                         fontWeight='400'
                         fontFamily='Inter,sans-serif'
                         m='15px auto 0 auto'
-                        w={isMobile ? '360px' : '520px'}
+                        w={isMobile ? '360px' : '430px'}
                         spacing={2.5}
                         textAlign='start'
                       >

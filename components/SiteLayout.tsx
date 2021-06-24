@@ -48,15 +48,16 @@ export const siteMarginTops = ['91px !important', '91px !important', '140px !imp
 
 export default function SiteLayout(props) {
   const router = useRouter()
+  const isMobile: boolean = useBreakpointValue({ base: true, sm: true, md: false })
+  const { bgView } = useContext(BackgroundContext)
+  const [ atTop, setAtTop ] = useState(true)
+
   const { isWavy, pageMaxWidth } = useMemo(() => {
     return {
       isWavy: wavyPaths.includes(router.pathname),
       pageMaxWidth: { xl: '100%' }
     }
   }, [router.pathname])
-  const isMobile: boolean = useBreakpointValue({ base: true, sm: true, md: false })
-  const { bgView } = useContext(BackgroundContext)
-  const [ atTop, setAtTop ] = useState(true)
 
   useEffect(() => {
     const onScroll = function () {

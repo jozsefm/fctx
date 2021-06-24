@@ -266,6 +266,10 @@ const Header = (props) => {
   const menuContainerDispalys = useMemo(() => ({ base: showMenu ? 'block' : 'none', md: 'block' }), [showMenu])
   const { isScrolling } = useScrollTracking()
   
+  const isOnStickyPage = useMemo(() => {
+    return router.pathname === '/'
+  }, [router.pathname])
+  
   const toggleMenu = useCallback(() => {
     if (isMobile) {
       setShowMenu(!showMenu)
@@ -352,6 +356,10 @@ const Header = (props) => {
     }
     return data
   }, [email, action, team])
+
+  const menuState = useMemo(() => {
+    return getMenuState({isMobile, showMenu, padding, atTop, isMedium, noTransitions, background, isOnStickyPage})
+  }, [isMobile, showMenu, padding, atTop, isMedium, noTransitions, background, isOnStickyPage])
  
   return (
     <FilteringFlex
@@ -360,12 +368,12 @@ const Header = (props) => {
       justify={justifyHeaders}
       wrap='wrap'
       w='100%'
-      h={isMobile && showMenu ? '100%' : null}
-      p={padding || (atTop || showMenu ? 8 : isMedium ? 1 : 4)}
-      borderBottom={!noTransitions && !atTop ? '1px solid rgba(150,150,150,0.7)' : null}
+      h={menuState.h}
+      p={menuState.p}
+      borderBottom={menuState.bb}
       bg={null}
-      backgroundColor={(noTransitions ? background : (atTop || showMenu) ? background : 'white') + ' !important'}
-      color={noTransitions ? 'white' : (isMobile && showMenu) || (!isMobile && atTop) ? 'white' : 'black'}
+      backgroundColor={menuState.bgc}
+      color={menuState.c}
       zIndex='4'
       pos='fixed'
       top='inherit'
@@ -378,10 +386,10 @@ const Header = (props) => {
       <Flex align='center' justify='space-between' w={isMobile ? '100%' : null}>
         <Logo
           fontSize={isMobile ? '1.1rem' : null}
-          atTop={atTop}
+          logoSize={menuState.ls}
           showMenu={showMenu}
         />
-        <Box display={menuToggleDisplays} onClick={toggleMenu} color={atTop || showMenu ? 'white' : 'black'}>
+        <Box display={menuToggleDisplays} onClick={toggleMenu} color={menuState.mc}>
           {showMenu ? <CloseIcon w={6} h={6} /> : <HamburgerIcon w={6} h={6} />}
         </Box>
       </Flex>
@@ -426,4 +434,17 @@ function getTransition(isNavigating, isScrolling, isMobile) {
   }
 
   return 'color 0.6s ease-out, padding 0.6s ease-out'
+}
+
+function getMenuState({ isMobile, showMenu, padding, atTop, isMedium, noTransitions, background, isOnStickyPage }) {
+  atTop = isMobile ? !isOnStickyPage ? false : atTop : atTop
+  return {
+    h: isMobile && showMenu ? '100%' : null,
+    p: padding || (atTop || showMenu ? 8 : isMedium ? 1 : 4),
+    bb: !noTransitions && !atTop ? '1px solid rgba(150,150,150,0.7)' : null,
+    bgc: (noTransitions ? background : (atTop || showMenu) ? background : 'white') + ' !important',
+    c: noTransitions ? 'white' : (isMobile && showMenu) || (!isMobile && atTop) ? 'white' : 'black',
+    ls: isMobile && atTop ? '33px' : null,
+    mc: atTop || showMenu ? 'white' : 'black'
+  }
 }
