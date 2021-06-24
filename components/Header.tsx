@@ -249,12 +249,11 @@ const HeaderWithProvider = (props) => <HeaderProvider>
 </HeaderProvider>
 
 const Header = (props) => {
-  const { background, padding, fontStyles, noTransitions } = props
+  const { background, padding, fontStyles, noTransitions, atTop } = props
   const { user, loggedOut } = useContext(UserContext)
   const [ loginParams, setLoginParams ] = useState(null)
   const [ isNavigating, setIsNavigating ] = useState(false)
   const [ showMenu, setShowMenu ] = useState(false)
-  const [ atTop, setAtTop ] = useState(true)
   const [ email, setEmail ] = useState('')
   const [ action, setAction ] = useState('')
   const [ team, setTeam ] = useState('')
@@ -284,22 +283,6 @@ const Header = (props) => {
   useEffect(() => {
     storeContext({ onClick: toggleMenu })
   }, [toggleMenu])
-
-  useEffect(() => {
-    const onScroll = function () {
-      const deltaY = window.pageYOffset
-      if (deltaY < 5) {
-        setAtTop(true)
-      } else {
-        setAtTop(false)
-      }
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-    }
-  }, [])
 
   useEffect(() => {
     const handleRouteChangeComplete = () => {
@@ -385,6 +368,8 @@ const Header = (props) => {
       color={noTransitions ? 'white' : (isMobile && showMenu) || (!isMobile && atTop) ? 'white' : 'black'}
       zIndex='4'
       pos='fixed'
+      top='inherit'
+      bottom={showMenu ? '0' : null}
       maxW='100vw'
       maxH={!showMenu ? '91px' : null}
       transition={getTransition(isNavigating, isScrolling, isMobile)}
@@ -393,6 +378,8 @@ const Header = (props) => {
       <Flex align='center' justify='space-between' w={isMobile ? '100%' : null}>
         <Logo
           fontSize={isMobile ? '1.1rem' : null}
+          atTop={atTop}
+          showMenu={showMenu}
         />
         <Box display={menuToggleDisplays} onClick={toggleMenu} color={atTop || showMenu ? 'white' : 'black'}>
           {showMenu ? <CloseIcon w={6} h={6} /> : <HamburgerIcon w={6} h={6} />}

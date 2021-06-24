@@ -1,4 +1,4 @@
-import { useContext, useMemo } from 'react'
+import { cloneElement, useContext, useEffect, useMemo, useState } from 'react'
 import { Flex, useBreakpointValue } from '@chakra-ui/react'
 import styled from '@emotion/styled'
 import Header from './Header'
@@ -42,9 +42,9 @@ const defaultHeaderBackground = {
   background: 'black'
 }
 
-const mobileBackgroundHeight = { default: ['435px'], accountType: ['510px'] }
+const mobileBackgroundHeight = { default: ['435px'], accountType: ['530px'], account: ['220px'] }
 const backgroundHeights = ['0', '0', '425px'] // only the 3rd will have effect as the bg is not visible on mobile
-const marginTops = ['95px !important', '95px !important', '140px !important', '90.5px !important']
+export const siteMarginTops = ['91px !important', '91px !important', '140px !important', '91px !important']
 
 export default function SiteLayout(props) {
   const router = useRouter()
@@ -56,6 +56,27 @@ export default function SiteLayout(props) {
   }, [router.pathname])
   const isMobile: boolean = useBreakpointValue({ base: true, sm: true, md: false })
   const { bgView } = useContext(BackgroundContext)
+  const [ atTop, setAtTop ] = useState(true)
+
+  useEffect(() => {
+    const onScroll = function () {
+      const deltaY = window.pageYOffset
+      if (deltaY < 5) {
+        setAtTop(true)
+      } else {
+        setAtTop(false)
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+
+  const propsChildren = useMemo(() => {
+    return cloneElement(props.children, { atTop: atTop })
+  }, [props.children, atTop])
 
   return (<>
     <Flex
@@ -71,7 +92,7 @@ export default function SiteLayout(props) {
       zIndex='0'
       boxShadow={isMobile ? null : '0 0 30px #2b2b2bb9'}
     >
-      <Header background='black'/>
+      <Header background='black' atTop={atTop}/>
       {!isMobile && isWavy && <Flex
         direction='column'
         align='center'
@@ -89,6 +110,7 @@ export default function SiteLayout(props) {
         pos='absolute'
         zIndex='-1'
         transform='skewY(-11deg)'
+        transition='height 0.2s ease-out'
         {...(headerBackground)} >
       </Flex>}
       <Flex
@@ -97,12 +119,12 @@ export default function SiteLayout(props) {
         maxW={pageMaxWidth}
         w='100%'
         m='0 auto'
-        mt={marginTops}
+        mt={siteMarginTops}
         h='100%'
         pointerEvents='none'
         {...props}
       >
-        {props.children}
+        {propsChildren}
       </Flex>
       {!isMobile && isWavy && <WaveContainer>
         <div className="custom-shape-divider-bottom">

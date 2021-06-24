@@ -11,6 +11,7 @@ const logoImgPos = ['absolute', 'absolute', 'static', 'absolute']
 const logoImgMarginRs = ['0', '0', '10px', '0']
 
 export default function Logo(props) {
+  const { atTop, showMenu, ...restProps } = props
   const { isMobile, isMedium } = useContext(MobileContext)
 
   const textFontSize = props.fontSize || '1rem'
@@ -23,9 +24,9 @@ export default function Logo(props) {
       m={!isMobile ? '0 auto' : null}
       mt={logoMarginT}
       pos='relative'
-      {...props}
+      {...restProps}
     >
-      <Box w='45px' pos={logoImgPos} left='0' mr={logoImgMarginRs}>
+      <Box w={isMobile && atTop && !showMenu ? '33px' : '45px'} pos={logoImgPos} left='0' mr={logoImgMarginRs}>
         <Image priority src='/fullctx-round.svg' width={45} height={45} alt='The logo of full context development. A frame that represents the context sorrounding development.'/>
         {/* <Svg /> */}
       </Box>

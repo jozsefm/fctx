@@ -22,6 +22,7 @@ export const SiteFooter = () => {
     zIndex='-1'
     background='linear-gradient(0deg,#ffffff,#e6e6e6)'
     top={footerTop}
+    bottom='0'
     justifyContent='center'
     alignItems='center'
     fontFamily='Rubik, Helvetica Neue, Helvetica, Arial, sans-serif;'

@@ -35,12 +35,12 @@ import {
   Skeleton,
   ScaleFade,
   useToast,
-  VStack
+  VStack,
 } from '@chakra-ui/react'
-import { CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
+import { CheckIcon, ViewIcon, ViewOffIcon, ChevronDownIcon, ChevronUpIcon } from '@chakra-ui/icons'
 import { IoPersonOutline, IoShieldCheckmarkOutline } from 'react-icons/io5'
 import { VscOrganization } from 'react-icons/vsc'
-import { GoCreditCard, GoQuestion, GoX } from 'react-icons/go'
+import { GoCreditCard } from 'react-icons/go'
 import { IoMdLogIn } from 'react-icons/io'
 import styled from '@emotion/styled'
 import NextLink from 'next/link'
@@ -48,7 +48,7 @@ import Head from 'components/Head'
 import { validPassword } from 'lib/passwordValidator'
 import { unselectable } from 'styles/util'
 import { useEmailValidation } from 'hooks/useEmailValidation'
-import { noBg, TransparentButtonActiveStyles, TransparentButtonFocusStyles, TransparentButtonHoverStyles } from 'elements/Button'
+import { noBg, noOutline } from 'elements/Button'
 import { inputPlaceholderStyles } from 'elements/Input'
 import { MdCheckCircle } from 'react-icons/md'
 import { FaBook, FaRegCircle, FaRegDotCircle } from 'react-icons/fa'
@@ -62,6 +62,7 @@ import { statusMap } from 'lib/services/sessionResponseHelper'
 import { UserContext } from 'contexts/UserProvider'
 import { useRouter } from 'next/router'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
+import { siteMarginTops } from 'components/SiteLayout'
 
 const SignupButton = styled(Button)`
   min-width: 100px;
@@ -137,6 +138,7 @@ const StyledMotionDivOne = styled(motion.div)`
   flex-direction: column;
   align-items: center;
   width: 100%;
+  z-index: 1;
 
   @media screen and (min-width: 48em) {
     width: 45%;
@@ -199,7 +201,7 @@ const firstHeadingMarginTs = ['0', '0', '20px', '20px', '60px']
 const firstHeadingMarginBs = ['35px', '35px', '30px', '35px', '50px']
 const firstColPaddingLs: any = [null, null, '50px', '0']
 const typeChooserMarginBs = ['20px', '20px', '30px', '50px', '50px']
-const signupFormBoxShadows = [null, null, '5px 5px 30px black']
+const signupFormBoxShadows = ['4px 4px 10px 3px #797979', '4px 4px 10px 3px #797979', '5px 5px 30px black']
 const descriptionWidths = ['100%', '100%', '80%', '90%', null]
 const descriptionMargins = ['10px 0', '10px 0', '50px 0 0 0', '70px 0 0 0', '180px 0 0 0']
 const priceMargins = ['58px 8px 80px 8px', '58px 8px 80px 8px', '50px 0 0 0', '70px 0 0 0', '160px 0 0 0']
@@ -214,6 +216,7 @@ const descriptionBg = ['transparent']
 const descIconSize = { base: '1.8rem', lg: '2.5rem'}
 
 const accountInfoInit = { email: '', type: '', quantity: '', name: '', orgName: '', teamName: '', password: '' }
+const marginTopsNotAtTop = ['64px', '64px']
 
 const eventCallback = (data) => {
   const win = window as any
@@ -231,7 +234,7 @@ const eventCallback = (data) => {
   win.FCD.setTotal(total)
 }
 
-export default function Signup() {
+export default function Signup({atTop}) {
   const teamNameRef: Ref<HTMLInputElement> = useRef()
   const membersRef: Ref<HTMLInputElement> = useRef()
   const orgNameRef: Ref<HTMLInputElement> = useRef()
@@ -275,8 +278,10 @@ export default function Signup() {
   const router = useRouter()
   const [checkingAccountData, setCheckingAccountData] = useState(false)
   const [signupIssues, setSignupIssues] = useState(null)
+  const [showIssues, setShowIssues] = useState(true)
   const [mobileStep, setMobileStep] = useState(1)
   const { setBgView } = useContext(BackgroundContext)
+  const [cartOpen, setCartOpen] = useState(false)
 
   useEffect(() => {
     const win = window as any
@@ -402,7 +407,6 @@ export default function Signup() {
     if (radioValue === 'team') {
       setCurrentStep(1)
     }
-    //TODO reset validation state for unfilled fields.
     setSignupIssues(null)
     if (!nameRef.current.value) {
       setIsNameValid(true)
@@ -505,6 +509,7 @@ export default function Signup() {
         })
       } else if (issues) {
         setSignupIssues(issues)
+        setShowIssues(true)
         if (issues.burner) {
           setEmailValidity({ force: { value: false } })
         }
@@ -628,7 +633,11 @@ export default function Signup() {
   }, [router, accountData])
 
   const forwardMobileStep = useCallback(() => {
-    setBgView('default')
+    if (mobileStep + 1 === 2) {
+      setBgView('account')
+    } else {
+      setBgView('default')
+    }
     setMobileStep(mobileStep + 1)
     window.scrollTo(0, 0)
   }, [mobileStep])
@@ -642,10 +651,41 @@ export default function Signup() {
     setMobileStep(mobileStep - 1)
     window.scrollTo(0, 0)
   }, [mobileStep])
+
+  const dismissIssues = useCallback(() => {
+    setShowIssues(false)
+  }, [])
+
+  const toggleCart = useCallback(() => {
+    setCartOpen(!cartOpen)
+  }, [cartOpen])
   
   return (
-    <Box w='100%' mb='120px' pointerEvents='auto' minH={mobileStep === 0 ? '525px' : '570px'}>
-      <Head title='Signup • Full Context Development' loadPaddle={true}/>
+    <Box w='100%' mb='120px' pointerEvents='auto' minH={mobileStep === 0 ? '525px' : '570px'} mt={isMobile ? '91px' : null}>
+      <Head title='Signup • Full Context Development' loadPaddle={true} />
+      {isMobile && <Flex w='100%' h={!cartOpen ? '60px' : '200px'} align='flex-start' justify='space-between' pos='fixed' top={atTop ? siteMarginTops : marginTopsNotAtTop} transition='top 0.5s ease-in-out, height 0.2s ease-out' zIndex='2' bg='#215dcce6' p='18px 20px 0 20px' backdropFilter='blur(3px)' wrap='wrap'>
+        <Flex w='90%' align='center'>
+          <Text color='white'>Sign up</Text>
+          <Text color='white' m='0 12px'>/</Text>
+          <Text color='white' fontWeight='bold'>{mobileStep === 1
+            ? 'Choose Account Type'
+            : mobileStep === 2
+              ? 'Create Account'
+              : null}</Text>
+        </Flex>
+        <Flex w='10%' align='center' justify='center'>
+          {mobileStep === 3 && <Text>65$</Text>}
+          {mobileStep >= 2 && <Flex as='button' align='center' justify='center' onClick={toggleCart}>
+            <Icon as={FiShoppingCart} fontSize='1.4rem' color='white' />
+            {!cartOpen && <ChevronDownIcon color='white' ml='5px' />}
+            {cartOpen && <ChevronUpIcon color='white' ml='5px' />}
+          </Flex>}
+        </Flex>
+        {cartOpen && <Flex w='100%' h='150px' mt='20px' borderTop='1px solid white' direction='column'>
+          <Text w='100%' color='white' mt='10px' fontWeight='bold'>You are buying:</Text>
+          <Text color='white' mt='10px' ml='10px' mr='6px'>The Online Book - {accountType === 'personal' ? 'Personal' : 'Organization'} Account</Text>
+        </Flex>}
+      </Flex>}
       <Flex direction={flexDirections}>
         {currentPage === 1 ? <>
           {<StyledMotionDivOne style={{ display: (!isMobile || mobileStep === 1 || mobileStep === 2) ? 'flex' : 'none' }}>
@@ -658,15 +698,15 @@ export default function Signup() {
                   onRadio={onRadioChange}
                   radioMb={typeChooserMarginBs}
                   radioValue={accountType}
+                  isMobile={isMobile}
                 />
               </motion.div>
               <motion.div style={{ display: (!isMobile || mobileStep === 2) ? 'block' : 'none' }}>
-                {isMobile && <Heading as="h1" size="lg" color='white' mb='30px' textAlign='center'>CREATE ACCOUNT</Heading>}
                 <Stack
                   direction='column'
                   spacing='24px'
                   align='center'
-                  backgroundColor='#5635ca'
+                  backgroundColor={isMobile ? 'white' : '#5635ca'}
                   p='20px'
                   minW='352px'
                   borderRadius='10px'
@@ -681,50 +721,50 @@ export default function Signup() {
                     minW='312px'
                   >
                     <FormControl id="name" isRequired isInvalid={!isNameValid}>
-                      <FormLabel fontWeight='600' color='white'>{accountType === 'team' ? 'Your d' : 'D'}isplay name</FormLabel>
+                      <FormLabel fontWeight='600' color={isMobile ? 'black' : 'white'}>{accountType === 'team' ? 'Your d' : 'D'}isplay name</FormLabel>
                       <InputGroup>
                         <Input
                           pr="4.5rem"
                           type='text'
-                          color='white'
-                          borderColor={isNameValidated && isNameValid ? '#31FF91' : 'white'}
+                          color={isMobile ? 'black' : 'white'}
+                          borderColor={isNameValidated && isNameValid ? (isMobile ? '#20ab61' : '#31FF91') : isMobile ? '#656565' : 'white'}
                           required
                           ref={nameRef}
                           onBlur={setNameValidity}
                           _placeholder={inputPlaceholderStyles}
                         />
-                        {isNameValidated && isNameValid && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
+                        {isNameValidated && isNameValid && <InputRightElement children={<CheckIcon color={isMobile ? '#20ab61' : '#31FF91'} />} />}
                       </InputGroup>
                       <FormErrorMessage>The name is missing or invalid</FormErrorMessage>
-                      <FormHelperText color='#cacaca'>This is how you will be called by us</FormHelperText>
+                      <FormHelperText color={isMobile ? '#292929' : '#cacaca'}>This is how you will be called by us</FormHelperText>
                     </FormControl>
                     <FormControl id="email" isRequired isInvalid={!isEmailValid}>
-                      <FormLabel fontWeight='600' color='white'>Email</FormLabel>
+                      <FormLabel fontWeight='600' color={isMobile ? 'black' : 'white'}>Email</FormLabel>
                       <InputGroup>
                         <Input
                           type='email'
-                          color='white'
-                          borderColor={isEmailValidated && isEmailValid ? '#31FF91' : 'white'}
+                          color={isMobile ? 'black' : 'white'}
+                          borderColor={isEmailValidated && isEmailValid ? (isMobile ? '#20ab61' : '#31FF91') : isMobile ? '#656565' : 'white'}
                           required
                           ref={emailRef}
                           onBlur={setEmailValidity}
                           textOverflow='ellipsis'
                           _placeholder={inputPlaceholderStyles}
                         />
-                        {isEmailValidated && isEmailValid && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
+                        {isEmailValidated && isEmailValid && <InputRightElement children={<CheckIcon color={isMobile ? '#20ab61' : '#31FF91'} />} />}
                       </InputGroup>
                       <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
-                      <FormHelperText color='#cacaca'>We won't share it with anyone</FormHelperText>
+                      <FormHelperText color={isMobile ? '#292929' : '#cacaca'}>We won't share it with anyone</FormHelperText>
                     </FormControl>
                     <FormControl id="password" isRequired isInvalid={!isPasswordValid}>
-                      <FormLabel fontWeight='600' color='white'>Password</FormLabel>
+                      <FormLabel fontWeight='600' color={isMobile ? 'black' : 'white'}>Password</FormLabel>
                       <InputGroup>
                         <Input
                           colorScheme='white'
                           pr="5.8rem"
                           type={show ? "text" : "password"}
-                          color='white'
-                          borderColor={isPasswordValidated && isPasswordValid ? '#31FF91' : 'white'}
+                          color={isMobile ? 'black' : 'white'}
+                          borderColor={isPasswordValidated && isPasswordValid ? (isMobile ? '#20ab61' : '#31FF91') : isMobile ? '#656565' : 'white'}
                           required
                           ref={passwordRef}
                           onChange={setPasswordValidity}
@@ -738,21 +778,21 @@ export default function Signup() {
                             _hover={showPasswordIconHoverStyles}
                             _active={noBg}
                             variant='ghost'
-                            color='white'>
+                            color={isMobile ? 'black' : 'white'}>
                             {show ? <ViewOffIcon w='1.2rem' h='1.2rem' /> : <ViewIcon w='1.2rem' h='1.2rem' />}
                           </Button>
-                          {isPasswordValidated && isPasswordValid && <CheckIcon color="#31FF91" ml='5px' />}
+                          {isPasswordValidated && isPasswordValid && <CheckIcon color={isMobile ? '#20ab61' : '#31FF91'} ml='5px' />}
                         </InputRightElement>
                       </InputGroup>
                       <FormErrorMessage>The password is missing or invalid</FormErrorMessage>
-                      <FormHelperText color='#cacaca'>
+                      <FormHelperText color={isMobile ? '#292929' : '#cacaca'}>
                         <PasswordRequirementsText
                           onToggle={togglePwRequirementsList}
                         >
                           <summary>Show requirements</summary>
                         </PasswordRequirementsText>
                         {showPwRequirements && (
-                          <Container pl='1.7rem' mt='20px' bg='#00000057' pt='10px' pb='10px' maxW='284px' color='white' borderRadius='5px'>
+                          <Container pl='1.7rem' mt='20px' bg={isMobile ? '#1e54b8' : '#00000057'} pt='10px' pb='10px' maxW='284px' color='white' borderRadius='5px'>
                             <Text pos='relative' left='-1.1rem' mt='5px' fontWeight='600' maxW='264px' mb='10px'>
                               You can use a passphrase:<br />
                             </Text>
@@ -770,7 +810,7 @@ export default function Signup() {
                             </ul>
                           </Container>
                         )}
-                        {signupIssues && <SignupIssuesInfo issues={signupIssues} />}
+                        {signupIssues && showIssues && <SignupIssuesInfo issues={signupIssues} dismiss={dismissIssues} />}
                       </FormHelperText>
                     </FormControl>
                   </Stack>
@@ -782,54 +822,54 @@ export default function Signup() {
                     minW='312px'
                   >
                     <FormControl id="orgName" isRequired isInvalid={!isOrgNameValid}>
-                      <FormLabel fontWeight='600' color='white'>Organization name</FormLabel>
+                      <FormLabel fontWeight='600' color={isMobile ? 'black' : 'white'}>Organization name</FormLabel>
                       <InputGroup>
                         <Input
                           pr="4.5rem"
                           type='text'
-                          color='white'
-                          borderColor={isOrgNameValidated && isOrgNameValid ? '#31FF91' : 'white'}
+                          color={isMobile ? 'black' : 'white'}
+                          borderColor={isOrgNameValidated && isOrgNameValid ? (isMobile ? '#20ab61' : '#31FF91') : isMobile ? '#656565' : 'white'}
                           required
                           ref={orgNameRef}
                           onBlur={setOrgNameValidity}
                           _placeholder={inputPlaceholderStyles}
                         />
-                        {isOrgNameValidated && isOrgNameValid && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
+                        {isOrgNameValidated && isOrgNameValid && <InputRightElement children={<CheckIcon color={isMobile ? '#20ab61' : '#31FF91'} />} />}
                       </InputGroup>
                       <FormErrorMessage>The name is missing or invalid</FormErrorMessage>
-                      <FormHelperText color='#cacaca'>It has to be unique in our system</FormHelperText>
+                      <FormHelperText color={isMobile ? '#292929' : '#cacaca'}>It has to be unique in our system</FormHelperText>
                     </FormControl>
                     <FormControl id="teamName" isRequired isInvalid={!isTeamNameValid}>
-                      <FormLabel fontWeight='600' color='white'>Team name</FormLabel>
+                      <FormLabel fontWeight='600' color={isMobile ? 'black' : 'white'}>Team name</FormLabel>
                       <InputGroup>
                         <Input
                           pr="4.5rem"
                           type='text'
-                          color='white'
-                          borderColor={isTeamNameValidated && isTeamNameValid ? '#31FF91' : 'white'}
+                          color={isMobile ? 'black' : 'white'}
+                          borderColor={isTeamNameValidated && isTeamNameValid ? (isMobile ? '#20ab61' : '#31FF91') : isMobile ? '#656565' : 'white'}
                           required
                           ref={teamNameRef}
                           onBlur={setTeamNameValidity}
                           _placeholder={inputPlaceholderStyles}
                         />
-                        {isTeamNameValidated && isTeamNameValid && <InputRightElement children={<CheckIcon color="#31FF91" />} />}
+                        {isTeamNameValidated && isTeamNameValid && <InputRightElement children={<CheckIcon color={isMobile ? '#20ab61' : '#31FF91'} />} />}
                       </InputGroup>
                       <FormErrorMessage>The name is missing or invalid</FormErrorMessage>
-                      <FormHelperText color='#cacaca'>It will be used to create the first team for you</FormHelperText>
+                      <FormHelperText color={isMobile ? '#292929' : '#cacaca'}>It will be used to create the first team for you</FormHelperText>
                     </FormControl>
                     <FormControl id="members" isRequired isInvalid={!isMembersValid}>
-                      <FormLabel fontWeight='600' color='white'># of members</FormLabel>
-                      <NumberInput defaultValue={3} min={3} max={100} onBlur={setMembersValidity} borderColor={isMembersValidated && isMembersValid ? '#31FF91' : 'white'}>
-                        <NumberInputField color='white' ref={membersRef} />
+                      <FormLabel fontWeight='600' color={isMobile ? 'black' : 'white'}># of members</FormLabel>
+                      <NumberInput defaultValue={3} min={3} max={100} onBlur={setMembersValidity} borderColor={isMembersValidated && isMembersValid ? (isMobile ? '#20ab61' : '#31FF91') : isMobile ? '#656565' : 'white'}>
+                        <NumberInputField color={isMobile ? 'black' : 'white'} ref={membersRef} />
                         <NumberInputStepper>
-                          <NumberIncrementStepper color='white' />
-                          <NumberDecrementStepper color='white' />
+                          <NumberIncrementStepper color={isMobile ? 'black' : 'white'} />
+                          <NumberDecrementStepper color={isMobile ? 'black' : 'white'} />
                         </NumberInputStepper>
                       </NumberInput>
                       <FormErrorMessage>You must provide a number between 3 and 100</FormErrorMessage>
-                      <FormHelperText color='#cacaca'>The number of accounts that will use the services</FormHelperText>
+                      <FormHelperText color={isMobile ? '#292929' : '#cacaca'}>The number of accounts that will use the services</FormHelperText>
                     </FormControl>
-                    {signupIssues && <SignupIssuesInfo issues={signupIssues} />}
+                    {signupIssues && showIssues && <SignupIssuesInfo issues={signupIssues} dismiss={dismissIssues} />}
                   </Stack>
                   <Stack
                     direction='column'
@@ -839,7 +879,7 @@ export default function Signup() {
                   >
                     <Flex direction='row' justifyContent='center'>
                       <Checkbox size='md' mr='6px' onChange={handleAgreedClick} isChecked={isAgreed} />
-                      <Agreement color='white' fontSize='0.7rem'>I read and agree to the <Link href='/legal' as={NextLink} isExternal passHref><LegalLink target='_blank'>legal stuff</LegalLink></Link></Agreement>
+                      <Agreement color={isMobile ? 'black' : 'white'} fontSize='0.7rem'>I read and agree to the <Link href='/legal' as={NextLink} isExternal passHref><LegalLink target='_blank'>legal stuff</LegalLink></Link></Agreement>
                     </Flex>
                     <Flex direction='row' justifyContent='center' alignItems='center' w='100%' pos='relative' mt='24px'>
                       {currentStep === 2 && accountType !== 'personal' ? (
@@ -850,7 +890,7 @@ export default function Signup() {
                           _hover={showPasswordIconHoverStyles}
                           _active={noBg}
                           variant='ghost'
-                          color='white'
+                          color={isMobile ? 'black' : 'white'}
                           pos='absolute'
                           left='0'>
                           &larr; Previous
@@ -869,7 +909,7 @@ export default function Signup() {
                       _hover={showPasswordIconHoverStyles}
                       _active={noBg}
                       variant='ghost'
-                      color='white'>
+                      color={isMobile ? 'black' : 'white'}>
                       Next ➞
                     </Button>
                   </Flex>
@@ -918,8 +958,8 @@ export default function Signup() {
                   boxShadow={descriptionBoxShadows}
                 >
                   {accountType === 'personal'
-                    ? (<>
-                      <Heading as="h2" size={isMobile ? 'lg' : 'xl'} textAlign='center' mb={isMobile ? '10px' : null}>
+                    ? <>
+                      {!isMobile && <Heading as="h2" size={isMobile ? 'lg' : 'xl'} textAlign='center' mb={isMobile ? '10px' : null}>
                         <Icon
                           as={IoPersonOutline}
                           w={descIconSize}
@@ -928,9 +968,9 @@ export default function Signup() {
                           pos='relative'
                           top='-3px'
                         />The Personal Account
-                      </Heading>
+                      </Heading>}
 
-                      <Text fontSize={isMobile ? '1.1rem' : '1.4rem'} fontWeight='bold' textAlign='center'>GIVES YOU</Text>
+                      <Text fontSize={isMobile ? '1.1rem' : '1.4rem'} fontWeight='bold' textAlign='center'>{isMobile ? 'YOU GET' : 'GIVES YOU'}</Text>
                       <List
                         fontSize={isMobile ? '1rem' : '1.3rem'}
                         pl={isMobile ? '15px' : null}
@@ -950,9 +990,9 @@ export default function Signup() {
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />All future updates</ListItem>
                       </List>
                       {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>See the Features page for an in depth explanation of how contribution work</Text>}
-                    </>)
-                    : (<>
-                      <Heading as="h2" size={isMobile ? 'lg' : 'xl'} textAlign='center' mb={isMobile ? '10px' : null}>
+                    </>
+                    : <>
+                      {!isMobile && <Heading as="h2" size={isMobile ? 'lg' : 'xl'} textAlign='center' mb={isMobile ? '10px' : null}>
                         <Icon
                           as={VscOrganization}
                           w={descIconSize}
@@ -961,9 +1001,9 @@ export default function Signup() {
                           pos='relative'
                           top='-3px'
                         />The Organization Account
-                      </Heading>
+                      </Heading>}
 
-                      <Text fontSize={isMobile ? '1.1rem' : '1.4rem'} fontWeight='bold' textAlign='center'>GIVES YOU</Text>
+                      <Text fontSize={isMobile ? '1.1rem' : '1.4rem'} fontWeight='bold' textAlign='center'>{isMobile ? 'YOU GET' : 'GIVES YOU'}</Text>
                       <List
                         fontSize={isMobile ? '1rem' : '1.3rem'}
                         pl={isMobile ? '15px' : null}
@@ -982,11 +1022,10 @@ export default function Signup() {
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />All future updates</ListItem>
                       </List>
                       {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>See the Features page for an in depth explanation of how teams work</Text>}
-                    </>)
+                    </>
                   }
                 </Box>
-                {isMobile && <Text textAlign='center' mt='30px' color='#757575' p='0 40px'><sup>*</sup>See the Features page for an in depth explanation of how {accountType === 'personal' ? 'contribution' : 'teams'} work</Text>}
-                {isMobile && <Flex direction='column' pos='absolute' bottom='80px' justify='center' w='100%'>
+                {isMobile && <Flex direction='column' pos='absolute' bottom='200px' justify='center' w='100%'>
                   <MobileStepper currentPage={mobileStep} goForward={forwardMobileStep} goBack={backwardMobileStep} />
                 </Flex>}
               </motion.div>
@@ -1130,8 +1169,8 @@ const MobileStepper = ({ currentPage, goBack, goForward }) => {
         </Button>
       : null}
       {currentPage === 1 ? 
-        <Button variant="outline" size='md' onClick={goForward}>
-          <Text fontSize={14} color='#6f6f6f;' fontWeight='bold'>{currentPage === 1 ? 'Get Started' : 'Next'} &rarr;</Text>
+        <Button variant='solid' size='md' onClick={goForward} colorScheme='teal' >
+          <Text fontSize={14} color='white' fontWeight='bold'>{currentPage === 1 ? 'Get Started' : 'Next'} &rarr;</Text>
         </Button>
       : null}
       <Text color='rgb(53, 61, 77, 0.8)'>Step {currentPage} / 4</Text>
@@ -1169,10 +1208,24 @@ const getProductId = (type, quantiy, isDev) => {
   }
 }
 
-const SignupIssuesInfo = ({ issues }) => {
+const SignupIssuesInfo = ({ issues, dismiss }) => {
   return (
-    <Container pl='1.7rem' mt='20px' bg='teal.500' pt='10px' pb='10px' maxW='300px' color='white' borderRadius='5px' fontSize='var(--chakra-fontSizes-sm)' lineHeight='1.1rem'>
-      <Text pos='relative' left='-1.1rem' mt='5px' fontWeight='600' mb='10px'>
+    <Container pl='1.7rem' mt='20px' bg='teal.500' pt='10px' pb='10px' maxW='300px' color='white' borderRadius='5px' fontSize='var(--chakra-fontSizes-sm)' lineHeight='1.1rem' pos='relative'>
+      <Button
+        h="1rem"
+        size="sm"
+        onClick={dismiss}
+        _hover={showPasswordIconHoverStyles}
+        _active={noBg}
+        variant='ghost'
+        color='white'
+        pos='absolute'
+        right='0'
+        top='10px'
+      >
+        X
+      </Button>
+      <Text pos='relative' left='-1.1rem' fontWeight='600' mb='10px'>
         There are some problems:<br />
       </Text>
       <ul>
@@ -1186,9 +1239,9 @@ const SignupIssuesInfo = ({ issues }) => {
   )
 }
 
-const AccountChooser = ({ headingMb, headingMt, headingTa, onRadio, radioValue, radioMb}) => {
+const AccountChooser = ({ headingMb, headingMt, headingTa, onRadio, radioValue, radioMb, isMobile }) => {
   return <>
-    <Heading as="h1" size="lg" color='white' mb={headingMb} mt={headingMt} textAlign={headingTa}>CHOOSE THE ACCOUNT TYPE</Heading>
+    {!isMobile && <Heading as="h1" size='lg' color='white' mb={headingMb} mt={headingMt} textAlign={headingTa}>CHOOSE THE ACCOUNT TYPE</Heading>}
     <RadioGroup onChange={onRadio} value={radioValue} color='white' mb={radioMb}>
       <Stack direction="row" fontWeight='bold' fontSize='0.5rem' justify='center'>
         <Radio value="personal">PERSONAL</Radio>
