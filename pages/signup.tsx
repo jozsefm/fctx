@@ -168,25 +168,6 @@ const StyledMotionDivTwo = styled(motion.div)`
     padding-left: 50px;
   }
 `
-// const StyledMotionDiv = styled(motion.div)`
-//   @media screen and (min-width: 30em) {
-
-//   }
-
-//   @media screen and (min-width: 48em) {
-//   }
-
-//   @media screen and (min-width: 62em) {
-//   }
- 
-//   @media screen and (min-width: 80em) {
-
-//   }
-
-//   @media screen and (min-width: 96em) {
-
-//   }
-// `
 
 const showPasswordIconHoverStyles = { color: '#319795' }
 
@@ -207,7 +188,6 @@ const descriptionMargins = ['10px 0', '10px 0', '50px 0 0 0', '70px 0 0 0', '180
 const priceMargins = ['58px 8px 80px 8px', '58px 8px 80px 8px', '50px 0 0 0', '70px 0 0 0', '160px 0 0 0']
 const descriptionBoxShadows = ['none']
 const descriptionPl = ['10px', '0']
-const secondColPl = { base: 0, lg: '50px'}
 const subTextPl = { base: 0, lg: '60px'}
 const subTextW = { base: '100%', 'lg': 'auto'}
 const subTextMarginTs = { base: '30px', lg: '20px'}
@@ -352,6 +332,7 @@ export default function Signup({atTop}) {
   }, [passwordRef, setIsPasswordValid])
 
   const finishSignup = useCallback(async (checkoutId) => {
+    setBgView('finishSignup')
     const win = window as any
     const { type, name, email, password, orgName, teamName, quantity } = win.FCD.accountData
 
@@ -481,6 +462,8 @@ export default function Signup({atTop}) {
 
   const toPayClickHandler = useCallback(() => {
     const next = async () => {
+      setBgView('default')
+      setMobileStep(3)
       const accountData = {
         type: accountType,
         name: nameRef.current.value,
@@ -633,22 +616,33 @@ export default function Signup({atTop}) {
   }, [router, accountData])
 
   const forwardMobileStep = useCallback(() => {
-    if (mobileStep + 1 === 2) {
+    const nextStep = mobileStep + 1
+    if (nextStep === 2) {
       setBgView('account')
     } else {
       setBgView('default')
     }
-    setMobileStep(mobileStep + 1)
+    if (nextStep === 3) {
+      setCurrentPage(2)
+    }
+    setMobileStep(nextStep)
     window.scrollTo(0, 0)
   }, [mobileStep])
 
   const backwardMobileStep = useCallback(() => {
-    if (mobileStep - 1 === 1) {
+    const prevStep = mobileStep - 1
+    
+    if (prevStep === 1) {
       setBgView('accountType')
+    } else if (prevStep === 2) {
+      setBgView('account')
     } else {
       setBgView('default')
     }
-    setMobileStep(mobileStep - 1)
+    if (prevStep === 2) {
+      setCurrentPage(1)
+    }
+    setMobileStep(prevStep)
     window.scrollTo(0, 0)
   }, [mobileStep])
 
@@ -661,29 +655,53 @@ export default function Signup({atTop}) {
   }, [cartOpen])
   
   return (
-    <Box w='100%' mb={!isMobile ? '120px' : null} pointerEvents='auto' minH={mobileStep === 0 ? '525px' : '570px'} mt={isMobile ? '91px' : null}>
+    <Box w='100%' mb={!isMobile ? '120px' : null} pointerEvents='auto' minH={mobileStep === 0 ? '525px' : mobileStep === 3 ? '770px' : '570px'} mt={isMobile && currentPage !== 3 ? '91px' : null}>
       <Head title='Signup • Full Context Development' loadPaddle={true} />
-      {isMobile && <Flex w='100%' h={!cartOpen ? '60px' : '200px'} align='flex-start' justify='space-between' pos='fixed' top={atTop ? siteMarginTops : marginTopsNotAtTop} transition='top 0.5s ease-in-out, height 0.2s ease-out' zIndex='2' bg='#215dcce6' p='18px 20px 0 20px' backdropFilter='blur(3px)' wrap='wrap'>
-        <Flex w='90%' align='center'>
+      {isMobile && currentPage !== 3 && <Flex w='100%' h={!cartOpen ? '60px' : accountType === 'team' ? '260px' : '220px'} align='flex-start' justify='space-between' pos='fixed' top={atTop ? siteMarginTops : marginTopsNotAtTop} transition='top 0.5s ease-in-out, height 0.2s ease-out' zIndex='2' bg='#215dcce6' p='18px 20px 0 20px' backdropFilter='blur(3px)' wrap='wrap'>
+        <Flex w={mobileStep === 3 ? '60%' : '90%'} align='center'>
           <Text color='white'>Sign up</Text>
           <Text color='white' m='0 12px'>/</Text>
           <Text color='white' fontWeight='bold'>{mobileStep === 1
             ? 'Choose Account Type'
             : mobileStep === 2
               ? 'Create Account'
-              : null}</Text>
+              : mobileStep === 3
+                ? 'Payment'
+                : null}</Text>
         </Flex>
-        <Flex w='10%' align='center' justify='center'>
-          {mobileStep === 3 && <Text>65$</Text>}
+        <Flex w={mobileStep === 3 ? '40%' : '10%'} align='center' justify={mobileStep === 3 ? 'flex-end' : 'center'}>
+          {mobileStep === 3 && <Text fontWeight='bold' color='white' mr='5px'>${total}</Text>}
           {mobileStep >= 2 && <Flex as='button' align='center' justify='center' onClick={toggleCart}>
             <Icon as={FiShoppingCart} fontSize='1.4rem' color='white' />
             {!cartOpen && <ChevronDownIcon color='white' ml='5px' />}
             {cartOpen && <ChevronUpIcon color='white' ml='5px' />}
           </Flex>}
         </Flex>
-        {cartOpen && <Flex w='100%' h='150px' mt='20px' borderTop='1px solid white' direction='column'>
+        {cartOpen && <Flex w='100%' pb='20px' borderTop='1px solid white' m='15px 0' direction='column'>
           <Text w='100%' color='white' mt='10px' fontWeight='bold'>You are buying:</Text>
-          <Text color='white' mt='10px' ml='10px' mr='6px'>The Online Book - {accountType === 'personal' ? 'Personal' : 'Organization'} Account</Text>
+          <Flex w='100%' justify='space-between' color='white' mt='5px'>
+            <Text>The Online Book </Text>
+            <Text>-</Text>
+            <Text>{accountType === 'personal' ? 'Personal' : 'Organization'} Account</Text>
+          </Flex>
+          {accountType === 'team' && mobileStep === 3 ? <Flex w='100%' justify='space-between'>
+            <Text color='white'>Team size: {accountData.quantity}</Text>
+            <Text color='white'>${perMemberPrice} / member</Text>
+          </Flex> : null}
+          {mobileStep === 3 && <Flex w='100%' color='white' direction='column' mt='15px' p='0 15px'>
+            <Flex>
+              <Flex w='50%'>Tax</Flex>
+              <Flex w='50%' justify='flex-end'>${tax}</Flex>
+            </Flex>
+            <Flex>
+              <Flex w='50%'>Subtotal</Flex>
+              <Flex w='50%' justify='flex-end'>${subTotal}</Flex>
+            </Flex>
+            <Flex>
+              <Flex w='50%'>Total</Flex>
+              <Flex w='50%' justify='flex-end'>${total}</Flex>
+            </Flex>
+          </Flex>}
         </Flex>}
       </Flex>}
       <Flex direction={flexDirections}>
@@ -1034,13 +1052,13 @@ export default function Signup({atTop}) {
         </>
           : currentPage === 2 ? <>
             <Flex flexDir='column' alignItems='center' w={firstColWidths} pl={firstColPaddingLs} zIndex='1'>
-              <Heading as="h1" size="lg" color='white' mt={firstHeadingMarginTs} mb='33px' textAlign={headingTextAligns} fontWeight='400'>
-                <Icon as={IoShieldCheckmarkOutline} fontSize='2.5rem' /> Pay securely using our partner
+              <Heading as="h1" size={isMobile ? 'md' : "lg"} color='white' mt={firstHeadingMarginTs} mb={isMobile ? '15px' : '33px'} textAlign={headingTextAligns} fontWeight='400'>
+                <Icon as={IoShieldCheckmarkOutline} fontSize={isMobile ? '1.8rem' : '2.5rem'} /> Pay securely using our partner
                 </Heading>
-              <Link href='https://paddle.com' target='_blank' mb='33px' minH='45px'>
-                <Image src='/paddle.svg' width='120px'/>
+              <Link href='https://paddle.com' target='_blank' mb={isMobile ? '5px' : '33px'} minH='45px'>
+                <Image src='/paddle.svg' width={isMobile ? '85px' : '120px'}/>
               </Link>
-              <PaddleWrapper className="paddle-checkout" minW='500px' boxShadow={signupFormBoxShadows} mb='80px' hideContent={paddleLoading} pos='relative'>
+              <PaddleWrapper className="paddle-checkout" minW={isMobile ? '312px' : '500px'} w={isMobile ? '90%' : null} boxShadow={isMobile ? '4px 4px 15px 0px #484848' : signupFormBoxShadows} mb={isMobile ? '200px' : '80px'} hideContent={paddleLoading} pos='relative'>
                 {paddleLoading ? <Flex
                   direction='column'
                   justify='center'
@@ -1050,7 +1068,7 @@ export default function Signup({atTop}) {
                   left='0'
                   right='0'
                   bg='white'
-                  boxShadow={signupFormBoxShadows}
+                  boxShadow={isMobile ? '4px 4px 15px 0px #484848' : signupFormBoxShadows}
                   minH='500px'
                   borderRadius='8px'
                 >
@@ -1062,13 +1080,14 @@ export default function Signup({atTop}) {
                   </motion.div>
                 </Flex> : null}
               </PaddleWrapper>
+              {isMobile && <Flex direction='column' pos='absolute' bottom='50px' justify='center' w='100%'>
+                  <MobileStepper currentPage={mobileStep} goForward={forwardMobileStep} goBack={backwardMobileStep} />
+                </Flex>}
             </Flex>
-            <Flex w={secondColWidths} h='100%' order={flexOrders} zIndex='1' direction='column' justify='center' align='flex-start' pl='50px'>
-              <Heading as="h1" size="lg" mt={thanksMarginTs} color='rgb(53, 61, 77)' fontSize={thanksFontSizes} textAlign={headingTextAligns}>{
-                isMobile
-                  ? 'SIGN UP'
-                  : 'Full Context Development'
-              }</Heading>
+            {!isMobile && <Flex w={secondColWidths} h='100%' order={flexOrders} zIndex='1' direction='column' justify='center' align='flex-start' pl='50px'>
+              <Heading as="h1" size="lg" mt={thanksMarginTs} color='rgb(53, 61, 77)' fontSize={thanksFontSizes} textAlign={headingTextAligns}>
+                Full Context Development
+              </Heading>
               <Heading as="h2" size="2xl" mt={thanksMarginTs} color='rgb(53, 61, 77)' textAlign='center' fontStyle='italic' pl='60px'>The way to create value with code</Heading>
               <Box
                 w={descriptionWidths}
@@ -1086,11 +1105,11 @@ export default function Signup({atTop}) {
                 </Flex>
                 <Flex w='100%' maxW='470px' fontFamily='Inter, sans-serif' m='20px auto 0 auto' bg='#eee' p='20px' borderRadius='8px' border='1px solid #dbdbdb' color='black'>
                   <Flex direction='column' w={accountType === 'personal' ? '90%' : '70%'} justify='flex-start' align='flex-start'>
-                    <Text fontSize='2rem' lineHeight='2.2rem' fontWeight='bold' color='#64acff'><Icon as={FaBook} mr='10px' pos='relative' top='-3px'/>The Online Book</Text>
+                    <Text fontSize='2rem' lineHeight='2.2rem' fontWeight='bold' color='#64acff'><Icon as={FaBook} mr='10px' pos='relative' top='-3px' />The Online Book</Text>
                     <Text mt='20px'>Account type: {accountType === 'personal' ? 'Personal' : 'Organization'}</Text>
                     {accountType === 'team' ? <Text>Team size: {accountData.quantity}</Text> : null}
                     <Box w='100%' m='25px 0 20px 0' borderBottom='2px solid #8e8e8e59'></Box>
-                    {paddleLoading ? <Skeleton h='10px' w='90%' mb='15px'/> : <Text>Tax:</Text>}
+                    {paddleLoading ? <Skeleton h='10px' w='90%' mb='15px' /> : <Text>Tax:</Text>}
                     {paddleLoading ? <Skeleton h='10px' w='90%' mb='15px' /> : <Text>Subtotal:</Text>}
                     {paddleLoading ? <Skeleton h='10px' w='90%' /> : <Text fontWeight='bold'>Final price:</Text>}
                   </Flex>
@@ -1105,16 +1124,16 @@ export default function Signup({atTop}) {
                   </Flex>
                 </Flex>
               </Box>
-            </Flex>
+            </Flex>}
         </>
         : <>
           <Flex direction='column' align='center' w='100%' minH='86vh'>
-            <Icon as={IoMdCheckmarkCircleOutline} fontSize='4rem' color='#44ff41' mt='20px'/>
-            <Heading size='2xl' color='white' mt='30px'>Thank you for your purchase</Heading>
+            <Icon as={IoMdCheckmarkCircleOutline} fontSize='4rem' color='#44ff41' mt={isMobile ? null : '20px'}/>
+            <Heading size='2xl' color='white' mt='30px' textAlign={isMobile ? 'center' : null}>Thank you for your purchase</Heading>
             <Text color='white' mt='30px' fontSize='1.2rem'>The payment was successful</Text>
             <ScaleFade in={revealWelcome} initialScale={0.7}>
-              <Flex direction='column' align='center'>
-                <Text color='#585e75' mt='250px' mb='50px' fontSize='2.5rem' fontWeight='600' maxW='1000px' textAlign='center' lineHeight='3rem'>Welcome in the <Text as='span' whiteSpace='nowrap'>Full Context Development</Text> community!</Text>
+              <Flex direction='column' align='center' mt={isMobile ? '90px' : null}>
+                {!isMobile && <Text color='#585e75' mt='250px' mb='50px' fontSize='2.5rem' fontWeight='600' maxW='1000px' textAlign='center' lineHeight='3rem'>Welcome in the <Text as='span' whiteSpace='nowrap'>Full Context Development</Text> community!</Text>}
                 {isGenerating && <Text color='#585e75' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>Your account is being generated.</Text>}
                 <Text color='#585e75' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>{isGenerating ? 'Once done ' : null}You can log in automatically using the button below.</Text>
                 {generationError === 5
@@ -1163,7 +1182,7 @@ const RegStepper = ({ currentPage, goBack }) => {
 const MobileStepper = ({ currentPage, goBack, goForward }) => {
   return <>
     <VStack justify='center' mt='30px'>
-      {currentPage === 2 ? 
+      {currentPage === 2 || currentPage === 3 ? 
         <Button  variant="outline" size='md' onClick={goBack}>
           <Text fontSize={12} color='#6f6f6f;' fontWeight='bold'>&larr; Previous</Text>
         </Button>
@@ -1173,7 +1192,7 @@ const MobileStepper = ({ currentPage, goBack, goForward }) => {
           <Text fontSize={14} color='white' fontWeight='bold'>{currentPage === 1 ? 'Get Started' : 'Next'} &rarr;</Text>
         </Button>
       : null}
-      <Text color='rgb(53, 61, 77, 0.8)'>Step {currentPage} / 4</Text>
+      <Text color='rgb(53, 61, 77, 0.8)'>Step {currentPage} / 3</Text>
     </VStack>
   </>
 }
@@ -1244,8 +1263,8 @@ const AccountChooser = ({ headingMb, headingMt, headingTa, onRadio, radioValue, 
     {!isMobile && <Heading as="h1" size='lg' color='white' mb={headingMb} mt={headingMt} textAlign={headingTa}>CHOOSE THE ACCOUNT TYPE</Heading>}
     <RadioGroup onChange={onRadio} value={radioValue} color='white' mb={radioMb}>
       <Stack direction="row" fontWeight='bold'  justify='center'>
-        <Radio value="personal" minW='150px' fontSize='1.25rem'>PERSONAL</Radio>
-        <Radio value="team" fontSize='1.25rem'>ORGANIZATION</Radio>
+        <Radio value="personal" minW={isMobile ? '150px' : null} size={isMobile ? 'lg' : null}>PERSONAL</Radio>
+        <Radio value="team" size={isMobile ? 'lg' : null}>ORGANIZATION</Radio>
       </Stack>
     </RadioGroup>
   </>

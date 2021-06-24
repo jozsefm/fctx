@@ -42,7 +42,7 @@ const defaultHeaderBackground = {
   background: 'black'
 }
 
-const mobileBackgroundHeight = { default: ['435px'], accountType: ['530px'], account: ['220px'] }
+const mobileBackgroundHeight = { default: ['435px'], accountType: ['530px'], account: ['220px'], finishSignup: ['375px'] }
 const backgroundHeights = ['0', '0', '425px'] // only the 3rd will have effect as the bg is not visible on mobile
 export const siteMarginTops = ['91px !important', '91px !important', '140px !important', '91px !important']
 
@@ -86,7 +86,7 @@ export default function SiteLayout(props) {
       w='100%'
       h='100%'
       minH='100vh'
-      mb={footerHeight}
+      mb={isMobile ? null : footerHeight}
       background='white'
       pos='relative'
       zIndex='0'
