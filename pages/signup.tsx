@@ -661,7 +661,7 @@ export default function Signup({atTop}) {
   }, [cartOpen])
   
   return (
-    <Box w='100%' mb='120px' pointerEvents='auto' minH={mobileStep === 0 ? '525px' : '570px'} mt={isMobile ? '91px' : null}>
+    <Box w='100%' mb={!isMobile ? '120px' : null} pointerEvents='auto' minH={mobileStep === 0 ? '525px' : '570px'} mt={isMobile ? '91px' : null}>
       <Head title='Signup • Full Context Development' loadPaddle={true} />
       {isMobile && <Flex w='100%' h={!cartOpen ? '60px' : '200px'} align='flex-start' justify='space-between' pos='fixed' top={atTop ? siteMarginTops : marginTopsNotAtTop} transition='top 0.5s ease-in-out, height 0.2s ease-out' zIndex='2' bg='#215dcce6' p='18px 20px 0 20px' backdropFilter='blur(3px)' wrap='wrap'>
         <Flex w='90%' align='center'>
@@ -711,7 +711,7 @@ export default function Signup({atTop}) {
                   minW='352px'
                   borderRadius='10px'
                   zIndex='1'
-                  mb='60px'
+                  mb={isMobile ? '200px' : '60px'}
                   boxShadow={signupFormBoxShadows}
                 >
                   <Stack
@@ -914,7 +914,7 @@ export default function Signup({atTop}) {
                     </Button>
                   </Flex>
                 </Stack>
-                {isMobile && <Flex direction='column' pos='absolute' bottom='80px' left='0' justify='center' w='100%'>
+                {isMobile && <Flex direction='column' pos='absolute' bottom='60px' left='0' justify='center' w='100%'>
                   <MobileStepper currentPage={mobileStep} goForward={forwardMobileStep} goBack={backwardMobileStep} />
                 </Flex>}
               </motion.div>
@@ -970,7 +970,7 @@ export default function Signup({atTop}) {
                         />The Personal Account
                       </Heading>}
 
-                      <Text fontSize={isMobile ? '1.1rem' : '1.4rem'} fontWeight='bold' textAlign='center'>{isMobile ? 'YOU GET' : 'GIVES YOU'}</Text>
+                      <Text fontSize={isMobile ? '1rem' : '1.4rem'} fontWeight='bold' textAlign='center' mb='25px'>{isMobile ? 'IT INCLUDES' : 'GIVES YOU'}</Text>
                       <List
                         fontSize={isMobile ? '1rem' : '1.3rem'}
                         pl={isMobile ? '15px' : null}
@@ -1003,7 +1003,7 @@ export default function Signup({atTop}) {
                         />The Organization Account
                       </Heading>}
 
-                      <Text fontSize={isMobile ? '1.1rem' : '1.4rem'} fontWeight='bold' textAlign='center'>{isMobile ? 'YOU GET' : 'GIVES YOU'}</Text>
+                      <Text fontSize={isMobile ? '1rem' : '1.4rem'} fontWeight='bold' textAlign='center' mb='25px'>{isMobile ? 'IT INCLUDES' : 'GIVES YOU'}</Text>
                       <List
                         fontSize={isMobile ? '1rem' : '1.3rem'}
                         pl={isMobile ? '15px' : null}
@@ -1025,7 +1025,7 @@ export default function Signup({atTop}) {
                     </>
                   }
                 </Box>
-                {isMobile && <Flex direction='column' pos='absolute' bottom='200px' justify='center' w='100%'>
+                {isMobile && <Flex direction='column' pos='absolute' bottom='80px' justify='center' w='100%'>
                   <MobileStepper currentPage={mobileStep} goForward={forwardMobileStep} goBack={backwardMobileStep} />
                 </Flex>}
               </motion.div>
@@ -1243,9 +1243,9 @@ const AccountChooser = ({ headingMb, headingMt, headingTa, onRadio, radioValue, 
   return <>
     {!isMobile && <Heading as="h1" size='lg' color='white' mb={headingMb} mt={headingMt} textAlign={headingTa}>CHOOSE THE ACCOUNT TYPE</Heading>}
     <RadioGroup onChange={onRadio} value={radioValue} color='white' mb={radioMb}>
-      <Stack direction="row" fontWeight='bold' fontSize='0.5rem' justify='center'>
-        <Radio value="personal">PERSONAL</Radio>
-        <Radio value="team">ORGANIZATION</Radio>
+      <Stack direction="row" fontWeight='bold'  justify='center'>
+        <Radio value="personal" minW='150px' fontSize='1.25rem'>PERSONAL</Radio>
+        <Radio value="team" fontSize='1.25rem'>ORGANIZATION</Radio>
       </Stack>
     </RadioGroup>
   </>
