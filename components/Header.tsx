@@ -91,23 +91,36 @@ const StyledSimpleMenuItem = styled(SimpleMenuItem)`
 `
 
 const HeaderMenuItem = styled(FilteringSimpleMenuItem)`
-${({ skipStyle }) => {
-  if (!skipStyle) {
-    return `
-      a:focus {
-        outline: none;
-      }
-      a:after {
-        display:block;
-        content: '';
-        border-bottom: solid 3px #64acff;  
-        transform: scaleX(0);  
-        transition: transform 250ms ease-in-out;
-      }
-      a:hover:after, a:focus:after { transform: scaleX(1); }
-    `
+  ${({ skipStyle }) => {
+    if (!skipStyle) {
+      return `
+        a:focus {
+          outline: none;
+        }
+        a:after {
+          display:block;
+          content: '';
+          border-bottom: solid 3px #64acff;  
+          transform: scaleX(0);  
+          transition: transform 250ms ease-in-out;
+        }
+        a:hover:after, a:focus:after { transform: scaleX(1); }
+      `
+    }
+  }}
+
+  @media screen and (min-width: 48em) {
+    margin-right: var(--chakra-space-6);
   }
-}}
+
+  @media screen and (min-width: 62em) {
+    margin-right: var(--chakra-space-7);
+  }
+
+  @media screen and (min-width: 80em) {
+    margin-right: var(--chakra-space-8);
+  }
+
 `
 
 const FilteringFlex = forwardRef(({ fontStyles, ...restProps }: any, ref) => <Flex ref={ref} {...restProps} />)
