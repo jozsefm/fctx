@@ -42,7 +42,7 @@ const defaultHeaderBackground = {
   background: 'black'
 }
 
-const mobileBackgroundHeight = { default: ['435px'], accountType: ['530px'], account: ['220px'], finishSignup: ['375px'] }
+const mobileBackgroundHeight = { index: ['270px'], default: ['435px'], accountType: ['530px'], account: ['220px'], finishSignup: ['375px'] }
 const backgroundHeights = ['0', '0', '425px'] // only the 3rd will have effect as the bg is not visible on mobile
 export const siteMarginTops = ['91px !important', '91px !important', '100px !important', '91px !important']
 
@@ -111,7 +111,6 @@ export default function SiteLayout(props) {
         pos='absolute'
         zIndex='-1'
         transform='skewY(-11deg)'
-        transition='height 0.2s ease-out'
         {...(headerBackground)} >
       </Flex>}
       <Flex

@@ -651,6 +651,9 @@ export default function Signup() {
       setBgView('accountType')
     } else if (prevStep === 2) {
       setBgView('account')
+      setTotal(0)
+      setSubTotal(0)
+      setTax(0)
     } else {
       setBgView('default')
     }
@@ -685,7 +688,7 @@ export default function Signup() {
                 : null}</Text>
         </Flex>
         <Flex w={mobileStep === 3 ? '40%' : '10%'} align='center' justify={mobileStep === 3 ? 'flex-end' : 'center'}>
-          {mobileStep === 3 && <Text fontWeight='bold' color='white' mr='5px'>${total}</Text>}
+          {mobileStep === 3 && <Text fontWeight='bold' color='white' mr='5px'>{total ? `$${total}` : null}</Text>}
           {mobileStep >= 2 && <Flex as='button' align='center' justify='center' onClick={toggleCart}>
             <Icon as={FiShoppingCart} fontSize='1.4rem' color='white' />
             {!cartOpen && <ChevronDownIcon color='white' ml='5px' />}

@@ -457,7 +457,7 @@ function getMenuState({ isMobile, showMenu, padding, atTop, isMedium, noTransiti
     bb: !noTransitions && !atTop ? '1px solid rgba(150,150,150,0.7)' : null,
     bgc: (noTransitions ? background : (atTop || showMenu) ? background : 'white') + ' !important',
     c: noTransitions ? 'white' : (isMobile && showMenu) || (!isMobile && atTop) ? 'white' : 'black',
-    ls: isMobile && atTop ? '33px' : null,
+    ls: isMobile && !showMenu && atTop ? '33px' : null,
     mc: atTop || showMenu ? 'white' : 'black'
   }
 }

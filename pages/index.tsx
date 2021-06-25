@@ -1,13 +1,13 @@
 import Head from 'components/Head'
 import { FunctionComponent, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { UserContext } from 'contexts/UserProvider'
-import { Flex, Heading, List, ListIcon, ListItem, Text, useBreakpointValue } from '@chakra-ui/react'
+import { Flex, Heading, List, ListIcon, ListItem, Text, Button, Icon } from '@chakra-ui/react'
 import styled from '@emotion/styled'
 import { motion, useViewportScroll, useTransform, MotionStyle, MotionValue, useMotionValue, AnimationOptions, animate } from 'framer-motion'
+import { CgPlayButtonO } from 'react-icons/cg'
 import { FaBalanceScale, FaMoneyBill, FaStreetView } from 'react-icons/fa'
 import { GiStack } from 'react-icons/gi'
 import { IoSpeedometerOutline } from 'react-icons/io5'
-import Image from 'next/image'
 import { ScrollIndicator } from 'components/ScrollIndicator'
 import { FeatureBox } from 'components/FeatureBox'
 import { closeExplanationActiveStyles, carouselControlHoverStyles } from 'elements/Button'
@@ -15,6 +15,7 @@ import { IoMdArrowDropleft, IoMdArrowDropright } from 'react-icons/io'
 import { MdCheckCircle } from 'react-icons/md'
 import { RevealBox } from 'components/RevealBox'
 import { IntersectionObserver } from 'contexts/IntersectionProvider'
+import { BackgroundContext } from 'contexts/BackgroundProvider'
 
 const AnimatedText = styled(Text)`
   @keyframes textChange {
@@ -60,7 +61,8 @@ const CarouselSection = styled(Flex)`
   overflow: hidden;
 `
 
-const fontSizes = ['2.85rem', '2.8rem', '65px', '80px']
+const fontSizes = ['2.7rem', '2.9rem', '65px', '80px']
+const headingLh = ['2.8rem', '3.1rem', '68px', '83px']
 const headingTextStyles = {
   ['-webkit-background-clip']: 'text',
   ['background-clip']: 'text',
@@ -69,15 +71,14 @@ const headingTextStyles = {
   ['-webkit-text-fill-color']: 'transparent',
 }
 const headingMts = {base: null, lg: '25px'}
-const spacerHeights = ['200px', '200px', '200px']
+const spacerHeights = ['120px', '200px', '200px']
 const spacerMts = ['0', '30px', '30px']
 const forThoseMt = ['40px', '30px', '50px']
-const forThoseMb = ['50px', '30px']
+const callToActionMb = ['350px', '30px']
 const opacityRange: any = [0, 1]
 const yOpacityRange = [200, 0]
 const featuresW = ['100%']
-const headerImgW = { base: 280, sm: 280 * 1.15, md: 280 * 1.25 }
-const headerImgH = { base: 200, sm: 200 * 1.15, md: 200 * 1.25 }
+
 const carouselSecondaryW = ['305px']
 
 const carouselVariants = {
@@ -129,10 +130,10 @@ export default function Index() {
   const [ activeCarousel, setActiveCarousel ] = useState(0)
   const { user } = useContext(UserContext)
   const { scrollY } = useViewportScroll()
-  const w = useBreakpointValue(headerImgW)
-  const h = useBreakpointValue(headerImgH)
+  const { setBgView } = useContext(BackgroundContext)
 
   useEffect(() => {
+    setBgView('index')
     const setValues = () => {
       setWindowHeight(window.innerHeight)
     }
@@ -164,7 +165,7 @@ export default function Index() {
   const CarouselOne = useMemo(() => {
     return () => <IntersectionObserver key='c1'>
       <RevealBox delayOrder={0}>
-        <Flex direction='column' maxW={carouselWrapMaxW} pl={carouselWrapPaddingL} m='0 auto'>
+        <Flex direction='column' maxW={carouselWrapMaxW} pl={carouselWrapPaddingL} m='0 auto' transform='skewY(11deg)'>
           <Flex direction='column' align='flex-start'>
             <Text
               fontSize='2.4rem'
@@ -228,7 +229,7 @@ export default function Index() {
   const CarouselTwo = useMemo(() => {
     return () => <IntersectionObserver key='c2'>
       <RevealBox delayOrder={1}>
-        <Flex direction='column' maxW={carouselWrapMaxW} pl={carouselWrapPaddingL} m='0 auto'>
+        <Flex direction='column' maxW={carouselWrapMaxW} pl={carouselWrapPaddingL} m='0 auto' transform='skewY(11deg)'>
           <Flex direction='column' align='flex-start'>
             <Text
               fontSize='2.4rem'
@@ -292,7 +293,7 @@ export default function Index() {
   const CarouselThree = useMemo(() => {
     return () => <IntersectionObserver key='c3'>
       <RevealBox delayOrder={1}>
-        <Flex direction='column' maxW={carouselWrapMaxW} pl={carouselWrapPaddingL} m='0 auto'>
+        <Flex direction='column' maxW={carouselWrapMaxW} pl={carouselWrapPaddingL} m='0 auto' transform='skewY(11deg)'>
           <Flex direction='column' align='flex-start'>
             <Text
               fontSize='2.2rem'
@@ -371,6 +372,7 @@ export default function Index() {
             color='transparent'
             textAlign='center'
             letterSpacing='1px'
+            lineHeight={headingLh}
             fontFamily='Inter, sans-serif'
             fontSize={fontSizes}
             fontWeight='700'
@@ -381,17 +383,29 @@ export default function Index() {
           >
             Full Context Software Development
           </Heading>
-          <Flex h={spacerHeights} mt={spacerMts} justify='center' align='center' zIndex='1'>
-            <Flex w={w} h={h} >
-              <Image priority src='/blogging.svg' width={w || 1} height={h || 1} alt='Image of software code displayed on a monitor'/>
-            </Flex>
-          </Flex>
+          <Flex h={spacerHeights} mt={spacerMts} justify='center' align='center' zIndex='1'></Flex>
+          <Text textAlign='center' fontSize='1.5rem' color='#000' lineHeight='1.6rem' mb='40px' w='90%' fontFamily='Inter'>
+            The way to think & work on delivering <Text as='span' fontWeight='bold'>value</Text> through <Text as='span' fontWeight='bold'>code</Text>
+          </Text>
+          <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#2d2d2d' fontWeight='500' fontSize='1rem' mb='30px' boxShadow='0px 5px 15px 0px #5d5d5d8c' >
+            START LEARNING TODAY
+          </Button>
 
-          <AnimatedText textAlign='center' fontWeight='600' fontSize='1.8rem' color='#000' mt={forThoseMt} lineHeight='2rem'>Is a new system for</AnimatedText>
-          <Text textAlign='center' fontWeight='600' fontSize='1.8rem' color='#000' mb={forThoseMb} lineHeight='1.8rem'>who want to ...</Text>
-          <ScrollIndicator style={{ opacity }}/>
+          <Icon as={CgPlayButtonO} fontSize='4rem' color='#2b6cb094' mb='20px'/>
 
-          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' m='12vh 0 2vh 0' p='75px 0 55px 0' bg='#484848' transform='skewY(-11deg)'>
+          <Text textAlign='center' fontSize='1.3rem' color='#000' lineHeight='1.6rem' w='80%' fontFamily='Inter' mb='20px'>
+            Watch the intro
+          </Text>
+
+          <Text textAlign='center' fontSize='1.1rem' color='#000' lineHeight='1.6rem' w='80%' fontFamily='Inter' mb='20px'>
+            or
+          </Text>
+          
+          <Text textAlign='center' fontSize='1rem' color='#000' lineHeight='1.6rem' w='80%' fontFamily='Inter'>
+            learn how the system helps you to
+          </Text>
+
+          {/* <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' m='10vh 0 6vh 0' p='75px 0 55px 0' bg='#212020' transform='skewY(-11deg)'>
             <FeatureBox
               windowHeight={windowHeight}
               hc='#45d940'
@@ -468,8 +482,17 @@ export default function Index() {
               mt='30px'
             >It helps you to
             </Text>
+          </Flex> */}
+          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' m='10vh 0 0 0' p='15px 0 15px 0' bg='#212020' transform='skewY(-11deg)'>
+            <CarouselOne />
           </Flex>
-          <CarouselSection
+          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#585858' transform='skewY(-11deg)'>
+            <CarouselTwo />
+          </Flex>
+          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#212020' transform='skewY(-11deg)'>
+            <CarouselThree />
+          </Flex>
+          {/* <CarouselSection
             direction='column'
             mb='150px'
             backgroundColor='#212020'
@@ -535,7 +558,7 @@ export default function Index() {
               <Flex as='button' w='25px' h='10px' borderRadius='5px' bg={activeCarousel === 1 ? '#000' : '#FFFFFF24'} mr='10px'/>
               <Flex as='button' w='25px' h='10px' borderRadius='5px' bg={activeCarousel === 2 ? '#000' : '#FFFFFF24'}/>
             </Flex>
-          </CarouselSection>
+          </CarouselSection> */}
         </Flex>
       )}
       {user.loggedIn && (
