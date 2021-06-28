@@ -71,7 +71,7 @@ const headingTextStyles = {
   ['-webkit-text-fill-color']: 'transparent',
 }
 const headingMts = {base: null, lg: '25px'}
-const spacerHeights = ['120px', '200px', '200px']
+const spacerHeights = ['100px', '200px', '200px']
 const spacerMts = ['0', '30px', '30px']
 const forThoseMt = ['40px', '30px', '50px']
 const callToActionMb = ['350px', '30px']
@@ -364,6 +364,7 @@ export default function Index() {
           bg='transparent'
           direction='column'
           align='center'
+          fontFamily='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
         >
           <Heading
             maxW='1200px'
@@ -384,26 +385,49 @@ export default function Index() {
             Full Context Software Development
           </Heading>
           <Flex h={spacerHeights} mt={spacerMts} justify='center' align='center' zIndex='1'></Flex>
-          <Text textAlign='center' fontSize='1.5rem' color='#000' lineHeight='1.6rem' mb='40px' w='90%' fontFamily='Inter'>
-            The way to think & work on delivering <Text as='span' fontWeight='bold'>value</Text> through <Text as='span' fontWeight='bold'>code</Text>
+          <Text textAlign='start' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='30px' w='90%' minW='260px' padding='0 0 0 20px'>
+            Learn to make <Text as='span' color='#1779ea'>optimal tech decisions</Text>, that meet <Text as='span' textDecor='underline'>the real</Text> project needs. <Text as='span' fontSize='1.5rem'>👌</Text>
           </Text>
-          <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#2d2d2d' fontWeight='500' fontSize='1rem' mb='30px' boxShadow='0px 5px 15px 0px #5d5d5d8c' >
-            START LEARNING TODAY
+          <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 10px 0 20px' fontFamily='Roboto, georgia, serif'>
+            Who on Earth needs help with that, right? The default obesession of every developer is to find the <Text as='span' fontStyle='italic' fontWeight='bold'>best</Text> programming tools and techniques, that make life easy for everyone involved. 
+          </Text>
+          <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 10px 0 20px' fontFamily='Roboto, georgia, serif'>
+            The problem is that <Text as='span' color='#1779ea' fontWeight='bold'>our definition</Text> of best, is <Text as='span' textDecor='underline'>not always aligned</Text> with what's best for the product or the users or the organization.
+          </Text>
+
+          <Text textAlign='start' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='30px' w='100%' minW='260px' padding='0 0 0 40px' >
+            That's why we need a <Text as='span' color='#1779ea'>Full Context</Text> view in decision making.
+          </Text>
+
+          {/* <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#2d2d2d' fontWeight='500' fontSize='1rem' mb='30px' boxShadow='0px 5px 15px 0px #5d5d5d8c' >
+            START FOR FREE
           </Button>
-
           <Icon as={CgPlayButtonO} fontSize='4rem' color='#2b6cb094' mb='20px'/>
-
-          <Text textAlign='center' fontSize='1.3rem' color='#000' lineHeight='1.6rem' w='80%' fontFamily='Inter' mb='20px'>
+          <Text textAlign='center' fontSize='1.3rem' color='#000' lineHeight='1.6rem' w='80%'  mb='20px'>
             Watch the intro
           </Text>
-
-          <Text textAlign='center' fontSize='1.1rem' color='#000' lineHeight='1.6rem' w='80%' fontFamily='Inter' mb='20px'>
+          <Text textAlign='center' fontSize='1.1rem' color='#000' lineHeight='1.6rem' w='80%'  mb='20px'>
             or
           </Text>
-          
-          <Text textAlign='center' fontSize='1rem' color='#000' lineHeight='1.6rem' w='80%' fontFamily='Inter'>
+          <Text textAlign='center' fontSize='1rem' color='#000' lineHeight='1.6rem' w='80%' >
             learn how the system helps you to
+          </Text> */}
+
+          {/* <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='30px' w='75%' minW='260px' >
+            What is the <Text as='span' color='#1779ea'>real job</Text><br /> of developers?
           </Text>
+          <Text textAlign='start' fontSize='1.2rem' color='#000' lineHeight='1.1' mb='15px' w='90%' p='0 10px 0 15px' >
+            We provide <Text as='span' fontWeight='bold'>technical</Text> solutions to <Text as='span' fontWeight='bold'>human</Text> problems.
+          </Text>
+          <Text textAlign='start' fontSize='1.2rem' color='#000' lineHeight='1.1' mb='30px' w='90%' p='0 10px 0 15px' >
+            Our task is to satisfy the needs of the users, the companies we work for and our own.
+          </Text>
+          <Text textAlign='center' fontSize='1.5rem' color='#000' fontWeight='700' lineHeight='1.1' mb='30px' w='90%' minW='260px' >
+            Yet <Text as='span' color='#1779ea'>most</Text> of us doesn't know how to do that.
+          </Text>
+          <Text textAlign='start' fontSize='1.2rem' color='#000' lineHeight='1.1' mb='40px' w='90%' p='0 10px 0 15px' >
+            We can't tell <Text as='span' textDecor='underline'>exactly how</Text> technical decisions influence financial outcomes, the market perception of the product, user experience or organizational effectiveness.
+          </Text> */}
 
           {/* <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' m='10vh 0 6vh 0' p='75px 0 55px 0' bg='#212020' transform='skewY(-11deg)'>
             <FeatureBox
