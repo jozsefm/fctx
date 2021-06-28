@@ -385,7 +385,7 @@ export default function Index() {
             Full Context Software Development
           </Heading>
           <Flex h={spacerHeights} mt={spacerMts} justify='center' align='center' zIndex='1'></Flex>
-          <Text textAlign='start' fontSize='1.6rem' color='#000' fontWeight='700' lineHeight='1.1' m='0 auto 35px auto' w='66%' minW='275px' pos='relative' left='5px'>
+          <Text textAlign='start' fontSize='1.7rem' color='#000' fontWeight='700' lineHeight='1.1' m='0 auto 35px auto' w='70%' minW='292px' pos='relative' left='5px'>
             Learn to make <Text as='span' color='#1779ea'>optimal tech decisions</Text>, that meet the real project needs.
           </Text>
 
