@@ -386,18 +386,30 @@ export default function Index() {
           </Heading>
           <Flex h={spacerHeights} mt={spacerMts} justify='center' align='center' zIndex='1'></Flex>
           <Text textAlign='start' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='30px' w='90%' minW='260px' padding='0 0 0 20px'>
-            Learn to make <Text as='span' color='#1779ea'>optimal tech decisions</Text>, that meet <Text as='span' textDecor='underline'>the real</Text> project needs. <Text as='span' fontSize='1.5rem'>👌</Text>
+            Learn to make <Text as='span' color='#1779ea'>optimal tech decisions</Text>, that meet <Text as='span' textDecor='underline'>the real</Text> project needs <Text as='span' fontSize='1.5rem'>👌</Text>
           </Text>
           <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 10px 0 20px' fontFamily='Roboto, georgia, serif'>
             Who on Earth needs help with that, right? The default obesession of every developer is to find the <Text as='span' fontStyle='italic' fontWeight='bold'>best</Text> programming tools and techniques, that make life easy for everyone involved. 
           </Text>
           <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 10px 0 20px' fontFamily='Roboto, georgia, serif'>
-            The problem is that <Text as='span' color='#1779ea' fontWeight='bold'>our definition</Text> of best, is <Text as='span' textDecor='underline'>not always aligned</Text> with what's best for the product or the users or the organization.
+            The problem is that <Text as='span' fontWeight='bold'>our definition</Text> of best, is <Text as='span' textDecor='underline'>not always aligned</Text> with what's best for the product or the users or the organization.
           </Text>
 
-          <Text textAlign='start' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='30px' w='100%' minW='260px' padding='0 0 0 40px' >
-            That's why we need a <Text as='span' color='#1779ea'>Full Context</Text> view in decision making.
+          <Text textAlign='start' fontSize='1.6rem' color='#000' fontWeight='700' lineHeight='1.1' mb='30px' w='90%' minW='260px' padding='0 0 0 20px' >
+            That's why we need to have a <Text as='span' color='#1779ea'>Full Context</Text> view of our work to do even better <Text as='span' fontSize='1.4rem'>💪</Text>
           </Text>
+
+          <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 10px 0 20px' fontFamily='Roboto, georgia, serif'>
+            Software engingeers are <Text as='span' textDecor='underline'>not taught</Text> how to <Text as='span' fontWeight='bold'>identify</Text> the relationship between the important business and technology properties and how to <Text as='span' fontWeight='bold'>match</Text> them perfectly.
+          </Text>
+
+          <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' w='90%' mb='40px' decoration='underline'>
+            Until now
+          </Text>
+
+          {/* <Text textAlign='start' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='30px' w='100%' minW='260px' padding='0 0 0 40px' >
+            That's why we need a <Text as='span' color='#1779ea'>Full Context</Text> view in our work.
+          </Text> */}
 
           {/* <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#2d2d2d' fontWeight='500' fontSize='1rem' mb='30px' boxShadow='0px 5px 15px 0px #5d5d5d8c' >
             START FOR FREE
@@ -507,7 +519,38 @@ export default function Index() {
             >It helps you to
             </Text>
           </Flex> */}
-          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' m='10vh 0 0 0' p='15px 0 15px 0' bg='#212020' transform='skewY(-11deg)'>
+          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#212020' transform='skewY(-11deg)'>
+            <IntersectionObserver key='c1'>
+              <RevealBox delayOrder={0}>
+                <Flex justify='center' align='center' transform='skewY(11deg)' m='50px 0 40px 0' direction='column'>
+                  <Text textAlign='start' fontSize='1.75rem' color='white' fontWeight='700' lineHeight='1.1' mb='40px' w='80%' minW='260px' padding='0 0 0 20px'>
+                    From the Full Context Sofware Development <Text as='span' color='#1779ea'>online book</Text> you can learn exactly that and much more ...
+                  </Text>
+                  <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#fff' fontWeight='500' fontSize='1rem' mb='30px' boxShadow='0px 5px 15px 0px #000' bg='#1779ea' border='none' minW='200px'>
+                    START RIGHT NOW
+                  </Button>
+                  <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#fff' fontWeight='500' fontSize='1rem' mb='30px' boxShadow='0px 5px 15px 0px #000' minW='196px'>
+                    READ FREE CHAPTERS
+                  </Button>
+                  <Icon as={CgPlayButtonO} fontSize='4rem' color='#2b6cb094' mb='20px'/>
+                  <Text textAlign='center' fontSize='1.3rem' color='#fff' lineHeight='1.6rem' w='80%'  mb='5px'>
+                    Watch the intro
+                  </Text>
+                  <Text textAlign='center' fontSize='1.1rem' color='#fff' lineHeight='1.6rem' w='80%'  mb='5px'>
+                    or
+                  </Text>
+                  <Text textAlign='center' fontSize='1rem' color='#fff' lineHeight='1.6rem' w='80%' mb='60px' >
+                    explore the additional benefits:
+                  </Text>
+                  <Text textAlign='center' fontSize='1.75rem' color='white' fontWeight='700' lineHeight='1.1' w='90%'>
+                    You will
+                  </Text>
+                </Flex>
+              </RevealBox>
+            </IntersectionObserver>
+          </Flex>
+
+          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' m='-1px 0 0 0' p='15px 0 15px 0' bg='#212020' transform='skewY(-11deg)'>
             <CarouselOne />
           </Flex>
           <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#585858' transform='skewY(-11deg)'>

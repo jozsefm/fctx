@@ -3,6 +3,10 @@
   src: url('/inter.ttf');
 }
 
+:root {
+  --body-overflow: auto;
+}
+
 .static-tweet blockquote {
   margin: 0;
   margin-block-start: 0;

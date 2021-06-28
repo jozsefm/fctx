@@ -285,7 +285,8 @@ const Header = (props) => {
   
   const toggleMenu = useCallback(() => {
     if (isMobile) {
-      setShowMenu(!showMenu)
+      document.documentElement.style.setProperty('--body-overflow', showMenu ? 'auto' : 'hidden');
+      setShowMenu(!showMenu) 
     }
   }, [showMenu, isMobile])
 
