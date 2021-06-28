@@ -385,29 +385,30 @@ export default function Index() {
             Full Context Software Development
           </Heading>
           <Flex h={spacerHeights} mt={spacerMts} justify='center' align='center' zIndex='1'></Flex>
-          <Text textAlign='start' fontSize='1.7rem' color='#000' fontWeight='700' lineHeight='1.1' m='0 auto 35px auto' w='70%' minW='292px' pos='relative' left='5px'>
+          <Text textAlign='start' fontSize='1.7rem' color='#000' fontWeight='700' lineHeight='1.1' m='0 auto 35px auto' w='70%' minW='292px' pos='relative' left='10px'>
             Learn to make <Text as='span' color='#1779ea'>optimal tech decisions</Text>, that meet the real project needs.
           </Text>
 
           <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#fff' fontWeight='500' fontSize='1rem' mb='15px' boxShadow='0px 5px 15px 0px #c1c1c1' bg='#1779ea' border='none' minW='200px'>
             START RIGHT NOW
           </Button>
-          <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#000' fontWeight='500' fontSize='1rem' mb='30px' boxShadow='0px 5px 15px 0px #c1c1c1' minW='199px'>
+          <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#000' fontWeight='500' fontSize='1rem' mb='20px' boxShadow='0px 5px 15px 0px #c1c1c1' minW='199px'>
             READ FREE CHAPTERS
           </Button>
-          <Icon as={CgPlayButtonO} fontSize='4rem' color='#2b6cb094' mb='20px'/>
-          <Text textAlign='center' fontSize='1.3rem' color='#000' lineHeight='1.6rem' w='80%'>
-            Watch the intro
-          </Text>
           <Text textAlign='center' fontSize='1.1rem' color='#000' lineHeight='1.6rem' w='80%'  mb='5px'>
             or
           </Text>
-          <Text textAlign='center' fontSize='1.4rem' color='#000' fontWeight='700' lineHeight='1.1' mb='35px' w='65%' minW='265px' >
-            continue to find out what is this about
+          <Icon as={CgPlayButtonO} fontSize='4rem' color='#2b6cb094' mb='15px'/>
+          <Text textAlign='center' fontSize='1.3rem' color='#000' lineHeight='1.6rem' w='80%' mb='30px'>
+            Watch the intro
+          </Text>
+
+          <Text textAlign='center' fontSize='1.4rem' color='#000' fontWeight='700' lineHeight='1.1' mb='35px' w='80%' minW='265px' >
+            Who on Earth needs help with making tech decisions? 
           </Text>
 
           <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 20px' fontFamily='Roboto, georgia, serif'>
-            Who on Earth needs help with making tech decisions, right? The default obesession of every developer is to find the <Text as='span' fontStyle='italic'>best</Text> programming tools and techniques, that make life easy for everyone involved. 
+            The default obesession of every developer is to find the <Text as='span' fontStyle='italic'>best</Text> programming tools and techniques, that make life easy for everyone involved. 
           </Text>
           <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 20px' fontFamily='Roboto, georgia, serif'>
             The problem is that <Text as='span' fontStyle='italic'>our definition</Text> of best, is <Text as='span' textDecor='underline'>not always aligned</Text> with what's best for the product or the users or the organization.
