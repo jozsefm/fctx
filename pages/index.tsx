@@ -385,7 +385,7 @@ export default function Index() {
             Full Context Software Development
           </Heading>
           <Flex h={spacerHeights} mt={spacerMts} justify='center' align='center' zIndex='1'></Flex>
-          <Text textAlign='start' fontSize='1.6rem' color='#000' fontWeight='700' lineHeight='1.1' mb='35px' w='66%' minW='275px'>
+          <Text textAlign='start' fontSize='1.6rem' color='#000' fontWeight='700' lineHeight='1.1' m='0 auto 35px auto' w='66%' minW='275px' pos='relative' left='5px'>
             Learn to make <Text as='span' color='#1779ea'>optimal tech decisions</Text>, that meet the real project needs.
           </Text>
 
@@ -402,14 +402,14 @@ export default function Index() {
           <Text textAlign='center' fontSize='1.1rem' color='#000' lineHeight='1.6rem' w='80%'  mb='5px'>
             or
           </Text>
-          <Text textAlign='center' fontSize='1.4rem' color='#000' fontWeight='700' lineHeight='1.1' mb='35px' w='65%' minW='275px' >
-            find out what is this about
+          <Text textAlign='center' fontSize='1.4rem' color='#000' fontWeight='700' lineHeight='1.1' mb='35px' w='65%' minW='265px' >
+            continue to find out what is this about
           </Text>
 
-          <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 10px 0 20px' fontFamily='Roboto, georgia, serif'>
+          <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 20px' fontFamily='Roboto, georgia, serif'>
             Who on Earth needs help with making tech decisions, right? The default obesession of every developer is to find the <Text as='span' fontStyle='italic'>best</Text> programming tools and techniques, that make life easy for everyone involved. 
           </Text>
-          <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 10px 0 20px' fontFamily='Roboto, georgia, serif'>
+          <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 20px' fontFamily='Roboto, georgia, serif'>
             The problem is that <Text as='span' fontStyle='italic'>our definition</Text> of best, is <Text as='span' textDecor='underline'>not always aligned</Text> with what's best for the product or the users or the organization.
           </Text>
 
@@ -417,7 +417,7 @@ export default function Index() {
             That's why we need to have a <Text as='span' color='#1779ea'>Full Context</Text> view of our work to do even better <Text as='span' fontSize='1.4rem'>💪</Text>
           </Text>
 
-          <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 10px 0 20px' fontFamily='Roboto, georgia, serif'>
+          <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 20px' fontFamily='Roboto, georgia, serif'>
             Software engingeers are <Text as='span' textDecor='underline'>not taught</Text> how to <Text as='span' fontWeight='bold'>identify</Text> the relationship between the important business and technology properties and how to <Text as='span' fontWeight='bold'>match</Text> them perfectly.
           </Text>
 
