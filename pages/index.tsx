@@ -2,6 +2,7 @@ import Head from 'components/Head'
 import { FunctionComponent, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { UserContext } from 'contexts/UserProvider'
 import { Flex, Heading, List, ListIcon, ListItem, Text, Button, Icon } from '@chakra-ui/react'
+import { ExternalLinkIcon } from '@chakra-ui/icons'
 import styled from '@emotion/styled'
 import { motion, useViewportScroll, useTransform, MotionStyle, MotionValue, useMotionValue, AnimationOptions, animate } from 'framer-motion'
 import { CgPlayButtonO } from 'react-icons/cg'
@@ -539,19 +540,113 @@ export default function Index() {
             </Text>
           </Flex> */}
           <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#212020'>
-            <IntersectionObserver key='c1'>
+            <IntersectionObserver>
               <RevealBox delayOrder={0}>
                 <Flex justify='center' align='center' m='50px 0 40px 0' direction='column'>
                   <Text textAlign='start' fontSize='1.75rem' color='white' fontWeight='700' lineHeight='1.1' mb='40px' w='80%' minW='260px' padding='0 0 0 20px'>
                     From the Full Context Sofware Development <Text as='span' color='#1779ea'>online book</Text> you can learn exactly that and much more ...
                   </Text>
                   
-                  <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#fff' fontWeight='500' fontSize='0.9rem' mb='30px' boxShadow='0px 5px 15px 0px #000' minW='199px'>
+                  <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#fff' fontWeight='500' fontSize='0.9rem' mb='40px' boxShadow='0px 5px 15px 0px #000' minW='199px'>
                     CHECK THE TABLE OF CONTENTS
                   </Button>
+
+                  <Text textAlign='start' fontSize='16px' color='#fff' lineHeight='1.3' mb='30px' w='72%' minW='285px' p='0 20px' fontFamily='Roboto, georgia, serif'>
+                    The material will equip you with an invaluable mindset and practical tools to handle technical questions of any scale by teaching you:
+                  </Text>
                 </Flex>
               </RevealBox>
             </IntersectionObserver>
+          </Flex>
+          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#eaeaea'>
+            <IntersectionObserver>
+              <RevealBox delayOrder={0}>
+                <Flex justify='center' align='center' mt='30px' direction='column'>
+                  <Text textAlign='center' fontSize='1.5rem' lineHeight='1.1' mb='10px' >
+                    💵 + <Text as='span' fontSize='1.3rem' >👨‍💻</Text>
+                  </Text>
+                  <Text textAlign='start' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='25px' w='90%' maxW='330px' pl='20px'>
+                    What is business value for a <Text as='span' decoration='underline'>software engineer</Text>
+                  </Text>
+                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
+                    And what are the specific things only you can do to deliver it.
+                  </Text>
+                </Flex>
+              </RevealBox>
+            </IntersectionObserver>
+          </Flex>
+          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
+            <IntersectionObserver>
+              <RevealBox delayOrder={0}>
+                <Flex justify='center' align='center' mt='20px' direction='column'>
+                  <Text textAlign='center' fontSize='1.2rem' lineHeight='1.1' mb='10px' >
+                    🏦 + 🙎‍♂️ + 📦 + 📊 + 💻
+                  </Text>
+                  <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
+                    The 5 <Text as='span' color='#1779ea'>APIs</Text> to the business environment
+                  </Text>
+                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
+                    Our gateways to influence the: Financial, User, Product, Organization and Developer aspects of our work
+                  </Text>
+                </Flex>
+              </RevealBox>
+            </IntersectionObserver>
+          </Flex>
+          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#eaeaea'>
+            <IntersectionObserver>
+              <RevealBox delayOrder={0}>
+                <Flex justify='center' align='center' mt='20px' direction='column'>
+                  <Text textAlign='center' fontSize='1.7rem' lineHeight='1.1' mb='10px' >
+                    ⌛ + 🛠️ + ♾️
+                  </Text>
+                  <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
+                    The <Text as='span' decoration='underline'>timeless</Text> and <Text as='span' decoration='underline'>technology independent</Text> properties
+                  </Text>
+                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
+                    Of any codebase, software product, system architecture and IT platform, plus their effects on the whole environment.
+                  </Text>
+                </Flex>
+              </RevealBox>
+            </IntersectionObserver>
+          </Flex>
+          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
+            <IntersectionObserver>
+              <RevealBox delayOrder={0}>
+                <Flex justify='center' align='center' mt='20px' direction='column'>
+                  <Text textAlign='center' fontSize='1.7rem' lineHeight='1.1' mb='10px' >
+                    🧭 + 🤝
+                  </Text>
+                  <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
+                    Practical ways to <Text as='span' color='#1779ea'>apply</Text> this knowledge
+                  </Text>
+                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='20px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
+                    In the everyday progamming work, high level decision making, planning and ...
+                  </Text>
+                  <Text textAlign='center' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif' decoration='underline'>
+                    Still much more <ExternalLinkIcon mx="2px" pos='relative' top='-2px'/>
+                  </Text>
+                </Flex>
+              </RevealBox>
+            </IntersectionObserver>
+          </Flex>
+          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
+            <Flex justify='center' align='center' mb='40px' direction='column'>
+              <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='40px' w='90%' minW='260px' padding='0 0 0 20px'>
+                Hi, my name is Joe
+              </Text>
+              <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='10px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
+                I'm the author of this book, a former lead frontend developer who mainly worked for outsourcing companies. When I started to prepare for applying to a lead position,
+                I realized the burning lack of material that helps preparing a newcomer to technical leadership, so I decided to fill that gap while learning the trade myself.
+                This material is the result of that work. It took me nearly 3 years, 1.5 dedicated only to this task. I think it became something unique to this date and
+                want to encourage you to give the free chapters a try if you are - or plan to be - involved in any kind of technical decision making.
+              </Text>
+              <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='20px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
+                Which I think every developer is invoved in. From the moment we decide which programming language to learn first, we are constantly making choices related to
+                code and software. Even the seemingly miniscule decisions can accumulate into something that will have an impact on somebodies life, be it financial or emotional
+                (or both). As we advance on the career ladder, the stakes are becoming higher and higher. I felt the weight of responsibility that's the result
+                of a client trusting our company with wast ammount of money to get the returns they want and my choices could make or brake that. 
+              </Text>
+            </Flex>
           </Flex>
 
           {/* <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' m='-1px 0 0 0' p='15px 0 15px 0' bg='#212020'>

@@ -38,7 +38,6 @@ import ForgotModalContent from './modal/ForgotContent'
 import { normalize } from 'lib/normalizeString'
 import { useRouter } from 'next/router'
 import { HeaderProvider, HeaderContext } from 'contexts/HeaderProvider'
-import { useScrollTracking } from 'hooks/useScrollTracking'
 import { MobileContext } from 'contexts/MobileProvider'
 
 const getSuccessMessage = action => {
@@ -277,7 +276,6 @@ const Header = (props) => {
   const { isMobile, isMedium } = useContext(MobileContext)
   const { storeContext } = useContext(HeaderContext)
   const menuContainerDispalys = useMemo(() => ({ base: showMenu ? 'block' : 'none', md: 'block' }), [showMenu])
-  const { isScrolling } = useScrollTracking()
   
   const isOnStickyPage = useMemo(() => {
     return router.pathname === '/'
@@ -394,7 +392,7 @@ const Header = (props) => {
       bottom={showMenu ? '0' : null}
       maxW='100vw'
       maxH={!showMenu ? '91px' : null}
-      transition={getTransition(isNavigating, isScrolling, isMobile)}
+      transition={getTransition(isNavigating, isMobile)}
       {...props}
     >
       <Flex align='center' justify='space-between' w={isMobile ? '100%' : null}>
@@ -438,12 +436,12 @@ const Header = (props) => {
  
 export default HeaderWithProvider
 
-function getTransition(isNavigating, isScrolling, isMobile) {
+function getTransition(isNavigating, isMobile) {
   if (isNavigating) {
     return null
   }
 
-  if (!isScrolling && isMobile) {
+  if (isMobile) {
     return 'padding 0.2s ease-out'
   }
 

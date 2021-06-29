@@ -301,7 +301,7 @@ export default function Signup() {
       setIsTeamNameValid(true)
     }
     setIsTeamNameValidated(true)
-  }, [teamNameRef, setIsTeamNameValid, setIsTeamNameValidated])
+  }, [])
 
   const setOrgNameValidity = useCallback(() => {
     const organizationName = orgNameRef.current?.value
@@ -311,7 +311,7 @@ export default function Signup() {
       setIsOrgNameValid(true)
     }
     setIsOrgNameValidated(true)
-  }, [orgNameRef, setIsOrgNameValid, setIsOrgNameValidated])
+  }, [])
   
   const setMembersValidity = useCallback(() => {
     const members = membersRef.current?.value
@@ -321,7 +321,7 @@ export default function Signup() {
       setIsMembersValid(true)
     }
     setIsMembersValidated(true)
-  }, [membersRef, setIsMembersValid, setIsMembersValidated])
+  }, [])
 
   const setNameValidity = useCallback(() => {
     const name = nameRef.current?.value
@@ -331,7 +331,7 @@ export default function Signup() {
       setIsNameValid(true)
     }
     setIsNameValidated(true)
-  }, [nameRef, setIsNameValid, setIsNameValidated])
+  }, [])
 
   const setPasswordValidity = useCallback(() => {
     const password = passwordRef.current?.value
@@ -342,7 +342,7 @@ export default function Signup() {
       setIsPasswordValid(!validationResult?.errors?.length)
     }
     setIsPasswordValidated(true)
-  }, [passwordRef, setIsPasswordValid])
+  }, [])
 
   const finishSignup = useCallback(async (checkoutId) => {
     setBgView('finishSignup')
@@ -763,7 +763,7 @@ export default function Signup() {
                           pr="4.5rem"
                           type='text'
                           color={isMobile ? 'black' : 'white'}
-                          borderColor={isNameValidated && isNameValid ? (isMobile ? '#20ab61' : '#31FF91') : isMobile ? '#656565' : 'white'}
+                          borderColor={(isNameValidated && isNameValid) ? (isMobile ? '#20ab61' : '#31FF91') : (isMobile ? '#656565' : 'white')}
                           required
                           ref={nameRef}
                           onBlur={setNameValidity}
