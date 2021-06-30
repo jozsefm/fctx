@@ -1,10 +1,10 @@
 import Head from 'components/Head'
-import { FunctionComponent, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { FunctionComponent, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { UserContext } from 'contexts/UserProvider'
-import { Flex, Heading, List, ListIcon, ListItem, Text, Button, Icon } from '@chakra-ui/react'
-import { ExternalLinkIcon } from '@chakra-ui/icons'
+import { Flex, Heading, List, ListIcon, ListItem, Text, Button, Icon, useColorModeValue, Box, Center, Stack, Divider } from '@chakra-ui/react'
+import { CheckIcon, ExternalLinkIcon } from '@chakra-ui/icons'
 import styled from '@emotion/styled'
-import { motion, useViewportScroll, useTransform, MotionStyle, MotionValue, useMotionValue, AnimationOptions, animate } from 'framer-motion'
+import { motion, useViewportScroll, useTransform, MotionStyle, MotionValue, AnimationOptions } from 'framer-motion'
 import { CgPlayButtonO } from 'react-icons/cg'
 import { FaBalanceScale, FaMoneyBill, FaStreetView } from 'react-icons/fa'
 import { GiStack } from 'react-icons/gi'
@@ -544,7 +544,7 @@ export default function Index() {
               <RevealBox delayOrder={0}>
                 <Flex justify='center' align='center' m='50px 0 40px 0' direction='column'>
                   <Text textAlign='start' fontSize='1.75rem' color='white' fontWeight='700' lineHeight='1.1' mb='40px' w='80%' minW='260px' padding='0 0 0 20px'>
-                    From the Full Context Sofware Development <Text as='span' color='#1779ea'>online book</Text> you can learn exactly that and much more ...
+                    From the Full Context Sofware Development <Text as='span' color='blue.500'>online book</Text> you can learn exactly that and much more ...
                   </Text>
                   
                   <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#fff' fontWeight='500' fontSize='0.9rem' mb='40px' boxShadow='0px 5px 15px 0px #000' minW='199px'>
@@ -558,7 +558,7 @@ export default function Index() {
               </RevealBox>
             </IntersectionObserver>
           </Flex>
-          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#eaeaea'>
+          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
             <IntersectionObserver>
               <RevealBox delayOrder={0}>
                 <Flex justify='center' align='center' mt='30px' direction='column'>
@@ -566,7 +566,7 @@ export default function Index() {
                     💵 + <Text as='span' fontSize='1.3rem' >👨‍💻</Text>
                   </Text>
                   <Text textAlign='start' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='25px' w='90%' maxW='330px' pl='20px'>
-                    What is business value for a <Text as='span' decoration='underline'>software engineer</Text>
+                    What is business value for a software engineer
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
                     And what are the specific things only you can do to deliver it.
@@ -575,6 +575,7 @@ export default function Index() {
               </RevealBox>
             </IntersectionObserver>
           </Flex>
+          <Divider orientation='horizontal' borderColor='#c7c7c7' w='86%'/>
           <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
             <IntersectionObserver>
               <RevealBox delayOrder={0}>
@@ -583,16 +584,17 @@ export default function Index() {
                     🏦 + 🙎‍♂️ + 📦 + 📊 + 💻
                   </Text>
                   <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
-                    The 5 <Text as='span' color='#1779ea'>APIs</Text> to the business environment
+                    The 5 APIs to the business environment
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    Our gateways to influence the: Financial, User, Product, Organization and Developer aspects of our work
+                    Our gateways to influence the: Financial, User, Product, Organization and Developer aspects of the work
                   </Text>
                 </Flex>
               </RevealBox>
             </IntersectionObserver>
           </Flex>
-          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#eaeaea'>
+          <Divider orientation='horizontal' borderColor='#c7c7c7' w='86%'/>
+          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
             <IntersectionObserver>
               <RevealBox delayOrder={0}>
                 <Flex justify='center' align='center' mt='20px' direction='column'>
@@ -600,15 +602,16 @@ export default function Index() {
                     ⌛ + 🛠️ + ♾️
                   </Text>
                   <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
-                    The <Text as='span' decoration='underline'>timeless</Text> and <Text as='span' decoration='underline'>technology independent</Text> properties
+                    The timeless and technology independent properties
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    Of any codebase, software product, system architecture and IT platform, plus their effects on the whole environment.
+                    of any codebase, software product, system architecture and IT platform, plus their effects on the likelyhood of project success
                   </Text>
                 </Flex>
               </RevealBox>
             </IntersectionObserver>
           </Flex>
+          <Divider orientation='horizontal' borderColor='#c7c7c7' w='86%'/>
           <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
             <IntersectionObserver>
               <RevealBox delayOrder={0}>
@@ -617,7 +620,7 @@ export default function Index() {
                     🧭 + 🤝
                   </Text>
                   <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
-                    Practical ways to <Text as='span' color='#1779ea'>apply</Text> this knowledge
+                    Practical ways to apply this knowledge
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='20px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
                     In the everyday progamming work, high level decision making, planning and ...
@@ -628,6 +631,21 @@ export default function Index() {
                 </Flex>
               </RevealBox>
             </IntersectionObserver>
+          </Flex>
+          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#212020' pos='relative'>
+            <Flex pos='absolute' top='0' w='0' h='0' borderLeft='12px solid transparent' borderRight='12px solid transparent' borderTop='12px solid white' />
+            <Flex justify='center' align='center' m='50px 0 40px 0' direction='column'>
+              <Text textAlign='center' fontSize='1rem' color='#fff' fontWeight='700' lineHeight='1.1' mb='15px'>
+                Get the book
+              </Text>
+              <Text textAlign='center' fontSize='2rem' color='#fff' fontWeight='700' lineHeight='1.1' mb='15px'>
+                Pricing
+              </Text>
+              <Text textAlign='center' fontSize='1.5rem' color='blue.500' fontWeight='700' lineHeight='1.1' mb='25px' w='80%' fontStyle='italic' >
+                50% Early Access Discount until November 2021
+              </Text>
+              <Card w='90%'/>
+            </Flex>
           </Flex>
           <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
             <Flex justify='center' align='center' mb='40px' direction='column'>
@@ -753,93 +771,77 @@ export default function Index() {
   )
 }
 
-interface PageProps {
-  index: number
-  renderPage: (props: { index: number }) => JSX.Element
-  x: MotionValue
-  clientWidth: any //it's only used here to have something to trigger a rerender when the clientWidth changes
+const Card = ({w}) => {
+  return (
+    <Center py={6} w={w}>
+      <Box
+        maxW='300px'
+        w='full'
+        bg={useColorModeValue('white', 'gray.800')}
+        boxShadow='2xl'
+        rounded='md'
+        overflow='hidden'>
+        <Stack
+          textAlign={'center'}
+          p={6}
+          color={useColorModeValue('gray.800', 'white')}
+          align='center'>
+          <Text
+            fontSize='sm'
+            fontWeight={500}
+            bg={useColorModeValue('blue.50', 'blue.900')}
+            p={2}
+            px={3}
+            color='blue.500'
+            rounded='full'>
+            Personal
+          </Text>
+          <Stack direction='row' align='center' justify='center'>
+            <Text fontSize='3xl'>$</Text>
+            <Text fontSize='6xl' fontWeight='800'>
+              33
+            </Text>
+            <Text color='gray.500' decoration='line-through'>$65</Text>
+          </Stack>
+        </Stack>
+
+        <Box bg={useColorModeValue('gray.100', 'gray.900')} px={6} py={10}>
+          <List spacing={3}>
+            <ListItem>
+              <ListIcon as={CheckIcon} color="blue.400" />
+              Lifetime Access
+            </ListItem>
+            <ListItem>
+              <ListIcon as={CheckIcon} color="blue.400" />
+              Membership in the community
+            </ListItem>
+            <ListItem>
+              <ListIcon as={CheckIcon} color="blue.400" />
+              The right to contribute
+            </ListItem>
+            <ListItem>
+              <ListIcon as={CheckIcon} color="blue.400" />
+              All future updates
+            </ListItem>
+          </List>
+
+          <Button
+            mt={10}
+            w='full'
+            bg='blue.400'
+            color='white'
+            rounded='xl'
+            boxShadow='0 5px 20px 0px rgb(72 129 187 / 43%)'
+            _hover={{
+              bg: 'blue.500',
+            }}
+            _focus={{
+              bg: 'blue.500',
+            }}>
+            Start Reading
+          </Button>
+        </Box>
+      </Box>
+    </Center>
+  )
 }
-
-const pageStyle: MotionStyle = {
-  position: 'absolute',
-  width: '100%',
-  height: '100%',
-};
-
-export const Page: FunctionComponent<PageProps> = ({ index, renderPage, x, clientWidth }) => {
-  const child = useMemo(() => renderPage({ index }), [index, renderPage]);
-
-  return (
-    <motion.div
-      style={{
-        ...pageStyle,
-        maxWidth: clientWidth,
-        x,
-        left: `${index * 100}%`,
-        right: `${index * 100}%`,
-      }}
-    >
-      {child}
-    </motion.div>
-  );
-};
-
-const range = [-1, 0, 1];
-
-const containerStyle: MotionStyle = {
-  width: '100%',
-  height: '100%',
-  overflowX: 'hidden',
-};
-
-const transition: AnimationOptions<any> = {
-  type: 'spring',
-  bounce: 0,
-};
-
-
-const VirtualizedPage = ({ children, index }) => {
-  const [ clientWidth, setClientWidth ] = useState(0)
-  const x = useMotionValue(0)
-  const containerRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (!containerRef.current) return
-
-    const setValues = () => {
-      setClientWidth(containerRef.current?.clientWidth)
-    }
-
-    setValues()
-    document.addEventListener('load', setValues)
-    window.addEventListener('resize', setValues)
-
-    return () => {
-      document.removeEventListener('load', setValues)
-      window.removeEventListener('resize', setValues)
-    }
-  }, [containerRef])
-
-  const calculateNewX = useCallback(() => -index * (clientWidth), [index, clientWidth])
-
-  useEffect(() => {
-    const controls = animate(x, calculateNewX(), transition)
-    return controls.stop;
-  }, [index])
-
-  return (
-    <motion.div ref={containerRef} style={containerStyle}>
-      {range.map((rangeValue) => {
-        return (
-          <Page
-            key={rangeValue + index}
-            x={x}
-            index={rangeValue + index}
-            renderPage={children}
-            clientWidth={clientWidth}
-          />
-        )
-      })}
-    </motion.div>
-  );
-};
