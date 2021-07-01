@@ -1,10 +1,10 @@
 import Head from 'components/Head'
-import { FunctionComponent, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { FunctionComponent, Ref, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { UserContext } from 'contexts/UserProvider'
 import { Flex, Heading, List, ListIcon, ListItem, Text, Button, Icon, useColorModeValue, Box, Center, Stack, Divider } from '@chakra-ui/react'
 import { CheckIcon, ExternalLinkIcon } from '@chakra-ui/icons'
 import styled from '@emotion/styled'
-import { motion, useViewportScroll, useTransform, MotionStyle, MotionValue, AnimationOptions } from 'framer-motion'
+import { motion, useViewportScroll, useTransform, MotionStyle, MotionValue, AnimationOptions, useMotionValue } from 'framer-motion'
 import { CgPlayButtonO } from 'react-icons/cg'
 import { FaBalanceScale, FaMoneyBill, FaStreetView } from 'react-icons/fa'
 import { GiStack } from 'react-icons/gi'
@@ -409,7 +409,7 @@ export default function Index() {
           </Text>
 
           <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 20px' fontFamily='Roboto, georgia, serif'>
-            The default obesession of every developer is to find the <Text as='span' fontStyle='italic'>best</Text> programming tools and techniques, that make life easy for everyone involved. 
+            The default obesession of most developers is to find the <Text as='span' fontStyle='italic'>best</Text> programming tools and techniques, that make life easy for everyone involved. 
           </Text>
           <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 20px' fontFamily='Roboto, georgia, serif'>
             The problem is that <Text as='span' fontStyle='italic'>our definition</Text> of best, is <Text as='span' textDecor='underline'>not always aligned</Text> with what's best for the product or the users or the organization.
@@ -420,7 +420,7 @@ export default function Index() {
           </Text>
 
           <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 20px' fontFamily='Roboto, georgia, serif'>
-            Software engingeers are <Text as='span' textDecor='underline'>not taught</Text> how to <Text as='span' fontWeight='bold'>identify</Text> the relationship between the important business and technology properties and how to <Text as='span' fontWeight='bold'>match</Text> them perfectly.
+            Software engingeers were <Text as='span' textDecor='underline'>not taught</Text> how to <Text as='span' fontWeight='bold'>optimize</Text> business results through the technical choices they make.
           </Text>
 
           <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' w='90%' mb='40px' decoration='underline'>
@@ -563,13 +563,16 @@ export default function Index() {
               <RevealBox delayOrder={0}>
                 <Flex justify='center' align='center' mt='30px' direction='column'>
                   <Text textAlign='center' fontSize='1.5rem' lineHeight='1.1' mb='10px' >
-                    💵 + <Text as='span' fontSize='1.3rem' >👨‍💻</Text>
+                    💳 + <Text as='span' fontSize='1.3rem' >👨‍💻</Text>
                   </Text>
                   <Text textAlign='start' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='25px' w='90%' maxW='330px' pl='20px'>
                     What is business value for a software engineer
                   </Text>
-                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
+                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='25px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
                     And what are the specific things only you can do to deliver it.
+                  </Text>
+                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
+                    To help you deliver results that will improve the bottom line and increase your recognition
                   </Text>
                 </Flex>
               </RevealBox>
@@ -580,14 +583,17 @@ export default function Index() {
             <IntersectionObserver>
               <RevealBox delayOrder={0}>
                 <Flex justify='center' align='center' mt='20px' direction='column'>
-                  <Text textAlign='center' fontSize='1.2rem' lineHeight='1.1' mb='10px' >
-                    🏦 + 🙎‍♂️ + 📦 + 📊 + 💻
+                  <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
+                    ⛩️ + 📊
                   </Text>
                   <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
                     The 5 APIs to the business environment
                   </Text>
-                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
+                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='25px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
                     Our gateways to influence the: Financial, User, Product, Organization and Developer aspects of the work
+                  </Text>
+                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
+                    To give you the confidence that comes with knowing all relevant factors for making tech decisions of any size
                   </Text>
                 </Flex>
               </RevealBox>
@@ -598,14 +604,17 @@ export default function Index() {
             <IntersectionObserver>
               <RevealBox delayOrder={0}>
                 <Flex justify='center' align='center' mt='20px' direction='column'>
-                  <Text textAlign='center' fontSize='1.7rem' lineHeight='1.1' mb='10px' >
-                    ⌛ + 🛠️ + ♾️
+                  <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
+                    ⌛ + 🛠️
                   </Text>
                   <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
                     The timeless and technology independent properties
                   </Text>
-                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
+                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='25px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
                     of any codebase, software product, system architecture and IT platform, plus their effects on the likelyhood of project success
+                  </Text>
+                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
+                    So you can become more productive regardless the tools you use now or in the future
                   </Text>
                 </Flex>
               </RevealBox>
@@ -616,14 +625,14 @@ export default function Index() {
             <IntersectionObserver>
               <RevealBox delayOrder={0}>
                 <Flex justify='center' align='center' mt='20px' direction='column'>
-                  <Text textAlign='center' fontSize='1.7rem' lineHeight='1.1' mb='10px' >
-                    🧭 + 🤝
+                  <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
+                    🗺️ + 👨‍🔧
                   </Text>
                   <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
                     Practical ways to apply this knowledge
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='20px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    In the everyday progamming work, high level decision making, planning and ...
+                    In the everyday programming work, high level decision making, planning and ...
                   </Text>
                   <Text textAlign='center' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif' decoration='underline'>
                     Still much more <ExternalLinkIcon mx="2px" pos='relative' top='-2px'/>
@@ -644,7 +653,10 @@ export default function Index() {
               <Text textAlign='center' fontSize='1.5rem' color='blue.500' fontWeight='700' lineHeight='1.1' mb='25px' w='80%' fontStyle='italic' >
                 50% Early Access Discount until November 2021
               </Text>
-              <Card w='90%'/>
+              <DragSlider>
+                <Card key='personal' w='90%' first/>
+                <Card key='team' w='90%'/>
+              </DragSlider>
             </Flex>
           </Flex>
           <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
@@ -771,11 +783,15 @@ export default function Index() {
   )
 }
 
-const Card = ({w}) => {
+const AlternateStyle = {
+  bg: 'blue.500',
+}
+
+const Card = ({w, first = false}) => {
   return (
-    <Center py={6} w={w}>
+    <Center py={6} pl={first ? '30px' : null} pr='30px'>
       <Box
-        maxW='300px'
+        minW='290px'
         w='full'
         bg={useColorModeValue('white', 'gray.800')}
         boxShadow='2xl'
@@ -809,7 +825,7 @@ const Card = ({w}) => {
           <List spacing={3}>
             <ListItem>
               <ListIcon as={CheckIcon} color="blue.400" />
-              Lifetime Access
+              Lifetime Online Access
             </ListItem>
             <ListItem>
               <ListIcon as={CheckIcon} color="blue.400" />
@@ -826,22 +842,87 @@ const Card = ({w}) => {
           </List>
 
           <Button
+            pointerEvents='auto'
             mt={10}
             w='full'
             bg='blue.400'
             color='white'
             rounded='xl'
             boxShadow='0 5px 20px 0px rgb(72 129 187 / 43%)'
-            _hover={{
-              bg: 'blue.500',
-            }}
-            _focus={{
-              bg: 'blue.500',
-            }}>
-            Start Reading
+            _hover={AlternateStyle}
+            _focus={AlternateStyle}>
+            Start Learning
           </Button>
         </Box>
       </Box>
     </Center>
   )
+}
+
+const Slider = styled(motion.div)`
+  cursor: grab;
+  display: flex;
+`;
+
+const DragSlider = ({
+  children,
+  bounceStiffness = 100, 
+  bounceDamping = 10 
+}) => {
+  const ref: Ref<HTMLDivElement> = useRef(null)
+  const x = useMotionValue(0)
+
+  const [sliderWidth, setSliderWidth] = useState(0)
+  const [sliderChildrenWidth, setSliderChildrenWidth] = useState(0)
+  const [sliderConstraints, setSliderConstraints] = useState(0)
+
+  useEffect(() => {
+    const calcSliderChildrenWidth = () => {
+      setSliderChildrenWidth(
+        Array.from(ref.current.childNodes).reduce(
+          (acc: number, node: HTMLElement) => acc + node.clientWidth,
+          0
+        )
+      )
+    }
+
+    calcSliderChildrenWidth();
+
+    const calcSliderWidth = () => {
+      setSliderWidth(ref.current.clientWidth);
+    };
+
+    calcSliderWidth();
+    window.addEventListener("resize", calcSliderWidth);
+
+    const calcSliderConstraints = () => {
+      console.log(sliderChildrenWidth, sliderWidth)
+      setSliderConstraints(sliderChildrenWidth - sliderWidth);
+    };
+
+    calcSliderConstraints();
+    window.addEventListener("resize", calcSliderConstraints);
+  }, [ref, sliderChildrenWidth, sliderWidth]);
+
+  const SliderWrap = useCallback(({ children }) => {
+    return (
+      <div style={{ overflowX: "hidden", pointerEvents: 'auto', maxWidth: '100vw' }} >
+        <Slider
+          ref={ref}
+          drag="x"
+          initial={{ x: 0 }}
+          style={{ x }}
+          dragConstraints={{
+            left: -sliderConstraints,
+            right: 0
+          }}
+          dragTransition={{ bounceStiffness, bounceDamping }}
+        >
+          {children}
+        </Slider>
+      </div>
+    )
+  }, [children, sliderConstraints])
+
+  return <SliderWrap>{children}</SliderWrap>
 }
