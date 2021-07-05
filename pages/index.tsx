@@ -1,11 +1,13 @@
-import Head from 'components/Head'
 import { FunctionComponent, Ref, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { UserContext } from 'contexts/UserProvider'
 import { Flex, Heading, List, ListIcon, ListItem, Text, Button, Icon, useColorModeValue, Box, Center, Stack, Divider } from '@chakra-ui/react'
 import { CheckIcon, ExternalLinkIcon } from '@chakra-ui/icons'
 import styled from '@emotion/styled'
 import { motion, useViewportScroll, useTransform, MotionStyle, MotionValue, AnimationOptions, useMotionValue } from 'framer-motion'
 import { CgPlayButtonO } from 'react-icons/cg'
+import { MdCheckCircle } from 'react-icons/md'
+import Image from 'next/image'
+import Head from 'components/Head'
+import { UserContext } from 'contexts/UserProvider'
 import { FaBalanceScale, FaMoneyBill, FaStreetView } from 'react-icons/fa'
 import { GiStack } from 'react-icons/gi'
 import { IoSpeedometerOutline } from 'react-icons/io5'
@@ -13,7 +15,6 @@ import { ScrollIndicator } from 'components/ScrollIndicator'
 import { FeatureBox } from 'components/FeatureBox'
 import { closeExplanationActiveStyles, carouselControlHoverStyles } from 'elements/Button'
 import { IoMdArrowDropleft, IoMdArrowDropright } from 'react-icons/io'
-import { MdCheckCircle } from 'react-icons/md'
 import { RevealBox } from 'components/RevealBox'
 import { IntersectionObserver } from 'contexts/IntersectionProvider'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
@@ -631,11 +632,8 @@ export default function Index() {
                   <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
                     Practical ways to apply this knowledge
                   </Text>
-                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='20px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    In the everyday programming work, high level decision making, planning and ...
-                  </Text>
-                  <Text textAlign='center' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif' decoration='underline'>
-                    Still much more <ExternalLinkIcon mx="2px" pos='relative' top='-2px'/>
+                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
+                    In the everyday programming work, high level decision making or project planning
                   </Text>
                 </Flex>
               </RevealBox>
@@ -654,27 +652,40 @@ export default function Index() {
                 50% Early Access Discount until November 2021
               </Text>
               <DragSlider>
-                <Card key='personal' w='90%' first/>
-                <Card key='team' w='90%'/>
+                <Card
+                  key='personal'
+                  title='Personal'
+                  features={['Lifetime Online Access', 'Membership in the Community', 'The Right to Contribute', 'All Future Updates']}
+                  first />
+                <Card
+                  key='team'
+                  title='Organization'
+                  features={['Flexible Team Sizing', 'Management Capabilities', 'Lifetime Online Access', 'All Future Updates']}
+                />
               </DragSlider>
             </Flex>
           </Flex>
           <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
             <Flex justify='center' align='center' mb='40px' direction='column'>
-              <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='40px' w='90%' minW='260px' padding='0 0 0 20px'>
-                Hi, my name is Joe
+            <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='30px' w='90%' minW='260px' mt='30px'>
+                About the author
+              </Text>
+              <Box mb='30px'>
+                <Image width='180px' height='180px' priority src='/joe4.jpg' alt='A Picture of Joe the author - he looks handsome and radiates of development expertiese xD'/>
+              </Box>
+              <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='10px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
+                Hi! I'm Joe, a former lead frontend developer.
               </Text>
               <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='10px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
-                I'm the author of this book, a former lead frontend developer who mainly worked for outsourcing companies. When I started to prepare for applying to a lead position,
-                I realized the burning lack of material that helps preparing a newcomer to technical leadership, so I decided to fill that gap while learning the trade myself.
-                This material is the result of that work. It took me nearly 3 years, 1.5 dedicated only to this task. I think it became something unique to this date and
-                want to encourage you to give the free chapters a try if you are - or plan to be - involved in any kind of technical decision making.
+                When I first started to prepare for applying to a lead position,
+                I realized the burning lack of material that helps a newcomer to learn technical leadership, so I decided to fill that gap.
               </Text>
               <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='20px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
-                Which I think every developer is invoved in. From the moment we decide which programming language to learn first, we are constantly making choices related to
-                code and software. Even the seemingly miniscule decisions can accumulate into something that will have an impact on somebodies life, be it financial or emotional
-                (or both). As we advance on the career ladder, the stakes are becoming higher and higher. I felt the weight of responsibility that's the result
-                of a client trusting our company with wast ammount of money to get the returns they want and my choices could make or brake that. 
+                While on the task I also realized there's no established system that practicing leaders use in our industry to align tech decisions with
+                expected business outcomes.
+              </Text>
+              <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='20px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
+                This book is the result of my attempt to meet both of these needs.
               </Text>
             </Flex>
           </Flex>
@@ -787,7 +798,7 @@ const AlternateStyle = {
   bg: 'blue.500',
 }
 
-const Card = ({w, first = false}) => {
+const Card = ({ first = false, title, features }) => {
   return (
     <Center py={6} pl={first ? '30px' : null} pr='30px'>
       <Box
@@ -810,35 +821,33 @@ const Card = ({w, first = false}) => {
             px={3}
             color='blue.500'
             rounded='full'>
-            Personal
+            {title}
           </Text>
-          <Stack direction='row' align='center' justify='center'>
-            <Text fontSize='3xl'>$</Text>
-            <Text fontSize='6xl' fontWeight='800'>
-              33
-            </Text>
-            <Text color='gray.500' decoration='line-through'>$65</Text>
-          </Stack>
+          {first
+            ? <Stack direction='row' align='center' justify='center'>
+                <Text fontSize='3xl'>$</Text>
+                <Text fontSize='6xl' fontWeight='800'>
+                  33
+                </Text>
+                <Text color='gray.500' decoration='line-through'>$65</Text>
+              </Stack>
+            : <Flex direction='column' align='center' justify='center'>
+                <Text fontSize='4xl' fontWeight='bold' mt='5px'>15% - 30%</Text>
+                <Text fontSize='lg' mb='5px'>off the personal plan</Text>
+              </Flex>
+          }
         </Stack>
 
-        <Box bg={useColorModeValue('gray.100', 'gray.900')} px={6} py={10}>
-          <List spacing={3}>
-            <ListItem>
-              <ListIcon as={CheckIcon} color="blue.400" />
-              Lifetime Online Access
-            </ListItem>
-            <ListItem>
-              <ListIcon as={CheckIcon} color="blue.400" />
-              Membership in the community
-            </ListItem>
-            <ListItem>
-              <ListIcon as={CheckIcon} color="blue.400" />
-              The right to contribute
-            </ListItem>
-            <ListItem>
-              <ListIcon as={CheckIcon} color="blue.400" />
-              All future updates
-            </ListItem>
+        <Box bg={useColorModeValue('gray.100', 'gray.900')} px={5} py={10}>
+          <List spacing={3} pl={first ? null : 6}>
+            {features.map((feature, i) => {
+              return (
+                <ListItem key={i}>
+                  <ListIcon as={CheckIcon} color="blue.400" />
+                  {feature}
+                </ListItem>
+              )
+            })}
           </List>
 
           <Button
@@ -853,6 +862,8 @@ const Card = ({w, first = false}) => {
             _focus={AlternateStyle}>
             Start Learning
           </Button>
+          <Text fontSize='sm' textAlign='center' color='#696969' mt='8px'>- or -</Text>
+          <Text fontSize='sm' textAlign='center' color='#696969'>see <Text as='span' decoration='underline'>Features</Text> for details</Text>
         </Box>
       </Box>
     </Center>
@@ -862,7 +873,13 @@ const Card = ({w, first = false}) => {
 const Slider = styled(motion.div)`
   cursor: grab;
   display: flex;
-`;
+`
+
+const SliderWrapper = styled.div`
+  overflow-x: hidden;
+  pointer-events: auto;
+  max-width: 100vw;
+`
 
 const DragSlider = ({
   children,
@@ -886,30 +903,35 @@ const DragSlider = ({
       )
     }
 
-    calcSliderChildrenWidth();
-
     const calcSliderWidth = () => {
-      setSliderWidth(ref.current.clientWidth);
-    };
-
-    calcSliderWidth();
-    window.addEventListener("resize", calcSliderWidth);
-
+      setSliderWidth(ref.current.clientWidth)
+    }
+    
     const calcSliderConstraints = () => {
-      console.log(sliderChildrenWidth, sliderWidth)
-      setSliderConstraints(sliderChildrenWidth - sliderWidth);
-    };
+      setSliderConstraints(sliderChildrenWidth - sliderWidth)
+    }
 
-    calcSliderConstraints();
-    window.addEventListener("resize", calcSliderConstraints);
-  }, [ref, sliderChildrenWidth, sliderWidth]);
+    calcSliderChildrenWidth()
+    calcSliderWidth()
+    calcSliderConstraints()
+
+    window.addEventListener('resize', calcSliderChildrenWidth)
+    window.addEventListener('resize', calcSliderWidth)
+    window.addEventListener('resize', calcSliderConstraints)
+
+    return () => {
+      window.removeEventListener('resize', calcSliderChildrenWidth)
+      window.removeEventListener('resize', calcSliderWidth)
+      window.removeEventListener('resize', calcSliderConstraints)
+    }
+  }, [ref, sliderChildrenWidth, sliderWidth])
 
   const SliderWrap = useCallback(({ children }) => {
     return (
-      <div style={{ overflowX: "hidden", pointerEvents: 'auto', maxWidth: '100vw' }} >
+      <SliderWrapper>
         <Slider
           ref={ref}
-          drag="x"
+          drag='x'
           initial={{ x: 0 }}
           style={{ x }}
           dragConstraints={{
@@ -920,7 +942,7 @@ const DragSlider = ({
         >
           {children}
         </Slider>
-      </div>
+      </SliderWrapper>
     )
   }, [children, sliderConstraints])
 
