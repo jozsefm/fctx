@@ -304,13 +304,14 @@ export default function Index() {
           <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='30px 0 15px 0'  pos='relative' color='#000'>
             <Text textAlign='start' fontSize='16px' lineHeight='1.3' mb='10px' w='80%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
               This site with all it's content is released in early access right now. It means the things are just heading towards the first stage of my plan.
-            </Text>/¶
+            </Text>
             <Text textAlign='start' fontSize='16px' lineHeight='1.3' mb='10px' w='80%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
               Down the road are major features like the audio version of the book and additional video content to give more help in applying this knowledge.
               I also have a lot of other ideas and works in progress I plan to reveal in the future.
             </Text>
             <Text textAlign='start' fontSize='16px' lineHeight='1.3' mb='20px' w='80%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
-              If you want get notified about what's happening around here you should sign up to the newsletter. I have to
+              If you want get notified about what's happening around here you should sign up to the newsletter. I send it maximum once a week and minimum once a month.
+              Your address is not handed over to third parties and you can unsubscribe at any time.
             </Text>
           </Flex>
         </Flex>
