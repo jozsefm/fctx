@@ -1,67 +1,16 @@
-import { FunctionComponent, Ref, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { Ref, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { Flex, Heading, List, ListIcon, ListItem, Text, Button, Icon, useColorModeValue, Box, Center, Stack, Divider } from '@chakra-ui/react'
-import { CheckIcon, ExternalLinkIcon } from '@chakra-ui/icons'
+import { CheckIcon } from '@chakra-ui/icons'
 import styled from '@emotion/styled'
-import { motion, useViewportScroll, useTransform, MotionStyle, MotionValue, AnimationOptions, useMotionValue } from 'framer-motion'
+import { motion, useMotionValue } from 'framer-motion'
 import { CgPlayButtonO } from 'react-icons/cg'
-import { MdCheckCircle } from 'react-icons/md'
 import Image from 'next/image'
 import Head from 'components/Head'
 import { UserContext } from 'contexts/UserProvider'
-import { FaBalanceScale, FaMoneyBill, FaStreetView } from 'react-icons/fa'
-import { GiStack } from 'react-icons/gi'
-import { IoSpeedometerOutline } from 'react-icons/io5'
-import { ScrollIndicator } from 'components/ScrollIndicator'
-import { FeatureBox } from 'components/FeatureBox'
-import { closeExplanationActiveStyles, carouselControlHoverStyles } from 'elements/Button'
-import { IoMdArrowDropleft, IoMdArrowDropright } from 'react-icons/io'
 import { RevealBox } from 'components/RevealBox'
 import { IntersectionObserver } from 'contexts/IntersectionProvider'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
-
-const AnimatedText = styled(Text)`
-  @keyframes textChange {
-    0%{
-      content: 'Programmers';
-    }
-
-    25%{
-      content: 'CTOs';
-    }
-
-    40%{
-      content: 'Software Engineers';
-    }
-
-    55%{
-      content: 'Entrepreneurs';
-    }
-
-    70%{
-      content: 'Software Architects';
-    }
-
-    85%{
-      content: 'Freelancers';
-    }
-  }
-
-  &:after {
-    content: 'Programmers';
-    display: block;
-    text-align: center;
-    font-weight: 500;
-    font-size: 1.9rem;
-    line-height: 3rem;
-    font-family: Rubik, Helvetica Neue, Helvetica, Arial, sans-serif;
-    color: #4b90eacf;
-    animation: textChange infinite 13s linear 2s;
-  }
-`
-
-const CarouselSection = styled(Flex)`
-  overflow: hidden;
-`
+import { VscCalendar } from 'react-icons/vsc'
 
 const fontSizes = ['2.7rem', '2.9rem', '65px', '80px']
 const headingLh = ['2.8rem', '3.1rem', '68px', '83px']
@@ -75,63 +24,14 @@ const headingTextStyles = {
 const headingMts = {base: null, lg: '25px'}
 const spacerHeights = ['100px', '200px', '200px']
 const spacerMts = ['0', '30px', '30px']
-const forThoseMt = ['40px', '30px', '50px']
-const callToActionMb = ['350px', '30px']
-const opacityRange: any = [0, 1]
-const yOpacityRange = [200, 0]
 const featuresW = ['100%']
 
-const carouselSecondaryW = ['305px']
-
-const carouselVariants = {
-  visible: {
-    x: 0,
-    opacity: 1,
-    transition: {
-      x: {
-        type: 'tween',
-        ease: 'easeIn',
-        duration: 0.3,
-        delay: 0.5,
-      },
-      default: {
-        duration: 0.3,
-        delay: 0.5,
-      },
-    }
-  },
-  hidden: {
-    x: 400,
-    opacity: 0,
-    
-  },
-  leave: {
-    x: -400,
-    opacity: 0,
-    transition: {
-      x: {
-        type: 'tween',
-        ease: 'easeOut',
-        duration: 0.2
-      },
-      default: {
-        duration: 0.2
-      },
-    }
-  }
-}
-
-const maxCarousel = 2
-
-const carouselWrapMaxW = ['345px']
-const carouselWrapPaddingL = ['20px']
-const carouselMinH = ['600px']
+const personalFeatures = ['Lifetime Online Access', 'Membership in the Community', 'The Right to Contribute', 'All Future Updates']
+const organizationFeatures = ['Flexible Team Sizing', 'Management Capabilities', 'Lifetime Online Access', 'All Future Updates']
 
 export default function Index() {
   const [windowHeight, setWindowHeight] = useState(0)
-  const [ activeCarousel, setActiveCarousel ] = useState(0)
   const { user } = useContext(UserContext)
-  const { scrollY } = useViewportScroll()
   const { setBgView } = useContext(BackgroundContext)
 
   useEffect(() => {
@@ -149,212 +49,6 @@ export default function Index() {
       window.removeEventListener('resize', setValues)
     }
   }, [])
-
-  const opacity = useTransform(
-    scrollY,
-    yOpacityRange,
-    opacityRange
-  )
-  
-  const nextCarousel = useCallback(() => {
-    setActiveCarousel(activeCarousel === maxCarousel ? 0 : activeCarousel + 1 )
-  }, [activeCarousel])
-  
-  const prevCarousel = useCallback(() => {
-    setActiveCarousel(activeCarousel === 0 ? maxCarousel : activeCarousel - 1 )
-  }, [activeCarousel])
-
-  const CarouselOne = useMemo(() => {
-    return () => <IntersectionObserver key='c1'>
-      <RevealBox delayOrder={0}>
-        <Flex direction='column' maxW={carouselWrapMaxW} pl={carouselWrapPaddingL} m='0 auto'>
-          <Flex direction='column' align='flex-start'>
-            <Text
-              fontSize='2.4rem'
-              fontWeight='700'
-              fontFamily='Inter,sans-serif'
-              letterSpacing='0.02rem'
-              mt='55px'
-              textAlign='start'
-              color='#64acff'
-            >
-              Fully understand
-            </Text>
-            <Text
-              fontSize='1.85rem'
-              fontWeight='700'
-              fontFamily='Inter,sans-serif'
-              letterSpacing='0.02rem'
-              color='white'
-              textAlign='start'
-              w={carouselSecondaryW}
-            >
-              how developer decisions affect
-            </Text>
-          </Flex>
-          <List
-            fontSize='1.2rem'
-            fontWeight='400'
-            fontFamily='Inter,sans-serif'
-            color='white'
-            mt='60px'
-            w={carouselSecondaryW}
-            spacing={2.5}
-            textAlign='start'
-            pl='40px'
-          >
-            <ListItem><ListIcon as={MdCheckCircle} color='#64acff' />User satisfaction</ListItem>
-            <ListItem><ListIcon as={MdCheckCircle} color='#64acff' />Delivery performance</ListItem>
-            <ListItem><ListIcon as={MdCheckCircle} color='#64acff' />Financial success</ListItem>
-          </List>
-          <Text
-            fontSize='1.5rem'
-            
-            fontFamily='Inter,sans-serif'
-            color='white'
-            mt='60px'
-            mb='60px'
-            w={carouselSecondaryW}
-            textAlign='start'
-          >
-            So you can make <Text
-              as='span'
-              color='white'
-              textDecoration='underline'
-            >rock solid</Text> technical choices big and small
-          </Text>
-        </Flex>
-      </RevealBox>
-    </IntersectionObserver>
-  }, [carouselSecondaryW, carouselWrapMaxW, carouselWrapPaddingL])
-
-  const CarouselTwo = useMemo(() => {
-    return () => <IntersectionObserver key='c2'>
-      <RevealBox delayOrder={1}>
-        <Flex direction='column' maxW={carouselWrapMaxW} pl={carouselWrapPaddingL} m='0 auto'>
-          <Flex direction='column' align='flex-start'>
-            <Text
-              fontSize='2.4rem'
-              fontWeight='700'
-              fontFamily='Inter,sans-serif'
-              letterSpacing='0.02rem'
-              mt='55px'
-              textAlign='start'
-              color='#8b6bff'
-            >
-              Gain a unique
-            </Text>
-            <Text
-              fontSize='1.85rem'
-              fontWeight='700'
-              fontFamily='Inter,sans-serif'
-              letterSpacing='0.02rem'
-              color='white'
-              textAlign='start'
-              w={carouselSecondaryW}
-            >
-              perspective on development that's
-            </Text>
-          </Flex>
-          <List
-            fontSize='1.2rem'
-            fontWeight='400'
-            fontFamily='Inter,sans-serif'
-            color='white'
-            mt='60px'
-            w={carouselSecondaryW}
-            spacing={2.5}
-            textAlign='start'
-            pl='15px'
-          >
-            <ListItem><ListIcon as={MdCheckCircle} color='#8b6bff' />The own of the best seniors</ListItem>
-            <ListItem><ListIcon as={MdCheckCircle} color='#8b6bff' />Never been formalized</ListItem>
-            <ListItem><ListIcon as={MdCheckCircle} color='#8b6bff' />A key to career progress</ListItem>
-          </List>
-          <Text
-            fontSize='1.5rem'
-            fontWeight='400'
-            fontFamily='Inter,sans-serif'
-            color='white'
-            mt='60px'
-            mb='60px'
-            w={carouselSecondaryW}
-            textAlign='start'
-          >
-            So you can deliver <Text
-              as='span'
-              color='white'
-              textDecoration='underline'
-            >better solutions</Text> to the real business problems.
-          </Text>
-        </Flex>
-      </RevealBox>
-    </IntersectionObserver>
-  }, [carouselSecondaryW, carouselWrapMaxW, carouselWrapPaddingL])
-
-  const CarouselThree = useMemo(() => {
-    return () => <IntersectionObserver key='c3'>
-      <RevealBox delayOrder={1}>
-        <Flex direction='column' maxW={carouselWrapMaxW} pl={carouselWrapPaddingL} m='0 auto'>
-          <Flex direction='column' align='flex-start'>
-            <Text
-              fontSize='2.2rem'
-              fontWeight='700'
-              fontFamily='Inter,sans-serif'
-              letterSpacing='0.02rem'
-              mt='55px'
-              textAlign='start'
-              color='#45d940'
-            >
-              Learn the timeless
-            </Text>
-            <Text
-              fontSize='1.85rem'
-              fontWeight='700'
-              fontFamily='Inter,sans-serif'
-              letterSpacing='0.02rem'
-              color='white'
-              textAlign='start'
-              w={carouselSecondaryW}
-            >
-              and technology independent aspects of the
-            </Text>
-          </Flex>
-          <List
-            fontSize='1.2rem'
-            fontWeight='400'
-            fontFamily='Inter,sans-serif'
-            color='white'
-            mt='60px'
-            w={carouselSecondaryW}
-            spacing={2.5}
-            textAlign='start'
-            pl='35px'
-          >
-            <ListItem><ListIcon as={MdCheckCircle} color='#45d940' />Development process</ListItem>
-            <ListItem><ListIcon as={MdCheckCircle} color='#45d940' />Programming tools</ListItem>
-            <ListItem><ListIcon as={MdCheckCircle} color='#45d940' />Business environment</ListItem>
-          </List>
-          <Text
-            fontSize='1.5rem'
-            fontWeight='400'
-            fontFamily='Inter,sans-serif'
-            color='white'
-            mt='60px'
-            mb='60px'
-            w={carouselSecondaryW}
-            textAlign='start'
-          >
-            So you can become <Text
-              as='span'
-              color='white'
-              textDecoration='underline'
-            >more productive</Text> regardless the tools you use
-          </Text>
-        </Flex>
-      </RevealBox>
-    </IntersectionObserver>
-  }, [carouselSecondaryW, carouselWrapMaxW, carouselWrapPaddingL])
 
   return (
     <>
@@ -410,7 +104,7 @@ export default function Index() {
           </Text>
 
           <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 20px' fontFamily='Roboto, georgia, serif'>
-            The default obesession of most developers is to find the <Text as='span' fontStyle='italic'>best</Text> programming tools and techniques, that make life easy for everyone involved. 
+            The default obesession of most developers is to find the <Text as='span' fontStyle='italic'>best</Text> programming tools and techniques, that make life easy for everyone involved.
           </Text>
           <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 20px' fontFamily='Roboto, georgia, serif'>
             The problem is that <Text as='span' fontStyle='italic'>our definition</Text> of best, is <Text as='span' textDecor='underline'>not always aligned</Text> with what's best for the product or the users or the organization.
@@ -421,125 +115,14 @@ export default function Index() {
           </Text>
 
           <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 20px' fontFamily='Roboto, georgia, serif'>
-            Software engingeers were <Text as='span' textDecor='underline'>not taught</Text> how to <Text as='span' fontWeight='bold'>optimize</Text> business results through the technical choices they make.
+            Software engingeers were <Text as='span' textDecor='underline'>not taught</Text> how to optimize business results through the everyday choices they make.
+            We provide technical solutions to humans problems, but nobody told us how does software design influence the market perception of the products, or the user satisfaction nor organizational effectiveness.
           </Text>
 
           <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' w='90%' mb='40px' decoration='underline'>
             Until now
           </Text>
 
-          {/* <Text textAlign='start' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='30px' w='100%' minW='260px' padding='0 0 0 40px' >
-            That's why we need a <Text as='span' color='#1779ea'>Full Context</Text> view in our work.
-          </Text> */}
-
-          {/* <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#2d2d2d' fontWeight='500' fontSize='1rem' mb='30px' boxShadow='0px 5px 15px 0px #5d5d5d8c' >
-            START FOR FREE
-          </Button>
-          <Icon as={CgPlayButtonO} fontSize='4rem' color='#2b6cb094' mb='20px'/>
-          <Text textAlign='center' fontSize='1.3rem' color='#000' lineHeight='1.6rem' w='80%'  mb='20px'>
-            Watch the intro
-          </Text>
-          <Text textAlign='center' fontSize='1.1rem' color='#000' lineHeight='1.6rem' w='80%'  mb='20px'>
-            or
-          </Text>
-          <Text textAlign='center' fontSize='1rem' color='#000' lineHeight='1.6rem' w='80%' >
-            learn how the system helps you to
-          </Text> */}
-
-          {/* <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='30px' w='75%' minW='260px' >
-            What is the <Text as='span' color='#1779ea'>real job</Text><br /> of developers?
-          </Text>
-          <Text textAlign='start' fontSize='1.2rem' color='#000' lineHeight='1.1' mb='15px' w='90%' p='0 10px 0 15px' >
-            We provide <Text as='span' fontWeight='bold'>technical</Text> solutions to <Text as='span' fontWeight='bold'>human</Text> problems.
-          </Text>
-          <Text textAlign='start' fontSize='1.2rem' color='#000' lineHeight='1.1' mb='30px' w='90%' p='0 10px 0 15px' >
-            Our task is to satisfy the needs of the users, the companies we work for and our own.
-          </Text>
-          <Text textAlign='center' fontSize='1.5rem' color='#000' fontWeight='700' lineHeight='1.1' mb='30px' w='90%' minW='260px' >
-            Yet <Text as='span' color='#1779ea'>most</Text> of us doesn't know how to do that.
-          </Text>
-          <Text textAlign='start' fontSize='1.2rem' color='#000' lineHeight='1.1' mb='40px' w='90%' p='0 10px 0 15px' >
-            We can't tell <Text as='span' textDecor='underline'>exactly how</Text> technical decisions influence financial outcomes, the market perception of the product, user experience or organizational effectiveness.
-          </Text> */}
-
-          {/* <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' m='10vh 0 6vh 0' p='75px 0 55px 0' bg='#212020' transform='skewY(-11deg)'>
-            <FeatureBox
-              windowHeight={windowHeight}
-              hc='#45d940'
-              heading='KNOW'
-              hts={null}
-              icon={GiStack}
-              scrollY={scrollY}
-              tc='#fff'
-              ic='#fff'
-              bg='#0d0d0d'
-              bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
-              text='How to make optimal tech decisions'                
-            />
-            <FeatureBox
-              windowHeight={windowHeight}
-              hc='#ff6c00'
-              heading='UNDERSTAND'
-              hts={null}
-              icon={FaMoneyBill}
-              scrollY={scrollY}
-              tc='#fff'
-              ic='#fff'
-              bg='#0d0d0d'
-              bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
-              text='What the heck is business value and how to deliver it'                
-            />
-            <FeatureBox 
-              windowHeight={windowHeight}
-              hc='#fb4fe0'
-              heading='EVALUATE'
-              hts={null}
-              icon={FaBalanceScale}
-              scrollY={scrollY}
-              tc='#fff'
-              ic='#fff'
-              bg='#0d0d0d'
-              bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
-              text='The impact of a code change on the financial results of the product'                
-            />
-            <FeatureBox
-              windowHeight={windowHeight}
-              hc='#45d940'
-              heading='OPTIMIZE'
-              hts='1px 1px 3px #000'
-              icon={IoSpeedometerOutline}
-              scrollY={scrollY}
-              tc='#fff'
-              ic='#fff'
-              bg='#0d0d0d'
-              bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
-              text='The performance of the development process'                
-            />
-            <FeatureBox
-              windowHeight={windowHeight}
-              hc='#4ffbc2'
-              heading='LEAD'
-              hts='1px 1px 3px #000'
-              icon={FaStreetView}
-              scrollY={scrollY}
-              tc='#fff'
-              ic='#fff'
-              bg='#0d0d0d'
-              bs='0 20px 25px -5px rgb(0, 0, 0),0 10px 10px -5px rgb(100, 100, 100)'
-              text='Successful IT projects'
-              maxW='375px'
-            />
-            <Text
-              fontSize='2.25rem'
-              fontWeight='700'
-              fontFamily='Inter,sans-serif'
-              color='#fff'
-              textShadow='2px 2px 4px black'
-              transform='skewY(11deg)'
-              mt='30px'
-            >It helps you to
-            </Text>
-          </Flex> */}
           <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#212020'>
             <IntersectionObserver>
               <RevealBox delayOrder={0}>
@@ -570,10 +153,10 @@ export default function Index() {
                     What is business value for a software engineer
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='25px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    And what are the specific things only you can do to deliver it.
+                    and what are the specific things only you can do to deliver it.
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    To help you deliver results that will improve the bottom line and increase your recognition
+                    To help you deliver results that will improve the bottom line and increase your recognition.
                   </Text>
                 </Flex>
               </RevealBox>
@@ -591,10 +174,10 @@ export default function Index() {
                     The 5 APIs to the business environment
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='25px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    Our gateways to influence the: Financial, User, Product, Organization and Developer aspects of the work
+                    Our gateways to influence the: Financial, User, Product, Organization and Developer aspects of the work.
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    To give you the confidence that comes with knowing all relevant factors for making tech decisions of any size
+                    To give you the confidence that comes with knowing all relevant factors for making tech decisions of any size.
                   </Text>
                 </Flex>
               </RevealBox>
@@ -612,10 +195,10 @@ export default function Index() {
                     The timeless and technology independent properties
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='25px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    of any codebase, software product, system architecture and IT platform, plus their effects on the likelyhood of project success
+                    of any codebase, software product, system architecture and IT platform, plus their effects on the likelyhood of project success.
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    So you can become more productive regardless the tools you use now or in the future
+                    So you can become more productive regardless the tools you use now or in the future.
                   </Text>
                 </Flex>
               </RevealBox>
@@ -633,7 +216,26 @@ export default function Index() {
                     Practical ways to apply this knowledge
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    In the everyday programming work, high level decision making or project planning
+                    in the everyday programming work, high level decision making or project planning.
+                  </Text>
+                </Flex>
+              </RevealBox>
+            </IntersectionObserver>
+          </Flex>
+          <Divider orientation='horizontal' borderColor='#c7c7c7' w='86%'/>
+          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
+            <IntersectionObserver>
+              <RevealBox delayOrder={0}>
+                <Flex justify='center' align='center' mt='20px' direction='column'>
+                  <Text textAlign='center' fontSize='1.8rem' lineHeight='1.1' mb='10px' >
+                    📖
+                  </Text>
+                  <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
+                    in 250+ pages <br/> and 14 chapters
+                  </Text>
+                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
+                    Exploring these topics in detail, building the system from the ground up, laying down axioms an inventing new terms
+                    while teaching you how to master development itself.
                   </Text>
                 </Flex>
               </RevealBox>
@@ -655,117 +257,62 @@ export default function Index() {
                 <Card
                   key='personal'
                   title='Personal'
-                  features={['Lifetime Online Access', 'Membership in the Community', 'The Right to Contribute', 'All Future Updates']}
+                  features={personalFeatures}
                   first />
                 <Card
                   key='team'
                   title='Organization'
-                  features={['Flexible Team Sizing', 'Management Capabilities', 'Lifetime Online Access', 'All Future Updates']}
+                  features={organizationFeatures}
                 />
               </DragSlider>
             </Flex>
           </Flex>
           <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
             <Flex justify='center' align='center' mb='40px' direction='column'>
-            <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='30px' w='90%' minW='260px' mt='30px'>
+              <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='30px' w='90%' minW='260px' mt='30px'>
                 About the author
               </Text>
               <Box mb='30px'>
                 <Image width='180px' height='180px' priority src='/joe4.jpg' alt='A Picture of Joe the author - he looks handsome and radiates of development expertiese xD'/>
               </Box>
               <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='10px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
-                Hi! I'm Joe, a former lead frontend developer.
+                Hi! I'm Joe, a former Lead Frontend Developer.
+              </Text>
+              <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='10px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
+                I worked in various roles, delivering web based projects since 2014.
               </Text>
               <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='10px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
                 When I first started to prepare for applying to a lead position,
-                I realized the burning lack of material that helps a newcomer to learn technical leadership, so I decided to fill that gap.
+                I realized there's a burning lack of material that helps a newcomer getting into technical leadership, so I decided to fill that gap.
               </Text>
               <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='20px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
                 While on the task I also realized there's no established system that practicing leaders use in our industry to align tech decisions with
                 expected business outcomes.
               </Text>
               <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='20px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
-                This book is the result of my attempt to meet both of these needs.
+                This book is the result of my work on solving these problems. I'm convinced that every developer, regardless their level, has a lot to gain
+                from it. 
               </Text>
             </Flex>
           </Flex>
-
-          {/* <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' m='-1px 0 0 0' p='15px 0 15px 0' bg='#212020'>
-            <CarouselOne />
+          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#1779ea' pos='relative' color='white'>
+            <Icon as={VscCalendar} fontSize='2.5rem' mt='10px'/>
+            <Text textAlign='center' fontSize='1.75rem' fontWeight='700' lineHeight='1.1' mt='10px' mb='20px' w='90%' minW='260px' >
+              What's comming up?
+            </Text>
           </Flex>
-          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#585858'>
-            <CarouselTwo />
+          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='30px 0 15px 0'  pos='relative' color='#000'>
+            <Text textAlign='start' fontSize='16px' lineHeight='1.3' mb='10px' w='80%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
+              This site with all it's content is released in early access right now. It means the things are just heading towards the first stage of my plan.
+            </Text>/¶
+            <Text textAlign='start' fontSize='16px' lineHeight='1.3' mb='10px' w='80%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
+              Down the road are major features like the audio version of the book and additional video content to give more help in applying this knowledge.
+              I also have a lot of other ideas and works in progress I plan to reveal in the future.
+            </Text>
+            <Text textAlign='start' fontSize='16px' lineHeight='1.3' mb='20px' w='80%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
+              If you want get notified about what's happening around here you should sign up to the newsletter. I have to
+            </Text>
           </Flex>
-          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#212020'>
-            <CarouselThree />
-          </Flex> */}
-          {/* <CarouselSection
-            direction='column'
-            mb='150px'
-            backgroundColor='#212020'
-            paddingTop='20vh'
-            position='relative'
-            top='-20vh'
-            zIndex='-1'
-            minH='90vh'
-            w='100%'
-            pointerEvents='auto'
-          >
-            <Flex
-              as='button'
-              onClick={nextCarousel}
-              backgroundColor='#FFFFFF24'
-              h='40px'
-              w='40px'
-              borderRadius='50%'
-              justifyContent='center'
-              alignItems='center'
-              color='rgb(234, 234, 234)'
-              _hover={carouselControlHoverStyles}
-              _active={closeExplanationActiveStyles}
-              _focus={closeExplanationActiveStyles}
-              pos='absolute'
-              right='10px'
-              top='calc(50% + 50px)'
-              zIndex='1'
-            >
-              <IoMdArrowDropright fontSize='1.2em'/>
-            </Flex>
-            <Flex
-              as='button'
-              onClick={prevCarousel}
-              backgroundColor='#FFFFFF24'
-              h='40px'
-              w='40px'
-              borderRadius='50%'
-              justifyContent='center'
-              alignItems='center'
-              color='rgb(234, 234, 234)'
-              _hover={carouselControlHoverStyles}
-              _active={closeExplanationActiveStyles}
-              _focus={closeExplanationActiveStyles}
-              pos='absolute'
-              left='10px'
-              top='calc(50% + 50px)'
-              zIndex='1'
-            >
-              <IoMdArrowDropleft fontSize='1.2em'/>
-            </Flex>
-            <Flex w='100%' minH={carouselMinH}>
-              <VirtualizedPage index={activeCarousel}>
-                {({ index }) => {
-                  if (index === 0) return <CarouselOne />
-                  if (index === 1) return <CarouselTwo />
-                  if (index === 2) return <CarouselThree />
-                }}
-              </VirtualizedPage>
-            </Flex>
-            <Flex w='100%' h='20px' align='center' justify='center' mb='40px'>
-              <Flex as='button' w='25px' h='10px' borderRadius='5px' bg={activeCarousel === 0 ? '#000' : '#FFFFFF24'} mr='10px'/>
-              <Flex as='button' w='25px' h='10px' borderRadius='5px' bg={activeCarousel === 1 ? '#000' : '#FFFFFF24'} mr='10px'/>
-              <Flex as='button' w='25px' h='10px' borderRadius='5px' bg={activeCarousel === 2 ? '#000' : '#FFFFFF24'}/>
-            </Flex>
-          </CarouselSection> */}
         </Flex>
       )}
       {user.loggedIn && (
@@ -833,7 +380,7 @@ const Card = ({ first = false, title, features }) => {
               </Stack>
             : <Flex direction='column' align='center' justify='center'>
                 <Text fontSize='4xl' fontWeight='bold' mt='5px'>15% - 30%</Text>
-                <Text fontSize='lg' mb='5px'>off the personal plan</Text>
+                <Text fontSize='lg' mb='5px'>off of the personal plan</Text>
               </Flex>
           }
         </Stack>
@@ -860,7 +407,7 @@ const Card = ({ first = false, title, features }) => {
             boxShadow='0 5px 20px 0px rgb(72 129 187 / 43%)'
             _hover={AlternateStyle}
             _focus={AlternateStyle}>
-            Start Learning
+            {first ? 'Start Learning' : 'Invite Your Team'}
           </Button>
           <Text fontSize='sm' textAlign='center' color='#696969' mt='8px'>- or -</Text>
           <Text fontSize='sm' textAlign='center' color='#696969'>see <Text as='span' decoration='underline'>Features</Text> for details</Text>
@@ -882,9 +429,7 @@ const SliderWrapper = styled.div`
 `
 
 const DragSlider = ({
-  children,
-  bounceStiffness = 100, 
-  bounceDamping = 10 
+  children
 }) => {
   const ref: Ref<HTMLDivElement> = useRef(null)
   const x = useMotionValue(0)
@@ -938,7 +483,7 @@ const DragSlider = ({
             left: -sliderConstraints,
             right: 0
           }}
-          dragTransition={{ bounceStiffness, bounceDamping }}
+          dragTransition={{ bounceStiffness: 100, bounceDamping: 15, power: 3 }}
         >
           {children}
         </Slider>
