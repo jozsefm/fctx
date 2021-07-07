@@ -24,6 +24,7 @@ import useDarkMode from 'use-dark-mode'
 import { navConfig } from 'constants/pageIds'
 import { noBg, noOutline } from 'elements/Button'
 import { MobileContext } from 'contexts/MobileProvider'
+import useClickOutside from 'hooks/useClickOutside'
 
 let lastScroll = Date.now()
 let manualContentNavigation = false
@@ -249,6 +250,7 @@ const AsideWrapper = styled.div`
   z-index: 2;
   transition-property: width;
   transition-duration: 200ms;
+  visibility: hidden; // this is for hiding the initial visible state of the TOC on mobile, preventing a disturbing 'flash' on first direct render of a chapter page
 
   &.readMode {
     width: 0;
@@ -256,6 +258,10 @@ const AsideWrapper = styled.div`
     aside {
       width: 0;
     }
+  }
+
+  &.displayed {
+    visibility: visible;
   }
 `
 
@@ -343,11 +349,22 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
 
 export default function TrainingLayout(props) {
   const [pageLoaded, setPageLoaded] = useState(false)
-  const { isMobile } = useContext(MobileContext)
+  const [closeToc, setCloseToc] = useState(false)
+  const [tocOpened, setTocOpened] = useState(false)
+  const {isMobile} = useContext(MobileContext)
   const [readMode, setReadMode] = useState(false)
   const TOC = useRef([])
+  const contentRef: any = useRef()
+  const notionHeaderButtonsRef: any = useRef()
+  const notionHeaderRef: any = useRef()
   const router = useRouter()
   const darkMode = useDarkMode(false, { classNameDark: 'dark-mode' })
+  const signalTocClose = useCallback((contains) => {
+    setCloseToc(!contains)
+  }, [])
+  const { targetRef, toggleRef, setup } = useClickOutside(signalTocClose, '#page-wrapper')
+
+  
   let route = ''
   if (process.browser) {
     route = useMemo(() => {
@@ -355,10 +372,7 @@ export default function TrainingLayout(props) {
       return url.pathname
     }, [window.location.href])
   }
-  const contentRef: any = useRef()
-  const notionHeaderButtonsRef: any = useRef()
-  const notionHeaderRef: any = useRef()
-  
+
   const observer = useMemo(() => {
     if (process.browser) {
       return new IntersectionObserver((entries) => {
@@ -469,9 +483,31 @@ export default function TrainingLayout(props) {
 
   useEffect(() => {
     if (pageLoaded) {
-      isMobile && setReadMode(true)
+      if (isMobile) {
+        setReadMode(true)
+      }
+      setup()
     }
   }, [pageLoaded])
+
+  useEffect(() => {
+    if (!readMode) {
+      setTimeout(() => {
+        setTocOpened(true)
+      }, 200)
+    } else {
+      setTocOpened(false)
+    }
+  }, [readMode])
+
+  useEffect(() => {
+    if (isMobile && closeToc) {
+      if (tocOpened) {
+        setReadMode(true)
+      }
+      setCloseToc(false)
+    }
+  }, [closeToc, tocOpened, isMobile])
 
   const addRef = useMemo(() => {
     return ref => TOC.current.length < navConfig.length && TOC.current.push(ref)
@@ -504,7 +540,7 @@ export default function TrainingLayout(props) {
         m='0 auto'
         id='page-wrapper'
       >
-        <AsideWrapper className={readMode ? 'readMode' : null}>
+        <AsideWrapper className={readMode || pageLoaded ? `${readMode ? 'readMode' : ''}${!readMode && pageLoaded ? 'displayed' : ''}` : null} ref={targetRef}>
           <Aside>
             <Scrollbars style={readMode ? readModeScrollerSize : scrollerSize} universal autoHide hideTracksWhenNotNeeded>
               <NavTable route={route} addRef={addRef} setReadMode={setReadMode}/>
@@ -519,7 +555,7 @@ export default function TrainingLayout(props) {
             <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline}>
               <Icon as={HiSpeakerphone} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
             </Button>
-            <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleReadMode}>
+            <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleReadMode} ref={toggleRef}>
               {!readMode
                 ? <Icon as={FaBook} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
                 : <Icon as={FaBookReader} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />}

@@ -1,24 +1,27 @@
 import { useRef, useCallback } from 'react'
  
-function useClickOutside(handler) {
+function useClickOutside(handler, selector) {
   const targetRef = useRef(null)
+  const toggleRef = useRef(null)
  
   const handleClickOutside = (event) => {
-    const contains = targetRef.current && targetRef.current.contains(event.target)
+    let contains = targetRef.current && targetRef.current.contains(event.target)
+    contains = contains || toggleRef.current && toggleRef.current.contains(event.target)
     handler(contains)
   }
  
   const setup = useCallback(() => {
-    const root = document.querySelector('#root')
+    const root = document.querySelector(selector)
     root.addEventListener('mousedown', handleClickOutside, true)
     root.addEventListener('touchstart', handleClickOutside, true)
+
     return () => {
       root.removeEventListener('mousedown', handleClickOutside, true)
       root.removeEventListener('touchstart', handleClickOutside, true)
     }
   }, [])
  
-  return { targetRef, setup }
+  return { targetRef, toggleRef, setup }
 }
  
 export default useClickOutside
