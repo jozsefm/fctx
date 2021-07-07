@@ -72,7 +72,7 @@ export const Footer: React.FC<{
         </NavigationBox>
       </NextLink>}
       {navigation?.next && <NextLink passHref href={navigation.next.link}>
-        <NavigationBox pd='10px 10px 10px 20px' className='next' onClick={onNavigation} onKeyPress={onNavigation}>
+        <NavigationBox pd={isMobile ? '10px 0 10px 10px' : '10px 10px 10px 20px'} className='next' onClick={onNavigation} onKeyPress={onNavigation}>
           <div>
             <div className='nav'>{navigation.next.message || `Read the next ${navigation.next.type}`}</div>
             <div className='chapter'>{navigation.next.title}</div>
