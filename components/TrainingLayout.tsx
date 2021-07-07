@@ -1,4 +1,4 @@
-import { useMemo, useRef, memo, useEffect, useState, cloneElement, useCallback } from 'react'
+import { useMemo, useRef, memo, useEffect, useState, cloneElement, useCallback, useContext } from 'react'
 import {
   Flex,
   Button,
@@ -23,6 +23,7 @@ import { useRouter } from 'next/router'
 import useDarkMode from 'use-dark-mode'
 import { navConfig } from 'constants/pageIds'
 import { noBg, noOutline } from 'elements/Button'
+import { MobileContext } from 'contexts/MobileProvider'
 
 let lastScroll = Date.now()
 let manualContentNavigation = false
@@ -36,7 +37,8 @@ const trackScrollEnd = () => {
 }
 
 const scrollerSize = {
-  width: '14vw',
+  width: '100%',
+  maxWidth: '255px',
   height: '100vh'
 }
 
@@ -98,8 +100,12 @@ const globalCss = css`
     z-index: 1;
 
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
+
+    @media screen and (min-width: 62em) {
+      justify-content: center;
+    }
 
     .buttons {
       position: absolute;
@@ -126,6 +132,7 @@ const globalCss = css`
       min-height: 3.2rem;
       backdrop-filter: none !important;
       background: none !important;
+      z-index: -1;
       
       .nav-header {
         height: 3.2rem;
@@ -136,6 +143,17 @@ const globalCss = css`
           font-weight: 600;
         }
       }
+
+      .breadcrumb .title {
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+        max-width: 95px;
+
+        @media screen and (min-width: 62em) {
+          max-width: 100%;
+        }
+      }
     }
   }
 `
@@ -144,7 +162,8 @@ const Aside = styled.aside`
   pointer-events: auto;
   position: fixed;
   top: 0;
-  width: 14vw;
+  width: 70%;
+  max-width: 255px;
   height: 100vh;
   background-color: #f8f8f8;
   align-self: flex-start;
@@ -154,6 +173,7 @@ const Aside = styled.aside`
   color: #777;
   transition-property: width;
   transition-duration: 200ms;
+  margin-top: 60px;
 
   .rc-scrollbars-container {
     transition-property: width;
@@ -168,7 +188,7 @@ const Aside = styled.aside`
 
   tr.active {
     background-color: #ececec;
-    border-right: 2px solid #d8d8d8;
+    border-right: 1px solid #d8d8d8;
     user-select: none;
 
     &.collapsed ul {
@@ -222,7 +242,8 @@ const Aside = styled.aside`
 const AsideWrapper = styled.div`
   position: sticky;
   top: 0;
-  width: 16.3vw;
+  width: 70%;
+  max-width: 255px;
   height: 100vh;
   pointer-events: none;
   z-index: 2;
@@ -256,9 +277,12 @@ const TOCLineWrapper = ({ children, paddingTop, isGroup }) => {
   }
 } 
   
-const NavTable = memo(({ route, addRef }: { route: string, addRef: (string) => void }) => {
+const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: (string) => void, setReadMode: any }) => {
+  const { isMobile } = useContext(MobileContext)
+
   return (
     <Table size="sm" w='100%' mb='20px' mt='10px'>
+      <Flex as='button'>{ }</Flex>
       {navConfig.map((entry) => {
         const path = `/training/${entry.path}`
         const isGroup = entry.type === 'group'
@@ -272,16 +296,21 @@ const NavTable = memo(({ route, addRef }: { route: string, addRef: (string) => v
         const titleClickHandler = isCurrent ? {
           onClick: (event) => {
             event.preventDefault()
-            // TODO implement toggle TOC
             setExpanded(!expanded)
           }
         } : null
         
-        const linkBlocker = isCurrent ? {
-          onClick: (event) => {
-            event.preventDefault()
+        const linkBlocker = useMemo(() => {
+          return {
+            onClick: (event) => {
+              if (isCurrent) {
+                event.preventDefault()
+              } else if (isMobile){
+                setReadMode(true)
+              }
+            }
           }
-        } : null
+        }, [isCurrent, isMobile])
         
         return (
           <Tr key={entry.title} {...rowClass} ref={rowRef}>
@@ -313,6 +342,8 @@ const NavTable = memo(({ route, addRef }: { route: string, addRef: (string) => v
 })
 
 export default function TrainingLayout(props) {
+  const [pageLoaded, setPageLoaded] = useState(false)
+  const { isMobile } = useContext(MobileContext)
   const [readMode, setReadMode] = useState(false)
   const TOC = useRef([])
   const router = useRouter()
@@ -324,7 +355,6 @@ export default function TrainingLayout(props) {
       return url.pathname
     }, [window.location.href])
   }
-  let buttonRef: any = useRef()
   const contentRef: any = useRef()
   const notionHeaderButtonsRef: any = useRef()
   const notionHeaderRef: any = useRef()
@@ -361,28 +391,9 @@ export default function TrainingLayout(props) {
   }, [])
 
   useEffect(() => {
-    buttonRef.current.setAttribute(
-      'style',
-      `margin-top: 60px`
-    )
-    let done = false
     let added = true
     const onScroll = function () {
       const deltaY = window.pageYOffset
-      if (deltaY < 60) { // didn't pass the height of the nav bar
-        const marginTop = 60 - deltaY
-        buttonRef.current.setAttribute(
-          'style',
-          `margin-top: ${marginTop}px`
-        )
-        done = false
-      } else if (!done) { // passed it for the first time while scrolling
-        buttonRef.current.setAttribute(
-          'style',
-          `margin-top: 0`
-        )
-        done = true
-      }
 
       if (deltaY < 400) {
         if (!added) {
@@ -398,12 +409,22 @@ export default function TrainingLayout(props) {
     }
     window.addEventListener('scroll', onScroll, { passive: true })
 
+    const setNotionContentWidth = () => {
+      const screenWidth = document.documentElement.clientWidth
+      const maxWidth = screenWidth >= 720 ? 720 : screenWidth
+      document.documentElement.style.setProperty('--notion-max-width', maxWidth > 760 ? `${maxWidth}px` : `calc(${maxWidth}px - 4vw)`)
+    }
+    setNotionContentWidth()
+    window.addEventListener('resize', setNotionContentWidth)
+
     // to set up TOC even on direct page loads
     const url = router.asPath
     createContentTOC(contentRef, url, navConfig, TOC, observer)
+    setPageLoaded(true)
 
     return () => {
       window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', setNotionContentWidth)
       observer.disconnect()
     }
   }, [])
@@ -446,6 +467,12 @@ export default function TrainingLayout(props) {
     }
   }, [TOC, router])
 
+  useEffect(() => {
+    if (pageLoaded) {
+      isMobile && setReadMode(true)
+    }
+  }, [pageLoaded])
+
   const addRef = useMemo(() => {
     return ref => TOC.current.length < navConfig.length && TOC.current.push(ref)
   }, [TOC])
@@ -480,9 +507,7 @@ export default function TrainingLayout(props) {
         <AsideWrapper className={readMode ? 'readMode' : null}>
           <Aside>
             <Scrollbars style={readMode ? readModeScrollerSize : scrollerSize} universal autoHide hideTracksWhenNotNeeded>
-              <Flex direction='row' justifyContent='flex-end' w='100%' ref={buttonRef}>  
-              </Flex>
-              <NavTable route={route} addRef={addRef}/>
+              <NavTable route={route} addRef={addRef} setReadMode={setReadMode}/>
             </Scrollbars>
           </Aside>
         </AsideWrapper>
@@ -495,7 +520,7 @@ export default function TrainingLayout(props) {
               <Icon as={HiSpeakerphone} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
             </Button>
             <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleReadMode}>
-              {readMode
+              {!readMode
                 ? <Icon as={FaBook} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
                 : <Icon as={FaBookReader} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />}
             </Button>

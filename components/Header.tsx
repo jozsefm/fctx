@@ -64,15 +64,15 @@ const SimpleMenuItem = (props) => {
   const mrs = useMemo(() => ({ base: 0, sm: 0, md: isLast ? 0 : 8 }), [isLast])
 
   return (
-      <Text
-        mb={mbs}
-        mr={mrs}
-        display='block'
-        onClick={onClick}
-        fontSize={menuTextFontSizes}
-        {...rest}
+    <Text
+      mb={mbs}
+      mr={mrs}
+      display='block'
+      onClick={onClick}
+      fontSize={menuTextFontSizes}
+      {...rest}
     >{noNav ? children : <Link href={to} as={NextLink}>{children}</Link>}
-      </Text>
+    </Text>
   )
 }
 
@@ -392,6 +392,7 @@ const Header = (props) => {
       bottom={showMenu ? '0' : null}
       maxW='100vw'
       maxH={!showMenu ? '91px' : null}
+      minH='60px'
       transition={getTransition(isNavigating, isMobile)}
       {...props}
     >
@@ -457,6 +458,6 @@ function getMenuState({ isMobile, showMenu, padding, atTop, isMedium, noTransiti
     bgc: (noTransitions ? background : (atTop || showMenu) ? background : 'white') + ' !important',
     c: noTransitions ? 'white' : (isMobile && showMenu) || (!isMobile && atTop) ? 'white' : 'black',
     ls: isMobile && !showMenu && atTop ? '33px' : null,
-    mc: atTop || showMenu ? 'white' : 'black'
+    mc: noTransitions ? 'white' : atTop || showMenu ? 'white' : 'black'
   }
 }

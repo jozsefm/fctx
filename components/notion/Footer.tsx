@@ -2,6 +2,8 @@ import { PageProps } from 'lib/notion/types'
 import { ChevronRightIcon, ChevronLeftIcon } from '@chakra-ui/icons'
 import styled from '@emotion/styled'
 import NextLink from 'next/link'
+import { useContext } from 'react'
+import { MobileContext } from 'contexts/MobileProvider'
 
 const StyledFooter = styled.footer`
   width: var(--notion-max-width);
@@ -22,12 +24,20 @@ const NavigationBox: any = styled.a`
   }
 
   .chapter {
-    font-size: 1.3rem;
+    font-size: 1.1rem;
+
+    @media screen and (min-width: 62em) {
+      font-size: 1.3rem;
+    }
   }
 
   .nav {
-    font-size: 0.95rem;
+    font-size: 0.8rem;
     color: gray;
+
+    @media screen and (min-width: 62em) {
+      font-size: 0.95rem;
+    }
   }
 
   &:hover {
@@ -49,10 +59,11 @@ const onNavigation = (event) => {
 export const Footer: React.FC<{
   navigation: PageProps["footerData"]
 }> = ({ navigation }) => {
+  const { isMobile } = useContext(MobileContext)
   return (
     <StyledFooter>
       {navigation?.prev && <NextLink passHref href={navigation.prev.link}>
-        <NavigationBox pd='10px 20px 10px 10px' onClick={onNavigation} onKeyPress={onNavigation}>
+        <NavigationBox pd={isMobile ? '10px 35px 10px 0' : '10px 20px 10px 10px'} onClick={onNavigation} onKeyPress={onNavigation}>
           <ChevronLeftIcon h='100%' mr='11px' fontSize='2rem'/>
           <div>
             <div className='nav'>{navigation.prev.message || `Read the previous ${navigation.prev.type}`}</div>

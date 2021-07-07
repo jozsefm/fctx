@@ -30,24 +30,11 @@ const personalFeatures = ['Lifetime Online Access', 'Membership in the Community
 const organizationFeatures = ['Flexible Team Sizing', 'Management Capabilities', 'Lifetime Online Access', 'All Future Updates']
 
 export default function Index() {
-  const [windowHeight, setWindowHeight] = useState(0)
   const { user } = useContext(UserContext)
   const { setBgView } = useContext(BackgroundContext)
 
   useEffect(() => {
     setBgView('index')
-    const setValues = () => {
-      setWindowHeight(window.innerHeight)
-    }
-
-    setValues()
-    document.addEventListener('load', setValues)
-    window.addEventListener('resize', setValues)
-
-    return () => {
-      document.removeEventListener('load', setValues)
-      window.removeEventListener('resize', setValues)
-    }
   }, [])
 
   return (
@@ -307,11 +294,7 @@ export default function Index() {
             </Text>
             <Text textAlign='start' fontSize='16px' lineHeight='1.3' mb='10px' w='80%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
               Down the road are major features like the audio version of the book and additional video content to give more help in applying this knowledge.
-              I also have a lot of other ideas and works in progress I plan to reveal in the future.
-            </Text>
-            <Text textAlign='start' fontSize='16px' lineHeight='1.3' mb='20px' w='80%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
-              If you want get notified about what's happening around here you should sign up to the newsletter. I send it maximum once a week and minimum once a month.
-              Your address is not handed over to third parties and you can unsubscribe at any time.
+              All of these will be released free of charge for the existing users. I also have a lot of other ideas and works in progress I plan to reveal in the future.
             </Text>
           </Flex>
         </Flex>
