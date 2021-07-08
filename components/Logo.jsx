@@ -11,7 +11,7 @@ const logoImgPos = ['absolute', 'absolute', 'static', 'absolute']
 const logoImgMarginRs = ['0', '0', '10px', '0']
 
 export default function Logo(props) {
-  const { logoSize = '45px', showMenu, ...restProps } = props
+  const { logoSize = '45px', showMenu, bookView, ...restProps } = props
   const { isMobile, isMedium } = useContext(MobileContext)
 
   const textFontSize = props.fontSize || '1rem'
@@ -19,11 +19,12 @@ export default function Logo(props) {
     <Flex
       direction='row'
       align='center'
-      justify='flext-start'
+      justify='flex-start'
       maxW={logoWidths}
       m={!isMobile ? '0 auto' : null}
       mt={logoMarginT}
       pos='relative'
+      h={bookView && isMedium ? '29px' : null}
       {...restProps}
     >
       <Box w={logoSize} pos={logoImgPos} left='0' mr={logoImgMarginRs}>

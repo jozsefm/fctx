@@ -17,7 +17,7 @@ export const getServerSideProps = withSession(async function (props) {
 
 export default function TrainingDashboardPage() {
   return <>
-    <Head />
+    <Head title='Book Overview • Full Context Development'/>
     <h1>DASHBOARD</h1>
   </>
 }

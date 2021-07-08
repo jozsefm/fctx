@@ -104,7 +104,7 @@ const globalCss = css`
     justify-content: flex-start;
     align-items: center;
 
-    @media screen and (min-width: 62em) {
+    @media screen and (min-width: 48em) {
       justify-content: center;
     }
 
@@ -151,7 +151,7 @@ const globalCss = css`
         white-space: nowrap;
         max-width: 95px;
 
-        @media screen and (min-width: 62em) {
+        @media screen and (min-width: 48em) {
           max-width: 100%;
         }
       }
@@ -250,7 +250,7 @@ const AsideWrapper = styled.div`
   z-index: 2;
   transition-property: width;
   transition-duration: 200ms;
-  visibility: hidden; // this is for hiding the initial visible state of the TOC on mobile, preventing a disturbing 'flash' on first direct render of a chapter page
+  visibility: hidden; // this is for hiding the initial visible state of the TOC on mobile, preventing a disturbing 'flash' on first direct render of a chapter page while keeping the layout unchanged on desktop initial render
 
   &.readMode {
     width: 0;
@@ -290,7 +290,7 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
     <Table size="sm" w='100%' mb='20px' mt='10px'>
       <Flex as='button'>{ }</Flex>
       {navConfig.map((entry) => {
-        const path = `/training/${entry.path}`
+        const path = `/book/${entry.path}`
         const isGroup = entry.type === 'group'
         const hasSub = entry.sub
         const isCurrent = path === route
@@ -347,10 +347,11 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
   )
 })
 
-export default function TrainingLayout(props) {
+export default function BookLayout(props) {
   const [pageLoaded, setPageLoaded] = useState(false)
   const [closeToc, setCloseToc] = useState(false)
   const [tocOpened, setTocOpened] = useState(false)
+  const [darkModeDetected, setDarkModeDetected] = useState(false)
   const {isMobile} = useContext(MobileContext)
   const [readMode, setReadMode] = useState(false)
   const TOC = useRef([])
@@ -426,7 +427,7 @@ export default function TrainingLayout(props) {
     const setNotionContentWidth = () => {
       const screenWidth = document.documentElement.clientWidth
       const maxWidth = screenWidth >= 720 ? 720 : screenWidth
-      document.documentElement.style.setProperty('--notion-max-width', maxWidth > 760 ? `${maxWidth}px` : `calc(${maxWidth}px - 4vw)`)
+      document.documentElement.style.setProperty('--notion-max-width', maxWidth > 760 ? `${maxWidth}px` : `calc(${maxWidth}px - 6vw)`)
     }
     setNotionContentWidth()
     window.addEventListener('resize', setNotionContentWidth)
@@ -434,7 +435,7 @@ export default function TrainingLayout(props) {
     // to set up TOC even on direct page loads
     const url = router.asPath
     createContentTOC(contentRef, url, navConfig, TOC, observer)
-    setPageLoaded(true)
+    setPageLoaded(true) 
 
     return () => {
       window.removeEventListener('scroll', onScroll)
@@ -469,6 +470,9 @@ export default function TrainingLayout(props) {
         chapterTOC.remove()
       }
       observer.disconnect()
+      if (url === '/book') {
+        // contentRef?.current?.remove()
+      }
     }
     router.events.on('routeChangeStart', handleRouteChangeStart)
 
@@ -480,6 +484,14 @@ export default function TrainingLayout(props) {
       router.events.off('routeChangeStart', handleRouteChangeStart)
     }
   }, [TOC, router])
+
+  // this is also a workaround, for some reason both the sun and moon icons were displayed on initial render no matter how
+  // I tried to use binary logic like darkMode.value ? ... : ... or {darkMode.value && ...} {!darkMode.value && ...} to only render one
+  useEffect(() => {
+    if (!darkModeDetected) {
+      setDarkModeDetected(true)
+    }
+  }, [darkMode.value])
 
   useEffect(() => {
     if (pageLoaded) {
@@ -532,7 +544,7 @@ export default function TrainingLayout(props) {
   return (
     <>
       <Global styles={globalCss} />
-      <Header background='rgb(36, 41, 46)' padding='14px' fontStyles={headingFontStyles} noTransitions/>
+      <Header background='rgb(36, 41, 46)' padding='14px' fontStyles={headingFontStyles} bookView/>
       <Flex
         direction='row'
         align='center'
@@ -547,24 +559,29 @@ export default function TrainingLayout(props) {
             </Scrollbars>
           </Aside>
         </AsideWrapper>
+
         <Box ref={contentRef} w='100%' id='content'>
           {propsChildren}
         </Box>
-        {router.asPath !== '/training' && (
-          <Box ref={notionHeaderButtonsRef} className='buttons'>
-            <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline}>
-              <Icon as={HiSpeakerphone} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
-            </Button>
-            <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleReadMode} ref={toggleRef}>
-              {!readMode
-                ? <Icon as={FaBook} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
-                : <Icon as={FaBookReader} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />}
-            </Button>
-            <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleDarkMode}>
-              <Icon as={darkMode.value ? IoSunnyOutline : IoMoonSharp} w='1.5rem' h='1.5rem' color='gray' />
-            </Button>
-          </Box>
-        )}
+        
+        <Box ref={notionHeaderButtonsRef} className='buttons' display={router.asPath !== '/book' ? 'block' : 'none'}>
+          <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline}>
+            <Icon as={HiSpeakerphone} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
+          </Button>
+          <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleReadMode} ref={toggleRef}>
+            {!readMode
+              ? <Icon as={FaBook} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
+              : <Icon as={FaBookReader} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />}
+          </Button>
+          <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleDarkMode}>
+            {darkModeDetected
+              ? darkMode.value
+              ? <Icon as={IoSunnyOutline} w='1.5rem' h='1.5rem' color='gray' />
+              : <Icon as={IoMoonSharp} w='1.5rem' h='1.5rem' color='gray' />
+              : null
+            }
+          </Button>
+        </Box>
       </Flex>
     </>
   )
@@ -573,7 +590,7 @@ export default function TrainingLayout(props) {
 function createContentTOC(contentRef, url, navConfig, TOC, observer) {
   const headings = contentRef?.current?.querySelectorAll('[id]')
   url = url.split('#')[0] // reload after contentTOC navigation would fail otherwise
-  const route = url.replace('/training/', '')
+  const route = url.replace('/book/', '')
   const TOCIndex = navConfig.findIndex(entry => {
     return entry.path === route
   })
@@ -616,7 +633,7 @@ function createContentTOC(contentRef, url, navConfig, TOC, observer) {
 
 function createContentHeader(contentRef, notionHeaderButtonsRef, notionHeaderRef) {
   const notionPage: HTMLElement = contentRef?.current?.querySelector('.notion-page-scroller')
-  if (notionPage) { // on root /training it's not there
+  if (notionPage) { // on root /book it's not there
     const notionHeader = contentRef?.current?.querySelector('.notion-header')
     
     const pageHeader = document.createElement('div')

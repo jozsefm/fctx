@@ -16,6 +16,13 @@
   position: relative;
   padding-bottom: 40px
 }
+#page-wrapper .notion-page-icon-wrapper span.notion-page-icon {
+  height: 70px;
+  width: 70px;
+  max-width: 70px;
+  max-height: 70px;
+  font-size: 70px;
+}
 
 #page-wrapper .notion-page-icon-wrapper,
 #page-wrapper .notion-title {
@@ -24,7 +31,24 @@
 }
 
 #page-wrapper .notion-title {
+  display: block;
+  text-align: center;
   margin-bottom: 3rem;
+  font-size: 2.3rem;
+}
+
+@media screen and (min-width: 48em) {
+  #page-wrapper .notion-title {
+    font-size: 2.5rem;
+  }
+
+  #page-wrapper .notion-page-icon-wrapper span.notion-page-icon {
+    height: 78px;
+    width: 78px;
+    max-width: 78px;
+    max-height: 78px;
+    font-size: 78px;
+  }
 }
 
 #page-wrapper .notion-page {
@@ -159,8 +183,8 @@
 
 @media only screen and (max-width: 720px) {
   #page-wrapper .notion-page {
-    padding-left: 2vw;
-    padding-right: 2vw;
+    padding-left: 3vw;
+    padding-right: 3vw;
   }
 }
 
@@ -181,11 +205,6 @@
 #page-wrapper .notion .notion-page-icon-cover {
   margin-left: auto;
   margin-right: auto;
-}
-
-#page-wrapper .notion-title {
-  display: block;
-  text-align: center;
 }
 
 #page-wrapper .notion-collection-column-title {

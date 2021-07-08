@@ -7,14 +7,14 @@ import { isAuthorized } from 'lib/userAuthorizer'
 export const getServerSideProps = withSession(async function (props) {
   const { req, res } = props
   const user = req.session.get('user')
-  if (user === undefined || !isAuthorized(user, 'TRAINING')) { // TODO implement proper authorization check
+  if (user === undefined || !isAuthorized(user, 'BOOK')) { // TODO implement proper authorization check
     res.setHeader('location', '/')
     res.statusCode = 302
     res.end()
     return { props: {} }
   }
 
-  let page = (req.url as string).replace('/training/', '')
+  let page = (req.url as string).replace('/book/', '')
   // See: https://www.joshwcomeau.com/nextjs/refreshing-server-side-props/
   // It's for handling the client side refresh of SSR'ed pages
   if (page.includes('.json?page=')) {

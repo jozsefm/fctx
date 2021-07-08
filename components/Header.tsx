@@ -201,14 +201,12 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, isNavigating}) =
   </>
 )
 
-const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, isNavigating, noTransitions}) => (
+const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, isNavigating, bookView}) => (
   <>
     <HeaderMenuItem to='/'>Home</HeaderMenuItem>
-    <HeaderMenuItem to='/training'>Training</HeaderMenuItem>
-    <HeaderMenuItem to='/map'>Map</HeaderMenuItem>
+    <HeaderMenuItem to='/book'>Book</HeaderMenuItem>
     <HeaderMenuItem to='/contributors'>Contributors</HeaderMenuItem>
     <HeaderMenuItem to='/blog'>Blog</HeaderMenuItem>
-    <HeaderMenuItem to='/blog'>Forum</HeaderMenuItem>
     <HeaderMenuItem noNav skipStyle>
       <Menu placement='bottom-start'>
         <MenuButton
@@ -218,8 +216,8 @@ const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, isNavigatin
           size={isMobile ? 'md' : 'sm'}
           variant='outline'
           rounded='md'
-          color={noTransitions ? 'white' : (isMobile && showMenu) ? 'white' : !atTop ? 'black' : 'white'}
-          borderColor={noTransitions ? 'white' : (isMobile && showMenu) ? 'white' : !atTop ? 'black' : 'white'}
+          color={bookView ? 'white' : (isMobile && showMenu) ? 'white' : !atTop ? 'black' : 'white'}
+          borderColor={bookView ? 'white' : (isMobile && showMenu) ? 'white' : !atTop ? 'black' : 'white'}
           _hover={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
           _active={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
           transition={!isNavigating ? 'color 0.6s ease-out, border-color 0.6s ease-out' : null}
@@ -261,7 +259,7 @@ const HeaderWithProvider = (props) => <HeaderProvider>
 </HeaderProvider>
 
 const Header = (props) => {
-  const { background, padding, fontStyles, noTransitions, atTop } = props
+  const { background, padding, fontStyles, bookView, atTop } = props
   const { user, loggedOut } = useContext(UserContext)
   const [ loginParams, setLoginParams ] = useState(null)
   const [ isNavigating, setIsNavigating ] = useState(false)
@@ -370,8 +368,8 @@ const Header = (props) => {
   }, [email, action, team])
 
   const menuState = useMemo(() => {
-    return getMenuState({isMobile, showMenu, padding, atTop, isMedium, noTransitions, background, isOnStickyPage})
-  }, [isMobile, showMenu, padding, atTop, isMedium, noTransitions, background, isOnStickyPage])
+    return getMenuState({isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage})
+  }, [isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage])
  
   return (
     <FilteringFlex
@@ -401,6 +399,7 @@ const Header = (props) => {
           fontSize={isMobile ? '1.1rem' : null}
           logoSize={menuState.ls}
           showMenu={showMenu}
+          bookView={bookView}
         />
         <Box display={menuToggleDisplays} onClick={toggleMenu} color={menuState.mc}>
           {showMenu ? <CloseIcon w={6} h={6} /> : <HamburgerIcon w={6} h={6} />}
@@ -413,13 +412,13 @@ const Header = (props) => {
           direction={menuFlexContainerDirections}
           pt={menuFlexContainerPaddingTs}
           mt={isMobile ? '10px' : null}
-          fontStyles={fontStyles} //custom stuff used in the styled component
+          fontStyles={!isMobile ? fontStyles : null} //custom stuff used in the styled component
           fontFamily='Rubik, Helvetica Neue, Helvetica, Arial, sans-serif;'
           fontWeight='400'
         >
           {!user.loggedIn
             ? <MenuWithoutSession onOpen={onOpen} isMobile={isMobile} atTop={atTop} showMenu={showMenu} isNavigating={isNavigating}/>
-            : <MenuWithSession onLogout={onLogout} user={user} isMobile={isMobile} atTop={atTop} showMenu={showMenu} isNavigating={isNavigating} noTransitions={noTransitions}/>
+            : <MenuWithSession onLogout={onLogout} user={user} isMobile={isMobile} atTop={atTop} showMenu={showMenu} isNavigating={isNavigating} bookView={bookView}/>
           }
         </MenuFlexContainer>
       </Box>
@@ -449,15 +448,15 @@ function getTransition(isNavigating, isMobile) {
   return 'color 0.6s ease-out, padding 0.6s ease-out'
 }
 
-function getMenuState({ isMobile, showMenu, padding, atTop, isMedium, noTransitions, background, isOnStickyPage }) {
+function getMenuState({ isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage }) {
   atTop = isMobile ? !isOnStickyPage ? false : atTop : atTop
   return {
     h: isMobile && showMenu ? '100%' : null,
     p: padding || (atTop || showMenu ? 8 : isMedium ? 1 : 4),
-    bb: !noTransitions && !atTop ? '1px solid rgba(150,150,150,0.7)' : null,
-    bgc: (noTransitions ? background : (atTop || showMenu) ? background : 'white') + ' !important',
-    c: noTransitions ? 'white' : (isMobile && showMenu) || (!isMobile && atTop) ? 'white' : 'black',
+    bb: !bookView && !atTop ? '1px solid rgba(150,150,150,0.7)' : null,
+    bgc: (bookView ? background : (atTop || showMenu) ? background : 'white') + ' !important',
+    c: bookView ? 'white' : (isMobile && showMenu) || (!isMobile && atTop) ? 'white' : 'black',
     ls: isMobile && !showMenu && atTop ? '33px' : null,
-    mc: noTransitions ? 'white' : atTop || showMenu ? 'white' : 'black'
+    mc: bookView ? 'white' : atTop || showMenu ? 'white' : 'black'
   }
 }
