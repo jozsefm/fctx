@@ -467,7 +467,7 @@ const DragSlider = ({
             left: -sliderConstraints,
             right: 0
           }}
-          dragTransition={{ bounceStiffness: 100, bounceDamping: 15, power: 3 }}
+          dragTransition={{ bounceStiffness: 200, bounceDamping: 20, power: 2 }}
         >
           {children}
         </Slider>
