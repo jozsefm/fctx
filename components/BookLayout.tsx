@@ -359,7 +359,7 @@ export default function BookLayout(props) {
   const notionHeaderButtonsRef: any = useRef()
   const notionHeaderRef: any = useRef()
   const router = useRouter()
-  const darkMode = useDarkMode(false, { classNameDark: 'dark-mode' })
+  const darkMode = useDarkMode(false)
   const signalTocClose = useCallback((contains) => {
     setCloseToc(!contains)
   }, [])

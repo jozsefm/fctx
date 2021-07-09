@@ -69,7 +69,7 @@ export default function Index() {
           </Heading>
           <Flex h={spacerHeights} mt={spacerMts} justify='center' align='center' zIndex='1'></Flex>
           <Text textAlign='start' fontSize='1.7rem' color='#000' fontWeight='700' lineHeight='1.1' m='0 auto 35px auto' w='70%' minW='292px' pos='relative' left='10px'>
-            Learn to make <Text as='span' color='#1779ea'>optimal tech decisions</Text>, that meet the real project needs.
+            The missing guide to making <Text as='span' color='#1779ea'>optimal tech decisions</Text> as software engineers
           </Text>
 
           <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#fff' fontWeight='500' fontSize='1rem' mb='15px' boxShadow='0px 5px 15px 0px #c1c1c1' bg='#1779ea' border='none' minW='200px'>
@@ -102,8 +102,12 @@ export default function Index() {
           </Text>
 
           <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 20px' fontFamily='Roboto, georgia, serif'>
-            Software engingeers were <Text as='span' textDecor='underline'>not taught</Text> how to optimize business results through the everyday choices they make.
-            We provide technical solutions to humans problems, but nobody told us how does software design influence the market perception of the products, or the user satisfaction nor organizational effectiveness.
+            We provide technical solutions to humans problems, yet <Text as='span' textDecor='underline'>nobody taught us</Text> how
+            does software design influence human factors like the market perception of the product, user satisfaction or organizational effectiveness.
+          </Text>
+
+          <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 20px' fontFamily='Roboto, georgia, serif'>
+            Consequently we were unaware of the full set of tools we have to <Text as='span' fontStyle='italic'>optimize business results</Text>.
           </Text>
 
           <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' w='90%' mb='40px' decoration='underline'>
@@ -391,7 +395,7 @@ const Card = ({ first = false, title, features }) => {
             boxShadow='0 5px 20px 0px rgb(72 129 187 / 43%)'
             _hover={AlternateStyle}
             _focus={AlternateStyle}>
-            {first ? 'Start Learning' : 'Invite Your Team'}
+            {first ? 'Start Learning' : 'Create Your Team'}
           </Button>
           <Text fontSize='sm' textAlign='center' color='#696969' mt='8px'>- or -</Text>
           <Text fontSize='sm' textAlign='center' color='#696969'>see <Text as='span' decoration='underline'>Features</Text> for details</Text>
@@ -467,7 +471,7 @@ const DragSlider = ({
             left: -sliderConstraints,
             right: 0
           }}
-          dragTransition={{ bounceStiffness: 200, bounceDamping: 20, power: 2 }}
+          dragTransition={{ bounceStiffness: 200, bounceDamping: 20, power: 1 }}
         >
           {children}
         </Slider>
