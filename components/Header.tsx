@@ -392,7 +392,6 @@ const Header = (props) => {
       maxH={!showMenu ? '91px' : null}
       minH='60px'
       transition={getTransition(isNavigating, isMobile)}
-      {...props}
     >
       <Flex align='center' justify='space-between' w={isMobile ? '100%' : null}>
         <Logo

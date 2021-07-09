@@ -207,7 +207,10 @@ export default function Index() {
                     Practical ways to apply this knowledge
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    in the everyday programming work, high level decision making or project planning.
+                    in the everyday programming work, high level decision making or delivery planning. Especially when you need to convince a manager.
+                  </Text>
+                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
+                    To ensure that whole projects can be executed while keeping a laser focus on the real value of our work.
                   </Text>
                 </Flex>
               </RevealBox>
@@ -222,11 +225,11 @@ export default function Index() {
                     📖
                   </Text>
                   <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
-                    in 250+ pages <br/> and 14 chapters
+                    In 250+ pages <br/> and 14 chapters
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    Exploring these topics in detail, building the system from the ground up, laying down axioms an inventing new terms
-                    while teaching you how to master development itself.
+                    Exploring these topics in detail using a developer focused approach. Building up the Full Context Development system as we go,
+                    laying down axioms and inventing new terms while teaching you how to master development itself.
                   </Text>
                 </Flex>
               </RevealBox>

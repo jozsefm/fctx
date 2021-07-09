@@ -10,7 +10,7 @@ export const pageIds = {
 }
 
 export const navConfig = [
-  { type: 'group', title: 'Training' },
+  { type: 'group', title: 'Table of Contents' },
   { type: 'element', path: 'intro', title: 'Introduction' },
   { type: 'element', path: 'chapter-1', title: 'Chapter 1', sub: 'Redefine Software' },
   { type: 'element', path: 'chapter-2', title: 'Chapter 2', sub: 'Our Unique Inight' },

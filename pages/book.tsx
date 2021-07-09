@@ -25,21 +25,110 @@ export default function BookOverview() {
   
   return <>
     <Head title='Book Overview • Full Context Development'/>
-    <Flex direction='column' justify='flex-start' align='center' h='100%' minH='100vh' mt='60px' bg={useExternalColorModeValue('#f9f9f9', '#444')}>
-      <Text textAlign='center' fontSize='1.8rem' lineHeight='1.1' mt='10px' >
-        📖
-      </Text>
+    <Flex
+      direction='column'
+      justify='flex-start'
+      align='center'
+      h='100%'
+      minH='100vh'
+      mt='60px'
+      mb='80px'
+      bg={useExternalColorModeValue('#f9f9f9', '#444')
+    }>
       <Heading
         as='h1'
-        size={isMobile ? 'lg' : '3xl'}
+        size={isMobile ? 'xl' : '3xl'}
         color={useExternalColorModeValue('black', 'white')}
         textAlign='center'
         p={['10px 20px 10px 20px']}
         mb='5px'
+        mt='15px'
       >
-        Full Context Sofware Development
+        Full Context Sofware Development Book
       </Heading>
       <Text textTransform='uppercase' fontSize='0.9rem' mb='25px' color='#666' >Table of contents</Text>
+
+      <LinkBox
+        as={Flex}
+        direction='column'
+        w='90%'
+        maxW='350px'
+        bg={useExternalColorModeValue('white', '#444')}
+        borderRadius='10px'
+        boxShadow='xl'
+        minH='150px'
+        p='15px'
+        mb='30px'
+      >
+        <Flex direction='column' w='100%'>
+          <Flex direction='row' justify='space-between' mt='-8px'>
+            <Flex>
+              <Text fontSize='1.3rem'>📣</Text>
+            </Flex>
+            <Flex color='#888' mt='4px'>
+              <Text fontSize='0.8rem' lineHeight='1.3rem' mr='10px'>Last updated:</Text> <Text fontSize='0.8rem' lineHeight='1.3rem'>09.07.2021</Text>
+            </Flex>
+          </Flex>
+          <Flex direction='row' justify='space-between'>
+            <Flex>
+              <LinkOverlay href='/book/intro'>
+                <Text textTransform='uppercase' fontSize='0.85rem' ml='2px'>Words from the author</Text>
+              </LinkOverlay>
+            </Flex>
+            <Flex color='#888' mt='4px'>
+              <TimeIcon mr='5px' fontSize='0.85rem'/> <Text fontSize='0.8rem' lineHeight='0.8rem'>~ 4 min</Text>
+            </Flex>
+          </Flex>
+          <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>Introduction</Text>
+        </Flex>
+
+        <Text mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>
+          The introduction explains what are the industy wide problems the book aims to tackle, why are they worth solving
+          and how can all this benefit You. Of course there's some personal introduction and you will read about how the author came up with this whole idea. 
+          </Text>
+        </Text>
+      </LinkBox>
+     
+      <LinkBox
+        as={Flex}
+        direction='column'
+        w='90%'
+        maxW='350px'
+        bg={useExternalColorModeValue('white', '#444')}
+        borderRadius='10px'
+        boxShadow='xl'
+        minH='150px'
+        p='15px'
+        mb='30px'
+      >
+        <Flex direction='column' w='100%'>
+          <Flex direction='row' justify='space-between' mt='-8px'>
+            <Flex>
+              <Text fontSize='1.3rem'>💻</Text>
+            </Flex>
+            <Flex color='#888' mt='4px'>
+              <Text fontSize='0.8rem' lineHeight='1.3rem' mr='10px'>Last updated:</Text> <Text fontSize='0.8rem' lineHeight='1.3rem'>09.07.2021</Text>
+            </Flex>
+          </Flex>
+          <Flex direction='row' justify='space-between'>
+            <Flex>
+              <LinkOverlay href='/book/chapter-1'>
+                <Text textTransform='uppercase' fontSize='0.85rem' ml='2px'>Chapter 1.</Text>
+              </LinkOverlay>
+            </Flex>
+            <Flex color='#888' mt='4px'>
+              <TimeIcon mr='5px' fontSize='0.85rem'/> <Text fontSize='0.8rem' lineHeight='0.8rem'>~ 20 min</Text>
+            </Flex>
+          </Flex>
+          <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>Redefine Software</Text>
+        </Flex>
+
+        <Text mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>
+          The book starts off with asking then answering some of the most fundamental questions about our work. Questions we usually don't even think about,
+          concerning the very nature of software and development itself.</Text>
+        </Text>
+      </LinkBox>
+
       <LinkBox
         as={Flex}
         direction='column'
@@ -51,31 +140,31 @@ export default function BookOverview() {
         minH='150px'
         p='15px'
       >
-
-          <Flex direction='column' w='100%'>
-            <Flex direction='row' justify='space-between' mt='-8px'>
-              <Flex>
-                <Text fontSize='1.3rem'>💻</Text>
-              </Flex>
-              <Flex color='#888' mt='4px'>
-                <Text fontSize='0.8rem' lineHeight='1.3rem' mr='10px'>Last Updated:</Text> <Text fontSize='0.8rem' lineHeight='1.3rem'>09.07.2021</Text>
-              </Flex>
+        <Flex direction='column' w='100%'>
+          <Flex direction='row' justify='space-between' mt='-8px'>
+            <Flex>
+              <Text fontSize='1.3rem'>💵</Text>
             </Flex>
-            <Flex direction='row' justify='space-between'>
-              <Flex>
-                <LinkOverlay href='/book/chapter-1'>
-                  <Text textTransform='uppercase' fontSize='0.85rem' ml='2px'>Chapter 1.</Text>
-                </LinkOverlay>
-              </Flex>
-              <Flex color='#888' mt='4px'>
-                <TimeIcon mr='5px' fontSize='0.85rem'/> <Text fontSize='0.8rem' lineHeight='0.8rem'>~ 20 min</Text>
-              </Flex>
+            <Flex color='#888' mt='4px'>
+              <Text fontSize='0.8rem' lineHeight='1.3rem' mr='10px'>Last updated:</Text> <Text fontSize='0.8rem' lineHeight='1.3rem'>09.07.2021</Text>
             </Flex>
-            <Text mt='-5px' textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>Redefine Software</Text>
           </Flex>
+          <Flex direction='row' justify='space-between'>
+            <Flex>
+              <LinkOverlay href='/book/chapter-3'>
+                <Text textTransform='uppercase' fontSize='0.85rem' ml='2px'>Chapter 2.</Text>
+              </LinkOverlay>
+            </Flex>
+            <Flex color='#888' mt='4px'>
+              <TimeIcon mr='5px' fontSize='0.85rem'/> <Text fontSize='0.8rem' lineHeight='0.8rem'>~ 17 min</Text>
+            </Flex>
+          </Flex>
+          <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>Defining Business Value</Text>
+        </Flex>
 
-        <Text mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>The book starts off with asking then answering some of the most fundamental questions about our work. Questions we usually don't even think about,
-          yet they shape the way we do software development down to the core. </Text>
+        <Text mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>
+          Here we discuss the frequently mentioned but rarely understood term: business value. Examining what it really is and formulating our own definition that's actionable by software engineers!
+          </Text>
         </Text>
       </LinkBox>
     </Flex>
