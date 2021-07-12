@@ -161,11 +161,11 @@ const CreateAccountButtonHoverStyles = {
 
 type ModalViewValues = keyof typeof ModalViews
 
-const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, isNavigating}) => (
+const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, isNavigating, bookView}) => (
   <>
     <HeaderMenuItem to='/'>Home</HeaderMenuItem>
+    <HeaderMenuItem to='/book'>Book</HeaderMenuItem>
     <HeaderMenuItem to='/features'>Features</HeaderMenuItem>
-    <HeaderMenuItem to='/pricing'>Pricing</HeaderMenuItem>
     <HeaderMenuItem to='/contributors'>Contributors</HeaderMenuItem>
     <HeaderMenuItem to='/blog'>Blog</HeaderMenuItem>
     <HeaderMenuItem noNav>
@@ -175,8 +175,8 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, isNavigating}) =
         variant='outline'
         rounded='md'
         fontWeight='400'
-        color={(isMobile && showMenu) ? 'white' : !atTop ? 'black' : 'white'}
-        borderColor={(isMobile && showMenu) ? 'white' : !atTop ? 'black' : 'white'}
+        color={bookView ? 'white' : (isMobile && showMenu) ? 'white' : !atTop ? 'black' : 'white'}
+        borderColor={bookView ? 'white' : (isMobile && showMenu) ? 'white' : !atTop ? 'black' : 'white'}
         onClick={onOpen}
         _hover={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
         _active={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
@@ -416,7 +416,7 @@ const Header = (props) => {
           fontWeight='400'
         >
           {!user.loggedIn
-            ? <MenuWithoutSession onOpen={onOpen} isMobile={isMobile} atTop={atTop} showMenu={showMenu} isNavigating={isNavigating}/>
+            ? <MenuWithoutSession onOpen={onOpen} isMobile={isMobile} atTop={atTop} showMenu={showMenu} isNavigating={isNavigating} bookView={bookView}/>
             : <MenuWithSession onLogout={onLogout} user={user} isMobile={isMobile} atTop={atTop} showMenu={showMenu} isNavigating={isNavigating} bookView={bookView}/>
           }
         </MenuFlexContainer>

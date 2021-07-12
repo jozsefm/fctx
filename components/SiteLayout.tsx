@@ -93,7 +93,7 @@ export default function SiteLayout(props) {
       zIndex='0'
       boxShadow={isMobile ? null : '0 0 30px #2b2b2bb9'}
     >
-      <Header background='black' atTop={atTop}/>
+      <Header atTop={atTop} bookView={router.pathname === '/continue'} background={router.pathname === '/continue' ? 'rgb(36, 41, 46)' : 'black'}/>
       {!isMobile && isWavy && <Flex
         direction='column'
         align='center'

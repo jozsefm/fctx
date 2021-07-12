@@ -37,7 +37,7 @@ export default function BookOverview() {
         as={Flex}
         direction='column'
         w='90%'
-        maxW='370px'
+        maxW='405px'
         bg={useExternalColorModeValue('white', '#444')}
         borderRadius='10px'
         boxShadow='xl'
@@ -79,7 +79,7 @@ export default function BookOverview() {
         as={Flex}
         direction='column'
         w='90%'
-        maxW='370px'
+        maxW='405px'
         bg={useExternalColorModeValue('white', '#444')}
         borderRadius='10px'
         boxShadow='xl'
@@ -120,7 +120,7 @@ export default function BookOverview() {
         as={Flex}
         direction='column'
         w='90%'
-        maxW='370px'
+        maxW='405px'
         bg={useExternalColorModeValue('white', '#444')}
         borderRadius='10px'
         boxShadow='xl'
@@ -163,7 +163,7 @@ export default function BookOverview() {
         as={Flex}
         direction='column'
         w='90%'
-        maxW='370px'
+        maxW='405px'
         bg={useExternalColorModeValue('white', '#444')}
         borderRadius='10px'
         boxShadow='xl'
@@ -206,7 +206,7 @@ export default function BookOverview() {
         as={Flex}
         direction='column'
         w='90%'
-        maxW='370px'
+        maxW='405px'
         bg={useExternalColorModeValue('white', '#444')}
         borderRadius='10px'
         boxShadow='xl'
@@ -247,7 +247,7 @@ export default function BookOverview() {
         as={Flex}
         direction='column'
         w='90%'
-        maxW='370px'
+        maxW='405px'
         bg={useExternalColorModeValue('white', '#444')}
         borderRadius='10px'
         boxShadow='xl'
@@ -289,7 +289,7 @@ export default function BookOverview() {
         as={Flex}
         direction='column'
         w='90%'
-        maxW='370px'
+        maxW='405px'
         bg={useExternalColorModeValue('white', '#444')}
         borderRadius='10px'
         boxShadow='xl'
@@ -331,7 +331,7 @@ export default function BookOverview() {
         as={Flex}
         direction='column'
         w='90%'
-        maxW='370px'
+        maxW='405px'
         bg={useExternalColorModeValue('white', '#444')}
         borderRadius='10px'
         boxShadow='xl'
@@ -373,7 +373,7 @@ export default function BookOverview() {
         as={Flex}
         direction='column'
         w='90%'
-        maxW='370px'
+        maxW='405px'
         bg={useExternalColorModeValue('white', '#444')}
         borderRadius='10px'
         boxShadow='xl'
@@ -415,7 +415,7 @@ export default function BookOverview() {
         as={Flex}
         direction='column'
         w='90%'
-        maxW='370px'
+        maxW='405px'
         bg={useExternalColorModeValue('white', '#444')}
         borderRadius='10px'
         boxShadow='xl'
@@ -457,7 +457,7 @@ export default function BookOverview() {
         as={Flex}
         direction='column'
         w='90%'
-        maxW='370px'
+        maxW='405px'
         bg={useExternalColorModeValue('white', '#444')}
         borderRadius='10px'
         boxShadow='xl'
@@ -499,7 +499,7 @@ export default function BookOverview() {
         as={Flex}
         direction='column'
         w='90%'
-        maxW='370px'
+        maxW='405px'
         bg={useExternalColorModeValue('white', '#444')}
         borderRadius='10px'
         boxShadow='xl'
@@ -540,7 +540,7 @@ export default function BookOverview() {
         as={Flex}
         direction='column'
         w='90%'
-        maxW='370px'
+        maxW='405px'
         bg={useExternalColorModeValue('white', '#444')}
         borderRadius='10px'
         boxShadow='xl'
@@ -582,7 +582,7 @@ export default function BookOverview() {
         as={Flex}
         direction='column'
         w='90%'
-        maxW='370px'
+        maxW='405px'
         bg={useExternalColorModeValue('white', '#444')}
         borderRadius='10px'
         boxShadow='xl'
@@ -609,7 +609,7 @@ export default function BookOverview() {
               <TimeIcon mr='5px' fontSize='0.85rem'/> <Text fontSize='0.8rem' lineHeight='0.8rem'>~ 19 min</Text>
             </Flex>
           </Flex>
-          <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>Work Methodolgy <ExternalLinkIcon fontSize='1rem' pos='relative' top='-2px'/></Text>
+          <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>Work Methodology <ExternalLinkIcon fontSize='1rem' pos='relative' top='-2px'/></Text>
         </Flex>
 
         <Text mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>
@@ -624,7 +624,7 @@ export default function BookOverview() {
         as={Flex}
         direction='column'
         w='90%'
-        maxW='370px'
+        maxW='405px'
         bg={useExternalColorModeValue('white', '#444')}
         borderRadius='10px'
         boxShadow='xl'
@@ -665,7 +665,7 @@ export default function BookOverview() {
         as={Flex}
         direction='column'
         w='90%'
-        maxW='370px'
+        maxW='405px'
         bg={useExternalColorModeValue('white', '#444')}
         borderRadius='10px'
         boxShadow='xl'
@@ -692,7 +692,7 @@ export default function BookOverview() {
               <TimeIcon mr='5px' fontSize='0.85rem'/> <Text fontSize='0.8rem' lineHeight='0.8rem'>~ 12 min</Text>
             </Flex>
           </Flex>
-          <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>User Context Definiton <ExternalLinkIcon fontSize='1rem' pos='relative' top='-2px'/></Text>
+          <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>User Context Definition <ExternalLinkIcon fontSize='1rem' pos='relative' top='-2px'/></Text>
         </Flex>
 
         <Text mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>
@@ -706,7 +706,7 @@ export default function BookOverview() {
         as={Flex}
         direction='column'
         w='90%'
-        maxW='370px'
+        maxW='405px'
         bg={useExternalColorModeValue('white', '#444')}
         borderRadius='10px'
         boxShadow='xl'
@@ -733,7 +733,7 @@ export default function BookOverview() {
               <TimeIcon mr='5px' fontSize='0.85rem'/> <Text fontSize='0.8rem' lineHeight='0.8rem'>~ 14 min</Text>
             </Flex>
           </Flex>
-          <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>Organization Context Definiton <ExternalLinkIcon fontSize='1rem' pos='relative' top='-2px'/></Text>
+          <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>Organization Context Definition <ExternalLinkIcon fontSize='1rem' pos='relative' top='-2px'/></Text>
         </Flex>
 
         <Text mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>
@@ -747,7 +747,7 @@ export default function BookOverview() {
         as={Flex}
         direction='column'
         w='90%'
-        maxW='370px'
+        maxW='405px'
         bg={useExternalColorModeValue('white', '#444')}
         borderRadius='10px'
         boxShadow='xl'
@@ -774,7 +774,7 @@ export default function BookOverview() {
               <TimeIcon mr='5px' fontSize='0.85rem'/> <Text fontSize='0.8rem' lineHeight='0.8rem'>~ 21 min</Text>
             </Flex>
           </Flex>
-          <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>Development Context Definiton <ExternalLinkIcon fontSize='1rem' pos='relative' top='-2px'/></Text>
+          <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>Development Context Definition <ExternalLinkIcon fontSize='1rem' pos='relative' top='-2px'/></Text>
         </Flex>
 
         <Text mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>

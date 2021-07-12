@@ -326,8 +326,8 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
                 <>
                   <NextLink passHref href={path}>
                     <TOCLink {...linkBlocker}>
-                      <Text as='span' className='title' fontWeight='bold'>{entry.title}</Text>
-                      {hasSub && (<><br /><Text as='span' color='#4f4f4f'>{entry.sub}</Text></>)}
+                      <Text as='span' className='title' fontWeight='bold'>{entry.emoji} {entry.title}</Text>
+                      {hasSub && (<><br /><Text color='#4f4f4f' >{entry.sub}</Text></>)}
                     </TOCLink>
                   </NextLink>
                   {isCurrent && hasSub && (
@@ -465,15 +465,14 @@ export default function BookLayout(props) {
         return entry.path === toLeave
       })
       const currentChapter = TOC.current[TOCIndex]?.current
-      currentChapter.actual = false
-      const chapterTOC = currentChapter.children['toc-content']
-      if (chapterTOC) {
-        chapterTOC.remove()
+      if (currentChapter) { // on navigating to home from base /book view this happens
+        currentChapter.actual = false
+        const chapterTOC = currentChapter.children['toc-content']
+        if (chapterTOC) {
+          chapterTOC.remove()
+        }
       }
       observer.disconnect()
-      if (url === '/book') {
-        // contentRef?.current?.remove()
-      }
     }
     router.events.on('routeChangeStart', handleRouteChangeStart)
 
@@ -545,7 +544,7 @@ export default function BookLayout(props) {
   return (
     <>
       <Global styles={globalCss} />
-      <Header background='rgb(36, 41, 46)' padding='14px' fontStyles={headingFontStyles} bookView/>
+      <Header background='rgb(36, 41, 46)' padding='14px' fontStyles={headingFontStyles} bookView />
       <Flex
         direction='row'
         align='center'
