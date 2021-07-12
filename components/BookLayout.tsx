@@ -179,6 +179,7 @@ const Aside = styled.aside`
   .rc-scrollbars-container {
     transition-property: width;
     transition-duration: 100ms;
+    height: calc(100vh - 40px) !important;
   }
 
   &.closed {
@@ -552,13 +553,13 @@ export default function BookLayout(props) {
         m='0 auto'
         id='page-wrapper'
       >
-        <AsideWrapper className={readMode || pageLoaded ? `${readMode ? 'readMode' : ''}${!readMode && pageLoaded ? 'displayed' : ''}` : null} ref={targetRef}>
+        {router.asPath !== '/book' && <AsideWrapper className={readMode || pageLoaded ? `${readMode ? 'readMode' : ''}${!readMode && pageLoaded ? 'displayed' : ''}` : null} ref={targetRef}>
           <Aside>
             <Scrollbars style={readMode ? readModeScrollerSize : scrollerSize} universal autoHide hideTracksWhenNotNeeded>
               <NavTable route={route} addRef={addRef} setReadMode={setReadMode}/>
             </Scrollbars>
           </Aside>
-        </AsideWrapper>
+        </AsideWrapper>}
 
         <Box ref={contentRef} w='100%' id='content'>
           {propsChildren}

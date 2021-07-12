@@ -68,7 +68,7 @@ const ContentFooter = styled(Flex)`
 const showPasswordIconHoverStyles = { color: '#319795' }
 const passwordMargin = ['0 10px', '0']
 
-export default function Signup() {
+export default function NewPassword() {
   const { loggedOut } = useContext(UserContext)
   const passwordRef: Ref<HTMLInputElement> = useRef()
   const [errorState, setErrorState] = useState('')

@@ -1,15 +1,16 @@
 import { Ref, useCallback, useContext, useEffect, useRef, useState } from 'react'
-import { Flex, Heading, List, ListIcon, ListItem, Text, Button, Icon, useColorModeValue, Box, Center, Stack, Divider } from '@chakra-ui/react'
+import { Flex, Heading, List, ListIcon, ListItem, Text, Button, Icon, useColorModeValue, Box, Center, Stack, Divider, Link } from '@chakra-ui/react'
 import { CheckIcon } from '@chakra-ui/icons'
 import styled from '@emotion/styled'
 import { motion, useMotionValue } from 'framer-motion'
-import { CgPlayButtonO } from 'react-icons/cg'
 import Image from 'next/image'
+import NextLink from 'next/link'
 import Head from 'components/Head'
 import { UserContext } from 'contexts/UserProvider'
 import { RevealBox } from 'components/RevealBox'
 import { IntersectionObserver } from 'contexts/IntersectionProvider'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
+import { CgPlayButtonO } from 'react-icons/cg'
 import { VscCalendar } from 'react-icons/vsc'
 
 const fontSizes = ['2.7rem', '2.9rem', '65px', '80px']
@@ -68,15 +69,15 @@ export default function Index() {
             Full Context Software Development
           </Heading>
           <Flex h={spacerHeights} mt={spacerMts} justify='center' align='center' zIndex='1'></Flex>
-          <Text textAlign='start' fontSize='1.7rem' color='#000' fontWeight='700' lineHeight='1.1' m='0 auto 35px auto' w='70%' minW='292px' pos='relative' left='10px'>
-            The missing guide to making <Text as='span' color='#1779ea'>optimal tech decisions</Text> as software engineers
+          <Text textAlign='start' fontSize='1.9rem' color='#000' fontWeight='700' lineHeight='1.1' m='0 auto 35px auto' w='65%' minW='270px' pos='relative' left='10px'>
+            The programmer's <br /> guide to <Text as='span' color='#1779ea'>optimal</Text> tech decisions
           </Text>
 
           <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#fff' fontWeight='500' fontSize='1rem' mb='15px' boxShadow='0px 5px 15px 0px #c1c1c1' bg='#1779ea' border='none' minW='200px'>
             START RIGHT NOW
           </Button>
           <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#000' fontWeight='500' fontSize='1rem' mb='20px' boxShadow='0px 5px 15px 0px #c1c1c1' minW='199px'>
-            READ FREE CHAPTERS
+            <Link href='/book' as={NextLink}>READ FREE CHAPTERS</Link>
           </Button>
           <Text textAlign='center' fontSize='1.1rem' color='#000' lineHeight='1.6rem' w='80%'  mb='5px'>
             or
@@ -103,7 +104,7 @@ export default function Index() {
 
           <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 20px' fontFamily='Roboto, georgia, serif'>
             We provide technical solutions to humans problems, yet <Text as='span' textDecor='underline'>nobody taught us</Text> how
-            does software design influence human factors like the market perception of the product, user satisfaction or organizational effectiveness.
+            software design influences human factors like the market perception of the product, user satisfaction or organizational effectiveness.
           </Text>
 
           <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 20px' fontFamily='Roboto, georgia, serif'>
@@ -147,7 +148,7 @@ export default function Index() {
                     and what are the specific things only you can do to deliver it.
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    To help you deliver results that will improve the bottom line and increase your recognition.
+                    To help you create results that will improve the bottom line and gain you recognition.
                   </Text>
                 </Flex>
               </RevealBox>
@@ -207,7 +208,7 @@ export default function Index() {
                     Practical ways to apply this knowledge
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    in the everyday programming work, high level decision making or delivery planning. Especially when you need to convince a manager.
+                    in the everyday programming work, high level decision making or when you need to convince a manager.
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
                     To ensure that whole projects can be executed while keeping a laser focus on the real value of our work.
@@ -228,7 +229,7 @@ export default function Index() {
                     In 250+ pages <br/> and 14 chapters
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    Exploring these topics in detail using a developer focused approach. Building up the Full Context Development system as we go,
+                    Exploring these topics <Text as='span' fontStyle='italic'>(and more)</Text> in detail using a developer focused approach. Building up the Full Context Development system as we go,
                     laying down axioms and inventing new terms while teaching you how to master development itself.
                   </Text>
                 </Flex>
@@ -273,7 +274,7 @@ export default function Index() {
                 Hi! I'm Joe, a former Lead Frontend Developer.
               </Text>
               <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='10px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
-                I worked in various roles, delivering web based projects since 2014.
+                I have been delivering web based projects since 2014 in various roles.
               </Text>
               <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='10px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
                 When I first started to prepare for applying to a lead position,
@@ -285,14 +286,18 @@ export default function Index() {
               </Text>
               <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='20px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
                 This book is the result of my work on solving these problems. I'm convinced that every developer, regardless their level, has a lot to gain
-                from it. 
+                from it.
+              </Text>
+              <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='20px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
+                My second goal is to create a community of like-minded people to further develop and refine the material together.
+                I hope to see you join this effort and help us improve how the sofware development industry works today!
               </Text>
             </Flex>
           </Flex>
           <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#1779ea' pos='relative' color='white'>
             <Icon as={VscCalendar} fontSize='2.5rem' mt='10px'/>
             <Text textAlign='center' fontSize='1.75rem' fontWeight='700' lineHeight='1.1' mt='10px' mb='20px' w='90%' minW='260px' >
-              What's comming up?
+              What's comming next?
             </Text>
           </Flex>
           <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='30px 0 15px 0'  pos='relative' color='#000'>
@@ -352,7 +357,7 @@ const Card = ({ first = false, title, features }) => {
           color={useColorModeValue('gray.800', 'white')}
           align='center'>
           <Text
-            fontSize='sm'
+            fontSize='md'
             fontWeight={500}
             bg={useColorModeValue('blue.50', 'blue.900')}
             p={2}
@@ -400,8 +405,7 @@ const Card = ({ first = false, title, features }) => {
             _focus={AlternateStyle}>
             {first ? 'Start Learning' : 'Create Your Team'}
           </Button>
-          <Text fontSize='sm' textAlign='center' color='#696969' mt='8px'>- or -</Text>
-          <Text fontSize='sm' textAlign='center' color='#696969'>see <Text as='span' decoration='underline'>Features</Text> for details</Text>
+          <Text fontSize='sm' textAlign='center' color='#696969' mt='20px'>see <Text as='span' decoration='underline'>Features</Text> for details</Text>
         </Box>
       </Box>
     </Center>
