@@ -98,7 +98,7 @@ const globalCss = css`
     border-bottom: 1px solid rgba(150,150,150,0.3);
     position: sticky;
     top: 60px;
-    z-index: 1;
+    z-index: 98; // notion table borders are above it till z-index 83. The ToC is z-index 99 for the same reason and should cover this.
 
     display: flex;
     justify-content: flex-start;
@@ -429,7 +429,7 @@ export default function BookLayout(props) {
     const setNotionContentWidth = () => {
       const screenWidth = document.documentElement.clientWidth
       const maxWidth = screenWidth >= 720 ? 720 : screenWidth
-      document.documentElement.style.setProperty('--notion-max-width', maxWidth > 760 ? `${maxWidth}px` : `calc(${maxWidth}px - 6vw)`)
+      document.documentElement.style.setProperty('--notion-max-width', maxWidth === 720 ? '720px' : `calc(${maxWidth}px - 6vw)`)
     }
     setNotionContentWidth()
     window.addEventListener('resize', setNotionContentWidth)

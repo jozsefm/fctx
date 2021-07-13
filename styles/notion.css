@@ -62,6 +62,10 @@
     left: -30px;
   }
 
+  #page-wrapper.chapter-12 div.notion-collection-header-title {
+    left: 0;
+  }
+
   #page-wrapper div.notion-table-view {
     padding: 0 !important;
   }
@@ -269,8 +273,9 @@
   justify-content: center;
   display: flex;
   font-size: 1.1rem;
+  margin-right: 0;
   position: relative;
-  left: -55px;
+  left: -30px;
 }
 
 #page-wrapper.chapter-12 .notion-table {
