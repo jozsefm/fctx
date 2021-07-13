@@ -15,7 +15,6 @@ export const getServerSideProps = withSession(async function (props) {
     }
   
     const user = req.session.get('user')
-    let freeView = user === undefined && freeUrls.includes(page)
     if ((user === undefined && !freeUrls.includes(page))) {
       res.setHeader('location', '/continue')
       res.statusCode = 302
@@ -39,7 +38,6 @@ export const getServerSideProps = withSession(async function (props) {
         return {
           props: {
             ...clientProps,
-            freeView,
             footerData: footerData || null
           }
         }

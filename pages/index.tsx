@@ -290,7 +290,7 @@ export default function Index() {
               </Text>
               <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='20px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
                 My second goal is to create a community of like-minded people to further develop and refine the material together.
-                I hope to see you join this effort and help us improve how the sofware development industry works today!
+                I hope to see you join this effort and become part of improving how the sofware development industry works today!
               </Text>
             </Flex>
           </Flex>

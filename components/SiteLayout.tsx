@@ -52,10 +52,11 @@ export default function SiteLayout(props) {
   const { bgView } = useContext(BackgroundContext)
   const [ atTop, setAtTop ] = useState(true)
 
-  const { isWavy, pageMaxWidth } = useMemo(() => {
+  const { isWavy, pageMaxWidth, onBookView } = useMemo(() => {
     return {
       isWavy: wavyPaths.includes(router.pathname),
-      pageMaxWidth: { xl: '100%' }
+      pageMaxWidth: { xl: '100%' },
+      onBookView: router.pathname === '/continue'
     }
   }, [router.pathname])
 
@@ -93,7 +94,7 @@ export default function SiteLayout(props) {
       zIndex='0'
       boxShadow={isMobile ? null : '0 0 30px #2b2b2bb9'}
     >
-      <Header atTop={atTop} bookView={router.pathname === '/continue'} background={router.pathname === '/continue' ? 'rgb(36, 41, 46)' : 'black'}/>
+      <Header atTop={atTop} bookView={onBookView} background={onBookView ? 'rgb(36, 41, 46)' : 'black'} padding={onBookView ? '14px' : null}/>
       {!isMobile && isWavy && <Flex
         direction='column'
         align='center'

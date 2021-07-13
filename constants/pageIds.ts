@@ -7,14 +7,15 @@ export const pageIds = {
   'chapter-7' : 'a09d1161a1344643b72b38f7bd53d760',
   'chapter-8': 'fb7d614dabd24a36ab65419ad74ca2fe',
   'chapter-10' : '4e43ae8873b843edab6bc72c04f747e2',
+  'chapter-12' : 'e1e3551d3c0b4758825741684c0c370b',
 }
 
 export const freeUrls = ['', 'intro', 'chapter-1', 'chapter-2', 'chapter-3']
 
 export const navConfig = [
   { type: 'group', title: 'Table of Contents' },
-  { type: 'element', path: 'intro', title: 'Introduction' },
-  { type: 'element', path: 'chapter-1', title: 'Chapter 1', emoji: '📣', sub: 'Redefine Software' },
+  { type: 'element', path: 'intro', emoji: '📣', title: 'Introduction' },
+  { type: 'element', path: 'chapter-1', title: 'Chapter 1', emoji: '💻', sub: 'Redefine Software' },
   { type: 'element', path: 'chapter-2', title: 'Chapter 2', emoji: '💵', sub: 'Defining Business Value' },
   { type: 'element', path: 'chapter-3', title: 'Chapter 3', emoji: '🏦', sub: 'Business & Development' },
   { type: 'element', path: 'chapter-4', title: 'Chapter 4', emoji: '📈', sub: 'Influencing Business Value' },

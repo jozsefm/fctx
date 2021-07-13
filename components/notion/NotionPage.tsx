@@ -3,12 +3,7 @@ import dynamic from 'next/dynamic'
 import cs from 'classnames'
 import { useRouter } from 'next/router'
 import { useSearchParam } from 'react-use'
-import BodyClassName from 'react-body-classname'
-
-import { PageBlock } from 'notion-types'
-
-// core notion renderer
-import { NotionRenderer } from 'react-notion-x'
+import { NotionRenderer } from 'react-notion-x' // core notion renderer
 
 // utils
 import { getBlockTitle } from 'notion-utils'
@@ -40,7 +35,6 @@ export const NotionPage: React.FC<types.PageProps> = ({
   recordMap,
   error,
   pageId,
-  html,
   footerData,
   darkMode
 }) => {
@@ -51,8 +45,6 @@ export const NotionPage: React.FC<types.PageProps> = ({
   if (lite) params.lite = lite
 
   const searchParams = new URLSearchParams(params)
-
-
 
   if (router.isFallback) {
     return <Loading />

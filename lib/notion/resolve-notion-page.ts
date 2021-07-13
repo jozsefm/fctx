@@ -1,7 +1,6 @@
 import { ExtendedRecordMap } from 'notion-types'
 
 import * as acl from './acl'
-import * as types from './types'
 import { getPage } from './notion'
 
 export async function resolveNotionPage(pageId: string) {

@@ -73,7 +73,7 @@ const globalCss = css`
       border-right: none;
 
       th {
-        color: #939393;
+        color: #a5a5a5;
       }
 
       tr.active {
@@ -81,12 +81,12 @@ const globalCss = css`
         border-right: none;
       }
 
-      a span {
-        color: #939393;
-
-        &.title {
+      a span.title {
           color: white;
-        }
+      }
+
+      a p {
+        color: #a5a5a5;
       }
     }
   }
@@ -248,7 +248,7 @@ const AsideWrapper = styled.div`
   max-width: 255px;
   height: 100vh;
   pointer-events: none;
-  z-index: 2;
+  z-index: 99; // In chapter 7 the table borders overlap with this below z-index 83.
   transition-property: width;
   transition-duration: 200ms;
   visibility: hidden; // this is for hiding the initial visible state of the TOC on mobile, preventing a disturbing 'flash' on first direct render of a chapter page while keeping the layout unchanged on desktop initial render
@@ -267,19 +267,21 @@ const AsideWrapper = styled.div`
 `
 
 const TOCLink = styled.a`
+  display: inline-block;
+  width: 230px;
   &:focus, &:active {
     outline: none;
   }
 `
 
-const TOCLineWrapper = ({ children, paddingTop, isGroup }) => {
+const TOCLineWrapper = ({ children, isGroup }) => {
   if (isGroup) {
     return (
       <Th color='black'>{children}</Th>
     )
   } else {
     return (
-      <Td>{children}</Td>
+      <Td paddingInlineEnd='0'>{children}</Td>
     )
   }
 } 
@@ -322,19 +324,19 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
         return (
           <Tr key={entry.title} {...rowClass} ref={rowRef}>
             <Box ml='0.5vw' pos='relative' {...titleClickHandler}>
-              <TOCLineWrapper paddingTop='0.8rem' isGroup={isGroup}>{isGroup ? entry.title : (
+              <TOCLineWrapper isGroup={isGroup}>{isGroup ? entry.title : (
                 <>
                   <NextLink passHref href={path}>
                     <TOCLink {...linkBlocker}>
                       <Text as='span' className='title' fontWeight='bold'>{entry.emoji} {entry.title}</Text>
-                      {hasSub && (<><br /><Text color='#4f4f4f' >{entry.sub}</Text></>)}
+                      {hasSub && (<><br /><Text color='#4f4f4f' mt='3px' ml='2px'>{entry.sub}</Text></>)}
                     </TOCLink>
                   </NextLink>
                   {isCurrent && hasSub && (
                     <Box
                       pos='absolute'
-                      right='20px'
-                      top='12px'
+                      right='10px'
+                      top='10px'
                       fontSize='1.4rem'>
                       {expanded ? <ChevronUpIcon /> : <ChevronDownIcon />}
                     </Box>
@@ -366,7 +368,6 @@ export default function BookLayout(props) {
   }, [])
   const { targetRef, toggleRef, setup } = useClickOutside(signalTocClose, '#page-wrapper')
 
-  
   let route = ''
   if (process.browser) {
     route = useMemo(() => {
@@ -534,7 +535,7 @@ export default function BookLayout(props) {
   )
 
   const propsChildren = useMemo(() => {
-    return cloneElement(props.children, { darkMode: darkMode.value })
+    return cloneElement(props.children, { darkMode: darkMode.value, freeView: props.freeView })
   }, [props.children, darkMode.value])
 
   const toggleReadMode = useCallback(() => {
