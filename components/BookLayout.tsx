@@ -552,6 +552,7 @@ export default function BookLayout(props) {
         w='100%'
         m='0 auto'
         id='page-wrapper'
+        className={router.asPath.replaceAll('/', '').replace('book', '')}
       >
         {router.asPath !== '/book' && <AsideWrapper className={readMode || pageLoaded ? `${readMode ? 'readMode' : ''}${!readMode && pageLoaded ? 'displayed' : ''}` : null} ref={targetRef}>
           <Aside>

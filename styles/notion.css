@@ -57,6 +57,11 @@
     max-width: 80vw !important;
   }
 
+  #page-wrapper.chapter-12 div.notion-table {
+    position: relative;
+    left: -30px;
+  }
+
   #page-wrapper div.notion-table-view {
     padding: 0 !important;
   }
@@ -255,12 +260,49 @@
   margin: 30px auto 0 auto;
 }
 
+#page-wrapper.chapter-12 div.notion-collection-header {
+  display: flex;
+}
+
+#page-wrapper.chapter-12 .notion-collection-header-title {
+  width: 100%;
+  justify-content: center;
+  display: flex;
+  font-size: 1.1rem;
+  position: relative;
+  left: -55px;
+}
+
+#page-wrapper.chapter-12 .notion-table {
+  max-width: var(--notion-max-width) !important;
+  margin: 0 auto;
+  position: relative;
+  left: -55px;
+  background-color: var(--notion-gray_background_co);
+}
+
+#page-wrapper.chapter-12 .notion-table-header-inner .notion-table-th:first-of-type {
+  display: none;
+}
+
+#page-wrapper.chapter-12 .notion-table-cell.notion-table-cell-title {
+  display: none;
+}
+
+#page-wrapper.chapter-12 .notion-list {
+  max-width: var(--notion-max-width) !important;
+}
+
 #page-wrapper .notion-table-view {
   padding: 0 3vw !important;
 }
 
 #page-wrapper .notion-table-row:last-of-type {
   display: none;
+}
+
+#page-wrapper.chapter-12 .notion-table-row:last-of-type {
+  display: flex;
 }
 
 #page-wrapper .notion-table-row > .notion-table-cell:nth-of-type(5) {

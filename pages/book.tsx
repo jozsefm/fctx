@@ -42,12 +42,14 @@ export default function BookOverview() {
         color={useExternalColorModeValue('black', 'white')}
         textAlign='center'
         p={['10px 20px 10px 20px']}
-        mb='5px'
+        mb='15px'
         mt='15px'
       >
         Full Context Sofware Development Book
       </Heading>
-      <Text textTransform='uppercase' fontSize='0.9rem' mb='25px' color='#666' >Table of contents</Text>
+      <Text textTransform='uppercase' fontSize='1.5rem' mb='30px' color='#666' maxW='600px'>
+        Overview
+      </Text>
       <FlexGrid maxW='1400px' margin='0 auto'>
         <LinkBox
           as={Flex}
