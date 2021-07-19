@@ -142,6 +142,7 @@ const globalCss = css`
         .title {
           font-size: 1rem;
           font-weight: 600;
+          line-height: 2rem;
         }
       }
 
@@ -208,6 +209,11 @@ const Aside = styled.aside`
   
   a.done {
     color: #2ea647;
+  }
+
+  li a {
+    display: inline-block;
+    width: 95%;
   }
 
   #toc-content {
@@ -352,6 +358,7 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
 
 export default function BookLayout(props) {
   const [pageLoaded, setPageLoaded] = useState(false)
+  const [pageLoadedSet, setPageLoadedSet] = useState(false)
   const [closeToc, setCloseToc] = useState(false)
   const [tocOpened, setTocOpened] = useState(false)
   const [darkModeDetected, setDarkModeDetected] = useState(false)
@@ -496,6 +503,7 @@ export default function BookLayout(props) {
 
   useEffect(() => {
     if (pageLoaded) {
+      setPageLoadedSet(true)
       if (isMobile) {
         setReadMode(true)
       }
@@ -554,7 +562,7 @@ export default function BookLayout(props) {
         id='page-wrapper'
         className={router.asPath.replaceAll('/', '').replace('book', '')}
       >
-        {router.asPath !== '/book' && <AsideWrapper className={readMode || pageLoaded ? `${readMode ? 'readMode' : ''}${!readMode && pageLoaded ? 'displayed' : ''}` : null} ref={targetRef}>
+        {router.asPath !== '/book' && <AsideWrapper className={`${readMode ? 'readMode' : ''}${pageLoaded && pageLoadedSet ? 'displayed' : ''}`} ref={targetRef}>
           <Aside>
             <Scrollbars style={readMode ? readModeScrollerSize : scrollerSize} universal autoHide hideTracksWhenNotNeeded>
               <NavTable route={route} addRef={addRef} setReadMode={setReadMode}/>

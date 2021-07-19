@@ -69,8 +69,8 @@ export default function Index() {
             Full Context Software Development
           </Heading>
           <Flex h={spacerHeights} mt={spacerMts} justify='center' align='center' zIndex='1'></Flex>
-          <Text textAlign='start' fontSize='1.9rem' color='#000' fontWeight='700' lineHeight='1.1' m='0 auto 35px auto' w='65%' minW='270px' pos='relative' left='10px'>
-            The programmer's <br /> guide to <Text as='span' color='#1779ea'>optimal</Text> tech decisions
+          <Text textAlign='center' fontSize='1.9rem' color='#000' fontWeight='700' lineHeight='1.1' m='0 auto 35px auto' w='80%' minW='270px'>
+            Learn the <Text as='span' color='#1779ea'>right</Text> way <br /> to make tech decisions
           </Text>
 
           <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#fff' fontWeight='500' fontSize='1rem' mb='15px' boxShadow='0px 5px 15px 0px #c1c1c1' bg='#1779ea' border='none' minW='200px'>

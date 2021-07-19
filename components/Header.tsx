@@ -384,7 +384,7 @@ const Header = (props) => {
       bg={null}
       backgroundColor={menuState.bgc}
       color={menuState.c}
-      zIndex='4'
+      zIndex='100'
       pos='fixed'
       top='inherit'
       bottom={showMenu ? '0' : null}

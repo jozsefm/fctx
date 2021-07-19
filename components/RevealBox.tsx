@@ -6,7 +6,7 @@ import { motion } from 'framer-motion'
 export const RevealBox = ({
   children,
   delayOrder, // order of appearance
-  duration = 0.4,
+  duration = 0.5,
   easing = [0.42, 0, 0.58, 1] // [number, number, number, number] | 'linear' | 'easeIn' | 'easeOut' | 'easeInOut' | 'circIn' | 'circOut' | 'circInOut' | 'backIn' | 'backOut' | 'backInOut' | 'anticipate' | EasingFunction
 }) => {
   const { inView } = useContext(IntersectionContext)
@@ -21,12 +21,12 @@ export const RevealBox = ({
 
   const variants = {
     hidden: {
-      scale: 0,
+      y: 100,
       opacity: 0,
       transition
     },
     show: {
-      scale: 1,
+      y: 0,
       opacity: 1,
       transition
     }
