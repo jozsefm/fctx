@@ -549,7 +549,7 @@ export default function BookOverview() {
 
           <Text mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>
             You will learn about the 2 final APIs set up by the book, the Organization and Developer APIs, which define our practical tools
-            to affect the organization's performance and offer guidance in evaluating the effects of our choices over this area.
+            to affect the organization's performance and offer guidance in evaluating the effects of our choices on the professional life of sofware engineers.
             </Text>
           </Text>
         </LinkBox>

@@ -5,18 +5,17 @@ import { motion } from 'framer-motion'
 
 export const RevealBox = ({
   children,
-  delayOrder, // order of appearance
   duration = 0.5,
-  easing = [0.42, 0, 0.58, 1] // [number, number, number, number] | 'linear' | 'easeIn' | 'easeOut' | 'easeInOut' | 'circIn' | 'circOut' | 'circInOut' | 'backIn' | 'backOut' | 'backInOut' | 'anticipate' | EasingFunction
+  easing = 'easeInOut' // [number, number, number, number] | 'linear' | 'easeIn' | 'easeOut' | 'easeInOut' | 'circIn' | 'circOut' | 'circInOut' | 'backIn' | 'backOut' | 'backInOut' | 'anticipate' | EasingFunction
 }) => {
   const { inView } = useContext(IntersectionContext)
   const transition = useMemo(
     () => ({
       duration,
-      delay: delayOrder / 5,
+      delay: 0.5,
       ease: easing
     }),
-    [duration, delayOrder, easing]
+    [duration, easing]
   )
 
   const variants = {

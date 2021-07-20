@@ -12,6 +12,7 @@ import { IntersectionObserver } from 'contexts/IntersectionProvider'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { CgPlayButtonO } from 'react-icons/cg'
 import { VscCalendar } from 'react-icons/vsc'
+import { MobileContext } from 'contexts/MobileProvider'
 
 const fontSizes = ['2.7rem', '2.9rem', '65px', '80px']
 const headingLh = ['2.8rem', '3.1rem', '68px', '83px']
@@ -23,8 +24,12 @@ const headingTextStyles = {
   ['-webkit-text-fill-color']: 'transparent',
 }
 const headingMts = {base: null, lg: '25px'}
-const spacerHeights = ['100px', '200px', '200px']
-const spacerMts = ['0', '30px', '30px']
+const sloganFontSize = { base: '1.2rem', md: '1.5rem' }
+const textW80 = {base: '80%', md: '100%'}
+const textW90 = {base: '90%', md: '100%'}
+const textP20 = {base: '0 20px', md: '0'}
+const spacerHeights = ['100px', '200px', '140px']
+const spacerMts = ['0', '30px', '0']
 const featuresW = ['100%']
 
 const personalFeatures = ['Lifetime Online Access', 'Membership in the Community', 'The Right to Contribute', 'All Future Updates']
@@ -33,6 +38,7 @@ const organizationFeatures = ['Flexible Team Sizing', 'Management Capabilities',
 export default function Index() {
   const { user } = useContext(UserContext)
   const { setBgView } = useContext(BackgroundContext)
+  const { isMobile } = useContext(MobileContext)
 
   useEffect(() => {
     setBgView('index')
@@ -69,11 +75,23 @@ export default function Index() {
             Full Context Software Development
           </Heading>
           <Flex h={spacerHeights} mt={spacerMts} justify='center' align='center' zIndex='1'></Flex>
-          <Text textAlign='center' fontSize='1.9rem' color='#000' fontWeight='700' lineHeight='1.1' m='0 auto 35px auto' w='80%' minW='270px'>
-            Learn the <Text as='span' color='#1779ea'>right</Text> way <br /> to make tech decisions
+          <Text
+            textAlign='center'
+            fontSize={sloganFontSize}
+            color='#000'
+            lineHeight='1.1'
+            m='0 auto 80px auto'
+            w='80%'
+            minW='270px'
+            textTransform='uppercase'
+            letterSpacing='0.08rem'
+            textShadow='0px 0px 6px #00000038'
+            fontFamily='Roboto, georgia, serif'
+          >
+            Learn the <Text as='span' color='#2850e0'>right</Text> way {isMobile ? <br /> : null} to make tech decisions
           </Text>
 
-          <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#fff' fontWeight='500' fontSize='1rem' mb='15px' boxShadow='0px 5px 15px 0px #c1c1c1' bg='#1779ea' border='none' minW='200px'>
+          {/* <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#fff' fontWeight='500' fontSize='1rem' mb='15px' boxShadow='0px 5px 15px 0px #c1c1c1' bg='#1779ea' border='none' minW='200px'>
             START RIGHT NOW
           </Button>
           <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#000' fontWeight='500' fontSize='1rem' mb='20px' boxShadow='0px 5px 15px 0px #c1c1c1' minW='199px'>
@@ -85,39 +103,102 @@ export default function Index() {
           <Icon as={CgPlayButtonO} fontSize='4rem' color='#2b6cb094' mb='15px'/>
           <Text textAlign='center' fontSize='1.3rem' color='#000' lineHeight='1.6rem' w='80%' mb='30px'>
             Watch the intro
-          </Text>
+          </Text> */}
 
-          <Text textAlign='center' fontSize='1.4rem' color='#000' fontWeight='700' lineHeight='1.1' mb='35px' w='80%' minW='265px' >
-            Who on Earth needs help with making tech decisions? 
-          </Text>
-
-          <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 20px' fontFamily='Roboto, georgia, serif'>
-            The default obesession of most developers is to find the <Text as='span' fontStyle='italic'>best</Text> programming tools and techniques, that make life easy for everyone involved.
-          </Text>
-          <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 20px' fontFamily='Roboto, georgia, serif'>
-            The problem is that <Text as='span' fontStyle='italic'>our definition</Text> of best, is <Text as='span' textDecor='underline'>not always aligned</Text> with what's best for the product or the users or the organization.
-          </Text>
-
-          <Text textAlign='start' fontSize='1.6rem' color='#000' fontWeight='700' lineHeight='1.1' mb='30px' w='90%' minW='260px' padding='0 0 0 20px' >
-            That's why we need to have a <Text as='span' color='#1779ea'>Full Context</Text> view of our work to do even better <Text as='span' fontSize='1.4rem'>💪</Text>
-          </Text>
-
-          <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 20px' fontFamily='Roboto, georgia, serif'>
-            We provide technical solutions to humans problems, yet <Text as='span' textDecor='underline'>nobody taught us</Text> how
-            software design influences human factors like the market perception of the product, user satisfaction or organizational effectiveness.
-          </Text>
-
-          <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='90%' p='0 20px' fontFamily='Roboto, georgia, serif'>
-            Consequently we were unaware of the full set of tools we have to <Text as='span' fontStyle='italic'>optimize business results</Text>.
-          </Text>
-
-          <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' w='90%' mb='40px' decoration='underline'>
-            Until now
-          </Text>
+          <Flex maxW='750px' direction='column' align='center' fontFamily='Roboto, georgia, serif'>
+            <Text textAlign='start' fontSize='1.8rem' color='#000' fontWeight='700' lineHeight='1.05' mb='35px' w={textW80} minW='265px' >
+              Choosing the tools to use and the way to use them are the most impactful decisions software developers can make.
+            </Text>
+            <Text textAlign='start' fontSize='1.2rem' color='#000' lineHeight='1.3' mb='30px' w={textW90} p={textP20} >
+              If you have worked in the industry for a while you can surely agree with this. We have all seen or been on projects pulled back by
+              an unfit technology or bad architectural decision.
+            </Text>
+            <Text textAlign='start' fontSize='1.2rem' color='#000' lineHeight='1.3' mb='30px' w={textW90} p={textP20} >
+              These are the sources of endless frustration across all professions at the company.
+              Delivery speed slows down. Deadlines are missed. People are trying to convince management to finally let
+              them fix the situation, but they won't approve because the required effort is too big. The features need to be shipped.
+            </Text>
+            <Text textAlign='start' fontSize='1.2rem' color='#000' lineHeight='1.3' mb='30px' w={textW90} p={textP20} >
+              Then the developers turn to stealth tactics.
+              They overestimate every task to do a little refactoring here and there, but the situation is not improving at all. People start to leave the project.
+              Company politics kick in, power stuggles goes on behind the scene and tech decisions are suddenly all about gaining personal advantages.
+              There's rarely a happy ending to these stories.
+            </Text>
+            <Text textAlign='start' fontSize='1.2rem' color='#000' lineHeight='1.3' mb='35px' w={textW90} p={textP20} >
+              Even seemingly small technical choices can build up a huge impact over time, not to mention the by default big ones.
+              Migrations, rewrites and changing work methodologies cost companies mind staggering ammounts of money each year. 
+            </Text>
+            <Text textAlign='start' fontSize='1.8rem' color='#000' fontWeight='700' lineHeight='1.05' mt='35px' mb='30px' w={textW80} minW='265px' >
+              Then surely we are all well trained in the art of making tech decisions. Aren't we?
+            </Text>
+            <Text textAlign='start' fontSize='1.2rem' color='#000' lineHeight='1.3' mb='30px' w={textW90} p={textP20} >
+              What's your decision making strategy? Do you have an established system to follow? Can you find the factors that determine the fit of tools for the task?
+              Are you familiar with the important properties of code and software? How do you identify what's relevant and what's not for a project?
+            </Text>
+            <Text textAlign='start' fontSize='1.2rem' color='#000' lineHeight='1.3' mb='35px' w={textW90} p={textP20} >
+              Most importantly how do you align your choices with the expected business outcomes?
+              What about the user needs, or the organizational structure?
+            </Text>
+            <Text textAlign='start' fontSize='1.8rem' color='#000' fontWeight='700' lineHeight='1.05' mt='35px' mb='30px' w={textW80} minW='265px' >
+              Many developers feel lost when facing such questions.
+            </Text>
+            <Text textAlign='start' fontSize='1.2rem' color='#000' lineHeight='1.3' mb='30px' w={textW90} p={textP20} >
+              It was the same with me even after I became a lead developer and it's no wonder why.
+              There's no established guidline to follow. No industry wide standard.
+              All we have is the shared experience and wisdom of the developer community in the form of blog posts, conference talks, videos and mentorship.
+              There's no comprehensive, definitive source to turn to when in need of help.
+            </Text>
+            <Text textAlign='start' fontSize='1.2rem' color='#000' lineHeight='1.3' mb='35px' w={textW90} p={textP20} >
+              It's especially painful for new leaders, or anyone who tries to prepare for such a position by themselves.
+            </Text>
+            <Text textAlign='start' fontSize='1.8rem' color='#000' fontWeight='700' lineHeight='1.05' mt='35px' mb='30px' w={textW80} minW='265px' >
+              But we are doing just fine where I work...
+            </Text>
+            <Text textAlign='start' fontSize='1.2rem' color='#000' lineHeight='1.3' mb='30px' w={textW90} p={textP20} >
+              I also could make the decisions good enough, like most of us. The common wisdom is quite all right, there are managers, business analysts and UX designers
+              to handle what we can't and if they fail, we are agile. Through the fast feedback loop we can experiment and eventually come up with the right solutions.
+            </Text>
+            <Text textAlign='start' fontSize='1.2rem' color='#000' lineHeight='1.3' mb='35px' w={textW90} p={textP20} >
+              Except when not. Organizations get buried under technical debt, developers are running away from the project taking all the domain knowledge with themselves.
+              Poltics, personal connections and business incentives can lead to catastrophic decisions while masquerading as the saviour of the company. 
+            </Text>
+            <Text textAlign='start' fontSize='1.8rem' color='#000' fontWeight='700' lineHeight='1.05' mt='35px' mb='30px' w={textW80} minW='265px' >
+              We should do better!
+            </Text>
+            <Text textAlign='start' fontSize='1.2rem' color='#000' lineHeight='1.3' mb='30px' w={textW90} p={textP20} >
+              I wanted to do better. That's why I decided to get to the bottom of this topic and I invite you to come along.
+              Through this book you will learn how to systemically analyze the needs of a project and how to identify
+              the required technical attributes to meet them. It works in the opposite direction as well, you will learn to
+              examine any software technology, define its properties and tell what kind of effects it might have on a project's performance.
+            </Text>
+            <Text textAlign='start' fontSize='1.2rem' color='#000' lineHeight='1.3' mb='30px' w={textW90} p={textP20} >
+              The material is built from the ground up. You will learn all the basics necessary to understand what the book discusses.
+            </Text>
+            <Text textAlign='start' fontSize='1.2rem' color='#000' lineHeight='1.3' mb='35px' w={textW90} p={textP20} >
+              What makes this different from all the other tidbits of wisdom out there is the depth of the tracked impact.
+              The approach of the book encapsulates the full context of software. It crosses many professional boundaries and ventures beyond programming,
+              to enable you to make decisions that take all possible effects into account.
+            </Text>
+            <Text textAlign='start' fontSize='1.8rem' color='#000' fontWeight='700' lineHeight='1.05' mt='35px' mb='30px' w={textW80} minW='265px' >
+              This book is written for all software engineers.
+            </Text>
+            <Text textAlign='start' fontSize='1.2rem' color='#000' lineHeight='1.3' mb='30px' w={textW90} p={textP20} >
+              It started out as a guide to leaders, but I soon realized that <Text as='span' decoration='underline'>every developer is making tech decisions all the time</Text>.
+              The scale is different, our responsibility is different, the impact might be different what stays the same are the principles that should drive our decisions.
+              We can all improve the results of our work by adopting the taught practices. 
+            </Text>
+            <Text textAlign='start' fontSize='1.2rem' color='#000' lineHeight='1.3' mb='30px' w={textW90} p={textP20} >
+              Making better tech decisions will pay off during your career immersely.
+              It's an essential skill, we as an indursty neglected so far.
+            </Text>
+            <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' w={textW90} mb='40px' mt='40px' decoration='underline'>
+              Until now
+            </Text>
+          </Flex>
 
           <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#212020'>
             <IntersectionObserver>
-              <RevealBox delayOrder={0}>
+              <RevealBox>
                 <Flex justify='center' align='center' m='50px 0 40px 0' direction='column'>
                   <Text textAlign='start' fontSize='1.75rem' color='white' fontWeight='700' lineHeight='1.1' mb='40px' w='80%' minW='260px' padding='0 0 0 20px'>
                     From the Full Context Sofware Development <Text as='span' color='blue.500'>online book</Text> you can learn exactly that and much more ...
@@ -136,7 +217,7 @@ export default function Index() {
           </Flex>
           <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
             <IntersectionObserver>
-              <RevealBox delayOrder={0}>
+              <RevealBox>
                 <Flex justify='center' align='center' mt='30px' direction='column'>
                   <Text textAlign='center' fontSize='1.5rem' lineHeight='1.1' mb='10px' >
                     💳 + <Text as='span' fontSize='1.3rem' >👨‍💻</Text>
@@ -157,7 +238,7 @@ export default function Index() {
           <Divider orientation='horizontal' borderColor='#c7c7c7' w='86%'/>
           <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
             <IntersectionObserver>
-              <RevealBox delayOrder={0}>
+              <RevealBox>
                 <Flex justify='center' align='center' mt='20px' direction='column'>
                   <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
                     ⛩️ + 📊
@@ -178,7 +259,7 @@ export default function Index() {
           <Divider orientation='horizontal' borderColor='#c7c7c7' w='86%'/>
           <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
             <IntersectionObserver>
-              <RevealBox delayOrder={0}>
+              <RevealBox>
                 <Flex justify='center' align='center' mt='20px' direction='column'>
                   <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
                     ⌛ + 🛠️
@@ -199,7 +280,7 @@ export default function Index() {
           <Divider orientation='horizontal' borderColor='#c7c7c7' w='86%'/>
           <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
             <IntersectionObserver>
-              <RevealBox delayOrder={0}>
+              <RevealBox>
                 <Flex justify='center' align='center' mt='20px' direction='column'>
                   <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
                     🗺️ + 👨‍🔧
@@ -220,7 +301,7 @@ export default function Index() {
           <Divider orientation='horizontal' borderColor='#c7c7c7' w='86%'/>
           <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
             <IntersectionObserver>
-              <RevealBox delayOrder={0}>
+              <RevealBox>
                 <Flex justify='center' align='center' mt='20px' direction='column'>
                   <Text textAlign='center' fontSize='1.8rem' lineHeight='1.1' mb='10px' >
                     📖

@@ -8,13 +8,17 @@ import { footerHeight } from 'constants/footer'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 
 const wavyPaths = ['/', '/signup']
+const waveTop = { index: ['216px'], default: ['264px'], accountType: ['264px'], account: ['264px'], finishSignup: ['264px'] }
 
-const WaveContainer = styled.div`
+const StyledDiv = styled.div``
+const FilteringDiv = ({ bgView, ...restProps }: {bgView?: string, [key: string] : any}) => <StyledDiv {...restProps} />
+
+const WaveContainer = styled(FilteringDiv)`
   pointer-events: none;
 
   .custom-shape-divider-bottom {
     position: absolute;
-    top: 265px;
+    top: ${({ bgView }) => waveTop[bgView]};
     left: 0;
     width: 100%;
     overflow: hidden;
@@ -36,6 +40,10 @@ const WaveContainer = styled.div`
 
 const headerBackground = {
   background: 'linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 40%, rgba(51,51,51,1) 100%)'
+  // backgroundImage: 'url(/fullctx2.jpg)',
+  // backgroundRepeat: 'no-repeat',
+  // backgroundAttachment: 'fixed',
+  // backgroundPosition: '100% 0%'
 }
 
 const defaultHeaderBackground = {
@@ -43,7 +51,7 @@ const defaultHeaderBackground = {
 }
 
 const mobileBackgroundHeight = { index: ['270px'], default: ['435px'], accountType: ['530px'], account: ['220px'], finishSignup: ['375px'] }
-const backgroundHeights = ['0', '0', '425px'] // only the 3rd will have effect as the bg is not visible on mobile
+const backgroundHeights = { index: ['377px'], default: ['425px'], accountType: ['425px'], account: ['425px'], finishSignup: ['425px'] }
 export const siteMarginTops = ['87px !important', '87px !important', '100px !important', '91px !important']
 
 export default function SiteLayout(props) {
@@ -99,7 +107,7 @@ export default function SiteLayout(props) {
         direction='column'
         align='center'
         w='100%'
-        h={backgroundHeights}
+        h={backgroundHeights[bgView]}
         m='0 auto'
         pos='absolute'
         zIndex='-1'
@@ -127,7 +135,7 @@ export default function SiteLayout(props) {
       >
         {propsChildren}
       </Flex>
-      {!isMobile && isWavy && <WaveContainer>
+      {!isMobile && isWavy && <WaveContainer bgView={bgView}>
         <div className="custom-shape-divider-bottom">
           <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
             <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" className="shape-fill"></path>
