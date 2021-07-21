@@ -1,24 +1,11 @@
 import { useContext } from 'react'
-import { Flex, Box, Heading, Text, LinkBox, LinkOverlay, Tag } from '@chakra-ui/react'
+import { Flex, Heading, Text, LinkBox, LinkOverlay, Tag } from '@chakra-ui/react'
 import { TimeIcon, ExternalLinkIcon, UnlockIcon } from '@chakra-ui/icons'
-import styled from '@emotion/styled'
 import Head from 'components/Head'
 import { MobileContext } from 'contexts/MobileProvider'
 import useExternalColorModeValue from 'hooks/useExternalColorModeValue'
 import { UserContext } from 'contexts/UserProvider'
-
-const FlexGrid = styled(Box)`
-  --gap: 35px;
-  display: inline-flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin: calc(-1 * var(--gap)) 0 0 calc(-1 * var(--gap));
-  width: calc(100% + var(--gap));
-
-  & > * {
-    margin: var(--gap) 0 0 var(--gap);
-  }
-`
+import { FlexGrid } from 'components/FlexGrid'
 
 export default function BookOverview() {
   const { isMobile } = useContext(MobileContext)
@@ -549,7 +536,7 @@ export default function BookOverview() {
 
           <Text mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>
             You will learn about the 2 final APIs set up by the book, the Organization and Developer APIs, which define our practical tools
-            to affect the organization's performance and offer guidance in evaluating the effects of our choices on the professional life of sofware engineers.
+            to affect the organization's performance and offer guidance in evaluating the effects of our choices on the life of other sofware engineers.
             </Text>
           </Text>
         </LinkBox>

@@ -1,11 +1,13 @@
 import { createContext, useRef, useEffect, useState } from 'react'
 import { useIntersection } from 'react-use'
+import { Flex } from '@chakra-ui/react'
 
 export const IntersectionContext = createContext({ inView: true })
 
 export const IntersectionObserver = ({
   children,
-  reset = false // if value set to true - observed element will reappear every time it shows up on the screen
+  reset = false, // if value set to true - observed element will reappear every time it shows up on the screen
+  ...restProps
 }) => {
   const [inView, setInView] = useState(false)
   const intersectionRef = useRef(null)
@@ -24,7 +26,7 @@ export const IntersectionObserver = ({
 
   return (
     <IntersectionContext.Provider value={{ inView }}>
-      <div ref={intersectionRef}>{children}</div>
+      <Flex {...restProps} ref={intersectionRef}>{children}</Flex>
     </IntersectionContext.Provider>
   )
 }

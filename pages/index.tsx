@@ -12,9 +12,13 @@ import { IntersectionObserver } from 'contexts/IntersectionProvider'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { VscCalendar } from 'react-icons/vsc'
 import { MobileContext } from 'contexts/MobileProvider'
-import { BsClipboardData, BsPersonCheck, BsTools } from 'react-icons/bs'
+import { BsTools } from 'react-icons/bs'
+import { GrWorkshop } from 'react-icons/gr'
 import { FaLaptopCode, FaRegGrimace } from 'react-icons/fa'
-import { IoRocketSharp } from 'react-icons/io5'
+import { FlexGrid } from 'components/FlexGrid'
+import { RiUserStarLine } from 'react-icons/ri'
+import { BiPulse } from 'react-icons/bi'
+import { IoMdRocket } from 'react-icons/io'
 
 const fontSizes = ['2.7rem', '2.9rem', '65px', '80px']
 const headingLh = ['2.8rem', '3.1rem', '68px', '83px']
@@ -45,7 +49,8 @@ const introHeaderFs = {base: '1.5rem', md: '1.8rem'}
 const introTextFs = {base: '1.1rem', md: '1.2rem'}
 const spacerHeights = ['100px', '200px', '160px']
 const spacerMts = ['0', '30px', '0']
-const featuresW = ['100%']
+const featuresW = ['100%', '100%', '370px']
+const dividerW = ['86%', '86%', '370px']
 
 const personalFeatures = ['Lifetime Online Access', 'Membership in the Community', 'The Right to Contribute', 'All Future Updates']
 const organizationFeatures = ['Flexible Team Sizing', 'Management Capabilities', 'Lifetime Online Access', 'All Future Updates']
@@ -147,7 +152,7 @@ export default function Index() {
               Migrations, rewrites and changing work methodologies cost companies mind staggering ammounts of money each year. 
             </Text>
             <Text textAlign='center' fontSize={introIconLgFs} color='#000' mb='15px'>
-              <Icon as={BsClipboardData} />
+              <Icon as={GrWorkshop} />
             </Text>
             <Text textAlign='start' fontSize={introHeaderFs} color='#000' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
               Then surely we are all well trained in the art of making tech decisions. Aren't we?
@@ -176,7 +181,7 @@ export default function Index() {
               It's especially painful for new leaders, or anyone who tries to prepare for such a position by themselves.
             </Text>
             <Text textAlign='center' fontSize={introIconLgFs} color='#000' mb='5px' pos='relative' right='-6px'>
-              <Icon as={BsPersonCheck} />
+              <Icon as={BiPulse} />
             </Text>
             <Text textAlign='start' fontSize={introHeaderFs} color='#000' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
               But we are doing just fine where I work...
@@ -190,7 +195,7 @@ export default function Index() {
               Politics, personal connections and business incentives can lead to catastrophic decisions while masquerading as the saviour of the company. 
             </Text>
             <Text textAlign='center' fontSize={introIconLgFs} color='#000' mb='5px'>
-              <Icon as={IoRocketSharp} />
+              <Icon as={IoMdRocket} />
             </Text>
             <Text textAlign='start' fontSize={introHeaderFs} color='#000' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
               We should do better!
@@ -215,21 +220,23 @@ export default function Index() {
             <Text textAlign='start' fontSize={introHeaderFs} color='#000' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
               This book is written for all software engineers.
             </Text>
-            <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.4' mb='15px' w={textW90} p={textP20} >
+            <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.4' mb='35px' w={textW90} p={textP20} >
               It started out as a guide to technical leaders, but I soon realized that <Text as='span' decoration='underline'>every developer is making tech decisions all the time</Text>.
               The scale is different, the level of responsibility is different, the impact might be different, what stays the same are the principles that should drive our decisions.
               We can all improve the results of our work by using them. 
             </Text>
-            <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.4' w={textW90} p={textP20} >
-              Making better tech decisions will pay off during your career immensely.
-              It's an essential skill, we as an indursty neglected so far. 
+            <Text textAlign='center' fontSize={introIconFs} color='#000' mb='10px'>
+              <Icon as={RiUserStarLine} />
             </Text>
-            <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' w={textW90} mb='55px' mt='40px'>
-              But not anymore!
+            <Text textAlign='start' fontSize={introHeaderFs} color='#000' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
+              Making better tech decisions will immensely pay off during your IT career.
+            </Text>
+            <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.4' mb='55px' w={textW90} p={textP20} >
+              It's an essential skill, we as an indursty neglected so far. It's time to change that!
             </Text>
           </Flex>
 
-          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#212020'>
+          <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#212020' mb='60px'>
             <IntersectionObserver>
               <RevealBox>
                 <Flex justify='center' align='center' m='50px 0 40px 0' direction='column' maxW='880px'>
@@ -253,10 +260,28 @@ export default function Index() {
               </RevealBox>
             </IntersectionObserver>
           </Flex>
-          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
-            <IntersectionObserver>
+          
+          <FlexGrid maxW='1100px' gap='0'>
+            <IntersectionObserver
+              direction='column'
+              w={featuresW}
+              justify='flex-start'
+              align='center'
+              m='0 15px 15px 0'
+              pos='relative'
+              right='-7px'
+            >
               <RevealBox>
-                <Flex justify='center' align='center' mt='30px' direction='column'>
+                <Flex
+                  justify='flex-start'
+                  align='center'
+                  direction='column'
+                  p='30px 0 0 0'
+                  bg={isMobile ? null : '#f5f5f5'}
+                  border={isMobile ? null : '1px solid #e0e0e0'}
+                  borderRadius='6px'
+                  minH='314px'
+                >
                   <Text textAlign='center' fontSize='1.5rem' lineHeight='1.1' mb='10px' >
                     💳 + <Text as='span' fontSize='1.3rem' >👨‍💻</Text>
                   </Text>
@@ -264,20 +289,35 @@ export default function Index() {
                     What is business value for a software engineer
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='15px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    And what are the specific things only you can do to deliver it.
+                    How to define it for your project and what are the specific things only you can do to deliver it.
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    To help you create results that will improve the bottom line and gain you recognition.
+                    To help you improve the bottom line with your work and gain you recognition.
                   </Text>
                 </Flex>
               </RevealBox>
             </IntersectionObserver>
-          </Flex>
-          <Divider orientation='horizontal' borderColor='#c7c7c7' w='86%'/>
-          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
-            <IntersectionObserver>
+            {isMobile && <Divider orientation='horizontal' borderColor='#c7c7c7' w={dividerW}/>}
+            <IntersectionObserver
+              direction='column'
+              w={featuresW}
+              justify='flex-start'
+              align='center'
+              m='0 15px 15px 0'
+              pos='relative'
+              right='-7px'
+            >
               <RevealBox>
-                <Flex justify='center' align='center' mt='20px' direction='column'>
+                <Flex
+                  justify='flex-start'
+                  align='center'
+                  direction='column'
+                  p='30px 0 0 0'
+                  bg={isMobile ? null : '#f5f5f5'}
+                  border={isMobile ? null : '1px solid #e0e0e0'}
+                  borderRadius='6px'
+                  minH='314px'
+                >
                   <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
                     ⛩️ + 📊
                   </Text>
@@ -293,17 +333,32 @@ export default function Index() {
                 </Flex>
               </RevealBox>
             </IntersectionObserver>
-          </Flex>
-          <Divider orientation='horizontal' borderColor='#c7c7c7' w='86%'/>
-          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
-            <IntersectionObserver>
+            {isMobile && <Divider orientation='horizontal' borderColor='#c7c7c7' w={dividerW}/>}
+            <IntersectionObserver
+              direction='column'
+              w={featuresW}
+              justify='flex-start'
+              align='center'
+              m='0 15px 15px 0'
+              pos='relative'
+              right='-7px'
+            >
               <RevealBox>
-                <Flex justify='center' align='center' mt='20px' direction='column'>
+                <Flex
+                  justify='flex-start'
+                  align='center'
+                  direction='column'
+                  p='30px 0 0 0'
+                  bg={isMobile ? null : '#f5f5f5'}
+                  border={isMobile ? null : '1px solid #e0e0e0'}
+                  borderRadius='6px'
+                  minH='314px'
+                >
                   <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
                     ⌛ + 🛠️
                   </Text>
                   <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
-                    The timeless and technology independent properties
+                    Timeless & technology independent properties
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='15px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
                     Of any codebase, software product, system architecture and IT platform, plus their effects on the likelyhood of project success.
@@ -314,12 +369,27 @@ export default function Index() {
                 </Flex>
               </RevealBox>
             </IntersectionObserver>
-          </Flex>
-          <Divider orientation='horizontal' borderColor='#c7c7c7' w='86%'/>
-          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
-            <IntersectionObserver>
+            {isMobile && <Divider orientation='horizontal' borderColor='#c7c7c7' w={dividerW}/>}
+            <IntersectionObserver
+              direction='column'
+              w={featuresW}
+              justify='flex-start'
+              align='center'
+              m='0 15px 15px 0'
+              pos='relative'
+              right='-7px'
+            >
               <RevealBox>
-                <Flex justify='center' align='center' mt='20px' direction='column'>
+                <Flex
+                  justify='flex-start'
+                  align='center'
+                  direction='column'
+                  p='30px 0 0 0'
+                  bg={isMobile ? null : '#f5f5f5'}
+                  border={isMobile ? null : '1px solid #e0e0e0'}
+                  borderRadius='6px'
+                  minH='334px'
+                >
                   <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
                     🗺️ + 👨‍🔧
                   </Text>
@@ -335,12 +405,63 @@ export default function Index() {
                 </Flex>
               </RevealBox>
             </IntersectionObserver>
-          </Flex>
-          <Divider orientation='horizontal' borderColor='#c7c7c7' w='86%'/>
-          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
-            <IntersectionObserver>
+            {isMobile && <Divider orientation='horizontal' borderColor='#c7c7c7' w={dividerW} />}
+            <IntersectionObserver
+              direction='column'
+              w={featuresW}
+              justify='flex-start'
+              align='center'
+              m='0 15px 15px 0'
+              pos='relative'
+              right='-7px'
+            >
               <RevealBox>
-                <Flex justify='center' align='center' mt='20px' direction='column'>
+                <Flex
+                  justify='flex-start'
+                  align='center'
+                  direction='column'
+                  p='30px 0 0 0'
+                  bg={isMobile ? null : '#f5f5f5'}
+                  border={isMobile ? null : '1px solid #e0e0e0'}
+                  borderRadius='6px'
+                  minH='328px'
+                >
+                  <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
+                    💭 + 🌐
+                  </Text>
+                  <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
+                    Deep understanding of the full context
+                  </Text>
+                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='15px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
+                    All the essential knowledge about the performance of related fields and our influence over them.
+                  </Text>
+                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
+                    So you can represent the engineering point of view throughout the whole organization.
+                  </Text>
+                </Flex>
+              </RevealBox>
+            </IntersectionObserver>
+            {isMobile && <Divider orientation='horizontal' borderColor='#c7c7c7' w={dividerW}/>}
+            <IntersectionObserver
+              direction='column'
+              w={featuresW}
+              justify='flex-start'
+              align='center'
+              m='0 15px 15px 0'
+              pos='relative'
+              right='-7px'
+            >
+              <RevealBox>
+                <Flex
+                  justify='flex-start'
+                  align='center'
+                  direction='column'
+                  p='30px 0 0 0'
+                  bg={isMobile ? null : '#f5f5f5'}
+                  border={isMobile ? null : '1px solid #e0e0e0'}
+                  borderRadius='6px'
+                  minH='314px'
+                >
                   <Text textAlign='center' fontSize='1.8rem' lineHeight='1.1' mb='10px' >
                     📖
                   </Text>
@@ -354,8 +475,9 @@ export default function Index() {
                 </Flex>
               </RevealBox>
             </IntersectionObserver>
-          </Flex>
-          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#212020' pos='relative'>
+          </FlexGrid>
+          
+          <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#212020' pos='relative' mt='50px'>
             <Flex pos='absolute' top='0' w='0' h='0' borderLeft='12px solid transparent' borderRight='12px solid transparent' borderTop='12px solid white' />
             <Flex justify='center' align='center' m='50px 0 40px 0' direction='column'>
               <Text textAlign='center' fontSize='1rem' color='#fff' fontWeight='700' lineHeight='1.1' mb='15px'>
@@ -381,7 +503,7 @@ export default function Index() {
               </DragSlider>
             </Flex>
           </Flex>
-          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
+          <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
             <Flex justify='center' align='center' mb='40px' direction='column'>
               <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='30px' w='90%' minW='260px' mt='30px'>
                 About the author
@@ -390,10 +512,10 @@ export default function Index() {
                 <Image width='180px' height='180px' priority src='/joe4.jpg' alt='A Picture of Joe the author - he looks handsome and radiates of development expertiese xD'/>
               </Box>
               <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='10px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
-                Hi! I'm Joe, a former Lead Frontend Developer.
+                Hi! I'm Joe, full name József Miskolczy, a former Lead Frontend Developer.
               </Text>
               <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='10px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
-                I have been delivering web based projects since 2014 in various roles.
+                I have been delivering web based projects since 2014 with various technolgies <Text as='span' fontStyle='italic'>(yes, I used jQuery at a time...)</Text> and in different roles.
               </Text>
               <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='10px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
                 When I first started to prepare for applying to a lead position,
@@ -413,13 +535,13 @@ export default function Index() {
               </Text>
             </Flex>
           </Flex>
-          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#1779ea' pos='relative' color='white'>
+          <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#1779ea' pos='relative' color='white'>
             <Icon as={VscCalendar} fontSize='2.5rem' mt='10px'/>
             <Text textAlign='center' fontSize='1.75rem' fontWeight='700' lineHeight='1.1' mt='10px' mb='20px' w='90%' minW='260px' >
               What's comming next?
             </Text>
           </Flex>
-          <Flex direction='column' w={featuresW} overflow='hidden' justify='center' align='center' p='30px 0 15px 0'  pos='relative' color='#000'>
+          <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='30px 0 15px 0'  pos='relative' color='#000'>
             <Text textAlign='start' fontSize='16px' lineHeight='1.3' mb='10px' w='80%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
               This site with all it's content is released in early access right now. It means the things are just heading towards the first stage of my plan.
             </Text>
