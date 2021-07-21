@@ -48,7 +48,7 @@ import Head from 'components/Head'
 import { validPassword } from 'lib/passwordValidator'
 import { unselectable } from 'styles/util'
 import { useEmailValidation } from 'hooks/useEmailValidation'
-import { noBg, noOutline } from 'elements/Button'
+import { noBg } from 'elements/Button'
 import { inputPlaceholderStyles } from 'elements/Input'
 import { MdCheckCircle } from 'react-icons/md'
 import { FaBook, FaRegCircle, FaRegDotCircle } from 'react-icons/fa'
@@ -62,7 +62,6 @@ import { statusMap } from 'lib/services/sessionResponseHelper'
 import { UserContext } from 'contexts/UserProvider'
 import { useRouter } from 'next/router'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
-import { siteMarginTops } from 'components/SiteLayout'
 
 const SignupButton = styled(Button)`
   min-width: 100px;

@@ -1,11 +1,12 @@
 import { useContext } from 'react'
-import { Flex, Heading, Text, LinkBox, LinkOverlay, Tag } from '@chakra-ui/react'
-import { TimeIcon, ExternalLinkIcon, UnlockIcon } from '@chakra-ui/icons'
+import { Flex, Heading, Text, LinkBox, LinkOverlay, Tag, Icon } from '@chakra-ui/react'
+import { TimeIcon, ExternalLinkIcon } from '@chakra-ui/icons'
 import Head from 'components/Head'
 import { MobileContext } from 'contexts/MobileProvider'
 import useExternalColorModeValue from 'hooks/useExternalColorModeValue'
 import { UserContext } from 'contexts/UserProvider'
 import { FlexGrid } from 'components/FlexGrid'
+import { VscUnlock } from 'react-icons/vsc'
 
 export default function BookOverview() {
   const { isMobile } = useContext(MobileContext)
@@ -77,7 +78,7 @@ export default function BookOverview() {
             and how can all this benefit You. Of course there's some personal introduction and you will read about how the author came up with this whole idea. 
             </Text>
           </Text>
-          {!user.loggedIn && <Tag pos='absolute' bottom='-14px' right='14px' colorScheme='green' boxShadow='md'><UnlockIcon mr='5px' /> Free Access</Tag>}
+          {!user.loggedIn && <Tag pos='absolute' bottom='-14px' right='14px' colorScheme='green' boxShadow='md'><Icon as={VscUnlock} mr='5px'/> Free Access</Tag>}
         </LinkBox>
       
         <LinkBox
@@ -118,7 +119,7 @@ export default function BookOverview() {
             The book starts off with asking then answering some of the most fundamental questions about our work. Questions we usually don't even think about,
             concerning the very nature of software and development itself. Why? Because these answers define the core philosophy of Full Context Development.</Text>
           </Text>
-          {!user.loggedIn && <Tag pos='absolute' bottom='-14px' right='14px' colorScheme='green' boxShadow='md'><UnlockIcon mr='5px' /> Free Access</Tag>}
+          {!user.loggedIn && <Tag pos='absolute' bottom='-14px' right='14px' colorScheme='green' boxShadow='md'><Icon as={VscUnlock} mr='5px'/> Free Access</Tag>}
         </LinkBox>
 
         <LinkBox
@@ -161,7 +162,7 @@ export default function BookOverview() {
             how software can deliver it.
             </Text>
           </Text>
-          {!user.loggedIn && <Tag pos='absolute' bottom='-14px' right='14px' colorScheme='green' boxShadow='md'><UnlockIcon mr='5px' /> Free Access</Tag>}
+          {!user.loggedIn && <Tag pos='absolute' bottom='-14px' right='14px' colorScheme='green' boxShadow='md'><Icon as={VscUnlock} mr='5px'/> Free Access</Tag>}
         </LinkBox>
 
         <LinkBox
@@ -204,7 +205,7 @@ export default function BookOverview() {
             that helps to see our actions as developers in their full context.
             </Text>
           </Text>
-          {!user.loggedIn && <Tag pos='absolute' bottom='-14px' right='14px' colorScheme='green' boxShadow='md'><UnlockIcon mr='5px' /> Free Access</Tag>}
+          {!user.loggedIn && <Tag pos='absolute' bottom='-14px' right='14px' colorScheme='green' boxShadow='md'><Icon as={VscUnlock} mr='5px'/> Free Access</Tag>}
         </LinkBox>
 
         <LinkBox

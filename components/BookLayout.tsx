@@ -25,6 +25,8 @@ import { navConfig } from 'constants/pageIds'
 import { noBg, noOutline } from 'elements/Button'
 import { MobileContext } from 'contexts/MobileProvider'
 import useClickOutside from 'hooks/useClickOutside'
+import { UserContext } from 'contexts/UserProvider'
+import { VscUnlock } from 'react-icons/vsc'
 
 let lastScroll = Date.now()
 let manualContentNavigation = false
@@ -294,9 +296,10 @@ const TOCLineWrapper = ({ children, isGroup }) => {
   
 const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: (string) => void, setReadMode: any }) => {
   const { isMobile } = useContext(MobileContext)
+  const { user } = useContext(UserContext)
 
   return (
-    <Table size="sm" w='100%' mb='20px' mt='10px'>
+    <Table size='sm' w='100%' mb='20px' mt='10px'>
       <Flex as='button'>{ }</Flex>
       {navConfig.map((entry) => {
         const path = `/book/${entry.path}`
@@ -338,6 +341,16 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
                       {hasSub && (<><br /><Text color='#4f4f4f' mt='3px' ml='2px'>{entry.sub}</Text></>)}
                     </TOCLink>
                   </NextLink>
+                  {!user.loggedIn && entry.free && (
+                    <Icon
+                      as={VscUnlock}
+                      color='green.600'
+                      pos='absolute'
+                      right='30px'
+                      top='10px'
+                      fontSize='1rem'
+                    />
+                  )}
                   {isCurrent && hasSub && (
                     <Box
                       pos='absolute'

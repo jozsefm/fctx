@@ -14,10 +14,10 @@ export const freeUrls = ['', 'intro', 'chapter-1', 'chapter-2', 'chapter-3']
 
 export const navConfig = [
   { type: 'group', title: 'Table of Contents' },
-  { type: 'element', path: 'intro', emoji: '📣', title: 'Introduction' },
-  { type: 'element', path: 'chapter-1', title: 'Chapter 1', emoji: '💻', sub: 'Redefine Software' },
-  { type: 'element', path: 'chapter-2', title: 'Chapter 2', emoji: '💵', sub: 'Defining Business Value' },
-  { type: 'element', path: 'chapter-3', title: 'Chapter 3', emoji: '🏦', sub: 'Business & Development' },
+  { type: 'element', path: 'intro', emoji: '📣', title: 'Introduction', free: true },
+  { type: 'element', path: 'chapter-1', title: 'Chapter 1', emoji: '💻', sub: 'Redefine Software', free: true },
+  { type: 'element', path: 'chapter-2', title: 'Chapter 2', emoji: '💵', sub: 'Defining Business Value', free: true },
+  { type: 'element', path: 'chapter-3', title: 'Chapter 3', emoji: '🏦', sub: 'Business & Development', free: true },
   { type: 'element', path: 'chapter-4', title: 'Chapter 4', emoji: '📈', sub: 'Influencing Business Value' },
   { type: 'element', path: 'chapter-5', title: 'Chapter 5', emoji: '🙎‍♂️', sub: 'Defining User Value' },
   { type: 'element', path: 'chapter-6', title: 'Chapter 6', emoji: '🖱️', sub: 'Users & Development' },

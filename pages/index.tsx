@@ -54,6 +54,12 @@ const dividerW = ['86%', '86%', '370px']
 
 const personalFeatures = ['Lifetime Online Access', 'Membership in the Community', 'The Right to Contribute', 'All Future Updates']
 const organizationFeatures = ['Flexible Team Sizing', 'Management Capabilities', 'Lifetime Online Access', 'All Future Updates']
+const AlternateStartStyle = {
+  bg: 'blue.600',
+}
+const AlternateCheckStyle = {
+  bg: '#404040',
+}
 
 export default function Index() {
   const { user } = useContext(UserContext)
@@ -184,7 +190,7 @@ export default function Index() {
             <Text textAlign='center' fontSize={introIconLgFs} color='#000' mb='5px' pos='relative' right='-6px'>
               <Icon as={BiPulse} />
             </Text>
-            <Text textAlign='start' fontSize={introHeaderFs} color='#000' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
+            <Text textAlign='center' fontSize={introHeaderFs} color='#000' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
               But we are doing just fine where I work...
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.4' mb='15px' w={textW90} p={textP20} >
@@ -198,7 +204,7 @@ export default function Index() {
             <Text textAlign='center' fontSize={introIconLgFs} color='#000' mb='5px'>
               <Icon as={IoMdRocket} />
             </Text>
-            <Text textAlign='start' fontSize={introHeaderFs} color='#000' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
+            <Text textAlign='center' fontSize={introHeaderFs} color='#000' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
               We should do better!
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.4' mb='15px' w={textW90} p={textP20} >
@@ -211,14 +217,14 @@ export default function Index() {
               The material is built from the ground up. You will learn all the basics necessary to understand what the book discusses.
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.4' mb='35px' w={textW90} p={textP20} >
-              What makes this different from all the other tidbits of wisdom out there is the depth of the tracked impact.
-              The approach of the book encapsulates the full context of software. It crosses many professional boundaries and ventures beyond programming,
+              What makes this different from all the other tidbits of wisdom out there is the scope and depth of the tracked impact.
+              The approach of the book encapsulates the full context of software. It ventures beyond programming, crossing many professional boundaries
               to enable you to make decisions that take all possible effects into account.
             </Text>
             <Text textAlign='center' fontSize={introIconFs} color='#000' mb='10px'>
               <Icon as={FaLaptopCode} />
             </Text>
-            <Text textAlign='start' fontSize={introHeaderFs} color='#000' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
+            <Text textAlign='center' fontSize={introHeaderFs} color='#000' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
               This book is written for all software engineers.
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.4' mb='35px' w={textW90} p={textP20} >
@@ -230,7 +236,7 @@ export default function Index() {
               <Icon as={RiUserStarLine} />
             </Text>
             <Text textAlign='start' fontSize={introHeaderFs} color='#000' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
-              Making better tech decisions will immensely pay off during your IT career.
+              Making better tech decisions will immensely pay off for your career progress.
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.4' mb='55px' w={textW90} p={textP20} >
               It's an essential skill, we as an indursty neglected so far. It's time to change that!
@@ -245,13 +251,41 @@ export default function Index() {
                     With the Full Context Sofware Development <Text as='span' color='blue.500'>online book</Text> you can level up your
                     technical decision making skills and much more
                   </Text>
-                  <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#fff' fontWeight='500' fontSize='1rem' mb='10px' boxShadow='0px 5px 15px 0px #000' bg='#1779ea' border='none' minW='200px'>
-                    START RIGHT NOW
+                  <Button
+                    pointerEvents='auto'
+                    variant='outline'
+                    colorScheme='blue'
+                    textAlign='center'
+                    color='#fff'
+                    fontWeight='500'
+                    fontSize='1rem'
+                    mb='10px'
+                    boxShadow='0px 5px 15px 0px #000'
+                    bg='#1779ea'
+                    border='none'
+                    minW='200px'
+                    _hover={AlternateStartStyle}
+                    _focus={AlternateStartStyle}
+                  >
+                    <Link href='/book/intro' as={NextLink}>START RIGHT NOW</Link>
                   </Button>
                   <Text textAlign='center' fontSize='1.1rem' color='#fff' lineHeight='1.6rem' w='80%'  mb={orMb}>
                     or
                   </Text>
-                  <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#fff' fontWeight='500' fontSize={checkToCFs} mb={checkToCMb} boxShadow='0px 5px 15px 0px #000' minW='199px'>
+                  <Button
+                    pointerEvents='auto'
+                    variant='outline'
+                    colorScheme='blue'
+                    textAlign='center'
+                    color='#fff'
+                    fontWeight='500'
+                    fontSize={checkToCFs}
+                    mb={checkToCMb}
+                    boxShadow='0px 5px 15px 0px #000'
+                    minW='199px'
+                    _hover={AlternateCheckStyle}
+                    _focus={AlternateCheckStyle}
+                  >
                     <Link href='/book' as={NextLink}>CHECK THE TABLE OF CONTENTS</Link>
                   </Button>
                   <Text textAlign='start' fontSize={onlineBookDescFs} color='#fff' lineHeight='1.3' mb='30px' w='80%' minW='285px' p={onlineBookDescP} fontFamily='Roboto, georgia, serif'>
@@ -434,7 +468,7 @@ export default function Index() {
                     Deep understanding of the full context
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='15px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    All the essential knowledge about the performance of related fields and our influence over them.
+                    All the essential knowledge about the effects of related fields on development and our influence over them.
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
                     So you can represent the engineering point of view throughout the whole organization.
@@ -539,7 +573,7 @@ export default function Index() {
           <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#1779ea' pos='relative' color='white'>
             <Icon as={VscCalendar} fontSize='2.5rem' mt='10px'/>
             <Text textAlign='center' fontSize='1.75rem' fontWeight='700' lineHeight='1.1' mt='10px' mb='20px' w='90%' minW='260px' >
-              What's comming next?
+              What's coming next?
             </Text>
           </Flex>
           <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='30px 0 15px 0' mt='30px' pos='relative' color='#000' maxW='670px'>
