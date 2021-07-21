@@ -40,7 +40,7 @@ const onlineBookP = {base: '0 0 0 15px', md: '0'}
 const onlineBookDescFs = {base: '1.2rem', md: '1.4rem'}
 const onlineBookDescP = {base: '0 15px', md: '0 55px'}
 const onlineBookMb = {base: '40px', md: '70px'}
-const checkToCMb = {base: '20px', md: '80px'}
+const checkToCMb = {base: '40px', md: '80px'}
 const checkToCFs = {base: '0.9rem', md: '1rem'}
 const orMb = {base: '20px', md: '15px'}
 const introIconFs = {base: '2rem', md: '3rem'}
@@ -75,6 +75,7 @@ export default function Index() {
           direction='column'
           align='center'
           fontFamily='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+          letterSpacing='-0.02rem' 
         >
           <Heading
             maxW='1200px'
@@ -99,7 +100,7 @@ export default function Index() {
             textAlign='center'
             fontSize={sloganFontSize}
             color='#000'
-            lineHeight='1.1'
+            lineHeight='1.2'
             m='0 auto 40px auto'
             w='80%'
             minW='270px'
@@ -503,7 +504,7 @@ export default function Index() {
               </DragSlider>
             </Flex>
           </Flex>
-          <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff'>
+          <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff' maxW='670px'>
             <Flex justify='center' align='center' mb='40px' direction='column'>
               <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='30px' w='90%' minW='260px' mt='30px'>
                 About the author
@@ -511,25 +512,25 @@ export default function Index() {
               <Box mb='30px'>
                 <Image width='180px' height='180px' priority src='/joe4.jpg' alt='A Picture of Joe the author - he looks handsome and radiates of development expertiese xD'/>
               </Box>
-              <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='10px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
+              <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.3' mb='10px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
                 Hi! I'm Joe, full name József Miskolczy, a former Lead Frontend Developer.
               </Text>
-              <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='10px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
+              <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.3' mb='10px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
                 I have been delivering web based projects since 2014 with various technolgies <Text as='span' fontStyle='italic'>(yes, I used jQuery at a time...)</Text> and in different roles.
               </Text>
-              <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='10px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
+              <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.3' mb='10px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
                 When I first started to prepare for applying to a lead position,
                 I realized there's a burning lack of material that helps a newcomer getting into technical leadership, so I decided to fill that gap.
               </Text>
-              <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='20px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
+              <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.3' mb='20px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
                 While on the task I also realized there's no established system that practicing leaders use in our industry to align tech decisions with
                 expected business outcomes.
               </Text>
-              <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='20px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
+              <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.3' mb='20px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
                 This book is the result of my work on solving these problems. I'm convinced that every developer, regardless their level, has a lot to gain
                 from it.
               </Text>
-              <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='20px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
+              <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.3' mb='20px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
                 My second goal is to create a community of like-minded people to further develop and refine the material together.
                 I hope to see you join this effort and become part of improving how the sofware development industry works today!
               </Text>
@@ -541,11 +542,11 @@ export default function Index() {
               What's comming next?
             </Text>
           </Flex>
-          <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='30px 0 15px 0'  pos='relative' color='#000'>
-            <Text textAlign='start' fontSize='16px' lineHeight='1.3' mb='10px' w='80%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
+          <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='30px 0 15px 0' mt='30px' pos='relative' color='#000' maxW='670px'>
+            <Text textAlign='start' fontSize={introTextFs} lineHeight='1.3' mb='10px' w='80%' minW='292px' fontFamily='Roboto, georgia, serif'>
               This site with all it's content is released in early access right now. It means the things are just heading towards the first stage of my plan.
             </Text>
-            <Text textAlign='start' fontSize='16px' lineHeight='1.3' mb='10px' w='80%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
+            <Text textAlign='start' fontSize={introTextFs} lineHeight='1.3' mb='50px' w='80%' minW='292px' fontFamily='Roboto, georgia, serif'>
               Down the road are major features like the audio version of the book and additional video content to give more help in applying this knowledge.
               All of these will be released free of charge for the existing users. I also have a lot of other ideas and works in progress I plan to reveal in the future.
             </Text>

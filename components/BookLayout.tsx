@@ -562,7 +562,7 @@ export default function BookLayout(props) {
         id='page-wrapper'
         className={router.asPath.replaceAll('/', '').replace('book', '')}
       >
-        {router.asPath !== '/book' && <AsideWrapper className={`${readMode ? 'readMode' : ''}${pageLoaded && pageLoadedSet ? 'displayed' : ''}`} ref={targetRef}>
+        {router.asPath !== '/book' && <AsideWrapper className={`${readMode ? 'readMode' : ''} ${pageLoaded && pageLoadedSet ? 'displayed' : ''}`} ref={targetRef}>
           <Aside>
             <Scrollbars style={readMode ? readModeScrollerSize : scrollerSize} universal autoHide hideTracksWhenNotNeeded>
               <NavTable route={route} addRef={addRef} setReadMode={setReadMode}/>
