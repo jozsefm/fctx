@@ -180,7 +180,7 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, isNavigating, bo
         onClick={onOpen}
         _hover={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
         _active={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
-        transition={!isNavigating ? 'color 0.6s ease-out, border-color 0.6s ease-out' : null}
+        transition='none'
       >
         Log In <Icon as={BsPeopleCircle} w={isMobile ? '1.4rem' : '1.2rem'} h={isMobile ? '1.4rem' : '1.2rem'} ml='5px' />
       </Button>
@@ -220,7 +220,7 @@ const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, isNavigatin
           borderColor={bookView ? 'white' : (isMobile && showMenu) ? 'white' : !atTop ? 'black' : 'white'}
           _hover={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
           _active={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
-          transition={!isNavigating ? 'color 0.6s ease-out, border-color 0.6s ease-out' : null}
+          transition='none'
         >
            <Icon as={BsPeopleCircle} w='1.2rem' h='1.2rem' mr='5px' /> {user.userName || 'Hi!'}
         </MenuButton>
@@ -444,7 +444,7 @@ function getTransition(isNavigating, isMobile) {
     return 'padding 0.2s ease-out'
   }
 
-  return 'color 0.6s ease-out, padding 0.6s ease-out'
+  return 'padding 0.6s ease-out'
 }
 
 function getMenuState({ isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage }) {
