@@ -22,7 +22,7 @@ import { Global, css } from '@emotion/react'
 import { Scrollbars } from 'rc-scrollbars'
 import { useRouter } from 'next/router'
 import useDarkMode from 'use-dark-mode'
-import { navConfig } from 'constants/pageIds'
+import { freeUrls, navConfig } from 'constants/pageIds'
 import { noBg, noOutline } from 'elements/Button'
 import { MobileContext } from 'contexts/MobileProvider'
 import useClickOutside from 'hooks/useClickOutside'
@@ -60,6 +60,10 @@ const headingFontStyles = `
 const globalCss = css`
   html {
     scroll-behavior: smooth;
+  }
+
+  #content.position-keeper {
+    margin-top: 56px;
   }
 
   .dark-mode {
@@ -382,7 +386,7 @@ export default function BookLayout(props) {
   const [readMode, setReadMode] = useState(false)
   const TOC = useRef([])
   const contentRef: any = useRef()
-  const notionHeaderButtonsRef: any = useRef()
+  const customNotionTopBarRef: any = useRef()
   const notionHeaderRef: any = useRef()
   const router = useRouter()
   const darkMode = useDarkMode(false)
@@ -390,6 +394,16 @@ export default function BookLayout(props) {
     setCloseToc(!contains)
   }, [])
   const { targetRef, toggleRef, setup } = useClickOutside(signalTocClose, '#page-wrapper')
+  const { user } = useContext(UserContext)
+  // the adding of the customNotionHeader to the top of the page on initial render creates a layout shift
+  // I made it unnoticable by toggling a class that adds a top margin, for some reason it was only
+  // visible as a free user. I had no idea why was it not visible when logged in.
+  const [ keepPosition, setKeepPosition ] = useState(true)
+
+  // const lockedContent = useMemo(() => {
+  //   let page = (router.asPath as string).replace('/book/', '')
+  //   return user.loggedIn ? false : !freeUrls.includes(page)
+  // }, [router.asPath, user])
 
   let route = ''
   if (process.browser) {
@@ -472,7 +486,9 @@ export default function BookLayout(props) {
   // to set up TOC on normal navigation
   useEffect(() => {
     const handleRouteChangeComplete = (url) => {
+      setKeepPosition(true)
       createContentTOC(contentRef, url, navConfig, TOC, observer)
+      setKeepPosition(false)
       const footerNavEvent = window.localStorage.getItem('footerNav') === 'true'
       if (footerNavEvent) {
         setTimeout(() => {
@@ -500,7 +516,7 @@ export default function BookLayout(props) {
     }
     router.events.on('routeChangeStart', handleRouteChangeStart)
 
-    createContentHeader(contentRef, notionHeaderButtonsRef, notionHeaderRef)
+    createContentHeader(contentRef, customNotionTopBarRef, notionHeaderRef, setKeepPosition)
 
     return () => {
       observer.disconnect()
@@ -524,6 +540,7 @@ export default function BookLayout(props) {
         setReadMode(true)
       }
       setup()
+      setKeepPosition(false)
     }
   }, [pageLoaded])
 
@@ -586,11 +603,11 @@ export default function BookLayout(props) {
           </Aside>
         </AsideWrapper>}
 
-        <Box ref={contentRef} w='100%' id='content'>
+        <Box ref={contentRef} w='100%' id='content' className={keepPosition ? 'position-keeper' : null}>
           {propsChildren}
         </Box>
         
-        <Box ref={notionHeaderButtonsRef} className='buttons' display={router.asPath !== '/book' ? 'block' : 'none'}>
+        <Box ref={customNotionTopBarRef} className={'buttons'} display={router.asPath === '/book' ? 'none' : 'block'}>
           <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline}>
             <Icon as={HiSpeakerphone} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
           </Button>
@@ -657,7 +674,7 @@ function createContentTOC(contentRef, url, navConfig, TOC, observer) {
   }
 }
 
-function createContentHeader(contentRef, notionHeaderButtonsRef, notionHeaderRef) {
+function createContentHeader(contentRef, customNotionTopBarRef, notionHeaderRef, setKeepPosition) {
   const notionPage: HTMLElement = contentRef?.current?.querySelector('.notion-page-scroller')
   if (notionPage) { // on root /book it's not there
     const notionHeader = contentRef?.current?.querySelector('.notion-header')
@@ -672,7 +689,7 @@ function createContentHeader(contentRef, notionHeaderButtonsRef, notionHeaderRef
       pageHeader.appendChild(notionHeader)
     }
     
-    const headerContent = notionHeaderButtonsRef?.current
+    const headerContent = customNotionTopBarRef?.current
     if (headerContent) {
       headerContent?.parentNode?.removeChild(headerContent)
       pageHeader.classList.add('top-visible')

@@ -18,8 +18,9 @@ import { FaLaptopCode, FaRegGrimace } from 'react-icons/fa'
 import { FlexGrid } from 'components/FlexGrid'
 import { RiUserStarLine } from 'react-icons/ri'
 import { BiPulse } from 'react-icons/bi'
-import { IoIosHeartEmpty, IoMdRocket } from 'react-icons/io'
+import { IoMdRocket } from 'react-icons/io'
 import { LinkButton } from 'elements/Button'
+import { GiTechnoHeart } from 'react-icons/gi'
 
 const fontSizes = ['2.7rem', '2.9rem', '65px', '80px']
 const headingLh = ['2.8rem', '3.1rem', '68px', '83px']
@@ -35,19 +36,18 @@ const sloganFontSize = { base: '1.2rem', md: '1.5rem' }
 const textW80 = {base: '80%', md: '100%'}
 const textW90 = {base: '90%', md: '100%'}
 const textP20 = {base: '0 20px', md: '0'}
-const onlineBookTa: any = {base: 'start', md: 'center'}
-const onlineBookFs = {base: '1.6rem', md: '3rem'}
+const onlineBookFs = {base: '1.6rem', md: '2.7rem'}
 const onlineBookP = {base: '0 0 0 15px', md: '0'}
 const onlineBookDescFs = {base: '1.2rem', md: '1.4rem'}
 const onlineBookDescP = {base: '0 15px', md: '0 55px'}
-const onlineBookMb = {base: '40px', md: '70px'}
+const onlineBookMb = {base: '40px', md: '80px'}
 const checkToCMb = {base: '40px', md: '80px'}
 const checkToCFs = {base: '0.9rem', md: '1rem'}
-const orMb = {base: '20px', md: '15px'}
 const introIconFs = {base: '2rem', md: '3rem'}
 const introIconLgFs = {base: '2.1rem', md: '3.2rem'}
 const introHeaderFs = {base: '1.5rem', md: '1.8rem'}
 const introTextFs = {base: '1.1rem', md: '1.2rem'}
+const startButtonsDir: any = {base: 'column', md: 'row'}
 const spacerHeights = ['100px', '200px', '160px']
 const spacerMts = ['0', '30px', '0']
 const featuresW = ['100%', '100%', '370px']
@@ -258,47 +258,49 @@ export default function Index() {
             <IntersectionObserver>
               <RevealBox>
                 <Flex justify='center' align='center' m='50px 0 40px 0' direction='column' maxW='880px'>
-                  <Text textAlign={onlineBookTa} fontSize={onlineBookFs} color='white' fontWeight='700' lineHeight='1.2' mb={onlineBookMb} w='80%' minW='260px' padding={onlineBookP}>
+                  <Text textAlign='start' fontSize={onlineBookFs} color='white' fontWeight='700' lineHeight='1.2' mb={onlineBookMb} w='80%' minW='260px' maxW='610px' padding={onlineBookP}>
                     With the Full Context Sofware Development <Text as='span' color='blue.500'>online book</Text> you can level up your
                     technical decision making skills and much more
                   </Text>
-                  <LinkButton
-                    lh='40px'
-                    variant='outline'
-                    colorScheme='blue'
-                    textAlign='center'
-                    color='#fff'
-                    fontWeight='500'
-                    fontSize='1rem'
-                    mb='10px'
-                    boxShadow='0px 5px 15px 0px #000'
-                    bg='#1779ea'
-                    border='none'
-                    minW='200px'
-                    _hover={AlternateStartStyle}
-                    _focus={AlternateStartStyle}
-                  >
-                    <Link href='/signup' as={NextLink}>START RIGHT NOW</Link>
-                  </LinkButton>
-                  <Text textAlign='center' fontSize='1.1rem' color='#fff' lineHeight='1.6rem' w='80%'  mb={orMb}>
-                    or
-                  </Text>
-                  <LinkButton
-                    lh='40px'
-                    variant='outline'
-                    colorScheme='blue'
-                    textAlign='center'
-                    color='#fff'
-                    fontWeight='500'
-                    fontSize={checkToCFs}
-                    mb={checkToCMb}
-                    boxShadow='0px 5px 15px 0px #000'
-                    minW='280px'
-                    _hover={AlternateCheckStyle}
-                    _focus={AlternateCheckStyle}
-                  >
-                    <Link href='/book' as={NextLink}>CHECK THE TABLE OF CONTENTS</Link>
-                  </LinkButton>
+                  <Flex mb={checkToCMb} direction={startButtonsDir} maxW='466px' w='100%' justify='space-around' align='center'>
+                    <LinkButton
+                      lh='40px'
+                      variant='outline'
+                      colorScheme='blue'
+                      textAlign='center'
+                      color='#fff'
+                      fontWeight='500'
+                      fontSize='1rem'
+                      boxShadow='0px 5px 15px 0px #000'
+                      bg='#3182cee0'
+                      border='none'
+                      w='200px'
+                      minW='200px'
+                      _hover={AlternateStartStyle}
+                      _focus={AlternateStartStyle}
+                    >
+                      <Link href='/signup' as={NextLink}>START RIGHT NOW</Link>
+                    </LinkButton>
+                    <Text textAlign='center' fontSize='1.1rem' color='#fff' lineHeight='40px' w='100%'>
+                      or
+                    </Text>
+                    <LinkButton
+                      lh='40px'
+                      variant='outline'
+                      colorScheme='blue'
+                      textAlign='center'
+                      color='#fff'
+                      fontWeight='500'
+                      fontSize={checkToCFs}
+                      boxShadow='0px 5px 15px 0px #000'
+                      w='200px'
+                      minW='200px'
+                      _hover={AlternateCheckStyle}
+                      _focus={AlternateCheckStyle}
+                    >
+                      <Link href='/book' as={NextLink}>CHECK THE CONTENTS</Link>
+                    </LinkButton>
+                  </Flex>
                   <Text textAlign='start' fontSize={onlineBookDescFs} color='#fff' lineHeight='1.3' mb='30px' w='80%' minW='285px' p={onlineBookDescP} fontFamily='Roboto, georgia, serif'>
                     The material will equip you with an invaluable mindset and practical tools to handle technical questions of any scale by teaching you:
                   </Text>
@@ -612,10 +614,10 @@ export default function Index() {
                 w='auto'
                 pl='20px'
               >
-                <ListItem><ListIcon as={IoIosHeartEmpty} color='red.500' />New chapters with related topics</ListItem>
-                <ListItem><ListIcon as={IoIosHeartEmpty} color='red.500' />The audio version of the book</ListItem>
-                <ListItem><ListIcon as={IoIosHeartEmpty} color='red.500' />Additional video content</ListItem>
-                <ListItem><ListIcon as={IoIosHeartEmpty} color='red.500' />A more interactive learning enviornment</ListItem>
+                <ListItem><ListIcon as={GiTechnoHeart} color='red.500' />New chapters with related topics</ListItem>
+                <ListItem><ListIcon as={GiTechnoHeart} color='red.500' />The audio version of the book</ListItem>
+                <ListItem><ListIcon as={GiTechnoHeart} color='red.500' />Additional video content</ListItem>
+                <ListItem><ListIcon as={GiTechnoHeart} color='red.500' />A more interactive learning enviornment</ListItem>
               </List>
               <Text textAlign='start' fontSize={introTextFs} lineHeight='1.3' w='80%' minW='292px' fontFamily='Roboto, georgia, serif'>
                 Most of these will be released free of charge for the existing users. <br />

@@ -14,7 +14,7 @@ import * as config from 'lib/notion/config'
 
 // components
 import { Loading } from './Loading'
-import { Page404 } from './Page404'
+import { ContinueReading } from 'components/Continue'
 import { Footer } from './Footer'
 import Head from 'components/Head'
 
@@ -33,10 +33,10 @@ const CollectionRow = dynamic(
 
 export const NotionPage: React.FC<types.PageProps> = ({
   recordMap,
-  error,
   pageId,
   footerData,
-  darkMode
+  darkMode,
+  locked
 }) => {
   const router = useRouter()
   const lite = useSearchParam('lite')
@@ -53,8 +53,8 @@ export const NotionPage: React.FC<types.PageProps> = ({
   const keys = Object.keys(recordMap?.block || {})
   const block = recordMap?.block?.[keys[0]]?.value
 
-  if (error || !keys.length || !block) {
-    return <Page404 pageId={pageId} error={error} />
+  if (locked) {
+    return <ContinueReading />
   }
 
   const title = getBlockTitle(block, recordMap)

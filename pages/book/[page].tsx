@@ -16,9 +16,7 @@ export const getServerSideProps = withSession(async function (props) {
   
     const user = req.session.get('user')
     if ((user === undefined && !freeUrls.includes(page))) {
-      res.setHeader('location', '/continue')
-      res.statusCode = 302
-      return { props: {} }
+      return { props: { locked: true } }
     } else if (!isAuthorized(user, 'BOOK')) { // TODO implement proper authorization check
       res.setHeader('location', '/')
       res.statusCode = 302

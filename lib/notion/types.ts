@@ -28,6 +28,7 @@ export interface PageProps {
     }
   },
   darkMode?: any
+  locked?: boolean
 }
 
 export interface Model {
