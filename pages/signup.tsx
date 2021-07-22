@@ -288,7 +288,7 @@ export default function Signup() {
     return () => {
       win.FCD = null
       delete win.FCD
-      setBgView('default') // to make sure it's cleaned up on back navigation 
+      setBgView('index') // to make sure it's cleaned up on back navigation 
     }
   }, [])
 
@@ -672,7 +672,7 @@ export default function Signup() {
   }, [cartOpen])
   
   return (
-    <Box w='100%' mb={!isMobile ? '120px' : null} pointerEvents='auto' minH={mobileStep === 0 ? '525px' : mobileStep === 3 ? '770px' : '570px'} mt={isMobile && currentPage !== 3 ? '75px' : null}>
+    <Box w='100%' mb={!isMobile ? '120px' : null} minH={mobileStep === 0 ? '525px' : mobileStep === 3 ? '770px' : '570px'} mt={isMobile && currentPage !== 3 ? '75px' : null}>
       <Head title='Signup • Full Context Development' loadPaddle={true} />
       {isMobile && currentPage !== 3 && <Flex w='100%' h={!cartOpen ? '60px' : accountType === 'team' ? '260px' : '220px'} align='flex-start' justify='space-between' pos='fixed' top={marginTopsNotAtTop} transition='top 0.5s ease-in-out, height 0.2s ease-out' zIndex='2' bg='#215dcce6' p='18px 20px 0 20px' backdropFilter='blur(3px)' wrap='wrap'>
         <Flex w={mobileStep === 3 ? '60%' : '90%'} align='center'>

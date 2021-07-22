@@ -9,6 +9,7 @@ import {
   Td,
   Text,
   Box,
+  Tag,
 } from '@chakra-ui/react'
 import { IoSunnyOutline, IoMoonSharp } from 'react-icons/io5'
 import { FaBook, FaBookReader } from 'react-icons/fa'
@@ -26,7 +27,6 @@ import { noBg, noOutline } from 'elements/Button'
 import { MobileContext } from 'contexts/MobileProvider'
 import useClickOutside from 'hooks/useClickOutside'
 import { UserContext } from 'contexts/UserProvider'
-import { VscUnlock } from 'react-icons/vsc'
 
 let lastScroll = Date.now()
 let manualContentNavigation = false
@@ -342,14 +342,17 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
                     </TOCLink>
                   </NextLink>
                   {!user.loggedIn && entry.free && (
-                    <Icon
-                      as={VscUnlock}
-                      color='green.600'
+                    <Tag
+                      colorScheme='green'
+                      boxShadow='md'
+                      fontSize='0.8rem'
+                      minH='1.1rem'
+                      paddingInlineStart='var(--chakra-space-1)'
+                      paddingInlineEnd='var(--chakra-space-1)'
                       pos='absolute'
-                      right='30px'
-                      top='10px'
-                      fontSize='1rem'
-                    />
+                      top={entry.path === 'intro' ? '7px' : '12px'}
+                      right='35px'
+                    >Free</Tag>
                   )}
                   {isCurrent && hasSub && (
                     <Box

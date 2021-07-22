@@ -77,6 +77,7 @@ export default function SiteLayout(props) {
         setAtTop(false)
       }
     }
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
 
     return () => {
@@ -130,7 +131,6 @@ export default function SiteLayout(props) {
         m='0 auto'
         mt={siteMarginTops}
         h='100%'
-        pointerEvents='none'
         {...props}
       >
         {propsChildren}

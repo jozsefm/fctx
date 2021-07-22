@@ -1,5 +1,5 @@
 import { Ref, useCallback, useContext, useEffect, useRef, useState } from 'react'
-import { Flex, Heading, List, ListIcon, ListItem, Text, Button, Icon, useColorModeValue, Box, Center, Stack, Divider, Link } from '@chakra-ui/react'
+import { Flex, Heading, List, ListIcon, ListItem, Text, Icon, useColorModeValue, Box, Center, Stack, Divider, Link } from '@chakra-ui/react'
 import { CheckIcon } from '@chakra-ui/icons'
 import styled from '@emotion/styled'
 import { motion, useMotionValue } from 'framer-motion'
@@ -18,7 +18,8 @@ import { FaLaptopCode, FaRegGrimace } from 'react-icons/fa'
 import { FlexGrid } from 'components/FlexGrid'
 import { RiUserStarLine } from 'react-icons/ri'
 import { BiPulse } from 'react-icons/bi'
-import { IoMdRocket } from 'react-icons/io'
+import { IoIosHeartEmpty, IoMdRocket } from 'react-icons/io'
+import { LinkButton } from 'elements/Button'
 
 const fontSizes = ['2.7rem', '2.9rem', '65px', '80px']
 const headingLh = ['2.8rem', '3.1rem', '68px', '83px']
@@ -165,7 +166,7 @@ export default function Index() {
               Then surely we are all well trained in the art of making tech decisions. Aren't we?
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.4' mb='15px' w={textW90} p={textP20} >
-              What's your decision making strategy? Do you have an established system to follow? Can you find the factors that determine the fit of tools for the task?
+              Do you have an established system to follow? Can you find the factors that determine the fit of tools for the task?
               Are you familiar with the important properties of code and software? How do you identify what's relevant and what's not for a project?
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.4' mb='35px' w={textW90} p={textP20} >
@@ -197,9 +198,13 @@ export default function Index() {
               I also could make the decisions good enough, like most of us. The common wisdom is quite all right, there are managers, business analysts and UX designers
               to handle what we can't and if they fail, we are agile. Through the fast feedback loop we can experiment and eventually come up with the right solutions.
             </Text>
+            <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.4' mb='15px' w={textW90} p={textP20} >
+              Except when not. Organizations get buried under technical debt, developers are running away from the projects taking all the domain knowledge with themselves.
+              Politics, personal connections and business incentives can lead to catastrophic decisions while masquerading as the savior of the company.
+            </Text>
             <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.4' mb='35px' w={textW90} p={textP20} >
-              Except when not. Organizations get buried under technical debt, developers are running away from the project taking all the domain knowledge with themselves.
-              Politics, personal connections and business incentives can lead to catastrophic decisions while masquerading as the saviour of the company. 
+              Or you might be a freelancer who's unknowingly missing out on opportunities to deliver extra value for the client because you lack
+              some of the complex insight into the relationship of tech and business value. The same might go if you are building your own product.
             </Text>
             <Text textAlign='center' fontSize={introIconLgFs} color='#000' mb='5px'>
               <Icon as={IoMdRocket} />
@@ -209,8 +214,14 @@ export default function Index() {
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.4' mb='15px' w={textW90} p={textP20} >
               I wanted to do better. That's why I decided to get to the bottom of this topic and I invite you to come along.
+              To make the best decisions possible we need to understand the context of our projects.
+              What are the factors that influence its financial success? What are the exact problems of our users we are trying to solve?
+              What makes them satisfied? How does a technology affect the productivity of the developers?
+              And most importantly how do we translate these to technical requirements?
+            </Text>
+            <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.4' mb='15px' w={textW90} p={textP20} >
               Through this book you will learn how to systemically analyze the needs of a project and how to identify
-              the required technical attributes to meet them. It works in the opposite direction as well, you will learn to
+              the necessary technical attributes to meet them. It works in the opposite direction as well, you will learn to
               examine any software technology, define its properties and tell what kind of effects it might have on a project's performance.
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.4' mb='15px' w={textW90} p={textP20} >
@@ -236,10 +247,10 @@ export default function Index() {
               <Icon as={RiUserStarLine} />
             </Text>
             <Text textAlign='start' fontSize={introHeaderFs} color='#000' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
-              Making better tech decisions will immensely pay off for your career progress.
+              Making better tech decisions will immensely pay off for your career progress or business.
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.4' mb='55px' w={textW90} p={textP20} >
-              It's an essential skill, we as an indursty neglected so far. It's time to change that!
+              It's an essential skill for every developer, we as an indursty neglected so far. It's time to change that!
             </Text>
           </Flex>
 
@@ -251,8 +262,8 @@ export default function Index() {
                     With the Full Context Sofware Development <Text as='span' color='blue.500'>online book</Text> you can level up your
                     technical decision making skills and much more
                   </Text>
-                  <Button
-                    pointerEvents='auto'
+                  <LinkButton
+                    lh='40px'
                     variant='outline'
                     colorScheme='blue'
                     textAlign='center'
@@ -267,13 +278,13 @@ export default function Index() {
                     _hover={AlternateStartStyle}
                     _focus={AlternateStartStyle}
                   >
-                    <Link href='/book/intro' as={NextLink}>START RIGHT NOW</Link>
-                  </Button>
+                    <Link href='/signup' as={NextLink}>START RIGHT NOW</Link>
+                  </LinkButton>
                   <Text textAlign='center' fontSize='1.1rem' color='#fff' lineHeight='1.6rem' w='80%'  mb={orMb}>
                     or
                   </Text>
-                  <Button
-                    pointerEvents='auto'
+                  <LinkButton
+                    lh='40px'
                     variant='outline'
                     colorScheme='blue'
                     textAlign='center'
@@ -282,12 +293,12 @@ export default function Index() {
                     fontSize={checkToCFs}
                     mb={checkToCMb}
                     boxShadow='0px 5px 15px 0px #000'
-                    minW='199px'
+                    minW='280px'
                     _hover={AlternateCheckStyle}
                     _focus={AlternateCheckStyle}
                   >
                     <Link href='/book' as={NextLink}>CHECK THE TABLE OF CONTENTS</Link>
-                  </Button>
+                  </LinkButton>
                   <Text textAlign='start' fontSize={onlineBookDescFs} color='#fff' lineHeight='1.3' mb='30px' w='80%' minW='285px' p={onlineBookDescP} fontFamily='Roboto, georgia, serif'>
                     The material will equip you with an invaluable mindset and practical tools to handle technical questions of any scale by teaching you:
                   </Text>
@@ -332,7 +343,7 @@ export default function Index() {
                 </Flex>
               </RevealBox>
             </IntersectionObserver>
-            {isMobile && <Divider orientation='horizontal' borderColor='#c7c7c7' w={dividerW}/>}
+            {isMobile && <Divider orientation='horizontal' borderColor='#c7c7c7' w={dividerW} />}
             <IntersectionObserver
               direction='column'
               w={featuresW}
@@ -352,6 +363,42 @@ export default function Index() {
                   border={isMobile ? null : '1px solid #e0e0e0'}
                   borderRadius='6px'
                   minH='314px'
+                >
+                  <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
+                    💭 + 🌐
+                  </Text>
+                  <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
+                    Deep understanding of the full context
+                  </Text>
+                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='15px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
+                    All the essential knowledge about the effects of related fields on development and our influence over them.
+                  </Text>
+                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
+                    So you can represent the engineering point of view throughout the whole organization.
+                  </Text>
+                </Flex>
+              </RevealBox>
+            </IntersectionObserver>
+            {isMobile && <Divider orientation='horizontal' borderColor='#c7c7c7' w={dividerW}/>}
+            <IntersectionObserver
+              direction='column'
+              w={featuresW}
+              justify='flex-start'
+              align='center'
+              m='0 15px 15px 0'
+              pos='relative'
+              right='-7px'
+            >
+              <RevealBox>
+                <Flex
+                  justify='flex-start'
+                  align='center'
+                  direction='column'
+                  p='30px 0 0 0'
+                  bg={isMobile ? null : '#f5f5f5'}
+                  border={isMobile ? null : '1px solid #e0e0e0'}
+                  borderRadius='6px'
+                  minH='334px'
                 >
                   <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
                     ⛩️ + 📊
@@ -404,42 +451,6 @@ export default function Index() {
                 </Flex>
               </RevealBox>
             </IntersectionObserver>
-            {isMobile && <Divider orientation='horizontal' borderColor='#c7c7c7' w={dividerW}/>}
-            <IntersectionObserver
-              direction='column'
-              w={featuresW}
-              justify='flex-start'
-              align='center'
-              m='0 15px 15px 0'
-              pos='relative'
-              right='-7px'
-            >
-              <RevealBox>
-                <Flex
-                  justify='flex-start'
-                  align='center'
-                  direction='column'
-                  p='30px 0 0 0'
-                  bg={isMobile ? null : '#f5f5f5'}
-                  border={isMobile ? null : '1px solid #e0e0e0'}
-                  borderRadius='6px'
-                  minH='334px'
-                >
-                  <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
-                    🗺️ + 👨‍🔧
-                  </Text>
-                  <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
-                    Practical ways to apply this knowledge
-                  </Text>
-                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='15px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    In the everyday programming work, high level decision making or when you need to convince a manager.
-                  </Text>
-                  <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    To ensure that whole projects can be executed while keeping a laser focus on the real value of our work.
-                  </Text>
-                </Flex>
-              </RevealBox>
-            </IntersectionObserver>
             {isMobile && <Divider orientation='horizontal' borderColor='#c7c7c7' w={dividerW} />}
             <IntersectionObserver
               direction='column'
@@ -459,19 +470,19 @@ export default function Index() {
                   bg={isMobile ? null : '#f5f5f5'}
                   border={isMobile ? null : '1px solid #e0e0e0'}
                   borderRadius='6px'
-                  minH='328px'
+                  minH='314px'
                 >
                   <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
-                    💭 + 🌐
+                    🗺️ + 👨‍🔧
                   </Text>
                   <Text textAlign='center' fontSize='1.75rem' color='#000' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
-                    Deep understanding of the full context
+                    Practical ways to apply this knowledge
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='15px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    All the essential knowledge about the effects of related fields on development and our influence over them.
+                    In the everyday programming work, high level decision making or when you need to convince a manager.
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='#000' lineHeight='1.3' mb='30px' w='70%' minW='292px' fontFamily='Roboto, georgia, serif'>
-                    So you can represent the engineering point of view throughout the whole organization.
+                    To ensure that whole projects can be executed while keeping a laser focus on the real value of our work.
                   </Text>
                 </Flex>
               </RevealBox>
@@ -521,8 +532,8 @@ export default function Index() {
               <Text textAlign='center' fontSize='2rem' color='#fff' fontWeight='700' lineHeight='1.1' mb='15px'>
                 Pricing
               </Text>
-              <Text textAlign='center' fontSize='1.5rem' color='blue.500' fontWeight='700' lineHeight='1.1' mb='25px' w='80%' fontStyle='italic' >
-                50% Early Access Discount until November 2021
+              <Text textAlign='center' fontSize='1.5rem' color='blue.500' fontWeight='700' lineHeight='1.1' mb='25px' w='82%' fontStyle='italic' >
+                ~50% Early Access Discount until November 2021
               </Text>
               <DragSlider>
                 <Card
@@ -561,7 +572,7 @@ export default function Index() {
                 expected business outcomes.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.3' mb='20px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
-                This book is the result of my work on solving these problems. I'm convinced that every developer, regardless their level, has a lot to gain
+                This book is the result of my work on solving these problems. I'm convinced that every developer, regardless of their level, has a lot to gain
                 from it.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='#000' lineHeight='1.3' mb='20px' w='90%' minW='292px' p='0 20px' fontFamily='Roboto, georgia, serif'>
@@ -570,20 +581,47 @@ export default function Index() {
               </Text>
             </Flex>
           </Flex>
-          <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#1779ea' pos='relative' color='white'>
-            <Icon as={VscCalendar} fontSize='2.5rem' mt='10px'/>
-            <Text textAlign='center' fontSize='1.75rem' fontWeight='700' lineHeight='1.1' mt='10px' mb='20px' w='90%' minW='260px' >
+          <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#212020' pos='relative' color='#fff'>
+            <Icon as={VscCalendar} fontSize='2.5rem' mt='60px'/>
+            <Text textAlign='center' fontSize='1.75rem' fontWeight='700' mt='10px' lineHeight='1.1' w='90%' minW='260px' >
               What's coming next?
             </Text>
           </Flex>
-          <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='30px 0 15px 0' mt='30px' pos='relative' color='#000' maxW='670px'>
-            <Text textAlign='start' fontSize={introTextFs} lineHeight='1.3' mb='10px' w='80%' minW='292px' fontFamily='Roboto, georgia, serif'>
-              This site with all it's content is released in early access right now. It means the things are just heading towards the first stage of my plan.
-            </Text>
-            <Text textAlign='start' fontSize={introTextFs} lineHeight='1.3' mb='50px' w='80%' minW='292px' fontFamily='Roboto, georgia, serif'>
-              Down the road are major features like the audio version of the book and additional video content to give more help in applying this knowledge.
-              All of these will be released free of charge for the existing users. I also have a lot of other ideas and works in progress I plan to reveal in the future.
-            </Text>
+          <Flex w='100%' bg='#212020' justify='center'>
+            <Flex direction='column' justify='center' align='center' p='30px 0 15px 0' mt='10px' mb='100px' pos='relative' color='#fff' maxW='696px'>
+              <Text textAlign='start' fontSize={introTextFs} lineHeight='1.3' mb='30px' w='80%' minW='292px' fontFamily='Roboto, georgia, serif'>
+                This site with all it's content is released in early access right now. It means the things are just heading towards the first stage of our plan.
+                There might be some rough edges here and there, despite our best effort. Please let us know if you encounter problems.
+              </Text>
+              <Text
+                textAlign='center'
+                fontSize={introTextFs}
+                lineHeight='1.3'
+                w='80%'
+                minW='292px'
+                fontFamily='Roboto, georgia, serif'
+                fontWeight='bold'
+              >
+                Once the current situation is stable we will work on features like
+              </Text>
+              <List
+                spacing={2.5}
+                textAlign='start'
+                m='30px 0'
+                fontSize={introTextFs}
+                w='auto'
+                pl='20px'
+              >
+                <ListItem><ListIcon as={IoIosHeartEmpty} color='red.500' />New chapters with related topics</ListItem>
+                <ListItem><ListIcon as={IoIosHeartEmpty} color='red.500' />The audio version of the book</ListItem>
+                <ListItem><ListIcon as={IoIosHeartEmpty} color='red.500' />Additional video content</ListItem>
+                <ListItem><ListIcon as={IoIosHeartEmpty} color='red.500' />A more interactive learning enviornment</ListItem>
+              </List>
+              <Text textAlign='start' fontSize={introTextFs} lineHeight='1.3' w='80%' minW='292px' fontFamily='Roboto, georgia, serif'>
+                Most of these will be released free of charge for the existing users. <br />
+                There's a lot more going on behind the scenes, so stay in the loop though our communities and the site.
+              </Text>
+            </Flex>
           </Flex>
         </Flex>
       )}
@@ -669,8 +707,8 @@ const Card = ({ first = false, title, features }) => {
             })}
           </List>
 
-          <Button
-            pointerEvents='auto'
+          <LinkButton
+            lh='40px'
             mt={10}
             w='full'
             bg='blue.400'
@@ -679,9 +717,9 @@ const Card = ({ first = false, title, features }) => {
             boxShadow='0 5px 20px 0px rgb(72 129 187 / 43%)'
             _hover={AlternateStyle}
             _focus={AlternateStyle}>
-            {first ? 'Start Learning' : 'Create Your Team'}
-          </Button>
-          <Text fontSize='sm' textAlign='center' color='#696969' mt='20px'>see <Text as='span' decoration='underline'>Features</Text> for details</Text>
+            <Link href={first ? '/signup?at=p' : '/signup?at=o'} as={NextLink}>{first ? 'Start Learning' : 'Create Your Team'}</Link>
+          </LinkButton>
+          <Text fontSize='sm' textAlign='center' color='#696969' mt='20px'>see <Text as='span' decoration='underline'><Link href='/features' as={NextLink}>Features</Link></Text> for details</Text>
         </Box>
       </Box>
     </Center>

@@ -83,7 +83,7 @@ const PageContent = () => {
   }, [user])
 
   return (
-    <Box minW='790px' pointerEvents='auto'>
+    <Box minW='790px'>
       {view === 'org'
         ? <OrganizationView
             teams={teams}

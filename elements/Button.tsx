@@ -61,3 +61,17 @@ export const TransparentButtonFocusStyles = {
 export const TransparentButtonActiveStyles = {
   bg: 'none'
 }
+
+const FilteringButton = ({ pl = '0', lh = '0', ...rest }) => <Button {...rest} />
+
+export const LinkButton = styled(FilteringButton)`
+a {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding-left: ${({ pl }) => pl ? pl : '0'};
+  line-height: ${({ lh }) => lh ? lh : '0'};
+}
+`

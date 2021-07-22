@@ -275,7 +275,7 @@ export default function MyAccount({ ssrUser }) {
   
   return <>
     <Head title='My Account • Full Context Development' />
-    <Flex minW='790px' justifyContent='center' flexDir='column' pointerEvents='auto'>
+    <Flex minW='790px' justifyContent='center' flexDir='column'>
       {error
         ? <GroupLoadErrorState groupType='account' onRetry={loadProfile} />
         : <>
