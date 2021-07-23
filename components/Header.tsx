@@ -175,8 +175,8 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, isNavigating, bo
         variant='outline'
         rounded='md'
         fontWeight='400'
-        color={bookView ? 'white' : (isMobile && showMenu) ? 'white' : !atTop ? 'black' : 'white'}
-        borderColor={bookView ? 'white' : (isMobile && showMenu) ? 'white' : !atTop ? 'black' : 'white'}
+        color={bookView ? 'white' : (isMobile && showMenu) ? 'white' : !atTop ? 'rgb(55, 65, 81)' : 'white'}
+        borderColor={bookView ? 'white' : (isMobile && showMenu) ? 'white' : !atTop ? 'rgb(55, 65, 81)' : 'white'}
         onClick={onOpen}
         _hover={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
         _active={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
@@ -454,8 +454,8 @@ function getMenuState({ isMobile, showMenu, padding, atTop, isMedium, bookView, 
     p: padding || (atTop || showMenu ? 8 : isMedium ? 1 : 4),
     bb: !bookView && !atTop ? '1px solid rgba(150,150,150,0.7)' : null,
     bgc: (bookView ? background : (atTop || showMenu) ? background : 'white') + ' !important',
-    c: bookView ? 'white' : (isMobile && showMenu) || (!isMobile && atTop) ? 'white' : 'black',
+    c: bookView ? 'white' : (isMobile && showMenu) || (!isMobile && atTop) ? 'white' : 'rgb(55, 65, 81)',
     ls: isMobile && !showMenu && atTop ? '33px' : null,
-    mc: bookView ? 'white' : atTop || showMenu ? 'white' : 'black'
+    mc: bookView ? 'white' : atTop || showMenu ? 'white' : 'rgb(55, 65, 81)'
   }
 }
