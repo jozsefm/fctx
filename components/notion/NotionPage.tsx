@@ -21,13 +21,16 @@ import Head from 'components/Head'
 import styles from './styles.module.css'
 
 const Collection = dynamic(() =>
-  import('react-notion-x').then((notion) => notion.Collection)
+  import('react-notion-x').then((notion) => notion.Collection),
+  {
+    ssr: true
+  }
 )
 
 const CollectionRow = dynamic(
   () => import('react-notion-x').then((notion) => notion.CollectionRow),
   {
-    ssr: false
+    ssr: true
   }
 )
 
@@ -38,6 +41,9 @@ export const NotionPage: React.FC<types.PageProps> = ({
   darkMode,
   locked
 }) => {
+  if (locked) {
+    return <ContinueReading />
+  }
   const router = useRouter()
   const lite = useSearchParam('lite')
 
@@ -53,8 +59,9 @@ export const NotionPage: React.FC<types.PageProps> = ({
   const keys = Object.keys(recordMap?.block || {})
   const block = recordMap?.block?.[keys[0]]?.value
 
-  if (locked) {
-    return <ContinueReading />
+  // to enable redirecting on not found pages otherwise it throw an error and died here
+  if (!block || !recordMap) {
+    return null
   }
 
   const title = getBlockTitle(block, recordMap)

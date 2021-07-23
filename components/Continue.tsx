@@ -1,13 +1,20 @@
 import { Flex, Text, Icon, Link } from '@chakra-ui/react'
 import NextLink from 'next/link'
-import Head from 'components/Head'
 import { VscUnlock } from 'react-icons/vsc'
 import { LinkButton } from 'elements/Button'
+import useExternalColorModeValue from 'hooks/useExternalColorModeValue'
+
+const lightAlt = {
+  backgroundColor: '#ccc',
+  borderColor: '#aaa'
+}
+const darkAlt = {
+  backgroundColor: 'black'
+}
 
 export const ContinueReading = () => {
   return (
-    <Flex direction='column' justify='flex-start' align='center'>
-      <Head title='Continue Reading • Full Context Development' />
+    <Flex direction='column' justify='flex-start' align='center' color={useExternalColorModeValue('#2f3437', '#f9f9f9')}>
       <Text textAlign='center' p='0 20px 0 45px' maxW='680px' fontSize='1.6rem' lineHeight='2.1rem'>We are really happy that you are interested in learning more about Full Context Software Development!</Text>
       <Text textAlign='center' m='20px 0' maxW='680px' fontSize='2rem' >🔏</Text>
       <Text textAlign='start' p='0 30px 0 45px' maxW='680px'>
@@ -19,14 +26,17 @@ export const ContinueReading = () => {
         pl='30px'
         variant='outline'
         textAlign='center'
-        color='#777'
+        color={useExternalColorModeValue('#777', '#d6d6d6')}
         fontWeight='500'
         fontSize='1rem'
         mt='50px'
         shadow='xl'
-        bg='#f5f5f5'
-        border='1px solid #e0e0e0'
-        minW='230px'>
+        bg={useExternalColorModeValue('#f5f5f5', '#171717')}
+        borderColor={useExternalColorModeValue('#e0e0e0', '#171717')}
+        minW='230px'
+        _hover={useExternalColorModeValue(lightAlt, darkAlt)}
+        _focus={useExternalColorModeValue(lightAlt, darkAlt)}
+      >
         <Icon
           as={VscUnlock}
           fontSize='1.3rem'

@@ -27,6 +27,7 @@ import { noBg, noOutline } from 'elements/Button'
 import { MobileContext } from 'contexts/MobileProvider'
 import useClickOutside from 'hooks/useClickOutside'
 import { UserContext } from 'contexts/UserProvider'
+import { ErrorBoundary } from 'components/ErrorBoundary'
 
 let lastScroll = Date.now()
 let manualContentNavigation = false
@@ -68,6 +69,7 @@ const globalCss = css`
 
   .dark-mode {
     background: var(--bg-color);
+
     #page-header {
       background: var(--bg-color);
       border-bottom: none;
@@ -88,12 +90,16 @@ const globalCss = css`
       }
 
       a span.title {
-          color: white;
+        color: #d4d4d4;
       }
 
       a p {
         color: #a5a5a5;
       }
+    }
+
+    .locked.buttons {
+      border-bottom: none;
     }
   }
 
@@ -163,6 +169,18 @@ const globalCss = css`
         }
       }
     }
+  }
+
+  .locked.buttons {
+    position: absolute;
+    right: 0;
+    top: 60px;
+    height: 56px;
+    width: 100vw;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    border-bottom: 1px solid rgba(150,150,150,0.3);
   }
 `
 
@@ -382,7 +400,7 @@ export default function BookLayout(props) {
   const [closeToc, setCloseToc] = useState(false)
   const [tocOpened, setTocOpened] = useState(false)
   const [darkModeDetected, setDarkModeDetected] = useState(false)
-  const {isMobile} = useContext(MobileContext)
+  const {isMobile, isLarge} = useContext(MobileContext)
   const [readMode, setReadMode] = useState(false)
   const TOC = useRef([])
   const contentRef: any = useRef()
@@ -400,10 +418,10 @@ export default function BookLayout(props) {
   // visible as a free user. I had no idea why was it not visible when logged in.
   const [ keepPosition, setKeepPosition ] = useState(true)
 
-  // const lockedContent = useMemo(() => {
-  //   let page = (router.asPath as string).replace('/book/', '')
-  //   return user.loggedIn ? false : !freeUrls.includes(page)
-  // }, [router.asPath, user])
+  const lockedContent = useMemo(() => {
+    let page = (router.asPath as string).replace('/book/', '')
+    return user.loggedIn ? false : !freeUrls.includes(page)
+  }, [router.asPath, user])
 
   let route = ''
   if (process.browser) {
@@ -499,7 +517,7 @@ export default function BookLayout(props) {
     }
     router.events.on('routeChangeComplete', handleRouteChangeComplete)
 
-    const handleRouteChangeStart = (url) => {
+    const handleRouteChangeStart = () => {
       const toLeave = router.query.page
       const TOCIndex = navConfig.findIndex(entry => {
         return entry.path === toLeave
@@ -516,14 +534,42 @@ export default function BookLayout(props) {
     }
     router.events.on('routeChangeStart', handleRouteChangeStart)
 
-    createContentHeader(contentRef, customNotionTopBarRef, notionHeaderRef, setKeepPosition)
+    createContentHeader(contentRef, customNotionTopBarRef, notionHeaderRef)
 
     return () => {
       observer.disconnect()
       router.events.off('routeChangeComplete', handleRouteChangeComplete)
       router.events.off('routeChangeStart', handleRouteChangeStart)
     }
+
   }, [TOC, router])
+
+  // This effect can't be merged with the previous, in fact it got split, because
+  // the user dependency makes it run twice on page loads when logged in and
+  // the first effect would render the customNotionTopBar twice messing it up.
+  useEffect(() => {
+    const handleRouteChangeComplete = (url) => {
+      if (url.startsWith('/book')) {
+        let page = url.replace('/book/', '')
+        // the topBar is part of the notionContent if navigating from such a page
+        // we need to put it back to the standard layout to be able to display it on the continue page
+        // otherwise it would simply be gone from the DOM with the notion content.
+        if (!user.loggedIn && !freeUrls.includes(page)) {
+          const parent = contentRef.current
+          const customTopBar = customNotionTopBarRef.current
+          customTopBar?.parentNode?.removeChild(customTopBar)
+          parent?.parentNode?.appendChild(customTopBar)
+  
+        }
+      }
+    }
+    router.events.on('routeChangeComplete', handleRouteChangeComplete)
+
+
+    return () => {
+      router.events.off('routeChangeComplete', handleRouteChangeComplete)
+    }
+  }, [router, user])
 
   // this is also a workaround, for some reason both the sun and moon icons were displayed on initial render no matter how
   // I tried to use binary logic like darkMode.value ? ... : ... or {darkMode.value && ...} {!darkMode.value && ...} to only render one
@@ -576,7 +622,7 @@ export default function BookLayout(props) {
   )
 
   const propsChildren = useMemo(() => {
-    return cloneElement(props.children, { darkMode: darkMode.value, freeView: props.freeView })
+    return cloneElement(props.children, { darkMode: darkMode.value })
   }, [props.children, darkMode.value])
 
   const toggleReadMode = useCallback(() => {
@@ -584,7 +630,7 @@ export default function BookLayout(props) {
   }, [readMode])
   
   return (
-    <>
+    <ErrorBoundary>
       <Global styles={globalCss} />
       <Header background='rgb(36, 41, 46)' padding='14px' fontStyles={headingFontStyles} bookView />
       <Flex
@@ -593,7 +639,7 @@ export default function BookLayout(props) {
         w='100%'
         m='0 auto'
         id='page-wrapper'
-        className={router.asPath.replaceAll('/', '').replace('book', '')}
+        className={router.asPath.replaceAll('/', '').replace('book', '')} // to be able to add chapter specific css styling
       >
         {router.asPath !== '/book' && <AsideWrapper className={`${readMode ? 'readMode' : ''} ${pageLoaded && pageLoadedSet ? 'displayed' : ''}`} ref={targetRef}>
           <Aside>
@@ -603,11 +649,20 @@ export default function BookLayout(props) {
           </Aside>
         </AsideWrapper>}
 
-        <Box ref={contentRef} w='100%' id='content' className={keepPosition ? 'position-keeper' : null}>
+        <Box
+          ref={contentRef}
+          w='100%'
+          id='content'
+          className={router.asPath !== '/book' && keepPosition ? 'position-keeper' : null}
+          pos={router.asPath !== '/book' && lockedContent ? 'absolute' : null}
+          top={router.asPath !== '/book' && lockedContent ? '0' : null}
+          pt={router.asPath !== '/book' && lockedContent ? '20vh' : null}
+          pl={router.asPath !== '/book' && lockedContent && !readMode && isLarge ? '255px' : null}
+        >
           {propsChildren}
         </Box>
-        
-        <Box ref={customNotionTopBarRef} className={'buttons'} display={router.asPath === '/book' ? 'none' : 'block'}>
+
+        <Box ref={customNotionTopBarRef} className={(lockedContent ? 'locked ' : '') + 'buttons'} display={router.asPath === '/book' ? 'none !important' : 'block'}>
           <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline}>
             <Icon as={HiSpeakerphone} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
           </Button>
@@ -625,8 +680,9 @@ export default function BookLayout(props) {
             }
           </Button>
         </Box>
+        
       </Flex>
-    </>
+    </ErrorBoundary>
   )
 }
 
@@ -674,7 +730,7 @@ function createContentTOC(contentRef, url, navConfig, TOC, observer) {
   }
 }
 
-function createContentHeader(contentRef, customNotionTopBarRef, notionHeaderRef, setKeepPosition) {
+function createContentHeader(contentRef, customNotionTopBarRef, notionHeaderRef) {
   const notionPage: HTMLElement = contentRef?.current?.querySelector('.notion-page-scroller')
   if (notionPage) { // on root /book it's not there
     const notionHeader = contentRef?.current?.querySelector('.notion-header')

@@ -22,8 +22,8 @@ export default function BookOverview() {
       minH='100vh'
       mt='60px'
       mb='80px'
-      bg={useExternalColorModeValue('#f9f9f9', '#2f3437')
-    }>
+      bg={useExternalColorModeValue('#f9f9f9', '#2f3437')}
+    >
       <Heading
         as='h1'
         size={isMobile ? 'xl' : '3xl'}

@@ -20,7 +20,7 @@ export class ErrorBoundary extends React.Component {
     const ownState: any = this.state
     if (ownState.hasError) {
       // You can render any custom fallback UI
-      return <h1>Something went wrong.</h1>
+      return <h1>We are extremely sorry but something went really wrong and the book view crashed. Please refresh the page and let us know about this incident.</h1>
     }
 
     return this.props.children

@@ -8,9 +8,14 @@ import { MobileContext } from 'contexts/MobileProvider'
 const StyledFooter = styled.footer`
   width: var(--notion-max-width);
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
+  align-items: center;
   justify-content: space-around;
   margin-bottom: 80px;
+
+  @media screen and (min-width: 48em) {
+    flex-direction: row;
+  }
 `
 
 const NavigationBox: any = styled.a`

@@ -1,8 +1,4 @@
 import { ExtendedRecordMap } from 'notion-types'
-import { uuidToId, parsePageId } from 'notion-utils'
-
-import { Site } from './types'
-// import { includeNotionIdInUrls } from './config'
 import { getCanonicalPageId } from './get-canonical-page-id'
 
 // include UUIDs in page URLs during local development but not in production
