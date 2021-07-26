@@ -21,6 +21,7 @@ import { BiPulse } from 'react-icons/bi'
 import { IoMdRocket } from 'react-icons/io'
 import { LinkButton } from 'elements/Button'
 import { GiTechnoHeart } from 'react-icons/gi'
+import { MdTimeline } from 'react-icons/md'
 
 const fontSizes = ['2.7rem', '2.9rem', '65px', '80px']
 const headingLh = ['2.8rem', '3.1rem', '68px', '83px']
@@ -118,20 +119,6 @@ export default function Index() {
           >
             Learn the <Text as='span' color='#2850e0'>right</Text> way {isMobile ? <br /> : null} to make tech decisions
           </Text>
-
-          {/* <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#fff' fontWeight='500' fontSize='1rem' mb='15px' boxShadow='0px 5px 15px 0px #c1c1c1' bg='#1779ea' border='none' minW='200px'>
-            START RIGHT NOW
-          </Button>
-          <Button pointerEvents='auto' variant='outline' colorScheme='blue' textAlign='center' color='#000' fontWeight='500' fontSize='1rem' mb='20px' boxShadow='0px 5px 15px 0px #c1c1c1' minW='199px'>
-            <Link href='/book' as={NextLink}>READ FREE CHAPTERS</Link>
-          </Button>
-          <Text textAlign='center' fontSize='1.1rem' color='#000' lineHeight='1.6rem' w='80%'  mb='5px'>
-            or
-          </Text>
-          <Icon as={CgPlayButtonO} fontSize='4rem' color='#2b6cb094' mb='15px'/>
-          <Text textAlign='center' fontSize='1.3rem' color='#000' lineHeight='1.6rem' w='80%' mb='30px'>
-            Watch the intro
-          </Text> */}
 
           <Flex maxW='620px' direction='column' align='center' fontFamily='Inter, georgia, serif'>
             <Text textAlign='center' fontSize={introIconFs} color='black' mb='15px'>
@@ -244,9 +231,20 @@ export default function Index() {
               We can all improve the results of our work by using them. 
             </Text>
             <Text textAlign='center' fontSize={introIconFs} color='black' mb='10px'>
+              <Icon as={MdTimeline} />
+            </Text>
+            <Text textAlign='center' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
+              It's a continious process
+            </Text>
+            <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
+              The book is called Full Context Software <Text as='span' fontWeight='bold'>Development </Text> because
+              we can't stop tracking the changing business context if we want to ensure high quality results.
+              We need a way of working that helps software engineering teams to keep up with the changes for the whole product lifecycle.
+            </Text>
+            <Text textAlign='center' fontSize={introIconFs} color='black' mb='10px'>
               <Icon as={RiUserStarLine} />
             </Text>
-            <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
+            <Text textAlign='center' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
               Making better tech decisions will immensely pay off for your career progress or business.
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='55px' w={textW90} p={textP20} >
@@ -621,7 +619,7 @@ export default function Index() {
               </List>
               <Text textAlign='start' fontSize={introTextFs} lineHeight='28px' w='80%' minW='292px' fontFamily='Inter, georgia, serif'>
                 We would like to tune this list based on the needs of the community.
-                Feel free to give suggestions, constructive criticism or any feedback.
+                Feel free to give suggestions, constructive criticism or simply tell your opinion. We are listening!
                 Most of the currenty planned updates will be released free of charge for the existing users.
                 There's a lot more going on behind the scenes, so stay in the loop though our communities and the site.
               </Text>
