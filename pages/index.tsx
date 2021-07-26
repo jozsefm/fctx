@@ -44,7 +44,7 @@ const onlineBookMb = {base: '40px', md: '80px'}
 const checkToCMb = {base: '40px', md: '80px'}
 const checkToCFs = {base: '0.9rem', md: '1rem'}
 const introIconFs = {base: '2rem', md: '3rem'}
-const introIconLgFs = {base: '2.1rem', md: '3.2rem'}
+const introIconLgFs = {base: '2.4rem', md: '3.2rem'}
 const introHeaderFs = {base: '1.5rem', md: '1.8rem'}
 const introTextFs = {base: '1.1rem', md: '16px'}
 const startButtonsDir: any = {base: 'column', md: 'row'}
@@ -53,7 +53,7 @@ const spacerMts = ['0', '30px', '0']
 const featuresW = ['100%', '100%', '370px']
 const dividerW = ['86%', '86%', '370px']
 
-const personalFeatures = ['Lifetime Online Access', 'Membership in the Community', 'The Right to Contribute', 'All Future Updates']
+const personalFeatures = ['Lifetime Online Access', 'Community Membership', 'The Right to Contribute', 'All Future Updates']
 const organizationFeatures = ['Flexible Team Sizing', 'Management Capabilities', 'Lifetime Online Access', 'All Future Updates']
 const AlternateStartStyle = {
   bg: 'blue.600',
@@ -106,7 +106,7 @@ export default function Index() {
           <Text
             textAlign='center'
             fontSize={sloganFontSize}
-            color='rgb(55, 65, 81)'
+            color='black'
             lineHeight='1.2'
             m='0 auto 40px auto'
             w='80%'
@@ -134,10 +134,10 @@ export default function Index() {
           </Text> */}
 
           <Flex maxW='620px' direction='column' align='center' fontFamily='Inter, georgia, serif'>
-            <Text textAlign='center' fontSize={introIconFs} color='rgb(55, 65, 81)' mb='15px'>
+            <Text textAlign='center' fontSize={introIconFs} color='black' mb='15px'>
               <Icon as={BsTools} />
             </Text>
-            <Text textAlign='start' fontSize={introHeaderFs} color='rgb(55, 65, 81)' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
+            <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
               Choosing the tools to use and the way to use them are the most impactful decisions software developers can make. 
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w={textW90} p={textP20} >
@@ -159,10 +159,10 @@ export default function Index() {
               Even seemingly small technical choices can build up a huge impact over time, not to mention the by default big ones.
               Migrations, rewrites and changing work methodologies cost companies mind staggering ammounts of money each year. 
             </Text>
-            <Text textAlign='center' fontSize={introIconLgFs} color='rgb(55, 65, 81)' mb='15px'>
+            <Text textAlign='center' fontSize={introIconLgFs} color='black' mb='15px'>
               <Icon as={GrWorkshop} />
             </Text>
-            <Text textAlign='start' fontSize={introHeaderFs} color='rgb(55, 65, 81)' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
+            <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
               Then surely we are all well trained in the art of making tech decisions. Aren't we?
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w={textW90} p={textP20} >
@@ -173,10 +173,10 @@ export default function Index() {
               Most importantly how do you align your choices with the expected business outcomes?
               What about the user needs, or the organizational structure? Do you have a way to follow up with these values over the full lifetime of a project?
             </Text>
-            <Text textAlign='center' fontSize={introIconFs} color='rgb(55, 65, 81)' mb='15px'>
+            <Text textAlign='center' fontSize={introIconFs} color='black' mb='15px'>
               <Icon as={FaRegGrimace} />
             </Text>
-            <Text textAlign='start' fontSize={introHeaderFs} color='rgb(55, 65, 81)' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
+            <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
               Many developers feel lost when facing such questions.
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w={textW90} p={textP20} >
@@ -188,10 +188,10 @@ export default function Index() {
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
               It's especially painful for new leaders, or anyone who tries to prepare for such a position by themselves.
             </Text>
-            <Text textAlign='center' fontSize={introIconLgFs} color='rgb(55, 65, 81)' mb='5px' pos='relative' right='-6px'>
+            <Text textAlign='center' fontSize={introIconLgFs} color='black' mb='5px' pos='relative' right='-6px'>
               <Icon as={BiPulse} />
             </Text>
-            <Text textAlign='center' fontSize={introHeaderFs} color='rgb(55, 65, 81)' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
+            <Text textAlign='center' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
               But we are doing just fine where I work...
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w={textW90} p={textP20} >
@@ -206,17 +206,17 @@ export default function Index() {
               Or you might be a freelancer who's unknowingly missing out on opportunities to deliver extra value for the client because you lack
               some of the complex insight into the relationship of tech and business value. The same might go if you are building your own product.
             </Text>
-            <Text textAlign='center' fontSize={introIconLgFs} color='rgb(55, 65, 81)' mb='5px'>
+            <Text textAlign='center' fontSize={introIconLgFs} color='black' mb='5px'>
               <Icon as={IoMdRocket} />
             </Text>
-            <Text textAlign='center' fontSize={introHeaderFs} color='rgb(55, 65, 81)' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
+            <Text textAlign='center' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
               We should do better!
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w={textW90} p={textP20} >
               I wanted to do better. That's why I decided to get to the bottom of this topic and I invite you to come along.
               To make the best decisions possible we need to understand the context of our projects.
               What are the factors that influence its financial success? What are the exact problems of our users we are trying to solve?
-              What makes them satisfied? How does a technology affect the productivity of the developers?
+              What makes them satisfied? How does technology affect the productivity of the developers?
               And most importantly how do we translate these to technical requirements?
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w={textW90} p={textP20} >
@@ -232,10 +232,10 @@ export default function Index() {
               The approach of the book encapsulates the full context of software. It ventures beyond programming, crossing many professional boundaries
               to enable you to make decisions that take all possible effects into account.
             </Text>
-            <Text textAlign='center' fontSize={introIconFs} color='rgb(55, 65, 81)' mb='10px'>
+            <Text textAlign='center' fontSize={introIconFs} color='black' mb='10px'>
               <Icon as={FaLaptopCode} />
             </Text>
-            <Text textAlign='center' fontSize={introHeaderFs} color='rgb(55, 65, 81)' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
+            <Text textAlign='center' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
               This book is written for all software engineers.
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
@@ -243,10 +243,10 @@ export default function Index() {
               The scale is different, the level of responsibility is different, the impact might be different, what stays the same are the principles that should drive our decisions.
               We can all improve the results of our work by using them. 
             </Text>
-            <Text textAlign='center' fontSize={introIconFs} color='rgb(55, 65, 81)' mb='10px'>
+            <Text textAlign='center' fontSize={introIconFs} color='black' mb='10px'>
               <Icon as={RiUserStarLine} />
             </Text>
-            <Text textAlign='start' fontSize={introHeaderFs} color='rgb(55, 65, 81)' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
+            <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
               Making better tech decisions will immensely pay off for your career progress or business.
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='55px' w={textW90} p={textP20} >
@@ -333,7 +333,7 @@ export default function Index() {
                   <Text textAlign='center' fontSize='1.5rem' lineHeight='1.1' mb='10px' >
                     💳 + <Text as='span' fontSize='1.3rem' >👨‍💻</Text>
                   </Text>
-                  <Text textAlign='center' fontSize='1.75rem' color='rgb(55, 65, 81)' fontWeight='700' lineHeight='1.1' mb='25px' w='90%' maxW='330px'>
+                  <Text textAlign='center' fontSize='1.75rem' color='black' fontWeight='700' lineHeight='1.1' mb='25px' w='90%' maxW='330px'>
                     What is business value for a software engineer
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='15px' w='70%' minW='292px' fontFamily='Inter, georgia, serif'>
@@ -369,7 +369,7 @@ export default function Index() {
                   <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
                     💭 + 🌐
                   </Text>
-                  <Text textAlign='center' fontSize='1.75rem' color='rgb(55, 65, 81)' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
+                  <Text textAlign='center' fontSize='1.75rem' color='black' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
                     Deep understanding of the full context
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='15px' w='70%' minW='292px' fontFamily='Inter, georgia, serif'>
@@ -405,7 +405,7 @@ export default function Index() {
                   <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
                     ⛩️ + 📊
                   </Text>
-                  <Text textAlign='center' fontSize='1.75rem' color='rgb(55, 65, 81)' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
+                  <Text textAlign='center' fontSize='1.75rem' color='black' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
                     The 5 APIs to the business environment
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='15px' w='70%' minW='292px' fontFamily='Inter, georgia, serif'>
@@ -441,7 +441,7 @@ export default function Index() {
                   <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
                     ⌛ + 🛠️
                   </Text>
-                  <Text textAlign='center' fontSize='1.75rem' color='rgb(55, 65, 81)' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
+                  <Text textAlign='center' fontSize='1.75rem' color='black' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
                     Timeless & technology independent properties
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='15px' w='70%' minW='292px' fontFamily='Inter, georgia, serif'>
@@ -477,7 +477,7 @@ export default function Index() {
                   <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
                     🗺️ + 👨‍🔧
                   </Text>
-                  <Text textAlign='center' fontSize='1.75rem' color='rgb(55, 65, 81)' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
+                  <Text textAlign='center' fontSize='1.75rem' ccolor='black' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
                     Practical ways to apply this knowledge
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='15px' w='70%' minW='292px' fontFamily='Inter, georgia, serif'>
@@ -513,7 +513,7 @@ export default function Index() {
                   <Text textAlign='center' fontSize='1.8rem' lineHeight='1.1' mb='10px' >
                     📖
                   </Text>
-                  <Text textAlign='center' fontSize='1.75rem' color='rgb(55, 65, 81)' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
+                  <Text textAlign='center' fontSize='1.75rem' color='black' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
                     In 250+ pages <br/> and 14 chapters
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='30px' w='70%' minW='292px' fontFamily='Inter, georgia, serif'>
@@ -620,7 +620,9 @@ export default function Index() {
                 <ListItem><ListIcon as={GiTechnoHeart} color='red.500' />A more interactive learning enviornment</ListItem>
               </List>
               <Text textAlign='start' fontSize={introTextFs} lineHeight='28px' w='80%' minW='292px' fontFamily='Inter, georgia, serif'>
-                Most of these will be released free of charge for the existing users. <br />
+                We would like to tune this list based on the needs of the community.
+                Feel free to give suggestions, constructive criticism or any feedback.
+                Most of the currenty planned updates will be released free of charge for the existing users.
                 There's a lot more going on behind the scenes, so stay in the loop though our communities and the site.
               </Text>
             </Flex>

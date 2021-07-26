@@ -451,10 +451,10 @@ function getMenuState({ isMobile, showMenu, padding, atTop, isMedium, bookView, 
   atTop = isMobile ? !isOnStickyPage ? false : atTop : atTop
   return {
     h: isMobile && showMenu ? '100%' : null,
-    p: padding || (atTop || showMenu ? 8 : isMedium ? 1 : 4),
+    p: showMenu ? 8 : padding || (atTop ? 8 : isMedium ? 1 : 4),
     bb: !bookView && !atTop ? '1px solid rgba(150,150,150,0.7)' : null,
-    bgc: (bookView ? background : (atTop || showMenu) ? background : 'white') + ' !important',
-    c: bookView ? 'white' : (isMobile && showMenu) || (!isMobile && atTop) ? 'white' : 'rgb(55, 65, 81)',
+    bgc: (showMenu ? 'black' : bookView ? background : atTop ? background : 'white') + ' !important',
+    c: bookView ? 'white' : (isMobile && showMenu) || atTop ? 'white' : 'rgb(55, 65, 81)',
     ls: isMobile && !showMenu && atTop ? '33px' : null,
     mc: bookView ? 'white' : atTop || showMenu ? 'white' : 'rgb(55, 65, 81)'
   }

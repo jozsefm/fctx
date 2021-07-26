@@ -1,5 +1,7 @@
 @font-face {
   font-family: 'Inter';
+  font-style: normal;
+  font-display: optional;
   src: url('/inter.ttf');
 }
 
