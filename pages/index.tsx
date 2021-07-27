@@ -244,8 +244,8 @@ export default function Index() {
             <Text textAlign='center' fontSize={introIconFs} color='black' mb='10px'>
               <Icon as={RiUserStarLine} />
             </Text>
-            <Text textAlign='center' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
-              Making better tech decisions will immensely pay off for your career progress or business.
+            <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
+              Making better tech decisions will immensely pay off for your career progress or IT business.
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='55px' w={textW90} p={textP20} >
               It's an essential skill for every developer, we as an indursty neglected so far. It's time to change that!
@@ -555,7 +555,7 @@ export default function Index() {
                 About the author
               </Text>
               <Box mb='30px'>
-                <Image width='180px' height='180px' priority src='/joe4.jpg' alt='A Picture of Joe the author - he looks handsome and radiates of development expertiese xD'/>
+                <Image width='175px' height='180px' priority src='/joe4.jpg' alt='A Picture of Joe the author - he looks handsome and radiates of development expertiese xD'/>
               </Box>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='10px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
                 Hi! I'm Joe, full name József Miskolczy, a former Lead Frontend Developer.

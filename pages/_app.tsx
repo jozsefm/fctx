@@ -8,6 +8,7 @@ import { CaptchaProvider } from 'contexts/CaptchaProvider'
 import { UserProvider } from 'contexts/UserProvider'
 import { MobileProvider } from 'contexts/MobileProvider'
 import { BackgroundProvider } from 'contexts/BackgroundProvider'
+import { NavigationProvider } from 'contexts/NavigationProvider'
 import Head from 'next/head'
 import 'styles/global.css'
 import 'styles/notion.css'
@@ -33,11 +34,13 @@ function FullContextDevelopment({ Component, pageProps }) {
           <CaptchaProvider>
             <MobileProvider>
               <BackgroundProvider>
-                {isLoading ? 'LOADING' : (
-                  <Layout>
-                    <Component {...pageProps} />
-                  </Layout>
+                <NavigationProvider>
+                  {isLoading ? 'LOADING' : (
+                    <Layout>
+                      <Component {...pageProps} />
+                    </Layout>
                   )}
+                </NavigationProvider>
               </BackgroundProvider>
             </MobileProvider>
           </CaptchaProvider>

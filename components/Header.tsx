@@ -39,6 +39,7 @@ import { normalize } from 'lib/normalizeString'
 import { useRouter } from 'next/router'
 import { HeaderProvider, HeaderContext } from 'contexts/HeaderProvider'
 import { MobileContext } from 'contexts/MobileProvider'
+import { NavigationContext } from 'contexts/NavigationProvider'
 
 const getSuccessMessage = action => {
   switch (action) {
@@ -161,7 +162,7 @@ const CreateAccountButtonHoverStyles = {
 
 type ModalViewValues = keyof typeof ModalViews
 
-const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, isNavigating, bookView}) => (
+const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, bookView}) => (
   <>
     <HeaderMenuItem to='/'>Home</HeaderMenuItem>
     <HeaderMenuItem to='/book'>Book</HeaderMenuItem>
@@ -201,7 +202,7 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, isNavigating, bo
   </>
 )
 
-const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, isNavigating, bookView}) => (
+const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, bookView}) => (
   <>
     <HeaderMenuItem to='/'>Home</HeaderMenuItem>
     <HeaderMenuItem to='/book'>Book</HeaderMenuItem>
@@ -262,7 +263,6 @@ const Header = (props) => {
   const { background, padding, fontStyles, bookView, atTop } = props
   const { user, loggedOut } = useContext(UserContext)
   const [ loginParams, setLoginParams ] = useState(null)
-  const [ isNavigating, setIsNavigating ] = useState(false)
   const [ showMenu, setShowMenu ] = useState(false)
   const [ email, setEmail ] = useState('')
   const [ action, setAction ] = useState('')
@@ -272,6 +272,7 @@ const Header = (props) => {
   const { isOpen, onOpen, onClose } = useDisclosure()
   const router = useRouter()
   const { isMobile, isMedium } = useContext(MobileContext)
+  const { isNavigating, setIsNavigating } = useContext(NavigationContext)
   const { storeContext } = useContext(HeaderContext)
   const menuContainerDispalys = useMemo(() => ({ base: showMenu ? 'block' : 'none', md: 'block' }), [showMenu])
   
@@ -416,8 +417,8 @@ const Header = (props) => {
           fontWeight='400'
         >
           {!user.loggedIn
-            ? <MenuWithoutSession onOpen={onOpen} isMobile={isMobile} atTop={atTop} showMenu={showMenu} isNavigating={isNavigating} bookView={bookView}/>
-            : <MenuWithSession onLogout={onLogout} user={user} isMobile={isMobile} atTop={atTop} showMenu={showMenu} isNavigating={isNavigating} bookView={bookView}/>
+            ? <MenuWithoutSession onOpen={onOpen} isMobile={isMobile} atTop={atTop} showMenu={showMenu} bookView={bookView}/>
+            : <MenuWithSession onLogout={onLogout} user={user} isMobile={isMobile} atTop={atTop} showMenu={showMenu} bookView={bookView}/>
           }
         </MenuFlexContainer>
       </Box>
@@ -451,7 +452,7 @@ function getMenuState({ isMobile, showMenu, padding, atTop, isMedium, bookView, 
   atTop = isMobile ? !isOnStickyPage ? false : atTop : atTop
   return {
     h: isMobile && showMenu ? '100%' : null,
-    p: showMenu ? 8 : padding || (atTop ? 8 : isMedium ? 1 : 4),
+    p: showMenu ? 8 : padding || (atTop ? isMedium ? 4 : 8 : isMedium ? 1 : 4),
     bb: !bookView && !atTop ? '1px solid rgba(150,150,150,0.7)' : null,
     bgc: (showMenu ? 'black' : bookView ? background : atTop ? background : 'white') + ' !important',
     c: bookView ? 'white' : (isMobile && showMenu) || atTop ? 'white' : 'rgb(55, 65, 81)',
