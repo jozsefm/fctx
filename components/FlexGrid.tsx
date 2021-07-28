@@ -1,8 +1,8 @@
-import { Box } from '@chakra-ui/react'
+import { Flex } from '@chakra-ui/react'
 import styled from '@emotion/styled'
 
 // the default gap value is just here to get rid of TS complaining if the property is not present
-const FilteringBox = ({ gap = null, ...restProps }) => <Box {...restProps}/>
+const FilteringBox = ({ gap = null, ...restProps }) => <Flex {...restProps}/>
 
 export const FlexGrid = styled(FilteringBox)`
   --gap: ${({ gap }) => gap ? gap : 35}px;

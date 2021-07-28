@@ -307,11 +307,11 @@ const TOCLink = styled.a`
 const TOCLineWrapper = ({ children, isGroup }) => {
   if (isGroup) {
     return (
-      <Th color='black'>{children}</Th>
+      <Th paddingInlineStart='10px' color='black'>{children}</Th>
     )
   } else {
     return (
-      <Td paddingInlineEnd='0'>{children}</Td>
+      <Td paddingInlineEnd='0' p='10px'>{children}</Td>
     )
   }
 } 

@@ -145,7 +145,7 @@ export default function Features() {
               </Td>
             </Tr>
             <Tr>
-              <Td>Team: 3 - 9</Td>
+              <Td>Team: 3 - 10</Td>
               <Td fontSize='2rem' textAlign='center'>
                 <Flex justify='center'>
                   <Text fontSize='1rem'>$</Text><Text mr='10px'>28</Text>
@@ -154,7 +154,7 @@ export default function Features() {
               </Td>
             </Tr>
             <Tr>
-              <Td>Team: 10 - 49</Td>
+              <Td>Team: 11 - 50</Td>
               <Td fontSize='2rem' textAlign='center'>
                 <Flex justify='center'>
                   <Text fontSize='1rem'>$</Text><Text mr='10px'>25</Text>
@@ -244,7 +244,7 @@ export default function Features() {
             contributions.
             <br />
             <br />
-            More conditions apply detailed in the Terms of Service to prevent abuse or fraud. In essence: don't do harm with the profile data.
+            More conditions apply, detailed in the Terms of Service to prevent abuse or fraud. In essence: don't do harm with the profile data.
           </Text>
         </Flex>
 

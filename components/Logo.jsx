@@ -28,14 +28,14 @@ export default function Logo(props) {
       {...restProps}
     >
       <Box w={logoSize} pos={logoImgPos} left='0' mr={logoImgMarginRs}>
-        <Image priority src='/fullctx-round.svg' width={45} height={45} alt='The logo of full context development. A frame that represents the context sorrounding development.'/>
+        <Image priority src={bookView ? '/fullctx-round-transparent.svg' : '/fullctx-round.svg'} width={45} height={45} alt='The logo of full context development. A frame that represents the context sorrounding development.'/>
         {/* <Svg /> */}
       </Box>
       <Text
         display={logoTextDisplay}
         ml='50px'
         fontSize={textFontSize}
-        fontWeight='500'
+        fontWeight='400'
         fontFamily='Rubik, Helvetica Neue, Helvetica, Arial, sans-serif;'
         letterSpacing='-.015em'
         pos='relative'

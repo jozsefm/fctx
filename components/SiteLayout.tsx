@@ -40,10 +40,6 @@ const WaveContainer = styled(FilteringDiv)`
 
 const headerBackground = {
   background: 'linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 40%, rgba(51,51,51,1) 100%)'
-  // backgroundImage: 'url(/fullctx2.jpg)',
-  // backgroundRepeat: 'no-repeat',
-  // backgroundAttachment: 'fixed',
-  // backgroundPosition: '100% 0%'
 }
 
 const defaultHeaderBackground = {

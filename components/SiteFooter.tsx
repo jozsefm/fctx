@@ -5,16 +5,18 @@ import { useContext } from 'react'
 import { BiSupport } from 'react-icons/bi'
 import { FaReddit } from 'react-icons/fa'
 import { IoLogoTwitter, IoLogoYoutube } from 'react-icons/io'
+import { RiQuestionAnswerLine } from 'react-icons/ri'
+import { FlexGrid } from 'components/FlexGrid'
 
 const wrapperDirection = ['column', 'column', 'row'] as any
 const footerSectionsHeight = ['100%', '100%', footerHeight[2], footerHeight[3]]
 const footerSectionWidth1 = ['100%', '100%', '25%', '30%']
 const footerSectionWidth2 = ['100%', '100%', '50%', '40%']
 const footerSectionWidth3 = ['100%', '100%', '25%', '30%']
-const midTopMarginTs = ['15px', '15px', '30px']
-const midMarginTs = ['20px', '20px', '25px']
-const midMarginBs = ['15px', '15px', null]
-const linksP = ['0 20px', null]
+const midMT = ['0', '0', '20px']
+const midMb = ['10px', '10px', '0']
+const linksP = ['0 20px', '0']
+const thirdColAlign = ['center', 'center', 'flex-start']
 
 export const SiteFooter = () => {
   const { isMobile } = useContext(MobileContext)
@@ -36,10 +38,10 @@ export const SiteFooter = () => {
         <Text>© 2021 - All Rights Reserved</Text>
         <Text>József Miskolczy</Text>
       </Flex>
-      <Flex w={footerSectionWidth2} h={footerSectionsHeight} flexDir='column' justifyContent='space-between' color='#515151'>
-        <Flex w='100%' flexDir='column' justifyContent='center' alignItems='center' mt={midTopMarginTs} fontSize='0.8rem'>
+      <Flex w={footerSectionWidth2} h={footerSectionsHeight} flexDir='column' justifyContent='space-evenly' color='#515151'>
+        <Flex w='100%' flexDir='column' justifyContent='center' alignItems='center' fontSize='0.8rem'>
           <Text fontSize='1.25rem'>Find us on</Text>
-          <Flex w='100%' flexDir='row' justifyContent='center' mt={midMarginTs} mb={midMarginBs} fontSize='0.8rem'>
+          <Flex w='100%' flexDir='row' justifyContent='center' mt={midMT} mb={midMb} fontSize='0.8rem'>
             <Text fontSize='1.25rem'>YouTube</Text>
             <Icon as={IoLogoYoutube} color='#FF0000' fontSize='1.75rem' mr='15px' ml='5px' pos='relative' top='3px' filter='saturate(70%)'/>
             <Text fontSize='1.25rem'>Twitter</Text>
@@ -48,20 +50,23 @@ export const SiteFooter = () => {
             <Icon as={FaReddit} color='#FF4500' fontSize='1.75rem' ml='5px' pos='relative' top='3px' filter='saturate(70%)'/>
           </Flex>
         </Flex>
-        <Flex w='100%' flexDir='row' justifyContent='center' mb='12px' fontSize='0.8rem' p={linksP} textAlign='center'>
+        <FlexGrid w='100%' mb='12px' fontSize='0.8rem' p={linksP} align='center' textAlign='center' gap='10'>
           <Text>Terms of Use</Text>
-          <Text p='0 10px'>|</Text>
+          <Text>|</Text>
           <Text>Privacy Policy</Text>
-          <Text p='0 10px'>|</Text>
+          <Text>|</Text>
           <Text>GDPR</Text>
-          <Text p='0 10px'>|</Text>
+          <Text>|</Text>
           <Text>Sitemap</Text>
-          <Text p='0 10px'>|</Text>
+          <Text>|</Text>
           <Text>Attributions</Text>
-        </Flex>
+        </FlexGrid>
       </Flex>
-      <Flex w={footerSectionWidth3} h={footerSectionsHeight} flexDir='row' justifyContent='center' alignItems='center' color='#515151'>
-        <Icon as={BiSupport} fontSize='1.75rem' mr='5px'/><Text>CONTACT SUPPORT</Text>
+      <Flex w={footerSectionWidth3} h={footerSectionsHeight} direction='column' justify='center' align='center'>
+        <Flex w='auto' direction='column' justify='center' align={thirdColAlign} color='#515151' lineHeight='1.75rem'>
+          <Flex mb='10px'><Icon as={RiQuestionAnswerLine} fontSize='1.75rem' mr='5px'/><Text fontSize='1rem'>FAQ</Text></Flex>
+          <Flex><Icon as={BiSupport} fontSize='1.75rem' mr='5px'/><Text fontSize='1rem'>CONTACT SUPPORT</Text></Flex>
+        </Flex>
       </Flex>
     </Flex>
   </Flex>

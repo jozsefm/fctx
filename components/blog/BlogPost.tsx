@@ -9,7 +9,7 @@ import {
 import { BlogTags } from 'components/blog/BlogTags'
 import { BlogAuthor } from 'components/blog/BlogAuthor'
 
-export const BlogPost = ({attribution, description, imageAlt, imageSrc, tags, title, link}) => {
+export const BlogPost = ({attribution, description, imageAlt, imageSrc, tags, title, link, date}) => {
   return (
     <Box
         marginTop={{ base: '1', sm: '5' }}
@@ -70,7 +70,7 @@ export const BlogPost = ({attribution, description, imageAlt, imageSrc, tags, ti
             fontSize='lg'>
             {description}
           </Text>
-          <BlogAuthor name='Joe' date={new Date('2021-04-06T19:01:27Z')} />
+          <BlogAuthor name='Joe' date={date} />
         </Box>
       </Box>
   )

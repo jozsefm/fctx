@@ -4,14 +4,21 @@ import Document, { Html, Head, Main, NextScript } from 'next/document'
 const bodyCss = {
   overflow: 'var(--body-overflow, auto)'
 }
+
 export default class MyDocument extends Document {
   render() {
     return (
       <Html lang='en'>
         <Head>
-          <link rel="shortcut icon" type="image/png" href="/favicon-small3.png" />
-          <link rel="preload" href="/inter.ttf" as="font" type="font/ttf" crossOrigin="anonymous"/>
-          <link rel="preconnect" href="https://fonts.gstatic.com" />
+          <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg" />
+          <link
+            rel="preload"
+            href="/fonts/inter-var-latin.woff2"
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
           <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&display=swap" rel="stylesheet" />
           <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
         </Head>

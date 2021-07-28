@@ -203,11 +203,11 @@ export default function Index() {
               I wanted to do better. That's why I decided to get to the bottom of this topic and I invite you to come along.
               To make the best decisions possible we need to understand the context of our projects.
               What are the factors that influence its financial success? What are the exact problems of our users we are trying to solve?
-              What makes them satisfied? How does technology affect the productivity of the developers?
+              What makes them satisfied? What affects the productivity of the developers?
               And most importantly how do we translate these to technical requirements?
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w={textW90} p={textP20} >
-              Through this book you will learn how to systemically analyze the needs of a project and how to identify
+              Through this book you will learn how to systematically analyze the needs of a project and how to identify
               the necessary technical attributes to meet them. It works in the opposite direction as well, you will learn to
               examine any software technology, define its properties and tell what kind of effects it might have on a project's performance.
             </Text>
@@ -240,6 +240,7 @@ export default function Index() {
               The book is called Full Context Software <Text as='span' fontWeight='bold'>Development </Text> because
               we can't stop tracking the changing business context if we want to ensure high quality results.
               We need a way of working that helps software engineering teams to keep up with the changes for the whole product lifecycle.
+              You will learn how to do that.
             </Text>
             <Text textAlign='center' fontSize={introIconFs} color='black' mb='10px'>
               <Icon as={RiUserStarLine} />
@@ -248,7 +249,7 @@ export default function Index() {
               Making better tech decisions will immensely pay off for your career progress or IT business.
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='55px' w={textW90} p={textP20} >
-              It's an essential skill for every developer, we as an indursty neglected so far. It's time to change that!
+              It's an essential skill for every developer and a basic need for all software companies we as an industry neglected so far. It's time to change that!
             </Text>
           </Flex>
 
@@ -256,7 +257,7 @@ export default function Index() {
             <IntersectionObserver>
               <RevealBox>
                 <Flex justify='center' align='center' m='50px 0 40px 0' direction='column' maxW='880px'>
-                  <Text textAlign='start' fontSize={onlineBookFs} color='white' fontWeight='700' lineHeight='1.2' mb={onlineBookMb} w='80%' minW='260px' maxW='610px' padding={onlineBookP}>
+                  <Text textAlign='start' fontSize={onlineBookFs} color='white' fontWeight='700' lineHeight='1.2' mb={onlineBookMb} w='80%' minW='260px' maxW='635px' padding={onlineBookP}>
                     With the Full Context Sofware Development <Text as='span' color='blue.500'>online book</Text> you can level up your
                     technical decision making skills and much more
                   </Text>
@@ -307,7 +308,7 @@ export default function Index() {
             </IntersectionObserver>
           </Flex>
           
-          <FlexGrid maxW='1100px' gap='0'>
+          <FlexGrid maxW='1100px' gap='15'>
             <IntersectionObserver
               direction='column'
               w={featuresW}
@@ -315,7 +316,7 @@ export default function Index() {
               align='center'
               m='0 15px 15px 0'
               pos='relative'
-              right='-7px'
+              right='-15px'
             >
               <RevealBox>
                 <Flex
@@ -326,7 +327,7 @@ export default function Index() {
                   bg={isMobile ? null : '#f5f5f5'}
                   border={isMobile ? null : '1px solid #e0e0e0'}
                   borderRadius='6px'
-                  minH='348px'
+                  minH='352px'
                 >
                   <Text textAlign='center' fontSize='1.5rem' lineHeight='1.1' mb='10px' >
                     💳 + <Text as='span' fontSize='1.3rem' >👨‍💻</Text>
@@ -351,7 +352,7 @@ export default function Index() {
               align='center'
               m='0 15px 15px 0'
               pos='relative'
-              right='-7px'
+              right='-15px'
             >
               <RevealBox>
                 <Flex
@@ -362,7 +363,7 @@ export default function Index() {
                   bg={isMobile ? null : '#f5f5f5'}
                   border={isMobile ? null : '1px solid #e0e0e0'}
                   borderRadius='6px'
-                  minH='314px'
+                  minH='352px'
                 >
                   <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
                     💭 + 🌐
@@ -387,7 +388,7 @@ export default function Index() {
               align='center'
               m='0 15px 15px 0'
               pos='relative'
-              right='-7px'
+              right='-15px'
             >
               <RevealBox>
                 <Flex
@@ -423,7 +424,7 @@ export default function Index() {
               align='center'
               m='0 15px 15px 0'
               pos='relative'
-              right='-7px'
+              right='-15px'
             >
               <RevealBox>
                 <Flex
@@ -439,7 +440,7 @@ export default function Index() {
                   <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
                     ⌛ + 🛠️
                   </Text>
-                  <Text textAlign='center' fontSize='1.75rem' color='black' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
+                  <Text textAlign='center' fontSize='1.75rem' color='black' fontWeight='700' lineHeight='1.1' mb='25px' w='90%'>
                     Timeless & technology independent properties
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='15px' w='70%' minW='292px' fontFamily='Inter, georgia, serif'>
@@ -459,7 +460,7 @@ export default function Index() {
               align='center'
               m='0 15px 15px 0'
               pos='relative'
-              right='-7px'
+              right='-15px'
             >
               <RevealBox>
                 <Flex
@@ -470,7 +471,7 @@ export default function Index() {
                   bg={isMobile ? null : '#f5f5f5'}
                   border={isMobile ? null : '1px solid #e0e0e0'}
                   borderRadius='6px'
-                  minH='342px'
+                  minH='348px'
                 >
                   <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
                     🗺️ + 👨‍🔧
@@ -495,7 +496,7 @@ export default function Index() {
               align='center'
               m='0 15px 15px 0'
               pos='relative'
-              right='-7px'
+              right='-15px'
             >
               <RevealBox>
                 <Flex
@@ -506,7 +507,7 @@ export default function Index() {
                   bg={isMobile ? null : '#f5f5f5'}
                   border={isMobile ? null : '1px solid #e0e0e0'}
                   borderRadius='6px'
-                  minH='314px'
+                  minH='348px'
                 >
                   <Text textAlign='center' fontSize='1.8rem' lineHeight='1.1' mb='10px' >
                     📖
@@ -557,27 +558,25 @@ export default function Index() {
               <Box mb='30px'>
                 <Image width='175px' height='180px' priority src='/joe4.jpg' alt='A Picture of Joe the author - he looks handsome and radiates of development expertiese xD'/>
               </Box>
-              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='10px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
                 Hi! I'm Joe, full name József Miskolczy, a former Lead Frontend Developer.
               </Text>
-              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='10px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
                 I have been delivering web based projects since 2014 with various technolgies <Text as='span' fontStyle='italic'>(yes, I used jQuery at a time...)</Text> and in different roles.
               </Text>
-              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='10px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
                 When I first started to prepare for applying to a lead position,
                 I realized there's a burning lack of material that helps a newcomer getting into technical leadership, so I decided to fill that gap.
-              </Text>
-              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='20px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
-                While on the task I also realized there's no established system that practicing leaders use in our industry to align tech decisions with
+                While on the task I also realized there's no wide spread knowledge in our industry about how to align tech decisions with
                 expected business outcomes.
               </Text>
-              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='20px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
                 This book is the result of my work on solving these problems. I'm convinced that every developer, regardless of their level, has a lot to gain
                 from it.
               </Text>
-              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='20px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
-                My second goal is to create a community of like-minded people to further develop and refine the material together.
-                I hope to see you join this effort and become part of improving how the sofware development industry works today!
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
+                I'd also love to create a community of like-minded people to further develop and refine the material together.
+                I hope to see you join this effort and become part of improving the sofware development industry!
               </Text>
             </Flex>
           </Flex>
