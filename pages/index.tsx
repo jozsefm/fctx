@@ -117,7 +117,7 @@ export default function Index() {
             textShadow='0px 0px 6px #00000038'
             fontFamily='Inter, georgia, serif'
           >
-            Learn the <Text as='span' color='#2850e0'>right</Text> way {isMobile ? <br /> : null} to make tech decisions
+            Learn the <Text as='span' color='#2850e0'>art</Text> of tech decisions
           </Text>
 
           <Flex maxW='620px' direction='column' align='center' fontFamily='Inter, georgia, serif'>

@@ -215,7 +215,7 @@ export default function NewPassword() {
                 : <SkeletonText mt="-10px" mb="40px" noOfLines={3} spacing="4" w='55%' />
               }
               <Text mb='40px' maxW='600px'>
-                  I hope you will like the Full Context Development training and other services!
+                  I hope you will like the Full Context Development Online Book!
                   Here you only need to set a password to create your account.
                   The email address where you received the invitation will be used for logging in.
                   The organization and team name or handler will also be required so keep them around in the future.

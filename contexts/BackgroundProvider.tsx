@@ -1,7 +1,7 @@
 import { createContext, useState } from 'react'
 
 const init = {
-  bgView: 'default',
+  bgView: 'index',
   setBgView: (() => {}) as any
 }
 

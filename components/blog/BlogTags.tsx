@@ -1,17 +1,15 @@
 import {
-  HStack,
   Tag,
-  SpaceProps,
 } from '@chakra-ui/react'
+import { FlexGrid } from 'components/FlexGrid'
 
 interface IBlogTags {
   tags: Array<string>
-  marginTop?: SpaceProps['marginTop']
 }
 
 export const BlogTags: React.FC<IBlogTags> = (props) => {
   return (
-    <HStack spacing={2} marginTop={props.marginTop}>
+    <FlexGrid maxW='90%' gap='10' justify='flex-start'>
       {props.tags.map((tag) => {
         return (
           <Tag size={'md'} variant='solid' colorScheme='blue' key={tag}>
@@ -19,6 +17,6 @@ export const BlogTags: React.FC<IBlogTags> = (props) => {
           </Tag>
         )
       })}
-    </HStack>
+    </FlexGrid>
   )
 }

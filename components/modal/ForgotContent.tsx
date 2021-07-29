@@ -117,15 +117,15 @@ const ForgotModalContent = ({onNavigation}) => {
         <HStack justify='center' >
           <Image src='/fullctx-full.svg'
             alt='The logo of full context development. A frame that represents the context sorrounding development.'
-            width={32}
-            height={32}
+            width={22}
+            height={22}
             priority
           />
            <Text fontWeight='500' fontFamily='Rubik, Helvetica Neue, Helvetica, Arial, sans-serif;' letterSpacing='-.015em'>Full Context Development</Text>
         </HStack>
       </ModalHeader>
 
-      <ModalBody mt='-15px'>
+      <ModalBody mt='-10px'>
         <VStack justify='center' mb='-5px'>
           <Flex alignItems='center' mb='10px'>
             <Heading as='h3' size='sm' mr='10px'>FORGOT</Heading>

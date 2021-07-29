@@ -210,8 +210,8 @@ const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
         <HStack justify='center' >
           <Image src='/fullctx-full.svg'
             alt='The logo of full context development. A frame that represents the context sorrounding development.'
-            width={32}
-            height={32}
+            width={22}
+            height={22}
             priority
           />
           <Text fontWeight='500' fontFamily='Rubik, Helvetica Neue, Helvetica, Arial, sans-serif;' letterSpacing='-.015em'>Full Context Development</Text>
