@@ -38,12 +38,11 @@ export default function Features() {
           textTransform='uppercase'
           letterSpacing='0.08rem'
           textShadow='0px 0px 6px #00000038'
-          fontFamily='Inter, georgia, serif'
         >
           Features
         </Text>
 
-        <Flex maxW='620px' direction='column' align='center' fontFamily='Inter, georgia, serif' mb='50px' id='list'>
+        <Flex maxW='620px' direction='column' align='center' mb='50px' id='list'>
           <Text textAlign='center' fontSize={introIconFs} color='black' mb='15px'>
             <Icon as={BsCardChecklist} />
           </Text>
@@ -113,7 +112,7 @@ export default function Features() {
           </Table>
         </Flex>
 
-        <Flex maxW='620px' direction='column' align='center' fontFamily='Inter, georgia, serif' mb='50px' id='pricing'>
+        <Flex maxW='620px' direction='column' align='center' mb='50px' id='pricing'>
           <Text textAlign='center' fontSize={introIconFs} color='black' mb='15px'>
             <Icon as={FaDollarSign} />
           </Text>
@@ -174,7 +173,7 @@ export default function Features() {
           </Tbody>
         </Table>
 
-        <Flex maxW='620px' direction='column' align='center' fontFamily='Inter, georgia, serif' mb='100px'>
+        <Flex maxW='620px' direction='column' align='center' mb='100px'>
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='access' pos='absolute' top='-80px'/>
             Lifetime access
