@@ -46,9 +46,18 @@ const defaultHeaderBackground = {
   background: 'black'
 }
 
-const mobileBackgroundHeight = { index: ['270px'], default: ['435px'], accountType: ['530px'], account: ['220px'], finishSignup: ['375px'] }
-const backgroundHeights = { index: ['377px'], default: ['425px'], accountType: ['425px'], account: ['425px'], finishSignup: ['425px'] }
-export const siteMarginTops = ['87px !important', '87px !important', '100px !important', '91px !important']
+const mobileBackgroundHeight = { index: '270px', blog: '270px', signup: '435px', accountType: '530px', account: '220px', finishSignup: '375px' }
+const backgroundHeights = { index: '377px', blog: '377px', signup: '425px', accountType: '425px', account: '425px', finishSignup: '425px' }
+const signupSiteMarginTops = ['74px !important', '74px !important', '100px !important', '91px !important']
+const generictSiteMarginTops = ['64px !important', '64px !important', '100px !important', '91px !important']
+export const siteMarginTops = {
+  index: ['87px !important', '87px !important', '100px !important', '91px !important'],
+  blog: generictSiteMarginTops,
+  signup: signupSiteMarginTops,
+  accountType: signupSiteMarginTops,
+  account: signupSiteMarginTops,
+  finishSignup: signupSiteMarginTops,
+}
 
 export default function SiteLayout(props) {
   const router = useRouter()
@@ -125,7 +134,7 @@ export default function SiteLayout(props) {
         maxW={pageMaxWidth}
         w='100%'
         m='0 auto'
-        mt={siteMarginTops}
+        mt={siteMarginTops[bgView]}
         h='100%'
         {...props}
       >

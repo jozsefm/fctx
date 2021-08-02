@@ -519,7 +519,7 @@ export default function Signup() {
         const win = window as any
         win.FCD.accountData = accountData
 
-        setBgView('default')
+        setBgView('signup')
         setMobileStep(3)
         window.scrollTo(0, 0)
         setAccountData(accountData)
@@ -634,7 +634,7 @@ export default function Signup() {
     if (nextStep === 2) {
       setBgView('account')
     } else {
-      setBgView('default')
+      setBgView('signup')
     }
     if (nextStep === 3) {
       setCurrentPage(2)
@@ -654,7 +654,7 @@ export default function Signup() {
       setSubTotal(0)
       setTax(0)
     } else {
-      setBgView('default')
+      setBgView('signup')
     }
     if (prevStep === 2) {
       setCurrentPage(1)
@@ -976,7 +976,7 @@ export default function Signup() {
                     </>
                     : 'Full Context Development'
                 }</Heading>
-                <Heading as="h2" size='2xl' fontSize={sloganFontSizes} mt={subTextMarginTs} color={isMobile ? 'rgb(105, 113, 132)' : 'rgb(53, 61, 77)'} textAlign='center' fontStyle='italic' pl={sloganPl} w={sloganW}>The way to create value with code</Heading>
+                <Heading as="h2" size='2xl' fontSize={sloganFontSizes} mt={subTextMarginTs} color={isMobile ? 'rgb(105, 113, 132)' : 'rgb(53, 61, 77)'} textAlign='center' fontStyle='italic' pl={sloganPl} w={sloganW}>Learn the art of tech decisions</Heading>
                 {isMobile && <Flex direction='column' pos='absolute' bottom='50px'>
                   <Text textAlign='center' p='0 20px' fontSize='1.1rem'>We are launching in <Text as='span' textDecor='underline'>early access</Text>, click the link to learn what does it mean. TLDR: Cheap prices and some expected issues.</Text>
                   <MobileStepper currentPage={mobileStep} goForward={forwardMobileStep} goBack={backwardMobileStep} />
@@ -1105,7 +1105,7 @@ export default function Signup() {
               <Heading as="h1" size="lg" mt={brandMt} color='rgb(53, 61, 77)' fontSize={brandFs} textAlign={headingTextAligns}>
                 Full Context Development
               </Heading>
-              <Heading as="h2" size='2xl' fontSize={sloganFontSizes} mt={subTextMarginTs} color={isMobile ? 'rgb(105, 113, 132)' : 'rgb(53, 61, 77)'} textAlign='center' fontStyle='italic' pl={sloganPl} w={sloganW}>The way to create value with code</Heading>
+              <Heading as="h2" size='2xl' fontSize={sloganFontSizes} mt={subTextMarginTs} color={isMobile ? 'rgb(105, 113, 132)' : 'rgb(53, 61, 77)'} textAlign='center' fontStyle='italic' pl={sloganPl} w={sloganW}>Learn the art of tech decisions</Heading>
               <Box
                 w={descriptionWidths}
                 maxW='880px'

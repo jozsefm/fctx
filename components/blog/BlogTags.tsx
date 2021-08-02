@@ -5,14 +5,16 @@ import { FlexGrid } from 'components/FlexGrid'
 
 interface IBlogTags {
   tags: Array<string>
+  justify?: null | string
+  alt?: boolean
 }
 
-export const BlogTags: React.FC<IBlogTags> = (props) => {
+export const BlogTags: React.FC<IBlogTags> = ({tags, justify = 'flex-start', alt}) => {
   return (
-    <FlexGrid maxW='90%' gap='10' justify='flex-start'>
-      {props.tags.map((tag) => {
+    <FlexGrid maxW='90%' gap='10' justify={justify}>
+      {tags.map((tag) => {
         return (
-          <Tag size={'md'} variant='solid' colorScheme='blue' key={tag}>
+          <Tag size={'md'} variant={alt ? 'outline' : 'solid'} colorScheme='blue' key={tag}>
             {tag}
           </Tag>
         )

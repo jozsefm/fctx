@@ -33,7 +33,7 @@ const headingTextStyles = {
   ['-webkit-text-fill-color']: 'transparent',
 }
 const headingMts = {base: null, lg: '25px'}
-const sloganFontSize = { base: '1.2rem', md: '1.5rem' }
+const sloganFontSize = { base: '1.7rem', md: '2rem' }
 const textW80 = {base: '80%', md: '100%'}
 const textW90 = {base: '90%', md: '100%'}
 const textP20 = {base: '0 20px', md: '0'}
@@ -104,18 +104,17 @@ export default function Index() {
             Full Context Software Development
           </Heading>
           <Flex h={spacerHeights} mt={spacerMts} justify='center' align='center' zIndex='1'></Flex>
-          <Text
+          <Text 
             textAlign='center'
             fontSize={sloganFontSize}
-            color='black'
+            color='#47505f'
             lineHeight='1.2'
             m='0 auto 40px auto'
             w='80%'
             minW='270px'
-            textTransform='uppercase'
             letterSpacing='0.08rem'
-            textShadow='0px 0px 6px #00000038'
-            fontFamily='Inter, georgia, serif'
+            
+            fontFamily='Roboto'
           >
             Learn the <Text as='span' color='#2850e0'>art</Text> of tech decisions
           </Text>
@@ -559,16 +558,18 @@ export default function Index() {
                 <Image width='175px' height='180px' priority src='/joe4.jpg' alt='A Picture of Joe the author - he looks handsome and radiates of development expertiese xD'/>
               </Box>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
-                Hi! I'm Joe, full name József Miskolczy, a former Lead Frontend Developer.
+                Hi! I'm Joe, full name József Miskolczy, a former Lead Frontend Developer. I quit my full time job to work on this book full time.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
-                I have been delivering web based projects since 2014 with various technolgies <Text as='span' fontStyle='italic'>(yes, I used jQuery at a time...)</Text> and in different roles.
+                Since 2014, I have been delivering web based projects with various technolgies, in different roles. I loved frontend because
+                of all the exciting technologies you can choose from for any given task. It was <Text as='span' fontFamily='Roboto' fontStyle='italic'>(and still is)</Text> my passion to find the best tools for the job.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
-                When I first started to prepare for applying to a lead position,
-                I realized there's a burning lack of material that helps a newcomer getting into technical leadership, so I decided to fill that gap.
-                While on the task I also realized there's no wide spread knowledge in our industry about how to align tech decisions with
-                expected business outcomes.
+                Later, when I first started to prepare for applying to a lead position,
+                I realized there's a huge lack of available guidance for new technical leaders on how to choose the right technologies for
+                given business expectations, so I decided to fill that gap.
+                While on the task I also realized there's no established system in our industry to match the technical properties to their full
+                range of effects on a project's success.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
                 This book is the result of my work on solving these problems. I'm convinced that every developer, regardless of their level, has a lot to gain
