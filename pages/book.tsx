@@ -158,7 +158,7 @@ export default function BookOverview() {
 
           <Text mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>
             Here we discuss the frequently mentioned but rarely understood term: business value. Examining what it really is,
-            formulating our own definition that's actionable by software engineers and defining all the ways, on the highest level,
+            formulating our own definition that's actionable by software engineers and identifying all the ways, on a very high level,
             how software can deliver it.
             </Text>
           </Text>

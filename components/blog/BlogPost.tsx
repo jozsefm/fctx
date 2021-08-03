@@ -5,6 +5,8 @@ import {
   Image,
   Text,
   useColorModeValue,
+  LinkBox,
+  LinkOverlay,
 } from '@chakra-ui/react'
 import { BlogTags } from 'components/blog/BlogTags'
 import { BlogAuthor } from 'components/blog/BlogAuthor'
@@ -28,7 +30,7 @@ export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, t
           zIndex='2'
           marginLeft={{ base: '0', sm: '5%' }}
           marginTop='5%'>
-          <Link textDecoration='none' _hover={{ textDecoration: 'none' }} href={link}>
+          <Link textDecoration='none' _hover={{ textDecoration: 'none' }} _focus={ { outline: 'none' }} href={link}>
             <Image
               borderRadius='lg'
               src={imageSrc}
@@ -52,7 +54,7 @@ export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, t
           />
         </Box>
       </Box>
-      <Box
+      <LinkBox 
         display='flex'
         flex='1'
         flexDirection='column'
@@ -60,9 +62,9 @@ export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, t
         marginTop={{ base: '3', sm: '0' }}>
         <BlogTags tags={tags} />
         <Heading marginTop='1'>
-          <Link textDecoration='none' _hover={{ textDecoration: 'none' }} href={link}>
+          <LinkOverlay textDecoration='none' _hover={{ textDecoration: 'none' }} href={link}>
             {title}
-          </Link>
+          </LinkOverlay>
         </Heading>
         <Text
           as='p'
@@ -72,7 +74,7 @@ export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, t
           {description}
         </Text>
         <BlogAuthor name='Joe' date={date} />
-      </Box>
+      </LinkBox >
     </Box>
   )
 }

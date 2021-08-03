@@ -146,18 +146,9 @@ const SignInButtonHoverStyles = {
 }
 
 const SignInButtonScrolledHoverStyles = {
-  bg: '#64acff',
-  borderColor: '#64acff',
+  bg: 'blue.300',
+  borderColor: 'blue.300',
   transition: 'none'
-}
-
-const CreateAccountButtonHoverStyles = {
-  bg: [
-    'blue.100',
-    'blue.100',
-    'blue.600',
-    'blue.600',
-  ],
 }
 
 type ModalViewValues = keyof typeof ModalViews
@@ -167,7 +158,6 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, bookView}) => (
     <HeaderMenuItem to='/'>Home</HeaderMenuItem>
     <HeaderMenuItem to='/book'>Book</HeaderMenuItem>
     <HeaderMenuItem to='/features'>Features</HeaderMenuItem>
-    <HeaderMenuItem to='/contributors'>Contributors</HeaderMenuItem>
     <HeaderMenuItem to='/blog'>Blog</HeaderMenuItem>
     <HeaderMenuItem noNav>
       <Button
@@ -193,8 +183,7 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, bookView}) => (
         rounded='md'
         fontWeight='400'
         color='white'
-        bg='#64acff'
-        _hover={CreateAccountButtonHoverStyles}
+        colorScheme='blue'
       >
         Sign Up
       </Button>
@@ -206,7 +195,6 @@ const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, bookView}) 
   <>
     <HeaderMenuItem to='/'>Home</HeaderMenuItem>
     <HeaderMenuItem to='/book'>Book</HeaderMenuItem>
-    <HeaderMenuItem to='/contributors'>Contributors</HeaderMenuItem>
     <HeaderMenuItem to='/blog'>Blog</HeaderMenuItem>
     <HeaderMenuItem noNav skipStyle>
       <Menu placement='bottom-start'>
