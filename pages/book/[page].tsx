@@ -18,9 +18,12 @@ export const getServerSideProps = withSession(async function (props) {
     if ((user === undefined && !freeUrls.includes(page))) {
       return { props: { locked: true } }
     } else if (!isAuthorized(user, 'BOOK')) { // TODO implement proper authorization check
-      res.setHeader('location', '/')
-      res.statusCode = 302
-      return { props: {} }
+      return {
+        redirect: {
+          destination: '/',
+          permanent: false,
+        }
+      }
     }
   
     const footerData = footerConfig[page]

@@ -1,13 +1,15 @@
 import { Flex, Text, Heading, Image, Code } from '@chakra-ui/react'
 import Head from 'components/Head'
-import { useContext, useEffect } from 'react'
+import { useCallback, useContext, useEffect, useState } from 'react'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { BlogTags } from 'components/blog/BlogTags'
-import { POST_DATES, POST_TAGS } from 'constants/blogPosts'
+import { IMG_DATA, POST_DATES, POST_TAGS } from 'constants/blogPosts'
 import { CustomLink } from 'components/CustomLink'
 import styled from '@emotion/styled'
-import { LatestPosts } from 'components/LatestPosts'
+import { LatestPosts } from 'components/blog/LatestPosts'
 import { NewsletterSubscribe } from 'components/NewsletterSubscribe'
+import fs from 'fs'
+import { join } from 'path'
 
 const textW80 = {base: '80%', md: '100%'}
 const textW90 = {base: '90%', md: '100%'}
@@ -19,16 +21,6 @@ const contentP = { base: 0, md: 12 }
 const contentPt = { base: '40px', md: 12 }
 const contentW = { base: '100%', md: '80%' }
 const metaJustify = { base: 'center', md: 'flex-end' }
-
-const navBarCustomBg = {
-  content: '" "',
-  pos: 'absolute',
-  top: 0,
-  height: '120px',
-  width: '100%',
-  zIndex: '-1',
-  backgroundColor: 'black'
-}
 
 const sidePostsD = { base: 'none', '2xl': 'flex'}
   
@@ -64,12 +56,19 @@ const LayoutFixer = () => <Flex
   w='100%'
 />
 
+const headerH = { base: 'calc(100vh - 90px)', md: '100vh'}
+const imageT = { base: '64px', md: '0'}
 
-export default function Features() {
+export default function Post({ svg }) {
   const { setBgView } = useContext(BackgroundContext)
+  const imgDataUri = `data:image/svg+xml;base64,${svg}`
+  const [imgLoaded, setImgLoaded] = useState(false)
+  const onImgLoaded = useCallback(() => {
+    setTimeout(() => setImgLoaded(true), 200)
+  }, [])
 
   useEffect(() => {
-    setBgView('blog')
+    setBgView('blogPost')
   }, [])
 
   return (
@@ -82,26 +81,43 @@ export default function Features() {
         align='center'
         fontFamily='Inter,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
         bg='#efefef75'
-        _before={navBarCustomBg}
       >
         <Flex
           w='100%'
-          h='calc(100vh - 91px)'
+          h={headerH}
           direction='column'
           align='center'
           justify='flex-start'
-          bg='linear-gradient(180deg, rgba(0,0,0,1) 20%, #212020 100%)'
-          bgImage='url(/blog/launching.jpg)'
-          bgPos='top'
-          bgRepeat='no-repeat'
-          bgSize='cover'
+          bg='transparent'
           color='white'
+          zIndex='2'
         >
           <Heading maxW='1200px' as='h1' size='4xl' lineHeight='4xl' mt='25vh' textAlign='center' textShadow='0 0 5px black'>Launching The Book</Heading>
           <Flex maxW='1200px' w='80%' justify='center' align='center' mt='25px' ><BlogTags tags={POST_TAGS.launch} justify='center' alt /></Flex>
         </Flex>
+        <Flex
+          pos='absolute'
+          top={imageT}
+          w='100%'
+          h={headerH}
+          overflow='hidden'
+          zIndex='1'
+        >
+          <Image
+            w='100%'
+            fit='cover'
+            filter={imgLoaded ? null : 'blur(12px)'}
+            transform={imgLoaded ? null : 'scale(1.03)'}
+            transition={imgLoaded ? 'transform 200ms ease-in-out' : null}
+            onLoad={onImgLoaded}
+            src={IMG_DATA.launch.src}
+            fallbackSrc={imgDataUri}
+            alt={IMG_DATA.launch.alt}
 
-        <Flex position='relative' w='100%' align='flex-start' justify='space-evenly' direction='row'>
+          />
+        </Flex>
+
+        <Flex position='relative' w='100%' align='flex-start' justify='space-evenly' direction='row' zIndex='1'>
           <LayoutFixer />
           <Flex
             maxW='940px'
@@ -223,4 +239,22 @@ export default function Features() {
       </Flex>
     </>
   )
+}
+
+export async function getStaticProps() {
+  const svgFile = join(process.cwd(), '/preview/blog/launching.svg')
+  let svg = ''
+  try {
+    const fileContents = fs.readFileSync(svgFile, { encoding:'utf8' })
+    const buffer = Buffer.from(fileContents, 'utf-8')
+    svg = buffer.toString('base64')
+  } catch (err) {
+      console.log(err)
+  }
+
+  return {
+    props: {
+      svg
+    },
+  }
 }

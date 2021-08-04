@@ -558,7 +558,7 @@ export default function Index() {
                 <Image width='175px' height='180px' priority src='/joe4.jpg' alt='A Picture of Joe the author - he looks handsome and radiates of development expertiese xD'/>
               </Box>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
-                Hi! I'm Joe, full name József Miskolczy, a former Lead Frontend Developer. I quit my full time job to work on this book full time.
+                Hi! I'm Joe, full name József Miskolczy, a former Lead Frontend Developer.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
                 Since 2014, I have been delivering web based projects with various technolgies, in different roles. I loved frontend because

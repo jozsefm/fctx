@@ -40,6 +40,7 @@ import { useRouter } from 'next/router'
 import { HeaderProvider, HeaderContext } from 'contexts/HeaderProvider'
 import { MobileContext } from 'contexts/MobileProvider'
 import { NavigationContext } from 'contexts/NavigationProvider'
+import { BackgroundContext } from 'contexts/BackgroundProvider'
 
 const getSuccessMessage = action => {
   switch (action) {
@@ -262,6 +263,7 @@ const Header = (props) => {
   const { isMobile, isMedium } = useContext(MobileContext)
   const { isNavigating, setIsNavigating } = useContext(NavigationContext)
   const { storeContext } = useContext(HeaderContext)
+  const { bgView } = useContext(BackgroundContext)
   const menuContainerDispalys = useMemo(() => ({ base: showMenu ? 'block' : 'none', md: 'block' }), [showMenu])
   
   const isOnStickyPage = useMemo(() => {
@@ -357,8 +359,8 @@ const Header = (props) => {
   }, [email, action, team])
 
   const menuState = useMemo(() => {
-    return getMenuState({isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage})
-  }, [isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage])
+    return getMenuState({isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage, bgView})
+  }, [isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage, bgView])
  
   return (
     <FilteringFlex
@@ -381,6 +383,7 @@ const Header = (props) => {
       maxH={!showMenu ? '91px' : null}
       minH='60px'
       transition={getTransition(isNavigating, isMobile)}
+      backdropFilter={bgView === 'blogPost' ? 'blur(6px)' : null}
     >
       <Flex align='center' justify='space-between' w={isMobile ? '100%' : null}>
         <Logo
@@ -436,13 +439,13 @@ function getTransition(isNavigating, isMobile) {
   return 'padding 0.6s ease-out'
 }
 
-function getMenuState({ isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage }) {
+function getMenuState({ isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage, bgView }) {
   atTop = isMobile ? !isOnStickyPage ? false : atTop : atTop
   return {
     h: isMobile && showMenu ? '100%' : null,
     p: showMenu ? 8 : padding || (atTop ? isMedium ? 4 : 8 : isMedium ? 1 : 4),
     bb: !bookView && !atTop ? '1px solid rgba(150,150,150,0.7)' : null,
-    bgc: (showMenu ? 'black' : bookView ? background : atTop ? background : 'white') + ' !important',
+    bgc: (showMenu ? 'black' : bookView ? background : atTop ? bgView === 'blogPost' && !isMobile ? '#0000008f' : background : bgView === 'blogPost' && !isMobile ? '#ffffffd4' : 'white') + ' !important',
     c: bookView ? 'white' : (isMobile && showMenu) || atTop ? 'white' : 'rgb(55, 65, 81)',
     ls: isMobile && !showMenu && atTop ? '33px' : null,
     mc: bookView ? 'white' : atTop || showMenu ? 'white' : 'rgb(55, 65, 81)'

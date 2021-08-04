@@ -53,6 +53,7 @@ const generictSiteMarginTops = ['64px !important', '64px !important', '100px !im
 export const siteMarginTops = {
   index: ['87px !important', '87px !important', '100px !important', '91px !important'],
   blog: generictSiteMarginTops,
+  blogPost: '0',
   signup: signupSiteMarginTops,
   accountType: signupSiteMarginTops,
   account: signupSiteMarginTops,

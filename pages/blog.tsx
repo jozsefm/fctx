@@ -4,14 +4,16 @@ import {
 } from '@chakra-ui/react'
 import { BlogPost } from 'components/blog/BlogPost'
 import Head from 'components/Head'
-import { POST_DATES, POST_TAGS } from 'constants/blogPosts'
+import { POST_DATES, POST_TAGS, IMG_DATA } from 'constants/blogPosts'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { useContext, useEffect } from 'react'
+import fs from 'fs'
+import { join } from 'path'
 
 const mainP = { base: 6, md: 12}
 const titleMb = { base: '25px', md: '40px'}
 
-const ArticleList = () => {
+const ArticleList = ({ encodedSvgs }) => {
   const { setBgView } = useContext(BackgroundContext)
 
   useEffect(() => {
@@ -31,8 +33,10 @@ const ArticleList = () => {
         developers to the next level! Read more to learn about the road behind us, where we are today and what's ahead."
         link='/blog/launching-the-book'
         tags={POST_TAGS.launch}
-        imageSrc='/blog/launching.jpg'
-        imageAlt='space rocket epicly launching into the night sky'
+        imageSrc={IMG_DATA.launch.src}
+        imageAlt={IMG_DATA.launch.alt}
+        svg={encodedSvgs.launching}
+        authorSvg={encodedSvgs.author}
         date={POST_DATES.launch.published}
       />
       <BlogPost
@@ -45,10 +49,12 @@ const ArticleList = () => {
           What does value even mean? How can I help a company or users?
           You might think there's no way a developer can find the answers to these questions.
           It's time to change that!"
-        link='/blog/why-do-we-need-full-context-development'
+        link='/blog/why-full-context-development'
         tags={POST_TAGS.why}
-        imageSrc='/blog/why.jpg'
-        imageAlt='The image of 3 monitors displaying code, captured through eyeglasses laying on a desk.'
+        imageSrc={IMG_DATA.why.src}
+        imageAlt={IMG_DATA.why.alt}
+        svg={encodedSvgs.why}
+        authorSvg={encodedSvgs.author}
         date={POST_DATES.why.published}
       />
     </Container>
@@ -56,3 +62,27 @@ const ArticleList = () => {
 }
 
 export default ArticleList
+
+export async function getStaticProps() {
+  const svgFolder = join(process.cwd(), '/preview/blog')
+  const encodedSvgs = {}
+  try {
+    const files = fs.readdirSync(svgFolder)
+    files.forEach(file => {
+      const fileContents = fs.readFileSync(join(svgFolder, file), { encoding:'utf8' })
+      const buffer = Buffer.from(fileContents, 'utf-8')
+      encodedSvgs[file.replace('.svg', '')] = buffer.toString('base64')
+    })
+    const authorContent = fs.readFileSync(join(process.cwd(), '/preview/joe3.svg'), { encoding: 'utf8' })
+    const buffer = Buffer.from(authorContent, 'utf-8')
+    encodedSvgs['author'] = buffer.toString('base64')
+  } catch (err) {
+      console.log(err)
+  }
+
+  return {
+    props: {
+      encodedSvgs
+    },
+  }
+}

@@ -10,8 +10,15 @@ import {
 } from '@chakra-ui/react'
 import { BlogTags } from 'components/blog/BlogTags'
 import { BlogAuthor } from 'components/blog/BlogAuthor'
+import { useCallback, useState } from 'react'
 
-export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, title, link, date }) => {
+export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, title, link, date, svg, authorSvg }) => {
+  const imgDataUri = `data:image/svg+xml;base64,${svg}`
+  const [imgLoaded, setImgLoaded] = useState(false)
+  const onImgLoaded = useCallback(() => {
+    setImgLoaded(true)
+  }, [])
+
   return (
     <Box
       marginTop={{ base: '1', sm: '5' }}
@@ -29,11 +36,18 @@ export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, t
           width={{ base: '100%', sm: '85%' }}
           zIndex='2'
           marginLeft={{ base: '0', sm: '5%' }}
-          marginTop='5%'>
-          <Link textDecoration='none' _hover={{ textDecoration: 'none' }} _focus={ { outline: 'none' }} href={link}>
+          marginTop='5%'
+          overflow='hidden'
+        >
+          <Link textDecoration='none' _hover={{ textDecoration: 'none' }} _focus={ { outline: 'none' }} href={link} overflow='hidden'>
             <Image
+              filter={imgLoaded ? null : 'blur(12px)'}
+              transform={imgLoaded ? null : 'scale(1.1)'}
+              transition='filter 400ms ease-in-out, transform 400ms ease-in-out'
+              onLoad={onImgLoaded}
               borderRadius='lg'
               src={imageSrc}
+              fallbackSrc={imgDataUri}
               alt={imageAlt}
               objectFit='contain'
             />
@@ -73,7 +87,7 @@ export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, t
           fontSize='lg'>
           {description}
         </Text>
-        <BlogAuthor name='Joe' date={date} />
+        <BlogAuthor name='Joe' date={date} svg={authorSvg} />
       </LinkBox >
     </Box>
   )

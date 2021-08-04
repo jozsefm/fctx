@@ -29,7 +29,7 @@ export const LatestPosts = ({ posts, color = 'blue.500', ...props }) => {
         <Icon as={BsFileRichtext} fontSize='1.5rem' mr='5px' />Check out the latest posts
       </Text>
       {posts.map(({ title, link }) => (
-        <Flex mb='12px'>
+        <Flex mb='12px' key={link}>
           <Link href={link} as={NextLink} passHref>
             <Text as='a' color={color} lineHeight='1.1rem' fontSize='0.9rem'>{title} <ExternalLinkIcon fontSize='0.8rem' pos='relative' top='-1px'/></Text>
           </Link>
