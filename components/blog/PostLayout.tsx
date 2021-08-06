@@ -1,0 +1,152 @@
+import { Flex, Text, Heading, Image } from '@chakra-ui/react'
+import Head from 'components/Head'
+import { useCallback, useContext, useEffect, useState } from 'react'
+import { BackgroundContext } from 'contexts/BackgroundProvider'
+import { BlogTags } from 'components/blog/BlogTags'
+import { LatestPosts } from 'components/blog/LatestPosts'
+import { NewsletterSubscribe } from 'components/NewsletterSubscribe'
+
+const contentMt = { base: '0', md: '-30vh' }
+const contentP = { base: 0, md: 12 }
+const contentPt = { base: '40px', md: 12 }
+const contentW = { base: '100%', md: '80%' }
+const metaJustify = { base: 'center', md: 'flex-end' }
+
+const sidePostsD = { base: 'none', '2xl': 'flex'}
+
+const LayoutFixer = () => <Flex
+  display={sidePostsD}
+  visibility='hidden'
+  maxW='18%'
+  m='3'
+  p='3'
+  w='100%'
+/>
+
+const headerH = { base: 'calc(100vh - 90px)', md: '100vh'}
+const imageT = { base: '64px', md: '0'}
+
+export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, children, emphasis = false }) {
+  const { setBgView } = useContext(BackgroundContext)
+  const imgDataUri = `data:image/svg+xml;base64,${svg}`
+  const [imgLoaded, setImgLoaded] = useState(false)
+  const onImgLoaded = useCallback(() => {
+    setTimeout(() => setImgLoaded(true), 200)
+  }, [])
+
+  useEffect(() => {
+    setBgView('blogPost')
+  }, [])
+
+  return (
+    <>
+      <Head title={`${title} • Blog • Full Context Development`} />
+      <Flex
+        h='auto'
+        w='100%'
+        direction='column'
+        align='center'
+        fontFamily='Inter,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+        bg='#efefef75'
+      >
+        <Flex
+          w='100%'
+          h={headerH}
+          direction='column'
+          align='center'
+          justify='flex-start'
+          bg='transparent'
+          color='white'
+          zIndex='2'
+        >
+          <Heading maxW='1200px' as='h1' size='4xl' lineHeight='4xl' mt='25vh' textAlign='center' textShadow='0 0 5px black'>{title}</Heading>
+          <Flex maxW='1200px' w='80%' justify='center' align='center' mt='25px' ><BlogTags tags={tags} justify='center' alt emphasis={emphasis}/></Flex>
+        </Flex>
+        <Flex
+          pos='absolute'
+          top={imageT}
+          w='100%'
+          h={headerH}
+          overflow='hidden'
+          zIndex='1'
+        >
+          <Image
+            w='100%'
+            fit='cover'
+            filter={imgLoaded ? null : 'blur(12px)'}
+            transform={imgLoaded ? null : 'scale(1.03)'}
+            transition={imgLoaded ? 'transform 200ms ease-in-out' : null}
+            onLoad={onImgLoaded}
+            src={imgSrc}
+            fallbackSrc={imgDataUri}
+            alt={imgAlt}
+
+          />
+        </Flex>
+
+        <Flex position='relative' w='100%' align='flex-start' justify='space-evenly' direction='row' zIndex='1'>
+          <LayoutFixer />
+          <Flex
+            maxW='940px'
+            w={contentW}
+            direction='column'
+            align='center'
+            mb='70px'
+            mt={contentMt}
+            bg='white'
+            p={contentP}
+            pt={contentPt}
+            borderTopLeftRadius='12px'
+            borderTopRightRadius='12px'
+            boxShadow='xl'
+          >
+            <Flex
+              maxW='720px'
+              w='100%'
+              justify={metaJustify}
+              color='gray'
+              align='center'
+              mb='50px'
+              fontSize='.9rem'
+            >
+              <Text mr='5px'>Published on</Text>
+              <Text mr='10px'>{publishDate.toLocaleDateString()}</Text>
+              <Text mr='5px'>by:</Text>
+              <Image
+                borderRadius='full'
+                boxSize='40px'
+                src='/joe3.jpg'
+                alt={`Avatar of Joe`}
+                mr='5px'
+              />
+              <Text>Joe</Text>
+            </Flex>
+            <Flex maxW='720' direction='column' align='center'>
+              {children}
+            </Flex>
+          </Flex>
+          <LatestPosts
+            display={sidePostsD}
+            position='sticky'
+            justify='center'
+            maxW='18%'
+            w='100%'
+            m='3'
+            mt='6'
+            p='6'
+            right='0'
+            top='80px'
+            bg='white'
+            boxShadow='xl'
+            borderRadius='lg'
+            border='1px solid #e0e0e0'
+          />
+        </Flex>
+        <Flex mb='150px' maxW='90%' w='600px' direction='column' align='center'>
+          <Text fontFamily='Gerogia, serif' fontStyle='italic' mb='60px' fontSize='1.4rem' textAlign='center'>If you want to get notified when similar content is coming out</Text>
+          <NewsletterSubscribe />
+        </Flex>
+      </Flex>
+    </>
+  )
+}

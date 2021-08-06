@@ -8,7 +8,12 @@ import NextLink from 'next/link'
 import { ExternalLinkIcon } from '@chakra-ui/icons'
 import { BsFileRichtext } from 'react-icons/bs'
 
-export const LatestPosts = ({ posts, color = 'blue.500', ...props }) => {
+const posts = [
+  { title: 'Launching The Book', link: '/blog/launching-the-book' },
+  { title: 'Why Do We Need Full Context Development', link: '/blog/why-full-context-development' }
+]
+
+export const LatestPosts = ({ color = 'blue.500', ...props }) => {
   return (
     <Flex
       direction='column'

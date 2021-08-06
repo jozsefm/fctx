@@ -461,7 +461,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
 
     logger.config({
-      email: email,
+      email,
       accountType: USER_TYPES.TEAM
     })
 

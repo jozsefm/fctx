@@ -232,3 +232,35 @@ export const dynamoUpdateEmailAddress = async (dynaUser, restoreEmail?) => {
     Item,
   }))
 }
+
+export const subscribeToNewsletter = async (email) => {
+  const user = await dynamoGetUser(email, 'NEWSLETTER')
+  if (user.Item) {
+    return { status: 400, message: '083 -- Already subscribed' }
+  }
+
+  const userParams = {
+    TableName: 'users',
+    Item: {
+      email: { S: email },
+      groupId: { S: 'NEWSLETTER' },
+      registeredAt: { S: `${Date.now()}` }
+    },
+    Expected: {
+      email: { Exists: false },
+      groupId: { Exists: false },
+    }
+  }
+
+  await db.send(new PutItemCommand(userParams))
+  return { OK: true }
+}
+
+export const unsubscribeFromNewsletter = async (email) => {
+  const user = await dynamoGetUser(email, 'NEWSLETTER')
+  if (user.Item) {
+    return dbDeleteUser(email, 'NEWSLETTER')
+  } else {
+    return { notSubscribed: true }
+  }
+}

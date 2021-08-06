@@ -19,6 +19,7 @@
     "@chakra-ui/system": "^1.6.7",
     "@emotion/react": "^11.4.0",
     "@emotion/styled": "^11.3.0",
+    "@fingerprintjs/fingerprintjs": "^3.3.0",
     "@svgr/webpack": "^5.5.0",
     "burner-email-providers": "^1.0.38",
     "classnames": "^2.2.6",

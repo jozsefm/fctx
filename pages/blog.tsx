@@ -9,6 +9,7 @@ import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { useContext, useEffect } from 'react'
 import fs from 'fs'
 import { join } from 'path'
+import { getBase64Svg } from 'lib/getBase64Svg'
 
 const mainP = { base: 6, md: 12}
 const titleMb = { base: '25px', md: '40px'}
@@ -73,9 +74,7 @@ export async function getStaticProps() {
       const buffer = Buffer.from(fileContents, 'utf-8')
       encodedSvgs[file.replace('.svg', '')] = buffer.toString('base64')
     })
-    const authorContent = fs.readFileSync(join(process.cwd(), '/preview/joe3.svg'), { encoding: 'utf8' })
-    const buffer = Buffer.from(authorContent, 'utf-8')
-    encodedSvgs['author'] = buffer.toString('base64')
+    encodedSvgs['author'] = getBase64Svg('/preview/joe3.svg')
   } catch (err) {
       console.log(err)
   }

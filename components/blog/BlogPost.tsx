@@ -42,7 +42,7 @@ export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, t
           <Link textDecoration='none' _hover={{ textDecoration: 'none' }} _focus={ { outline: 'none' }} href={link} overflow='hidden'>
             <Image
               filter={imgLoaded ? null : 'blur(12px)'}
-              transform={imgLoaded ? null : 'scale(1.1)'}
+              transform={imgLoaded ? null : 'scale(1.05)'}
               transition='filter 400ms ease-in-out, transform 400ms ease-in-out'
               onLoad={onImgLoaded}
               borderRadius='lg'

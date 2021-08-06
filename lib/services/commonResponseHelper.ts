@@ -89,4 +89,6 @@ export const errorMap = {
   '080': SERVER_ERROR, // Failed to deliver the email
   '081': `There's already an account registered with this address. Please use another one.`, // At updating email address the new one is in use in the same org/team situation as the current account
   '082': CLIENT_ERROR, // Signup data checking found some issues
+  '083': `You are already subscibed to the newsletter! Thanks for being around! However if you think this is a mistake, please contact support!`,
+  '084': SERVER_ERROR, // Failed to (un)subscribe (from)to the newsletter
 }
