@@ -354,8 +354,8 @@
 }
 
 #page-wrapper .notion-link:hover {
-  border-width: 3px;
-  border-image: linear-gradient(90.68deg, #b439df 0.26%, #e5337e 102.37%);
+  border-width: 1px;
+  border-color: #b9b9b9;
   border-image-slice: 1;
 }
 

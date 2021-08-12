@@ -2,10 +2,10 @@ import { getLogger } from 'lib/logger'
 import { handleNewsletterSubscribeRequest } from 'lib/api/newsletter/handleNewsletterSubscribeRequest'
 import { handleNewsletterUnsubscribeRequest } from 'lib/api/newsletter/handleNewsletterUnsubscribeRequest'
 import { getServerFingerprint } from 'lib/serverFingerprint'
-import { ckeckRateLimit } from 'lib/rateLimiter'
+import { checkRateLimit } from 'lib/rateLimiter'
 
-const actionTypes = ['subscribe', 'unsubscibe']
-const allowedMethods = ['POST']
+const actionTypes = ['subscribe', 'confirmSubscribe', 'unsubscribe']
+const allowedMethods = ['GET', 'POST']
 
 export default async (req, res) => {
   const action = req.query?.action as string // It can be a string[] as well per official type declaration
@@ -27,53 +27,56 @@ export default async (req, res) => {
     await logger.send({ message: `Bad request - wrong action: ${action.slice(0, 30)}`, severity: 'ATTACK' })
     return res.status(400).json({message: 'Wrong action'})
   }
-  
+
   logger.config({action})
 
-  if (!sessionId) {
-    await logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
-    return res.end()
-  }
-
-  if (!deviceId) {
-    await logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
-    return res.end()
-  }
-
   const serverFingerPrint = getServerFingerprint(req.headers)
-  const id = deviceId + serverFingerPrint
 
   if (action === 'subscribe') {
-    const { allow } = await ckeckRateLimit({
+    if (!sessionId) {
+      await logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
+      return res.end()
+    }
+  
+    if (!deviceId) {
+      await logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
+      return res.end()
+    }
+
+    const id = deviceId + serverFingerPrint
+
+    const { allow } = await checkRateLimit({
       id,
       type: 'subscribe',
-      shortTermLimit: '4',
-      longTermLimit: '7',
-      shortTermTTL: '60',
-      longTermTTL: `${24 * 60 * 60}`,
+      shortTermLimit: 4,
+      longTermLimit: 7,
+      shortTermTTL: 60,
+      longTermTTL: 24 * 60 * 60,
       logger
     })
   
     if (!allow) {
-      return res.status(400).send('027 -- Ratelimit exceeded')
+      return res.status(400).json({ message: '027 -- Ratelimit exceeded' })
     }
+    
     const { status, message } = await handleNewsletterSubscribeRequest(req, logger)
     return res.status(status).json({ message })
   }
 
-  if (action === 'unsubscibe') {
-    const { allow } = await ckeckRateLimit({
-      id,
+  if (action === 'unsubscribe') {
+    
+    const { allow } = await checkRateLimit({
+      id: serverFingerPrint,
       type: 'unsubscribe',
-      shortTermLimit: '4',
-      longTermLimit: '7',
-      shortTermTTL: '60',
-      longTermTTL: `${24 * 60 * 60}`,
+      shortTermLimit: 4,
+      longTermLimit: 7,
+      shortTermTTL: 60,
+      longTermTTL: 24 * 60 * 60,
       logger
     })
   
     if (!allow) {
-      return res.status(400).send('027 -- Ratelimit exceeded')
+      return res.status(400).json({ message: '027 -- Ratelimit exceeded' })
     }
     const { status, message } = await handleNewsletterUnsubscribeRequest(req, logger)
     return res.status(status).json({ message })

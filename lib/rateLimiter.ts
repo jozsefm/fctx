@@ -184,33 +184,28 @@ export const isAllowed = async (id, type, logger): Promise<{ allow: boolean; cas
   return result
 }
 
-export const ckeckRateLimit = async ({ id, type, shortTermLimit, longTermLimit, shortTermTTL, longTermTTL, logger }): Promise<{ allow: boolean; case: string; remaining?: number; period?: string }> => {
+export const checkRateLimit = async ({ id, type, shortTermLimit, longTermLimit, shortTermTTL, longTermTTL, logger }): Promise<{ allow: boolean; case: string; remaining?: number; period?: string }> => {
   // await clearRedis(logger)
   // return { allow: true, case: 'normal'}
-  const result = await (async () => {
-    const key = `type:${type}-id:${id}`
-    let redis
-    try {
-      redis = new Redis(parseInt(process.env.REDIS_PORT), process.env.REDIS_HOST, {
-        username: process.env.REDIS_USER,
-        password: process.env.REDIS_PW,
-        showFriendlyErrorStack: true
-      })
+  const key = `${type}:${id}`
+  let redis
+  try {
+    redis = new Redis(parseInt(process.env.REDIS_PORT), process.env.REDIS_HOST, {
+      username: process.env.REDIS_USER,
+      password: process.env.REDIS_PW,
+      showFriendlyErrorStack: true
+    })
 
-      const longTermRes = await handleCheck(redis, key + 'lt', logger, longTermTTL, longTermLimit)
-      if (!longTermRes.allow) {
-        return longTermRes
-      }
-
-      return await handleCheck(redis, key, logger, shortTermTTL, shortTermLimit)
-
-    } finally {
-      redis?.disconnect()
+    const longTermRes = await handleCheck(redis, `lt-${key}`, logger, longTermTTL, longTermLimit)
+    if (!longTermRes.allow) {
+      return longTermRes
     }
-  })()
 
-  // console.log(result)
-  return result
+    return await handleCheck(redis, key, logger, shortTermTTL, shortTermLimit)
+
+  } finally {
+    redis?.disconnect()
+  }
 }
 
 export const resetLimit = async (id, type, logger) => {
@@ -261,7 +256,7 @@ async function handleCheck(redis, id, logger, TTL, UPPER_LIMIT) {
     return { allow: true, case: 'error' }  // if redis is down, risk higher traffic than to block the site
   }
 
-  if (limitRecord?.length) {
+  if (Object.keys(limitRecord).length) { // means it already has a set record
     let { attempts, banned } = limitRecord
     // Redis stores these as strings
     attempts = parseInt(attempts)

@@ -238,13 +238,17 @@ export const subscribeToNewsletter = async (email) => {
   if (user.Item) {
     return { status: 400, message: '083 -- Already subscribed' }
   }
+  const confirmToken = uuidv4(), unsubToken = uuidv4()
 
   const userParams = {
     TableName: 'users',
     Item: {
       email: { S: email },
       groupId: { S: 'NEWSLETTER' },
-      registeredAt: { S: `${Date.now()}` }
+      registeredAt: { S: `${Date.now()}` },
+      unsubToken: { S: unsubToken },
+      confirmToken: { S: confirmToken },
+      confirmed: { BOOL: false }
     },
     Expected: {
       email: { Exists: false },
@@ -253,7 +257,7 @@ export const subscribeToNewsletter = async (email) => {
   }
 
   await db.send(new PutItemCommand(userParams))
-  return { OK: true }
+  return { confirmToken, unsubToken }
 }
 
 export const unsubscribeFromNewsletter = async (email) => {

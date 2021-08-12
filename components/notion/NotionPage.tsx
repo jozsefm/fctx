@@ -19,6 +19,7 @@ import { Footer } from './Footer'
 import Head from 'components/Head'
 
 import styles from './styles.module.css'
+import { useCallback } from 'react'
 
 const Collection = dynamic(() =>
   import('react-notion-x').then((notion) => notion.Collection),
@@ -55,6 +56,8 @@ export const NotionPage: React.FC<types.PageProps> = ({
   if (router.isFallback) {
     return <Loading />
   }
+
+  const mapImages = useCallback((url, block) => mapNotionImageUrl(url, block, pageId), [pageId])
 
   const keys = Object.keys(recordMap?.block || {})
   const block = recordMap?.block?.[keys[0]]?.value
@@ -122,7 +125,7 @@ export const NotionPage: React.FC<types.PageProps> = ({
         defaultPageCover={config.defaultPageCover}
         defaultPageCoverPosition={config.defaultPageCoverPosition}
         mapPageUrl={siteMapPageUrl}
-        mapImageUrl={mapNotionImageUrl}
+        mapImageUrl={mapImages}
         footer={
           <Footer
             navigation={footerData}

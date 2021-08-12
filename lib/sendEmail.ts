@@ -112,12 +112,28 @@ export const sendUpdateEmailConfirmation = async (address, name, updateEmailLink
   return ses.send(email)
 }
 
-export function getEmailActionData(action) {
+export const sendNewsletterSignupConfirmation = async (address, confirmLink, unsubLink) => {
+  const email = new SendTemplatedEmailCommand({
+    Template: 'NewsSub',
+    Destination: {
+      ToAddresses: [address]
+    },
+    Source: EMAIL_FROM,
+    ConfigurationSetName: 'fullcontextdevelopment',
+    TemplateData: JSON.stringify({ confirmLink, unsubLink })
+  })
+
+  return ses.send(email)
+}
+
+export function getEmailActionData(action, uuid = null) {
   const appEnvironment = process.env.VERCEL_URL
-  const id = uuidv4()
+  const id = uuid || uuidv4()
   const baseUrl = `${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${appEnvironment}`
-  const link = action === 'reset' || action === 'invite' 
-    ? `${baseUrl}/new-password/?${action}Token=${id}&token=${process.env.EMAIL_TOKEN}`
-    : `${baseUrl}/api/${action}/${id}?token=${process.env.EMAIL_TOKEN}`
+  const link = action === 'unsubscribe' || action === 'confirmSubscribe'
+    ? `${baseUrl}/api/newsletter/${action}?id=${id}&token=${process.env.EMAIL_TOKEN}`
+    : action === 'reset' || action === 'invite'
+      ? `${baseUrl}/new-password/?${action}Token=${id}&token=${process.env.EMAIL_TOKEN}`
+      : `${baseUrl}/api/${action}/${id}?token=${process.env.EMAIL_TOKEN}`
   return { appEnvironment, id, link }
 }

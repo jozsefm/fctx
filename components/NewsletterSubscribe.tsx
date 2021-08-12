@@ -10,6 +10,7 @@ import {
   Container,
 } from '@chakra-ui/react'
 import { CheckIcon } from '@chakra-ui/icons'
+import { newsletterAction } from 'lib/services/newsletterClientService'
 
 export function NewsletterSubscribe() {
   const [email, setEmail] = useState('')
@@ -18,22 +19,21 @@ export function NewsletterSubscribe() {
   )
   const [error, setError] = useState(false)
 
-  const onSubmit = useCallback((e: FormEvent) => {
+  const onSubmit = useCallback(async (e: FormEvent) => {
     e.preventDefault()
     setError(false)
     setState('submitting')
 
-    // remove this code and implement your submit logic right here
-    setTimeout(() => {
-      if (email === 'fail@example.com') {
-        setError(true)
-        setState('initial')
-        return
-      }
-
+    const { message } = await newsletterAction('subscribe', email)
+    if (message !== 'OK') {
+      setError(true)
+      setState('initial')
+      return
+    } else {
       setState('success')
-    }, 1000)
-  }, [])
+    }
+
+  }, [email])
 
   const onChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
     setEmail(e.target.value)
@@ -89,12 +89,13 @@ export function NewsletterSubscribe() {
         </FormControl>
       </Stack>
       <Text
-        mt={2}
+        mt={4}
+        fontSize='sm'
         textAlign={'center'}
         color={error ? 'red.500' : 'gray.500'}>
         {error
           ? 'Oh no an error occured! 😢 Please try again later.'
-          : "You won't receive any spam! ✌️"}
+          : <span>You won't receive any spam and you can unsubscribe any time! ✌️</span>}
       </Text>
     </Container>
   )

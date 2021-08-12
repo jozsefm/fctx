@@ -1,7 +1,5 @@
 import { NotionAPI } from 'notion-client'
-import { ExtendedRecordMap, SearchParams, SearchResults } from 'notion-types'
-import { mapNotionImageUrl } from './map-image-url'
-import pMap from 'p-map'
+import { ExtendedRecordMap } from 'notion-types'
 
 export const notion = new NotionAPI({
   authToken: process.env.NOTION_AUTH_TOKEN

@@ -91,4 +91,5 @@ export const errorMap = {
   '082': CLIENT_ERROR, // Signup data checking found some issues
   '083': `You are already subscibed to the newsletter! Thanks for being around! However if you think this is a mistake, please contact support!`,
   '084': SERVER_ERROR, // Failed to (un)subscribe (from)to the newsletter
+  '085': SERVER_ERROR, // Failed to (un)subscribe (from)to the newsletter
 }

@@ -1,5 +1,5 @@
 import { SERVER_ERROR } from './commonResponseHelper'
-import { mapCheckResponse, mapSignupResponse } from './singupResponseHelper'
+import { mapCheckResponse, mapSignupResponse } from './signupResponseHelper'
 
 export const statusMap = {
   ERROR: 'ERROR',

@@ -5,5 +5,6 @@ export const getServerFingerprint = (headers) => {
   const acceptEncoding = headers['accept-encoding'] || ''
   const acceptLanguage = headers['accept-language'] || ''
 
-  return ip + userAgent + accept + acceptEncoding + acceptLanguage
+  const SsFp = ip + userAgent + accept + acceptEncoding + acceptLanguage
+  return SsFp.replace(/\s/g, '')
 }
