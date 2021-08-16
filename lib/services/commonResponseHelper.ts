@@ -32,7 +32,7 @@ export const errorMap = {
   '024': SERVER_ERROR,
   '025': `Please confirm your account before logging in by using the link we sent to your email address. If you didn't receive one try to resend it from the login menu.`,
   '026': `Please confirm your account before resetting your password by using the link we sent to your email address. If you didn't receive one try to resend it from the login menu.`,
-  '027': `Too many attempts were made using this email address. Please wait before trying again.`,
+  '027': `Too many attempts were made. Please wait before trying again.`,
   '028': `The link you used has already expired, please request a new one from the login menu.`,
   '029': SERVER_ERROR,
   '030': 'You tried to use an already used password reset link. Please request a new one or in case of issues contact support.',
@@ -90,6 +90,8 @@ export const errorMap = {
   '081': `There's already an account registered with this address. Please use another one.`, // At updating email address the new one is in use in the same org/team situation as the current account
   '082': CLIENT_ERROR, // Signup data checking found some issues
   '083': `You are already subscibed to the newsletter! Thanks for being around! However if you think this is a mistake, please contact support!`,
-  '084': SERVER_ERROR, // Failed to (un)subscribe (from)to the newsletter
-  '085': SERVER_ERROR, // Failed to (un)subscribe (from)to the newsletter
+  '084': 1, // Failed to subscribe to the newsletter
+  '085': 1, // Failed to unsubscribe from the newsletter
+  '086': 2, // Used an invalid email token for confirming newsletter subscription
+  '087': 3, // The confirmToken for newsletter subscription doesn't exist in the database
 }

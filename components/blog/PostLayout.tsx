@@ -1,10 +1,12 @@
-import { Flex, Text, Heading, Image } from '@chakra-ui/react'
+import { Flex, Text, Heading, Image, Box } from '@chakra-ui/react'
 import Head from 'components/Head'
 import { useCallback, useContext, useEffect, useState } from 'react'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { BlogTags } from 'components/blog/BlogTags'
 import { LatestPosts } from 'components/blog/LatestPosts'
 import { NewsletterSubscribe } from 'components/NewsletterSubscribe'
+import commentBox from 'commentbox.io'
+import { MobileContext } from 'contexts/MobileProvider'
 
 const contentMt = { base: '0', md: '-30vh' }
 const contentP = { base: 0, md: 12 }
@@ -13,6 +15,8 @@ const contentW = { base: '100%', md: '80%' }
 const metaJustify = { base: 'center', md: 'flex-end' }
 
 const sidePostsD = { base: 'none', '2xl': 'flex'}
+const commentW = { base: '90%', md: '80%'}
+const titleP = { base: '5%', md: '2%'}
 
 const LayoutFixer = () => <Flex
   display={sidePostsD}
@@ -30,13 +34,26 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, chil
   const { setBgView } = useContext(BackgroundContext)
   const imgDataUri = `data:image/svg+xml;base64,${svg}`
   const [imgLoaded, setImgLoaded] = useState(false)
+  const { isMobile } = useContext(MobileContext)
   const onImgLoaded = useCallback(() => {
     setTimeout(() => setImgLoaded(true), 200)
   }, [])
 
   useEffect(() => {
     setBgView('blogPost')
-  }, [])
+    let removeComments = () => { }
+    
+    try {
+      removeComments = commentBox(process.env.NEXT_PUBLIC_COMMENT_BOX_KEY)
+    } catch (error) { // worng projectId throws an app crushing runtime exception, how nice of them...
+      console.error(error)
+    }
+
+    return () => {
+      setBgView('index')
+      removeComments()
+    }
+  }, []) 
 
   return (
     <>
@@ -59,7 +76,7 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, chil
           color='white'
           zIndex='2'
         >
-          <Heading maxW='1200px' as='h1' size='4xl' lineHeight='4xl' mt='25vh' textAlign='center' textShadow='0 0 5px black'>{title}</Heading>
+          <Heading maxW='1200px' as='h1' size={isMobile ? '2xl' : '4xl'} lineHeight={isMobile ? '2xl' : '4xl'} mt='25vh' textAlign='center' textShadow='0 0 5px black' px={titleP} >{title}</Heading>
           <Flex maxW='1200px' w='80%' justify='center' align='center' mt='25px' ><BlogTags tags={tags} justify='center' alt emphasis={emphasis}/></Flex>
         </Flex>
         <Flex
@@ -142,10 +159,11 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, chil
             border='1px solid #e0e0e0'
           />
         </Flex>
-        <Flex mb='150px' maxW='90%' w='600px' direction='column' align='center'>
+        <Flex mb='100px' maxW='90%' w='600px' direction='column' align='center'>
           <Text fontFamily='Gerogia, serif' fontStyle='italic' mb='60px' fontSize='1.4rem' textAlign='center'>If you want to get notified when similar content is coming out</Text>
           <NewsletterSubscribe />
         </Flex>
+        <Box className="commentbox" maxW='900px' w={commentW} mb='100px'/>
       </Flex>
     </>
   )

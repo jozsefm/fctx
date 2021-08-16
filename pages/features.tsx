@@ -14,6 +14,7 @@ const textW90 = {base: '90%', md: '100%'}
 const textP20 = {base: '0 20px', md: '0'}
 const introIconFs = {base: '2rem', md: '3rem'}
 const introHeaderFs = {base: '1.5rem', md: '1.8rem'}
+const sidenoterFs = {base: '0.9rem', md: '1rem'}
 const introTextFs = {base: '1.1rem', md: '16px'}
 
 export default function Features() {
@@ -179,7 +180,7 @@ export default function Features() {
             Lifetime access
           </Text>
           <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
-            After purchase you will have perpetual access to all the services offered for your user type.
+            After the purchase you will have perpetual access to all the services offered for your user type.
             See Terms & Conditions for all the nitty-gritty details.
           </Text>
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
@@ -230,6 +231,15 @@ export default function Features() {
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='contribution' pos='absolute' top='-80px'/>
             Contribution right
+            <Text
+              as='span'
+              fontWeight='400'
+              fontStyle='italic'
+              fontFamily='Trebuchet, Tahoma, Verdana, Geneva, sans-serif;'
+              fontSize={sidenoterFs}
+              position='relative'
+              top='-2px'
+            > (under development)</Text>
           </Text>
           <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
             Contribution in short works like giving suggestions.
@@ -239,8 +249,14 @@ export default function Features() {
             We hope this will encourage some of you to join us in our effort to further improve the material.
             <br />
             <br />
-            The profile consists of a picture, a short bio and up to 5 links of your choosing. The author will add a description and reference to each of your
-            contributions.
+            The profile consists of your full name, a short bio and up to 5 links of your choosing. You will be able to create and update it through the app.
+            The author will add a description and reference to each of your contributions.
+            <br />
+            <br />
+            This feature will be rolled out when enough contributions are made.
+            I want to be transparent about my work on this project, currently I'm overwhelmed with tasks and I try to focus on
+            what's essential right now and what's most impactful for the long term. I'm committed to get this done as soon as it's meaningful and I can manage because
+            creating a community of people who's willing to improve the ideas and approach of the book through collaboration is one of my main goals.
             <br />
             <br />
             More conditions apply, detailed in the Terms of Service to prevent abuse or fraud. In essence: don't do harm with the profile data.

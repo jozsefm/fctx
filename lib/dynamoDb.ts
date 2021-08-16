@@ -268,3 +268,41 @@ export const unsubscribeFromNewsletter = async (email) => {
     return { notSubscribed: true }
   }
 }
+
+export const dbQueryUserByConfirmToken = async (confirmToken) => {
+  const command = new QueryCommand({
+    TableName: 'users',
+    IndexName: 'confirmToken-index',
+    KeyConditionExpression: 'confirmToken = :token',
+    ExpressionAttributeValues : {
+      ':token': { S: confirmToken }
+    }
+  })
+
+  return db.send(command)
+}
+
+export const confirmNewsletterSubscription = async (dynaUser) => {
+  const AttributeUpdates = {
+    confirmToken: {
+      Action: 'DELETE'
+    },
+    confirmed: {
+      Action: 'PUT',
+      Value: { BOOL: true }
+    }
+  }
+    
+  return db.send(new UpdateItemCommand({
+    TableName: 'users',
+    Key: {
+      email: {
+        S: dynaUser.email.S
+      },
+      groupId: {
+        S: dynaUser.groupId.S
+      }
+    },
+    AttributeUpdates
+  }))
+}

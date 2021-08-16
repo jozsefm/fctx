@@ -82,7 +82,7 @@ export default function Index() {
           bg='transparent'
           direction='column'
           align='center'
-          fontFamily='Inter,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+          fontFamily='Inter, Trebuchet, Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
           
         >
           <Heading

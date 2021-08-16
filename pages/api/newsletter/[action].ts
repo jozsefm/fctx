@@ -1,17 +1,25 @@
 import { getLogger } from 'lib/logger'
 import { handleNewsletterSubscribeRequest } from 'lib/api/newsletter/handleNewsletterSubscribeRequest'
 import { handleNewsletterUnsubscribeRequest } from 'lib/api/newsletter/handleNewsletterUnsubscribeRequest'
+import { handleNewsletterConfirmRequest } from 'lib/api/newsletter/handleNewsletterConfirmRequest'
 import { getServerFingerprint } from 'lib/serverFingerprint'
 import { checkRateLimit } from 'lib/rateLimiter'
 
 const actionTypes = ['subscribe', 'confirmSubscribe', 'unsubscribe']
-const allowedMethods = ['GET', 'POST']
+const allowedMethods = ['POST']
 
 export default async (req, res) => {
   const action = req.query?.action as string // It can be a string[] as well per official type declaration
   const sessionId = req.cookies['fcd-session-id']
   const deviceId = req.cookies['fcd-device-id']
   const logger = getLogger({ worker: 'NEWSLETTER', sessionId })
+  const rateLimitConfig = {
+    shortTermLimit: 4,
+    longTermLimit: 7,
+    shortTermTTL: 60,
+    longTermTTL: 24 * 60 * 60,
+    logger
+  }
 
   if (!allowedMethods.includes(req.method)) {
     await logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'ATTACK' })
@@ -48,11 +56,7 @@ export default async (req, res) => {
     const { allow } = await checkRateLimit({
       id,
       type: 'subscribe',
-      shortTermLimit: 4,
-      longTermLimit: 7,
-      shortTermTTL: 60,
-      longTermTTL: 24 * 60 * 60,
-      logger
+      ...rateLimitConfig
     })
   
     if (!allow) {
@@ -63,16 +67,39 @@ export default async (req, res) => {
     return res.status(status).json({ message })
   }
 
+  if (action === 'confirmSubscribe') {
+    if (!sessionId) {
+      await logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
+      return res.end()
+    }
+  
+    if (!deviceId) {
+      await logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
+      return res.end()
+    }
+
+    const id = deviceId + serverFingerPrint
+
+    const { allow } = await checkRateLimit({
+      id,
+      type: 'confirmSubscribe',
+      ...rateLimitConfig
+    })
+  
+    if (!allow) {
+      return res.status(400).json({ message: '027 -- Ratelimit exceeded' })
+    }
+    
+    const { status, message } = await handleNewsletterConfirmRequest(req, logger)
+    return res.status(status).json({ message })
+  }
+
   if (action === 'unsubscribe') {
     
     const { allow } = await checkRateLimit({
       id: serverFingerPrint,
       type: 'unsubscribe',
-      shortTermLimit: 4,
-      longTermLimit: 7,
-      shortTermTTL: 60,
-      longTermTTL: 24 * 60 * 60,
-      logger
+      ...rateLimitConfig
     })
   
     if (!allow) {

@@ -95,7 +95,10 @@ export function NewsletterSubscribe() {
         color={error ? 'red.500' : 'gray.500'}>
         {error
           ? 'Oh no an error occured! 😢 Please try again later.'
-          : <span>You won't receive any spam and you can unsubscribe any time! ✌️</span>}
+          : state === 'success'
+            ? 'You have subscribed! 🎉 Please use the confirmation email we sent.'
+            : "You won't receive any spam and you can unsubscribe any time! ✌️"
+        }
       </Text>
     </Container>
   )

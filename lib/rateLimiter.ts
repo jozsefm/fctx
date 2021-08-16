@@ -184,29 +184,6 @@ export const isAllowed = async (id, type, logger): Promise<{ allow: boolean; cas
   return result
 }
 
-export const checkRateLimit = async ({ id, type, shortTermLimit, longTermLimit, shortTermTTL, longTermTTL, logger }): Promise<{ allow: boolean; case: string; remaining?: number; period?: string }> => {
-  // await clearRedis(logger)
-  // return { allow: true, case: 'normal'}
-  const key = `${type}:${id}`
-  let redis
-  try {
-    redis = new Redis(parseInt(process.env.REDIS_PORT), process.env.REDIS_HOST, {
-      username: process.env.REDIS_USER,
-      password: process.env.REDIS_PW,
-      showFriendlyErrorStack: true
-    })
-
-    const longTermRes = await handleCheck(redis, `lt-${key}`, logger, longTermTTL, longTermLimit)
-    if (!longTermRes.allow) {
-      return longTermRes
-    }
-
-    return await handleCheck(redis, key, logger, shortTermTTL, shortTermLimit)
-
-  } finally {
-    redis?.disconnect()
-  }
-}
 
 export const resetLimit = async (id, type, logger) => {
   let redis
@@ -247,6 +224,30 @@ export const clearRedis = async (logger) => {
   }
 }
 
+export const checkRateLimit = async ({ id, type, shortTermLimit, longTermLimit, shortTermTTL, longTermTTL, logger }): Promise<{ allow: boolean; case: string; remaining?: number; period?: string }> => {
+  // await clearRedis(logger)
+  // return { allow: true, case: 'normal'}
+  const key = `${type}:${id}`
+  let redis
+  try {
+    redis = new Redis(parseInt(process.env.REDIS_PORT), process.env.REDIS_HOST, {
+      username: process.env.REDIS_USER,
+      password: process.env.REDIS_PW,
+      showFriendlyErrorStack: true
+    })
+
+    const longTermRes = await handleCheck(redis, `lt-${key}`, logger, longTermTTL, longTermLimit)
+    if (!longTermRes.allow) {
+      return longTermRes
+    }
+
+    return await handleCheck(redis, key, logger, shortTermTTL, shortTermLimit)
+
+  } finally {
+    redis?.disconnect()
+  }
+}
+
 async function handleCheck(redis, id, logger, TTL, UPPER_LIMIT) {
   let limitRecord
   try {
@@ -255,13 +256,13 @@ async function handleCheck(redis, id, logger, TTL, UPPER_LIMIT) {
     await logger.send({ message: `Redis failure to get record for: ${id}`, error })
     return { allow: true, case: 'error' }  // if redis is down, risk higher traffic than to block the site
   }
-
+  
   if (Object.keys(limitRecord).length) { // means it already has a set record
     let { attempts, banned } = limitRecord
     // Redis stores these as strings
     attempts = parseInt(attempts)
     banned = banned === 'true'
-
+    
     if (banned) {
       return { allow: false, case: 'is-banned'}
     }

@@ -300,3 +300,17 @@ export const validateEmail = (email, logger) => {
 
   return { OK: true }
 }
+
+export const validateToken = (token, logger) => {
+  if (typeof token !== 'string') {
+    logger.send({ message: `Wrong type of token param: ${typeof token}`, severity: 'ATTACK' })
+    return { status: 400, message: '086 -- Invalid token' }
+  }
+
+  if (!token.length || token.length > 36) {
+    logger.send({ message: `Creating invited user attempt with invalid inviteToken. First 36 characters: ${token.slice(0, 36)}`, severity: 'WARNING'})
+    return { status: 400, message: '086 -- Invalid token' }
+  }
+
+  return { OK: true }
+}

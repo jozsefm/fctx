@@ -62,6 +62,7 @@ import { statusMap } from 'lib/services/sessionResponseHelper'
 import { UserContext } from 'contexts/UserProvider'
 import { useRouter } from 'next/router'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
+import { CustomLink } from 'components/CustomLink'
 
 const SignupButton = styled(Button)`
   min-width: 100px;
@@ -1024,7 +1025,7 @@ export default function Signup() {
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />A public showcase of your contributions</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />All future updates</ListItem>
                       </List>
-                      {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>See the Features page for an in depth explanation of how contribution work</Text>}
+                      {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>See the <CustomLink to='/features'>Features</CustomLink> page for an in depth explanation of how contribution work</Text>}
                     </>
                     : <>
                       {!isMobile && <Heading as="h2" size='xl' textAlign='center'  fontSize={accTypeFs}>
@@ -1056,7 +1057,7 @@ export default function Signup() {
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />With lifetime access to the online book</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />All future updates</ListItem>
                       </List>
-                      {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>See the Features page for an in depth explanation of how teams work</Text>}
+                      {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>See the <CustomLink to='/features'>Features</CustomLink> page for an in depth explanation of how teams work</Text>}
                     </>
                   }
                 </Box>

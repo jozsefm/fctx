@@ -130,10 +130,13 @@ export function getEmailActionData(action, uuid = null) {
   const appEnvironment = process.env.VERCEL_URL
   const id = uuid || uuidv4()
   const baseUrl = `${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${appEnvironment}`
-  const link = action === 'unsubscribe' || action === 'confirmSubscribe'
-    ? `${baseUrl}/api/newsletter/${action}?id=${id}&token=${process.env.EMAIL_TOKEN}`
-    : action === 'reset' || action === 'invite'
-      ? `${baseUrl}/new-password/?${action}Token=${id}&token=${process.env.EMAIL_TOKEN}`
-      : `${baseUrl}/api/${action}/${id}?token=${process.env.EMAIL_TOKEN}`
+  const link =
+    action === 'confirmSubscribe'
+    ? `${baseUrl}/confirm-subscription?confirmToken=${id}&token=${process.env.EMAIL_TOKEN}`
+    : action === 'unsubscribe'
+      ? `${baseUrl}/unsubscribe?unsubToken=${id}&token=${process.env.EMAIL_TOKEN}`
+      : action === 'reset' || action === 'invite'
+        ? `${baseUrl}/new-password/?${action}Token=${id}&token=${process.env.EMAIL_TOKEN}`
+        : `${baseUrl}/api/${action}/${id}?token=${process.env.EMAIL_TOKEN}`
   return { appEnvironment, id, link }
 }

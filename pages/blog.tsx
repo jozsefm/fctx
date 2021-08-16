@@ -29,10 +29,11 @@ const ArticleList = ({ encodedSvgs }) => {
         attribution={<>
           Photo by <a target='_blank' href="https://unsplash.com/@spacex?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">SpaceX</a> on <a target='_blank' href="https://unsplash.com/s/photos/rocket?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
         </>}
-        title='Launching The Book'
+        title='Solo launching an online product'
         description="After more than 1.5 years in the making, the Full Context Development Online Book is ready to take
-        developers to the next level! Read more to learn about the road behind us, where we are today and what's ahead."
-        link='/blog/launching-the-book'
+        software engineers to the next level! I share my experience about creating an online product from scratch by myself.
+        It's packed with the lessons learned I wish I had known before."
+        link='/blog/solo-launching-online-product'
         tags={POST_TAGS.launch}
         imageSrc={IMG_DATA.launch.src}
         imageAlt={IMG_DATA.launch.alt}
