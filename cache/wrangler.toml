@@ -1,0 +1,6 @@
+name = "cache"
+type = "webpack"
+account_id = "47bcf1fe71abd31e76064e59377b1901"
+workers_dev = false
+zone_id = "ec6e2334b87d0cd94472ef5137ec931b"
+route = "https://fullcontextdevelopment.com/notion-cache"
