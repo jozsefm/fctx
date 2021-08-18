@@ -260,13 +260,17 @@ export const subscribeToNewsletter = async (email) => {
   return { confirmToken, unsubToken }
 }
 
-export const unsubscribeFromNewsletter = async (email) => {
-  const user = await dynamoGetUser(email, 'NEWSLETTER')
-  if (user.Item) {
-    return dbDeleteUser(email, 'NEWSLETTER')
-  } else {
-    return { notSubscribed: true }
-  }
+export const dbQueryUserByUnsubToken = async (unsubToken) => {
+  const command = new QueryCommand({
+    TableName: 'users',
+    IndexName: 'unsubToken-index',
+    KeyConditionExpression: 'unsubToken = :token',
+    ExpressionAttributeValues : {
+      ':token': { S: unsubToken }
+    }
+  })
+
+  return db.send(command)
 }
 
 export const dbQueryUserByConfirmToken = async (confirmToken) => {

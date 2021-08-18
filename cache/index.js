@@ -9,20 +9,15 @@ addEventListener('fetch', event => {
  */
 async function handleRequest(request) {
   try {
+    if (!isAuthorized(request)) {
+      return new Response(null, { status: 403, statusText: 'Forbidden' })
+    }
+
     if (request.method !== 'POST') {
       return new Response(null, { status: 405, statusText: 'Method Not Allowed'});
     }
 
-    const { data } = await request.json()
-    
-    if (!data) {
-      return new Response(`Missing request data`, {
-        status: 400,
-        statusText: 'DATA'
-      });
-    }
-
-    const { pageId, pageContent } = data
+    const { pageId, pageContent } = await request.json()
 
     if (!pageId || !pageId.length) {
       return new Response(`Missing request data`, {
@@ -32,17 +27,26 @@ async function handleRequest(request) {
     }
 
     if (pageContent) {
-      await NOTION.put(pageId, pageContent, { expirationTtl: DAY_IN_SECONDS })
-      console.log(`cached data stored for page: ${pageId}`)
+      await NOTION.put(pageId, JSON.stringify(pageContent), { expirationTtl: DAY_IN_SECONDS })
+
+      return new Response(null, {
+        status: 200,
+        statusText: 'STORED'
+      })
+
     } else {
-      const cachedPageData = await NOTION.get(pageId)
+      const cachedPageData = await NOTION.get(pageId, { type: 'json' })
+
       if (cachedPageData === null) {
-        throw new Error(`The cached value for page: ${pageId} is null`)
-        console.log('cached data is null')
+        return new Response(null, {
+          status: 204,
+          statusText: 'UNCACHED'
+        })
       } else {
-        console.log(`cached data for page: ${pageId} is returned`)
         const json = JSON.stringify(cachedPageData, null, 2)
+        
         return new Response(json, {
+          status: 200,
           headers: {
             'content-type': 'application/json;charset=UTF-8'
           }
@@ -51,14 +55,13 @@ async function handleRequest(request) {
 
     }
 
-    // just in case
-    return new Response(null, {
-      status: 200,
-      statusText: 'SUCCESS'
-    })
-
   } catch (error) {
     const stack = JSON.stringify(error.stack)
     return new Response(`Error message: ${error.message}, stack trace: ${stack}`, { status: 400 })
   }
+}
+
+function isAuthorized (request) {
+  const authorizationHeader = request.headers.get('X-Function-Authorizer')
+  return authorizationHeader === FN_AUTH_CODE
 }

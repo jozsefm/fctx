@@ -13,7 +13,15 @@ const errorResponse = {
 export const newsletterAction = async (action, data, token?): Promise<{ error?: string; message?: string; }> => {
   try {
     const result = await fetch(`/api/newsletter/${action}`, {
-      body: JSON.stringify({ [action === 'confirmSubscribe' ? 'confirmToken' : 'email']: data, token }), method: 'POST', headers: {
+      body: JSON.stringify({
+        [
+          action === 'confirmSubscribe'
+            ? 'confirmToken'
+            : action === 'unsubscribe'
+              ? 'unsubToken'
+              : 'email'
+        ]: data, token
+      }), method: 'POST', headers: {
         'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
       }
     })

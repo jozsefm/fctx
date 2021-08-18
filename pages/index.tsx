@@ -82,7 +82,7 @@ export default function Index() {
           bg='transparent'
           direction='column'
           align='center'
-          fontFamily='Inter, Trebuchet, Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+          fontFamily='Inter,Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
           
         >
           <Heading
@@ -93,7 +93,6 @@ export default function Index() {
             textAlign='center'
             letterSpacing='1px'
             lineHeight={headingLh}
-            fontFamily='Inter, sans-serif'
             fontSize={fontSizes}
             fontWeight='700'
             textDecoration='none'
@@ -113,13 +112,12 @@ export default function Index() {
             w='80%'
             minW='270px'
             letterSpacing='0.08rem'
-            
             fontFamily='Roboto'
           >
             Learn the <Text as='span' color='#2850e0'>art</Text> of tech decisions
           </Text>
 
-          <Flex maxW='620px' direction='column' align='center' fontFamily='Inter, georgia, serif'>
+          <Flex maxW='620px' direction='column' align='center' >
             <Text textAlign='center' fontSize={introIconFs} color='black' mb='15px'>
               <Icon as={BsTools} />
             </Text>
@@ -299,7 +297,7 @@ export default function Index() {
                       <Link href='/book' as={NextLink}>CHECK THE CONTENTS</Link>
                     </LinkButton>
                   </Flex>
-                  <Text textAlign='start' fontSize={onlineBookDescFs} color='#fff' lineHeight='28px' mb='30px' w='80%' minW='285px' p={onlineBookDescP} fontFamily='Inter, georgia, serif'>
+                  <Text textAlign='start' fontSize={onlineBookDescFs} color='#fff' lineHeight='28px' mb='30px' w='80%' minW='285px' p={onlineBookDescP} >
                     The material will equip you with an invaluable mindset and practical tools to handle technical questions of any scale by teaching you:
                   </Text>
                 </Flex>
@@ -334,10 +332,10 @@ export default function Index() {
                   <Text textAlign='center' fontSize='1.75rem' color='black' fontWeight='700' lineHeight='1.1' mb='25px' w='90%' maxW='330px'>
                     What is business value for a software engineer
                   </Text>
-                  <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='15px' w='70%' minW='292px' fontFamily='Inter, georgia, serif'>
+                  <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='15px' w='70%' minW='292px' >
                     How to define it for your project and what are the specific things only you can do to deliver it.
                   </Text>
-                  <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='30px' w='70%' minW='292px' fontFamily='Inter, georgia, serif'>
+                  <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='30px' w='70%' minW='292px' >
                     To help you improve the bottom line with your work and gain you recognition.
                   </Text>
                 </Flex>
@@ -370,10 +368,10 @@ export default function Index() {
                   <Text textAlign='center' fontSize='1.75rem' color='black' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
                     Deep understanding of the full context
                   </Text>
-                  <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='15px' w='70%' minW='292px' fontFamily='Inter, georgia, serif'>
+                  <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='15px' w='70%' minW='292px' >
                     All the essential knowledge about the effects of related fields on development and our influence over them.
                   </Text>
-                  <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='30px' w='70%' minW='292px' fontFamily='Inter, georgia, serif'>
+                  <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='30px' w='70%' minW='292px' >
                     So you can represent the engineering point of view throughout the whole organization.
                   </Text>
                 </Flex>
@@ -406,10 +404,10 @@ export default function Index() {
                   <Text textAlign='center' fontSize='1.75rem' color='black' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
                     The 5 APIs to the business environment
                   </Text>
-                  <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='15px' w='70%' minW='292px' fontFamily='Inter, georgia, serif'>
+                  <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='15px' w='70%' minW='292px' >
                     Our gateways to influence the: Financial, User, Product, Organization and Developer aspects of the work.
                   </Text>
-                  <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='30px' w='70%' minW='292px' fontFamily='Inter, georgia, serif'>
+                  <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='30px' w='70%' minW='292px' >
                     To give you the confidence that comes with knowing all relevant factors for making tech decisions of any size.
                   </Text>
                 </Flex>
@@ -442,10 +440,10 @@ export default function Index() {
                   <Text textAlign='center' fontSize='1.75rem' color='black' fontWeight='700' lineHeight='1.1' mb='25px' w='90%'>
                     Timeless & technology independent properties
                   </Text>
-                  <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='15px' w='70%' minW='292px' fontFamily='Inter, georgia, serif'>
+                  <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='15px' w='70%' minW='292px' >
                     Of any codebase, software product, system architecture and IT platform, plus their effects on the likelyhood of project success.
                   </Text>
-                  <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='30px' w='70%' minW='292px' fontFamily='Inter, georgia, serif'>
+                  <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='30px' w='70%' minW='292px' >
                     So you can become more productive regardless the tools you use now or in the future.
                   </Text>
                 </Flex>
@@ -478,10 +476,10 @@ export default function Index() {
                   <Text textAlign='center' fontSize='1.75rem' ccolor='black' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
                     Practical ways to apply this knowledge
                   </Text>
-                  <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='15px' w='70%' minW='292px' fontFamily='Inter, georgia, serif'>
+                  <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='15px' w='70%' minW='292px' >
                     In the everyday programming work, high level decision making or when you need to convince a manager.
                   </Text>
-                  <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='30px' w='70%' minW='292px' fontFamily='Inter, georgia, serif'>
+                  <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='30px' w='70%' minW='292px' >
                     To ensure that whole projects can be executed while keeping a laser focus on the real value of our work.
                   </Text>
                 </Flex>
@@ -514,7 +512,7 @@ export default function Index() {
                   <Text textAlign='center' fontSize='1.75rem' color='black' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
                     In 250+ pages <br/> and 14 chapters
                   </Text>
-                  <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='30px' w='70%' minW='292px' fontFamily='Inter, georgia, serif'>
+                  <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='30px' w='70%' minW='292px' >
                     Exploring these topics <Text as='span' fontStyle='italic'>(and more)</Text> in detail using a developer focused approach. Building up the Full Context Development system as we go,
                     laying down axioms and inventing new terms while teaching you how to master development itself.
                   </Text>
@@ -557,25 +555,25 @@ export default function Index() {
               <Box mb='30px'>
                 <Image width='175px' height='180px' priority src='/joe4.jpg' alt='A Picture of Joe the author - he looks handsome and radiates of development expertiese xD'/>
               </Box>
-              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' >
                 Hi! I'm Joe, full name József Miskolczy, a former Lead Frontend Developer.
               </Text>
-              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' >
                 Since 2014, I have been delivering web based projects with various technolgies, in different roles. I loved frontend because
                 of all the exciting technologies you can choose from for any given task. It was <Text as='span' fontFamily='Roboto' fontStyle='italic'>(and still is)</Text> my passion to find the best tools for the job.
               </Text>
-              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' >
                 Later, when I first started to prepare for applying to a lead position,
                 I realized there's a huge lack of available guidance for new technical leaders on how to choose the right technologies for
                 given business expectations, so I decided to fill that gap.
                 While on the task I also realized there's no established system in our industry to match the technical properties to their full
                 range of effects on a project's success.
               </Text>
-              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' >
                 This book is the result of my work on solving these problems. I'm convinced that every developer, regardless of their level, has a lot to gain
                 from it.
               </Text>
-              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' fontFamily='Inter, georgia, serif'>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' >
                 I'd also love to create a community of like-minded people to further develop and refine the material together.
                 I hope to see you join this effort and become part of improving the sofware development industry!
               </Text>
@@ -589,7 +587,7 @@ export default function Index() {
           </Flex>
           <Flex w='100%' bg='#212020' justify='center'>
             <Flex direction='column' justify='center' align='center' p='30px 0 15px 0' mt='10px' mb='100px' pos='relative' color='#fff' maxW='696px'>
-              <Text textAlign='start' fontSize={introTextFs} lineHeight='28px' mb='30px' w='80%' minW='292px' fontFamily='Inter, georgia, serif'>
+              <Text textAlign='start' fontSize={introTextFs} lineHeight='28px' mb='30px' w='80%' minW='292px' >
                 This site with all it's content is released in early access right now. It means the things are just heading towards the first stage of our plan.
                 There might be some rough edges here and there, despite our best effort. Please let us know if you encounter problems.
               </Text>
@@ -599,7 +597,7 @@ export default function Index() {
                 lineHeight='28px'
                 w='80%'
                 minW='292px'
-                fontFamily='Inter, georgia, serif'
+                
                 fontWeight='bold'
               >
                 Once the current situation is stable we will work on features like
@@ -617,7 +615,7 @@ export default function Index() {
                 <ListItem><ListIcon as={GiTechnoHeart} color='red.500' />Additional video content</ListItem>
                 <ListItem><ListIcon as={GiTechnoHeart} color='red.500' />A more interactive learning enviornment</ListItem>
               </List>
-              <Text textAlign='start' fontSize={introTextFs} lineHeight='28px' w='80%' minW='292px' fontFamily='Inter, georgia, serif'>
+              <Text textAlign='start' fontSize={introTextFs} lineHeight='28px' w='80%' minW='292px' >
                 We would like to tune this list based on the needs of the community.
                 Feel free to give suggestions, constructive criticism or simply tell your opinion. We are listening!
                 Most of the currenty planned updates will be released free of charge for the existing users.
@@ -633,13 +631,13 @@ export default function Index() {
           w='100%'
           bg='transparent'
           justify='center'
+          fontFamily='Inter,Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
         >
           <Heading
             as='h1'
             color='transparent'
             textAlign='center'
             letterSpacing='1px'
-            fontFamily='Inter,sans-serif'
             fontSize={fontSizes}
             fontWeight='bold'
             textDecoration='none'

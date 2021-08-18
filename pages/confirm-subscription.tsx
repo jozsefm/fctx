@@ -92,7 +92,7 @@ export default function ConfirmSubscription() {
       }
       <ContentFooter m='80px 10px'>
         <Flex maxW='600px' flexDir='column' alignItems='center'>
-          <Text fontSize='0.8rem'><b>*</b>By subscribing to the newsletter you already agreed to our <Link href='/legal/tos' color='#5b5eff'>Terms of Service</Link> and <Link href='/legal/privacy' color='#5b5eff'>Privacy Policy</Link>.</Text>
+          <Text fontSize='0.8rem' textAlign='center'><b>*</b>By subscribing to the newsletter you already agreed to our <Link href='/legal/tos' color='#5b5eff'>Terms of Service</Link> and <Link href='/legal/privacy' color='#5b5eff'>Privacy Policy</Link>.</Text>
         </Flex>
       </ContentFooter>
     </>

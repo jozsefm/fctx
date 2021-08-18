@@ -1,3 +1,4 @@
+import { getLogger } from 'lib/logger'
 import { NotionAPI } from 'notion-client'
 import { ExtendedRecordMap } from 'notion-types'
 
@@ -6,45 +7,43 @@ export const notion = new NotionAPI({
 })
 
 export async function getPage(pageId: string): Promise<ExtendedRecordMap> {
-  const recordMap = await notion.getPage(pageId)
+  const logger = getLogger({ worker: 'NOTION', action: 'cache' })
+  let response
+  try {
+    response = await fetch(`https://fullcontextdevelopment.com/notion-cache`, {
+      body: JSON.stringify({ pageId }), method: 'POST', headers: {
+        'X-Function-Authorizer': process.env.CLOUDFLARE_AUTH_CODE
+      },
+      credentials: 'include'
+    })
+  } catch (error) {
+    await logger.send({ message: 'Failed to check cache', error })
+  }
 
-  // --------------- REPLACE wITH SELF HOSTED IMAGES FROM ELESWHERE ---------------
-  // const blockIds = Object.keys(recordMap.block)
-  // const imageUrls: string[] = blockIds
-  //   .map((blockId) => {
-  //     const block = recordMap.block[blockId]?.value
+  let recordMap
+  if (response.status === 204) {  // No content => it's not cached yet
+    recordMap = await notion.getPage(pageId)
+    try {
+      fetch(`https://fullcontextdevelopment.com/notion-cache`, {
+        body: JSON.stringify({ pageId, pageContent: recordMap }), method: 'POST', headers: {
+          'X-Function-Authorizer': process.env.CLOUDFLARE_AUTH_CODE
+        },
+        credentials: 'include'
+      })
+    } catch (error) {
+      await logger.send({ message: 'Failed to check cache', error })
+    }
 
-  //     if (block) {
-  //       if (block.type === 'image') {
-  //         const source = block.properties?.source?.[0]?.[0]
-
-  //         if (source) {
-  //           return {
-  //             block,
-  //             url: source
-  //           }
-  //         }
-  //       }
-
-  //       if ((block.format as any)?.page_cover) {
-  //         const source = (block.format as any).page_cover
-
-  //         return {
-  //           block,
-  //           url: source
-  //         }
-  //       }
-  //     }
-
-  //     return null
-  //   })
-  //   .filter(Boolean)
-  //   .map(({ block, url }) => mapNotionImageUrl(url, block))
-  //   .filter(Boolean)
-
-  // const urls = Array.from(new Set(imageUrls))
-  // const previewImageMap = await getPreviewImages(urls)
-  // ;(recordMap as any).preview_images = previewImageMap
+  } else if (response.status === 200) {
+    try {
+      recordMap = await response.json()
+    } catch (error) {
+      await logger.send({ message: 'Failed to parse cache', error })
+      recordMap = await notion.getPage(pageId)
+    }
+  } else {
+    recordMap = await notion.getPage(pageId)
+  }
 
   return recordMap
 }

@@ -1,4 +1,4 @@
-import { subscribeToNewsletter, unsubscribeFromNewsletter } from 'lib/dynamoDb'
+import { dbDeleteUser, subscribeToNewsletter } from 'lib/dynamoDb'
 import { getEmailActionData, sendNewsletterSignupConfirmation } from 'lib/sendEmail'
 import {validateEmail, validateRequestData } from '../general'
 
@@ -22,7 +22,7 @@ export const handleNewsletterSubscribeRequest = async (req, logger) => {
   try {
     result = await subscribeToNewsletter(email)
   } catch (error) {
-    logger.send({ message: `Failed to subscribe to the newsletter`, error, db: 'dynamo' })
+    await logger.send({ message: `Failed to subscribe to the newsletter`, error, db: 'dynamo' })
     return { status: 500, message: '084 -- Database error' }
   }
 
@@ -33,14 +33,15 @@ export const handleNewsletterSubscribeRequest = async (req, logger) => {
     await sendNewsletterSignupConfirmation(email, clink, ulink)
   } catch (error) {
     try {
-      await unsubscribeFromNewsletter(email)
+      await dbDeleteUser(email, 'NEWSLETTER')
     } catch (error) {
-      logger.send({ message: `Failed to roll back newsletter subscriber from DB after failed confirm deliver`, error, db: 'dynamo', severity: 'FATAL' })
+      await logger.send({ message: `Failed to roll back newsletter subscriber from DB after failed confirm deliver`, error, db: 'dynamo', severity: 'FATAL' })
       return { status: 500, message: '085 -- Failed email delivery' }
     }
-    logger.send({ message: `Failed confirm email delivery`, error })
+    await logger.send({ message: `Failed confirm email delivery`, error })
     return { status: 500, message: '085 -- Failed email delivery' }
   }
-  logger.send({ message: `Success` })
+  
+  await logger.send({ message: `Success` })
   return { status: 200, message: 'OK' }  
 }

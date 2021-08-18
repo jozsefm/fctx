@@ -95,9 +95,20 @@ export default async (req, res) => {
   }
 
   if (action === 'unsubscribe') {
+    if (!sessionId) {
+      await logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
+      return res.end()
+    }
+  
+    if (!deviceId) {
+      await logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
+      return res.end()
+    }
+
+    const id = deviceId + serverFingerPrint
     
     const { allow } = await checkRateLimit({
-      id: serverFingerPrint,
+      id,
       type: 'unsubscribe',
       ...rateLimitConfig
     })
