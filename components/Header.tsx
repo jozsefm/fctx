@@ -384,6 +384,7 @@ const Header = (props) => {
       minH='60px'
       transition={getTransition(isNavigating, isMobile)}
       backdropFilter={bgView === 'blogPost' ? 'blur(6px)' : null}
+      boxShadow={bookView ? null : '0 5px 10px rgba(0,0,0,0.12)'}
     >
       <Flex align='center' justify='space-between' w={isMobile ? '100%' : null}>
         <Logo

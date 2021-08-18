@@ -26,6 +26,11 @@ export const handleNewsletterSubscribeRequest = async (req, logger) => {
     return { status: 500, message: '084 -- Database error' }
   }
 
+  if (result.status) {
+    await logger.send({ message: `Tried to sign up with a registered address`, })
+    return { status: 200, message: 'OK' } // To not enable them to know if an email is alread signed up or not
+  }
+
   const { confirmToken, unsubToken } = result
   const { link: clink } = getEmailActionData('confirmSubscribe', confirmToken)
   const { link: ulink } = getEmailActionData('unsubscribe', unsubToken)

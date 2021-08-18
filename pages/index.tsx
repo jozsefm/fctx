@@ -22,6 +22,7 @@ import { IoMdRocket } from 'react-icons/io'
 import { LinkButton } from 'elements/Button'
 import { GiTechnoHeart } from 'react-icons/gi'
 import { MdTimeline } from 'react-icons/md'
+import { NewsletterCard } from 'components/NewsletterCard'
 
 const fontSizes = ['2.7rem', '2.9rem', '65px', '80px']
 const headingLh = ['2.8rem', '3.1rem', '68px', '83px']
@@ -622,6 +623,9 @@ export default function Index() {
                 There's a lot more going on behind the scenes, so stay in the loop though our communities and the site.
               </Text>
             </Flex>
+          </Flex>
+          <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff' id='newsletter'>
+            <NewsletterCard />
           </Flex>
         </Flex>
       )}

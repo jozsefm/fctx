@@ -520,7 +520,7 @@ export default function Signup() {
         const win = window as any
         win.FCD.accountData = accountData
 
-        setBgView('signup')
+        setBgView('accountType')
         setMobileStep(3)
         window.scrollTo(0, 0)
         setAccountData(accountData)
@@ -635,7 +635,7 @@ export default function Signup() {
     if (nextStep === 2) {
       setBgView('account')
     } else {
-      setBgView('signup')
+      setBgView('accountType')
     }
     if (nextStep === 3) {
       setCurrentPage(2)
@@ -655,7 +655,7 @@ export default function Signup() {
       setSubTotal(0)
       setTax(0)
     } else {
-      setBgView('signup')
+      setBgView('accountType')
     }
     if (prevStep === 2) {
       setCurrentPage(1)
@@ -957,7 +957,7 @@ export default function Signup() {
             </Flex>
           </StyledMotionDivOne>}
           <StyledMotionDivTwo>
-            <Flex h='100%' direction='column' justify='center' align='flex-start' pl={secondColPl} >
+            <Flex h='100%' direction='column' justify='flex-start' align='flex-start' pl={secondColPl} >
               <motion.div style={{ display: !isMobile || mobileStep === 0 ? 'block' : 'none' }}>
                 <Heading as="h1" size="lg" mt={brandMt} color={isMobile ? 'rgb(91, 99, 117)' : 'rgb(53, 61, 77)'} fontSize={brandFs} textAlign={headingTextAligns} p={thanksPadding}>{
                   isMobile
@@ -1025,7 +1025,7 @@ export default function Signup() {
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />A public showcase of your contributions</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />All future updates</ListItem>
                       </List>
-                      {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>See the <CustomLink to='/features'>Features</CustomLink> page for an in depth explanation of how contribution work</Text>}
+                      {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>See the <CustomLink to='/features#contribution'>Features</CustomLink> page for an in depth explanation of how contribution work</Text>}
                     </>
                     : <>
                       {!isMobile && <Heading as="h2" size='xl' textAlign='center'  fontSize={accTypeFs}>
@@ -1057,7 +1057,7 @@ export default function Signup() {
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />With lifetime access to the online book</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />All future updates</ListItem>
                       </List>
-                      {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>See the <CustomLink to='/features'>Features</CustomLink> page for an in depth explanation of how teams work</Text>}
+                      {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>See the <CustomLink to='/features#management'>Features</CustomLink> page for an in depth explanation of how teams work</Text>}
                     </>
                   }
                 </Box>
@@ -1103,10 +1103,12 @@ export default function Signup() {
                 </Flex>}
             </Flex>
             {!isMobile && <Flex w={secondColWidths} h='100%' order={flexOrders} zIndex='1' direction='column' justify='center' align='flex-start' pl='50px' pr='20px'>
-              <Heading as="h1" size="lg" mt={brandMt} color='rgb(53, 61, 77)' fontSize={brandFs} textAlign={headingTextAligns}>
-                Full Context Development
-              </Heading>
-              <Heading as="h2" size='2xl' fontSize={sloganFontSizes} mt={subTextMarginTs} color={isMobile ? 'rgb(105, 113, 132)' : 'rgb(53, 61, 77)'} textAlign='center' fontStyle='italic' pl={sloganPl} w={sloganW}>Learn the art of tech decisions</Heading>
+              <Box>
+                <Heading as="h1" size="lg" mt={brandMt} color='rgb(53, 61, 77)' fontSize={brandFs} textAlign={headingTextAligns}>
+                  Full Context Development
+                </Heading>
+                <Heading as="h2" size='2xl' fontSize={sloganFontSizes} mt={subTextMarginTs} color={isMobile ? 'rgb(105, 113, 132)' : 'rgb(53, 61, 77)'} textAlign='center' fontStyle='italic' pl={sloganPl} w={sloganW}>Learn the art of tech decisions</Heading>
+                </Box>
               <Box
                 w={descriptionWidths}
                 maxW='880px'
@@ -1266,7 +1268,7 @@ const SignupIssuesInfo = ({ issues, dismiss }) => {
         There are some problems:<br />
       </Text>
       <ul>
-        {issues.limit && <li>You exceeded the maximum signup attempts for a while.</li>}
+        {issues.limit && <li>You exceeded the maximum accountType attempts for a while.</li>}
         {issues.org && <li>The organization name is already in use.</li>}
         {issues.email && <li>The email address is already in use{issues.email === 'team' ? ' in the given organization': ''}.</li>}
         {issues.email && issues.email === 'team' && <li>However you can register it again with a new organization.</li>}

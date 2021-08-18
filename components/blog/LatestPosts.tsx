@@ -9,7 +9,7 @@ import { ExternalLinkIcon } from '@chakra-ui/icons'
 import { BsFileRichtext } from 'react-icons/bs'
 
 const posts = [
-  { title: 'Launching The Book', link: '/blog/launching-the-book' },
+  { title: 'Solo Launching An Online Product', link: '/blog/solo-launching-online-product' },
   { title: 'Why Do We Need Full Context Development', link: '/blog/why-full-context-development' }
 ]
 
