@@ -1,23 +1,22 @@
-import { Flex, Text, Icon, Table, TableCaption, Thead, Tr, Td, Th, Tbody, Link } from '@chakra-ui/react'
+import { chakra, Flex, Text, Icon, Divider, OrderedList, ListItem, UnorderedList } from '@chakra-ui/react'
 import Head from 'components/Head'
-import { BsCardChecklist } from 'react-icons/bs'
-import { FaDollarSign } from 'react-icons/fa'
-import { BiQuestionMark } from 'react-icons/bi'
-import { IoIosCheckmark, IoIosClose } from 'react-icons/io'
+import { CustomLink } from 'components/CustomLink'
+import { MdVerifiedUser } from 'react-icons/md'
 
-const titleM = { base: '60px auto 25px auto' }
-const priceTableMinW = { base: '85%', md: '450px' }
-const tableOverflowX: any = { base: 'scroll', md: 'hidden' }
+const secondaryHeaderFs = { base: '1.1rem', md: '18px' }
+const titleM = { base: '30px auto 25px auto', md: '60px auto 25px auto' }
 const sloganFontSize = { base: '1.2rem', md: '1.5rem' }
-const textW80 = {base: '80%', md: '100%'}
-const textW90 = {base: '90%', md: '100%'}
-const textP20 = {base: '0 20px', md: '0'}
-const introIconFs = {base: '2rem', md: '3rem'}
-const introHeaderFs = {base: '1.5rem', md: '1.8rem'}
-const sidenoterFs = {base: '0.9rem', md: '1rem'}
-const introTextFs = {base: '1.1rem', md: '16px'}
+const textW80 = { base: '80%', md: '100%' }
+const textW90 = { base: '90%', md: '100%' }
+const textP20 = { base: '0 20px', md: '0' }
+const introIconFs = { base: '2rem', md: '3rem' }
+const introHeaderFs = { base: '1.5rem', md: '1.8rem' }
+const introTextFs = { base: '1rem', md: '16px' }
+const listFs = { base: '0.95rem', md: '16px' }
 
-export default function Features() {
+const ChackraText = chakra(Text)
+
+export default function PrivacyPolicy() {
   return (
     <>
       <Head />
@@ -40,226 +39,158 @@ export default function Features() {
           letterSpacing='0.08rem'
           textShadow='0px 0px 6px #00000038'
         >
-          Features
+          Full Context Development Privacy Policy
         </Text>
 
-        <Flex maxW='620px' direction='column' align='center' mb='50px' id='list'>
-          <Text textAlign='center' fontSize={introIconFs} color='black' mb='15px'>
-            <Icon as={BsCardChecklist} />
+        <Flex maxW='680px' direction='column' align='center' mb='50px'>
+          <Text textAlign='center' fontSize={introIconFs} color='black' mb='30px'>
+            <Icon as={MdVerifiedUser} />
           </Text>
-          <Text textAlign='center' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
-            Overview of the account types
+          <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
+            Thanks for entrusting Miskolczy József Personal Enterprise. (“Full Context Development”, “we”) with your personal information.
+            Holding on to your private information is a serious responsibility, and we want you to know how we're handling it.
           </Text>
-          <Text textAlign='center' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' w={textW90} p={textP20} >
-            You can read the detailed description of each function below the table. The feature names act as links to their details.
+          <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20}>
+            All capitalized terms have their definition in Full Context Development's <CustomLink to='/legal/tos'>Terms of Service</CustomLink>, unless otherwise noted here.
           </Text>
+          <ChackraText
+            textAlign='start'
+            fontSize={introTextFs}
+            color='rgb(55, 65, 81)'
+            lineHeight='26px'
+            w={textW90}
+            p={textP20}
+            mt='15px'
+            fontStyle='italic'
+            fontFamily='Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+          >
+            Effective date: September 1, 2021
+          </ChackraText>
         </Flex>
 
-        <Flex overflowX={tableOverflowX} w='100%' maxW='1200px'>
-          <Table variant='simple' minW='100%' py='20px' mb='70px'>
-            <TableCaption>Full Context Development Feature List</TableCaption>
-            <Thead>
-              <Tr>
-                <Th>Feature / Account Type</Th>
-                <Th textAlign='center'>Personal</Th>
-                <Th textAlign='center'>Team Member</Th>
-                <Th textAlign='center'>Organization Admin</Th>
-              </Tr>
-            </Thead>
-            <Tbody>
-              <Tr>
-                <Td><Link href='#access'>Lifetime access</Link></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-              </Tr>
-              <Tr>
-                <Td><Link href='#read'>Read the book</Link></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='red.200' as={IoIosClose} /></Td>
-              </Tr>
-              <Tr>
-                <Td><Link href='#discount'>Discounted price</Link></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='red.200' as={IoIosClose} /></Td>
-                <Td fontSize='0.9rem' textAlign='center' color='gray.500'><Text>N/A</Text></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-              </Tr>
-              <Tr>
-                <Td><Link href='#management'>Organization management</Link></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='red.200' as={IoIosClose} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='red.200' as={IoIosClose} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-              </Tr>
-              <Tr>
-                <Td><Link href='#invite'>Inviting team members</Link></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='red.200' as={IoIosClose} /></Td>
-                <Td fontSize='1.4rem' textAlign='center'><Icon color='gray.500' as={BiQuestionMark} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-              </Tr>
-              <Tr>
-                <Td><Link href='#community'>Community membership</Link></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='red.200' as={IoIosClose} /></Td>
-              </Tr>
-              <Tr>
-                <Td><Link href='#contribution'>Contribution right</Link></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='red.200' as={IoIosClose} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='red.200' as={IoIosClose} /></Td>
-              </Tr>
-            </Tbody>
-          </Table>
-        </Flex>
+        <Flex maxW='680px' direction='column' align='center' mb='100px'>
+          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+            <Flex id='definitions' pos='absolute' top='-80px'/>
+            What information Full Context Development collects
+          </Text>
+          <Divider mb='30px' borderColor='gray'/>
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
+            <b>"User Personal Information"</b> is any information about one of our Users which could,
+            alone or together with other information, personally identify them or otherwise be reasonably linked or connected with them.
+            Information such as a username and password, an email address, a real name, an Internet protocol (IP) address, and a photograph
+            are examples of “User Personal Information.”
+          </Text>
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='50px'>
+            User Personal Information does not include aggregated, non-personally identifying information
+            that does not identify a User or cannot otherwise be reasonably linked or connected with them.
+            We may use such aggregated, non-personally identifying information for research purposes
+            and to operate, analyze, improve, and optimize our Website and Service.
+          </Text>
 
-        <Flex maxW='620px' direction='column' align='center' mb='50px' id='pricing'>
-          <Text textAlign='center' fontSize={introIconFs} color='black' mb='15px'>
-            <Icon as={FaDollarSign} />
+          <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='20px' fontWeight='bold'>
+            Information users provide directly to Full Context Development
           </Text>
-          <Text textAlign='center' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
-            Detailed pricing information
-          </Text>
-          <Text textAlign='center' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' w={textW80} p={textP20} >
-            The early access sale is only applicable till November 2021.
-            In the unbelivable circumstance that you want to purchase more than 100 accounts get in touch through the support email address for custom pricing.
-          </Text>
-        </Flex>
 
-        <Table variant='simple' maxW='1200px' minW={priceTableMinW} w='auto' py='20px' mb='100px'>
-          <TableCaption>Full Context Development Pricing List</TableCaption>
-          <Thead>
-            <Tr>
-              <Th>Account number</Th>
-              <Th textAlign='center'>Price</Th>
-            </Tr>
-          </Thead>
-          <Tbody>
-            <Tr>
-              <Td>Personal</Td>
-              <Td fontSize='2rem' textAlign='center'>
-                <Flex justify='center'>
-                  <Text fontSize='1rem'>$</Text><Text mr='10px'>33</Text>
-                  <Text fontSize='.9rem' color='gray.500' decoration='line-through'>$</Text><Text fontSize='1.5rem'color='gray.500' decoration='line-through'>65</Text>
-                </Flex>
-              </Td>
-            </Tr>
-            <Tr>
-              <Td>Team: 3 - 10</Td>
-              <Td fontSize='2rem' textAlign='center'>
-                <Flex justify='center'>
-                  <Text fontSize='1rem'>$</Text><Text mr='10px'>28</Text>
-                  <Text fontSize='.9rem' color='gray.500' decoration='line-through'>$</Text><Text fontSize='1.5rem'color='gray.500' decoration='line-through'>55</Text>
-                </Flex>
-              </Td>
-            </Tr>
-            <Tr>
-              <Td>Team: 11 - 50</Td>
-              <Td fontSize='2rem' textAlign='center'>
-                <Flex justify='center'>
-                  <Text fontSize='1rem'>$</Text><Text mr='10px'>25</Text>
-                  <Text fontSize='.9rem' color='gray.500' decoration='line-through'>$</Text><Text fontSize='1.5rem'color='gray.500' decoration='line-through'>50</Text>
-                </Flex>
-              </Td>
-            </Tr>
-            <Tr>
-              <Td>Team: 50+</Td>
-              <Td fontSize='2rem' textAlign='center'>
-                <Flex justify='center'>
-                  <Text fontSize='1rem'>$</Text><Text mr='10px'>23</Text>
-                  <Text fontSize='.9rem' color='gray.500' decoration='line-through'>$</Text><Text fontSize='1.5rem'color='gray.500' decoration='line-through'>45</Text>
-                </Flex>
-              </Td>
-            </Tr>
-          </Tbody>
-        </Table>
+          <OrderedList m='0' mb='50px' p='0 10px 0 20px' w={textW90}>
+            <ListItem>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold'>
+                Registration information
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                We require some basic information at the time of account creation.
+                When you create your own username and password, we ask you for a valid email address.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                In case of Organization accounts we also ask for an organization name and a team name, but we don't
+                require them to be 'real' names.
+              </Text>
+            </ListItem>
+            <ListItem>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold'>
+                Payment information
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                If you sign up for the Service our Merchant of Record <CustomLink to='https://paddle.com' target='_blank'>Paddle</CustomLink> will
+                collect your full name, address, and credit card information or PayPal information and process them according
+                to their <CustomLink to='https://paddle.com/legal/' target='_blank'>Terms of Service</CustomLink> and <CustomLink to='https://paddle.com/privacy/' target='_blank'>Privacy Policy</CustomLink>. If
+                you sign up as a legal entity they might ask for more information. Please note, Full Context Development does not process
+                or store your credit card information or PayPal information, but our third-party payment processor does.
+              </Text>
+            </ListItem>
+            <ListItem>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold'>
+                Profile information
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
+                Once the necessary features as available in the Service you may choose to give us more information for your Account profile,
+                such as your full name, an avatar which may include a photograph, your biography, your company, and URLs to third-party websites.
+                This information may include User Personal Information. Please note that your profile information may be visible to other Users of our Service.
+              </Text>
+            </ListItem>
+          </OrderedList>
 
-        <Flex maxW='620px' direction='column' align='center' mb='100px'>
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='access' pos='absolute' top='-80px'/>
-            Lifetime access
+          <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='20px' fontWeight='bold'>
+            Information Full Context Development automatically collects from your use of the Service
           </Text>
-          <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
-            After the purchase you will have perpetual access to all the services offered for your user type.
-            See Terms & Conditions for all the nitty-gritty details.
+
+          <OrderedList m='0' mb='50px' p='0 10px 0 20px' w={textW90}>
+            <ListItem>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold'>
+                Transactional information
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                If you have signed up with us, we automatically collect certain information about your transactions on the Service,
+                such as the date, time, and amount charged.
+              </Text>
+            </ListItem>
+            <ListItem>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold'>
+                Usage information
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                If you're accessing our Service or Website, we automatically collect the same basic information that most services collect,
+                subject, where necessary, to your consent. This includes information about how you use the Service, such as the pages you view,
+                the referring site, your IP address and session information, and the date and time of each request.
+                This is information we collect from every visitor to the Website, whether they have an Account or not.
+                This information may include User Personal information.
+              </Text>
+            </ListItem>
+            <ListItem>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold'>
+                Cookies
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                As further described below, we automatically collect information from cookies (such as cookie ID and settings) to keep you logged in,
+                to remember your preferences, to identify you and your device and to analyze your use of our service.
+              </Text>
+            </ListItem>
+            <ListItem>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold'>
+                Device information
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                We may collect certain information about your device, such as its IP address, browser or client application information,
+                language preference, operating system and application version, device type and ID, and device model and manufacturer.
+                This information may include User Personal information.
+              </Text>
+            </ListItem>
+          </OrderedList>
+
+          <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='20px' fontWeight='bold'>
+            What information Full Context Development does not collect
           </Text>
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='read' pos='absolute' top='-80px'/>
-            Read the book
+
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
+            We do not intentionally collect <CustomLink to='https://gdpr-info.eu/art-9-gdpr/' target='_blank'>“Sensitive Personal Information”</CustomLink>, such as personal data revealing
+            racial or ethnic origin, political opinions, religious or philosophical beliefs, or trade union membership, and the processing of genetic data,
+            biometric data for the purpose of uniquely identifying a natural person, data concerning health or data concerning a natural person’s sex life or sexual orientation.
+            If you choose to store any Sensitive Personal Information on our servers, you are responsible for complying with any regulatory controls regarding that data.
           </Text>
-          <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
-            You will be given online access through this site to the book.
-            The organization admin user type is a special case. That's a 'technical' account.
-            It doesn't take up space from the team size you initially purchase and can't be used for anything other than managing
-            the teams. See the Organization management section for details.
-          </Text>
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='discount' pos='absolute' top='-80px'/>
-            Discounted price
-          </Text>
-          <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
-            We offer a varying discount between 15% and 30% to teams base on the number of accounts. Check the pricing table above for details.
-          </Text>
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='management' pos='absolute' top='-80px'/>
-            Organization management
-          </Text>
-          <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
-            When you register with an organization account you create two entities: the organization and a team. The organization is a way
-            to group together multiple teams. It can only be managed by a single organization administrator. They can create, modify and delete
-            teams. The first team is automatically created at registration with the bought capacity.
-          </Text>
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='invite' pos='absolute' top='-80px'/>
-            Inviting team members
-          </Text>
-          <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
-            The organization admin can invite users into it their managed teams by sending them emails with the invite function of the app.
-            They can invite themselves as team members using the same email address.
-            They can give or revoke the team administrator right to team members.
-            The team admins will be able to send invitations for that team, remove existing members or rename the team.
-          </Text>
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='community' pos='absolute' top='-80px'/>
-            Community membership
-          </Text>
-          <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
-            You will be invited to join our closed Discord community. Your invitation link will be available under your personal profile.
-            We hope to build a place any person can learn the full context mindset and development practices
-            and where we work together to improve this system.
-          </Text>
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='contribution' pos='absolute' top='-80px'/>
-            Contribution right
-            <Text
-              as='span'
-              fontWeight='400'
-              fontStyle='italic'
-              fontFamily='Trebuchet, Tahoma, Verdana, Geneva, sans-serif;'
-              fontSize={sidenoterFs}
-              position='relative'
-              top='-2px'
-            > (under development)</Text>
-          </Text>
-          <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
-            Contribution in short works like giving suggestions.
-            Ideas submitted through the designated Discord channels wont't be used by the author without acknowleding the contributor.
-            However the author can decide on his sole discretion if he wants to include them or not and in what form.
-            This can benefit you because you will get a contributor profile on the site, publicly displayed and referenced in the material.
-            We hope this will encourage some of you to join us in our effort to further improve the material.
-            <br />
-            <br />
-            The profile consists of your full name, a short bio and up to 5 links of your choosing. You will be able to create and update it through the app.
-            The author will add a description and reference to each of your contributions.
-            <br />
-            <br />
-            This feature will be rolled out when enough contributions are made.
-            I want to be transparent about my work on this project, currently I'm overwhelmed with tasks and I try to focus on
-            what's essential right now and what's most impactful for the long term. I'm committed to get this done as soon as it's meaningful and I can manage because
-            creating a community of people who's willing to improve the ideas and approach of the book through collaboration is one of my main goals.
-            <br />
-            <br />
-            More conditions apply, detailed in the Terms of Service to prevent abuse or fraud. In essence: don't do harm with the profile data.
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='50px'>
+            User Personal Information does not include aggregated, non-personally identifying information
+            that does not identify a User or cannot otherwise be reasonably linked or connected with them.
+            We may use such aggregated, non-personally identifying information for research purposes
+            and to operate, analyze, improve, and optimize our Website and Service.
           </Text>
         </Flex>
 
