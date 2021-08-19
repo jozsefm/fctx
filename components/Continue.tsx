@@ -33,7 +33,7 @@ export const ContinueReading = () => {
         shadow='xl'
         bg={useExternalColorModeValue('#f5f5f5', '#171717')}
         borderColor={useExternalColorModeValue('#e0e0e0', '#171717')}
-        minW='230px'
+        minW='280px'
         _hover={useExternalColorModeValue(lightAlt, darkAlt)}
         _focus={useExternalColorModeValue(lightAlt, darkAlt)}
       >
@@ -48,7 +48,7 @@ export const ContinueReading = () => {
         <Link
           href='/signup'
           as={NextLink}
-        >UNLOCK THE BOOK</Link>
+        >UNLOCK THE FULL BOOK</Link>
       </LinkButton>
     </Flex>
   )

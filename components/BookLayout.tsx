@@ -632,7 +632,7 @@ export default function BookLayout(props) {
   return (
     <ErrorBoundary>
       <Global styles={globalCss} />
-      <Header background='rgb(36, 41, 46)' padding='14px' fontStyles={headingFontStyles} bookView />
+      <Header background='rgb(34, 40, 45)' padding='14px' fontStyles={headingFontStyles} bookView />
       <Flex
         direction='row'
         align='center'

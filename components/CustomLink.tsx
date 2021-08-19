@@ -7,14 +7,14 @@ import {
 import NextLink from 'next/link'
 import { useCallback, useState } from 'react'
 
-export const CustomLink = ({ children, to }) => {
+export const CustomLink = ({ children, to, target = null }) => {
   const [hovering, setHovering] = useState(false)
   const onEnter = useCallback(() => setHovering(true), [])
   const onLeave = useCallback(() => setHovering(false), [])
 
   return (
     <Link href={to} as={NextLink} passHref>
-      <Flex as='a' cursor='pointer' pos='relative' display='inline-flex' onMouseEnter={onEnter} onMouseLeave={onLeave}>
+      <Flex target={target} as='a' cursor='pointer' pos='relative' display='inline-flex' onMouseEnter={onEnter} onMouseLeave={onLeave}>
         <Box
           pos='absolute'
           display='inline-block'

@@ -289,7 +289,7 @@ export default function NewPassword() {
       <ContentFooter m='80px 10px'>
         {action === 'invite' ? (
           <Flex maxW='600px' flexDir='column' alignItems='center'>
-            <Text fontSize='0.8rem'><b>*</b>By creating an account you agree to our <Link href='/tos' color='#5b5eff'>Terms of Service</Link> and <Link href='/support' color='#5b5eff'>Privacy Policy</Link>.</Text>
+            <Text fontSize='0.8rem'><b>*</b>By creating an account you agree to our <Link href='/legal/tos' color='#5b5eff'>Terms of Service</Link> and <Link href='/legal/privacy' color='#5b5eff'>Privacy Policy</Link>.</Text>
             <Text fontSize='0.8rem'>If you run into any trouble please contact your team admin or <Link href='/support' color='#5b5eff'>Support</Link></Text>
           </Flex>
         ): (            

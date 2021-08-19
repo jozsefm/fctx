@@ -26,7 +26,7 @@ export default function Features() {
         w='100%'
         direction='column'
         align='center'
-        fontFamily='Inter,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+        fontFamily='Inter,Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
       >
         <Text
           textAlign='center'
@@ -181,7 +181,7 @@ export default function Features() {
           </Text>
           <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
             After the purchase you will have perpetual access to all the services offered for your user type.
-            See Terms & Conditions for all the nitty-gritty details.
+            See Terms of Service for all the nitty-gritty details.
           </Text>
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='read' pos='absolute' top='-80px'/>

@@ -1,4 +1,4 @@
-import { Flex, Icon, Text } from '@chakra-ui/react'
+import { Flex, Icon, Text, Link } from '@chakra-ui/react'
 import { footerHeight, footerTop } from 'constants/footer'
 import { MobileContext } from 'contexts/MobileProvider'
 import { useContext } from 'react'
@@ -7,6 +7,7 @@ import { FaReddit } from 'react-icons/fa'
 import { IoLogoTwitter, IoLogoYoutube } from 'react-icons/io'
 import { RiQuestionAnswerLine } from 'react-icons/ri'
 import { FlexGrid } from 'components/FlexGrid'
+import NextLink from 'next/link'
 
 const wrapperDirection = ['column', 'column', 'row'] as any
 const footerSectionsHeight = ['100%', '100%', footerHeight[2], footerHeight[3]]
@@ -51,21 +52,27 @@ export const SiteFooter = () => {
           </Flex>
         </Flex>
         <FlexGrid w='100%' mb='12px' fontSize='0.8rem' p={linksP} align='center' textAlign='center' gap='10'>
-          <Text>Terms of Use</Text>
+          <Link href={'/legal/tos'} as={NextLink} passHref><Text as='a'>Terms of Service</Text></Link>
           <Text>|</Text>
-          <Text>Privacy Policy</Text>
+          <Link href={'/legal/privacy'} as={NextLink} passHref><Text as='a'>Privacy Policy</Text></Link>
           <Text>|</Text>
-          <Text>GDPR</Text>
+          <Link href={'/legal/gdpr'} as={NextLink} passHref><Text as='a'>GDPR</Text></Link>
           <Text>|</Text>
-          <Text>Sitemap</Text>
+          <Link href={'/legal/data'} as={NextLink} passHref><Text as='a'>Data Protection</Text></Link>
           <Text>|</Text>
-          <Text>Attributions</Text>
+          <Link href={'/sitemap'} as={NextLink} passHref><Text as='a'>Sitemap</Text></Link>
+          <Text>|</Text>
+          <Link href={'/attributions'} as={NextLink} passHref><Text as='a'>Attributions</Text></Link>
         </FlexGrid>
       </Flex>
       <Flex w={footerSectionWidth3} h={footerSectionsHeight} direction='column' justify='center' align='center'>
         <Flex w='auto' direction='column' justify='center' align={thirdColAlign} color='#515151' lineHeight='1.75rem'>
-          <Flex mb='10px'><Icon as={RiQuestionAnswerLine} fontSize='1.75rem' mr='5px'/><Text fontSize='1rem'>FAQ</Text></Flex>
-          <Flex><Icon as={BiSupport} fontSize='1.75rem' mr='5px'/><Text fontSize='1rem'>CONTACT SUPPORT</Text></Flex>
+          <Flex mb='10px'>
+            <Link href={'/faq'} as={NextLink} passHref mb='10px'><Text as='a' fontSize='1rem'><Icon as={RiQuestionAnswerLine} fontSize='1.75rem' mr='5px' />FAQ</Text></Link>
+          </Flex>
+          <Flex>
+            <Link href={'/support'} as={NextLink} passHref mb='10px'><Text as='a' fontSize='1rem'><Icon as={BiSupport} fontSize='1.75rem' mr='5px' />CONTACT SUPPORT</Text></Link>
+          </Flex>
         </Flex>
       </Flex>
     </Flex>
