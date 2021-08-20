@@ -20,7 +20,6 @@ export const clearInvalidationMark = (key) => {
 
 if (process.browser) {
   window.addEventListener('logout', () => {
-    console.log('logout detected')
     cache.clear()
   })
 }

@@ -13,7 +13,7 @@ import {
 import { newsletterAction } from 'lib/services/newsletterClientService';
 import { ChangeEvent, FormEvent, useCallback, useState } from 'react';
 
-export function NewsletterCard() {
+export function NewsletterCard(props) {
   const [email, setEmail] = useState('')
   const [state, setState] = useState<'initial' | 'submitting' | 'success'>(
     'initial'
@@ -48,6 +48,7 @@ export function NewsletterCard() {
       align={'center'}
       justify={'center'}
       py={12}
+      {...props}
     >
       <Stack
         boxShadow={boxShadow}

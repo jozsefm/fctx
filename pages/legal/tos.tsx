@@ -98,7 +98,14 @@ export default function TOS() {
                 The “Agreement” refers, collectively, to all the terms, conditions, notices contained or referenced in this document
                 (the “Terms of Service” or the "Terms") and all other operating rules, policies (including the Full Context Development Privacy Policy,
                 available at fullcontextdevelopment.com/legal/privacy) and procedures that we may publish from time to time on the Website.
-                Most of our site policies are available from the footer of any page on fullcontextdevelopment.com
+                Our site policies are available from the footer of most pages on <CustomLink to='https://fullcontextdevelopment.com' target='_blank'>fullcontextdevelopment.com</CustomLink>
+              </Text>
+            </ListItem>
+            <ListItem>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w='100%' mb='15px'>
+                The “Comments” collectively refers to any submissions (for example feedback about the content),
+                creative ideas, suggestions, proposals, plans, or other materials, whether submitted online, by email, by postal mail, or otherwise,
+                regardless to the reason for the submission, wether you sent it at Our request or without it.
               </Text>
             </ListItem>
             <ListItem>
@@ -688,7 +695,7 @@ export default function TOS() {
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
                 Our pricing is available at <CustomLink to='/features#pricing'>fullcontextdevelopment.com/features</CustomLink>. We
-                retain the right, to change the prices at our sole discretion, any time, without further notice.
+                retain the right, to change the prices at our sole discretion, any time, with or without further notice.
               </Text>
             </ListItem>
             <ListItem>
@@ -737,8 +744,76 @@ export default function TOS() {
           </OrderedList>
 
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+            <Flex id='cancelation' pos='absolute' top='-80px'/>
+            G. Cancellation and Termination
+          </Text>
+          <Divider mb='15px' borderColor='gray'/>
+          <Text textAlign='start'
+            fontSize={introTextFs}
+            color='rgb(55, 65, 81)'
+            lineHeight='26px'
+            mb='30px'
+            w={textW90}
+            p={textP20}
+            fontStyle='italic'
+            fontFamily='Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+          >
+            <b>Short version</b>: You may close your Account at any time. If you do, we'll treat your information responsibly.
+          </Text>
+          <OrderedList m='0' mb='50px' p='0 10px 0 20px' w={textW90}>
+            <ListItem>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold'>
+                Account Cancellation
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                It is your responsibility to properly cancel your Account with Full Context Development.
+                Once the feature is implemented You can cancel your Account at any time
+                by going into the My Account page in the global navigation bar at the top of the screen.
+                The Account screen provides a simple, no questions asked cancellation button.
+              </Text>
+            </ListItem>
+            <ListItem>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold'>
+                Upon Cancellation
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                We will retain and use your information as necessary to comply with our legal obligations, resolve disputes, and enforce our agreements,
+                but barring legal requirements, we will delete your full profile within 90 days of cancellation or termination
+                (though some information may remain in encrypted backups). This information can not be recovered once your Account is cancelled.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                We will not delete Content sent as Comments.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                Upon request, we will make a reasonable effort to provide an Account owner with a copy of your lawful,
+                non-infringing Account contents after Account cancellation or termination.
+                You must make this request within 90 days of cancellation or termination.
+              </Text>
+            </ListItem>
+            <ListItem>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold'>
+                Full Context Development May Terminate
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                Full Context Development has the right to suspend or terminate your access to all or any part of the Website at any time,
+                with or without cause, with or without notice, effective immediately.
+                Full Context Development reserves the right to refuse service to anyone for any reason at any time.
+              </Text>
+            </ListItem>
+            <ListItem>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold'>
+                Survival
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                All provisions of this Agreement which, by their nature, should survive termination will survive termination
+                — including, without limitation: ownership provisions, warranty disclaimers, indemnity, and limitations of liability.
+              </Text>
+            </ListItem>
+          </OrderedList>
+
+          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='disclaimer' pos='absolute' top='-80px'/>
-            G. Disclaimer of Warranties
+            H. Disclaimer of Warranties
           </Text>
           <Divider mb='15px' borderColor='gray'/>
           <Text textAlign='start'
@@ -771,7 +846,7 @@ export default function TOS() {
 
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='liability' pos='absolute' top='-80px'/>
-            H. Limitation of Liability
+            I. Limitation of Liability
           </Text>
           <Divider mb='15px' borderColor='gray'/>
           <Text textAlign='start'
@@ -841,7 +916,7 @@ export default function TOS() {
 
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='indemnification' pos='absolute' top='-80px'/>
-            I. Release and Indemnification
+            J. Release and Indemnification
           </Text>
           <Divider mb='15px' borderColor='gray'/>
           <Text textAlign='start'
@@ -872,7 +947,7 @@ export default function TOS() {
 
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='change' pos='absolute' top='-80px'/>
-            J. Changes to These Terms
+            K. Changes to These Terms
           </Text>
           <Divider mb='15px' borderColor='gray'/>
           <Text textAlign='start'
@@ -905,31 +980,18 @@ export default function TOS() {
             </ListItem>
             <ListItem>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold'>
-                Full Context Development May Terminate
-              </Text>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
-                Full Context Development has the right to suspend or terminate your access to all or any part of the Website at any time,
-                with or without cause, with or without notice, effective immediately. Full Context Development reserves the right to refuse service to anyone for any reason at any time.
+                Discontinuation
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
                 We reserve the right at any time and from time to time to modify or discontinue, temporarily or permanently,
                 the Website (or any part of it) with or without notice.
               </Text>
             </ListItem>
-            <ListItem>
-              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold'>
-                Survival
-              </Text>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
-                All provisions of this Agreement which, by their nature, should survive termination will survive termination
-                — including, without limitation: ownership provisions, warranty disclaimers, indemnity, and limitations of liability.
-              </Text>
-            </ListItem>
           </OrderedList>
 
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='misc' pos='absolute' top='-80px'/>
-            K. Miscellaneous
+            L. Miscellaneous
           </Text>
           <Divider mb='30px' borderColor='gray'/>
           <OrderedList m='0' mb='50px' p='0 10px 0 20px' w={textW90}>
@@ -969,12 +1031,9 @@ export default function TOS() {
                 User Comments, Feedback and Other Submissions
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
-                If, at Our request, you send certain specific submissions (for example feedback about the content)
-                or without a request from Our side you send creative ideas, suggestions, proposals, plans, or other materials,
-                whether online, by email, by postal mail, or otherwise (collectively, ‘comments’),
-                you agree that we may, at any time, without restriction, edit, copy, publish, distribute, translate and otherwise use
-                in any medium any comments that you forward to us. We are and shall be under no obligation
-                (1) to maintain any comments in confidence; (2) to pay compensation for any comments; or (3) to respond to any comments.
+                You agree that we may, at any time, without restriction, edit, copy, publish, distribute, translate and otherwise use
+                in any medium any Comments that you forward to us. We are and shall be under no obligation
+                (1) to maintain any Comments in confidence; (2) to pay compensation for any Comments; or (3) to respond to any Comments.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
                 We may, but have no obligation to, monitor, edit or remove content that we determine in our sole discretion
@@ -982,14 +1041,14 @@ export default function TOS() {
                 or violates any party’s intellectual property or these Terms of Service.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
-                You agree that your comments will not violate any right of any third-party,
+                You agree that your Comments will not violate any right of any third-party,
                 including copyright, trademark, privacy, personality or other personal or proprietary right.
-                You further agree that your comments will not contain libelous or otherwise unlawful, abusive or obscene material,
+                You further agree that your Comments will not contain libelous or otherwise unlawful, abusive or obscene material,
                 or contain any computer virus or other malware that could in any way affect the operation of the Service or any related website.
                 You may not use a false e-mail address, pretend to be someone other than yourself,
-                or otherwise mislead us or third-parties as to the origin of any comments.
-                You are solely responsible for any comments you make and their accuracy. We take no responsibility
-                and assume no liability for any comments posted by you or any third-party.
+                or otherwise mislead us or third-parties as to the origin of any Comments.
+                You are solely responsible for any Comments you make and their accuracy. We take no responsibility
+                and assume no liability for any Comments posted by you or any third-party.
               </Text>
             </ListItem>
             <ListItem>
