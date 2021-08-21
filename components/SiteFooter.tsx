@@ -56,8 +56,6 @@ export const SiteFooter = () => {
           <Text>|</Text>
           <Link href={'/legal/privacy'} as={NextLink} passHref><Text as='a'>Privacy Policy</Text></Link>
           <Text>|</Text>
-          <Link href={'/legal/gdpr'} as={NextLink} passHref><Text as='a'>GDPR</Text></Link>
-          <Text>|</Text>
           <Link href={'/legal/data'} as={NextLink} passHref><Text as='a'>Data Protection</Text></Link>
           <Text>|</Text>
           <Link href={'/sitemap'} as={NextLink} passHref><Text as='a'>Sitemap</Text></Link>

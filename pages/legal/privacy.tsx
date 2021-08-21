@@ -549,6 +549,190 @@ export default function PrivacyPolicy() {
             please check your browser's documentation for how to enable that signal.
             There are also good applications that block online tracking, such as <CustomLink to='https://privacybadger.org/' target='_blank'>Privacy Badger</CustomLink>.
           </Text>
+
+          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+            <Flex id='security' pos='absolute' top='-80px'/>
+            How Full Context Development secures your information
+          </Text>
+          <Divider mb='30px' borderColor='gray'/>
+
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
+            Full Context Development takes all reasonably necessary measures within it's power to protect User Personal Information from
+            unauthorized access, alteration, or destruction; maintain data accuracy; and help ensure the appropriate use of User Personal Information.
+          </Text>
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
+            Full Context Development's security program:
+          </Text>
+          <UnorderedList m='0' mb='20px' p='0 10px 0 20px' w={textW90}>
+            <ListItem>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
+                complies with applicable information security-related laws and regulations in the geographic regions where Full Context Development does business;
+              </Text>
+            </ListItem>
+            <ListItem>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
+                is appropriate to the nature, size, and complexity of Full Context Developments’s business operations;
+              </Text>
+            </ListItem>
+            <ListItem>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
+                includes incident response and data breach notification processes;
+              </Text>
+            </ListItem>
+            <ListItem>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
+                includes security safeguards reasonably designed to protect the confidentiality, integrity, availability, and resilience of our Users' data.
+              </Text>
+            </ListItem>
+          </UnorderedList>
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
+            In the event of a data breach that affects your User Personal Information, we will act promptly
+            to mitigate the impact of a breach and notify any affected Users without undue delay.
+          </Text>
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
+            Transmission of data on Full Context Development is encrypted using HTTPS (TLS), when Personal Information is
+            stored with a third-party storage provider, it is encrypted at rest.
+          </Text>
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='50px'>
+            No method of transmission, or method of electronic storage, is 100% secure. Therefore, we cannot guarantee its absolute security.
+          </Text>
+
+          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+            <Flex id='global' pos='absolute' top='-80px'/>
+            Full Context Development's global privacy practices
+          </Text>
+          <Divider mb='30px' borderColor='gray'/>
+
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='20px'>
+            Miskolczy József Private Enterprise is the controller responsible for the processing of your personal information in connection with the Service,
+            except if the User acts as a processor, Full Context Development will be the subprocessor.
+          </Text>
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
+            Our address is
+          </Text>
+          <UnorderedList m='0' mb='20px' p='0 10px 0 20px' w={textW90}>
+            <ListItem>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
+                Derék utca 77. 3./7., 4031, Debrecen, Hajdú-Bihar Megye, Hungary
+              </Text>
+            </ListItem>
+          </UnorderedList>
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
+            We store and process the information that we collect in the European Union in accordance with this Privacy Statement,
+            though our service providers may store and process data outside the European Union.
+            However, we understand that we have Users from different countries and regions with different privacy expectations,
+            and we try to meet those needs to the best of our ability however we can not guarantee full compliance.
+          </Text>
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
+            We provide the same high standard of privacy protection—as described in this Privacy Statement—to all our users around the world,
+            regardless of their country of origin or location.
+          </Text>
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='20px'>
+            In particular:
+          </Text>
+          <UnorderedList m='0' mb='50px' p='0 10px 0 20px' w={textW90}>
+            <ListItem>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='5px'>
+                Full Context Development provides clear methods of unambiguous, informed, specific, and freely given consent
+                at the time of data collection, when we collect your User Personal Information using consent as a basis.
+              </Text>
+            </ListItem>
+            <ListItem>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='5px'>
+                We collect only the minimum amount of User Personal Information necessary for our purposes,
+                unless you choose to provide more. We encourage you to only give us the amount of data you are comfortable sharing.
+              </Text>
+            </ListItem>
+            <ListItem>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='5px'>
+                We offer you simple methods of accessing, altering, or deleting the User Personal Information we have collected, where legally permitted.
+              </Text>
+            </ListItem>
+            <ListItem>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='5px'>
+                We provide our Users notice, choice, accountability, security, and access regarding their User Personal Information,
+                and we limit the purpose for processing it. We also provide our Users a method of recourse and enforcement.
+              </Text>
+            </ListItem>
+          </UnorderedList>
+
+          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+            <Flex id='communication' pos='absolute' top='-80px'/>
+            How we communicate with you
+          </Text>
+          <Divider mb='30px' borderColor='gray'/>
+
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
+            We use your email address to communicate with you, if you've said that's okay, <b>and only for the reasons you’ve said that’s okay.</b> For
+            example, if you contact our Support team with a request, we respond to you via email.
+            You may manage your communication preferences in your <CustomLink to='/account'>user profile</CustomLink>.
+          </Text>
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
+            Depending on your email settings, Full Context Development may occasionally send notification emails
+            about changes in your Team and/or Organization, new features, requests for feedback, important policy changes, or to offer customer support.
+            We also send marketing emails, based on your choices and in accordance with applicable laws and regulations.
+            There's an “unsubscribe” link located at the bottom of each of the marketing emails we send you.
+            Please note that you cannot opt out of receiving important communications from us, such as emails from our Support team or system emails,
+            but you can configure your notifications settings in your profile to opt out of other communications.
+          </Text>
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='50px'>
+            Our emails may contain a pixel tag, which is a small, clear image that can tell us whether or not you have opened an email and what your IP address is.
+            We use this pixel tag to make our email more effective for you and to make sure we’re not sending you unwanted email.
+          </Text>
+
+          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+            <Flex id='resolving' pos='absolute' top='-80px'/>
+            Resolving complaints
+          </Text>
+          <Divider mb='30px' borderColor='gray'/>
+
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='30px'>
+            If you have concerns about the way Full Context Development is handling your User Personal Information,
+            please let us know immediately. We want to help. You may contact us directly at privacy@fullcontextdevelopment.com with the subject line "Privacy Concerns."
+            We will respond promptly — within 45 days at the latest.
+          </Text>
+          <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px' fontWeight='bold'>
+            Dispute resolution process
+          </Text>
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='50px'>
+            In the unlikely event that a dispute arises between you and Full Context Development regarding our handling of your User Personal Information,
+            we will do our best to resolve it. Additionally, if you are a resident of an EU member state,
+            you have the right to file a complaint with your local supervisory authority.
+          </Text>
+
+          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+            <Flex id='changes' pos='absolute' top='-80px'/>
+            Changes to our Privacy Statement
+          </Text>
+          <Divider mb='30px' borderColor='gray'/>
+
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='50px'>
+            Although most changes are likely to be minor, Full Context Development may change our Privacy Statement from time to time.
+            We will provide notification to Users of major material changes to this Privacy Statement through our Website at least 30 days prior
+            to the change taking effect by posting a notice on our home page or sending email to the User's email address
+            specified in your Full Context Development account.
+            For other changes to this Privacy Statement, we encourage Users to watch or to check this page frequently.
+          </Text>
+
+          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+            <Flex id='license' pos='absolute' top='-80px'/>
+            License
+          </Text>
+          <Divider mb='30px' borderColor='gray'/>
+
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='50px'>
+            This Agreement is based on the <CustomLink to='https://docs.github.com/en/github/site-policy/github-privacy-statement' target='_blank'>Github Privacy Policy</CustomLink> and simiarly licensed under this <CustomLink to='https://creativecommons.org/publicdomain/zero/1.0/' target='_blank'>Creative Commons Zero license</CustomLink>.
+          </Text>
+          
+          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+            <Flex id='license' pos='absolute' top='-80px'/>
+            Contacting Full Context Development
+          </Text>
+          <Divider mb='30px' borderColor='gray'/>
+
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='50px'>
+            Questions regarding Full Context Development's Privacy Statement or information practices should be directed to our <CustomLink to='/support'>Support</CustomLink>.
+          </Text>
         </Flex>
       </Flex>
     </>
