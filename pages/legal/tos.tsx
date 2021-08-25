@@ -16,13 +16,13 @@ const listFs = { base: '0.95rem', md: '16px' }
 export default function TOS() {
   return (
     <>
-      <Head />
+      <Head title='Terms of Service • Full Context Development' />
       <Flex
         h='auto'
         w='100%'
         direction='column'
         align='center'
-        fontFamily='Inter,Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+        fontFamily='Inter,sans-serif'
       >
         <Text
           textAlign='center'
@@ -58,7 +58,7 @@ export default function TOS() {
             p={textP20}
             mt='15px'
             fontStyle='italic'
-            fontFamily='Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+            fontFamily='sans-serif'
           >
             Effective date: September 1, 2021
           </Text>
@@ -79,7 +79,7 @@ export default function TOS() {
             w={textW90}
             p={textP20}
             fontStyle='italic'
-            fontFamily='Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+            fontFamily='sans-serif'
           >
             <b>Short version</b>: We use these basic terms throughout the agreement, and they have specific meanings. You should know what we mean when we use each of the terms.
             There's not going to be a test on it, but it's still useful information.
@@ -157,7 +157,7 @@ export default function TOS() {
             w={textW90}
             p={textP20}
             fontStyle='italic'
-            fontFamily='Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+            fontFamily='sans-serif'
           >
             <b>Short version</b>: User Accounts and Organizations have different administrative controls;
             a human must create your Account; you must be 14 or over; you must provide a valid email address;
@@ -296,7 +296,7 @@ export default function TOS() {
             w={textW90}
             p={textP20}
             fontStyle='italic'
-            fontFamily='Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+            fontFamily='sans-serif'
           >
             <b>Short version</b>: Full Context Development hosts it's own content for access from all over the world,
             and that only works if our users are able to work together with us in good faith.
@@ -533,7 +533,7 @@ export default function TOS() {
             w={textW90}
             p={textP20}
             fontStyle='italic'
-            fontFamily='Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+            fontFamily='sans-serif'
           >
             <b>Short version</b>: You own content you create, but you allow us certain rights to it,
             so that we can display and share the content you post. You still have control over your content, and responsibility for it,
@@ -641,7 +641,7 @@ export default function TOS() {
             w={textW90}
             p={textP20}
             fontStyle='italic'
-            fontFamily='Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+            fontFamily='sans-serif'
           >
             <b>Short version</b>: We own the service and all of our content. In order for you to use our content,
             we give you certain rights to it, but you may only use our content in the way we have allowed.
@@ -683,7 +683,7 @@ export default function TOS() {
             w={textW90}
             p={textP20}
             fontStyle='italic'
-            fontFamily='Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+            fontFamily='sans-serif'
           >
             <b>Short version</b>: You are responsible for any fees associated with your use of Full Context Development.
             We are responsible for communicating those fees to you clearly and accurately, and letting you know in advance if those prices change.
@@ -756,7 +756,7 @@ export default function TOS() {
             w={textW90}
             p={textP20}
             fontStyle='italic'
-            fontFamily='Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+            fontFamily='sans-serif'
           >
             <b>Short version</b>: You may close your Account at any time. If you do, we'll treat your information responsibly.
           </Text>
@@ -824,7 +824,7 @@ export default function TOS() {
             w={textW90}
             p={textP20}
             fontStyle='italic'
-            fontFamily='Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+            fontFamily='sans-serif'
           >
             <b>Short version</b>: We provide our service as is, and we make no promises or guarantees about this service.
             Please read this section carefully; you should understand what to expect.
@@ -857,7 +857,7 @@ export default function TOS() {
             w={textW90}
             p={textP20}
             fontStyle='italic'
-            fontFamily='Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+            fontFamily='sans-serif'
           >
             <b>Short version</b>: We will not be liable for damages or losses arising from your use or inability to use the service
             or otherwise arising under this agreement. Please read this section carefully; it limits our obligations to you.
@@ -927,7 +927,7 @@ export default function TOS() {
             w={textW90}
             p={textP20}
             fontStyle='italic'
-            fontFamily='Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+            fontFamily='sans-serif'
           >
             <b>Short version</b>: You are responsible for your use of the service.
             If you harm someone else or get into a dispute with someone else, we will not be involved.
@@ -958,7 +958,7 @@ export default function TOS() {
             w={textW90}
             p={textP20}
             fontStyle='italic'
-            fontFamily='Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+            fontFamily='sans-serif'
           >
             <b>Short version</b>: We want our users to be informed of important changes to our terms,
             but some changes aren't that important — we don't want to bother you every time we fix a typo.
@@ -1000,7 +1000,7 @@ export default function TOS() {
                 Governing Law
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
-                Except to the extent applicable law provides otherwise, this Agreement between you and Full Context Development
+                By visiting the  Site, you agree that except to the extent applicable law provides otherwise, this Agreement between you and Full Context Development
                 and any access to or use of the Website or the Service are governed by the laws of Hungary and the applicable laws of the European Union,
                 without regard to conflict of law provisions. You and Full Context Development agree to submit to the exclusive jurisdiction and venue of the courts
                 located in the City of Debrecen, Hajdú-Bihar County, Hungary.

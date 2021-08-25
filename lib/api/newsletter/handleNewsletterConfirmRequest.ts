@@ -32,17 +32,17 @@ export const handleNewsletterConfirmRequest = async (req, logger) => {
       return { status: 400, message: '087 -- Error' }
     }
   } catch (error) {
-    await logger.send({ message: `Failed to check if the confirm token exists`, error, db: 'dynamo' })
+    logger.send({ message: `Failed to check if the confirm token exists`, error, db: 'dynamo' })
     return { status: 500, message: '084 -- Database error' }
   }
 
   try {
     await confirmNewsletterSubscription(dynaUser)
   } catch (error) {
-    await logger.send({ message: `Failed to subscribe to the newsletter`, error, db: 'dynamo' })
+    logger.send({ message: `Failed to subscribe to the newsletter`, error, db: 'dynamo' })
     return { status: 500, message: '084 -- Database error' }
   }
   
-  await logger.send({ message: `Success` })
+  logger.send({ message: `Success` })
   return { status: 200, message: 'OK' }  
 }

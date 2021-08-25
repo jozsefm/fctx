@@ -1,7 +1,8 @@
-import { chakra, Flex, Text, Icon, Divider, OrderedList, ListItem, UnorderedList } from '@chakra-ui/react'
+import { Flex, Text, Icon, Divider, OrderedList, ListItem, UnorderedList } from '@chakra-ui/react'
 import Head from 'components/Head'
 import { CustomLink } from 'components/CustomLink'
 import { MdVerifiedUser } from 'react-icons/md'
+import styled from '@emotion/styled'
 
 const secondaryHeaderFs = { base: '1.1rem', md: '18px' }
 const titleM = { base: '30px auto 25px auto', md: '60px auto 25px auto' }
@@ -14,18 +15,34 @@ const introHeaderFs = { base: '1.5rem', md: '1.8rem' }
 const introTextFs = { base: '1rem', md: '16px' }
 const listFs = { base: '0.95rem', md: '16px' }
 
-const ChackraText = chakra(Text)
+const ItalicText = styled.p`
+  text-align: start;
+  font-size: 1rem;
+  color: rgb(55, 65, 81);
+  line-height: 26px;
+  width: 90%;
+  padding: 0 20px;
+  margin-top: 15px;
+  font-style: italic;
+  font-family: sans-serif;
+
+  @media screen and (min-width: 48em) {
+    width: 100%;
+    font-size: 16px;
+    padding: 0;
+  }
+`
 
 export default function PrivacyPolicy() {
   return (
     <>
-      <Head />
+      <Head  title='Privacy Policy • Full Context Development'/>
       <Flex
         h='auto'
         w='100%'
         direction='column'
         align='center'
-        fontFamily='Inter,Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+        fontFamily='Inter,"Trebuchet MS",Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
       >
         <Text
           textAlign='center'
@@ -53,19 +70,9 @@ export default function PrivacyPolicy() {
           <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20}>
             All capitalized terms have their definition in Full Context Development's <CustomLink to='/legal/tos'>Terms of Service</CustomLink>, unless otherwise noted here.
           </Text>
-          <ChackraText
-            textAlign='start'
-            fontSize={introTextFs}
-            color='rgb(55, 65, 81)'
-            lineHeight='26px'
-            w={textW90}
-            p={textP20}
-            mt='15px'
-            fontStyle='italic'
-            fontFamily='Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
-          >
+          <ItalicText>
             Effective date: September 1, 2021
-          </ChackraText>
+          </ItalicText>
         </Flex>
 
         <Flex maxW='680px' direction='column' align='center' mb='100px'>
@@ -720,7 +727,7 @@ export default function PrivacyPolicy() {
           </Text>
           <Divider mb='30px' borderColor='gray'/>
 
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='50px'>
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='50px' w={textW90} p={textP20}>
             This Agreement is based on the <CustomLink to='https://docs.github.com/en/github/site-policy/github-privacy-statement' target='_blank'>Github Privacy Policy</CustomLink> and simiarly licensed under this <CustomLink to='https://creativecommons.org/publicdomain/zero/1.0/' target='_blank'>Creative Commons Zero license</CustomLink>.
           </Text>
           
@@ -730,8 +737,8 @@ export default function PrivacyPolicy() {
           </Text>
           <Divider mb='30px' borderColor='gray'/>
 
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='50px'>
-            Questions regarding Full Context Development's Privacy Statement or information practices should be directed to our <CustomLink to='/support'>Support</CustomLink>.
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='50px' w={textW90} p={textP20}>
+            Questions regarding Full Context Development's Privacy Policy or information practices should be directed to our <CustomLink to='/support'>Support</CustomLink>.
           </Text>
         </Flex>
       </Flex>

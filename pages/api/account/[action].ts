@@ -28,29 +28,29 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   const logger = getLogger({ worker: 'ACCOUNT', userType, sessionId })
 
   if (req.method !== 'POST') {
-    await logger.send({ message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
+    logger.send({ message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
     return res.end()
   }
 
   if (!action) {
-    await logger.send({ message: `Access attempt without action`, severity: 'WARNING' })
+    logger.send({ message: `Access attempt without action`, severity: 'WARNING' })
     return res.end()
   }
 
   if (!actionTypes.includes(action)) {
-    await logger.send({ message: `Bad request - wrong action. First 30 characters: ${action.slice(0, 30)}`, severity: 'WARNING' })
+    logger.send({ message: `Bad request - wrong action. First 30 characters: ${action.slice(0, 30)}`, severity: 'WARNING' })
     return res.status(400).send(br('004', 'Wrong action'))
   }
 
   logger.config({ action })
 
   if (!isAuthorized(req)) {
-    await logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
+    logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
     return res.end()
   }
 
   if (!sessionId || !userType) {
-    await logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
+    logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
     return res.end()
   }
 
@@ -59,12 +59,12 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   try {
     data = JSON.parse(req.body).data
   } catch (error) {
-    await logger.send({ message: 'Bad request - malformed action data', error, severity: 'WARNING' })
+    logger.send({ message: 'Bad request - malformed action data', error, severity: 'WARNING' })
     return res.status(400).send(br('018', 'Malformed action data'))
   }
 
   if (!data) {
-    await logger.send({ message: `Bad request - missing the data parameter`, severity: 'WARNING' })
+    logger.send({ message: `Bad request - missing the data parameter`, severity: 'WARNING' })
     return res.status(400).send(br('003', 'Missing parameters'))
   }
 
@@ -81,22 +81,22 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
   if (action === 'signup') {
     if (!name || !email || !password || !accountType) {
-      await logger.send({ message: `Bad request - missing name: ${!name} and/or address: ${!email} and/or password: ${!password} and/or account type: ${!accountType}`, severity: 'ATTACK' })
+      logger.send({ message: `Bad request - missing name: ${!name} and/or address: ${!email} and/or password: ${!password} and/or account type: ${!accountType}`, severity: 'ATTACK' })
       return res.status(403).send('015 -- Stop right there criminal scum!')
     }
     
     if (!email.length || email.length > 100) {
-      await logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars attached.`, email: `${email.slice(0, 30)}`, severity: 'ATTACK' })
+      logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars attached.`, email: `${email.slice(0, 30)}`, severity: 'ATTACK' })
       return res.status(403).send('015 -- Stop right there criminal scum!')
     }
     
     if (!isValidByProEmailValidator(email)) {
-      await logger.send({ message: `Invalid email address was use to check sign up data`, email, severity: 'ATTACK' })
+      logger.send({ message: `Invalid email address was use to check sign up data`, email, severity: 'ATTACK' })
       return res.status(403).send('015 -- Stop right there criminal scum!')
     }
     
     if (isEmailBurner(email)) {
-      await logger.send({ message: `One time email address was used to sign up`, email, severity: 'WARNING' })
+      logger.send({ message: `One time email address was used to sign up`, email, severity: 'WARNING' })
       return res.status(403).send('015 -- Stop right there criminal scum!')
     }
 
@@ -115,29 +115,29 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     //-------------- RATE LIMITING END -------------------
     
     if (!name.length || name.length > 100) {
-      await logger.send({ message: `Bad request - out of bounds name length. Length: ${name.length}. First 30 chars: ${name.slice(0, 30)}`, severity: 'ATTACK' })
+      logger.send({ message: `Bad request - out of bounds name length. Length: ${name.length}. First 30 chars: ${name.slice(0, 30)}`, severity: 'ATTACK' })
       return res.status(400).send((br('021', 'Wrong name')))
     }
 
     if (!accountTypes.includes(accountType)) {
-      await logger.send({ message: `Bad request - invalid account type. First 30 chars: ${accountType.slice(0, 30)}`, severity: 'ATTACK' })
+      logger.send({ message: `Bad request - invalid account type. First 30 chars: ${accountType.slice(0, 30)}`, severity: 'ATTACK' })
       return res.status(400).send((br('033', 'Wrong accountType')))
     }
 
     if (!password.length || password.length > 100) {
-      await logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length}`, severity: 'ATTACK' })
+      logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length}`, severity: 'ATTACK' })
       return res.status(400).send((br('020', 'Wrong password')))
     }
     
     const passwordTestResult = validPassword(password)
     if (passwordTestResult?.errors?.length) {
-      await logger.send({ message: `Invalid password was used`, severity: 'ATTACK' })
+      logger.send({ message: `Invalid password was used`, severity: 'ATTACK' })
       return res.status(403).send('015 -- Stop right there criminal scum!')
     }
 
     if (accountType === USER_TYPES.PERSONAL) {
       if (members || teamDisplayName || orgDisplayName) {
-        await logger.send({ message: `Bad request - team data sent with personal account type`, severity: 'ATTACK' })
+        logger.send({ message: `Bad request - team data sent with personal account type`, severity: 'ATTACK' })
         return res.status(400).send((br('034', 'Wrong request')))
       }
       logger.config({
@@ -147,17 +147,17 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
     if (accountType === USER_TYPES.TEAM) {
       if (!members || typeof members !== 'number' || members < 3 || members > 50000) {
-        await logger.send({ message: `Bad request - invalid mebmers number`, severity: 'ATTACK' })
+        logger.send({ message: `Bad request - invalid mebmers number`, severity: 'ATTACK' })
         return res.status(400).send((br('036', 'Wrong request')))
       }
 
       if (!teamDisplayName || typeof teamDisplayName !== 'string' || teamDisplayName.length > 100) {
-        await logger.send({ message: `Bad request - invalid team name`, severity: 'ATTACK' })
+        logger.send({ message: `Bad request - invalid team name`, severity: 'ATTACK' })
         return res.status(400).send((br('037', 'Wrong request')))
       }
 
       if (!orgDisplayName || typeof orgDisplayName !== 'string' || orgDisplayName.length > 100) {
-        await logger.send({ message: `Bad request - invalid organization name`, severity: 'ATTACK' })
+        logger.send({ message: `Bad request - invalid organization name`, severity: 'ATTACK' })
         return res.status(400).send((br('037', 'Wrong request')))
       }
     }
@@ -177,11 +177,11 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       try {
         const isUnique = await faunaCheckIfOrgIsUnique(orgHandler)
         if (!isUnique) {
-          await logger.send({ message: `Tried to re-register the organization` })
+          logger.send({ message: `Tried to re-register the organization` })
           return res.status(400).send('041 -- Existing organization')
         }
       } catch (error) {
-        await logger.send({ message: `FaunaDB error while checking if the organization is unique` })
+        logger.send({ message: `FaunaDB error while checking if the organization is unique` })
         return res.status(500).send('014 -- Database error at signup.')
       }
     }
@@ -189,11 +189,11 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     try {
       dynaUser = await dynamoGetUser(email, groupId)
       if (dynaUser.Item) {
-        await logger.send({ message: `Tried to re-register an email address` })
+        logger.send({ message: `Tried to re-register an email address` })
         return res.status(422).send(`${groupId !== DEFAULT_GROUP_ID ? '038' : '011'} -- The email address is already in use`)
       }
     } catch (error) {
-      await logger.send({ message: `DynamoDB error while checking if the account exists`, error })
+      logger.send({ message: `DynamoDB error while checking if the account exists`, error })
       return res.status(500).send('014 -- Database error at signup.')
     }
 
@@ -201,9 +201,9 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
     try {
       userId = await dbSignup(email, name, groupId, checkoutId)
-      await logger.send({ message: `Success creating the DynamoDB record of a new account` })
+      logger.send({ message: `Success creating the DynamoDB record of a new account` })
     } catch (error) {
-      await logger.send({ message: `DynamoDB error while creating a new account`, error })
+      logger.send({ message: `DynamoDB error while creating a new account`, error })
       return res.status(500).send('014 -- Database error at signup.')
     }
 
@@ -227,15 +227,15 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       org = fOrg
       team = fTeam
 
-      await logger.send({ message: `Success creating the FaunaDB records of the new account` })
+      logger.send({ message: `Success creating the FaunaDB records of the new account` })
     } catch (error) {
-      await logger.send({ message: `FaunaDB error while creating the new user`, error })
+      logger.send({ message: `FaunaDB error while creating the new user`, error })
       // roll back user from DBs
       try {
         await dbDeleteUser(email, groupId)
-        await logger.send({ message: `Removed the account from DynamoDB belonging to the address that failed FaunaDB creation` })
+        logger.send({ message: `Removed the account from DynamoDB belonging to the address that failed FaunaDB creation` })
       } catch (error) {
-        await logger.send({ // Panic
+        logger.send({ // Panic
           message: `Failed to remove the account from DynamoDB belonging to the address that failed FaunaDB creation`,
           error,
           severity: 'FATAL'
@@ -248,17 +248,17 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   } else if (action === 'check') {
     const errors = {}
     if (!email || !accountType) {
-      await logger.send({ message: `Bad request - address: ${!email} and/or account type: ${!accountType}`, severity: 'ATTACK' })
+      logger.send({ message: `Bad request - address: ${!email} and/or account type: ${!accountType}`, severity: 'ATTACK' })
       return res.status(403).send('015 -- Stop right there criminal scum!')
     }
     
     if (!email.length || email.length > 100) {
-      await logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars attached.`, email: `${email.slice(0, 30)}`, severity: 'ATTACK' })
+      logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars attached.`, email: `${email.slice(0, 30)}`, severity: 'ATTACK' })
       return res.status(403).send('015 -- Stop right there criminal scum!')
     }
     
     if (!isValidByProEmailValidator(email)) {
-      await logger.send({ message: `Invalid email address was use to check sign up data`, email, severity: 'ATTACK' })
+      logger.send({ message: `Invalid email address was use to check sign up data`, email, severity: 'ATTACK' })
       return res.status(403).send('015 -- Stop right there criminal scum!')
     }
     
@@ -282,7 +282,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     //-------------- RATE LIMITING END -------------------
     
     if (!accountTypes.includes(accountType)) {
-      await logger.send({ message: `Bad request - invalid account type. First 30 chars: ${accountType.slice(0, 30)}`, severity: 'ATTACK' })
+      logger.send({ message: `Bad request - invalid account type. First 30 chars: ${accountType.slice(0, 30)}`, severity: 'ATTACK' })
       return res.status(400).send((br('033', 'Wrong accountType')))
     }
 
@@ -294,7 +294,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
     if (accountType === USER_TYPES.TEAM) {
       if (!orgDisplayName || typeof orgDisplayName !== 'string' || orgDisplayName.length > 100) {
-        await logger.send({ message: `Bad request - invalid organization name`, severity: 'ATTACK' })
+        logger.send({ message: `Bad request - invalid organization name`, severity: 'ATTACK' })
         return res.status(400).send((br('037', 'Wrong request')))
       }
     }
@@ -315,7 +315,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
           errors['org'] = true
         }
       } catch (error) {
-        await logger.send({ message: `Error while checking if the organization is unique`, db: 'fauna' })
+        logger.send({ message: `Error while checking if the organization is unique`, db: 'fauna' })
         return res.status(500).send('014 -- Database error at check.')
       }
     }
@@ -326,7 +326,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
         errors['email'] = groupId !== DEFAULT_GROUP_ID ? 'team' : 'personal'
       }
     } catch (error) {
-      await logger.send({ message: `Error while checking if the account exists`, error, db: 'dynamo' })
+      logger.send({ message: `Error while checking if the account exists`, error, db: 'dynamo' })
       return res.status(500).send('014 -- Database error at check.')
     }
 
@@ -354,12 +354,12 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     //-------------- RATE LIMITING END -------------------
 
     if (typeof teamHandler !== 'undefined' && (typeof teamHandler !== 'string' || teamHandler.length > 100 || teamHandler !== normalize(teamHandler))) {
-      await logger.send({ message: `Invalid teamHandler was used, hopefully a typo`, severity: 'WARNING' })
+      logger.send({ message: `Invalid teamHandler was used, hopefully a typo`, severity: 'WARNING' })
       return res.status(400).send(br('039', 'Malformed teamHandler'))
     }
 
     if (typeof orgHandler !== 'undefined' && (typeof orgHandler !== 'string' || orgHandler.length > 100 || orgHandler !== normalize(orgHandler))) {
-      await logger.send({ message: `Invalid orgHandler was used, hopefully a typo`, severity: 'WARNING' })
+      logger.send({ message: `Invalid orgHandler was used, hopefully a typo`, severity: 'WARNING' })
       return res.status(400).send(br('040', 'Malformed orgHandler'))
     }
 
@@ -383,28 +383,28 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     try {
       dynaUser = await dynamoGetUser(email, groupId)
       if (!dynaUser.Item) {
-        await logger.send({ message: `Tried to use an unregistered email address`, groupId })
+        logger.send({ message: `Tried to use an unregistered email address`, groupId })
         return res.end()
       }
     } catch (error) {
-      await logger.send({ message: `DynamoDB error while checking if an account exists`, error })
+      logger.send({ message: `DynamoDB error while checking if an account exists`, error })
       return res.status(500).send('014 -- Database error at reset password.')
     }
 
     try {
       user = await serverClient.query(q.Get(q.Match(q.Index('user_by_email'), dynaUser.Item.accountId.S)))
     } catch (error) {
-        await logger.send({ message: `FaunaDB error while querying the user`, error })
+        logger.send({ message: `FaunaDB error while querying the user`, error })
         return res.end()
     }
 
     if (user.data.status === UNCONFIRMED) {
-      await logger.send({ message: `Requested password reset for an unconfirmed account` })
+      logger.send({ message: `Requested password reset for an unconfirmed account` })
       return res.status(400).send('026 -- Tried to reset an unconfirmed account')
     }
 
     if (user.data.status === INVITED) {
-      await logger.send({ message: `Requested password reset for an account that didn't accept the invitation yet` })
+      logger.send({ message: `Requested password reset for an account that didn't accept the invitation yet` })
       return res.status(400).send(`055 -- Tried to reset an account that didn't accept the invitation yet`)
     }
 
@@ -425,7 +425,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
         )
       )
     } catch (error) {
-      await logger.send({
+      logger.send({
         message: `FaunaDB error while updating the password reset data`,
         error
       })
@@ -433,30 +433,30 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     
     try {
       await sendPasswordReset({ address: email, name: dynaUser.Item.name.S, resetLink, teamHandler, orgHandler })
-      await logger.send({ message: `Reset password email successfully sent` })
+      logger.send({ message: `Reset password email successfully sent` })
     } catch (error) {
-      await logger.send({ message: `Error while sending password reset email`, error })
+      logger.send({ message: `Error while sending password reset email`, error })
     }
     
     return res.end()
   } else if (action === 'team') {
     if (!email) {
-      await logger.send({ message: `Bad request - missing address: ${!email}`, severity: 'WARNING' })
+      logger.send({ message: `Bad request - missing address: ${!email}`, severity: 'WARNING' })
       return res.end()
     }
   
     if (!email.length || email.length > 100) {
-      await logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars: ${email.slice(0, 30)}`, severity: 'ATTACK' })
+      logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars: ${email.slice(0, 30)}`, severity: 'ATTACK' })
       return res.end()
     }
   
     if (!isValidByProEmailValidator(email)) {
-      await logger.send({ message: `Invalid email address was used: ${email}`, severity: 'ATTACK' })
+      logger.send({ message: `Invalid email address was used: ${email}`, severity: 'ATTACK' })
       return res.end()
     }
   
     if (isEmailBurner(email)) {
-      await logger.send({ message: `One time email address was used: ${email}`, severity: 'WARNING' })
+      logger.send({ message: `One time email address was used: ${email}`, severity: 'WARNING' })
       return res.end()
     }
 
@@ -480,11 +480,11 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     try {
       collection = await dbGetTeamUserByEmail(email)
       if (!collection.Count) {
-        await logger.send({ message: `Tried to use an unregistered or email address` })
+        logger.send({ message: `Tried to use an unregistered or email address` })
         return res.end()
       }
     } catch (error) {
-      await logger.send({ message: `DynamoDB error while getting the teams`, error })
+      logger.send({ message: `DynamoDB error while getting the teams`, error })
       return res.status(500).send('040 -- Database error at team reminder.')
     }
 
@@ -503,9 +503,9 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       }, {})
     } catch (error) {
       if (error && error.name === 'NotFound') {
-        await logger.send({ message: `Organization(s) not found in FaunaDB that exists in DynamoDB`, error })
+        logger.send({ message: `Organization(s) not found in FaunaDB that exists in DynamoDB`, error })
       } else {
-        await logger.send({ message: `FaunaDB error while getting the organizations`, error })
+        logger.send({ message: `FaunaDB error while getting the organizations`, error })
       }
       return res.status(500).send('040 -- Database error at team reminder.')
     }
@@ -515,9 +515,9 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       teams = teams.map(team => team.data)
     } catch (error) {
       if (error && error.name === 'NotFound') {
-        await logger.send({ message: `Team(s) not found in FaunaDB that exists in DynamoDB`, error })
+        logger.send({ message: `Team(s) not found in FaunaDB that exists in DynamoDB`, error })
       } else {
-        await logger.send({ message: `FaunaDB error while getting the teams`, error })
+        logger.send({ message: `FaunaDB error while getting the teams`, error })
       }
       return res.status(500).send('040 -- Database error at team reminder.')
     }
@@ -533,15 +533,15 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
         }
       })
     } catch (error) {
-      await logger.send({ message: `Invalid data from DynamoDB while getting the teams`, error })
+      logger.send({ message: `Invalid data from DynamoDB while getting the teams`, error })
       return res.status(500).send('040 -- Database error at team reminder.')
     }
 
     try {
       await sendTeamReminder(email, collection.Items[0].name.S, groupList)
-      await logger.send({ message: `Team reminder email successfully sent` })
+      logger.send({ message: `Team reminder email successfully sent` })
     } catch (error) {
-      await logger.send({ message: `Error while resending team reminder email`, error })
+      logger.send({ message: `Error while resending team reminder email`, error })
     } finally {
       return res.end()
     }

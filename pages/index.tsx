@@ -83,7 +83,7 @@ export default function Index() {
           bg='transparent'
           direction='column'
           align='center'
-          fontFamily='Inter,Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+          fontFamily='Inter,"Trebuchet MS",Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
           
         >
           <Heading
@@ -635,7 +635,7 @@ export default function Index() {
           w='100%'
           bg='transparent'
           justify='center'
-          fontFamily='Inter,Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+          fontFamily='Inter,"Trebuchet MS",Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
         >
           <Heading
             as='h1'

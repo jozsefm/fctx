@@ -20,13 +20,13 @@ const introTextFs = {base: '1.1rem', md: '16px'}
 export default function Features() {
   return (
     <>
-      <Head />
+      <Head title='Features • Full Context Development'/>
       <Flex
         h='auto'
         w='100%'
         direction='column'
         align='center'
-        fontFamily='Inter,Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+        fontFamily='Inter,"Trebuchet MS",Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
       >
         <Text
           textAlign='center'
@@ -235,7 +235,7 @@ export default function Features() {
               as='span'
               fontWeight='400'
               fontStyle='italic'
-              fontFamily='Trebuchet, Tahoma, Verdana, Geneva, sans-serif;'
+              fontFamily='"Trebuchet MS", Tahoma, Verdana, Geneva, sans-serif;'
               fontSize={sidenoterFs}
               position='relative'
               top='-2px'

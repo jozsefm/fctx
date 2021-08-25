@@ -18,6 +18,7 @@ const midMT = ['0', '0', '20px']
 const midMb = ['10px', '10px', '0']
 const linksP = ['0 20px', '0']
 const thirdColAlign = ['center', 'center', 'flex-start']
+const zIndex = { base: 1, md: -1 }
 
 export const SiteFooter = () => {
   const { isMobile } = useContext(MobileContext)
@@ -26,7 +27,7 @@ export const SiteFooter = () => {
     w='100vw'
     h={footerHeight}
     position={isMobile ? 'relative' : 'fixed'}
-    zIndex='-1'
+    zIndex={zIndex}
     background='linear-gradient(0deg,#ffffff,#e6e6e6)'
     top={footerTop}
     bottom='0'

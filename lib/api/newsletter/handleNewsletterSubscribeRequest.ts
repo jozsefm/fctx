@@ -22,12 +22,12 @@ export const handleNewsletterSubscribeRequest = async (req, logger) => {
   try {
     result = await subscribeToNewsletter(email)
   } catch (error) {
-    await logger.send({ message: `Failed to subscribe to the newsletter`, error, db: 'dynamo' })
+    logger.send({ message: `Failed to subscribe to the newsletter`, error, db: 'dynamo' })
     return { status: 500, message: '084 -- Database error' }
   }
 
   if (result.status) {
-    await logger.send({ message: `Tried to sign up with a registered address`, })
+    logger.send({ message: `Tried to sign up with a registered address`, })
     return { status: 200, message: 'OK' } // To not enable them to know if an email is alread signed up or not
   }
 
@@ -40,13 +40,13 @@ export const handleNewsletterSubscribeRequest = async (req, logger) => {
     try {
       await dbDeleteUser(email, 'NEWSLETTER')
     } catch (error) {
-      await logger.send({ message: `Failed to roll back newsletter subscriber from DB after failed confirm deliver`, error, db: 'dynamo', severity: 'FATAL' })
+      logger.send({ message: `Failed to roll back newsletter subscriber from DB after failed confirm deliver`, error, db: 'dynamo', severity: 'FATAL' })
       return { status: 500, message: '085 -- Failed email delivery' }
     }
-    await logger.send({ message: `Failed confirm email delivery`, error })
+    logger.send({ message: `Failed confirm email delivery`, error })
     return { status: 500, message: '085 -- Failed email delivery' }
   }
   
-  await logger.send({ message: `Success` })
+  logger.send({ message: `Success` })
   return { status: 200, message: 'OK' }  
 }

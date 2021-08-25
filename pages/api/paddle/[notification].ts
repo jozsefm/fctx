@@ -17,7 +17,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   logger.config({ clientIp })
 
   if (!allowedIps.includes(clientIp)) {
-    await logger.send({ message: 'Non Paddle IP origin for webhook API call', severity: 'ATTACK' })
+    logger.send({ message: 'Non Paddle IP origin for webhook API call', severity: 'ATTACK' })
     return res.end()
   }
 
@@ -25,12 +25,12 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   const notification = req.query.notification as string // It can be a string[] as well per official type declaration
 
   if (!validSource) {
-    await logger.send({ message: 'Non Paddle initiated webhook API call', severity: 'ATTACK' })
+    logger.send({ message: 'Non Paddle initiated webhook API call', severity: 'ATTACK' })
     return res.end()
   }
 
   if (!notificationTypes.includes(notification)) {
-    await logger.send({ message: 'Paddle initiated wrong webhook API call', severity: 'ATTACK' })
+    logger.send({ message: 'Paddle initiated wrong webhook API call', severity: 'ATTACK' })
   }
 
   if (notification === 'purchase') {
@@ -48,9 +48,9 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
         user = await serverClient.query(q.Get(q.Match(q.Index('user_by_confirmToken'), confirmToken)))
       } catch (error) {
         if (error && error.name === 'NotFound') {
-          await logger.send({ message: `Attempt to confirm an account using a non-existent checkoutId`, severity: 'WARNING', attempt })
+          logger.send({ message: `Attempt to confirm an account using a non-existent checkoutId`, severity: 'WARNING', attempt })
         } else {
-          await logger.send({ message: `Error while querying the user`, error, db: 'fauna', attempt })
+          logger.send({ message: `Error while querying the user`, error, db: 'fauna', attempt })
         }
         retry = true
       }
@@ -73,16 +73,16 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
             )
           )
         } catch (error) {
-          await logger.send({ message: `Error while updating user status to confirmed`, error, db: 'fauna' })
+          logger.send({ message: `Error while updating user status to confirmed`, error, db: 'fauna' })
           return res.send(200) // we need to signal we managed to process the call so they won't try to resend it
         }
   
-        await logger.send({ message: `Confirmed user` })
+        logger.send({ message: `Confirmed user` })
         return res.send(200) // we need to signal we managed to process the call so they won't try to resend it
       }
     }
 
-    await logger.send({ message: `Failed to confirm user` })
+    logger.send({ message: `Failed to confirm user` })
   }
 
   return res.send(200) // we need to signal we managed to process the call so they won't try to resend it

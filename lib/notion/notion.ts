@@ -17,7 +17,7 @@ export async function getPage(pageId: string): Promise<ExtendedRecordMap> {
       credentials: 'include'
     })
   } catch (error) {
-    await logger.send({ message: 'Failed to check cache', error })
+    logger.send({ message: 'Failed to check cache', error })
   }
 
   let recordMap
@@ -31,14 +31,14 @@ export async function getPage(pageId: string): Promise<ExtendedRecordMap> {
         credentials: 'include'
       })
     } catch (error) {
-      await logger.send({ message: 'Failed to check cache', error })
+      logger.send({ message: 'Failed to check cache', error })
     }
 
   } else if (response.status === 200) {
     try {
       recordMap = await response.json()
     } catch (error) {
-      await logger.send({ message: 'Failed to parse cache', error })
+      logger.send({ message: 'Failed to parse cache', error })
       recordMap = await notion.getPage(pageId)
     }
   } else {

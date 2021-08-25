@@ -22,17 +22,17 @@ export default async (req, res) => {
   }
 
   if (!allowedMethods.includes(req.method)) {
-    await logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'ATTACK' })
+    logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'ATTACK' })
     return res.end()
   }
 
   if (!action) {
-    await logger.send({message: `Access attempt without action`, severity: 'ATTACK' })
+    logger.send({message: `Access attempt without action`, severity: 'ATTACK' })
     return res.end()
   }
 
   if (!actionTypes.includes(action)) {
-    await logger.send({ message: `Bad request - wrong action: ${action.slice(0, 30)}`, severity: 'ATTACK' })
+    logger.send({ message: `Bad request - wrong action: ${action.slice(0, 30)}`, severity: 'ATTACK' })
     return res.status(400).json({message: 'Wrong action'})
   }
 
@@ -42,12 +42,12 @@ export default async (req, res) => {
 
   if (action === 'subscribe') {
     if (!sessionId) {
-      await logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
+      logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
       return res.end()
     }
   
     if (!deviceId) {
-      await logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
+      logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
       return res.end()
     }
 
@@ -69,12 +69,12 @@ export default async (req, res) => {
 
   if (action === 'confirmSubscribe') {
     if (!sessionId) {
-      await logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
+      logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
       return res.end()
     }
   
     if (!deviceId) {
-      await logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
+      logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
       return res.end()
     }
 
@@ -96,12 +96,12 @@ export default async (req, res) => {
 
   if (action === 'unsubscribe') {
     if (!sessionId) {
-      await logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
+      logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
       return res.end()
     }
   
     if (!deviceId) {
-      await logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
+      logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
       return res.end()
     }
 

@@ -1,9 +1,10 @@
-import { chakra, Flex, Text, Icon, Divider, OrderedList, ListItem, UnorderedList } from '@chakra-ui/react'
+import { Flex, Text, Icon, Divider, OrderedList, ListItem } from '@chakra-ui/react'
 import Head from 'components/Head'
 import { CustomLink } from 'components/CustomLink'
 import { AiOutlineDatabase } from 'react-icons/ai'
+import { css } from '@emotion/react'
+import styled from '@emotion/styled'
 
-const secondaryHeaderFs = { base: '1.1rem', md: '18px' }
 const titleM = { base: '30px auto 25px auto', md: '60px auto 25px auto' }
 const sloganFontSize = { base: '1.2rem', md: '1.5rem' }
 const textW80 = { base: '80%', md: '100%' }
@@ -14,18 +15,34 @@ const introHeaderFs = { base: '1.5rem', md: '1.8rem' }
 const introTextFs = { base: '1rem', md: '16px' }
 const listFs = { base: '0.95rem', md: '16px' }
 
-const ChackraText = chakra(Text)
+const Italic = styled.p`
+  text-align: start;
+  font-size: 0.999rem;
+  color: rgb(55, 65, 81);
+  line-height: 26px;
+  width: 90%;
+  padding: 0 20px;
+  margin-top: 15px;
+  font-style: italic;
+  font-family: sans-serif;
+
+  @media screen and (min-width: 48em) {
+    width: 100%;
+    font-size: 16px;
+    padding: 0;
+  }
+`
 
 export default function DataProtectionAgreement() {
   return (
     <>
-      <Head />
+      <Head title='Data Protection • Full Context Development'/>
       <Flex
         h='auto'
         w='100%'
         direction='column'
         align='center'
-        fontFamily='Inter,Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+        fontFamily='Inter,"Trebuchet MS",Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
       >
         <Text
           textAlign='center'
@@ -50,19 +67,9 @@ export default function DataProtectionAgreement() {
             All capitalized terms have their definition in Full Context Development's <CustomLink to='/legal/tos'>Terms of Service</CustomLink>, or
             in <CustomLink to='#definitions'>Section 1.</CustomLink> of this document, unless otherwise noted here.
           </Text>
-          <ChackraText
-            textAlign='start'
-            fontSize={introTextFs}
-            color='rgb(55, 65, 81)'
-            lineHeight='26px'
-            w={textW90}
-            p={textP20}
-            mt='15px'
-            fontStyle='italic'
-            fontFamily='Trebuchet,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
-          >
+          <Italic>
             These terms apply to all our Users.
-          </ChackraText>
+          </Italic>
         </Flex>
 
         <Flex maxW='680px' direction='column' align='center' mb='100px'>
@@ -151,608 +158,362 @@ export default function DataProtectionAgreement() {
                 <Flex id='compliance' pos='absolute' top='-80px'/>
                 Status and Compliance.
               </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='data-processing' pos='absolute' top='-80px'/>
+                2.1 Data Processing
+              </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
-                If you sign up for the Service our Merchant of Record <CustomLink to='https://paddle.com' target='_blank'>Paddle</CustomLink> will
-                collect your full name, address, and credit card information or PayPal information and process them according
-                to their <CustomLink to='https://paddle.com/legal/' target='_blank'>Terms of Service</CustomLink> and <CustomLink to='https://paddle.com/privacy/' target='_blank'>Privacy Policy</CustomLink>. If
-                you sign up as a legal entity they might ask for more information. Please note, Full Context Development does not process
-                or store your credit card information or PayPal information, but our third-party payment processor does.
+                Full Context Development acts as a Processor in regard to any Customer Personal Data it receives in connection with the Agreement,
+                and Full Context Development will process Customer Personal Data only for Permitted Purposes in accordance with Customer's instructions
+                as represented by the Agreement and other written communications. In the event that Full Context Development is unable to
+                comply with Customer's instructions, such as due to conflicts with the Applicable Data Protection Laws, or where processing is required
+                by the Applicable Data Protection Laws or other legal requirements, Full Context Development will notify Customer to the extent permissible.
+                Full Context Development processes all Customer Personal Data in the European Union; however, Full Context Development's
+                subprocessors may process data outside of the European Union.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='data-controllers' pos='absolute' top='-80px'/>
+                2.2 Data Controllers
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                Full Context Development receives Customer Personal Data both from Customer and directly from Data Subjects who create End User accounts.
+                Customer is a Controller only for the Customer Personal Data it transfers directly to Full Context Development.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='compliance' pos='absolute' top='-80px'/>
+                2.3 Full Context Development Compliance; Data Transfers
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                Full Context Development will comply with Applicable Data Protection Laws in relation to the processing of Customer Personal Data.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                If transfers of Customer Personal Data to a third country or an international organization would happen all will be subject to
+                appropriate safeguards as described in Article 46 of the GDPR and such transfers and safeguards will be documented according to Article 30(2) of the GDPR.
               </Text>
             </ListItem>
             <ListItem>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
-                <Flex id='profile-info' pos='absolute' top='-80px'/>
-                Profile information
+                <Flex id='data-protection' pos='absolute' top='-80px'/>
+                Data Protection.
               </Text>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
-                Once the necessary features as available in the Service you may choose to give us more information for your Account profile,
-                such as your full name, an avatar which may include a photograph, your biography, your company, and URLs to third-party websites.
-                This information may include User Personal Information. Please note that your profile information may be visible to other Users of our Service.
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='data-processing' pos='absolute' top='-80px'/>
+                3.1 Data Processing
               </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                Full Context Development will process and communicate the Protected Data only for Permitted Purposes, unless the Parties agree in writing to an expanded purpose.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='data-quality' pos='absolute' top='-80px'/>
+                3.2 Data Quality and Proportionality.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                Full Context Development will keep the Customer Personal Data accurate and up to date, or enable Customer to do so.
+                Full Context Development will take commercially reasonable steps to ensure that any Protected Data it collects on Customer's
+                behalf is adequate, relevant, and not excessive in relation to the purposes for which it is transferred and processed.
+                In no event will Full Context Development intentionally collect Sensitive Data on Customer's behalf. Customer agrees
+                that the Full Context Development Service is not intended for the storage of Sensitive Data; if Customer chooses to
+                upload Sensitive Data to the Service, Customer must comply with Article 9 of the GDPR, or equivalent provisions in the Applicable Data Protection Laws.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='retention' pos='absolute' top='-80px'/>
+                3.3 Data Retention and Deletion.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                Upon Customer's reasonable request, unless prohibited by law, Full Context Development will return, destroy, or deidentify all
+                Customer Personal Data and related data at all locations where it is stored after it is no longer needed for the Permitted Purposes
+                within thirty days of request. Full Context Development may retain Customer Personal Data and related data to the extent required
+                by the Applicable Data Protection Laws, and only to the extent and for such period as required by the Applicable Data Protection Laws,
+                provided that Full Context Development will ensure that Customer Personal Data is processed only as necessary for the purpose specified
+                in the Applicable Data Protection Laws and no other purpose, and Customer Personal Data remains protected by the Applicable Data Protection Laws.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='processing' pos='absolute' top='-80px'/>
+                3.4 Data Processing.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                Full Context Development provides the following information, required by Article 28(3) of the GDPR, regarding its processing of Customer's Protected Data:
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                a. <Text fontFamily='sans-serif' fontStyle='italic' as='span'>The subject matter and duration of the processing</Text> of Customer Personal Data are set out in the Agreement and this Addendum.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                b. <Text fontFamily='sans-serif' fontStyle='italic' as='span'>The nature and purpose of the processing</Text> of Customer Personal Data is described in Section 3.1 of this Addendum.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                c. <Text fontFamily='sans-serif' fontStyle='italic' as='span'>The types of Customer Personal Data to be processed</Text> are described in the Full Context Development Privacy Policy,
+                and include Customer Personal Data such as user names, passwords, email addresses, and IP addresses.
+                Full Context Development does not process or store credit card information. Customer may choose to supply Full Context Development with additional
+                Customer Personal Data, such as in Customer's profile settings.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                d. <Text fontFamily='sans-serif' fontStyle='italic' as='span'>The categories of Data Subject to whom the Customer Personal Data relates</Text> are the Customer itself and its End Users.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                e. <Text fontFamily='sans-serif' fontStyle='italic' as='span'>The obligations and rights of Customer</Text> are set out in the Agreement and this Addendum.
+              </Text>
+            </ListItem>
+            <ListItem>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
+                <Flex id='security-audit' pos='absolute' top='-80px'/>
+                Security and Audit Obligations.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='tech-org' pos='absolute' top='-80px'/>
+                4.1 Technical and Organizational Security Measures.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                Taking into account the state of the art, the costs of implementation, and the nature, scope, context and purposes of processing
+                as well as the risk of varying likelihood and severity for the rights and freedoms of natural persons, Full Context Development
+                will implement appropriate technical and organizational measures to ensure a level of security appropriate to the risks, such as
+                against accidental or unlawful destruction, or loss, alteration, unauthorized disclosure or access, presented by processing the
+                Protected Data. Full Context Development will regularly monitor compliance with these measures and will continue to take appropriate
+                safeguards throughout the duration of the Agreement.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='response' pos='absolute' top='-80px'/>
+                4.2 Incident Response and Breach Notification.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                Full Context Development will comply with Applicable Data Protection Laws.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='personell' pos='absolute' top='-80px'/>
+                4.3 Full Context Development Personnel.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                Full Context Development represents and warrants that it will take reasonable steps to ensure that all Full Context Development
+                personnel processing Protected Data have agreed to keep the Protected Data confidential and have received adequate training on
+                compliance with this Addendum and the Applicable Data Protection Laws.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                If transfers of Customer Personal Data to a third country or an international organization would happen all will be subject to
+                appropriate safeguards as described in Article 46 of the GDPR and such transfers and safeguards will be documented according to Article 30(2) of the GDPR.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='records' pos='absolute' top='-80px'/>
+                4.4 Records.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                Full Context Development will maintain complete, accurate, and up to date written records of all categories of processing activities
+                carried out on behalf of Customer containing the information required under the Applicable Data Protection Laws. To the extent
+                that assistance does not risk the security of Full Context Development or the privacy rights of individual Data Subjects,
+                Full Context Development will make these records available to Customer on request as reasonably required, such as to help
+                Customer demonstrate its compliance under the Applicable Data Protection Laws.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                If transfers of Customer Personal Data to a third country or an international organization would happen all will be subject to
+                appropriate safeguards as described in Article 46 of the GDPR and such transfers and safeguards will be documented according to Article 30(2) of the GDPR.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='assistance' pos='absolute' top='-80px'/>
+                4.5 Assistance.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                Full Context Development will provide reasonable assistance to Customer with concerns such as data privacy impact assessments,
+                Data Subject rights requests, consultations with Supervisory Authorities, and other similar matters, in each case solely in
+                relation to the processing of Customer Personal Data and taking into account the nature of processing.
+              </Text>
+            </ListItem>
+            <ListItem>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
+                <Flex id='security-audit' pos='absolute' top='-80px'/>
+                Use and Disclosure of Protected Data.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='marketing' pos='absolute' top='-80px'/>
+                5.1 No Use in Marketing.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                Full Context Development will not use the Protected Data for the purposes of advertising third-party content, and will not sell the Protected Data
+                to any third party except as part of a merger or acquisition.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='privacy-policy' pos='absolute' top='-80px'/>
+                5.2 Full Context Development Privacy Policy.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                The Full Context Development Privacy Policy, publicly available at <CustomLink to='/legal/privacy'>https://fullcontextdevelopment.com/legal/privacy</CustomLink>,
+                provides detailed notice of Full Context Development's privacy and data use practices, including its use of cookies,
+                its dispute resolution process, and further details about Full Context Development's GDPR compliance.
+              </Text>
+            </ListItem>
+            <ListItem>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
+                <Flex id='subpocessing' pos='absolute' top='-80px'/>
+                  Subprocessing and Onward Transfer.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='data-protection' pos='absolute' top='-80px'/>
+                6.1 Protection of Data.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                Full Context Development is liable for onward transfers of Protected Data to its subprocessors.
+                In the event that Full Context Development does transfer the Protected Data to a third-party subprocessor, or Full Context Development installs, uses,
+                or enables a third party or third-party services to process the Protected Data on Full Context Development's behalf, Full Context Development will ensure that
+                the third-party subprocessor provides at least the same level of confidentiality,
+                security, and privacy protection as is required of Full Context Development by this DPA and the Applicable Data Protection Laws.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='response' pos='absolute' top='-80px'/>
+                6.2 Acceptance of Full Context Development Subprocessors.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                Customer authorizes Full Context Development to appoint (and permit each subprocessor appointed in accordance with
+                this Section 6 to appoint) subprocessors in accordance with Section 6 and any other restrictions in the Agreement.
+                Full Context Development may continue to use those subprocessors currently engaged as of the Effective Date of this Addendum.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='response' pos='absolute' top='-80px'/>
+                6.3 General Consent for Onward Subprocessing.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                Customer provides a general consent for Full Context Development to engage onward subprocessors,
+                conditional on Full Context Development's compliance with the following requirements:
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                a. Any onward subprocessor must agree and ensure to only process data in a country that the European Commission
+                has declared to have an "adequate" level of protection; or to only process data on terms equivalent to the Standard Contractual Clauses,
+                or pursuant to a Binding Corporate Rules approval granted by competent European data protection authorities; and
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                b. Full Context Development will restrict the onward subprocessor's access to Customer Personal Data only to what
+                is strictly necessary to perform its services, and Full Context Development will prohibit the subprocessor from
+                processing the Customer Personal Data for any other purpose.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='response' pos='absolute' top='-80px'/>
+                6.4 Disclosure of Subprocessor Agreements.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                Full Context Development maintains a list of onward subprocessors it has engaged to process Customer Personal Data
+                at <CustomLink to='/legal/subprocessors'>https://fullcontextdevelopment.com/legal/subprocessors</CustomLink>, including
+                the categories of Customer Personal Data processed, a description of the type of processing the subprocessor performs,
+                and the location of its processing. Full Context Development will, upon Customer's written request,
+                provide Customer with this list of subprocessors and the terms under which they process the Customer Personal Data.
+                Pursuant to subprocessor confidentiality restrictions, Full Context Development may remove any confidential or
+                commercially sensitive information before providing the list and the terms to Customer. In the event that Full Context Development
+                cannot disclose confidential or sensitive information to Customer, the Parties agree that Full Context Development
+                will provide all information it reasonably can in connection with its subprocessing agreements.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='response' pos='absolute' top='-80px'/>
+                6.5 Objection to Subprocessors.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                Full Context Development will provide thirty (30) days' prior written notice of the addition or removal of any subprocessor,
+                including the categories listed in Section 6.4, by announcing changes on
+                its <CustomLink to='/legal'>https://fullcontextdevelopment.com/legal</CustomLink> site.
+                If Customer has a reasonable objection to Full Context Development's engagement of a new subprocessor,
+                Customer must notify Full Context Development promptly in writing.
+                Where possible, Full Context Development will use commercially reasonable efforts to provide an alternative solution to the affected
+                Service to avoid processing of data by the objectionable subprocessor. In the event that Full Context Development is unable to provide
+                an alternative solution and the Parties cannot resolve the conflict within ninety days, Customer may terminate the Agreement.
+              </Text>
+            </ListItem>
+            <ListItem>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
+                <Flex id='subpocessing' pos='absolute' top='-80px'/>
+                Termination.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='data-protection' pos='absolute' top='-80px'/>
+                7.1 Suspension.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                In the event that Full Context Development is in breach of its obligations to maintain an adequate level of security or privacy protection,
+                Customer may temporarily suspend the transfer of all Customer Personal Data or prohibit collection and processing
+                of Customer Personal Data on Customer's behalf until the breach is repaired or the Agreement is terminated.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='data-protection' pos='absolute' top='-80px'/>
+                7.2 Termination with Cause.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                In addition to any termination rights Customer has under the Agreement, Customer may terminate the Agreement
+                without prejudice to any other claims at law or in equity in the event that:
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                a. Full Context Development notifies Customer that it can no longer meet its privacy obligations;
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                b. the transfer, collection, or processing of all Customer Personal Data has been temporarily suspended for longer than one month pursuant to Section 7.1;
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                c. Full Context Development is in substantial or persistent breach of any warranties or representations under this Addendum;
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                d. Full Context Development is no longer carrying on business, is dissolved, enters receivership, or a winding up order is made on behalf of Full Context Development; or
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                e. Customer objects to a subprocessor pursuant to Section 6.5, and Full Context Development has not been able to provide an alternative solution within ninety days.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='data-protection' pos='absolute' top='-80px'/>
+                7.3 Breach.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                Failure to comply with the material provisions of this Addendum is considered a material breach under the Agreement.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='data-protection' pos='absolute' top='-80px'/>
+                7.4 Failure to perform.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                In the event that changes in law or regulation render performance of this Addendum impossible or commercially unreasonable,
+                the Parties may renegotiate the Addendum in good faith. If renegotiation would not cure the impossibility,
+                or if the Parties cannot reach an agreement, the Parties may terminate the Agreement after thirty days.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='data-protection' pos='absolute' top='-80px'/>
+                7.5 Notification.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                In the event that Full Context Development determines that it can no longer meet its privacy obligations under this Addendum,
+                Full Context Development will notify Customer in writing immediately.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='data-protection' pos='absolute' top='-80px'/>
+                7.6 Modifications.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                G itHub may modify this Addendum from time to time as required by the Applicable Data Protection Laws,
+                with thirty days' notice to Customer.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='data-protection' pos='absolute' top='-80px'/>
+                7.7 Termination Requirements.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                Upon Termination, Full Context Development must:
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                a. take reasonable and appropriate steps to stop processing the Customer Personal Data;
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
+                b. within ninety days of termination, delete or deidentify any Customer Personal Data Full Context Development stores
+                on Customer's behalf pursuant to Section 3.3; and
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                c. provide Customer with reasonable assurance that Full Context Development has complied with its obligations in Section 7.7.
+              </Text>
+            </ListItem>
+            <ListItem>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
+                <Flex id='subpocessing' pos='absolute' top='-80px'/>
+                Liability for Data Processing.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
+                <Flex id='data-protection' pos='absolute' top='-80px'/>
+                8.1 Limitations.
+              </Text>
+              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
+                Except as limited by the Applicable Data Protection Laws, any claims brought under this Addendum will be
+                subject to the terms of the Agreement regarding Limitations of Liability.
+              </Text>
+
             </ListItem>
           </OrderedList>
-
-          <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='20px' fontWeight='bold'>
-            Information Full Context Development automatically collects from your use of the Service
-          </Text>
-
-          <OrderedList m='0' mb='50px' p='0 10px 0 20px' w={textW90}>
-            <ListItem>
-              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
-                <Flex id='transaction-info' pos='absolute' top='-80px'/>
-                Transactional information
-              </Text>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
-                If you have signed up with us, we automatically collect certain information about your transactions on the Service,
-                such as the date, time, and amount charged.
-              </Text>
-            </ListItem>
-            <ListItem>
-              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
-                <Flex id='usage-info' pos='absolute' top='-80px'/>
-                Usage information
-              </Text>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
-                If you're accessing our Service or Website, we automatically collect the same basic information that most services collect,
-                subject, where necessary, to your consent. This includes information about how you use the Service, such as the pages you view,
-                the referring site, your IP address and session information, and the date and time of each request.
-                This is information we collect from every visitor to the Website, whether they have an Account or not.
-                This information may include User Personal information.
-              </Text>
-            </ListItem>
-            <ListItem>
-              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
-                <Flex id='cookie-info' pos='absolute' top='-80px'/>
-                Cookies
-              </Text>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
-                As further described below, we automatically collect information from cookies (such as cookie ID and settings) to keep you logged in,
-                to remember your preferences, to identify you and your device and to analyze your use of our service.
-              </Text>
-            </ListItem>
-            <ListItem>
-              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
-                <Flex id='device-info' pos='absolute' top='-80px'/>
-                Device information
-              </Text>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
-                We may collect certain information about your device, such as its IP address, browser or client application information,
-                language preference, operating system and application version, device type and ID, and device model and manufacturer.
-                This information may include User Personal information.
-              </Text>
-            </ListItem>
-          </OrderedList>
-
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='not-collect' pos='absolute' top='-80px'/>
-            What information Full Context Development does not collect
-          </Text>
-          <Divider mb='30px' borderColor='gray'/>
-
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            We do not intentionally collect <CustomLink to='https://gdpr-info.eu/art-9-gdpr/' target='_blank'>“Sensitive Personal Information”</CustomLink>, such as personal data revealing
-            racial or ethnic origin, political opinions, religious or philosophical beliefs, or trade union membership, and the processing of genetic data,
-            biometric data for the purpose of uniquely identifying a natural person, data concerning health or data concerning a natural person’s sex life or sexual orientation.
-            If you choose to store any Sensitive Personal Information on our servers, you are responsible for complying with any regulatory controls regarding that data.
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            If you are a child under the age of 14, you may not have an Account on Full Context Development.
-            Full Context Development does not knowingly collect information from or direct any of our content specifically to children under 14.
-            If we learn or have reason to suspect that you are a User who is under the age of 14,
-            we will have to close your Account. We don't want to discourage you from learning to code, but those are the rules.
-            Please see our <CustomLink to='/legal/tos#cancelation' >Terms of Service</CustomLink> for information about Account termination.
-            Different countries may have different minimum age limits,
-            and if you are below the minimum age for providing consent for data collection in your country, you may not have an Account on Full Context Development.
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='50px'>
-            We do not intentionally collect User Personal Information that is stored in free-form content inputs.
-            Any personal information uploaded using such input is the responsibility of the User.
-          </Text>
-
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='use' pos='absolute' top='-80px'/>
-            How Full Context Development uses your information
-          </Text>
-          <Divider mb='30px' borderColor='gray'/>
-
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='20px'>
-            We may use your information for the following purposes:
-          </Text>
-          <UnorderedList m='0' mb='50px' p='0 10px 0 20px' w={textW90}>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
-                We use your <CustomLink to='/legal/privacy#reg-info'>Registration Information</CustomLink> to create your account, and to provide you the Service.
-              </Text>
-            </ListItem>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
-                We do not diretcly use your <CustomLink to='/legal/privacy#payment-info' >Payment Information</CustomLink>. It's processed by our Merchant of Record: Paddle.
-                We communicate with their systems to provider you with the service you requested.
-              </Text>
-            </ListItem>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
-                We use your User Personal Information, specifically your username and email address, to identify you on Full Context Development.
-              </Text>
-            </ListItem>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
-                We use your <CustomLink to='/legal/privacy#profile-info' >Profile Information</CustomLink> to fill out your Account profile and to share that profile with other users if you ask us to.
-              </Text>
-            </ListItem>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
-                We use your email address to communicate with you, if you've said that's okay, and only for the reasons you’ve said that’s okay.
-                Please see our section on email communication for more information.
-              </Text>
-            </ListItem>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
-                We may use User Personal Information to invite you to take part in surveys, beta programs,
-                or other research projects, subject, where necessary, to your consent.
-              </Text>
-            </ListItem>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
-                We use <CustomLink to='/legal/privacy#usage-info' >Usage Information</CustomLink> and <CustomLink to='/legal/privacy#device-info' >Device Information</CustomLink> to
-                better understand how our Users use Full Context Development and to improve our Website and Service.
-              </Text>
-            </ListItem>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
-                We may use your User Personal Information if it is necessary for security purposes
-                or to investigate possible fraud or attempts to harm Full Context Development or our Users.
-              </Text>
-            </ListItem>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
-                We may use your User Personal Information to comply with our legal obligations, protect our intellectual property,
-                and enforce our <CustomLink to='/legal/tos' >Terms of Service</CustomLink>.
-              </Text>
-            </ListItem>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
-                We limit our use of your User Personal Information to the purposes listed in this Privacy Statement.
-                If we need to use your User Personal Information for other purposes, we will ask your permission first.
-                Once the features are implemented, you can always see what information we have,
-                how we're using it, and what permissions you have given us in your user profile.
-              </Text>
-            </ListItem>
-          </UnorderedList>
-
-          <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='20px' fontWeight='bold'>
-            Our legal bases for processing information
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='20px'>
-            To the extent that our processing of your User Personal Information is subject to certain international laws
-            (including, but not limited to, the European Union's General Data Protection Regulation (GDPR)),
-            Full Context Development is required to notify you about the legal basis on which we process User Personal Information.
-            Full Context Development processes User Personal Information on the following legal bases:
-          </Text>
-          <UnorderedList m='0' mb='50px' p='0 0 0 20px' w={textW90}>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
-                Contract Performance:
-              </Text>
-              <UnorderedList m='0' p='0 0 0 15px' listStyleType='circle'>
-                <ListItem textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
-                  When you create a Full Context Development Account, you provide your <CustomLink to='/legal/privacy#reg-info' >Registration Information</CustomLink>.
-                  We require this information for you to enter into the Terms of Service agreement with us,
-                  and we process that information on the basis of performing that contract.
-                  We also process your username and email address on other legal bases, as described below.
-                </ListItem>
-                <ListItem textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
-                  If you have an Account with us, we collect and process additional
-                  <CustomLink to='/legal/privacy#payment-info' >Payment Information</CustomLink> on the basis of performing that contract.
-                </ListItem>
-              </UnorderedList>
-            </ListItem>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
-                Consent:
-              </Text>
-              <UnorderedList m='0' p='0 0 0 15px' listStyleType='circle'>
-                <ListItem textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
-                  We rely on your consent to use your User Personal Information under the following circumstances:
-                  when you fill out the information in your <CustomLink to='/account' >user profile</CustomLink>;
-                  when you fill out the information in your organization or team;
-                  when you decide to participate in a Full Context Development survey; and for marketing purposes, where applicable.
-                  All of this User Personal Information is entirely optional, and you have the ability to access, modify, and delete it at any time.
-                  You may withdraw your consent at any time.
-                </ListItem>
-              </UnorderedList>
-            </ListItem>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
-                Legitimate Interests:
-              </Text>
-              <UnorderedList m='0' p='0 0 0 15px' listStyleType='circle'>
-                <ListItem textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
-                  Generally, the remainder of the processing of User Personal Information we perform is necessary
-                  for the purposes of our legitimate interest, for example, for legal compliance purposes, security purposes,
-                  or to maintain ongoing confidentiality, integrity, availability, and resilience of Full Context Development's systems, Website, and Service.
-                </ListItem>
-              </UnorderedList>
-            </ListItem>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
-                If you would like to request deletion of data we process on the basis of consent
-                or if you object to our processing of personal information, please reach out through <CustomLink to='/support'>Support</CustomLink>
-              </Text>
-            </ListItem>
-          </UnorderedList>
-
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='share' pos='absolute' top='-80px'/>
-            How we share the information we collect
-          </Text>
-          <Divider mb='30px' borderColor='gray'/>
-
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='30px'>
-            We may share your User Personal Information with third parties under one of the following circumstances:
-          </Text>
-          <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px' fontWeight='bold'>
-            With your consent
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='30px'>
-            We share your User Personal Information, if you consent, after letting you know what information will be shared,
-            with whom, and why. You may direct us through your actions on Full Context Development to share your User Personal Information.
-            For example, if you join an Team or Organization, you indicate your willingness to provide the owner of the Team and Organization
-            with the ability to view your data through the Team and Organization management functionalities. Another example might be
-            contributing to the Content, implying you want to share your data publicly as contributor information.
-          </Text>
-          <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px' fontWeight='bold'>
-            With service providers
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='30px'>
-            We share User Personal Information with a limited number of service providers who process it on our behalf to provide
-            or improve our Service, and who have agreed to privacy restrictions similar to the ones in our Privacy Statement by
-            signing data protection agreements or making similar commitments. Our service providers perform payment processing,
-            network data transmission, hosting, security, logging and other similar services. While Full Context Development processes
-            all User Personal Information in Hungary, our service providers may process data outside of Hungary
-            or the European Union. If you would like to know who our service providers are, please see our page on <CustomLink to='/legal/subprocessors'>Subprocessors</CustomLink>.
-          </Text>
-          <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px' fontWeight='bold'>
-            For security purposes
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='30px'>
-            If you are a member of a Team and/or an Organization, Full Context Development may share your
-            username, <CustomLink to='/legal/privacy#usage-info' >Usage Information</CustomLink> and <CustomLink to='/legal/privacy#device-info' >Device Information</CustomLink> associated
-            with that Team and/or Organization with an owner and/or administrator of the Team and/or Organization, to the extent that such
-            information is provided only to investigate or respond to a security incident that affects or compromises the security of that particular Team and/or Organization.
-          </Text>
-          <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px' fontWeight='bold'>
-            For legal disclosure
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='30px'>
-            Full Context Development strives for transparency in complying with legal process and legal obligations. Unless prevented from doing so by law or court order,
-            or in rare, exigent circumstances, we make a reasonable effort to notify users of any legally compelled or required disclosure of their information.
-            Full Context Development may disclose User Personal Information or other information we collect about you to law enforcement if required in response
-            to a valid subpoena, court order, search warrant, a similar government order, or when we believe in good faith that disclosure is necessary
-            to comply with our legal obligations, to protect our property or rights, or those of third parties or the public at large.
-          </Text>
-          <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px' fontWeight='bold'>
-            Change in control or sale
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='30px'>
-            We may share User Personal Information if we are involved in a merger, sale, or acquisition of corporate entities or business units.
-            If any such change of ownership happens, we will ensure that it is under terms that preserve the confidentiality of User Personal Information,
-            and we will notify you on our Website or by email before any transfer of your User Personal Information.
-          </Text>
-          <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px' fontWeight='bold'>
-            Aggregate, non-personally identifying information
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            At the moment we do not share certain aggregated, non-personally identifying information with others
-            about how our users, collectively, use Full Context Development, or how our users respond to our other offerings.
-            We reserve the right to change this with or without notice, at any time.
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            We <b>do not</b> sell your User Personal Information for monetary or other consideration.
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='50px'>
-            Please note: The California Consumer Privacy Act of 2018 (“CCPA”) requires businesses to state in their privacy policy
-            whether or not they disclose personal information in exchange for monetary or other valuable consideration.
-            While CCPA only covers California residents, we voluntarily extend its core rights for people to control their data to all of our users,
-            not just those who live in California.
-          </Text>
-
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='other' pos='absolute' top='-80px'/>
-            Other important information
-          </Text>
-          <Divider mb='30px' borderColor='gray'/>
-
-          <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px' fontWeight='bold'>
-            Public information on Full Context Development
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            Many of the Full Context Development services and features are public-facing.
-            If your content is public-facing, third parties may access and use it in compliance with our Terms of Service,
-            such as by viewing your contribution profile or Comments. We do not sell that content; it is yours.
-            However, we do allow third parties, such as research organizations or archives, to compile public-facing Full Context Development information.
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='30px'>
-            Even though disallowed by the Terms and Condition and Privacy Policy other third parties,
-            might scrape Full Context Development without our approval and compile data as well.
-            Your User Personal Information associated with your content could be gathered by third parties in these compilations of Full Context Development data.
-            If you do not want your User Personal Information to appear in third parties’ compilations of Full Context Development data,
-            please do not create User Personal Information that is publicly available through our Services.
-          </Text>
-          
-          <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px' fontWeight='bold'>
-            Organizations and Teams
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            You may indicate, through your actions on Full Context Development, that you are willing to share your User Personal Information.
-            If you a member of an Organization or Team, then its Account owners may receive your User Personal Information.
-            When you accept an invitation to an Organization or Team, you will be notified of the types of information owners may be able to see.
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            Please note, Full Context Development may share your
-            username, <CustomLink to='/legal/privacy#usage-info' >Usage Information</CustomLink> and <CustomLink to='/legal/privacy#device-info' >Device Information</CustomLink> with
-            the owner(s) of the Organization and/or Team you are a member of, to the extent that your User Personal Information is provided
-            only to investigate or respond to a security incident that affects or compromises the security of that particular Organization and/or Team.
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='50px'>
-            Please contact the Account owners for more information about how they might process your User Personal Information
-            in their Organization and/or Team and the ways for you to access, update, alter, or delete the User Personal Information stored in the Account.
-          </Text>
-
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='other' pos='absolute' top='-80px'/>
-            How you can access and control the information we collect
-          </Text>
-          <Divider mb='30px' borderColor='gray'/>
-
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            If you're already a Full Context Development user, you may access, update, alter, or delete your basic user profile information
-            by <CustomLink to='/account'>editing your user profile</CustomLink> or contacting Full Context
-            Development <CustomLink to='/support'>Support</CustomLink>. You can control the information we collect about you by
-            limiting what information is in your profile, by keeping your information current, or by contacting Full Context Development Support.
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='30px'>
-            If Full Context Development processes information about you, such as information Full Context Development receives from third parties,
-            and you do not have an account, then you may, subject to applicable law, access, update, alter, delete, or object
-            to the processing of your personal information by contacting Full Context Development <CustomLink to='/support'>Support</CustomLink>.
-          </Text>
-          
-          <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px' fontWeight='bold'>
-            Data portability
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            As a Full Context Development User, you can always take your data with you.
-            You can save your profile data by copying it from the My Account page.
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            Please note, Full Context Development may share your username, Usage Information, and Device Information with the owner(s)
-            of the Organization and/or Team you are a member of, to the extent that your User Personal Information is provided
-            only to investigate or respond to a security incident that affects or compromises the security of that particular Organization and/or Team.
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='30px'>
-            Please contact the Account owners for more information about how they might process your User Personal Information
-            in their Organization and/or Team and the ways for you to access, update, alter, or delete the User Personal Information stored in the Account.
-          </Text>
-
-          <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px' fontWeight='bold'>
-            Data retention and deletion of data
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            Generally, Full Context Development retains User Personal Information for as long as your account is active or as needed to provide you services.
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='50px'>
-            If you would like to cancel your account or delete your User Personal Information,
-            you may do so in your <CustomLink to='/account'>user profile</CustomLink>. We retain and use your information as necessary to comply with our legal obligations,
-            resolve disputes, and enforce our agreements, but barring legal requirements, we will delete your full profile
-            (within reason) within 90 days of your request. You may contact Full Context Development <CustomLink to='/support'>Support</CustomLink> to
-            request the erasure of the data we process on the basis of consent within 30 days.
-          </Text>
-
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='cookie-tracking' pos='absolute' top='-80px'/>
-            Our use of cookies and tracking
-          </Text>
-          <Divider mb='30px' borderColor='gray'/>
-
-          <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px' fontWeight='bold'>
-            Cookies
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            Full Context Development only uses strictly necessary cookies.
-            Cookies are small text files that websites often store on computer hard drives or mobile devices of visitors.
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            We use cookies solely to provide, secure, and improve our service.
-            For example, we use them to keep you logged in, remember your preferences, identify your device for security purposes,
-            analyze your use of our service, compile statistical reports, and provide information for future development of Full Context Development.
-            We use our own cookies for analytics purposes, but do not use any third-party analytics service providers.
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            By using our service, you agree that we can place these types of cookies on your computer or device.
-            If you disable your browser or device’s ability to accept these cookies, you will not be able to log in or use our service.
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='30px'>
-            We provide more information about cookies on Full Context Development on our Full Context
-            Development <CustomLink to='/legal/subprocessors'>Subprocessors and Cookies</CustomLink> page
-            that describes the cookies we set, the needs we have for those cookies, and the expiration of such cookies.
-          </Text>
-
-          <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px' fontWeight='bold'>
-            DNT
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='50px'>
-            <CustomLink to='https://www.eff.org/issues/do-not-track' target='_blank'>"Do Not Track"</CustomLink> (DNT)
-            is a privacy preference you can set in your browser if you do not want online services to collect
-            and share certain kinds of information about your online activity from third party tracking services.
-            Full Context Development does not responds to browser DNT signals because we do not use tracking services.
-            If you would like to set your browser to signal that you would not like to be tracked,
-            please check your browser's documentation for how to enable that signal.
-            There are also good applications that block online tracking, such as <CustomLink to='https://privacybadger.org/' target='_blank'>Privacy Badger</CustomLink>.
-          </Text>
-
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='security' pos='absolute' top='-80px'/>
-            How Full Context Development secures your information
-          </Text>
-          <Divider mb='30px' borderColor='gray'/>
-
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            Full Context Development takes all reasonably necessary measures within it's power to protect User Personal Information from
-            unauthorized access, alteration, or destruction; maintain data accuracy; and help ensure the appropriate use of User Personal Information.
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            Full Context Development's security program:
-          </Text>
-          <UnorderedList m='0' mb='20px' p='0 10px 0 20px' w={textW90}>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
-                complies with applicable information security-related laws and regulations in the geographic regions where Full Context Development does business;
-              </Text>
-            </ListItem>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
-                is appropriate to the nature, size, and complexity of Full Context Developments’s business operations;
-              </Text>
-            </ListItem>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
-                includes incident response and data breach notification processes;
-              </Text>
-            </ListItem>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
-                includes security safeguards reasonably designed to protect the confidentiality, integrity, availability, and resilience of our Users' data.
-              </Text>
-            </ListItem>
-          </UnorderedList>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            In the event of a data breach that affects your User Personal Information, we will act promptly
-            to mitigate the impact of a breach and notify any affected Users without undue delay.
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            Transmission of data on Full Context Development is encrypted using HTTPS (TLS), when Personal Information is
-            stored with a third-party storage provider, it is encrypted at rest.
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='50px'>
-            No method of transmission, or method of electronic storage, is 100% secure. Therefore, we cannot guarantee its absolute security.
-          </Text>
-
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='global' pos='absolute' top='-80px'/>
-            Full Context Development's global privacy practices
-          </Text>
-          <Divider mb='30px' borderColor='gray'/>
-
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='20px'>
-            Miskolczy József Private Enterprise is the controller responsible for the processing of your personal information in connection with the Service,
-            except if the User acts as a processor, Full Context Development will be the subprocessor.
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            Our address is
-          </Text>
-          <UnorderedList m='0' mb='20px' p='0 10px 0 20px' w={textW90}>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
-                Derék utca 77. 3./7., 4031, Debrecen, Hajdú-Bihar Megye, Hungary
-              </Text>
-            </ListItem>
-          </UnorderedList>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            We store and process the information that we collect in the European Union in accordance with this Privacy Statement,
-            though our service providers may store and process data outside the European Union.
-            However, we understand that we have Users from different countries and regions with different privacy expectations,
-            and we try to meet those needs to the best of our ability however we can not guarantee full compliance.
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            We provide the same high standard of privacy protection—as described in this Privacy Statement—to all our users around the world,
-            regardless of their country of origin or location.
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='20px'>
-            In particular:
-          </Text>
-          <UnorderedList m='0' mb='50px' p='0 10px 0 20px' w={textW90}>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='5px'>
-                Full Context Development provides clear methods of unambiguous, informed, specific, and freely given consent
-                at the time of data collection, when we collect your User Personal Information using consent as a basis.
-              </Text>
-            </ListItem>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='5px'>
-                We collect only the minimum amount of User Personal Information necessary for our purposes,
-                unless you choose to provide more. We encourage you to only give us the amount of data you are comfortable sharing.
-              </Text>
-            </ListItem>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='5px'>
-                We offer you simple methods of accessing, altering, or deleting the User Personal Information we have collected, where legally permitted.
-              </Text>
-            </ListItem>
-            <ListItem>
-              <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='5px'>
-                We provide our Users notice, choice, accountability, security, and access regarding their User Personal Information,
-                and we limit the purpose for processing it. We also provide our Users a method of recourse and enforcement.
-              </Text>
-            </ListItem>
-          </UnorderedList>
-
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='communication' pos='absolute' top='-80px'/>
-            How we communicate with you
-          </Text>
-          <Divider mb='30px' borderColor='gray'/>
-
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            We use your email address to communicate with you, if you've said that's okay, <b>and only for the reasons you’ve said that’s okay.</b> For
-            example, if you contact our Support team with a request, we respond to you via email.
-            You may manage your communication preferences in your <CustomLink to='/account'>user profile</CustomLink>.
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            Depending on your email settings, Full Context Development may occasionally send notification emails
-            about changes in your Team and/or Organization, new features, requests for feedback, important policy changes, or to offer customer support.
-            We also send marketing emails, based on your choices and in accordance with applicable laws and regulations.
-            There's an “unsubscribe” link located at the bottom of each of the marketing emails we send you.
-            Please note that you cannot opt out of receiving important communications from us, such as emails from our Support team or system emails,
-            but you can configure your notifications settings in your profile to opt out of other communications.
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='50px'>
-            Our emails may contain a pixel tag, which is a small, clear image that can tell us whether or not you have opened an email and what your IP address is.
-            We use this pixel tag to make our email more effective for you and to make sure we’re not sending you unwanted email.
-          </Text>
-
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='resolving' pos='absolute' top='-80px'/>
-            Resolving complaints
-          </Text>
-          <Divider mb='30px' borderColor='gray'/>
-
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='30px'>
-            If you have concerns about the way Full Context Development is handling your User Personal Information,
-            please let us know immediately. We want to help. You may contact us directly at privacy@fullcontextdevelopment.com with the subject line "Privacy Concerns."
-            We will respond promptly — within 45 days at the latest.
-          </Text>
-          <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px' fontWeight='bold'>
-            Dispute resolution process
-          </Text>
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='50px'>
-            In the unlikely event that a dispute arises between you and Full Context Development regarding our handling of your User Personal Information,
-            we will do our best to resolve it. Additionally, if you are a resident of an EU member state,
-            you have the right to file a complaint with your local supervisory authority.
-          </Text>
-
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='changes' pos='absolute' top='-80px'/>
-            Changes to our Privacy Statement
-          </Text>
-          <Divider mb='30px' borderColor='gray'/>
-
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='50px'>
-            Although most changes are likely to be minor, Full Context Development may change our Privacy Statement from time to time.
-            We will provide notification to Users of major material changes to this Privacy Statement through our Website at least 30 days prior
-            to the change taking effect by posting a notice on our home page or sending email to the User's email address
-            specified in your Full Context Development account.
-            For other changes to this Privacy Statement, we encourage Users to watch or to check this page frequently.
-          </Text>
 
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='license' pos='absolute' top='-80px'/>
@@ -760,7 +521,7 @@ export default function DataProtectionAgreement() {
           </Text>
           <Divider mb='30px' borderColor='gray'/>
 
-          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='50px'>
+          <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='50px' w={textW90} p={{ base: '0 0 0 20px', md: '0' }}>
             This Agreement is based on the <CustomLink to='https://docs.github.com/en/github/site-policy/github-data-protection-agreement-non-enterprise-customers' target='_blank'>Github Data Protection Agreement</CustomLink> and is simiarly licensed under this <CustomLink to='https://github.com/github/docs/blob/main/LICENSE' target='_blank'>CC BY</CustomLink> license.
           </Text>
         </Flex>

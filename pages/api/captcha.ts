@@ -15,7 +15,7 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
   const logger = getLogger({ worker: 'CAPTCHA', sessionId, userType })
   
   if (!sessionId) {
-    await logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
+    logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
     return res.end()
   }
 
@@ -24,12 +24,12 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
   // ---------------------------------------------------------------------------------------------
   
   if (!allowedRequestTypes.includes(req.method)) {
-    await logger.send({ message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
+    logger.send({ message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
     return res.end()
   }
 
   if (!isAuthorized(req)) {
-    await logger.send({ message: 'Unauthorized access attempt', severity: 'WARNING' })
+    logger.send({ message: 'Unauthorized access attempt', severity: 'WARNING' })
     return res.end()
   }
 
@@ -53,41 +53,41 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
       } } = JSON.parse(req.body)
   
       if (typeof action !== 'undefined' && !actionTypes.includes(action)) {
-        await logger.send({ message: 'Bad request - wrong action', severity: 'WARNING' })
+        logger.send({ message: 'Bad request - wrong action', severity: 'WARNING' })
         return res.status(400).json({ message: br('004', 'Wrong action') })
       }
 
       logger.config({action})
 
       if (typeof number === 'undefined' || typeof answer === 'undefined') {
-        await logger.send({ message: 'Bad request - missing parameters', severity: 'WARNING' })
+        logger.send({ message: 'Bad request - missing parameters', severity: 'WARNING' })
         return res.status(400).json({ message: br('003', 'Missing parameters') })
       }
 
       if (typeof action !== 'undefined' && typeof data === 'undefined') {
-        await logger.send({ message: 'Bad request - missing action data', severity: 'WARNING' })
+        logger.send({ message: 'Bad request - missing action data', severity: 'WARNING' })
         return res.status(400).json({ message: br('005', 'Missing action data') })
       }
 
       if (typeof number !== 'undefined' && (number < 0 || number >= qa.length)) {
-        await logger.send({ message: 'Bad request - out of bounds question number', severity: 'WARNING' })
+        logger.send({ message: 'Bad request - out of bounds question number', severity: 'WARNING' })
         return res.status(400).json({ message: br('006', 'Wrong question') })
       }
 
       if (answer.length > 30) {
-        await logger.send({ message: `Bad request - out of bounds answer length. Fist 30 characters: ${answer.slice(0, 30)}`, severity: 'WARNING' })
+        logger.send({ message: `Bad request - out of bounds answer length. Fist 30 characters: ${answer.slice(0, 30)}`, severity: 'WARNING' })
         return res.status(400).json({ message: br('017', 'Wrong answer') })
       }
 
       if (answer !== normalize(answer)) {
-        await logger.send({ message: `Answer sent was not normalized - likely a bot or attacker`, severity: 'WARNING' })
+        logger.send({ message: `Answer sent was not normalized - likely a bot or attacker`, severity: 'WARNING' })
         return res.status(403).json({ message: '015 -- Stop right there criminal scum!' })
       }
 
       const question = qa[number]
 
       if (question && question[3] === answer) {
-        await logger.send({ message: `Correct answer identified.` })
+        logger.send({ message: `Correct answer identified.` })
 
         if (action === 'FORGOT_PASSWORD') { // TODO extract these three blocks to a single function
           try {
@@ -101,7 +101,7 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
             const message = await result.text()
             return res.status(result.status).json({ result: 'CORRECT', message })
           } catch (error) {
-            await logger.send({ message: `Error calling the Account API.`, error })
+            logger.send({ message: `Error calling the Account API.`, error })
             return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
           }
         } else if (action === 'FORGOT_TEAM') { // TODO extract these three blocks to a single function
@@ -116,7 +116,7 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
             const message = await result.text()
             return res.status(result.status).json({ result: 'CORRECT', message })
           } catch (error) {
-            await logger.send({ message: `Error calling the Account API.`, error })
+            logger.send({ message: `Error calling the Account API.`, error })
             return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
           }
         } else if (action === 'NEW_PASSWORD') {
@@ -131,7 +131,7 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
             const message = await result.text()
             return res.status(result.status).json({ result: 'CORRECT', message })
           } catch (error) {
-            await logger.send({ message: `Error calling the Reset API.`, error })
+            logger.send({ message: `Error calling the Reset API.`, error })
             return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
           }
         } else if (action === 'ACCEPT_INVITE') {
@@ -146,19 +146,19 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
             const message = await result.text()
             return res.status(result.status).json({ result: 'CORRECT', message })
           } catch (error) {
-            await logger.send({ message: `Error calling the Invite API.`, error })
+            logger.send({ message: `Error calling the Invite API.`, error })
             return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
           }
         } else {
-          await logger.send({ message: `Correct answer was sent with an unknown action` })
+          logger.send({ message: `Correct answer was sent with an unknown action` })
           return res.status(400).json({ message: br('009', 'Unknown action') })
         }
       } else {
-        await logger.send({ message: `Wrong answer for question: ${number} as: ${answer}` })
+        logger.send({ message: `Wrong answer for question: ${number} as: ${answer}` })
         return res.status(200).json({ result: 'WRONG' })
       }
     } catch (error) {
-      await logger.send({ message: `Failed to parse req JSON for answer check`, error })
+      logger.send({ message: `Failed to parse req JSON for answer check`, error })
       return res.status(500).json({ message: `010 -- ${error.message}` })
     }
   }

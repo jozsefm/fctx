@@ -38,12 +38,12 @@ export default withSession(async (req, res) => {
     try {
       data = JSON.parse(req.body)
     } catch (error) {
-      await logger.send({ message: 'Bad request - malformed session data', error, severity: 'WARNING' })
+      logger.send({ message: 'Bad request - malformed session data', error, severity: 'WARNING' })
       return res.status(400).json({ message: br('018', 'Malformed session data') })
     }
 
     if (!data) {
-      await logger.send({ message: `Bad request - missing the data parameter`, severity: 'WARNING' })
+      logger.send({ message: `Bad request - missing the data parameter`, severity: 'WARNING' })
       return res.status(400).json({ message: br('003', 'Missing parameters') })
     }
 
@@ -53,22 +53,22 @@ export default withSession(async (req, res) => {
     orgHandler = data.orgHandler
     
     if (!email) {
-      await logger.send({ message: `Bad request - missing address: ${!email}`, severity: 'WARNING' })
+      logger.send({ message: `Bad request - missing address: ${!email}`, severity: 'WARNING' })
       return res.end()
     }
   
     if (!email.length || email.length > 100) {
-      await logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars: ${email.slice(0, 30)} - likely a bot or attacker`, severity: 'WARNING' })
+      logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars: ${email.slice(0, 30)} - likely a bot or attacker`, severity: 'WARNING' })
       return res.end()
     }
   
     if (!isValidByProEmailValidator(email)) {
-      await logger.send({ message: `Invalid email address was used: ${email} - likely a bot or attacker`, severity: 'WARNING' })
+      logger.send({ message: `Invalid email address was used: ${email} - likely a bot or attacker`, severity: 'WARNING' })
       return res.end()
     }
   
     if (isEmailBurner(email)) {
-      await logger.send({ message: `One time email address was used: ${email}`, severity: 'WARNING' })
+      logger.send({ message: `One time email address was used: ${email}`, severity: 'WARNING' })
       return res.end()
     }
     
@@ -97,23 +97,23 @@ export default withSession(async (req, res) => {
     //-------------- RATE LIMITING END -------------------
   
     if (!password.length || password.length > 100) {
-      await logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length}. - likely a bot or attacker`, severity: 'WARNING' })
+      logger.send({ message: `Bad request - out of bounds password length. Length: ${password.length}. - likely a bot or attacker`, severity: 'WARNING' })
       return res.status(400).json({ message: br('020', 'Malformed password'), ...loginLimits })
     }
   
     const passwordTestResult = validPassword(password)
     if (passwordTestResult?.errors?.length) {
-      await logger.send({ message: `Invalid password was used, hopefully a typo`, severity: 'WARNING' })
+      logger.send({ message: `Invalid password was used, hopefully a typo`, severity: 'WARNING' })
       return res.status(400).json({ message: br('020', 'Malformed password'), ...loginLimits })
     }
 
     if (typeof teamHandler !== 'undefined' && (typeof teamHandler !== 'string' || teamHandler.length > 100 || teamHandler !== normalize(teamHandler))) {
-      await logger.send({ message: `Invalid teamHandler was used, hopefully a typo`, severity: 'WARNING' })
+      logger.send({ message: `Invalid teamHandler was used, hopefully a typo`, severity: 'WARNING' })
       return res.status(400).json({ message: br('039', 'Malformed teamHandler'), ...loginLimits })
     }
 
     if (typeof orgHandler !== 'undefined' && (typeof orgHandler !== 'string' || orgHandler.length > 100 || orgHandler !== normalize(orgHandler))) {
-      await logger.send({ message: `Invalid orgHandler was used, hopefully a typo`, severity: 'WARNING' })
+      logger.send({ message: `Invalid orgHandler was used, hopefully a typo`, severity: 'WARNING' })
       return res.status(400).json({ message: br('039', 'Malformed orgHandler'), ...loginLimits })
     }
 
@@ -139,11 +139,11 @@ export default withSession(async (req, res) => {
     try {
       dynaUser = await dynamoGetUser(email, groupId)
       if (!dynaUser.Item) {
-        await logger.send({ message: `Tried to use an unregistered email address` })
+        logger.send({ message: `Tried to use an unregistered email address` })
         return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })
       }
     } catch (error) {
-      await logger.send({ message: `DynamoDB error while checking if an account exists`, error })
+      logger.send({ message: `DynamoDB error while checking if an account exists`, error })
       return res.status(500).json({ message: `022 -- Database error while logging in`, ...loginLimits })
     }
   
@@ -158,7 +158,7 @@ export default withSession(async (req, res) => {
            method: 'GET'
           })
         } catch (error) {
-          await logger.send({ message: `Failed to fetch checkout data from Paddle`, error })
+          logger.send({ message: `Failed to fetch checkout data from Paddle`, error })
           return res.status(500).json({ message: `022 -- Database error while logging in`, ...loginLimits })
         }
 
@@ -166,7 +166,7 @@ export default withSession(async (req, res) => {
         try {
           response = await result.json()
         } catch (error) {
-          await logger.send({ message: `Failed to parse checkout data from Paddle`, error })
+          logger.send({ message: `Failed to parse checkout data from Paddle`, error })
           return res.status(500).json({ message: `022 -- Database error while logging in`, ...loginLimits })
         }
 
@@ -184,9 +184,9 @@ export default withSession(async (req, res) => {
               )
             )
             user.data.status = CONFIRMED // to work around my last check
-            await logger.send({ message: `Validated user at login time` })
+            logger.send({ message: `Validated user at login time` })
           } catch (error) {
-            await logger.send({ message: `Error while updating user status to confirmed`, error, db: 'fauna' })
+            logger.send({ message: `Error while updating user status to confirmed`, error, db: 'fauna' })
             return res.status(500).json({ message: `022 -- Database error while logging in`, ...loginLimits })
           }
         } else {
@@ -195,23 +195,23 @@ export default withSession(async (req, res) => {
       }
 
       if (user.data?.status === INVITED) {
-        await logger.send({ message: `Tried to use an invited account before accepting the invitation` })
+        logger.send({ message: `Tried to use an invited account before accepting the invitation` })
         return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })
       }
 
       if (user.data?.status === BLOCKED) {
-        await logger.send({ message: `Tried to log in using a blocked account` })
+        logger.send({ message: `Tried to log in using a blocked account` })
         return res.status(400).json({ message: `066 -- Blocked user`, ...loginLimits })
       }
 
       if (user.data?.status !== CONFIRMED) {
-        await logger.send({ message: `I missed adding a new registration status check to the login process`, severity: 'FATAL' })
+        logger.send({ message: `I missed adding a new registration status check to the login process`, severity: 'FATAL' })
         return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })
       }
 
       let sessions: any = await faunaGetSessionsByRef(user.ref)
       if (sessions?.data?.length >= 4) {
-        await logger.send({ message: `Tried to log in to the account from more than 4 devices.` })
+        logger.send({ message: `Tried to log in to the account from more than 4 devices.` })
         return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })
       }
 
@@ -224,16 +224,16 @@ export default withSession(async (req, res) => {
       )
     } catch (error) {
       if (error.name === 'BadRequest' && error.message === 'authentication failed') {
-        await logger.send({ message: `Attempt to log in to account with a wrong password` })
+        logger.send({ message: `Attempt to log in to account with a wrong password` })
         return res.status(400).json({ message: `023 -- Failed to log in`, ...loginLimits })
       } else {
-        await logger.send({ message: `FaunaDB error while trying to log in the user`, error })
+        logger.send({ message: `FaunaDB error while trying to log in the user`, error })
         return res.status(500).json({ message: `022 -- Database error while logging in`, ...loginLimits })
       }
     }
   
     if (!loginRes.secret) {
-      await logger.send({ message: `No secret returned from FaunaDB while logging in the user` })
+      logger.send({ message: `No secret returned from FaunaDB while logging in the user` })
       return res.status(400).json({ message: `024 -- I don't understand yet`, ...loginLimits })
     } else {
       const isTeam = isInTeam && Boolean(Object.keys(user.data.teams).length)
@@ -277,10 +277,10 @@ export default withSession(async (req, res) => {
           dbTeam = await faunaGetTeamByTeamId(Object.keys(user.data.teams)[0])
         } catch (error) {
           if (error && error.name === 'NotFound') {
-            await logger.send({ message: `The team was not found in the database`, severity: 'FATAL' })
+            logger.send({ message: `The team was not found in the database`, severity: 'FATAL' })
             return res.status(400).json({ message: `052 -- Non existing team` })
           } else {
-            await logger.send({ message: `FaunaDB error while querying a team`, error })
+            logger.send({ message: `FaunaDB error while querying a team`, error })
             return res.status(500).json({ message: `051 -- Database error while getting the team data` })
           }
         }
@@ -299,10 +299,10 @@ export default withSession(async (req, res) => {
           dbOrg = await faunaGetOrgByOrgId(user.data.orgId)
         } catch (error) {
           if (error && error.name === 'NotFound') {
-            await logger.send({ message: `The organization was not found in the database`, db: 'fauna', severity: 'FATAL' })
+            logger.send({ message: `The organization was not found in the database`, db: 'fauna', severity: 'FATAL' })
             return res.status(400).json({ message: `053 -- Non existing organization` })
           } else {
-            await logger.send({ message: `Error while querying an organization`, db: 'fauna', error })
+            logger.send({ message: `Error while querying an organization`, db: 'fauna', error })
             return res.status(500).json({ message: `054 -- Database error while getting the organization data` })
           }
         }
@@ -318,7 +318,7 @@ export default withSession(async (req, res) => {
       req.session.set("user", sessionUser)
       await req.session.save()
       await resetLimit(email, 'login', logger)
-      await logger.send({ message: `Success`, email })
+      logger.send({ message: `Success`, email })
       return res.status(200).json({
         message: 'LOGGEDIN',
         accountId: dynaUser.Item.accountId.S,
@@ -332,7 +332,7 @@ export default withSession(async (req, res) => {
     user = req.session?.get('user')
     
     if (!user) {
-      await logger.send({ message: `Attempt to log out without user in the session data`, severity: 'WARNING' })
+      logger.send({ message: `Attempt to log out without user in the session data`, severity: 'WARNING' })
       return res.status(200).end()
     }
     
@@ -340,7 +340,7 @@ export default withSession(async (req, res) => {
     if (user) {
       id = user.ref['@ref']?.id
       if (!id || !user.secret) {
-        await logger.send({ message: `Attempt to log out a user without valid data`, severity: 'WARNING' })
+        logger.send({ message: `Attempt to log out a user without valid data`, severity: 'WARNING' })
         return res.status(200).end()
       }
     }
@@ -360,10 +360,10 @@ export default withSession(async (req, res) => {
       await sessionClient(user.secret).query(q.Logout(false))
       req.session.destroy()
       await resetLimit(email, 'logout', logger)
-      await logger.send({ message: `Success`, refId: id })
+      logger.send({ message: `Success`, refId: id })
       return res.status(200).send('LOGGEDOUT')
     } catch (error) {
-      await logger.send({ message: `FaunaDB error while trying to log out a user`, accountId: id, error })
+      logger.send({ message: `FaunaDB error while trying to log out a user`, accountId: id, error })
       return res.status(500).send(`022 -- Database error while logging out`)
     }
   }
