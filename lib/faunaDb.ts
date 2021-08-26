@@ -26,6 +26,7 @@ export const faunaSignUp = async ({
   teamHandler,
   teamDisplayName,
   members,
+  discordInvite,
   sessionId
 }) => {
   const isTeamUser = groupId !== DEFAULT_GROUP_ID
@@ -94,7 +95,8 @@ export const faunaSignUp = async ({
     data: {
       status: UNCONFIRMED,
       email: userId,
-      confirmToken
+      confirmToken,
+      discordInvite: discordInvite || null
     },
   }
 
@@ -108,7 +110,7 @@ export const faunaSignUp = async ({
       }
     }
   }
-
+  
   try {
     user = await serverClient.query(
       q.Create(q.Collection('Users'), userParams)

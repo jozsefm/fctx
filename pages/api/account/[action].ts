@@ -15,6 +15,7 @@ import { isAllowed } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
 import { DEFAULT_GROUP_ID, DEFAULT_GROUP_NAME, USER_TYPES } from 'constants/generic'
 import { checkEmailParam } from 'lib/emailUtilsServerOnly'
+import { createDiscordInvite } from 'lib/api/discord'
 
 const actionTypes = ['signup', 'reset', 'team', 'check']
 const accountTypes = ['personal', 'team']
@@ -207,8 +208,20 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       return res.status(500).send('014 -- Database error at signup.')
     }
 
+    let discordInvite
+    if (!isTeamAccount) {
+      try {
+        discordInvite = await createDiscordInvite()
+        console.log(discordInvite)
+      } catch (error) {
+        logger.send({message: `error while generating Discord invite for user by inviteToken`, db: 'fauna', error})
+        return res.status(500).send('061 -- DB error while updating status')
+      }
+    }
+
     try {
       const [fUser, fOrg, fTeam] = await await faunaSignUp({
+        discordInvite,
         confirmToken: checkoutId,
         password,
         userId,

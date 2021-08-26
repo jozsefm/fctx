@@ -6,6 +6,7 @@ import { isAllowed, resetLimit } from 'lib/rateLimiter'
 import isAuthorized from 'lib/devAuthorizer'
 import br from 'lib/badRequest'
 import { validPassword } from 'lib/passwordValidator'
+import { createDiscordInvite } from 'lib/api/discord'
 
 export default async (req, res) => {
   const userType = req.cookies['userType']
@@ -63,6 +64,10 @@ export default async (req, res) => {
     return res.end()
   }
 
+  logger.config({
+    by: inviteToken
+  })
+
   //-------------- RATE LIMITING START -----------------
 
   const { allow } = await isAllowed(inviteToken, 'invite', logger)
@@ -90,10 +95,10 @@ export default async (req, res) => {
   } catch (error) {
     if (error && error.name === 'NotFound') {
       // TODO inform the user that the invitation has been already used
-      logger.send({message: `Attempt to accept an invitation using a non-existent inviteToken: ${inviteToken}`, severity: 'ERROR'})
+      logger.send({message: `Attempt to accept an invitation using a non-existent inviteToken`, severity: 'ERROR'})
       return res.status(400).send('030 -- Incorrect token')
     } else {
-      logger.send({message: `FaunaDB error while querying the user by inviteToken: ${inviteToken}`, db: 'fauna', error})
+      logger.send({message: `FaunaDB error while querying the user by inviteToken`, db: 'fauna', error})
       return res.status(500).send('057 -- Database error while fetching invited user data')
     }
   }
@@ -103,8 +108,16 @@ export default async (req, res) => {
   const expired = (now - expiryStart) > INVITE_TIME_LIMIT
   if (expired) {
     // Display a message on the UI so the users would know what's the case
-    logger.send({message: `The user: ${user?.data?.email} tried to accept their invitation using an expired link with start time: ${expiryStart} - by inviteToken: ${inviteToken}`})
+    logger.send({message: `The user: ${user?.data?.email} tried to accept their invitation using an expired link with start time: ${expiryStart} - by inviteToken`})
     return res.status(400).send(`060 -- Invite link expired`)
+  }
+
+  let discordInvite
+  try {
+    discordInvite = await createDiscordInvite()
+  } catch (error) {
+    logger.send({message: `error while generating Discord invite for user by inviteToken`, db: 'fauna', error})
+    return res.status(500).send('061 -- DB error while updating status')
   }
 
   try {
@@ -115,6 +128,7 @@ export default async (req, res) => {
           data: {
             status: CONFIRMED,
             confirmedAt: Date.now(),
+            discordInvite,
             appEnvironment: null,
             inviteToken: null,
             inviteExpiryStart: null
@@ -124,7 +138,7 @@ export default async (req, res) => {
       )
     )
   } catch (error) {
-    logger.send({message: `Error while storing the acceptance of an invitation by inviteToken: ${inviteToken}`, db: 'fauna', error})
+    logger.send({message: `Error while storing the acceptance of an invitation by inviteToken`, db: 'fauna', error})
     return res.status(500).send('061 -- DB error while updating status')
   }
 
@@ -136,7 +150,7 @@ export default async (req, res) => {
       logger.send({ message: `The team stored for invited user doesn't exists`, db: 'fauna', severity: 'FATAL' })
       return res.status(400).json({ message: `058 -- Internal error` })
     } else {
-      logger.send({ message: `Error while querying the team for invited user of inviteToken: ${inviteToken}`, error, db: 'fauna' })
+      logger.send({ message: `Error while querying the team for invited user of inviteToken`, error, db: 'fauna' })
       return res.status(500).json({ message: `059 -- Database error while fetching invited user data` })
     }
   }
@@ -155,7 +169,7 @@ export default async (req, res) => {
       )
     )
   } catch (error) {
-    logger.send({message: `Error while storing the acceptance of an invitation by inviteToken: ${inviteToken}`, db: 'fauna', error})
+    logger.send({message: `Error while storing the acceptance of an invitation by inviteToken`, db: 'fauna', error})
     return res.status(500).send('061 -- DB error while updating status')
   }
 

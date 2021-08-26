@@ -237,7 +237,7 @@ export default function Index() {
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
               The book is called Full Context Software <Text as='span' fontWeight='bold'>Development </Text> because
               we can't stop tracking the changing business context if we want to ensure high quality results.
-              We need a way of working that helps software engineering teams to keep up with the changes for the whole product lifecycle.
+              We need a way of working that helps software engineering teams to keep up with the changes during the whole product lifecycle.
               You will learn how to do that.
             </Text>
             <Text textAlign='center' fontSize={introIconFs} color='black' mb='10px'>

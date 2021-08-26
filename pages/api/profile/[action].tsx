@@ -3,8 +3,9 @@ import { handleProfileRequest } from 'lib/api/profile/handleProfileRequest'
 import { generalRequestHandler } from 'lib/api/general'
 import { handleUpdateUserNameRequest } from 'lib/api/profile/handleUpdateUserNameRequest'
 import { handleUpdateEmailRequest } from 'lib/api/profile/handleUpdateEmailRequest'
+import { handleInviteRequest } from 'lib/api/profile/handleInviteRequest'
 
-const actionTypes = ['get', 'update-name', 'update-email', 'delete-account']
+const actionTypes = ['get', 'update-name', 'update-email', 'delete-account', 'get-invite']
 const allowedMethods = ['POST']
 
 export default withSession(async (req, res) => {
@@ -24,7 +25,7 @@ export default withSession(async (req, res) => {
   }
 
   if (action === 'get') {
-    const { status, message, email } = await handleProfileRequest(req, logger)
+    const { status, message, email } = await handleProfileRequest(req, logger) 
     return res.status(status).json({ message, email })
   }
 
@@ -36,6 +37,17 @@ export default withSession(async (req, res) => {
   if (action === 'update-email') {
     const { status, message } = await handleUpdateEmailRequest(req, logger)
     return res.status(status).json({ message })
+  }
+
+  if (action === 'get-invite') {
+    const { status, message, invite } = await handleInviteRequest(req, logger)
+    const response = { message }
+    
+    if (invite) {
+      response['invite'] = invite
+    }
+
+    return res.status(status).json(response)
   }
 
   return res.end() // just to make sure it won't hang in some weird and mystical case

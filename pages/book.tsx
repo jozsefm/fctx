@@ -44,7 +44,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', '#1f1f1f')}
+          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -86,7 +86,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', '#1f1f1f')}
+          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -127,7 +127,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', '#1f1f1f')}
+          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -170,7 +170,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', '#1f1f1f')}
+          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -213,7 +213,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', '#1f1f1f')}
+          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -254,7 +254,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', '#1f1f1f')}
+          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -296,7 +296,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', '#1f1f1f')}
+          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -338,7 +338,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', '#1f1f1f')}
+          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -380,7 +380,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', '#1f1f1f')}
+          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -422,7 +422,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', '#1f1f1f')}
+          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -464,7 +464,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', '#1f1f1f')}
+          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -506,7 +506,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', '#1f1f1f')}
+          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -547,7 +547,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', '#1f1f1f')}
+          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -577,7 +577,7 @@ export default function BookOverview() {
           </Flex>
 
           <Text mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>
-            The wider context of our work is finally connected with the specific technical attributes in this chapter.
+            The wider context of our work is finally connected with specific technical attributes in this chapter.
             You will learn to identify the timeless properties of any software technology and to follow their effects along
             the full context of the product.
             </Text>
@@ -589,7 +589,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', '#1f1f1f')}
+          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -631,7 +631,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', '#1f1f1f')}
+          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -672,7 +672,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', '#1f1f1f')}
+          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -713,7 +713,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', '#1f1f1f')}
+          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -743,8 +743,8 @@ export default function BookOverview() {
           </Flex>
 
           <Text mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>
-            Here you learn to identify the strengths and weaknesses of any development process and the way to align
-            technology choices with the sought improvements.
+            Here you will learn to identify the strengths and weaknesses of any development process and a way to make
+            technology choices that further the strengths and counter the weaknesses.
             </Text>
           </Text>
         </LinkBox>
@@ -754,7 +754,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', '#1f1f1f')}
+          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'

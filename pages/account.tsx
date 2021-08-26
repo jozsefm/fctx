@@ -1,10 +1,10 @@
-import { Flex, Heading, Spinner, Text, Icon, useBreakpointValue, Button, FormControl, InputGroup, Input, FormErrorMessage, InputRightElement, useToast } from '@chakra-ui/react'
+import { Flex, Heading, Spinner, Text, Icon, useBreakpointValue, Button, FormControl, InputGroup, Input, FormErrorMessage, InputRightElement, useToast, Link } from '@chakra-ui/react'
 import withSession, { SSRHandlerWithSession } from 'lib/session'
 import Head from 'components/Head'
 import { Ref, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { IoPersonOutline, IoTrashBinSharp } from 'react-icons/io5'
 import { UserContext } from 'contexts/UserProvider'
-import { getProfile, updateEmailAddress, updateUserName } from 'lib/services/profileClientService'
+import { getProfile, getUserInvite, updateEmailAddress, updateUserName } from 'lib/services/profileClientService'
 import { GroupLoadErrorState } from 'components/GroupLoadErrorState'
 import { BiEdit, BiIdCard, BiQuestionMark } from 'react-icons/bi'
 import { HiOutlineMail } from 'react-icons/hi'
@@ -16,6 +16,8 @@ import { ImCancelCircle } from 'react-icons/im'
 import { FiCheckCircle } from 'react-icons/fi'
 import { ControlledTooltip } from 'components/ControlledTooltip'
 import { Explanation } from 'components/Explanation'
+import { SiDiscord } from 'react-icons/si'
+import { ExternalLinkIcon } from '@chakra-ui/icons'
 
 const deleteButtonHoverStyles = {
   opacity: 1,
@@ -32,7 +34,6 @@ export const getServerSideProps = withSession(async function (props) {
     res.statusCode = 302
     res.end()
   }
-  
   return {
     props: {
       ssrUser: {
@@ -68,6 +69,7 @@ export default function MyAccount({ ssrUser }) {
   const [ isEmailValid, isEmailValidated, setEmailValidity ] = useEmailValidation(emailRef)
   const [ savingName, setSavingName ] = useState(false)
   const [ savingEmail, setSavingEmail ] = useState(false)
+  const [ invite, setInvite ] = useState('')
   const toast = useToast()
 
   const loadProfile = useCallback(async (user) => {
@@ -80,7 +82,7 @@ export default function MyAccount({ ssrUser }) {
         name: user.userName,
         email,
         type: getUserType(user),
-        newEmail: user.newEmail,
+        newEmail: user.newEmail
       })
       setError(false) // after a failed attempt we need to set it otherwise the error screen won't go away.
     }
@@ -173,17 +175,7 @@ export default function MyAccount({ ssrUser }) {
     />
   }, [])
 
-  const ExplainNameRenderFn = useCallback((openPopup) => {
-    return <ActionButton
-      leftIcon={<BiQuestionMark fontSize='1.3rem' />}
-      variant='outline'
-      size='sm'
-      colorScheme='black'
-      onClick={openPopup}
-    />
-  }, [])
-
-  const ExplainEmailRenderFn = useCallback((openPopup) => {
+  const ExplainRenderFn = useCallback((openPopup) => {
     return <ActionButton
       leftIcon={<BiQuestionMark fontSize='1.3rem' />}
       variant='outline'
@@ -245,6 +237,24 @@ export default function MyAccount({ ssrUser }) {
     setSavingEmail(false)
     setEditingEmail(false)
   }, [profile])
+
+    
+  useEffect(() => {
+    getUserInvite()
+      .then((res: any) => {
+        const { invite } = res
+        setInvite(invite)
+      })
+      .catch(err => console.error(err))
+  }, [])
+
+  useEffect(() => {
+    if (editingEmail) {
+      emailRef.current.value = profile.newEmail || profile.email
+    } else {
+      setEmailValidity({ reset: true })
+    }
+  }, [editingEmail, emailRef, profile])
   
   useEffect(() => {
     if (editingName) {
@@ -346,7 +356,8 @@ export default function MyAccount({ ssrUser }) {
                       h='40px'
                       pl='12px'
                       minW='80px'
-                      alignItems='center'
+                      align='center'
+                      justify='flex-end'
                     >{
                       editingName
                         ? !savingName ? <>
@@ -386,13 +397,13 @@ export default function MyAccount({ ssrUser }) {
                                 correspondence and on the website, it won't make a difference anywhere else.
                                 By the way, we don't require your real name, use whatever you want."
                             >
-                              {ExplainNameRenderFn}
+                              {ExplainRenderFn}
                             </Explanation>
                           </>
                     }
                     </Flex>
                   </Flex>
-                  <Flex w='100%' justifyContent='space-between' alignItems='flex-start'>
+                  <Flex w='100%' justifyContent='space-between' alignItems='flex-start' mb='20px'>
                     <Flex
                       h='40px'
                       minW='85px'
@@ -433,7 +444,8 @@ export default function MyAccount({ ssrUser }) {
                       h='40px'
                       pl='12px'
                       minW='80px'
-                      alignItems='center'
+                      align='center'
+                      justify='flex-end'
                     >{
                       editingEmail
                       ? !savingEmail ? <>
@@ -475,10 +487,41 @@ export default function MyAccount({ ssrUser }) {
                               log in to your account with the new email.
                               If the process fails you can try again by changing the address here.'
                           >
-                            {ExplainEmailRenderFn}
+                            {ExplainRenderFn}
                           </Explanation>
                         </>
                     }
+                    </Flex>
+                  </Flex>
+                  <Flex w='100%' justifyContent='space-between' alignItems='flex-start'>
+                    <Flex
+                      h='40px'
+                      minW='85px'
+                      justifyContent='left'
+                      alignItems='center'
+                      backgroundColor='#e3e3e3'
+                      color='black'
+                      borderRadius='6px'
+                      p='2px 5px 3px 7px'
+                    >
+                      <Icon as={SiDiscord} mr='5px' /><Text>Invite:</Text>
+                    </Flex>
+                    <Flex h='40px' w='100%' justifyContent='left' alignItems='center' pl='20px'>{invite ? <Link color='#235fa9' href={invite} target='_blank' >Join to Discord<ExternalLinkIcon fontSize='1rem' ml='5px' pos='relative' top='-2px'/></Link> : 'N/A'}</Flex>
+                    <Flex
+                      h='40px'
+                      pl='12px'
+                      minW='80px'
+                      align='center'
+                      justify='flex-end'
+                    >
+                      <Explanation
+                        explanation={`
+                          This is a one-use-only invite link to join our community Discord server. You are more than welcome to hop in and discuss all your ideas!
+                          The link won't expire ever so you can't miss the opportunity. For now, it will also stay here on the profile page after you used it.
+                        `}
+                      >
+                        {ExplainRenderFn}
+                      </Explanation>
                     </Flex>
                   </Flex>
                   <Flex w='100%' justifyContent='center' mt='50px' alignItems='center'>

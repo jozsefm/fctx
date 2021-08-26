@@ -94,4 +94,7 @@ export const errorMap = {
   '085': 1, // Failed to unsubscribe from the newsletter
   '086': 2, // Used an invalid email token for confirming newsletter subscription
   '087': 3, // The confirmToken for newsletter subscription doesn't exist in the database
+  '088': CLIENT_ERROR, // Didn't find the user in the database while querying profile information
+  '089': SERVER_ERROR, // Error while getting the user from the database while querying profile information
+  '090': CLIENT_ERROR, // No Discord Invite was stored in the DB for the user.
 }
