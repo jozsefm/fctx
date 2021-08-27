@@ -119,7 +119,7 @@ export default function TOS() {
             <ListItem>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w='100%' mb='15px'>
                 “Full Context Development”, “We,” and “Us” refer to Miskolczy József Personal Enterprise,
-                (Derék utca 77. 3./7., 4031, Debrecen, Hajdú-Bihar Megye, Hungary)
+                (Derék utca 77. 3./7., 4031, Debrecen, Hajdú-Bihar Megye, Hungary, VAT number: 67786100-1-29, EU VAT number: HU68786100)
                 as well as it's affiliates, subsidiaries, contractors, licensors, officers, agents, and employees.
               </Text>
             </ListItem>
@@ -997,13 +997,19 @@ export default function TOS() {
           <OrderedList m='0' mb='50px' p='0 10px 0 20px' w={textW90}>
             <ListItem>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold'>
-                Governing Law
+                Governing Law & Authorities
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
                 By visiting the  Site, you agree that except to the extent applicable law provides otherwise, this Agreement between you and Full Context Development
-                and any access to or use of the Website or the Service are governed by the laws of Hungary and the applicable laws of the European Union,
+                and any access to or use of the Website or the Service are governed by the laws of Hungary specifically:
+                `információs önrendelkezési jogról és az információszabadságról szóló 2011. évi CXII. törvény („Infotv.”)`,
+                `Polgári Törvénykönyvről szóló 2013. évi V. törvény („Ptk.”)`
+                and the applicable laws of the European Union,
                 without regard to conflict of law provisions. You and Full Context Development agree to submit to the exclusive jurisdiction and venue of the courts
                 located in the City of Debrecen, Hajdú-Bihar County, Hungary.
+                The overseeing authority of our data handling practices is the hungarian National Authority for Data Protection and Information Freedom:
+                Nemzeti Adatvédelmi és Információszabadság Hatóság
+                (address: 1055 Budapest, Falk Miksa utca 9-11; postal address: 1374 Budapest, Pf. 603.; phone: +36-1-391-1400; e-mail: ugyfelszolgalat@naih.hu; website: naih.hu)
               </Text>
             </ListItem>
             <ListItem>

@@ -515,9 +515,12 @@ export default function MyAccount({ ssrUser }) {
                       justify='flex-end'
                     >
                       <Explanation
-                        explanation={`
+                        explanation={invite ? `
                           This is a one-use-only invite link to join our community Discord server. You are more than welcome to hop in and discuss all your ideas!
                           The link won't expire ever so you can't miss the opportunity. For now, it will also stay here on the profile page after you used it.
+                        ` : `
+                          Organization administrator accounts doesn't have access to normal user functionality. You can invite yourself to a team, using this same
+                          or a different email address, with that user you will have access to all normal services included in your purchase.
                         `}
                       >
                         {ExplainRenderFn}
@@ -552,7 +555,7 @@ export default function MyAccount({ ssrUser }) {
 
 function getUserType(user) {
   return user.type === 'personal'
-  ? 'Personal account'
+  ? 'Personal Account'
   : user.isOrgAdmin
     ? 'Organization Admin'
     : user.isTeamAdmin
