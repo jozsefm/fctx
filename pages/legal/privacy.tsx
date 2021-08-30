@@ -728,7 +728,7 @@ export default function PrivacyPolicy() {
           <Divider mb='30px' borderColor='gray'/>
 
           <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='50px' w={textW90} p={textP20}>
-            This Agreement is based on the <CustomLink to='https://docs.github.com/en/github/site-policy/github-privacy-statement' target='_blank'>Github Privacy Policy</CustomLink> and simiarly licensed under this <CustomLink to='https://creativecommons.org/publicdomain/zero/1.0/' target='_blank'>Creative Commons Zero license</CustomLink>.
+            This Agreement is based on the <CustomLink to='https://docs.github.com/en/github/site-policy/github-privacy-statement' target='_blank'>Github Privacy Policy</CustomLink> and is simiarly licensed under this <CustomLink to='https://creativecommons.org/publicdomain/zero/1.0/' target='_blank'>Creative Commons Zero license</CustomLink>.
           </Text>
           
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>

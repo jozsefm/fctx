@@ -98,7 +98,7 @@ export default function TOS() {
                 The “Agreement” refers, collectively, to all the terms, conditions, notices contained or referenced in this document
                 (the “Terms of Service” or the "Terms") and all other operating rules, policies (including the Full Context Development Privacy Policy,
                 available at fullcontextdevelopment.com/legal/privacy) and procedures that we may publish from time to time on the Website.
-                Our site policies are available from the footer of most pages on <CustomLink to='https://fullcontextdevelopment.com' target='_blank'>fullcontextdevelopment.com</CustomLink>
+                Our site policies are available on our website at <CustomLink to='/legal' target='_blank'>fullcontextdevelopment.com/legal</CustomLink>
               </Text>
             </ListItem>
             <ListItem>
@@ -665,7 +665,7 @@ export default function TOS() {
                 License to Full Context Development Policies
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
-                This Agreement is based on the <CustomLink to='https://docs.github.com/en/github/site-policy/github-terms-of-service' target='_blank'>Github Terms of Service</CustomLink> and simiarly licensed under this <CustomLink to='https://creativecommons.org/publicdomain/zero/1.0/' target='_blank'>Creative Commons Zero license</CustomLink>.
+                This Agreement is based on the <CustomLink to='https://docs.github.com/en/github/site-policy/github-terms-of-service' target='_blank'>Github Terms of Service</CustomLink> and is simiarly licensed under this <CustomLink to='https://creativecommons.org/publicdomain/zero/1.0/' target='_blank'>Creative Commons Zero license</CustomLink>.
               </Text>
             </ListItem>
           </OrderedList>

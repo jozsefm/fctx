@@ -17,8 +17,9 @@ import {
   MenuGroup,
   MenuDivider,
   MenuList,
+  Divider,
 } from '@chakra-ui/react'
-import { CloseIcon, HamburgerIcon } from '@chakra-ui/icons'
+import { ChevronRightIcon, CloseIcon, HamburgerIcon } from '@chakra-ui/icons'
 import { BsPeopleCircle, BsBuilding } from 'react-icons/bs'
 import { IoLogOutOutline, IoPersonOutline } from 'react-icons/io5'
 import { VscOrganization } from 'react-icons/vsc'
@@ -41,6 +42,8 @@ import { HeaderProvider, HeaderContext } from 'contexts/HeaderProvider'
 import { MobileContext } from 'contexts/MobileProvider'
 import { NavigationContext } from 'contexts/NavigationProvider'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
+import { HiOutlineLogin } from 'react-icons/hi'
+import { FiUserPlus } from 'react-icons/fi'
 
 const getSuccessMessage = action => {
   switch (action) {
@@ -62,8 +65,8 @@ const SimpleMenuItem = (props) => {
   const { children, isLast, to = '/', icon, noNav, ...rest } = props
   const { context } = useContext(HeaderContext)
   const { onClick } = context
-  const mbs = useMemo(() => ({ base: isLast ? 0 : 8, sm: isLast ? 0 : 8, md: 0 }), [isLast])
-  const mrs = useMemo(() => ({ base: 0, sm: 0, md: isLast ? 0 : 8 }), [isLast])
+  const mbs = useMemo(() => ({ base: isLast ? 0 : 4, sm: isLast ? 0 : 4, md: 0 }), [isLast])
+  const mrs = useMemo(() => ({ base: 0, sm: 0, md: isLast ? 0 : 4 }), [isLast])
 
   return (
     <Text
@@ -73,7 +76,7 @@ const SimpleMenuItem = (props) => {
       onClick={onClick}
       fontSize={menuTextFontSizes}
       {...rest}
-    >{noNav ? children : <Link href={to} as={NextLink}>{children}</Link>}
+    >{noNav ? children : <Link href={to} as={NextLink} passHref>{children}</Link>}
     </Text>
   )
 }
@@ -121,7 +124,6 @@ const HeaderMenuItem = styled(FilteringSimpleMenuItem)`
   @media screen and (min-width: 80em) {
     margin-right: var(--chakra-space-8);
   }
-
 `
 
 const FilteringFlex = forwardRef(({ fontStyles, ...restProps }: any, ref) => <Flex ref={ref} {...restProps} />)
@@ -156,48 +158,62 @@ type ModalViewValues = keyof typeof ModalViews
 
 const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, bookView}) => (
   <>
-    <HeaderMenuItem to='/'>Home</HeaderMenuItem>
-    <HeaderMenuItem to='/book'>Book</HeaderMenuItem>
-    <HeaderMenuItem to='/features'>Features</HeaderMenuItem>
-    <HeaderMenuItem to='/blog'>Blog</HeaderMenuItem>
-    <HeaderMenuItem noNav>
-      <Button
-        fontSize={menuTextFontSizes}
-        size={isMobile ? 'md' : 'sm'}
-        variant='outline'
-        rounded='md'
-        fontWeight='400'
-        color={bookView ? 'white' : (isMobile && showMenu) ? 'white' : !atTop ? 'rgb(55, 65, 81)' : 'white'}
-        borderColor={bookView ? 'white' : (isMobile && showMenu) ? 'white' : !atTop ? 'rgb(55, 65, 81)' : 'white'}
-        onClick={onOpen}
-        _hover={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
-        _active={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
-        transition='none'
-      >
-        Log In <Icon as={BsPeopleCircle} w={isMobile ? '1.4rem' : '1.2rem'} h={isMobile ? '1.4rem' : '1.2rem'} ml='5px' />
-      </Button>
-    </HeaderMenuItem>
-    <HeaderMenuItem to='/signup' isLast>
-      <Button
-        fontSize={menuTextFontSizes}
-        size={isMobile ? 'md' : 'sm'}
-        rounded='md'
-        fontWeight='400'
-        color='white'
-        colorScheme='blue'
-      >
-        Sign Up
-      </Button>
-    </HeaderMenuItem>
+    {isMobile && (<>
+      <Flex fontSize='0.9rem' align='center' mb='1' wrap='wrap' color='#adb7bb'>
+        PAGES
+      </Flex>
+      <Divider mb='4' borderColor='#adb7bb' opacity='1'/>
+    </>)}
+    <HeaderMenuItem to='/'><Text as='a'>{isMobile && <ChevronRightIcon />}Home</Text></HeaderMenuItem>
+    <HeaderMenuItem to='/book'><Text as='a'>{isMobile && <ChevronRightIcon />}Book</Text></HeaderMenuItem>
+    <HeaderMenuItem to='/features'><Text as='a'>{isMobile && <ChevronRightIcon />}Featuers</Text></HeaderMenuItem>
+    <HeaderMenuItem to='/blog'><Text as='a'>{isMobile && <ChevronRightIcon />}Blog</Text></HeaderMenuItem>
+    {!isMobile && (<>
+      <HeaderMenuItem noNav>
+        <Button
+          fontSize={menuTextFontSizes}
+          size={isMobile ? 'md' : 'sm'}
+          variant='outline'
+          rounded='md'
+          fontWeight='400'
+          color={bookView ? 'white' : (isMobile && showMenu) ? 'white' : !atTop ? 'rgb(55, 65, 81)' : 'white'}
+          borderColor={bookView ? 'white' : (isMobile && showMenu) ? 'white' : !atTop ? 'rgb(55, 65, 81)' : 'white'}
+          onClick={onOpen}
+          _hover={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
+          _active={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
+          transition='none'
+        >
+          Log In <Icon as={BsPeopleCircle} w={isMobile ? '1.4rem' : '1.2rem'} h={isMobile ? '1.4rem' : '1.2rem'} ml='5px' />
+        </Button>
+      </HeaderMenuItem>
+      <HeaderMenuItem to='/signup' isLast>
+        <Button
+          fontSize={menuTextFontSizes}
+          size={isMobile ? 'md' : 'sm'}
+          rounded='md'
+          fontWeight='400'
+          color='white'
+          colorScheme='blue'
+        >
+          Sign Up
+        </Button>
+      </HeaderMenuItem>
+    </>)}
   </>
 )
 
 const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, bookView}) => (
   <>
-    <HeaderMenuItem to='/'>Home</HeaderMenuItem>
-    <HeaderMenuItem to='/book'>Book</HeaderMenuItem>
-    <HeaderMenuItem to='/blog'>Blog</HeaderMenuItem>
-    <HeaderMenuItem noNav skipStyle>
+    {isMobile && (<>
+      <Flex fontSize='0.9rem' align='center' mb='1' wrap='wrap' color='#adb7bb'>
+        PAGES
+      </Flex>
+      <Divider mb='4' borderColor='#adb7bb' opacity='1'/>
+    </>)}
+    <HeaderMenuItem to='/'><Text as='a'>{isMobile && <ChevronRightIcon />}Home</Text></HeaderMenuItem>
+    <HeaderMenuItem to='/book'><Text as='a'>{isMobile && <ChevronRightIcon />}Book</Text></HeaderMenuItem>
+    <HeaderMenuItem to='/blog'><Text as='a'>{isMobile && <ChevronRightIcon />}Blog</Text></HeaderMenuItem>
+    {!isMobile && <HeaderMenuItem noNav skipStyle>
       <Menu placement='bottom-start'>
         <MenuButton
           as={Button}
@@ -215,8 +231,8 @@ const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, bookView}) 
            <Icon as={BsPeopleCircle} w='1.2rem' h='1.2rem' mr='5px' /> {user.userName || 'Hi!'}
         </MenuButton>
         <MenuList color='black'>
-          <MenuGroup title="Profile">
-            <MenuItem as='div' pos='relative'><Icon as={IoPersonOutline} w='1.2rem' h='1.2rem' mr='5px' /><StyledSimpleMenuItem to='/account'> My Account</StyledSimpleMenuItem></MenuItem>
+          <MenuGroup title="Account">
+            <MenuItem as='div' pos='relative'><Icon as={IoPersonOutline} w='1.2rem' h='1.2rem' mr='5px' /><StyledSimpleMenuItem to='/account'> My Profile</StyledSimpleMenuItem></MenuItem>
             {user.isOrgAdmin ? (
               <MenuItem as='div' pos='relative'><Icon as={BsBuilding} w='1.2rem' h='1.2rem' mr='5px' pos='relative' left='-2px' /><StyledSimpleMenuItem to='/manage'> Organization</StyledSimpleMenuItem></MenuItem>
             ) : null}
@@ -232,17 +248,18 @@ const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, bookView}) 
           </MenuGroup>
         </MenuList>
       </Menu>
-    </HeaderMenuItem>
+    </HeaderMenuItem>}
   </>
 )
 
 const alignHeaders = ['flex-start', 'flex-start', 'center' ]
-const justifyHeaders = ['space-between', 'space-between', 'center', 'space-between']
+const justifyHeaders = ['flex-start', 'flex-start', 'center', 'space-between']
 const menuToggleDisplays = { base: 'block', md: 'none' }
-const menuContainerFlexBasis = { base: '100%', md: 'auto' }
-const menuFlexContainerJustifys = ['center', 'center', 'flex-end', 'flex-end']
+const menuContainerFlexBasis = { base: '0', md: 'auto' }
+const menuFlexContainerJustifys = ['flex-start', 'flex-start', 'flex-end', 'flex-end']
 const menuFlexContainerDirections = ['column', 'column', 'row', 'row']
 const menuFlexContainerPaddingTs = [4, 4, 0, 0]
+const menuFlexContainerAlign = { base: 'flex-start', md: 'center' }
 
 const HeaderWithProvider = (props) => <HeaderProvider>
   <Header {...props}/>
@@ -273,6 +290,7 @@ const Header = (props) => {
   const toggleMenu = useCallback(() => {
     if (isMobile) {
       document.documentElement.style.setProperty('--body-overflow', showMenu ? 'auto' : 'hidden')
+      document.documentElement.style.setProperty('--root-z', showMenu ? '0' : '2')
       setShowMenu(!showMenu) 
     }
   }, [showMenu, isMobile])
@@ -361,10 +379,16 @@ const Header = (props) => {
   const menuState = useMemo(() => {
     return getMenuState({isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage, bgView})
   }, [isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage, bgView])
+
+  const onMobileLogin = useCallback(() => {
+    toggleMenu()
+    onOpen()
+  }, [onOpen, toggleMenu])
  
   return (
     <FilteringFlex
       as='nav'
+      direction={isMobile ? 'column' : 'row'}
       align={alignHeaders}
       justify={justifyHeaders}
       wrap='wrap'
@@ -397,9 +421,55 @@ const Header = (props) => {
           {showMenu ? <CloseIcon w={6} h={6} /> : <HamburgerIcon w={6} h={6} />}
         </Box>
       </Flex>
-      <Box display={menuContainerDispalys} flexBasis={menuContainerFlexBasis}>
+      {isMobile && user.loggedIn && showMenu && (
+        <Flex
+          w='100%'
+          fontSize='1.25rem'
+          mb={{ base: 4, md: 0 }}
+          mt='25px'
+          borderRadius='3px'
+          justify='flex-end'
+          align='flex-start'
+          direction='column'
+          color='white'
+        >
+          <Flex fontSize='0.9rem' align='center' mb='1' wrap='wrap' color='#adb7bb' justify='space-between' w='100%'>
+            <Text>ACCOUNT</Text>
+            {user.userName
+              ? <Text maxW='200px' whiteSpace='nowrap' overflow='hidden' textOverflow='ellipsis'>Logged in as: {user.userName}</Text>
+              : <Link as={NextLink} href='/account'>{"Hey, what's your name? 🤔"}</Link>
+            }
+          </Flex>
+          <Divider mb='4' borderColor='#adb7bb' opacity='1'/>
+          <NextLink href='/account' passHref>
+            <Link display='flex' justifyContent='flex-start' mb='4' alignItems='center' onClick={toggleMenu}>
+              <Icon as={IoPersonOutline} w='1.2rem' h='1.2rem' mr='5px' /> Profile
+            </Link>
+          </NextLink>
+          {user.isOrgAdmin ? (
+            <NextLink href='/manage' passHref>
+              <Link display='flex' justifyContent='flex-start' mb='4' alignItems='center' onClick={toggleMenu}>
+                <Icon as={BsBuilding} w='1.2rem' h='1.2rem' mr='5px' pos='relative' left='-2px' /> Organization
+              </Link>
+            </NextLink>)
+            : null
+          }
+          {!user.isOrgAdmin && user.isTeamAdmin ? (
+            <NextLink href='/manage' passHref>
+              <Link display='flex' justifyContent='flex-start' mb='4' alignItems='center' onClick={toggleMenu}>
+                <Icon as={VscOrganization} w='1.2rem' h='1.2rem' mr='5px' pos='relative' left='-2px' /> Team
+              </Link>
+            </NextLink>)
+            : null
+          }
+          <Flex as='button' justifyContent='flex-start' alignItems='center' onClick={onLogout}>
+            <Icon as={IoLogOutOutline} w='1.2rem' h='1.2rem' mr='5px' /> Log out
+          </Flex>
+        </Flex>
+      )}
+      <Box display={menuContainerDispalys} flexBasis={menuContainerFlexBasis} w={isMobile && showMenu ? '100%' : null}>
         <MenuFlexContainer
-          align='center'
+          align={menuFlexContainerAlign}
           justify={menuFlexContainerJustifys}
           direction={menuFlexContainerDirections}
           pt={menuFlexContainerPaddingTs}
@@ -410,10 +480,36 @@ const Header = (props) => {
         >
           {!user.loggedIn
             ? <MenuWithoutSession onOpen={onOpen} isMobile={isMobile} atTop={atTop} showMenu={showMenu} bookView={bookView}/>
-            : <MenuWithSession onLogout={onLogout} user={user} isMobile={isMobile} atTop={atTop} showMenu={showMenu} bookView={bookView}/>
+            : <MenuWithSession onLogout={onLogout} user={user} isMobile={isMobile} atTop={atTop} showMenu={showMenu} bookView={bookView} />
           }
         </MenuFlexContainer>
       </Box>
+      {isMobile && !user.loggedIn && showMenu && (
+        <Flex
+          w='100%'
+          fontSize='1.25rem'
+          mb={{ base: 4, md: 0 }}
+          mt='25px'
+          borderRadius='3px'
+          justify='flex-end'
+          align='flex-start'
+          direction='column'
+          color='white'
+        >
+          <Flex fontSize='0.9rem' align='center' mb='1' wrap='wrap' color='#adb7bb' justify='space-between' w='100%'>
+            <Text>ACTIONS</Text>
+          </Flex>
+          <Divider mb='4' borderColor='#adb7bb' opacity='1'/>
+          <Flex as='button' justifyContent='flex-start' alignItems='center' onClick={onMobileLogin} border='1px solid white' borderRadius='4px' p='2px 10px' w='115px'  mb='4' >
+            <Icon as={HiOutlineLogin} w='1.2rem' h='1.2rem' mr='5px' /> Log in
+          </Flex>
+          <NextLink href='/signup' passHref>
+            <Link display='flex' justifyContent='flex-start' alignItems='center' onClick={toggleMenu} border='1px solid' borderColor='blue.500' bg='blue.500' borderRadius='4px' p='2px 10px' w='115px'>
+              <Icon as={FiUserPlus} w='1.2rem' h='1.2rem' mr='5px' /> Sign up
+            </Link>
+          </NextLink>
+        </Flex>
+      )}
       <Modal isOpen={isOpen} onClose={onClose} isCentered size={modalContent === ModalViews.CAPTCHA_VIEW ? 'xl' : 'sm'} >
         <ModalOverlay />
         <StyledModalContent w={modalWidths}>
@@ -434,7 +530,7 @@ function getTransition(isNavigating, isMobile) {
   }
 
   if (isMobile) {
-    return 'padding 0.2s ease-out'
+    return null
   }
 
   return 'padding 0.6s ease-out'

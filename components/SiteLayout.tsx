@@ -106,7 +106,7 @@ export default function SiteLayout(props) {
       mb={isMobile ? null : footerHeight}
       background='white'
       pos='relative'
-      zIndex='0'
+      zIndex='var(--root-z)'
       boxShadow={isMobile ? null : '0 0 30px #2b2b2bb9'}
     >
       <Header atTop={atTop} bookView={onBookView} background={onBookView ? 'rgb(36, 41, 46)' : 'black'} padding={onBookView ? '14px' : null}/>

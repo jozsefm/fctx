@@ -12,7 +12,6 @@ import { IntersectionObserver } from 'contexts/IntersectionProvider'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { VscCalendar } from 'react-icons/vsc'
 import { MobileContext } from 'contexts/MobileProvider'
-import { BsTools } from 'react-icons/bs'
 import { GrWorkshop } from 'react-icons/gr'
 import { FaLaptopCode, FaRegGrimace } from 'react-icons/fa'
 import { FlexGrid } from 'components/FlexGrid'
@@ -23,6 +22,7 @@ import { LinkButton } from 'elements/Button'
 import { GiTechnoHeart } from 'react-icons/gi'
 import { MdTimeline } from 'react-icons/md'
 import { NewsletterCard } from 'components/NewsletterCard'
+import { GoTools } from 'react-icons/go'
 
 const fontSizes = ['2.7rem', '2.9rem', '65px', '80px']
 const headingLh = ['2.8rem', '3.1rem', '68px', '83px']
@@ -120,7 +120,7 @@ export default function Index() {
 
           <Flex maxW='620px' direction='column' align='center' >
             <Text textAlign='center' fontSize={introIconFs} color='black' mb='15px'>
-              <Icon as={BsTools} />
+              <Icon as={GoTools} />
             </Text>
             <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
               Choosing the tools to use and the way to use them are the most impactful decisions software developers can make. 
@@ -255,7 +255,7 @@ export default function Index() {
             <IntersectionObserver>
               <RevealBox>
                 <Flex justify='center' align='center' m='50px 0 40px 0' direction='column' maxW='880px'>
-                  <Text textAlign='start' fontSize={onlineBookFs} color='white' fontWeight='700' lineHeight='1.2' mb={onlineBookMb} w='80%' minW='260px' maxW='635px' padding={onlineBookP}>
+                  <Text textAlign={isMobile ? 'start' : 'center'} fontSize={onlineBookFs} color='white' fontWeight='700' lineHeight='1.2' mb={onlineBookMb} w='80%' minW='260px' maxW='670px' padding={onlineBookP}>
                     With the Full Context Sofware Development <Text as='span' color='blue.500'>online book</Text> you can level up your
                     technical decision making skills and much more
                   </Text>

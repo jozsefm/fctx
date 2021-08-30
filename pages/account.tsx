@@ -282,10 +282,16 @@ export default function MyAccount({ ssrUser }) {
     }
     setIsNameValidated(true)
   }, [nameRef, setIsNameValid, setIsNameValidated])
+
+  const pageMaxW = { base: '100%', md: null }
+  const pageMinW = { base: null, md: '790px' }
+  const pagePaddingX = { base: '2', md: '0' }
+  const contentPl = { base: '10px', md: '20px' }
+  const buttonsMinW = { base: '70px', md: '80px' }
   
   return <>
     <Head title='My Account • Full Context Development' />
-    <Flex minW='790px' justifyContent='center' flexDir='column'>
+    <Flex minW={pageMinW} maxW={pageMaxW} px={pagePaddingX} justifyContent='center' flexDir='column'>
       {error
         ? <GroupLoadErrorState groupType='account' onRetry={loadProfile} />
         : <>
@@ -316,7 +322,7 @@ export default function MyAccount({ ssrUser }) {
                     >
                       <Icon as={VscAccount} mr='5px' /><Text>Type:</Text>
                     </Flex>
-                    <Flex h='40px' w='100%' justifyContent='left' alignItems='center' pl='20px'>{profile.type}</Flex>
+                    <Flex h='40px' w='100%' justifyContent='left' alignItems='center' pl={contentPl}>{profile.type}</Flex>
                   </Flex>
                   <Flex w='100%' justifyContent='space-between' alignItems='flex-start' mb='20px'>
                     <Flex
@@ -331,7 +337,7 @@ export default function MyAccount({ ssrUser }) {
                     >
                       <Icon as={BiIdCard} mr='5px' /><Text>Name:</Text>
                     </Flex>
-                    <Flex w='100%' justifyContent='left' alignItems='center' pl='20px'>{
+                    <Flex w='100%' justifyContent='left' alignItems='center' pl={contentPl}>{
                       editingName
                         ? <>
                           <FormControl id='name' isRequired isInvalid={!isNameValid}>
@@ -355,7 +361,7 @@ export default function MyAccount({ ssrUser }) {
                     <Flex
                       h='40px'
                       pl='12px'
-                      minW='80px'
+                      minW={buttonsMinW}
                       align='center'
                       justify='flex-end'
                     >{
@@ -416,7 +422,7 @@ export default function MyAccount({ ssrUser }) {
                     >
                       <Icon as={HiOutlineMail} mr='5px' /><Text>Email:</Text>
                     </Flex>
-                    <Flex w='100%' justifyContent='left' alignItems='center' pl='20px' flexDir='column'>{
+                    <Flex w='100%' justifyContent='left' alignItems='center' pl={contentPl} flexDir='column'>{
                       editingEmail
                         ? <>
                           <FormControl id='name' isRequired isInvalid={!isEmailValid}>
@@ -443,7 +449,7 @@ export default function MyAccount({ ssrUser }) {
                     <Flex
                       h='40px'
                       pl='12px'
-                      minW='80px'
+                      minW={buttonsMinW}
                       align='center'
                       justify='flex-end'
                     >{
@@ -493,7 +499,7 @@ export default function MyAccount({ ssrUser }) {
                     }
                     </Flex>
                   </Flex>
-                  <Flex w='100%' justifyContent='space-between' alignItems='flex-start'>
+                  {!user.isOrgAdmin && <Flex w='100%' justifyContent='space-between' alignItems='flex-start'>
                     <Flex
                       h='40px'
                       minW='85px'
@@ -506,11 +512,11 @@ export default function MyAccount({ ssrUser }) {
                     >
                       <Icon as={SiDiscord} mr='5px' /><Text>Invite:</Text>
                     </Flex>
-                    <Flex h='40px' w='100%' justifyContent='left' alignItems='center' pl='20px'>{invite ? <Link color='#235fa9' href={invite} target='_blank' >Join to Discord<ExternalLinkIcon fontSize='1rem' ml='5px' pos='relative' top='-2px'/></Link> : 'N/A'}</Flex>
+                    <Flex h='40px' w='100%' justifyContent='left' alignItems='center' pl={contentPl}>{invite ? <Link color='#235fa9' href={invite} target='_blank' >Join Discord<ExternalLinkIcon fontSize='1rem' ml='5px' pos='relative' top='-2px'/></Link> : ' ... loading'}</Flex>
                     <Flex
                       h='40px'
                       pl='12px'
-                      minW='80px'
+                      minW={buttonsMinW}
                       align='center'
                       justify='flex-end'
                     >
@@ -526,7 +532,7 @@ export default function MyAccount({ ssrUser }) {
                         {ExplainRenderFn}
                       </Explanation>
                     </Flex>
-                  </Flex>
+                  </Flex>}
                   <Flex w='100%' justifyContent='center' mt='50px' alignItems='center'>
                     <Heading as='h2' size='md' mt='8px' textTransform='uppercase' fontSize='1rem' textAlign='center' pos='relative'>
                       <Text as='span' lineHeight='1.5rem'>danger zone</Text>
