@@ -23,8 +23,10 @@ import { GiTechnoHeart } from 'react-icons/gi'
 import { MdTimeline } from 'react-icons/md'
 import { NewsletterCard } from 'components/NewsletterCard'
 import { GoTools } from 'react-icons/go'
+import DiscordWidget from 'components/Discord'
 
 const fontSizes = ['2.7rem', '2.9rem', '65px', '80px']
+const insideFontSizes = ['2.7rem', '2.9rem', '60px', '70px']
 const headingLh = ['2.8rem', '3.1rem', '68px', '83px']
 const headingTextStyles = {
   ['-webkit-background-clip']: 'text',
@@ -631,24 +633,43 @@ export default function Index() {
       )}
       {user.loggedIn && (
         <Flex
-          h='calc(100vh - 146px)'
+          h='auto'
           w='100%'
           bg='transparent'
-          justify='center'
+          direction='column'
+          align='center'
           fontFamily='Inter,"Trebuchet MS",Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
         >
           <Heading
+            maxW='1200px'
             as='h1'
+            mt={headingMts}
             color='transparent'
             textAlign='center'
             letterSpacing='1px'
-            fontSize={fontSizes}
-            fontWeight='bold'
+            lineHeight={headingLh}
+            fontSize={insideFontSizes}
+            fontWeight='700'
             textDecoration='none'
             bg='linear-gradient(-70deg,#a2facf,#64acff)'
             bgClip='text'
             {...(headingTextStyles)}
-          >Welcome Inside Developer</Heading>
+          >
+            Welcome inside
+          </Heading>
+          <Flex direction='column' w='100%' mt='50px' color='#64acff'>
+            <Flex direction='row' w='100%'>
+              <Flex w='20%'></Flex>
+              <Flex w='60%' justify='center'></Flex>
+              <Flex w='20%'></Flex>
+            </Flex>
+            <Flex direction='row' w='100%' mt='30px'>
+              <Flex w='20%'></Flex>
+              <Flex w='60%' justify='center'><Text>CHECK THE LATEST FULL CONTEXT NEWS</Text></Flex>
+              <Flex w='20%' justify='flex-end' mr='64px'><DiscordWidget serverId='720263958262710332'/></Flex>
+            </Flex>
+          </Flex>
+
         </Flex>
       )}
     </>

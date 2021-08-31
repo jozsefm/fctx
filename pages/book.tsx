@@ -49,7 +49,6 @@ export default function BookOverview() {
           boxShadow='xl'
           minH='150px'
           p='20px'
-          
         >
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
@@ -91,7 +90,6 @@ export default function BookOverview() {
           boxShadow='xl'
           minH='150px'
           p='20px'
-          
         >
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
@@ -132,7 +130,6 @@ export default function BookOverview() {
           boxShadow='xl'
           minH='150px'
           p='20px'
-          
         >
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
@@ -175,7 +172,6 @@ export default function BookOverview() {
           boxShadow='xl'
           minH='150px'
           p='20px'
-          
         >
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
@@ -218,7 +214,6 @@ export default function BookOverview() {
           boxShadow='xl'
           minH='150px'
           p='20px'
-          
         >
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
@@ -259,7 +254,6 @@ export default function BookOverview() {
           boxShadow='xl'
           minH='150px'
           p='20px'
-          
         >
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
@@ -301,7 +295,6 @@ export default function BookOverview() {
           boxShadow='xl'
           minH='150px'
           p='20px'
-          
         >
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
@@ -343,7 +336,6 @@ export default function BookOverview() {
           boxShadow='xl'
           minH='150px'
           p='20px'
-          
         >
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
@@ -385,7 +377,6 @@ export default function BookOverview() {
           boxShadow='xl'
           minH='150px'
           p='20px'
-          
         >
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
@@ -427,7 +418,6 @@ export default function BookOverview() {
           boxShadow='xl'
           minH='150px'
           p='20px'
-          
         >
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
@@ -469,7 +459,6 @@ export default function BookOverview() {
           boxShadow='xl'
           minH='150px'
           p='20px'
-          
         >
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
@@ -511,7 +500,6 @@ export default function BookOverview() {
           boxShadow='xl'
           minH='150px'
           p='20px'
-          
         >
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
@@ -552,7 +540,6 @@ export default function BookOverview() {
           boxShadow='xl'
           minH='150px'
           p='20px'
-          
         >
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
@@ -594,7 +581,6 @@ export default function BookOverview() {
           boxShadow='xl'
           minH='150px'
           p='20px'
-          
         >
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
@@ -636,7 +622,6 @@ export default function BookOverview() {
           boxShadow='xl'
           minH='150px'
           p='20px'
-          
         >
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
@@ -677,7 +662,6 @@ export default function BookOverview() {
           boxShadow='xl'
           minH='150px'
           p='20px'
-          
         >
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
@@ -718,7 +702,6 @@ export default function BookOverview() {
           boxShadow='xl'
           minH='150px'
           p='20px'
-          
         >
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
@@ -759,7 +742,6 @@ export default function BookOverview() {
           boxShadow='xl'
           minH='150px'
           p='20px'
-          
         >
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>

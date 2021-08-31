@@ -6,6 +6,7 @@ import { useRouter } from 'next/router'
 import { SiteFooter } from './SiteFooter'
 import { footerHeight } from 'constants/footer'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
+import { UserContext } from 'contexts/UserProvider'
 
 const wavyPaths = ['/', '/signup']
 const waveTop = { index: ['216px'], default: ['264px'], accountType: ['264px'], account: ['264px'], finishSignup: ['264px'] }
@@ -47,7 +48,7 @@ const defaultHeaderBackground = {
 }
 
 const mobileBackgroundHeight = { index: '270px', blog: '270px', signup: '435px', accountType: '530px', account: '220px', finishSignup: '375px' }
-const backgroundHeights = { index: '377px', blog: '377px', signup: '425px', accountType: '425px', account: '425px', finishSignup: '425px' }
+const backgroundHeights = { index: '400px', blog: '377px', signup: '425px', accountType: '425px', account: '425px', finishSignup: '425px' }
 const signupSiteMarginTops = ['74px !important', '74px !important', '100px !important', '91px !important']
 const generictSiteMarginTops = ['64px !important', '64px !important', '100px !important', '91px !important']
 export const siteMarginTops = {
@@ -64,15 +65,16 @@ export default function SiteLayout(props) {
   const router = useRouter()
   const isMobile: boolean = useBreakpointValue({ base: true, sm: true, md: false })
   const { bgView } = useContext(BackgroundContext)
-  const [ atTop, setAtTop ] = useState(true)
+  const [atTop, setAtTop] = useState(true)
+  const { user } = useContext(UserContext)
 
   const { isWavy, pageMaxWidth, onBookView } = useMemo(() => {
     return {
-      isWavy: wavyPaths.includes(router.pathname),
+      isWavy: router.pathname === '/signup' || (router.pathname === '/' && !user.loggedIn),
       pageMaxWidth: { xl: '100%' },
       onBookView: router.pathname === '/continue'
     }
-  }, [router.pathname])
+  }, [router.pathname, user])
 
   useEffect(() => {
     const onScroll = function () {
@@ -104,7 +106,7 @@ export default function SiteLayout(props) {
       h='100%'
       minH='100vh'
       mb={isMobile ? null : footerHeight}
-      background='white'
+      background={router.pathname === '/' && user.loggedIn ? 'black' : 'white'}
       pos='relative'
       zIndex='var(--root-z)'
       boxShadow={isMobile ? null : '0 0 30px #2b2b2bb9'}

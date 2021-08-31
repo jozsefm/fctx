@@ -166,7 +166,7 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, bookView}) => (
     </>)}
     <HeaderMenuItem to='/'><Text as='a'>{isMobile && <ChevronRightIcon />}Home</Text></HeaderMenuItem>
     <HeaderMenuItem to='/book'><Text as='a'>{isMobile && <ChevronRightIcon />}Book</Text></HeaderMenuItem>
-    <HeaderMenuItem to='/features'><Text as='a'>{isMobile && <ChevronRightIcon />}Featuers</Text></HeaderMenuItem>
+    <HeaderMenuItem to='/features'><Text as='a'>{isMobile && <ChevronRightIcon />}Features</Text></HeaderMenuItem>
     <HeaderMenuItem to='/blog'><Text as='a'>{isMobile && <ChevronRightIcon />}Blog</Text></HeaderMenuItem>
     {!isMobile && (<>
       <HeaderMenuItem noNav>
@@ -506,6 +506,34 @@ const Header = (props) => {
           <NextLink href='/signup' passHref>
             <Link display='flex' justifyContent='flex-start' alignItems='center' onClick={toggleMenu} border='1px solid' borderColor='blue.500' bg='blue.500' borderRadius='4px' p='2px 10px' w='115px'>
               <Icon as={FiUserPlus} w='1.2rem' h='1.2rem' mr='5px' /> Sign up
+            </Link>
+          </NextLink>
+        </Flex>
+      )}
+      {isMobile && user.loggedIn && showMenu && (
+        <Flex
+          w='100%'
+          fontSize='1.25rem'
+          mb={{ base: 4, md: 0 }}
+          mt='25px'
+          borderRadius='3px'
+          justify='flex-end'
+          align='flex-start'
+          direction='column'
+          color='white'
+        >
+          <Flex fontSize='0.9rem' align='center' mb='1' wrap='wrap' color='#adb7bb' justify='space-between' w='100%'>
+            <Text>HELP</Text>
+          </Flex>
+          <Divider mb='4' borderColor='#adb7bb' opacity='1'/>
+          <NextLink href='/faq' passHref>
+            <Link display='flex' justifyContent='flex-start' alignItems='center' onClick={toggleMenu} mb='4'>
+              <Text as='a' fontStyle='italic'>{isMobile && <ChevronRightIcon />}FAQ</Text>
+            </Link>
+          </NextLink>
+          <NextLink href='/support' passHref>
+            <Link display='flex' justifyContent='flex-start' alignItems='center' onClick={toggleMenu}>
+              <Text as='a' fontStyle='italic'>{isMobile && <ChevronRightIcon />}Support</Text>
             </Link>
           </NextLink>
         </Flex>
