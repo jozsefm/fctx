@@ -276,6 +276,7 @@
   margin-right: 0;
   position: relative;
   left: -15px;
+  white-space: nowrap;
 }
 
 #page-wrapper.chapter-12 .notion-table {

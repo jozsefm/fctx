@@ -8,7 +8,7 @@ import { newsEntriesData } from 'constants/newsEntires';
 export function News() {
   return (
     <Container maxW={'5xl'} py={12}>
-      <SimpleGrid columns={{ base: 1, md: 2 }} spacing={10}>
+      <SimpleGrid columns={{ base: 1, md: 2 }} spacing={12}>
         <NewsEntry
           type='message'
           heading='Guide for new Full Context Development members'
@@ -40,7 +40,7 @@ export function News() {
         />
 
         <NewsEntry
-          type='message'
+          type='update'
           heading='The first blog posts are out'
           summary='Asd kjasdh kjashgjklasdhf gaskjldhf asdjklfh aklsdjfh askldjfhaskdjfhaskdjfasdlkfhjjkasdfh kasdhf kljas dhfk'
           date={newsEntriesData.release.date}

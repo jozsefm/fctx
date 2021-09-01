@@ -59,7 +59,7 @@ const getSuccessMessage = action => {
   }
 }
 
-const menuTextFontSizes = ['1.25rem', '1.25rem', '1rem']
+const menuTextFontSizes = ['1.05rem', '1.05rem', '1rem']
 
 const SimpleMenuItem = (props) => {
   const { children, isLast, to = '/', icon, noNav, ...rest } = props
@@ -202,7 +202,7 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, bookView}) => (
   </>
 )
 
-const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, bookView}) => (
+const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, bookView, isOnStickyPage }) => (
   <>
     {isMobile && (<>
       <Flex fontSize='0.9rem' align='center' mb='1' wrap='wrap' color='#adb7bb'>
@@ -217,8 +217,8 @@ const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, bookView}) 
       <Text pos='relative' as='a' target='_blank'>
         {isMobile && <ChevronRightIcon pos='absolute' top='0' />}
         <Text
-          ml={isMobile ? '15px' : null}
-          bg={`url(/discord${isMobile || atTop || bookView ? '' : '-dark'}.svg) 50% no-repeat`}
+          ml={isMobile ? '12px' : null}
+          bg={`url(/discord${isMobile || atTop || bookView || (isOnStickyPage && user.loggedIn) ? '' : '-dark'}.svg) 50% no-repeat`}
           w='99px'
           h='27px'
           backgroundSize='88px 27px'
@@ -238,8 +238,8 @@ const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, bookView}) 
           size={isMobile ? 'md' : 'sm'}
           variant='outline'
           rounded='md'
-          color={bookView ? 'white' : (isMobile && showMenu) ? 'white' : !atTop ? 'black' : 'white'}
-          borderColor={bookView ? 'white' : (isMobile && showMenu) ? 'white' : !atTop ? 'black' : 'white'}
+          color={bookView ? 'white' : (isMobile && showMenu) ? 'white' : isOnStickyPage && user.loggedIn ? 'white' : !atTop ? 'black' : 'white'}
+          borderColor={bookView ? 'white' : (isMobile && showMenu) ? 'white' : isOnStickyPage && user.loggedIn ? 'white' : !atTop ? 'black' : 'white'}
           _hover={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
           _active={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
           transition='none'
@@ -393,8 +393,8 @@ const Header = (props) => {
   }, [email, action, team])
 
   const menuState = useMemo(() => {
-    return getMenuState({isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage, bgView})
-  }, [isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage, bgView])
+    return getMenuState({isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage, bgView, user})
+  }, [isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage, bgView, user])
 
   const onMobileLogin = useCallback(() => {
     toggleMenu()
@@ -440,7 +440,7 @@ const Header = (props) => {
       {isMobile && user.loggedIn && showMenu && (
         <Flex
           w='100%'
-          fontSize='1.25rem'
+          fontSize='1.05rem'
           mb={{ base: 4, md: 0 }}
           mt='25px'
           borderRadius='3px'
@@ -489,21 +489,21 @@ const Header = (props) => {
           justify={menuFlexContainerJustifys}
           direction={menuFlexContainerDirections}
           pt={menuFlexContainerPaddingTs}
-          mt={isMobile ? '10px' : null}
+          
           fontStyles={!isMobile ? fontStyles : null} //custom stuff used in the styled component
           fontFamily='Rubik, Helvetica Neue, Helvetica, Arial, sans-serif;'
           fontWeight='400'
         >
           {!user.loggedIn
             ? <MenuWithoutSession onOpen={onOpen} isMobile={isMobile} atTop={atTop} showMenu={showMenu} bookView={bookView}/>
-            : <MenuWithSession onLogout={onLogout} user={user} isMobile={isMobile} atTop={atTop} showMenu={showMenu} bookView={bookView} />
+            : <MenuWithSession onLogout={onLogout} user={user} isMobile={isMobile} atTop={atTop} showMenu={showMenu} bookView={bookView} isOnStickyPage={isOnStickyPage}/>
           }
         </MenuFlexContainer>
       </Box>
       {isMobile && !user.loggedIn && showMenu && (
         <Flex
           w='100%'
-          fontSize='1.25rem'
+          fontSize='1.05rem'
           mb={{ base: 4, md: 0 }}
           mt='25px'
           borderRadius='3px'
@@ -529,7 +529,7 @@ const Header = (props) => {
       {isMobile && user.loggedIn && showMenu && (
         <Flex
           w='100%'
-          fontSize='1.25rem'
+          fontSize='1.05rem'
           mb={{ base: 4, md: 0 }}
           mt='25px'
           borderRadius='3px'
@@ -580,15 +580,15 @@ function getTransition(isNavigating, isMobile) {
   return 'padding 0.6s ease-out'
 }
 
-function getMenuState({ isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage, bgView }) {
+function getMenuState({ isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage, bgView, user }) {
   atTop = isMobile ? !isOnStickyPage ? false : atTop : atTop
   return {
     h: isMobile && showMenu ? '100%' : null,
-    p: showMenu ? 8 : padding || (atTop ? isMedium ? 4 : 8 : isMedium ? 1 : 4),
-    bb: !bookView && !atTop ? '1px solid rgba(150,150,150,0.7)' : null,
-    bgc: (showMenu ? 'black' : bookView ? background : atTop ? bgView === 'blogPost' && !isMobile ? '#0000008f' : background : bgView === 'blogPost' && !isMobile ? '#ffffffd4' : 'white') + ' !important',
-    c: bookView ? 'white' : (isMobile && showMenu) || atTop ? 'white' : 'rgb(55, 65, 81)',
-    ls: isMobile && !showMenu && atTop ? '33px' : null,
-    mc: bookView ? 'white' : atTop || showMenu ? 'white' : 'rgb(55, 65, 81)'
+    p: isOnStickyPage && user.loggedIn ? 8 : showMenu ? 8 : padding || (atTop ? isMedium ? 4 : 8 : isMedium ? 1 : 4),
+    bb: !bookView && !atTop && !(isOnStickyPage && user.loggedIn) ? '1px solid rgba(150,150,150,0.7)' : null,
+    bgc: isOnStickyPage && user.loggedIn ? 'black' : (showMenu ? 'black' : bookView ? background : atTop ? bgView === 'blogPost' && !isMobile ? '#0000008f' : background : bgView === 'blogPost' && !isMobile ? '#ffffffd4' : 'white') + ' !important',
+    c: isOnStickyPage && user.loggedIn ? 'white' : bookView ? 'white' : (isMobile && showMenu) || atTop ? 'white' : 'rgb(55, 65, 81)',
+    ls: isMobile && (isOnStickyPage && user.loggedIn) ? null : isMobile && !showMenu && atTop ? '33px' : null,
+    mc: bookView ? 'white' : atTop || showMenu || (isMobile && isOnStickyPage && user.loggedIn) ? 'white' : 'rgb(55, 65, 81)'
   }
 }

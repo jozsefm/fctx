@@ -12,7 +12,7 @@ import { AiFillPushpin } from 'react-icons/ai'
 
 export function NewsEntry({type, heading, summary, date, pinned = false}) {
   return (
-    <Stack spacing={4}>
+    <Stack spacing={4} mb={8}>
       <Flex justify='space-between' align='center'>
         <Text
           textTransform={'uppercase'}

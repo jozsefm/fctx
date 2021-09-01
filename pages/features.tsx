@@ -259,7 +259,7 @@ export default function Features() {
             creating a community of people who's willing to improve the ideas and approach of the book through collaboration is one of my main goals.
             <br />
             <br />
-            More conditions apply, detailed in the Terms of Service to prevent abuse or fraud. In essence: don't do harm with the profile data.
+            More conditions apply, detailed in the Terms of Service to prevent abuse or fraud.
           </Text>
         </Flex>
 
