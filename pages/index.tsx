@@ -23,7 +23,8 @@ import { GiTechnoHeart } from 'react-icons/gi'
 import { MdTimeline } from 'react-icons/md'
 import { NewsletterCard } from 'components/NewsletterCard'
 import { GoTools } from 'react-icons/go'
-import DiscordWidget from 'components/Discord'
+import { HiBookOpen } from 'react-icons/hi'
+import { News } from 'components/News'
 
 const fontSizes = ['2.7rem', '2.9rem', '65px', '80px']
 const insideFontSizes = ['2.7rem', '2.9rem', '60px', '70px']
@@ -635,13 +636,13 @@ export default function Index() {
         <Flex
           h='auto'
           w='100%'
+          mb='100px'
           bg='transparent'
           direction='column'
           align='center'
           fontFamily='Inter,"Trebuchet MS",Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
         >
           <Heading
-            maxW='1200px'
             as='h1'
             mt={headingMts}
             color='transparent'
@@ -658,15 +659,19 @@ export default function Index() {
             Welcome inside
           </Heading>
           <Flex direction='column' w='100%' mt='50px' color='#64acff'>
-            <Flex direction='row' w='100%'>
-              <Flex w='20%'></Flex>
-              <Flex w='60%' justify='center'></Flex>
-              <Flex w='20%'></Flex>
+            <Flex direction='row' w='100%' justify='center'>
+              <Flex as='a' href='/book' justify='center' align='center' color='#64acff' border='3px solid #64acff' py='1' px='2' borderRadius='8' h='50px'>
+                <Icon fontSize='2.5rem' as={HiBookOpen} mr='10px'/>
+                <Text textAlign='center' fontSize='1.2rem'>
+                  Go to the book ➞
+                </Text>
+              </Flex>
             </Flex>
-            <Flex direction='row' w='100%' mt='30px'>
-              <Flex w='20%'></Flex>
-              <Flex w='60%' justify='center'><Text>CHECK THE LATEST FULL CONTEXT NEWS</Text></Flex>
-              <Flex w='20%' justify='flex-end' mr='64px'><DiscordWidget serverId='720263958262710332'/></Flex>
+            <Flex direction='row' w='100%' mt='30px' color='#7eb1ea' justify='center'>
+              <Flex justify='center'><Text mt='25px'>CHECK THE LATEST FULL CONTEXT NEWS</Text></Flex>
+            </Flex>
+            <Flex direction='row' w='100%' mt='30px' color='#7eb1ea' justify='center'>
+              <News />
             </Flex>
           </Flex>
 

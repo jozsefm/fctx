@@ -213,6 +213,22 @@ const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, bookView}) 
     <HeaderMenuItem to='/'><Text as='a'>{isMobile && <ChevronRightIcon />}Home</Text></HeaderMenuItem>
     <HeaderMenuItem to='/book'><Text as='a'>{isMobile && <ChevronRightIcon />}Book</Text></HeaderMenuItem>
     <HeaderMenuItem to='/blog'><Text as='a'>{isMobile && <ChevronRightIcon />}Blog</Text></HeaderMenuItem>
+    <HeaderMenuItem to='https://discord.com/channels/720263958262710332' skipStyle>
+      <Text pos='relative' as='a' target='_blank'>
+        {isMobile && <ChevronRightIcon pos='absolute' top='0' />}
+        <Text
+          ml={isMobile ? '15px' : null}
+          bg={`url(/discord${isMobile || atTop || bookView ? '' : '-dark'}.svg) 50% no-repeat`}
+          w='99px'
+          h='27px'
+          backgroundSize='88px 27px'
+          display='inline-block'
+          color='white'
+          pos='relative'
+          top='5px'
+        ></Text>
+      </Text>
+    </HeaderMenuItem>
     {!isMobile && <HeaderMenuItem noNav skipStyle>
       <Menu placement='bottom-start'>
         <MenuButton
