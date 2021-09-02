@@ -277,10 +277,6 @@ const menuFlexContainerDirections = ['column', 'column', 'row', 'row']
 const menuFlexContainerPaddingTs = [4, 4, 0, 0]
 const menuFlexContainerAlign = { base: 'flex-start', md: 'center' }
 
-const HeaderWithProvider = (props) => <HeaderProvider>
-  <Header {...props}/>
-</HeaderProvider>
-
 const Header = (props) => {
   const { background, padding, fontStyles, bookView, atTop } = props
   const { user, loggedOut } = useContext(UserContext)
@@ -554,7 +550,8 @@ const Header = (props) => {
           </NextLink>
         </Flex>
       )}
-      <Modal isOpen={isOpen} onClose={onClose} isCentered size={modalContent === ModalViews.CAPTCHA_VIEW ? 'xl' : 'sm'} >
+      {/* @ts-ignore */}
+      <Modal isOpen={isOpen} onClose={onClose} isCentered size={modalContent === ModalViews.CAPTCHA_VIEW ? 'xl' : 'sm'} preserveScrollBarGap='false'>
         <ModalOverlay />
         <StyledModalContent w={modalWidths}>
           {(modalContent === ModalViews.SIGNIN_VIEW) && <LogInModalContent onNavigation={setModalContent} onModalClose={onModalClose} loginParams={loginParams}/>}
@@ -566,14 +563,10 @@ const Header = (props) => {
   )
 }
  
-export default HeaderWithProvider
+export default Header
 
 function getTransition(isNavigating, isMobile) {
-  if (isNavigating) {
-    return null
-  }
-
-  if (isMobile) {
+  if (isNavigating || isMobile) {
     return null
   }
 
@@ -584,7 +577,7 @@ function getMenuState({ isMobile, showMenu, padding, atTop, isMedium, bookView, 
   atTop = isMobile ? !isOnStickyPage ? false : atTop : atTop
   return {
     h: isMobile && showMenu ? '100%' : null,
-    p: isOnStickyPage && user.loggedIn ? 8 : showMenu ? 8 : padding || (atTop ? isMedium ? 4 : 8 : isMedium ? 1 : 4),
+    p: isOnStickyPage && user.loggedIn ? (isMedium ? 4 : 8) : showMenu ? 8 : padding || (atTop ? isMedium ? 4 : 8 : isMedium ? 1 : 4),
     bb: !bookView && !atTop && !(isOnStickyPage && user.loggedIn) ? '1px solid rgba(150,150,150,0.7)' : null,
     bgc: isOnStickyPage && user.loggedIn ? 'black' : (showMenu ? 'black' : bookView ? background : atTop ? bgView === 'blogPost' && !isMobile ? '#0000008f' : background : bgView === 'blogPost' && !isMobile ? '#ffffffd4' : 'white') + ' !important',
     c: isOnStickyPage && user.loggedIn ? 'white' : bookView ? 'white' : (isMobile && showMenu) || atTop ? 'white' : 'rgb(55, 65, 81)',

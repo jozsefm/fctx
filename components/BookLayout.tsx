@@ -394,7 +394,7 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
   )
 })
 
-export default function BookLayout(props) {
+export default function BookLayout({children}) {
   const [pageLoaded, setPageLoaded] = useState(false)
   const [pageLoadedSet, setPageLoadedSet] = useState(false)
   const [closeToc, setCloseToc] = useState(false)
@@ -622,8 +622,8 @@ export default function BookLayout(props) {
   )
 
   const propsChildren = useMemo(() => {
-    return cloneElement(props.children, { darkMode: darkMode.value })
-  }, [props.children, darkMode.value])
+    return cloneElement(children, { darkMode: darkMode.value })
+  }, [children, darkMode.value])
 
   const toggleReadMode = useCallback(() => {
     setReadMode(!readMode)

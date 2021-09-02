@@ -1,7 +1,7 @@
 import { createContext, useCallback, useState } from 'react'
 
 const init = {
-  onClick: () => {}
+  onClick: () => { }
 }
 
 export const HeaderContext = createContext(init as any)

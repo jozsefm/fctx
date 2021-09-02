@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router'
-import { ChakraProvider, theme } from '@chakra-ui/react'
+import { ChakraProvider, Spinner, theme } from '@chakra-ui/react'
 import SiteLayout from 'components/SiteLayout'
 import BookLayout from 'components/BookLayout'
 import setCookies from 'lib/cookies'
@@ -9,6 +9,7 @@ import { UserProvider } from 'contexts/UserProvider'
 import { MobileProvider } from 'contexts/MobileProvider'
 import { BackgroundProvider } from 'contexts/BackgroundProvider'
 import { NavigationProvider } from 'contexts/NavigationProvider'
+import { HeaderProvider } from 'contexts/HeaderProvider'
 import Head from 'next/head'
 import 'styles/global.css'
 import 'styles/notion.css'
@@ -18,7 +19,6 @@ function FullContextDevelopment({ Component, pageProps }) {
   const router = useRouter()
   const isBook = router.pathname.startsWith('/book')
   const Layout = useMemo(() => isBook ? BookLayout : SiteLayout, [isBook])
-  const [ isLoading, setIsLoading ] = useState(false)
 
   useEffect(() => {
     setCookies()
@@ -35,11 +35,11 @@ function FullContextDevelopment({ Component, pageProps }) {
             <MobileProvider>
               <BackgroundProvider>
                 <NavigationProvider>
-                  {isLoading ? 'LOADING' : (
+                  <HeaderProvider>
                     <Layout>
                       <Component {...pageProps} />
                     </Layout>
-                  )}
+                  </HeaderProvider>
                 </NavigationProvider>
               </BackgroundProvider>
             </MobileProvider>
