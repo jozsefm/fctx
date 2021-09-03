@@ -67,6 +67,91 @@ const AlternateCheckStyle = {
   bg: '#404040',
 }
 
+const SmallCapitalBlue = styled.h5`
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 24px;
+  margin-bottom: 12px;
+  letter-spacing: 1.5px;
+  color: rgb(37, 99, 255);
+  text-transform: uppercase;
+`
+const Slogan = styled.h2`
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 700;
+  color: rgb(15, 33, 55);
+  margin: 0px;
+  letter-spacing: -1px;
+`
+const Outermost = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  -webkit-box-pack: justify;
+  justify-content: space-between;
+  max-width: 100%;
+  width: 100%;
+  margin: 0px auto -30px;
+  -webkit-font-smoothing: antialiased;
+  text-shadow: rgb(0 0 0 / 0%) 1px 1px 1px;
+  font-family: Roboto, sans-serif;
+
+  @media screen and (min-width: 62em) {
+    max-width: 906px;
+  }
+`
+const RevealWrapper = styled.div`
+  width: calc(100% - 27px);
+  margin: 15px 0px 30px;
+
+  @media screen and (min-width: 48em) {
+    width: calc(33.3333% - 15px);
+  }
+
+  @media screen and (min-width: 62em) {
+    width: calc(33.3333% - 27px);
+  }
+`
+const FirstCol = styled.div`
+  --color: #F55767;
+  text-align: center;
+`
+const SecondCol = styled(FirstCol)`
+  --color: #2563FF;
+`
+const ThirdCol = styled(FirstCol)`
+  --color: #40975F;
+`
+const ColUpper = styled.div`
+  max-width: 115px;
+  margin: 0px auto 27px;
+  position: relative;
+`
+const IconImage = styled.img`
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  margin: 0px;
+`
+const ColLower = styled.div`
+  max-width: 375px;
+  margin: 0px auto;
+`
+const ColLowerHeader = styled.h3`
+  color: var(--color);
+  font-size: 17px;
+  line-height: 28px;
+  font-weight: 500;
+  margin-bottom: 15px;
+`
+const ColLowerText = styled.p`
+  color: rgba(52, 61, 72, 0.8);
+  font-size: 15px;
+  line-height: 26px;
+  padding: 0px 10px;
+  margin: 0px;
+`
+
 export default function Index() {
   const { user } = useContext(UserContext)
   const { setBgView } = useContext(BackgroundContext)
@@ -120,6 +205,52 @@ export default function Index() {
           >
             Learn the <Text as='span' color='#2850e0'>art</Text> of tech decisions
           </Text>
+
+          <Flex direction='column' w='100%' mb='100px'>
+            <Flex direction='column'>
+              <Text></Text>
+              <Text></Text>
+              <Outermost>
+                <RevealWrapper>
+                  <FirstCol>
+                    <ColUpper>
+                      <Box bg='#ffecef' borderRadius='40px'>
+                        <IconImage alt="Unlock your product sense" src="/product.svg"/>
+                      </Box>
+                    </ColUpper>
+                    <ColLower>
+                      <ColLowerHeader>Unlock your product sense</ColLowerHeader>
+                      <ColLowerText>People buy software as a product, do you develop it like that? Acquire a new perspective.</ColLowerText>
+                    </ColLower>
+                  </FirstCol>
+                </RevealWrapper>
+                <RevealWrapper>
+                  <SecondCol>
+                    <ColUpper>
+                      <Box bg='#ecf2ff' borderRadius='40px'>
+                        <IconImage alt="Ship value instead of code" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjExMCI+PGcgZGF0YS1uYW1lPSJHcm91cCA4IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtOTA1IC0xMTI0KSI+PHJlY3QgZGF0YS1uYW1lPSJSb3VuZGVkIFJlY3RhbmdsZSA1MjgiIHdpZHRoPSIxMTAiIGhlaWdodD0iMTEwIiByeD0iMzUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkwNSAxMTI0KSIgZmlsbD0iIzI1NjNmZiIgb3BhY2l0eT0iLjA5Ii8+PGltYWdlIHdpZHRoPSI0NiIgaGVpZ2h0PSI0NiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTM3IDExNTYpIiB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQUM0QUFBQXVDQVlBQUFCWHVTczNBQUFBQVhOU1IwSUFyczRjNlFBQUJXTkpSRUZVYUFYdG1XdUlWVlVVeCs4ZHMreEJWR2hSbG82UVRsa0lLVFVoZlNnRlV5c2JTYVpJS3RSSk1pcVZNVWVGdnZWQndXaDhKRXFaRWtZZzlMRFNhcXhwSm9TeU40a1ZrMzZ3S0cyb21FcDZtcmZmLzNUMlpYbm12R2J1T1Y2UkZ2eG5yYjMyMm12L3o3NTdyL09ZWXFsVUtveHFLZ3d1RkFyTm9CRU1BanZCWTExUEZmYWdxeWJ3R3NyazRqVVYxSUJYd1NwNEhTaU9uRk1hNGp1dVFWdjVpY1lVZ3Q2M3p1TmxRN3FldWJhQVN3Tno3cU05OVJUK0xBSkIwb285RDZ3bXdUSTFjcEllRnViamlOeVQ4UWRKSzFTK1I3WGlCekNHeVZNRktURm5NK1FmRDg3TmdtbHJMQWNQQi90b2Y2c1YxNTZ1bGhTWnVMeG9rQjFEK3k3UXdzVWNSUy9HcDR0YkRLd01GSEVkeEpuV2EreHZzSjgyN2JUbUNBTHY5b003MFIyK0hWVGRPSjZWRTRKalVjK0RXakNZOXIyUVB3SmFzUC9FOXdod3NsOWI1UXBhN3dEdDZhRGN3OEJuZ3M2a05oUHB6T3oyNDVhU1F6OTVwQkIvR1oxdmdZdE0wRWJHTmJrMk1TdXczY28zMU5DNUY4ZE5ZSmNMUXU4SHMvdEQyczl4bHNrVnV4VWhkRG14cndGTFdzUG4wUGVrREFsY1dsQ3RRR2RpbTdhS25POFJ0QVRUa2QrTWI1UDY4aFRtdkpMOEw0UGFpSG1haVBtYnZvZmdvMjJ6ME1YcDVEbzUxUmxvNzRKTU8zTVRRcU5KK2hMUWVZaVRlWFJ1SnY0WVRyWlJqQnVkWlI4azZzaTNBd3hQbVZkM2NGV1pzbGppWldjR3hnQ1R3LzZxcWg3ajZIc1JYR0ppNHN3bXRzakdZTUF4U1lPZEZiUi9NR04vZGJhLzBpcDVhVW5QRHlPdGZMbXNPSk45QXNrWjVLOEZYam1sclpMWEJ0S1Mxb0ZjUTd4K3BWdFJaNE10K0hSRHlvZTRFak9CVnRZVEpsYkowNTVPUy9vQnhqK2h3WXpWalVtSFdLSmZVcVhUZXg2UXprMllXQ1Z2TzZoTk9jbURqclFmYjIrTVExMk9YTGFLU3c3cGtkaXZnL0tFcmk5RWF3c3NnUFRhUUordEp2KzR2cndPcDh2L004Ym5ycEdnVlQxV0o4U1V1M01oemtxZnFSa2dvb2VvUnRBQjRrVFZvMDhQYzVrVGg3UnVMaCtnN3hkVENQV2diZ0dkYW9lSVNLZGVhVGMraXJnZUkvc3NrTDJBUVc4QVZaRlZ0T2NxQ2NRT282YUJEbUJGSlMrSjlHOTJnTE9qRG1jOWs4NXlRVEg2RUJONzVjbVBtWWwydDNIbFhrK2VRU0lIZnNHZWprOWxjZ0t3Slc4eTdRdEJtR2dSZWtrVWNSVjhJVkVnY3p1a3R2cUJkd1lHRkdtM0VuT1VtTFdnQjFzWE54NzdCY1hTdmhGbEwxN3VSSWtpbmpqUUJIaDNNZ2hvYit1bEpDZ2l2NForbGJMMUVENkU5a2o3Z2Q1NDMwNnRvb2h2STRPUUpBY2hvam90bVFqaVhoclcwZjgyK0JLVWhmRnRYTlFVSEhGYnBkY0xjeFR4M1NUY1ZNNmV6cmdqSVd3aC9WK0Z4WmlMNzlYTlJWMkxNelh4MDNwbGlIR1FYT2ZodXBDUUgvRjlDRnJqeUlXTXM2NHpiTVBaVVN2dStoTTFwUFcrK2h6UVhwYm9NWFlIZUFXMFEvZ2dPbk9waURpa1I4QklGZVYwbjVscThrckk2ck5HcmxJUmNaaXBVcmdIbncwUW51L1ljbEY2YXo4ZjM2Zk9sNldPdW5PbW1nTlNYeE5ZRHlaaTMrY0dRWG9ZOXJ2Z0kreGdiWGRoRmVsS1YxeTM4eTlnSUZpcG95SHlrdEgvcVd6L1ZyVGlNVlRjOWxISWtaaTRmbmZsUmJ6ZmhOSU8vSjk0MnBYS0t1NmtXSEg3d042dkY0bXNWak9ReC9MNncvVjVLMDZ0SFk1REQwRk9ic04zZzJ0VVM4TkJMeEhMelB4ejhZMVZ1d1pEbnc3MElOOG9oeS9qMER2cG0rUWNmZFMvbS9pL2pKM2FaTzVSQkhjQ3ZhODZ1UjdqVGZxdTFnMW9LUWg3UGRLSHk1VUVMVUQzVmE0eUErcklNY0cwMDVyTkJBNEpDVDRYM3dyOUswVVBSQmVIQkp6SXJtN3Q4WUVuTXNNSWJnTzBWZlRzUENzaW9Bdi84b2krdk4yem1TRHM1VVR6ZG1tcjZQdGVPd2piTHRONWlISmZTalhndUFubllneVQ2WENlRTVoVUIvOW0vZGRONzRGNldSWEI3MEEzMkFVYXFrV2F1ZlhVK1JsS1ZhME5pTmYzd0tzeTlMWC9DeWVUVFBUS2syNTJBQUFBQUVsRlRrU3VRbUNDIi8+PC9nPjwvc3ZnPg==" />
+                      </Box>
+                    </ColUpper>
+                    <ColLower>
+                      <ColLowerHeader>Ship value instead of code</ColLowerHeader>
+                      <ColLowerText>Learn how to deliver the desired outcomes instead of simply writing top quality code.</ColLowerText>
+                    </ColLower>
+                  </SecondCol>
+                </RevealWrapper>
+                <RevealWrapper>
+                  <ThirdCol>
+                    <ColUpper>
+                      <IconImage alt="Vector Editing" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTAiIGhlaWdodD0iMTEwIj48ZyBkYXRhLW5hbWU9Ikdyb3VwIDkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xMjI1IC0xMTI0KSI+PHJlY3QgZGF0YS1uYW1lPSJSb3VuZGVkIFJlY3RhbmdsZSA1MjgiIHdpZHRoPSIxMTAiIGhlaWdodD0iMTEwIiByeD0iMzUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyMjUgMTEyNCkiIGZpbGw9IiNlNGZmZWUiLz48cGF0aCBkYXRhLW5hbWU9IlNoYXBlIDEiIGQ9Ik0xMzA0LjQ3OSAxMTkwLjU4OWwtLjExOS0zLjczNWEyLjM2OSAyLjM2OSAwIDAwLTIuNDQzLTIuM2wtLjUwNy4wMTVhMjEuMjgyIDIxLjI4MiAwIDAwLTYuMTY0LTEwLjY4NmwtLjAzMi0uMDNhMjEuMzY0IDIxLjM2NCAwIDAwLTYuNDg5LTQuMjA2bDYuNTQ5LS4yYTQuNCA0LjQgMCAwMDguNS0xLjczMiA0LjQxNSA0LjQxNSAwIDAwLTEuMzgzLTMuMDc1IDQuMzUxIDQuMzUxIDAgMDAtMy4xNTQtMS4xOSA0LjQgNC40IDAgMDAtMy4wNzIgMS4zNzcgNC40NDkgNC40NDkgMCAwMC0uOTg2IDEuNjY4bC0xMS43OTEuMzUzLS4wMTMtLjRhMi4zNjggMi4zNjggMCAwMC0yLjQ0My0yLjNsLTMuNzc0LjEwNWEyLjM1NyAyLjM1NyAwIDAwLTIuMjkyIDIuNDM4bC4wMTMuNC0xMS43OTEuMzU0YTQuNCA0LjQgMCAwMC04LjUgMS43MzIgNC40IDQuNCAwIDAwOC41ODYgMS4yMTJsNi41NDktLjJhMjEuNDUxIDIxLjQ1MSAwIDAwLTExLjcxMiAxNS42NTNsLS42My4wMTlhMi4zNzcgMi4zNzcgMCAwMC0yLjMgMi40NDZsLjExOSAzLjc1YTIuMzY4IDIuMzY4IDAgMDAyLjQ0MyAyLjNsMy43NTEtLjExMmEyLjM3OCAyLjM3OCAwIDAwMi4zLTIuNDQ2bC0uMTE5LTMuNzUxYTIuMzY3IDIuMzY3IDAgMDAtMi40NDMtMi4zaC0uMTA4YTE4LjUyNyAxOC41MjcgMCAwMTE0LjIwNy0xNC4zNjYgMi4yNzEgMi4yNzEgMCAwMC41MTUuNzA4IDIuMzY2IDIuMzY2IDAgMDAxLjcuNjQybDMuNzUxLS4xMTJhMi4zNyAyLjM3IDAgMDAyLjEyMi0xLjQ4IDE4LjYgMTguNiAwIDAxMTUuMDkzIDEzLjQ4OGwtLjIzMS4wMDdhMi4zNzggMi4zNzggMCAwMC0yLjMgMi40NDZsLjExOSAzLjc1YTIuMzY4IDIuMzY4IDAgMDAyLjQ0MyAyLjNsMy43NTEtLjExMmEyLjM1NCAyLjM1NCAwIDAwMi4yODUtMi40M3ptLTQzLjc1My43NThsLTIuNjI5LjA3OS0uMDg0LTIuNjI5IDIuNjI5LS4wNzl6bTM4LjU4My0yNC45NmExLjQ1NiAxLjQ1NiAwIDExLTEuNDE0IDEuNSAxLjQ1MiAxLjQ1MiAwIDAxLjQtMS4wNDIgMS40NzIgMS40NzIgMCAwMTEuMDE0LS40NTh6bS00MC4yODMgNC4xMzhhMS40NTYgMS40NTYgMCAxMTEuNDE0LTEuNSAxLjQ1NyAxLjQ1NyAwIDAxLTEuNDE1IDEuNTAxem0xOC44NzMtLjcxOWwtLjA4NC0yLjYyOSAyLjYyOS0uMDc5LjA0MiAxLjMwNy4wNDIgMS4zMDd6bTIxLjAwNiAyMC4zODhsLS4wODQtMi42MjkgMi42MjktLjA3OC4wODQgMi42Mjl6IiBmaWxsPSIjNDA5NzVmIi8+PC9nPjwvc3ZnPg=="/>
+                    </ColUpper>
+                    <ColLower>
+                      <ColLowerHeader>Master the business</ColLowerHeader>
+                      <ColLowerText>Understand the different ways how your work affects the financial performace of the created software.</ColLowerText>
+                    </ColLower>
+                  </ThirdCol>
+                </RevealWrapper>
+              </Outermost>
+            </Flex>
+          </Flex>
 
           <Flex maxW='620px' direction='column' align='center' >
             <Text textAlign='center' fontSize={introIconFs} color='black' mb='15px'>

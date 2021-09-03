@@ -407,7 +407,6 @@ const Header = (props) => {
       w='100%'
       h={menuState.h}
       p={menuState.p}
-      borderBottom={menuState.bb}
       bg={null}
       backgroundColor={menuState.bgc}
       color={menuState.c}
@@ -578,7 +577,6 @@ function getMenuState({ isMobile, showMenu, padding, atTop, isMedium, bookView, 
   return {
     h: isMobile && showMenu ? '100%' : null,
     p: isOnStickyPage && user.loggedIn ? (isMedium ? 4 : 8) : showMenu ? 8 : padding || (atTop ? isMedium ? 4 : 8 : isMedium ? 1 : 4),
-    bb: !bookView && !atTop && !(isOnStickyPage && user.loggedIn) ? '1px solid rgba(150,150,150,0.7)' : null,
     bgc: isOnStickyPage && user.loggedIn ? 'black' : (showMenu ? 'black' : bookView ? background : atTop ? bgView === 'blogPost' && !isMobile ? '#0000008f' : background : bgView === 'blogPost' && !isMobile ? '#ffffffd4' : 'white') + ' !important',
     c: isOnStickyPage && user.loggedIn ? 'white' : bookView ? 'white' : (isMobile && showMenu) || atTop ? 'white' : 'rgb(55, 65, 81)',
     ls: isMobile && (isOnStickyPage && user.loggedIn) ? null : isMobile && !showMenu && atTop ? '33px' : null,
