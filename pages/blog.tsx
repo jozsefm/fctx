@@ -75,7 +75,7 @@ export async function getStaticProps() {
       const buffer = Buffer.from(fileContents, 'utf-8')
       encodedSvgs[file.replace('.svg', '')] = buffer.toString('base64')
     })
-    encodedSvgs['author'] = getBase64Svg('/preview/joe3.svg')
+    encodedSvgs['author'] = getBase64Svg('/preview/joe2.svg')
   } catch (err) {
       console.log(err)
   }

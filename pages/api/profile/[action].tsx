@@ -4,6 +4,7 @@ import { generalRequestHandler } from 'lib/api/general'
 import { handleUpdateUserNameRequest } from 'lib/api/profile/handleUpdateUserNameRequest'
 import { handleUpdateEmailRequest } from 'lib/api/profile/handleUpdateEmailRequest'
 import { handleInviteRequest } from 'lib/api/profile/handleInviteRequest'
+import { handleDeleteProfileRequest } from 'lib/api/profile/handleDeleteProfileRequest'
 
 const actionTypes = ['get', 'update-name', 'update-email', 'delete-account', 'get-invite']
 const allowedMethods = ['POST']
@@ -48,6 +49,11 @@ export default withSession(async (req, res) => {
     }
 
     return res.status(status).json(response)
+  }
+
+  if (action === 'delete-account') {
+    const { status, message } = await handleDeleteProfileRequest(req, logger)
+    return res.status(status).json({ message })
   }
 
   return res.end() // just to make sure it won't hang in some weird and mystical case

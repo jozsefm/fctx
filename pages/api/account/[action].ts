@@ -212,7 +212,6 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     if (!isTeamAccount) {
       try {
         discordInvite = await createDiscordInvite()
-        console.log(discordInvite)
       } catch (error) {
         logger.send({message: `error while generating Discord invite for user by inviteToken`, db: 'fauna', error})
         return res.status(500).send('061 -- DB error while updating status')

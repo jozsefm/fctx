@@ -121,3 +121,24 @@ export const updateEmailAddress = async (email): Promise<any> => {
     return errorResponse
   }
 }
+
+export const deleteUser = async (): Promise<any> => {
+  try {
+    const result = await fetch(`/api/profile/delete-account`, {
+      method: 'POST',
+      headers: {
+        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
+      },
+    })
+  
+    const response = await result.json()
+    const serverAnswer = {
+      status: result.status,
+      message: response.message,
+    }
+    return mapProfileResponse(serverAnswer)
+  } catch (error) {
+    console.error(error)
+    return errorResponse
+  }
+}

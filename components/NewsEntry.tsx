@@ -11,7 +11,6 @@ import {
 import { useCallback } from 'react'
 import { AiFillPushpin } from 'react-icons/ai'
 
-
 export function NewsEntry({ type, heading, summary, date, pinned = false, onReadMore, modalBody }) {
   const clickReadMore = useCallback(() => {
     onReadMore(<>

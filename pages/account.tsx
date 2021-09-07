@@ -4,7 +4,7 @@ import Head from 'components/Head'
 import { Ref, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { IoPersonOutline, IoTrashBinSharp } from 'react-icons/io5'
 import { UserContext } from 'contexts/UserProvider'
-import { getProfile, getUserInvite, updateEmailAddress, updateUserName } from 'lib/services/profileClientService'
+import { deleteUser, getProfile, getUserInvite, updateEmailAddress, updateUserName } from 'lib/services/profileClientService'
 import { GroupLoadErrorState } from 'components/GroupLoadErrorState'
 import { BiEdit, BiIdCard, BiQuestionMark } from 'react-icons/bi'
 import { HiOutlineMail } from 'react-icons/hi'
@@ -58,7 +58,7 @@ export default function MyAccount({ ssrUser }) {
     type: getUserType(ssrUser),
     newEmail: ssrUser.newEmail
   })
-  const { user, updateUser } = useContext(UserContext)
+  const { user, updateUser, loggedOut } = useContext(UserContext)
   const nameRef: Ref<HTMLInputElement> = useRef()
   const emailRef: Ref<HTMLInputElement> = useRef()
   const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
@@ -70,6 +70,7 @@ export default function MyAccount({ ssrUser }) {
   const [ savingName, setSavingName ] = useState(false)
   const [ savingEmail, setSavingEmail ] = useState(false)
   const [ invite, setInvite ] = useState('')
+  const [ deletingUser, setDeletingUser ] = useState(false)
   const toast = useToast()
 
   const loadProfile = useCallback(async (user) => {
@@ -90,16 +91,26 @@ export default function MyAccount({ ssrUser }) {
   }, [])
 
   const DeleteAccountRenderFn = useCallback(onClick => (
-    <Button
-      leftIcon={<IoTrashBinSharp fontSize='1.4rem' />}
-      variant='outline'
-      size='sm'
-      colorScheme='gray'
-      opacity='0.5'
-      _hover={deleteButtonHoverStyles}
-      onClick={onClick}
-    >Delete Account</Button>
-  ), [])
+    <Flex direction='column' align='center'>
+      <Button
+        maxW='150px'
+        minH='32px'
+        mb='10px'
+        leftIcon={<IoTrashBinSharp fontSize='1.4rem' />}
+        variant='outline'
+        size='sm'
+        colorScheme='gray'
+        opacity='0.5'
+        _hover={deleteButtonHoverStyles}
+        onClick={onClick}
+        disabled={ssrUser.type !== 'personal' && !ssrUser.isOrgAdmin}
+        isLoading={deletingUser}
+      >Delete Account</Button>
+      {ssrUser.type !== 'personal' && !ssrUser.isOrgAdmin && <Text>
+        Team members can't delete their accounts, only the organization admins have the right to remove member users.
+      </Text>}
+    </Flex>
+  ), [ssrUser, deletingUser])
 
   const EditNameRenderFn = useCallback((openTooltip, closeTooltip) => {
     return <ActionButton
@@ -185,7 +196,23 @@ export default function MyAccount({ ssrUser }) {
     />
   }, [])
 
-  const onDeleteAccount = useCallback(() => { }, [])
+  const onDeleteAccount = useCallback(async () => {
+    setDeletingUser(true)
+    const { error } = await deleteUser()
+    setDeletingUser(false)
+
+    if (error) {
+      toast({
+        title: 'Failed to delete your account',
+        description: 'Please try again later! If the problem persists contact support!',
+        status: 'error',
+        duration: 9000,
+        isClosable: true,
+      })
+    }
+
+    loggedOut()
+  }, [])
   
   const onEditName = useCallback(() => { setEditingName(true) }, [])
   const onEditEmail = useCallback(() => { setEditingEmail(true) }, [])
@@ -313,7 +340,7 @@ export default function MyAccount({ ssrUser }) {
                     <Flex
                       h='40px'
                       minW='85px'
-                      justifyContent='left'
+                      justifyContent='flex-start'
                       alignItems='center'
                       backgroundColor='#e3e3e3'
                       color='black'
@@ -328,7 +355,7 @@ export default function MyAccount({ ssrUser }) {
                     <Flex
                       h='40px'
                       minW='85px'
-                      justifyContent='left'
+                      justifyContent='flex-start'
                       alignItems='center'
                       backgroundColor='#e3e3e3'
                       color='black'
@@ -337,7 +364,7 @@ export default function MyAccount({ ssrUser }) {
                     >
                       <Icon as={BiIdCard} mr='5px' /><Text>Name:</Text>
                     </Flex>
-                    <Flex w='100%' justifyContent='left' alignItems='center' pl={contentPl}>{
+                    <Flex w='100%' justifyContent='flex-start' alignItems='center' pl={contentPl}>{
                       editingName
                         ? <>
                           <FormControl id='name' isRequired isInvalid={!isNameValid}>
@@ -422,7 +449,7 @@ export default function MyAccount({ ssrUser }) {
                     >
                       <Icon as={HiOutlineMail} mr='5px' /><Text>Email:</Text>
                     </Flex>
-                    <Flex w='100%' justifyContent='left' alignItems='center' pl={contentPl} flexDir='column'>{
+                    <Flex w='100%' justify='flex-start' align='flex-start' pl={contentPl} flexDir='column'>{
                       editingEmail
                         ? <>
                           <FormControl id='name' isRequired isInvalid={!isEmailValid}>

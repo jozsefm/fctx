@@ -353,7 +353,7 @@ export default function Index() {
                         <span style={{ color: 'rgb(15, 33, 55)' }}></span>Choosing the tools<span style={{ color: 'rgb(15, 33, 55)' }}> to
                           use and the way to use them are </span> the most impactful decisions <span style={{color:'rgb(15, 33, 55)' }}>software developers can make.</span>
                       </h1>
-                      <h4>&mdash; Joe<br /><Text as='em' fontFamily='Roboto, sans-serif' fontStyle='italic'> Does it count as a quote if I said this?</Text> 😋</h4>
+                      <h4>&mdash; Joe<br />The Author <Text as='em' fontFamily='Roboto, sans-serif' fontStyle='italic'>(can I even quote myself?)</Text></h4>
                     </div>
                   </div>
                 </Quote>
@@ -366,11 +366,11 @@ export default function Index() {
               <Icon as={HiOutlineUserGroup} />
             </Text>
             <Text textAlign='center' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
-              It doesn't apply only to the people in lead positions.
+              It doesn't only apply to the people in lead positions.
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w={textW90} p={textP20} >
               From every command we type, through choosing the appropriate file name, design pattern or library/package,
-              up to the level of enterprise architecture or tech stack decisions all our actions are choices about what to use and how to use it.
+              up to the level of enterprise architecture or tech stack decisions all of our actions are choices about what to use and how to use it.
               Every developer is making tech decisions all the time.
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w={textW90} p={textP20} >
@@ -412,7 +412,7 @@ export default function Index() {
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w={textW90} p={textP20} >
               It was the same with me even after I became a lead developer and it's no wonder why.
-              There's no commonly accepted guidline to follow. No rules like DRY or SOLID just for tech decisions.
+              There's no commonly accepted guideline to follow. No rules like DRY or SOLID but for tech decisions.
               All we have is the shared experience and wisdom of the developer community in the form of blog posts, conference talks, videos and mentorship.
               There's no comprehensive, definitive source to turn to when in need of help.
             </Text>
@@ -450,8 +450,8 @@ export default function Index() {
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='55px' w={textW90} p={textP20} >
               OK, this one is probably a little over-the-top marketing, but still, improving how you make tech decisions will immensely pay off for your career progress or IT business.
-              It's an essential skill for every developer and a basic need for all software companies. It's time to make sure you
-              are on top of the game!
+              It's an essential skill for every developer and a basic need for all software companies. Make sure you
+              are at the top of the game!
             </Text>
           </Flex>
 
@@ -743,7 +743,8 @@ export default function Index() {
                   key='personal'
                   title='Personal'
                   features={personalFeatures}
-                  first />
+                  first
+                />
                 <Card
                   key='team'
                   title='Organization'
@@ -758,7 +759,7 @@ export default function Index() {
                 About the author
               </Text>
               <Box mb='30px'>
-                <Image width='175px' height='180px' priority src='/joe4.jpg' alt='A Picture of Joe the author - he looks handsome and radiates of development expertiese xD'/>
+                <Image width='190px' height='180px' priority src='/joe.jpg' alt='A Picture of Joe the author - he looks handsome and radiates of development expertiese, xD - nope'/>
               </Box>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' >
                 Hi! I'm Joe, full name József Miskolczy, a former Lead Frontend Developer.

@@ -32,8 +32,8 @@ const { resolve } = require('path')
       ]
     })
     await sqip({
-      input: resolve(__dirname, '../public/joe3.jpg'),
-      output: resolve(__dirname, '../preview/joe3.svg'),
+      input: resolve(__dirname, '../public/joe2.jpg'),
+      output: resolve(__dirname, '../preview/joe2.svg'),
       plugins: [
         {
           name: 'sqip-plugin-primitive',

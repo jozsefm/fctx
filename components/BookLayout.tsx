@@ -396,7 +396,8 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
 
 export default function BookLayout({children}) {
   const [pageLoaded, setPageLoaded] = useState(false)
-  const [pageLoadedSet, setPageLoadedSet] = useState(false)
+  const [showTOCOnClient, setShowTOCOnClient] = useState(false)
+  const [firstToggle, setFirstToggle] = useState(true)
   const [closeToc, setCloseToc] = useState(false)
   const [tocOpened, setTocOpened] = useState(false)
   const [darkModeDetected, setDarkModeDetected] = useState(false)
@@ -492,7 +493,11 @@ export default function BookLayout({children}) {
     // to set up TOC even on direct page loads
     const url = router.asPath
     createContentTOC(contentRef, url, navConfig, TOC, observer)
-    setPageLoaded(true) 
+    setPageLoaded(true)
+    const screenWidth = document.documentElement.clientWidth
+    if (screenWidth > 767) { // md -> lg breakpoint
+      setShowTOCOnClient(true)
+    }
 
     return () => {
       window.removeEventListener('scroll', onScroll)
@@ -581,10 +586,6 @@ export default function BookLayout({children}) {
 
   useEffect(() => {
     if (pageLoaded) {
-      setPageLoadedSet(true)
-      if (isMobile) {
-        setReadMode(true)
-      }
       setup()
       setKeepPosition(false)
     }
@@ -626,8 +627,15 @@ export default function BookLayout({children}) {
   }, [children, darkMode.value])
 
   const toggleReadMode = useCallback(() => {
-    setReadMode(!readMode)
-  }, [readMode])
+    if (isMobile && firstToggle) {
+      // read mode is false by default but we disguised it as 'true' on mobile
+      // now it meets the reality so no need to toggle first the first time.
+      setShowTOCOnClient(true)
+      setFirstToggle(false)
+    } else {
+      setReadMode(!readMode)
+    }
+  }, [readMode, isMobile, firstToggle])
   
   return (
     <ErrorBoundary>
@@ -641,7 +649,7 @@ export default function BookLayout({children}) {
         id='page-wrapper'
         className={router.asPath.replaceAll('/', '').replace('book', '')} // to be able to add chapter specific css styling
       >
-        {router.asPath !== '/book' && <AsideWrapper className={`${readMode ? 'readMode' : ''} ${pageLoaded && pageLoadedSet ? 'displayed' : ''}`} ref={targetRef}>
+        {router.asPath !== '/book' && <AsideWrapper className={`${readMode ? 'readMode' : ''} ${showTOCOnClient ? 'displayed' : ''}`} ref={targetRef}>
           <Aside>
             <Scrollbars style={readMode ? readModeScrollerSize : scrollerSize} universal autoHide hideTracksWhenNotNeeded>
               <NavTable route={route} addRef={addRef} setReadMode={setReadMode}/>
@@ -653,7 +661,7 @@ export default function BookLayout({children}) {
           ref={contentRef}
           w='100%'
           id='content'
-          className={router.asPath !== '/book' && keepPosition ? 'position-keeper' : null}
+          className={router.asPath !== '/book' && isMobile && keepPosition ? 'position-keeper' : null}
           pos={router.asPath !== '/book' && lockedContent ? 'absolute' : null}
           top={router.asPath !== '/book' && lockedContent ? '0' : null}
           pt={router.asPath !== '/book' && lockedContent ? '20vh' : null}
@@ -667,9 +675,10 @@ export default function BookLayout({children}) {
             <Icon as={HiSpeakerphone} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
           </Button>
           <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleReadMode} ref={toggleRef}>
-            {!readMode
-              ? <Icon as={FaBook} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
-              : <Icon as={FaBookReader} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />}
+            {readMode || (isMobile && firstToggle)
+              ? <Icon as={FaBookReader} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
+              : <Icon as={FaBook} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
+            }
           </Button>
           <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleDarkMode}>
             {darkModeDetected

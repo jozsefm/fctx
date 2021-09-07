@@ -607,11 +607,10 @@ export default function Signup() {
   }, [currentPage, accountData, nameRef, emailRef, passwordRef, orgNameRef, teamNameRef, membersRef])
 
   const onLogin = useCallback(async () => {
-    const { email, password, orgName, teamName, type } = accountData
+    const { email, password, orgName, type } = accountData
     setLoginProgress(true)
     const loginParams = { email, password }
     if (type === 'team') {
-      loginParams['teamHandler'] = normalize(teamName)
       loginParams['orgHandler'] = normalize(orgName)
     }
     const result = await login(loginParams)

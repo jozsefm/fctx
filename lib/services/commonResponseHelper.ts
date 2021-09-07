@@ -97,4 +97,6 @@ export const errorMap = {
   '088': CLIENT_ERROR, // Didn't find the user in the database while querying profile information
   '089': SERVER_ERROR, // Error while getting the user from the database while querying profile information
   '090': CLIENT_ERROR, // No Discord Invite was stored in the DB for the user.
+  '091': CLIENT_ERROR, // The user to delete was not found in Fauna
+  '092': SERVER_ERROR, // Either Fauna or Dynamo died during user account deletion
 }

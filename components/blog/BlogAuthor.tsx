@@ -17,7 +17,7 @@ export const BlogAuthor: React.FC<BlogAuthorProps> = (props) => {
       <Image
         borderRadius='full'
         boxSize='40px'
-        src='/joe3.jpg'
+        src='/joe2.jpg'
         fallbackSrc={imgDataUri}
         alt={`Avatar of ${props.name}`}
       />
