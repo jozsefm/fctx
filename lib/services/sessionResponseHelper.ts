@@ -7,7 +7,7 @@ export const statusMap = {
   'LOGGEDOUT': 'LOGGEDOUT'
 }
 
-export const SESSION_ERROR = `There's a mistake in the entered data or the account is not activated yet.`
+export const SESSION_ERROR = `There's a mistake in the entered data or the account does not exist.`
 
 function mapSessionMessage (serverMessage) {
   const clientMessage = statusMap[serverMessage]

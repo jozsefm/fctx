@@ -3,6 +3,7 @@ import { NotionPage } from 'components/notion/NotionPage'
 import withSession, { SSRHandlerWithSession } from 'lib/session'
 import { pageIds, footerConfig, freeUrls } from 'constants/pageIds'
 import { isAuthorized } from 'lib/userAuthorizer'
+import { SessionUser } from 'types/SessionUser'
 
 export const getServerSideProps = withSession(async function (props) {
   const { req, res } = props
@@ -14,8 +15,8 @@ export const getServerSideProps = withSession(async function (props) {
       page = page.split('.json?page=')[1]
     }
   
-    const user = req.session.get('user')
-    if ((user === undefined && !freeUrls.includes(page))) {
+    const user: SessionUser = req.session.get('user')
+    if (((user === undefined || user.orgData?.isOrgAdmin) && !freeUrls.includes(page))) {
       return { props: { locked: true } }
     } else if (!isAuthorized(user, 'BOOK')) { // TODO implement proper authorization check
       return {

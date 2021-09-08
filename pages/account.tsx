@@ -91,7 +91,7 @@ export default function MyAccount({ ssrUser }) {
   }, [])
 
   const DeleteAccountRenderFn = useCallback(onClick => (
-    <Flex direction='column' align='center'>
+    <Flex direction='column' align='center' maxW='390px'>
       <Button
         maxW='150px'
         minH='32px'
@@ -106,8 +106,13 @@ export default function MyAccount({ ssrUser }) {
         disabled={ssrUser.type !== 'personal' && !ssrUser.isOrgAdmin}
         isLoading={deletingUser}
       >Delete Account</Button>
-      {ssrUser.type !== 'personal' && !ssrUser.isOrgAdmin && <Text>
+      {ssrUser.type !== 'personal' && !ssrUser.isOrgAdmin && <Text fontSize='0.85rem'>
         Team members can't delete their accounts, only the organization admins have the right to remove member users.
+      </Text>}
+      {ssrUser.isOrgAdmin && <Text fontSize='0.85rem'>
+        You can transferring your account to another person instead of deleting it, by
+        changing the email address to theirs. After confirming the address they can reset their password
+        through the normal 'Forgot password' functionality.
       </Text>}
     </Flex>
   ), [ssrUser, deletingUser])
@@ -267,13 +272,15 @@ export default function MyAccount({ ssrUser }) {
 
     
   useEffect(() => {
-    getUserInvite()
-      .then((res: any) => {
-        const { invite } = res
-        setInvite(invite)
-      })
-      .catch(err => console.error(err))
-  }, [])
+    if (!user.isOrgAdmin) {
+      getUserInvite()
+        .then((res: any) => {
+          const { invite } = res
+          setInvite(invite)
+        })
+        .catch(err => console.error(err))
+    }
+  }, [user])
 
   useEffect(() => {
     if (editingEmail) {
@@ -548,12 +555,9 @@ export default function MyAccount({ ssrUser }) {
                       justify='flex-end'
                     >
                       <Explanation
-                        explanation={invite ? `
+                        explanation={`
                           This is a one-use-only invite link to join our community Discord server. You are more than welcome to hop in and discuss all your ideas!
                           The link won't expire ever so you can't miss the opportunity. For now, it will also stay here on the profile page after you used it.
-                        ` : `
-                          Organization administrator accounts doesn't have access to normal user functionality. You can invite yourself to a team, using this same
-                          or a different email address, with that user you will have access to all normal services included in your purchase.
                         `}
                       >
                         {ExplainRenderFn}
@@ -569,7 +573,7 @@ export default function MyAccount({ ssrUser }) {
                     <ConfirmAction
                       clickHandler={onDeleteAccount}
                       action={`You won't be able to log into this account anymore.
-                        ${user.isOrgAdmin ? ' All your managed teams and team accounts will be disabled as well.' : ''}`
+                        ${user.isOrgAdmin ? ' The organization including all your managed teams and team accounts will be deleted as well.' : ''}`
                       }
                       longText
                     >

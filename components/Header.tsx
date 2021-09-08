@@ -213,7 +213,7 @@ const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, bookView, i
     <HeaderMenuItem to='/'><Text as='a'>{isMobile && <ChevronRightIcon />}Home</Text></HeaderMenuItem>
     <HeaderMenuItem to='/book'><Text as='a'>{isMobile && <ChevronRightIcon />}Book</Text></HeaderMenuItem>
     <HeaderMenuItem to='/blog'><Text as='a'>{isMobile && <ChevronRightIcon />}Blog</Text></HeaderMenuItem>
-    <HeaderMenuItem to='https://discord.com/channels/720263958262710332' skipStyle>
+    {!user.isOrgAdmin && <HeaderMenuItem to='https://discord.com/channels/720263958262710332' skipStyle>
       <Text pos='relative' as='a' target='_blank'>
         {isMobile && <ChevronRightIcon pos='absolute' top='0' />}
         <Text
@@ -228,7 +228,7 @@ const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, bookView, i
           top='5px'
         ></Text>
       </Text>
-    </HeaderMenuItem>
+    </HeaderMenuItem>}
     {!isMobile && <HeaderMenuItem noNav skipStyle>
       <Menu placement='bottom-start'>
         <MenuButton

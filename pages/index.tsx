@@ -23,6 +23,7 @@ import { NewsletterCard } from 'components/NewsletterCard'
 import { HiBookOpen, HiOutlineUserGroup } from 'react-icons/hi'
 import { News } from 'components/News'
 import { Fade } from 'react-awesome-reveal'
+import { BsBuilding } from 'react-icons/bs'
 
 const fontSizes = ['2.7rem', '2.9rem', '65px', '80px']
 const insideFontSizes = ['2.7rem', '2.9rem', '60px', '70px']
@@ -862,10 +863,10 @@ export default function Index() {
           </Heading>
           <Flex direction='column' w='100%' mt='50px' color='#64acff'>
             <Flex direction='row' w='100%' justify='center'>
-              <Flex as='a' href='/book' justify='center' align='center' color='#64acff' border='3px solid #64acff' py='1' px='2' borderRadius='8' h='50px'>
-                <Icon fontSize='2.5rem' as={HiBookOpen} mr='10px'/>
+              <Flex as='a' href={user.isOrgAdmin ? '/manage' : '/book'} justify='center' align='center' color='#64acff' border='3px solid #64acff' py='1' px='2' borderRadius='8' h='50px'>
+                <Icon fontSize='2.5rem' as={user.isOrgAdmin ? BsBuilding : HiBookOpen} mr='10px' p={user.isOrgAdmin ? '5px' : null}/>
                 <Text textAlign='center' fontSize='1.2rem'>
-                  Go to the book ➞
+                  {user.isOrgAdmin ? 'Organization Overview' : 'Go to the book'} ➞
                 </Text>
               </Flex>
             </Flex>

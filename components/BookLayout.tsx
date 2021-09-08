@@ -363,7 +363,7 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
                       {hasSub && (<><br /><Text color='#4f4f4f' mt='3px' ml='2px'>{entry.sub}</Text></>)}
                     </TOCLink>
                   </NextLink>
-                  {!user.loggedIn && entry.free && (
+                  {(!user.loggedIn || user.isOrgAdmin) && entry.free && (
                     <Tag
                       colorScheme='green'
                       boxShadow='md'
@@ -421,7 +421,7 @@ export default function BookLayout({children}) {
 
   const lockedContent = useMemo(() => {
     let page = (router.asPath as string).replace('/book/', '')
-    return user.loggedIn ? false : !freeUrls.includes(page)
+    return user.loggedIn && !user.isOrgAdmin ? false : !freeUrls.includes(page)
   }, [router.asPath, user])
 
   let route = ''
@@ -559,7 +559,7 @@ export default function BookLayout({children}) {
         // the topBar is part of the notionContent if navigating from such a page
         // we need to put it back to the standard layout to be able to display it on the continue page
         // otherwise it would simply be gone from the DOM with the notion content.
-        if (!user.loggedIn && !freeUrls.includes(page)) {
+        if ((!user.loggedIn || user.isOrgAdmin) && !freeUrls.includes(page)) {
           const parent = contentRef.current
           const customTopBar = customNotionTopBarRef.current
           customTopBar?.parentNode?.removeChild(customTopBar)

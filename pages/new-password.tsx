@@ -147,7 +147,6 @@ export default function NewPassword() {
   }, [isPasswordValid, passwordRef, onOpen, setPasswordValidity])
 
   const getCaptchaData = useCallback(() => {
-    const url = new URL(window.location.href)
     try { // parsing the tokens can throw if something is malformatted
       const { resetToken, inviteToken, token } = getActionTokens()
       const password = passwordRef.current?.value
