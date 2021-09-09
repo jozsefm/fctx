@@ -166,7 +166,9 @@ const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
     if (loginParams && emailRef.current) {
       const { action, u, o } = loginParams
       if (action === 'login') {
-        emailRef.current.value = u
+        if (u) {
+          emailRef.current.value = u
+        }
         if (o) {
           setIsMember(true)
           // so we can wait for react to render the organization related input fields to set their values
@@ -177,7 +179,7 @@ const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
       setActionType(action)
       router.replace('/', undefined, { shallow: true })
     }
-  }, [loginParams, emailRef, teamRef, orgRef])
+  }, [loginParams, emailRef, teamRef, orgRef, router])
 
   useEffect(() => {
     if (fillTeamData) {
@@ -186,7 +188,7 @@ const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
       t && (teamRef.current.value = t)
       setOrgValidity()
     }
-  }, [fillTeamData, loginParams, teamRef, orgRef, router])
+  }, [fillTeamData, loginParams, teamRef, orgRef])
 
   const tooltipTriggers = useMemo(() => {
     if (isMobile) {
@@ -221,143 +223,146 @@ const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
       <ModalBody mt='-15px'>
         <VStack justify='center'  mb='-5px'>
           <Heading as='h3' size='sm' >LOG IN</Heading>
-          <FormControl id="email" isRequired isInvalid={!isEmailValid}>
-            <InputGroup mt='10px'>
-              <InputLeftElement
-                pointerEvents="none"
-                children={<Icon as={BsAt} w='1.2rem' h='1.2rem' color='gray.400' />}
-              />
-              <Input
-                backgroundColor='white'
-                pr="4.5rem"
-                type='email'
-                placeholder="Email address"
-                color='black'
-                required
-                ref={emailRef}
-                onFocus={onEmailFocus}
-                onBlur={setEmailValidity}
-              />
-            </InputGroup>
-            <FormErrorMessage>The email address is invalid</FormErrorMessage>
-          </FormControl>
-          <FormControl id="password" isRequired isInvalid={!isPasswordValid}>
-            <InputGroup mt='10px' mb='10px'>
-              <InputLeftElement
-                pointerEvents="none"
-                children={<Icon as={BsShieldLock} w='1.2rem' h='1.2rem' color='gray.400' />}
-              />
-              <Input
-                backgroundColor='white'
-                colorScheme='white'
-                pr="5.8rem"
-                type={showPw ? "text" : "password"}
-                placeholder="Password"
-                color='black'
-                required
-                onFocus={onPasswordFocus}
-                ref={passwordRef}
-              />
-              <InputRightElement width='4.5rem'>
+          <form>
+            <FormControl id="email" isRequired isInvalid={!isEmailValid}>
+              <InputGroup mt='10px'>
+                <InputLeftElement
+                  pointerEvents="none"
+                  children={<Icon as={BsAt} w='1.2rem' h='1.2rem' color='gray.400' />}
+                />
+                <Input
+                  backgroundColor='white'
+                  pr="4.5rem"
+                  type='email'
+                  placeholder="Email address"
+                  color='black'
+                  required
+                  ref={emailRef}
+                  onFocus={onEmailFocus}
+                  onBlur={setEmailValidity}
+                  autoComplete='username'
+                />
+              </InputGroup>
+              <FormErrorMessage>The email address is invalid</FormErrorMessage>
+            </FormControl>
+            <FormControl id="password" isRequired isInvalid={!isPasswordValid}>
+              <InputGroup mt='10px' mb='10px'>
+                <InputLeftElement
+                  pointerEvents="none"
+                  children={<Icon as={BsShieldLock} w='1.2rem' h='1.2rem' color='gray.400' />}
+                />
+                <Input
+                  backgroundColor='white'
+                  colorScheme='white'
+                  pr="5.8rem"
+                  type={showPw ? "text" : "password"}
+                  placeholder="Password"
+                  color='black'
+                  required
+                  onFocus={onPasswordFocus}
+                  ref={passwordRef}
+                  autoComplete='current-password'
+                />
+                <InputRightElement width='4.5rem'>
+                  <Button
+                    h="1.75rem"
+                    size="sm"
+                    onClick={handleShowPasswordClick}
+                    _hover={showPasswordHoverStyle}>
+                    {showPw ? <ViewOffIcon w='1.2rem' h='1.2rem'/> : <ViewIcon w='1.2rem' h='1.2rem'/>}
+                  </Button>
+                </InputRightElement>
+              </InputGroup>
+              <FormErrorMessage>The password is missing</FormErrorMessage>
+            </FormControl>
+            <Box w='100%' mb={isMember? '0' : '12px'}>
+              <AdminCheckbox color='#6f6f6f' isChecked={isMember} onChange={onCheckboxChange} mr='5px'>This is a team account</AdminCheckbox>
+              <Tooltip
+                label="Whether it's a team member or an organization admin please check this box."
+                aria-label="A tooltip saying: Whether it's a team member or an organization admin please check this box."
+                fontSize="sm"
+                placement={tooltipStart}
+                closeOnClick
+                isOpen={isTooltipOpen}>
                 <Button
-                  h="1.75rem"
-                  size="sm"
-                  onClick={handleShowPasswordClick}
-                  _hover={showPasswordHoverStyle}>
-                  {showPw ? <ViewOffIcon w='1.2rem' h='1.2rem'/> : <ViewIcon w='1.2rem' h='1.2rem'/>}
-                </Button>
-              </InputRightElement>
-            </InputGroup>
-            <FormErrorMessage>The password is missing</FormErrorMessage>
-          </FormControl>
-          <Box w='100%' mb={isMember? '0' : '12px'}>
-            <AdminCheckbox color='#6f6f6f' isChecked={isMember} onChange={onCheckboxChange} mr='5px'>This is a team account</AdminCheckbox>
-            <Tooltip
-              label="Whether it's a team member or an organization admin please check this box."
-              aria-label="A tooltip saying: Whether it's a team member or an organization admin please check this box."
-              fontSize="sm"
-              placement={tooltipStart}
-              closeOnClick
-              isOpen={isTooltipOpen}>
-              <Button
-                as={InfoOutlineIcon}
-                onClick={toggleTooltip}
-                width='15px'
-                minWidth='15px'
-                padding='0'
-                height='15px'
-                backgroundColor='transparent'
-                {...tooltipTriggers}
-              />
-            </Tooltip>
-          </Box>
-          {isMember ? (
-            <>
-              <Text color='#6f6f6f' fontSize='0.9rem'>Organization admins shouldn't fill in the team name.</Text>
-              <FormControl id="team" isRequired isInvalid={!isOrgValid} mb='12px'>
-                <InputGroup mt='10px'>
-                  <InputLeftElement
-                    pointerEvents="none"
-                    children={<Icon as={BsBuilding} w='1.2rem' h='1.2rem' color='gray.400' />}
-                  />
-                  <Input
-                    backgroundColor='white'
-                    pr="4.5rem"
-                    type='text'
-                    placeholder="Organization name/handler"
-                    color='black'
-                    required
-                    ref={orgRef}
-                    onBlur={setOrgValidity}
-                  />
-                </InputGroup>
-                <FormErrorMessage>Organization name/handler is missing</FormErrorMessage>
-              </FormControl>
-              <FormControl id="team" mb='12px'>
-                <InputGroup>
-                  <InputLeftElement
-                    pointerEvents="none"
-                    children={<Icon as={VscOrganization} w='1.2rem' h='1.2rem' color='gray.400' />}
-                  />
-                  <Input
-                    backgroundColor='white'
-                    pr="4.5rem"
-                    type='text'
-                    placeholder="Team name/handler"
-                    color='black'
-                    ref={teamRef}
-                  />
-                </InputGroup>
-                <FormErrorMessage>Team name/handler is missing</FormErrorMessage>
-              </FormControl>
-            </>
-          ) : null}
-          {Boolean(errorMessage) && (<Box mb='0.5rem' textAlign='center' pos='relative'>
-            <ErrorMessage 
-              color='#000' 
-              fontWeight='bold' 
-              fontSize='0.9rem' 
-              className={errorMessage !== SESSION_ERROR ? 'other-error' : null}>
-              {errorMessage}
-            </ErrorMessage>
-          </Box>)}
-          <Button
-            size='sm'
-            fontSize='1.1rem'
-            w='100%'
-            h='40px'
-            rounded='md'
-            color={['white', 'white', 'white', 'white']}
-            bg='#64acff'
-            _hover={SendButtonHoverStyles}
-            onClick={onSend}
-            isLoading={loginProgress}
-            loadingText="In progress"
-          >
-            SEND
-          </Button>
+                  as={InfoOutlineIcon}
+                  onClick={toggleTooltip}
+                  width='15px'
+                  minWidth='15px'
+                  padding='0'
+                  height='15px'
+                  backgroundColor='transparent'
+                  {...tooltipTriggers}
+                />
+              </Tooltip>
+            </Box>
+            {isMember ? (
+              <>
+                <Text color='#6f6f6f' fontSize='0.9rem'>Organization admins shouldn't fill in the team name.</Text>
+                <FormControl id="org" isRequired isInvalid={!isOrgValid} mb='12px'>
+                  <InputGroup mt='10px'>
+                    <InputLeftElement
+                      pointerEvents="none"
+                      children={<Icon as={BsBuilding} w='1.2rem' h='1.2rem' color='gray.400' />}
+                    />
+                    <Input
+                      backgroundColor='white'
+                      pr="4.5rem"
+                      type='text'
+                      placeholder="Organization name/handler"
+                      color='black'
+                      required
+                      ref={orgRef}
+                      onBlur={setOrgValidity}
+                    />
+                  </InputGroup>
+                  <FormErrorMessage>Organization name/handler is missing</FormErrorMessage>
+                </FormControl>
+                <FormControl id="team" mb='12px'>
+                  <InputGroup>
+                    <InputLeftElement
+                      pointerEvents="none"
+                      children={<Icon as={VscOrganization} w='1.2rem' h='1.2rem' color='gray.400' />}
+                    />
+                    <Input
+                      backgroundColor='white'
+                      pr="4.5rem"
+                      type='text'
+                      placeholder="Team name/handler"
+                      color='black'
+                      ref={teamRef}
+                    />
+                  </InputGroup>
+                  <FormErrorMessage>Team name/handler is missing</FormErrorMessage>
+                </FormControl>
+              </>
+            ) : null}
+            {Boolean(errorMessage) && (<Box mb='0.5rem' textAlign='center' pos='relative'>
+              <ErrorMessage 
+                color='#000' 
+                fontWeight='bold' 
+                fontSize='0.9rem' 
+                className={errorMessage !== SESSION_ERROR ? 'other-error' : null}>
+                {errorMessage}
+              </ErrorMessage>
+            </Box>)}
+            <Button
+              size='sm'
+              fontSize='1.1rem'
+              w='100%'
+              h='40px'
+              rounded='md'
+              color={['white', 'white', 'white', 'white']}
+              bg='#64acff'
+              _hover={SendButtonHoverStyles}
+              onClick={onSend}
+              isLoading={loginProgress}
+              loadingText="In progress"
+            >
+              SEND
+            </Button>
+          </form>
         </VStack>
-        
       </ModalBody>
 
       <ModalFooter mb='5px'>

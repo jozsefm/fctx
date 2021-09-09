@@ -3,16 +3,19 @@ import { mapCheckUniqueResponse, statusMap } from './checkUniqueResponseHelper'
 
 export const checkUniqueTeam = async (teamId, newHandler) => {
   try {
-    const result = await fetch(`/api/unique/team`, {
+    const options = {
       method: 'POST',
-      headers: {
-        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-      },
       body: JSON.stringify({
         teamId,
         newHandler
-      })
-    })
+      }) 
+    }
+
+    if (process.env.NEXT_PUBLIC_DEV) {
+      options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+    }
+
+    const result = await fetch(`/api/unique/team`, options)
     
     const response = await result.json()
     const serverAnswer = {
@@ -32,15 +35,18 @@ export const checkUniqueTeam = async (teamId, newHandler) => {
 
 export const checkUniqueOrg = async (newHandler) => {
   try {
-    const result = await fetch(`/api/unique/organization`, {
+    const options = {
       method: 'POST',
-      headers: {
-        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-      },
       body: JSON.stringify({
         newHandler
-      })
-    })
+      }) 
+    }
+
+    if (process.env.NEXT_PUBLIC_DEV) {
+      options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+    }
+
+    const result = await fetch(`/api/unique/organization`, options)
     
     const response = await result.json()
     const serverAnswer = {

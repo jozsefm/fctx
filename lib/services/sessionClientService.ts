@@ -16,9 +16,16 @@ export const login = async ({ email, password, teamHandler, orgHandler } : Login
       requestBody['orgHandler'] = orgHandler
     }
 
-    const result = await fetch(`/api/session/login`, { body: JSON.stringify(requestBody), method: 'POST', headers: {
-      'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-    }})
+    const options = {
+      method: 'POST',
+      body: JSON.stringify(requestBody) 
+    }
+
+    if (process.env.NEXT_PUBLIC_DEV) {
+      options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+    }
+
+    const result = await fetch(`/api/session/login`, options)
     const response = await result.json()
     const serverAnswer = {
       status: result.status,
@@ -44,11 +51,15 @@ export const login = async ({ email, password, teamHandler, orgHandler } : Login
 
 export const logout = async () => {
   try {
-    const result = await fetch(`/api/session/logout`, {
-      headers: {
-        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-      }
-    })
+    const options = {
+      method: 'GET'
+    }
+
+    if (process.env.NEXT_PUBLIC_DEV) {
+      options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+    }
+
+    const result = await fetch(`/api/session/logout`, options)
     const message = await result.text()
     const serverAnswer = {
       status: result.status,

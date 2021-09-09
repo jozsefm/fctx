@@ -4,6 +4,7 @@ import { handleNewsletterUnsubscribeRequest } from 'lib/api/newsletter/handleNew
 import { handleNewsletterConfirmRequest } from 'lib/api/newsletter/handleNewsletterConfirmRequest'
 import { getServerFingerprint } from 'lib/serverFingerprint'
 import { checkRateLimit } from 'lib/rateLimiter'
+import isAuthorized from 'lib/devAuthorizer'
 
 const actionTypes = ['subscribe', 'confirmSubscribe', 'unsubscribe']
 const allowedMethods = ['POST']
@@ -19,6 +20,11 @@ export default async (req, res) => {
     shortTermTTL: 60,
     longTermTTL: 24 * 60 * 60,
     logger
+  }
+
+  if (!isAuthorized(req)) {
+    logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
+    return res.end()
   }
 
   if (!allowedMethods.includes(req.method)) {
@@ -40,17 +46,17 @@ export default async (req, res) => {
 
   const serverFingerPrint = getServerFingerprint(req.headers)
 
-  if (action === 'subscribe') {
-    if (!sessionId) {
-      logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
-      return res.end()
-    }
-  
-    if (!deviceId) {
-      logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
-      return res.end()
-    }
+  if (!sessionId) {
+    logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
+    return res.end()
+  }
 
+  if (!deviceId) {
+    logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
+    return res.end()
+  }
+
+  if (action === 'subscribe') {
     const id = deviceId + serverFingerPrint
 
     const { allow } = await checkRateLimit({
@@ -68,16 +74,6 @@ export default async (req, res) => {
   }
 
   if (action === 'confirmSubscribe') {
-    if (!sessionId) {
-      logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
-      return res.end()
-    }
-  
-    if (!deviceId) {
-      logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
-      return res.end()
-    }
-
     const id = deviceId + serverFingerPrint
 
     const { allow } = await checkRateLimit({
@@ -95,16 +91,6 @@ export default async (req, res) => {
   }
 
   if (action === 'unsubscribe') {
-    if (!sessionId) {
-      logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
-      return res.end()
-    }
-  
-    if (!deviceId) {
-      logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
-      return res.end()
-    }
-
     const id = deviceId + serverFingerPrint
     
     const { allow } = await checkRateLimit({

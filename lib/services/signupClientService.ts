@@ -12,11 +12,18 @@ const errorResponse = {
 
 export const clientSignup = async (data): Promise<{ error?: string; message?: string; }> => {
   try {
-    const result = await fetch(`/api/account/signup`, {
-      body: JSON.stringify({ data }), method: 'POST', headers: {
-        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-      }
-    })
+    const options = {
+      method: 'POST',
+      body: JSON.stringify({
+        data
+      }) 
+    }
+
+    if (process.env.NEXT_PUBLIC_DEV) {
+      options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+    }
+
+    const result = await fetch(`/api/account/signup`, options)
 
     const response = await result.text()
     const serverAnswer = {
@@ -32,11 +39,18 @@ export const clientSignup = async (data): Promise<{ error?: string; message?: st
 
 export const checkAccountData = async (data): Promise<{ error?: string; message?: string; issues?: any }> => {
   try {
-    const result = await fetch(`/api/account/check`, {
-      body: JSON.stringify({ data }), method: 'POST', headers: {
-        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-      }
-    })
+    const options = {
+      method: 'POST',
+      body: JSON.stringify({
+        data
+      }) 
+    }
+
+    if (process.env.NEXT_PUBLIC_DEV) {
+      options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+    }
+
+    const result = await fetch(`/api/account/check`, options)
 
     const response = await result.text()
     const serverAnswer = {

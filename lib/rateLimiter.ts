@@ -248,6 +248,29 @@ export const checkRateLimit = async ({ id, type, shortTermLimit, longTermLimit, 
   }
 }
 
+export const resetRateLimit = async(id, type, logger) => {
+  let redis
+  try {
+    redis = new Redis(parseInt(process.env.REDIS_PORT), process.env.REDIS_HOST, {
+      username: process.env.REDIS_USER,
+      password: process.env.REDIS_PW,
+      showFriendlyErrorStack: true
+    })
+    
+    const shortTermkey = `${type}:${id}`
+    const longTermKey = `lt-${shortTermkey}`
+
+    try {
+      await redis.del(shortTermkey)
+      await redis.del(longTermKey)
+    } catch (error) {
+      logger.send({ message: `Redis failure to delete ${type} record for: ${id}`, error })
+    }
+  } finally {
+    redis?.disconnect()
+  }
+}
+
 async function handleCheck(redis, id, logger, TTL, UPPER_LIMIT) {
   let limitRecord
   try {

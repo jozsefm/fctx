@@ -17,6 +17,7 @@ export const handleNewsletterConfirmRequest = async (req, logger) => {
   if (!vr.OK) return { status: vr.status, message: vr.message }
 
   if (token !== process.env.EMAIL_TOKEN) {
+    logger.send({ message: `Confirm email with incorrect EMAIL_TOKEN`, severity: 'ATTACK'})
     return { status: 400, message: '086 -- Invalid token' }
   }
 

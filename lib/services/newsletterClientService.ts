@@ -12,7 +12,8 @@ const errorResponse = {
 
 export const newsletterAction = async (action, data, token?): Promise<{ error?: string; message?: string; }> => {
   try {
-    const result = await fetch(`/api/newsletter/${action}`, {
+    const options = {
+      method: 'POST',
       body: JSON.stringify({
         [
           action === 'confirmSubscribe'
@@ -21,10 +22,14 @@ export const newsletterAction = async (action, data, token?): Promise<{ error?: 
               ? 'unsubToken'
               : 'email'
         ]: data, token
-      }), method: 'POST', headers: {
-        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-      }
-    })
+      }) 
+    }
+
+    if (process.env.NEXT_PUBLIC_DEV) {
+      options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+    }
+
+    const result = await fetch(`/api/newsletter/${action}`, options)
 
     const response = await result.json()
     const serverAnswer = {

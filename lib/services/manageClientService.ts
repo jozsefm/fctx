@@ -6,12 +6,15 @@ export const getOrganization = async (force) => {
   const { cachedValue, invalidate } = getCacheEntry('organization')
   if (!cachedValue || invalidate || force) {
     try {
-      const result = await fetch(`/api/manage/organization`, {
-        method: 'GET',
-        headers: {
-          'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-        }
-      })
+      const options = {
+        method: 'GET'
+      }
+  
+      if (process.env.NEXT_PUBLIC_DEV) {
+        options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+      }
+
+      const result = await fetch(`/api/manage/organization`, options)
       
       const response = await result.json()
       const serverAnswer = {
@@ -36,15 +39,18 @@ export const getOrganization = async (force) => {
 
 export const inviteTeamMembers = async (teamId: string, members: { name?: string; email: string }[]) => {
   try {
-    const result = await fetch(`/api/manage/invite`, {
+    const options = {
       method: 'POST',
-      headers: {
-        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-      },
       body: JSON.stringify({
         teamId, members
-      })
-    })
+      }) 
+    }
+
+    if (process.env.NEXT_PUBLIC_DEV) {
+      options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+    }
+
+    const result = await fetch(`/api/manage/invite`, options)
 
     const response = await result.json()
     const serverAnswer = {
@@ -70,15 +76,18 @@ export const inviteTeamMembers = async (teamId: string, members: { name?: string
 
 export const getInvitedUserData = async (inviteToken, token) => {
   try {
-    const result = await fetch(`/api/manage/user`, {
+    const options = {
       method: 'POST',
-      headers: {
-        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-      },
       body: JSON.stringify({
         inviteToken, token
-      })
-    })
+      }) 
+    }
+
+    if (process.env.NEXT_PUBLIC_DEV) {
+      options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+    }
+
+    const result = await fetch(`/api/manage/user`, options)
     
     const response = await result.json()
     const serverAnswer = {
@@ -101,16 +110,19 @@ export const getTeamData = async (team: any, force?: boolean) => {
   const { cachedValue, invalidate } = getCacheEntry('team')
   if (!cachedValue || invalidate || force) {
     try {
-      const result = await fetch(`/api/manage/team`, {
+      const options = {
         method: 'POST',
-        headers: {
-          'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-        },
         body: JSON.stringify({
           memberIds: Object.keys(team.members),
           teamId: team.teamId
-        })
-      })
+        }) 
+      }
+  
+      if (process.env.NEXT_PUBLIC_DEV) {
+        options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+      }
+  
+      const result = await fetch(`/api/manage/team`, options)
       
       const response = await result.json()
 
@@ -164,16 +176,19 @@ export const getTeamData = async (team: any, force?: boolean) => {
 
 export const removeUser = async (memberId, teamId) => {
   try {
-    const result = await fetch(`/api/manage/removeuser`, {
+    const options = {
       method: 'POST',
-      headers: {
-        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-      },
       body: JSON.stringify({
         memberId,
         teamId
-      })
-    })
+      }) 
+    }
+
+    if (process.env.NEXT_PUBLIC_DEV) {
+      options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+    }
+
+    const result = await fetch(`/api/manage/removeuser`, options)
     
     const response = await result.json()
     const serverAnswer = {
@@ -192,17 +207,20 @@ export const removeUser = async (memberId, teamId) => {
 
 export const resendInvitation = async (memberId, team) => {
   try {
-    const result = await fetch(`/api/manage/resendinvite`, {
+    const options = {
       method: 'POST',
-      headers: {
-        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-      },
       body: JSON.stringify({
         memberId,
         teamId: team.teamId,
         teamName: team.teamDisplayName
-      })
-    })
+      }) 
+    }
+
+    if (process.env.NEXT_PUBLIC_DEV) {
+      options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+    }
+
+    const result = await fetch(`/api/manage/resendinvite`, options)
     
     const response = await result.json()
     const serverAnswer = {
@@ -221,17 +239,20 @@ export const resendInvitation = async (memberId, team) => {
 
 export const changeAdminRights = async (memberId, team, promote) => {
   try {
-    const result = await fetch(`/api/manage/teamadmin`, {
+    const options = {
       method: 'POST',
-      headers: {
-        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-      },
       body: JSON.stringify({
         promote,
         memberId,
         teamId: team.teamId,
-      })
-    })
+      }) 
+    }
+
+    if (process.env.NEXT_PUBLIC_DEV) {
+      options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+    }
+
+    const result = await fetch(`/api/manage/teamadmin`, options)
     
     const response = await result.json()
     const serverAnswer = {
@@ -252,12 +273,15 @@ export const getOwnTeamData = async (force?: boolean) => {
   const { cachedValue, invalidate } = getCacheEntry('team')
   if (!cachedValue || invalidate || force) {
     try {
-      const result = await fetch(`/api/manage/ownteam`, {
+      const options = {
         method: 'POST',
-        headers: {
-          'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-        }
-      })
+      }
+  
+      if (process.env.NEXT_PUBLIC_DEV) {
+        options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+      }
+  
+      const result = await fetch(`/api/manage/ownteam`, options)
       
       const response = await result.json()
 
@@ -287,16 +311,19 @@ export const getOwnTeamData = async (force?: boolean) => {
 
 export const renameTeam = async (teamId, teamDisplayName) => {
   try {
-    const result = await fetch(`/api/manage/renameteam`, {
+    const options = {
       method: 'POST',
-      headers: {
-        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-      },
       body: JSON.stringify({
         teamId,
         teamDisplayName
-      })
-    })
+      }) 
+    }
+
+    if (process.env.NEXT_PUBLIC_DEV) {
+      options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+    }
+
+    const result = await fetch(`/api/manage/renameteam`, options)
     
     const response = await result.json()
     const serverAnswer = {
@@ -315,15 +342,18 @@ export const renameTeam = async (teamId, teamDisplayName) => {
 
 export const renameOrg = async (orgDisplayName) => {
   try {
-    const result = await fetch(`/api/manage/renameorg`, {
+    const options = {
       method: 'POST',
-      headers: {
-        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-      },
       body: JSON.stringify({
         orgDisplayName
-      })
-    })
+      }) 
+    }
+
+    if (process.env.NEXT_PUBLIC_DEV) {
+      options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+    }
+
+    const result = await fetch(`/api/manage/renameorg`, options)
     
     const response = await result.json()
     const serverAnswer = {

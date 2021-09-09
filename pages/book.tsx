@@ -49,7 +49,7 @@ export default function BookOverview() {
         textTransform='uppercase'
         fontSize={isMobile ? '1.2rem' : '1.5rem'}
         mb='30px'
-        color='#bd6464'
+        color={!user.isOrgAdmin ? useExternalColorModeValue('#666', '#afafaf') : '#bd6464'}
         fontWeight='bold'
         maxW='720px'
         textAlign={user.isOrgAdmin ? 'center' : 'start'}

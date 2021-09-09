@@ -15,12 +15,15 @@ export const getProfile = async (force?: boolean): Promise<{ error?: string; ema
   const { cachedValue, invalidate } = getCacheEntry('profile')
   if (!cachedValue || invalidate || force) {
     try {
-      const result = await fetch(`/api/profile/get`, {
-        method: 'POST',
-        headers: {
-          'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-        }
-      })
+      const options = {
+        method: 'POST', 
+      }
+  
+      if (process.env.NEXT_PUBLIC_DEV) {
+        options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+      }
+  
+      const result = await fetch(`/api/profile/get`, options)
     
       const response = await result.json()
       if (result.status !== 200) {
@@ -49,12 +52,15 @@ export const getUserInvite = async (force?: boolean): Promise<{ error?: string; 
   const { cachedValue, invalidate } = getCacheEntry('invite')
   if (!cachedValue || invalidate || force) {
     try {
-      const result = await fetch(`/api/profile/get-invite`, {
-        method: 'POST',
-        headers: {
-          'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-        }
-      })
+      const options = {
+        method: 'POST'
+      }
+  
+      if (process.env.NEXT_PUBLIC_DEV) {
+        options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+      }
+  
+      const result = await fetch(`/api/profile/get-invite`, options)
     
       const response = await result.json()
       if (result.status !== 200) {
@@ -77,15 +83,18 @@ export const getUserInvite = async (force?: boolean): Promise<{ error?: string; 
 
 export const updateUserName = async (name): Promise<{ error?: string; }> => {
   try {
-    const result = await fetch(`/api/profile/update-name`, {
+    const options = {
       method: 'POST',
-      headers: {
-        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-      },
       body: JSON.stringify({
         name
       }) 
-    })
+    }
+
+    if (process.env.NEXT_PUBLIC_DEV) {
+      options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+    }
+
+    const result = await fetch(`/api/profile/update-name`, options)
   
     if (result.status !== 200) {
       return errorResponse
@@ -100,15 +109,18 @@ export const updateUserName = async (name): Promise<{ error?: string; }> => {
 
 export const updateEmailAddress = async (email): Promise<any> => {
   try {
-    const result = await fetch(`/api/profile/update-email`, {
+    const options = {
       method: 'POST',
-      headers: {
-        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-      },
       body: JSON.stringify({
         email
       }) 
-    })
+    }
+
+    if (process.env.NEXT_PUBLIC_DEV) {
+      options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+    }
+
+    const result = await fetch(`/api/profile/update-email`, options)
   
     const response = await result.json()
     const serverAnswer = {
@@ -124,12 +136,15 @@ export const updateEmailAddress = async (email): Promise<any> => {
 
 export const deleteUser = async (): Promise<any> => {
   try {
-    const result = await fetch(`/api/profile/delete-account`, {
-      method: 'POST',
-      headers: {
-        'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-      },
-    })
+    const options = {
+      method: 'POST'
+    }
+
+    if (process.env.NEXT_PUBLIC_DEV) {
+      options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+    }
+
+    const result = await fetch(`/api/profile/delete-account`, options)
   
     const response = await result.json()
     const serverAnswer = {

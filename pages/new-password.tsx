@@ -15,8 +15,10 @@ import {
   Link,
   Container,
   Flex,
-  SkeletonText
+  SkeletonText,
+  useToast
 } from '@chakra-ui/react'
+import NextLink from 'next/link'
 import { CheckIcon, ViewIcon, ViewOffIcon } from '@chakra-ui/icons'
 import styled from '@emotion/styled'
 import { useRouter } from 'next/router'
@@ -31,6 +33,7 @@ import { UserContext } from 'contexts/UserProvider'
 import { logout } from 'lib/services/sessionClientService'
 import { getInvitedUserData } from 'lib/services/manageClientService'
 import { inputPlaceholderStyles } from 'elements/Input'
+import { acceptInvite } from 'lib/services/inviteClientService'
 
 
 const SendButton = styled(Button)`
@@ -83,6 +86,7 @@ export default function NewPassword() {
   const handleShowPasswordClick = useCallback(() => setShow(!show), [show])
   const { isOpen, onOpen, onClose } = useDisclosure()
   const router = useRouter()
+  const toast = useToast()
 
   const action = useMemo(() => {
     const { resetToken, inviteToken } = router.query
@@ -93,11 +97,6 @@ export default function NewPassword() {
       return 'invite'
     }
   }, [router])
-
-  useEffect(() => {
-    logout()
-    loggedOut(false, true)
-  }, [])
 
   useEffect(() => {
     if (action === 'invite') {
@@ -122,7 +121,9 @@ export default function NewPassword() {
 
   const onModalClose = useCallback((answerState, captchaError) => {
     if (answerState.result === resultMap.CORRECT && !captchaError) {
-      router.push(`${action === 'invite' ? `/?action=login&u=${email}&o=${group.orgHandler}&t=${group.teamHandler}`: `/?action=login&u=${email}`}`)
+      logout()
+      loggedOut(false, true)
+      router.push(`/?action=login`)
     }
     onClose()
   }, [onClose, router, email, group])
@@ -140,25 +141,47 @@ export default function NewPassword() {
 
   const onSend = useCallback(async () => {
     if (isPasswordValid && passwordRef.current.value) {
+      if (action === 'invite') {
+        try {
+          const { inviteToken, token } = getActionTokens()
+          const password = passwordRef.current?.value
+          const { message } = await acceptInvite(password, inviteToken, token)
+          if (message) {
+            toast({
+              title: "Failed to process the request",
+              description: message,
+              status: "error",
+              duration: 9000,
+              isClosable: true,
+            })
+          } else {
+            logout()
+            loggedOut(false, true)
+            router.push(`/?action=login&u=${email}&o=${group.orgHandler}&t=${group.teamHandler}`)
+          }
+        } catch (error) {
+          console.error(error)
+          toast({
+            title: "Something went wrong",
+            description: 'Corrupt invite data was loaded, please reload the page and if the problem persits contact support!',
+            status: "error",
+            duration: 9000,
+            isClosable: true,
+          })
+        }
+      } else {
         onOpen()
+      }
     } else {
       setPasswordValidity()
     }
-  }, [isPasswordValid, passwordRef, onOpen, setPasswordValidity])
+  }, [isPasswordValid, passwordRef, onOpen, setPasswordValidity, action, group])
 
   const getCaptchaData = useCallback(() => {
     try { // parsing the tokens can throw if something is malformatted
-      const { resetToken, inviteToken, token } = getActionTokens()
+      const { resetToken, token } = getActionTokens()
       const password = passwordRef.current?.value
-
-      if (action === 'invite') {
-        return {
-          action: 'ACCEPT_INVITE',
-          password,
-          inviteToken,
-          token
-        }
-      } else if (action === 'reset') {
+      if (action === 'reset') {
         return {
           action: 'NEW_PASSWORD',
           password,
@@ -168,6 +191,13 @@ export default function NewPassword() {
       }
     } catch (error) {
       console.error(error)
+      toast({
+        title: "Something went wrong",
+        description: 'Corrupt reset data was loaded, please reload the page and if the problem persits contact support!',
+        status: "error",
+        duration: 9000,
+        isClosable: true,
+      })
     }
   }, [passwordRef, action])
   
@@ -288,11 +318,11 @@ export default function NewPassword() {
       <ContentFooter m='80px 10px'>
         {action === 'invite' ? (
           <Flex maxW='600px' flexDir='column' alignItems='center'>
-            <Text fontSize='0.8rem'><b>*</b>By creating an account you agree to our <Link href='/legal/tos' color='#5b5eff'>Terms of Service</Link> and <Link href='/legal/privacy' color='#5b5eff'>Privacy Policy</Link>.</Text>
-            <Text fontSize='0.8rem'>If you run into any trouble please contact your team admin or <Link href='/support' color='#5b5eff'>Support</Link></Text>
+            <Text fontSize='0.8rem'><b>*</b>By creating an account you agree to our <Link href='/legal/tos' as={NextLink} target='_blank' color='#5b5eff'>Terms of Service</Link> and <Link as={NextLink} href='/legal/privacy' target='_blank' color='#5b5eff'>Privacy Policy</Link>.</Text>
+            <Text fontSize='0.8rem'>If you run into any trouble please contact your team admin or <Link as={NextLink} target='_blank' href='/support' color='#5b5eff'>Support</Link></Text>
           </Flex>
         ): (            
-          <Text fontSize='0.8rem'><b>*</b>Setting a new password will not log you out on any device but actions requiring access rights will be blocked on the servers until you log in again. If you run into any trouble please <Link href='/support' color='#5b5eff'>contact support</Link>.</Text>
+          <Text fontSize='0.8rem'><b>*</b>Setting a new password will not log you out on any device but actions requiring access rights will be blocked on the servers until you log in again. If you run into any trouble please <Link as={NextLink} target='_blank' href='/support' color='#5b5eff'>contact support</Link>.</Text>
         )}
       </ContentFooter>
     </>

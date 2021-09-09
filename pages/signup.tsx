@@ -89,6 +89,7 @@ const PasswordRequirementsText = styled.details`
 
 const LegalLink = styled.a`
   position: relative;
+  z-index: 1;
 
   &::after{
     content: '';
@@ -914,7 +915,7 @@ export default function Signup() {
                   >
                     <Flex direction='row' justifyContent='center'>
                       <Checkbox size='md' mr='6px' onChange={handleAgreedClick} isChecked={isAgreed} />
-                      <Agreement color={isMobile ? 'black' : 'white'} fontSize='0.7rem'>I read and agree to the <Link href='/legal' as={NextLink} isExternal passHref><LegalLink target='_blank'>legal stuff</LegalLink></Link></Agreement>
+                      <Agreement color={isMobile ? 'black' : 'white'} fontSize='0.7rem'>I read and agree to the <Link href='/legal' as={NextLink} passHref><LegalLink target='_blank'>legal stuff</LegalLink></Link></Agreement>
                     </Flex>
                     <Flex direction='row' justifyContent='center' alignItems='center' w='100%' pos='relative' mt='24px'>
                       {currentStep === 2 && accountType !== 'personal' ? (

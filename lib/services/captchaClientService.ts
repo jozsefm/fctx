@@ -3,9 +3,15 @@ import { SERVER_ERROR } from './commonResponseHelper'
 
 export const getQuestion = async () => {
   try {
-    const result = await fetch(`/api/captcha`, { method: 'GET', headers: {
-      'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-    }})
+    const options = {
+      method: 'GET',
+    }
+
+    if (process.env.NEXT_PUBLIC_DEV) {
+      options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+    }
+
+    const result = await fetch(`/api/captcha`, options)
     return await result.json()
   } catch (error) {
     console.error(error)
@@ -18,11 +24,18 @@ export const getQuestion = async () => {
 
 export const sendAnswer = async (number, answer, action, data) => {
   try {
-    const result = await fetch(`/api/captcha`, { body: JSON.stringify({
-      number, answer, action, data
-    }), method: 'POST', headers: {
-      'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY
-    }})
+    const options = {
+      method: 'POST',
+      body: JSON.stringify({
+        number, answer, action, data
+      }) 
+    }
+
+    if (process.env.NEXT_PUBLIC_DEV) {
+      options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+    }
+
+    const result = await fetch(`/api/captcha`, options)
     const json = await result.json()
     const serverAnswer = {
       status: result.status,

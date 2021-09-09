@@ -91,13 +91,22 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
 
         if (action === 'FORGOT_PASSWORD') { // TODO extract these three blocks to a single function
           try {
-            const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/account/reset`, {
-              body: JSON.stringify({ data, userType, sessionId }), method: 'POST', headers: {
-                'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY,
+            const options: any = {
+              method: 'POST',
+              body: JSON.stringify({
+                data, userType, sessionId
+              }),
+              headers: {
                 'Cookie': `userType=${userType}; sessionId=${sessionId}`
               },
               credentials: 'include'
-            })
+            }
+        
+            if (process.env.NEXT_PUBLIC_DEV) {
+              options.headers['x-dev-authorized'] = process.env.NEXT_PUBLIC_DEV_API_KEY
+            }
+        
+            const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/account/reset`, options)
             const message = await result.text()
             return res.status(result.status).json({ result: 'CORRECT', message })
           } catch (error) {
@@ -106,13 +115,22 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
           }
         } else if (action === 'FORGOT_TEAM') { // TODO extract these three blocks to a single function
           try {
-            const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/account/team`, {
-              body: JSON.stringify({ data, userType, sessionId }), method: 'POST', headers: {
-                'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY,
+            const options: any = {
+              method: 'POST',
+              body: JSON.stringify({
+                data, userType, sessionId
+              }),
+              headers: {
                 'Cookie': `userType=${userType}; sessionId=${sessionId}`
               },
               credentials: 'include'
-            })
+            }
+        
+            if (process.env.NEXT_PUBLIC_DEV) {
+              options.headers['x-dev-authorized'] = process.env.NEXT_PUBLIC_DEV_API_KEY
+            }
+
+            const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/account/team`, options)
             const message = await result.text()
             return res.status(result.status).json({ result: 'CORRECT', message })
           } catch (error) {
@@ -121,32 +139,26 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
           }
         } else if (action === 'NEW_PASSWORD') {
           try {
-            const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/reset`, {
-              body: JSON.stringify({ data, userType, sessionId }), method: 'POST', headers: {
-                'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY,
+            const options: any = {
+              method: 'POST',
+              body: JSON.stringify({
+                data, userType, sessionId
+              }),
+              headers: {
                 'Cookie': `userType=${userType}; sessionId=${sessionId}`
               },
               credentials: 'include'
-            })
+            }
+        
+            if (process.env.NEXT_PUBLIC_DEV) {
+              options.headers['x-dev-authorized'] = process.env.NEXT_PUBLIC_DEV_API_KEY
+            }
+
+            const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/reset`, options)
             const message = await result.text()
             return res.status(result.status).json({ result: 'CORRECT', message })
           } catch (error) {
             logger.send({ message: `Error calling the Reset API.`, error })
-            return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
-          }
-        } else if (action === 'ACCEPT_INVITE') {
-          try {
-            const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/invite`, {
-              body: JSON.stringify({ data, userType, sessionId }), method: 'POST', headers: {
-                'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY,
-                'Cookie': `userType=${userType}; sessionId=${sessionId}`
-              },
-              credentials: 'include'
-            })
-            const message = await result.text()
-            return res.status(result.status).json({ result: 'CORRECT', message })
-          } catch (error) {
-            logger.send({ message: `Error calling the Invite API.`, error })
             return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
           }
         } else {

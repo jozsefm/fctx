@@ -4,7 +4,7 @@ import { v4 as uuidv4 } from 'uuid'
 import { isEmailBurner } from 'burner-email-providers'
 import isAuthorized from 'lib/devAuthorizer'
 import { getLogger } from 'lib/logger'
-import { faunaSignUp, serverClient, faunaCheckIfOrgIsUnique, faunaGetOrgsbyOrgIds, faunaGetTeamsByTeamIds } from 'lib/faunaDb'
+import { faunaSignUp, serverClient, faunaCheckIfOrgIsUnique, faunaGetOrgsbyOrgIds, faunaGetTeamsByTeamIds, faunaGetUsersbyAccountIds } from 'lib/faunaDb'
 import { INVITED, UNCONFIRMED } from 'constants/registrationStatus'
 import { sendPasswordReset, sendTeamReminder, getEmailActionData } from 'lib/sendEmail'
 import br from 'lib/badRequest'
@@ -496,13 +496,23 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
         return res.end()
       }
     } catch (error) {
-      logger.send({ message: `DynamoDB error while getting the teams`, error })
+      logger.send({ message: `Error while getting the teams`, db: 'dynamo', error })
       return res.status(500).send('040 -- Database error at team reminder.')
     }
 
-    const groups = collection.Items.reduce((acc, user) => {
-      acc.orgIds.push(user.orgId.S)
-      acc.teamIds.push(user.teamId.S)
+    const accountIds = collection.Items.map(user => user.accountId.S)
+
+    let faunaUsers
+    try {
+      faunaUsers = await faunaGetUsersbyAccountIds(accountIds)
+    } catch (error) {
+      logger.send({ message: `Error while getting the teams`, db: 'fauna', error })
+      return res.status(500).send('040 -- Database error at team reminder.')
+    }
+
+    const groups = faunaUsers.data.reduce((acc, user) => {
+      acc.orgIds.push(user.data.orgId)
+      acc.teamIds = [...acc.teamIds, ...Object.keys(user.data.teams)]
       return acc
     }, { orgIds: [], teamIds: [] })
 
@@ -538,8 +548,8 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     try {
       groupList = teams.map(team => {
         return {
-          org: orgs[team.organization].orgDisplayName,
-          orgHandler: orgs[team.organization].orgHandler,
+          org: orgs[team.orgId].orgDisplayName,
+          orgHandler: orgs[team.orgId].orgHandler,
           team: team.teamDisplayName,
           teamHandler: team.teamHandler
         }
