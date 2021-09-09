@@ -86,6 +86,9 @@ const PaginationCSS = css`
 `
 
 const THeadHeight = 42
+const tableOverflowX: any = { base: 'scroll', md: 'hidden' }
+const containerMaxW: any = { base: '95%', md: '800px', lg: '1100px' }
+const memberCountFs = { base: '0.9rem', md: '1rem' }
 
 type Team = {
   members: { [key: string]: any }
@@ -278,14 +281,14 @@ const NormalState = ({
           <Heading as='h2' size='md' mb={['25px', '25px']} mt='8px' textTransform='uppercase' fontSize='1rem' textAlign='center'>
             <Icon as={VscOrganization} w='1.5rem' h='1.5rem' m='0 auto' mb='8px' display='block' /><Text as='span' lineHeight='1.5rem'>team overview</Text>
           </Heading>
-          <Stack direction="row" spacing={4} mb={['35px', '35px']} justifyContent='space-between' w='100%'>
+          <Stack direction="row" spacing={4} m='0 auto' mb='35px' justifyContent='space-between' w='100%' maxW={containerMaxW}>
             <Flex w='33.3333%' justifyContent='flex-start'>
               <Button leftIcon={<BiPlus />} variant="outline" size='sm' onClick={onOpen}>
                 Invite members
               </Button>
             </Flex>
             <Flex w='33.3333%' justifyContent='center'>
-              <Text>Member count: {membersCount}/{team.maxMembers}</Text>
+              <Text fontSize={memberCountFs} textAlign='center'>Member count: {membersCount}/{team.maxMembers}</Text>
             </Flex>
             <Flex w='33.3333%' justifyContent='flex-end'>
             <Button leftIcon={<MdBuild />} variant="outline" size='sm' onClick={openSettings}>
@@ -293,59 +296,61 @@ const NormalState = ({
             </Button>
             </Flex>
           </Stack>
-          <Table variant="simple" minW='700px' pos='relative'>
-            <Thead height={`${THeadHeight}px`}>
-              <Tr backgroundColor='#f2f2f2'>
-                <Th textAlign="center">
-                  <Tooltip
-                    label="The name can only be changed by the user"
-                    aria-label="A tooltip saying: The name can only be changed by the user"
-                    fontSize="sm"
-                    placement={tooltipStart}
-                    closeOnClick
-                    isOpen={isNameTooltipOpen}
-                  >
-                    <Text onMouseEnter={openNameTooltip} onMouseLeave={closeNameTooltip} onClick={openNameTooltip}>
-                      Name<Icon as={BsInfoCircle} fontSize='0.75rem' ml='3px' pos='relative' top='-2px' />
-                    </Text>
-                  </Tooltip>
-                </Th>
-                <ThTC>Email</ThTC>
-                <Th textAlign="center">Status</Th>
-                <Th textAlign="center">At</Th>
-                <Th textAlign="center">Actions</Th>
-              </Tr>
-            </Thead>
-            <Tbody>
-              {Boolean(team.members)
-                ? teamMembers.slice(currentPage * 5, (currentPage * 5) + 5).map((member, nth) => (
-                  <MemberDetails
-                    key={member.email}
-                    member={member}
-                    tooltipStart={tooltipStart}
-                    loadingState={loadingState}
-                    team={team}
-                    toast={toast}
-                    storeCtx={storeContext}
-                    nth={nth}
-                    isMobile={isMobile}
-                  />
-                  ))
-                : null
-              }
-            </Tbody>
-          </Table>
-          {
-            teamMembers.length > 5
-            ? <PaginationControls
-                currentPage={currentPage}
-                maxPage={maxPage}
-                onPrevPage={onPrevPage}
-                onNextPage={onNextPage}
-                customStyles={PaginationCSS}
-              />
-            : null
-          }
+          <Flex overflowX={tableOverflowX} w='100%' maxW={containerMaxW} m='0 auto' direction='column'>
+            <Table variant="simple" minW='700px' pos='relative'>
+              <Thead height={`${THeadHeight}px`}>
+                <Tr backgroundColor='#f2f2f2'>
+                  <Th textAlign="center">
+                    <Tooltip
+                      label="The name can only be changed by the user"
+                      aria-label="A tooltip saying: The name can only be changed by the user"
+                      fontSize="sm"
+                      placement={tooltipStart}
+                      closeOnClick
+                      isOpen={isNameTooltipOpen}
+                    >
+                      <Text onMouseEnter={openNameTooltip} onMouseLeave={closeNameTooltip} onClick={openNameTooltip}>
+                        Name<Icon as={BsInfoCircle} fontSize='0.75rem' ml='3px' pos='relative' top='-2px' />
+                      </Text>
+                    </Tooltip>
+                  </Th>
+                  <ThTC>Email</ThTC>
+                  <Th textAlign="center">Status</Th>
+                  <Th textAlign="center">At</Th>
+                  <Th textAlign="center">Actions</Th>
+                </Tr>
+              </Thead>
+              <Tbody>
+                {Boolean(team.members)
+                  ? teamMembers.slice(currentPage * 5, (currentPage * 5) + 5).map((member, nth) => (
+                    <MemberDetails
+                      key={member.email}
+                      member={member}
+                      tooltipStart={tooltipStart}
+                      loadingState={loadingState}
+                      team={team}
+                      toast={toast}
+                      storeCtx={storeContext}
+                      nth={nth}
+                      isMobile={isMobile}
+                    />
+                    ))
+                  : null
+                }
+              </Tbody>
+            </Table>
+            {
+              teamMembers.length > 5
+              ? <PaginationControls
+                  currentPage={currentPage}
+                  maxPage={maxPage}
+                  onPrevPage={onPrevPage}
+                  onNextPage={onNextPage}
+                  customStyles={PaginationCSS}
+                />
+              : null
+            }
+          </Flex>
           {!Boolean(membersCount) && ( 
             <Flex justifyContent='center' w='100%' mt='50px' flexDir='column'>
               <Text textAlign='center'>This team doesn't have any members yet, start inviting them now.</Text>   
@@ -355,7 +360,8 @@ const NormalState = ({
       )
       : <Text mt='40px'>Something gone wrong on our side, please try again and if the problem persists, contact support.</Text>
     }
-    <Modal isOpen={isOpen} onClose={onClose} isCentered size="sm" >
+    {/*@ts-ignore*/}
+    <Modal isOpen={isOpen} onClose={onClose} isCentered size="sm" preserveScrollBarGap='false'>
       <ModalOverlay />
       <StyledModalContent>
         <InviteModalContent memberLimit={team.maxMembers - membersCount} teamId={team.teamId}/>

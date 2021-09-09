@@ -94,7 +94,7 @@ export const OrganizationEditState = ({ orgDisplayName, closeSettings, toast, st
   }, [orgName])
   
   return (
-    <Flex flexDir='column' alignItems='center'>
+    <Flex flexDir='column' alignItems='center' mx='20px'>
       <Flex flexDir='row' alignItems='center' justifyContent='center' h='50px' m='30px 0'>
         <Icon as={IoSettingsOutline} w='1.9rem' h='1.9rem' display='inline-block' mr='15px'/>
         <Heading as="h1" size="lg" color='black' textAlign='center'>
@@ -150,7 +150,7 @@ export const OrganizationEditState = ({ orgDisplayName, closeSettings, toast, st
       <Text textAlign='center' maxW='520px' fontSize='0.9rem' mt='10px'>
         <sup>*</sup>Let the members know about the change because they won't be able to log in with the old name/handler.
       </Text>
-      <Flex w='60%' mt='50px'>
+      <Flex w='60%' mt='50px' minW='350px'>
         <Flex w='33.333%' justifyContent='flex-start'>
           <Button leftIcon={<FiCheckCircle />} variant="outline" size='sm' onClick={onSave} disabled={!filledName || !isNameUnique || checkState !== 'checked' || saveState === 'saved'}
             {...(isNameUnique && checkState === 'checked' && saveState !== 'saved' ? { colorScheme: 'blue' } : null)}

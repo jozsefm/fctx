@@ -83,7 +83,7 @@ const PageContent = () => {
   }, [user])
 
   return (
-    <Box minW='790px'>
+    <Box maxW='100%'>
       {view === 'org'
         ? <OrganizationView
             teams={teams}
