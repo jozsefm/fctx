@@ -10,6 +10,14 @@ import {
   Text,
   Box,
   Tag,
+  AlertDialog,
+  AlertDialogBody,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogContent,
+  AlertDialogOverlay,
+  useDisclosure,
+  AlertDialogCloseButton,
 } from '@chakra-ui/react'
 import { IoSunnyOutline, IoMoonSharp } from 'react-icons/io5'
 import { FaBook, FaBookReader } from 'react-icons/fa'
@@ -394,6 +402,11 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
   )
 })
 
+const onFaceHover = {
+  filter: 'grayscale(0)',
+  transform: 'scale(1.1)'
+}
+
 export default function BookLayout({children}) {
   const [pageLoaded, setPageLoaded] = useState(false)
   const [showTOCOnClient, setShowTOCOnClient] = useState(false)
@@ -417,7 +430,10 @@ export default function BookLayout({children}) {
   // the adding of the customNotionHeader to the top of the page on initial render creates a layout shift
   // I made it unnoticable by toggling a class that adds a top margin, for some reason it was only
   // visible as a free user. I had no idea why was it not visible when logged in.
-  const [ keepPosition, setKeepPosition ] = useState(true)
+  const [keepPosition, setKeepPosition] = useState(true)
+  const { isOpen, onOpen, onClose } = useDisclosure()
+  const feedbackRef = useRef()
+  const cancelRef = useRef()
 
   const lockedContent = useMemo(() => {
     let page = (router.asPath as string).replace('/book/', '')
@@ -671,9 +687,9 @@ export default function BookLayout({children}) {
         </Box>
 
         <Box ref={customNotionTopBarRef} className={(lockedContent ? 'locked ' : '') + 'buttons'} display={router.asPath === '/book' ? 'none !important' : 'block'}>
-          <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline}>
+          {!user.loggedIn && <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={onOpen} ref={feedbackRef}>
             <Icon as={HiSpeakerphone} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
-          </Button>
+          </Button>}
           <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleReadMode} ref={toggleRef}>
             {readMode || (isMobile && firstToggle)
               ? <Icon as={FaBookReader} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
@@ -689,8 +705,58 @@ export default function BookLayout({children}) {
             }
           </Button>
         </Box>
-        
       </Flex>
+      <AlertDialog
+        leastDestructiveRef={cancelRef}
+        onClose={onClose}
+        isOpen={isOpen}
+        isCentered
+        blockScrollOnMount={false}
+        finalFocusRef={feedbackRef}
+        size='xl'
+      >
+        <AlertDialogOverlay />
+
+        <AlertDialogContent>
+          <AlertDialogHeader>FEEDBACK</AlertDialogHeader>
+          <AlertDialogCloseButton />
+          <AlertDialogBody>
+            <Flex direction='column' w='100%'>
+              <Text textAlign='center'>
+                How did you like the chapter so far?
+              </Text>
+              <Flex w='100%' justify='center' my='30px'>
+                <Text as='button' fontSize='2rem' filter='grayscale(1)' _hover={onFaceHover} _focus={onFaceHover} mr='15px'>
+                  😱
+                </Text>
+                <Text as='button' fontSize='2rem' filter='grayscale(1)' _hover={onFaceHover} _focus={onFaceHover} mr='15px'>
+                  😴
+                </Text>
+                <Text as='button' fontSize='2rem' filter='grayscale(1)' _hover={onFaceHover} _focus={onFaceHover} mr='15px'>
+                  😐
+                </Text>
+                <Text as='button' fontSize='2rem' filter='grayscale(1)' _hover={onFaceHover} _focus={onFaceHover} mr='15px'>
+                  😄
+                </Text>
+                <Text as='button' fontSize='2rem' filter='grayscale(1)' _hover={onFaceHover} _focus={onFaceHover}>
+                  🤩
+                </Text>
+              </Flex>
+              <Text textAlign='center'>
+                Do you have something on your mind? We are listening, let us know.
+              </Text>
+            </Flex>
+          </AlertDialogBody>
+          <AlertDialogFooter>
+            <Button ref={cancelRef} onClick={onClose}>
+              Close
+            </Button>
+            <Button colorScheme="green" ml={3}>
+              Send
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </ErrorBoundary>
   )
 }
