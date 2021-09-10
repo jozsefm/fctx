@@ -85,10 +85,11 @@ export const dbGetTeamUserByEmail = async (email) => {
     TableName: 'users',
     IndexName: 'email-index',
     KeyConditionExpression: 'email = :address',
-    FilterExpression: 'NOT (groupId = :default)',
+    FilterExpression: 'NOT (groupId = :default) and NOT (groupId = :newsletter)',
     ExpressionAttributeValues : {
       ':address': { S: email },
-      ':default': { S: DEFAULT_GROUP_ID }
+      ':default': { S: DEFAULT_GROUP_ID },
+      ':newsletter': { S: 'NEWSLETTER' }
     }
   })
 

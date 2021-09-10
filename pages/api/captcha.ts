@@ -5,23 +5,35 @@ import isAuthorized from '../../lib/devAuthorizer'
 import br from '../../lib/badRequest'
 import { qa } from '../../constants/QandA'
 import { normalize } from '../../lib/normalizeString'
+import { checkRateLimit } from 'lib/rateLimiter'
+import { getServerFingerprint } from 'lib/serverFingerprint'
 
 const allowedRequestTypes = ['GET', 'POST']
 const actionTypes = ['FORGOT_PASSWORD', 'FORGOT_TEAM', 'NEW_PASSWORD', 'ACCEPT_INVITE']
 
+
 export default async function (req: NextApiRequest & { session?: Session }, res: NextApiResponse) {
   const userType = 'anonim'
   const sessionId = req.cookies['fcd-session-id']
+  const deviceId = req.cookies['fcd-device-id']
   const logger = getLogger({ worker: 'CAPTCHA', sessionId, userType })
+  const rateLimitConfig = {
+    shortTermLimit: 10,
+    longTermLimit: 20,
+    shortTermTTL: 60,
+    longTermTTL: 24 * 60 * 60,
+    logger
+  }
   
   if (!sessionId) {
-    logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
-    return res.end()
+    logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
+    return { end: true }
   }
 
-  // ---------------------------------------------------------------------------------------------
-  // TODO implement rate limiting using some unique identifier to prevent brute forcing the answer
-  // ---------------------------------------------------------------------------------------------
+  if (!deviceId) {
+    logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
+    return res.end()
+  }
   
   if (!allowedRequestTypes.includes(req.method)) {
     logger.send({ message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
@@ -31,6 +43,22 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
   if (!isAuthorized(req)) {
     logger.send({ message: 'Unauthorized access attempt', severity: 'WARNING' })
     return res.end()
+  }
+
+  logger.config({ action: 'check-answer' })
+
+  const serverFingerPrint = getServerFingerprint(req.headers)
+
+  const id = deviceId + serverFingerPrint
+
+  const { allow } = await checkRateLimit({
+    id,
+    type: 'captcha',
+    ...rateLimitConfig
+  })
+
+  if (!allow) {
+    return res.status(400).json({ message: '027 -- Ratelimit exceeded' })
   }
 
   if (req.method === 'GET') {
@@ -87,7 +115,7 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
       const question = qa[number]
 
       if (question && question[3] === answer) {
-        logger.send({ message: `Correct answer identified.` })
+        logger.send({ message: `Correct answer ` })
 
         if (action === 'FORGOT_PASSWORD') { // TODO extract these three blocks to a single function
           try {
@@ -97,7 +125,7 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
                 data, userType, sessionId
               }),
               headers: {
-                'Cookie': `userType=${userType}; sessionId=${sessionId}`
+                'Cookie': `userType=${userType}; sessionId=${sessionId}; fcd-device-id=${deviceId};`
               },
               credentials: 'include'
             }
@@ -121,7 +149,7 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
                 data, userType, sessionId
               }),
               headers: {
-                'Cookie': `userType=${userType}; sessionId=${sessionId}`
+                'Cookie': `userType=${userType}; sessionId=${sessionId}; fcd-device-id=${deviceId};`
               },
               credentials: 'include'
             }
@@ -145,7 +173,7 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
                 data, userType, sessionId
               }),
               headers: {
-                'Cookie': `userType=${userType}; sessionId=${sessionId}`
+                'Cookie': `userType=${userType}; sessionId=${sessionId}; fcd-device-id=${deviceId};`
               },
               credentials: 'include'
             }

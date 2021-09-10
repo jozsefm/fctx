@@ -4,472 +4,51 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="x-apple-disable-message-reformatting" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="supported-color-schemes" content="light dark" />
     <title></title>
-    <style type="text/css" rel="stylesheet" media="all">
-    /* Base ------------------------------ */
-    
-    @import url("https://fonts.googleapis.com/css?family=Nunito+Sans:400,700&display=swap");
-    body {
-      width: 100% !important;
-      height: 100%;
-      margin: 0;
-      -webkit-text-size-adjust: none;
-    }
-    
-    a {
-      color: #3869D4;
-    }
-    
-    a img {
-      border: none;
-    }
-    
-    td {
-      word-break: break-word;
-    }
-    
-    .preheader {
-      display: none !important;
-      visibility: hidden;
-      mso-hide: all;
-      font-size: 1px;
-      line-height: 1px;
-      max-height: 0;
-      max-width: 0;
-      opacity: 0;
-      overflow: hidden;
-    }
-    /* Type ------------------------------ */
-    
-    body,
-    td,
-    th {
-      font-family: "Nunito Sans", Helvetica, Arial, sans-serif;
-    }
-    
-    h1 {
-      margin-top: 0;
-      color: #333333;
-      font-size: 22px;
-      font-weight: bold;
-      text-align: left;
-    }
-    
-    h2 {
-      margin-top: 0;
-      color: #333333;
-      font-size: 16px;
-      font-weight: bold;
-      text-align: left;
-    }
-    
-    h3 {
-      margin-top: 0;
-      color: #333333;
-      font-size: 14px;
-      font-weight: bold;
-      text-align: left;
-    }
-    
-    td,
-    th {
-      font-size: 16px;
-    }
-    
-    p,
-    ul,
-    ol,
-    blockquote {
-      margin: .4em 0 1.1875em;
-      font-size: 16px;
-      line-height: 1.625;
-    }
-    
-    p.sub {
-      font-size: 13px;
-    }
-    /* Utilities ------------------------------ */
-    
-    .align-right {
-      text-align: right;
-    }
-    
-    .align-left {
-      text-align: left;
-    }
-    
-    .align-center {
-      text-align: center;
-    }
-    /* Buttons ------------------------------ */
-    
-    .button {
-      background-color: #3869D4;
-      border-top: 10px solid #3869D4;
-      border-right: 18px solid #3869D4;
-      border-bottom: 10px solid #3869D4;
-      border-left: 18px solid #3869D4;
-      display: inline-block;
-      color: #FFF;
-      text-decoration: none;
-      border-radius: 3px;
-      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.16);
-      -webkit-text-size-adjust: none;
-      box-sizing: border-box;
-    }
-    
-    .button--green {
-      background-color: #22BC66;
-      border-top: 10px solid #22BC66;
-      border-right: 18px solid #22BC66;
-      border-bottom: 10px solid #22BC66;
-      border-left: 18px solid #22BC66;
-    }
-    
-    .button--red {
-      background-color: #FF6136;
-      border-top: 10px solid #FF6136;
-      border-right: 18px solid #FF6136;
-      border-bottom: 10px solid #FF6136;
-      border-left: 18px solid #FF6136;
-    }
-    
-    @media only screen and (max-width: 500px) {
-      .button {
-        width: 100% !important;
-        text-align: center !important;
-      }
-    }
-    /* Attribute list ------------------------------ */
-    
-    .attributes {
-      margin: 0 0 21px;
-    }
-    
-    .attributes_content {
-      background-color: #F4F4F7;
-      padding: 16px;
-    }
-    
-    .attributes_item {
-      padding: 0;
-    }
-    /* Related Items ------------------------------ */
-    
-    .related {
-      width: 100%;
-      margin: 0;
-      padding: 25px 0 0 0;
-      -premailer-width: 100%;
-      -premailer-cellpadding: 0;
-      -premailer-cellspacing: 0;
-    }
-    
-    .related_item {
-      padding: 10px 0;
-      color: #CBCCCF;
-      font-size: 15px;
-      line-height: 18px;
-    }
-    
-    .related_item-title {
-      display: block;
-      margin: .5em 0 0;
-    }
-    
-    .related_item-thumb {
-      display: block;
-      padding-bottom: 10px;
-    }
-    
-    .related_heading {
-      border-top: 1px solid #CBCCCF;
-      text-align: center;
-      padding: 25px 0 10px;
-    }
-    /* Discount Code ------------------------------ */
-    
-    .discount {
-      width: 100%;
-      margin: 0;
-      padding: 24px;
-      -premailer-width: 100%;
-      -premailer-cellpadding: 0;
-      -premailer-cellspacing: 0;
-      background-color: #F4F4F7;
-      border: 2px dashed #CBCCCF;
-    }
-    
-    .discount_heading {
-      text-align: center;
-    }
-    
-    .discount_body {
-      text-align: center;
-      font-size: 15px;
-    }
-    /* Social Icons ------------------------------ */
-    
-    .social {
-      width: auto;
-    }
-    
-    .social td {
-      padding: 0;
-      width: auto;
-    }
-    
-    .social_icon {
-      height: 20px;
-      margin: 0 8px 10px 8px;
-      padding: 0;
-    }
-    /* Data table ------------------------------ */
-    
-    .purchase {
-      width: 100%;
-      margin: 0;
-      padding: 35px 0;
-      -premailer-width: 100%;
-      -premailer-cellpadding: 0;
-      -premailer-cellspacing: 0;
-    }
-    
-    .purchase_content {
-      width: 100%;
-      margin: 0;
-      padding: 25px 0 0 0;
-      -premailer-width: 100%;
-      -premailer-cellpadding: 0;
-      -premailer-cellspacing: 0;
-    }
-    
-    .purchase_item {
-      padding: 10px 0;
-      color: #51545E;
-      font-size: 15px;
-      line-height: 18px;
-    }
-    
-    .purchase_heading {
-      padding-bottom: 8px;
-      border-bottom: 1px solid #EAEAEC;
-    }
-    
-    .purchase_heading p {
-      margin: 0;
-      color: #85878E;
-      font-size: 12px;
-    }
-    
-    .purchase_footer {
-      padding-top: 15px;
-      border-top: 1px solid #EAEAEC;
-    }
-    
-    .purchase_total {
-      margin: 0;
-      text-align: right;
-      font-weight: bold;
-      color: #333333;
-    }
-    
-    .purchase_total--label {
-      padding: 0 15px 0 0;
-    }
-    
-    body {
-      background-color: #F4F4F7;
-      color: #51545E;
-    }
-    
-    p {
-      color: #51545E;
-    }
-    
-    p.sub {
-      color: #6B6E76;
-    }
-    
-    .email-wrapper {
-      width: 100%;
-      margin: 0;
-      padding: 0;
-      -premailer-width: 100%;
-      -premailer-cellpadding: 0;
-      -premailer-cellspacing: 0;
-      background-color: #F4F4F7;
-    }
-    
-    .email-content {
-      width: 100%;
-      margin: 0;
-      padding: 0;
-      -premailer-width: 100%;
-      -premailer-cellpadding: 0;
-      -premailer-cellspacing: 0;
-    }
-    /* Masthead ----------------------- */
-    
-    .email-masthead {
-      padding: 25px 0;
-      text-align: center;
-    }
-    
-    .email-masthead_logo {
-      width: 94px;
-    }
-    
-    .email-masthead_name {
-      font-size: 16px;
-      font-weight: bold;
-      color: #000;
-      text-decoration: none;
-      text-shadow: 0 1px 0 white;
-    }
-    /* Body ------------------------------ */
-    
-    .email-body {
-      width: 100%;
-      margin: 0;
-      padding: 0;
-      -premailer-width: 100%;
-      -premailer-cellpadding: 0;
-      -premailer-cellspacing: 0;
-      background-color: #FFFFFF;
-    }
-    
-    .email-body_inner {
-      width: 570px;
-      margin: 0 auto;
-      padding: 0;
-      -premailer-width: 570px;
-      -premailer-cellpadding: 0;
-      -premailer-cellspacing: 0;
-      background-color: #FFFFFF;
-    }
-    
-    .email-footer {
-      width: 570px;
-      margin: 0 auto;
-      padding: 0;
-      -premailer-width: 570px;
-      -premailer-cellpadding: 0;
-      -premailer-cellspacing: 0;
-      text-align: center;
-    }
-    
-    .email-footer p {
-      color: #6B6E76;
-    }
-    
-    .body-action {
-      width: 100%;
-      margin: 30px auto;
-      padding: 0;
-      -premailer-width: 100%;
-      -premailer-cellpadding: 0;
-      -premailer-cellspacing: 0;
-      text-align: center;
-    }
-    
-    .body-sub {
-      margin-top: 25px;
-      padding-top: 25px;
-      border-top: 1px solid #EAEAEC;
-    }
-    
-    .content-cell {
-      padding: 35px;
-    }
-    /*Media Queries ------------------------------ */
-    
-    @media only screen and (max-width: 600px) {
-      .email-body_inner,
-      .email-footer {
-        width: 100% !important;
-      }
-    }
-    
-    @media (prefers-color-scheme: dark) {
-      body,
-      .email-body,
-      .email-body_inner,
-      .email-content,
-      .email-wrapper,
-      .email-masthead,
-      .email-footer {
-        background-color: #333333 !important;
-        color: #FFF !important;
-      }
-      p,
-      ul,
-      ol,
-      blockquote,
-      h1,
-      h2,
-      h3,
-      span,
-      .purchase_item {
-        color: #FFF !important;
-      }
-      .attributes_content,
-      .discount {
-        background-color: #222 !important;
-      }
-      .email-masthead_name {
-        text-shadow: none !important;
-      }
-    }
-    
-    :root {
-      color-scheme: light dark;
-      supported-color-schemes: light dark;
-    }
-    </style>
-    <!--[if mso]>
-    <style type="text/css">
-      .f-fallback  {
-        font-family: Arial, sans-serif;
-      }
-    </style>
-  <![endif]-->
   </head>
-  <body>
-    <span class="preheader">Notification - Your password has changed</span>
-    <table class="email-wrapper" width="100%" cellpadding="0" cellspacing="0" role="presentation">
+  <body style="font-family: Tahoma, Verdana, Geneva, sans-serif; width: 100% !important; height: 100%; margin: 0;">
+    <span style="display: none !important; visibility: hidden; mso-hide: all; font-size: 1px; line-height: 1px; max-height: 0; max-width: 0; opacity: 0; overflow: hidden;">
+      Notification - Organization & Team Reminder
+    </span>
+    <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
       <tr>
-        <td align="center">
-          <table class="email-content" width="100%" cellpadding="0" cellspacing="0" role="presentation">
+        <td align="center" style="word-break: break-word;">
+          <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
             <tr>
-              <td class="email-masthead">
-                <a href="https://fullcontextdevelopment.com" class="f-fallback email-masthead_name">
-                Full Context Development
-              </a>
+              <td style="text-align: center; vertical-align: middle; word-break: break-word; padding: 35px 35px 0 35px;">
+                <img width="30px" src="data:image/jpeg;base64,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"/>
+                <span style="font-weight: 500; font-size: 16px; text-align: center; line-height: 30px; margin-left: 8px; position: relative; top: -7px;">
+                  Full Context Development
+                </span>
               </td>
             </tr>
-            <!-- Email Body -->
             <tr>
-              <td class="email-body" width="100%" cellpadding="0" cellspacing="0">
-                <table class="email-body_inner" align="center" width="570" cellpadding="0" cellspacing="0" role="presentation">
-                  <!-- Body content -->
+              <td width="100%" cellpadding="0" cellspacing="0" style="word-break: break-word;">
+                <table align="center" cellpadding="0" cellspacing="0" role="presentation" style="max-width: 590px; width: 100%;">
                   <tr>
-                    <td class="content-cell">
-                      <div class="f-fallback">
-                        <h1>Hi {{name}}!</h1>
-                        <p>You received this message because somebody requested an organization & team membership reminder for this address. If it was you there's nothing more to do.</p>
-                        <p>This email is associated with the following group(s):</p>
-                        <ul>
-                          {{#each group}}
-                            <li>Organization: {{org}} (@<i>{{orgHandler}}</i>) - Team: {{team}} (@<i>{{teamHandler}}</i>)</li>
-                          {{/each}}
-                        </ul>
-                        <p>If you didn't request it don't worry, most likely another user made a typo in their own address. If you receive many more emails like this reach out to <a href="https://fullcontextdevelopment.com/support">support</a>.</p>
-                        <p>Best Regards,
-                          <br>Joe - Full Context Development</p>
-                      </div>
+                    <td style="word-break: break-word; padding: 35px; font-size: 15px; color:#51545E;">
+                      <h1 style="font-size: 22px; margin: 0 auto 35px auto; line-height: 1.6; color: #333333; text-align: center;">
+                        Hi{{#if name}} {{name}}{{/if}}! 👋
+                      </h1>
+                      <p style="line-height: 1.8; margin-bottom: 10px;">
+                        You received this message because somebody requested an organization & team membership reminder for this address.
+                        If it was you there's nothing more to do.
+                      </p>
+                      <p style="line-height: 1.8; margin-bottom: 30px;">
+                        This email is associated with the following group(s):
+                      </p>
+                      <ul>
+                        {{#each group}}
+                          <li>Organization: {{org}} (@<i>{{orgHandler}}</i>) - Team: {{team}} (@<i>{{teamHandler}}</i>)</li>
+                        {{/each}}
+                      </ul>
+                      <p style="line-height: 1.8;">
+                        If you didn't request it don't worry, most likely one of our users made a typo in their own address.
+                        If you receive many more emails like then <a href="https://fullcontextdevelopment.com/support" target="_blank" style="color: #666975;">contact support</a>.
+                      </p>
+                      <p style="line-height: 1.5; font-style: italic; margin-top: 30px; margin-bottom: 0;">Best Regards,
+                        <br>Joe
+                      </p>
                     </td>
                   </tr>
                 </table>
@@ -477,12 +56,12 @@
             </tr>
             <tr>
               <td>
-                <table class="email-footer" align="center" width="570" cellpadding="0" cellspacing="0" role="presentation">
+                <table align="center" cellpadding="0" cellspacing="0" role="presentation" style="max-width: 602px; width: 100%; padding: 0 35px 35px 35px;">
                   <tr>
-                    <td class="content-cell" align="center">
-                      <p class="f-fallback sub align-center">&copy; 2021 Full Context Development. All rights reserved.</p>
-                      <p class="f-fallback sub align-center">
-                        Miskolczy József - Personal Enterprise
+                    <td align="center" style="font-size: 12px; color: gray; line-height: 1.5; word-break: break-word;">
+                      <p style="text-align: center; padding-top: 35px; border-top: 1px solid #cacaca; margin-top:0;">
+                        &copy; 2021 Full Context Development. All rights reserved.
+                        <br>Miskolczy József - Personal Enterprise
                         <br>4031 Debrecen
                         <br>Derék utca 77. 3./7.
                         <br>Hungary

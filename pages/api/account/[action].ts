@@ -16,6 +16,8 @@ import { normalize } from 'lib/normalizeString'
 import { DEFAULT_GROUP_ID, DEFAULT_GROUP_NAME, USER_TYPES } from 'constants/generic'
 import { checkEmailParam } from 'lib/emailUtilsServerOnly'
 import { createDiscordInvite } from 'lib/api/discord'
+import { checkRateLimit } from 'lib/rateLimiter'
+import { getServerFingerprint } from 'lib/serverFingerprint'
 
 const actionTypes = ['signup', 'reset', 'team', 'check']
 const accountTypes = ['personal', 'team']
@@ -25,8 +27,16 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   const action = req.query?.action as string // It can be a string[] as well per official type declaration
   const userType = req.cookies['userType'] || 'anonim' // the second option is for signup which is called from the client and doesn't follow the structure of the internal calls from the Captcha API 
   const sessionId = req.cookies['sessionId'] || req.cookies['fcd-session-id']  // the second option is for signup which is called from the client and doesn't follow the structure of the internal calls from the Captcha API
+  const deviceId = req.cookies['fcd-device-id']
   // TODO check userType and sessionId are valid befor setting them
   const logger = getLogger({ worker: 'ACCOUNT', userType, sessionId })
+  const rateLimitConfig = {
+    shortTermLimit: 15,
+    longTermLimit: 20,
+    shortTermTTL: 60,
+    longTermTTL: 24 * 60 * 60,
+    logger
+  }
 
   if (req.method !== 'POST') {
     logger.send({ message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
@@ -46,14 +56,23 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   logger.config({ action })
 
   if (!isAuthorized(req)) {
-    logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
+    logger.send({ message: `Unauthorized access attempt`, severity: 'ATTACK' })
     return res.end()
   }
 
   if (!sessionId || !userType) {
-    logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
+    logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
     return res.end()
   }
+
+  if (!deviceId) {
+    logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
+    return res.end()
+  }
+
+  const serverFingerPrint = getServerFingerprint(req.headers)
+
+  const id = deviceId + serverFingerPrint
 
   let data: any
 
@@ -81,6 +100,16 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   checkoutId = data.checkoutId
 
   if (action === 'signup') {
+    const { allow } = await checkRateLimit({
+      id,
+      type: 'signup',
+      ...rateLimitConfig
+    })
+
+    if (!allow) {
+      return res.status(400).send('027 -- Ratelimit exceeded')
+    }
+
     if (!name || !email || !password || !accountType) {
       logger.send({ message: `Bad request - missing name: ${!name} and/or address: ${!email} and/or password: ${!password} and/or account type: ${!accountType}`, severity: 'ATTACK' })
       return res.status(403).send('015 -- Stop right there criminal scum!')
@@ -104,16 +133,6 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     logger.config({
       email: email
     })
-    
-    //-------------- RATE LIMITING START -----------------
-    
-    const rateLimitStatus = await isAllowed(email, 'signup', logger)
-    
-    if (!rateLimitStatus.allow) {
-      return res.status(400).send('027 -- Ratelimit exceeded')
-    }
-    
-    //-------------- RATE LIMITING END -------------------
     
     if (!name.length || name.length > 100) {
       logger.send({ message: `Bad request - out of bounds name length. Length: ${name.length}. First 30 chars: ${name.slice(0, 30)}`, severity: 'ATTACK' })
@@ -258,6 +277,17 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
     return res.status(200).send('SUCCESS')
   } else if (action === 'check') {
+
+    const { allow } = await checkRateLimit({
+      id,
+      type: 'check',
+      ...rateLimitConfig
+    })
+
+    if (!allow) {
+      return res.status(400).json({ message: '027 -- Ratelimit exceeded' })
+    }
+
     const errors = {}
     if (!email || !accountType) {
       logger.send({ message: `Bad request - address: ${!email} and/or account type: ${!accountType}`, severity: 'ATTACK' })
@@ -345,6 +375,18 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     const noIssues = !Object.keys(errors).length
     return res.status(noIssues ? 200 : 400).send(`${noIssues ? '' : '082 -- ' + JSON.stringify(errors)}`)
   } else if (action === 'reset') {
+
+    const { allow } = await checkRateLimit({
+      id,
+      type: 'forgot',
+      ...rateLimitConfig
+    })
+
+    if (!allow) {
+      return res.status(400).send('027 -- Ratelimit exceeded' )
+    }
+
+
     const { error } = checkEmailParam(email, logger)
 
     if (error) {
@@ -354,16 +396,6 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     logger.config({
       email: email
     })
-
-    //-------------- RATE LIMITING START -----------------
-
-    const { allow } = await isAllowed(email, 'forgot', logger)
-
-    if (!allow) {
-      return res.status(400).send('027 -- Ratelimit exceeded')
-    }
-
-    //-------------- RATE LIMITING END -------------------
 
     if (typeof teamHandler !== 'undefined' && (typeof teamHandler !== 'string' || teamHandler.length > 100 || teamHandler !== normalize(teamHandler))) {
       logger.send({ message: `Invalid teamHandler was used, hopefully a typo`, severity: 'WARNING' })
@@ -452,6 +484,16 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     
     return res.end()
   } else if (action === 'team') {
+    const { allow } = await checkRateLimit({
+      id,
+      type: 'team',
+      ...rateLimitConfig
+    })
+
+    if (!allow) {
+      return res.status(400).send('027 -- Ratelimit exceeded')
+    }
+
     if (!email) {
       logger.send({ message: `Bad request - missing address: ${!email}`, severity: 'WARNING' })
       return res.end()
@@ -476,16 +518,6 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       email,
       accountType: USER_TYPES.TEAM
     })
-
-    //-------------- RATE LIMITING START -----------------
-
-    const { allow } = await isAllowed(email, 'team', logger)
-
-    if (!allow) {
-      return res.status(400).send('027 -- Ratelimit exceeded')
-    }
-
-    //-------------- RATE LIMITING END -------------------
 
     let collection, teams, orgs
 
@@ -560,7 +592,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
 
     try {
-      await sendTeamReminder(email, collection.Items[0].name.S, groupList)
+      await sendTeamReminder(email, collection.Items[0].name?.S, groupList)
       logger.send({ message: `Team reminder email successfully sent` })
     } catch (error) {
       logger.send({ message: `Error while resending team reminder email`, error })
