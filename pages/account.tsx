@@ -4,7 +4,7 @@ import Head from 'components/Head'
 import { Ref, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { IoPersonOutline, IoTrashBinSharp } from 'react-icons/io5'
 import { UserContext } from 'contexts/UserProvider'
-import { deleteUser, getProfile, getUserInvite, updateEmailAddress, updateUserName } from 'lib/services/profileClientService'
+import { cancelEmailChange, deleteUser, getProfile, getUserInvite, updateEmailAddress, updateUserName } from 'lib/services/profileClientService'
 import { GroupLoadErrorState } from 'components/GroupLoadErrorState'
 import { BiEdit, BiIdCard, BiQuestionMark } from 'react-icons/bi'
 import { HiOutlineMail } from 'react-icons/hi'
@@ -52,7 +52,12 @@ export const getServerSideProps = withSession(async function (props) {
 export default function MyAccount({ ssrUser }) {
   const [ loadingState, setLoadingState ] = useState('loaded')
   const [ error, setError ] = useState(false)
-  const [ profile, setProfile ] = useState({
+  const [ profile, setProfile ] : [{
+    name,
+    email,
+    type,
+    newEmail?
+  }, any] = useState({
     name: ssrUser.name,
     email: ssrUser.email,
     type: getUserType(ssrUser),
@@ -191,6 +196,18 @@ export default function MyAccount({ ssrUser }) {
     />
   }, [])
 
+  const CancelChangingEmailRenderFn = useCallback((openTooltip, closeTooltip) => {
+    return <ActionButton
+      leftIcon={<ImCancelCircle fontSize='1.2rem' />}
+      variant='outline'
+      size='sm'
+      colorScheme='black'
+      onMouseEnter={openTooltip}
+      onMouseLeave={closeTooltip}
+      onClick={onCancelEmailChange}
+    />
+  }, [])
+
   const ExplainRenderFn = useCallback((openPopup) => {
     return <ActionButton
       leftIcon={<BiQuestionMark fontSize='1.3rem' />}
@@ -269,6 +286,25 @@ export default function MyAccount({ ssrUser }) {
     setSavingEmail(false)
     setEditingEmail(false)
   }, [profile])
+
+  const onCancelEmailChange = useCallback(async () => {
+    setSavingEmail(true)
+    const { message } = await cancelEmailChange()
+    if (message) {
+      toast({
+        title: 'Failed to revert email address',
+        description: `${message ? message : 'Please try again later! If the problem persists contact support!'}`,
+        status: 'error',
+        duration: 9000,
+        isClosable: true,
+      })
+    } else {
+      const { newEmail, ...updatedProfile } = profile
+      setProfile(updatedProfile)
+    }
+    setSavingEmail(false)
+    setEditingEmail(false)
+  }, [])
 
     
   useEffect(() => {
@@ -511,15 +547,26 @@ export default function MyAccount({ ssrUser }) {
                           </ControlledTooltip>
                         </> : null
                       : <>
-                          <ControlledTooltip
-                            label='Edit Email'
-                            aria-label='A tooltip saying: Edit Email'
-                            fontSize='sm'
-                            placement={tooltipStart}
-                            closeOnClick
-                          >
-                            {EditEmailRenderFn}
-                          </ControlledTooltip>
+                            {profile.newEmail
+                              ? <ControlledTooltip
+                                  label='Cancel Change'
+                                  aria-label='A tooltip saying: Cancel Change'
+                                  fontSize='sm'
+                                  placement={tooltipStart}
+                                  closeOnClick
+                                >
+                                  {CancelChangingEmailRenderFn}
+                                </ControlledTooltip>
+                              : <ControlledTooltip
+                                  label='Edit Email'
+                                  aria-label='A tooltip saying: Edit Email'
+                                  fontSize='sm'
+                                  placement={tooltipStart}
+                                  closeOnClick
+                                >
+                                  {EditEmailRenderFn}
+                                </ControlledTooltip>
+                            }
                           <Explanation
                             explanation='Changing your email address is a multi step process.
                               You start by setting the new one here. We will send a confirmation email to that address.

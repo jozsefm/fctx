@@ -5,8 +5,9 @@ import { handleUpdateUserNameRequest } from 'lib/api/profile/handleUpdateUserNam
 import { handleUpdateEmailRequest } from 'lib/api/profile/handleUpdateEmailRequest'
 import { handleInviteRequest } from 'lib/api/profile/handleInviteRequest'
 import { handleDeleteProfileRequest } from 'lib/api/profile/handleDeleteProfileRequest'
+import { handleCancelEmailChangeRequest } from 'lib/api/profile/handleCancelEmailChangeRequest'
 
-const actionTypes = ['get', 'update-name', 'update-email', 'delete-account', 'get-invite']
+const actionTypes = ['get', 'update-name', 'update-email', 'delete-account', 'get-invite', 'cancel-email']
 const allowedMethods = ['POST']
 
 export default withSession(async (req, res) => {
@@ -53,6 +54,11 @@ export default withSession(async (req, res) => {
 
   if (action === 'delete-account') {
     const { status, message } = await handleDeleteProfileRequest(req, logger)
+    return res.status(status).json({ message })
+  }
+
+  if (action === 'cancel-email') {
+    const { status, message } = await handleCancelEmailChangeRequest(req, logger)
     return res.status(status).json({ message })
   }
 

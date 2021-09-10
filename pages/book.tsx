@@ -54,7 +54,7 @@ export default function BookOverview() {
         maxW='720px'
         textAlign={user.isOrgAdmin ? 'center' : 'start'}
       >
-        {!user.isOrgAdmin ? 'Overview' : <Text p='0 20px'>You can't read the full book with the admin user, <Flex
+        {!user.isOrgAdmin ? 'content overview' : <Text p='0 20px'>You can't read the full book with the admin user, <Flex
             as='button'
             onClick={revealInstructions}
             display='inline-flex'

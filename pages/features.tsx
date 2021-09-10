@@ -214,7 +214,7 @@ export default function Features() {
             Inviting team members
           </Text>
           <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
-            The organization admin can invite users into it their managed teams by sending them emails with the invite function of the app.
+            The organization admin can invite users into their managed teams by sending them emails with the invite function of the app.
             They can invite themselves as team members using the same email address.
             They can give or revoke the team administrator right to team members.
             The team admins will be able to send invitations for that team, remove existing members or rename the team.
