@@ -5,6 +5,7 @@ import { dbQueryUserByAccountId } from 'lib/dynamoDb'
 import { getLogger } from 'lib/logger'
 import { normalize } from 'lib/normalizeString'
 import { isEmailBurner } from 'burner-email-providers'
+import { pageIds } from 'constants/pageIds'
 
 type CheckSessionUserParams = {
   sessionUser, logger, checkTeam?, noAttack?
@@ -308,8 +309,41 @@ export const validateToken = (token, logger) => {
   }
 
   if (!token.length || token.length > 36) {
-    logger.send({ message: `Attempt with invalid inviteToken. First 36 characters: ${token.slice(0, 36)}`, severity: 'WARNING'})
+    logger.send({ message: `Attempt with invalid inviteToken. First 36 characters: ${token.slice(0, 36)}`, severity: 'ATTACK'})
     return { status: 400, message: '086 -- Invalid token' }
+  }
+
+  return { OK: true }
+}
+
+export const validateRating = (rating, logger) => {
+  if (typeof rating !== 'number') {
+    logger.send({ message: `Wrong type of rating param: ${typeof rating}`, severity: 'ATTACK' })
+    return {}
+  }
+
+  if (rating < 1 || rating > 4) {
+    logger.send({ message: `Attempt with invalid rating number.`, severity: 'ATTACK'})
+    return {}
+  }
+
+  return { OK: true }
+}
+
+export const validateChapter = (chapter, logger) => {
+  if (typeof chapter !== 'string') {
+    logger.send({ message: `Wrong type of chapter param: ${typeof chapter}`, severity: 'ATTACK' })
+    return {}
+  }
+
+  if (!chapter.length || chapter.length > 20) {
+    logger.send({ message: `Attempt with invalid chapter. First 20 characters: ${chapter.slice(0, 20)}`, severity: 'ATTACK'})
+    return { }
+  }
+
+  if (!Object.keys(pageIds).includes(chapter)) {
+    logger.send({ message: `Attempt with invalid chapter.`, severity: 'ATTACK'})
+    return {}
   }
 
   return { OK: true }

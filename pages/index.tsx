@@ -277,7 +277,7 @@ export default function Index() {
             </Text>
           </Fade>
 
-          <Flex direction='column' w='100%' mb='170px'>
+          <Flex direction='column' w='100%' mb='120px'>
             <FeaturesWrapper
               wrap='wrap'
               justify='space-between'
@@ -395,10 +395,11 @@ export default function Index() {
               Then surely we are all well trained in the art of making tech decisions. Aren't we?
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w={textW90} p={textP20} >
-              Do you have an established system to follow?
-              Can you find the factors that determine the fit of a given tool for a given task?
-              Are you familiar with the important properties of code and software?
-              How do you identify which is relevant for a project and which is not?
+              I don't have to say the answer because we all know it. Have you ever even heard about
+              such a training for software engineers? I bet you didn't. This is astounding.
+              In the big picture, creating software is primarily a business activity. An exploration of ways
+              to create value for the company and the users. How do you make technical decisions with that in mind?
+              Do you have an established system to follow? Can you find the factors that determine the fit of a given tool for that purpose?
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
               Most importantly how do you align your choices with the expected business outcomes?
@@ -572,7 +573,7 @@ export default function Index() {
                     💭 + 🌐
                   </Text>
                   <Text textAlign='center' fontSize='1.75rem' color='black' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
-                    Deep understanding of the full context
+                    To fully understand the context
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='15px' w='70%' minW='292px' >
                     All the essential knowledge about the effects of related fields on development and our influence over them.
@@ -643,11 +644,11 @@ export default function Index() {
                   <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
                     ⌛ + 🛠️
                   </Text>
-                  <Text textAlign='center' fontSize='1.75rem' color='black' fontWeight='700' lineHeight='1.1' mb='25px' w='90%'>
-                    Timeless & technology independent properties
+                  <Text textAlign='center' fontSize='1.75rem' color='black' fontWeight='700' lineHeight='1.1' mb='25px' w='95%'>
+                    The timeless & technology independent
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='15px' w='70%' minW='292px' >
-                    Of any codebase, software product, system architecture and IT platform, plus their effects on the likelyhood of project success.
+                    ... properties of any codebase, software product, system architecture and IT platform, plus their effects on the likelyhood of project success.
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='30px' w='70%' minW='292px' >
                     So you can become more productive regardless the tools you use now or in the future.

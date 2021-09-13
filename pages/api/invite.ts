@@ -32,7 +32,7 @@ export default async (req, res) => {
   
   if (!sessionId) {
     logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
-    return { end: true }
+    return res.end()
   }
 
   if (!deviceId) {

@@ -460,3 +460,20 @@ export const faunaRemoveEmailUpdateData = async (user) => {
     )
   )
 }
+
+export const storeRating = async (data, logger) => {
+  try {
+    await serverClient.query(
+      q.Create(
+        q.Collection('Ratings'),
+        {
+          data
+        },
+      )
+    )
+    return {} // so destructoring won't die
+  } catch (error) {
+    logger({ message: 'Storing rating', db: 'fauna', error })
+    return { error: true }
+  }
+} 

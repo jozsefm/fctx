@@ -42,6 +42,7 @@ export const footerConfig = navConfig.reduce((acc, curr, idx, nav) => {
     prev = prev?.type === 'group' ? nav[idx - 2] : prev
     next = next?.type === 'group' ? nav[idx + 2] : next
     const config = {
+      current: curr.path,
       prev: prev ? {
         title: prev.sub || prev.title,
         link: prev.path,

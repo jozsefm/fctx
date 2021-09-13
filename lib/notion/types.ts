@@ -14,6 +14,7 @@ export interface PageProps {
   error?: PageError
   html?: string
   footerData?: {
+    current: string
     next?: {
       title: string
       link: string

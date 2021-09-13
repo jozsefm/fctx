@@ -4,6 +4,8 @@ import styled from '@emotion/styled'
 import NextLink from 'next/link'
 import { useContext } from 'react'
 import { MobileContext } from 'contexts/MobileProvider'
+import { Feedback } from 'components/Feedback'
+import { Flex } from '@chakra-ui/react'
 
 const StyledFooter = styled.footer`
   width: var(--notion-max-width);
@@ -66,7 +68,9 @@ export const Footer: React.FC<{
 }> = ({ navigation }) => {
   const { isMobile } = useContext(MobileContext)
   return (
-    <StyledFooter>
+    <Flex as='footer' direction='column' align='center' justify='center'>
+      <Feedback chapter={navigation.current} footer />
+      <StyledFooter>
       {navigation?.prev && <NextLink passHref href={navigation.prev.link}>
         <NavigationBox pd={isMobile ? '10px 35px 10px 0' : '10px 20px 10px 10px'} onClick={onNavigation} onKeyPress={onNavigation}>
           <ChevronLeftIcon h='100%' mr='11px' fontSize='2rem'/>
@@ -86,5 +90,6 @@ export const Footer: React.FC<{
         </NavigationBox>
       </NextLink>}
     </StyledFooter>
+    </Flex>
   )
 }

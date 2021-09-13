@@ -36,6 +36,7 @@ import { MobileContext } from 'contexts/MobileProvider'
 import useClickOutside from 'hooks/useClickOutside'
 import { UserContext } from 'contexts/UserProvider'
 import { ErrorBoundary } from 'components/ErrorBoundary'
+import { Feedback } from './Feedback'
 
 let lastScroll = Date.now()
 let manualContentNavigation = false
@@ -402,11 +403,6 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
   )
 })
 
-const onFaceHover = {
-  filter: 'grayscale(0)',
-  transform: 'scale(1.1)'
-}
-
 export default function BookLayout({children}) {
   const [pageLoaded, setPageLoaded] = useState(false)
   const [showTOCOnClient, setShowTOCOnClient] = useState(false)
@@ -434,6 +430,7 @@ export default function BookLayout({children}) {
   const { isOpen, onOpen, onClose } = useDisclosure()
   const feedbackRef = useRef()
   const cancelRef = useRef()
+  const [chapter, setChapter] = useState(null)
 
   const lockedContent = useMemo(() => {
     let page = (router.asPath as string).replace('/book/', '')
@@ -524,6 +521,7 @@ export default function BookLayout({children}) {
 
   // to set up TOC on normal navigation
   useEffect(() => {
+    setChapter(router.asPath.replaceAll('/', '').replace('book', ''))
     const handleRouteChangeComplete = (url) => {
       setKeepPosition(true)
       createContentTOC(contentRef, url, navConfig, TOC, observer)
@@ -663,7 +661,7 @@ export default function BookLayout({children}) {
         w='100%'
         m='0 auto'
         id='page-wrapper'
-        className={router.asPath.replaceAll('/', '').replace('book', '')} // to be able to add chapter specific css styling
+        className={chapter} // to be able to add chapter specific css styling
       >
         {router.asPath !== '/book' && <AsideWrapper className={`${readMode ? 'readMode' : ''} ${showTOCOnClient ? 'displayed' : ''}`} ref={targetRef}>
           <Aside>
@@ -687,9 +685,9 @@ export default function BookLayout({children}) {
         </Box>
 
         <Box ref={customNotionTopBarRef} className={(lockedContent ? 'locked ' : '') + 'buttons'} display={router.asPath === '/book' ? 'none !important' : 'block'}>
-          {!user.loggedIn && <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={onOpen} ref={feedbackRef}>
+          <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={onOpen} ref={feedbackRef}>
             <Icon as={HiSpeakerphone} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
-          </Button>}
+          </Button>
           <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleReadMode} ref={toggleRef}>
             {readMode || (isMobile && firstToggle)
               ? <Icon as={FaBookReader} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
@@ -706,6 +704,7 @@ export default function BookLayout({children}) {
           </Button>
         </Box>
       </Flex>
+
       <AlertDialog
         leastDestructiveRef={cancelRef}
         onClose={onClose}
@@ -713,48 +712,16 @@ export default function BookLayout({children}) {
         isCentered
         blockScrollOnMount={false}
         finalFocusRef={feedbackRef}
-        size='xl'
+        size='lg'
       >
         <AlertDialogOverlay />
-
-        <AlertDialogContent>
+        <AlertDialogContent m='0 15px'>
           <AlertDialogHeader>FEEDBACK</AlertDialogHeader>
           <AlertDialogCloseButton />
           <AlertDialogBody>
-            <Flex direction='column' w='100%'>
-              <Text textAlign='center'>
-                How did you like the chapter so far?
-              </Text>
-              <Flex w='100%' justify='center' my='30px'>
-                <Text as='button' fontSize='2rem' filter='grayscale(1)' _hover={onFaceHover} _focus={onFaceHover} mr='15px'>
-                  😱
-                </Text>
-                <Text as='button' fontSize='2rem' filter='grayscale(1)' _hover={onFaceHover} _focus={onFaceHover} mr='15px'>
-                  😴
-                </Text>
-                <Text as='button' fontSize='2rem' filter='grayscale(1)' _hover={onFaceHover} _focus={onFaceHover} mr='15px'>
-                  😐
-                </Text>
-                <Text as='button' fontSize='2rem' filter='grayscale(1)' _hover={onFaceHover} _focus={onFaceHover} mr='15px'>
-                  😄
-                </Text>
-                <Text as='button' fontSize='2rem' filter='grayscale(1)' _hover={onFaceHover} _focus={onFaceHover}>
-                  🤩
-                </Text>
-              </Flex>
-              <Text textAlign='center'>
-                Do you have something on your mind? We are listening, let us know.
-              </Text>
-            </Flex>
+            <Feedback chapter={chapter} loggedIn={user.loggedIn} />
           </AlertDialogBody>
-          <AlertDialogFooter>
-            <Button ref={cancelRef} onClick={onClose}>
-              Close
-            </Button>
-            <Button colorScheme="green" ml={3}>
-              Send
-            </Button>
-          </AlertDialogFooter>
+          <AlertDialogFooter />
         </AlertDialogContent>
       </AlertDialog>
     </ErrorBoundary>
