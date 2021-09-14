@@ -44,6 +44,7 @@ import { NavigationContext } from 'contexts/NavigationProvider'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { HiOutlineLogin } from 'react-icons/hi'
 import { FiUserPlus } from 'react-icons/fi'
+import { RiShoppingCartLine } from 'react-icons/ri'
 
 const getSuccessMessage = action => {
   switch (action) {
@@ -428,6 +429,22 @@ const Header = (props) => {
           showMenu={showMenu}
           bookView={bookView}
         />
+        {isMobile && !user.loggedIn && bgView === 'index' && !atTop && !showMenu && <Flex
+          borderRadius='50%'
+          h='30px'
+          w='30px'
+          bg='blue.500'
+          align='center'
+          justify='center'
+          pos='relative'
+          top='2px'
+        >
+          <NextLink href='/signup' passHref>
+            <Link>
+              <Icon as={RiShoppingCartLine} color='white' fontSize='1.1rem' />
+            </Link>
+          </NextLink>
+        </Flex>}
         <Box display={menuToggleDisplays} onClick={toggleMenu} color={menuState.mc}>
           {showMenu ? <CloseIcon w={6} h={6} /> : <HamburgerIcon w={6} h={6} />}
         </Box>

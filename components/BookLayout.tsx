@@ -584,7 +584,6 @@ export default function BookLayout({children}) {
     }
     router.events.on('routeChangeComplete', handleRouteChangeComplete)
 
-
     return () => {
       router.events.off('routeChangeComplete', handleRouteChangeComplete)
     }
