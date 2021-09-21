@@ -390,7 +390,7 @@ export default function Index() {
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w={textW90} p={textP20} >
               If you have worked in the industry for a while you have surely seen or been on projects pulled back by
-              an unfit technology or bad architectural decision and hopefully you also experienced how a maintainable project structure
+              an unfit technology or bad architectural decision and hopefully you also experienced how a maintainable codebase
               and the right tools for the task enable us to work productively and happily.
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w={textW90} p={textP20} >

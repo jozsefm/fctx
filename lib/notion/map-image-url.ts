@@ -10,6 +10,12 @@ export const mapNotionImageUrl = (url: string, block: Block, pageId: string) => 
     return url
   }
 
+  if (url.includes('unsplash.com')) {
+    return url
+  }
+
+  // console.log(url)
+
   const pageImages = imgIds[pageId]
   if (pageImages) {
     const originalImageNames = Object.keys(pageImages)

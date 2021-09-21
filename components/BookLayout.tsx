@@ -336,6 +336,7 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
         const path = `/book/${entry.path}`
         const isGroup = entry.type === 'group'
         const hasSub = entry.sub
+        const hasAlt = entry.alt
         const isCurrent = path === route
         const [expanded, setExpanded] = useState(true)
         const rowRef = useRef()
@@ -368,8 +369,12 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
                 <>
                   <NextLink passHref href={path}>
                     <TOCLink {...linkBlocker}>
-                      <Text as='span' className='title' fontWeight='bold'>{entry.emoji} {entry.title}</Text>
-                      {hasSub && (<><br /><Text color='#4f4f4f' mt='3px' ml='2px'>{entry.sub}</Text></>)}
+                      <Box maxW='210px' mt='5px'>
+                        <Text as='span' fontSize='16px' display='inline-block' mr='3px'>{entry.emoji}</Text>
+                        <Text as='span' fontWeight='bold'>{entry.title}</Text>
+                        {hasSub && (<><br /><Text display='inline-block' color='#4f4f4f' mt='5px' ml='4px' fontSize='13px' fontWeight='700'>{entry.sub}</Text></>)}
+                        {hasAlt && (<Text  color='#4f4f4f' mt='1px' ml='4px' fontSize='13px' fontStyle='italic'>{entry.alt}</Text>)}
+                      </Box>
                     </TOCLink>
                   </NextLink>
                   {(!user.loggedIn || user.isOrgAdmin) && entry.free && (
@@ -740,9 +745,18 @@ function createContentTOC(contentRef, url, navConfig, TOC, observer) {
     const ul = document.createElement('ul')
     ul.id = 'toc-content'
 
-    Array.from(headings).forEach((notionHeading: HTMLElement) => {
+    const tocNodes = Array.from(headings).filter((node: HTMLElement) => {
+      const notionTitle = node.parentNode.children[2]
+      // id check is to skip adding the footer content through the custom page header we add
+      // The code assumes I adhere to the pattern that only the first heading (the alt title) contains the '—' character and skips adding that to the DOM
+      return !notionTitle || ((node.id !== 'page-header') && !node.textContent?.includes('—'))
+    })
+
+    tocNodes.forEach((notionHeading: HTMLElement) => {
       const notionTitle = notionHeading.parentNode.children[2]
       if (notionTitle && notionHeading.id !== 'page-header') { // id check is to skip adding the footer content through the custom page header we add
+        // The code assumes I adhere to the pattern that only the first heading (the alt title) contains the '—' character and skips adding that to the DOM
+        if (notionTitle.textContent?.includes('—')) return
         const target = document.createElement('div')
         target.setAttribute('style', 'position: relative; top: -250px;')
         notionTitle.parentNode.appendChild(target)
