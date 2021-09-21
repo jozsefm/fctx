@@ -3,9 +3,10 @@ import { CLIENT_ERROR, errorMap } from "./commonResponseHelper"
 type Response = {
   status: number
   message: string
+  hash?: string
 }
 
-export function mapSignupResponse({ status, message }: Response) {
+export function mapSignupResponse({ status, message, hash }: Response) {
   if (status !== 200) {
     const errorCode = message.split(' -- ')[0]
     const errorMessage = errorMap[errorCode]
@@ -13,10 +14,11 @@ export function mapSignupResponse({ status, message }: Response) {
       console.error(`Unknown error received from the backend, OMG! - ${message}`)
     }
     return {
-      message: errorMessage || CLIENT_ERROR
+      message: errorMessage || CLIENT_ERROR,
+      hash
     }
   } else {
-    return {}
+    return { hash }
   }
 }
 

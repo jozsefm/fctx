@@ -68,21 +68,11 @@ const ErrorMessage = styled(Text)`
 
 const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
   const { loggedIn } = useContext(UserContext)
-  const [isTooltipOpen, setIsTooltipOpen] = useState(false)
-  const [isMember, setIsMember] = useState(false)
-  const [fillTeamData, setFillTeamData] = useState(false)
-  const [actionType, setActionType] = useState(null)
-  const [showPw, setShowPw] = useState(false)
-  const [isPasswordValid, setIsPasswordValid] = useState(true)
-  const [isOrgValid, setIsOrgValid] = useState(true)
+  const [ urlValid, setUrlValid ] = useState(false)
+  const [ actionType, setActionType ] = useState(null)
   const [errorMessage, setErrorMessage] = useState('')
   const [loginProgress, setLoginProgress] = useState(false)
-  const handleShowPasswordClick = useCallback(() => setShowPw(!showPw), [showPw])
-  const emailRef: Ref<HTMLInputElement> = useRef()
-  const orgRef: Ref<HTMLInputElement> = useRef()
-  const teamRef: Ref<HTMLInputElement> = useRef()
-  const passwordRef: Ref<HTMLInputElement> = useRef()
-  const [isEmailValid, , setEmailValidity] = useEmailValidation(emailRef)
+  const hashUrlRef: Ref<HTMLInputElement> = useRef()
   const router = useRouter()
   const isMobile: boolean = useBreakpointValue({ base: true, sm: true, md: false })
   const tooltipStart: any = useBreakpointValue({ base: 'auto-end', md: 'right-end' })
@@ -91,119 +81,23 @@ const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
     onNavigation(ModalViews.FORGOT_VIEW)
   }, [onNavigation])
 
-  const setPasswordValidity = useCallback(() => {
-    const password = passwordRef.current?.value
-    setIsPasswordValid(Boolean(password && password.length))
-  }, [passwordRef])
-
-  const setOrgValidity = useCallback(() => {
-    const organization = orgRef.current?.value
-    setIsOrgValid(Boolean(organization && organization.length))
-  }, [orgRef])
-
   const onSend = useCallback(async () => {
     setErrorMessage('')
-    const email = emailRef.current.value
-    const password = passwordRef.current.value
-    const team = teamRef.current?.value
-    const org = orgRef.current?.value
-    if (email && password && isEmailValid && isPasswordValid) {
-      if (!isMember || (org && isOrgValid)) {
-        setLoginProgress(true)
-        const loginParams = { email, password }
-        if (isMember) {
-          loginParams['teamHandler'] = normalize(team)
-          loginParams['orgHandler'] = normalize(org)
-        }
-        const result = await login(loginParams)
-        setLoginProgress(false)
-        if (result.status === statusMap.LOGGEDIN) {
-          loggedIn(result.data)
-          onModalClose()
-          router.push('/')
-        } else if (result.status === statusMap.ERROR) {
-          setErrorMessage(result.message)
-        }
-      }
-    } else {
-      setEmailValidity()
-      setPasswordValidity()
-      if (isMember) {
-        setOrgValidity()
+    const hashUrl = hashUrlRef.current.value
+    if (hashUrl) {
+      setLoginProgress(true)
+      const loginParams = { hash: hashUrl }
+      const result = await login(loginParams)
+      setLoginProgress(false)
+      if (result.status === statusMap.LOGGEDIN) {
+        loggedIn(result.data)
+        onModalClose()
+        router.push('/')
+      } else if (result.status === statusMap.ERROR) {
+        setErrorMessage(result.message)
       }
     }
-  }, [emailRef, orgRef, teamRef, passwordRef, onModalClose, isMember, isOrgValid, router])
-
-  const onPasswordFocus = useCallback(() => {
-    setErrorMessage('')
-    const password = passwordRef.current?.value
-    if (!(password && password.length)) {
-      setIsPasswordValid(true)
-    }
-  }, [passwordRef])
-
-  const onEmailFocus = useCallback(() => {
-    setErrorMessage('')
-  }, [])
-
-  const onCheckboxChange = useCallback((event) => {
-    setIsMember(event.target.checked)
-  }, [])
-
-  const toggleTooltip = useCallback(() => {
-    setIsTooltipOpen(!isTooltipOpen)
-  }, [isTooltipOpen])
-
-  const openTooltip = useCallback(() => {
-    setIsTooltipOpen(true)
-  }, [])
-
-  const closeTooltip = useCallback(() => {
-    setIsTooltipOpen(false)
-  }, [])
-  
-  useEffect(() => {
-    if (loginParams && emailRef.current) {
-      const { action, u, o } = loginParams
-      if (action === 'login') {
-        if (u) {
-          emailRef.current.value = u
-        }
-        if (o) {
-          setIsMember(true)
-          // so we can wait for react to render the organization related input fields to set their values
-          setFillTeamData(true)
-        }
-        setEmailValidity()
-      }
-      setActionType(action)
-      router.replace('/', undefined, { shallow: true })
-    }
-  }, [loginParams, emailRef, teamRef, orgRef, router])
-
-  useEffect(() => {
-    if (fillTeamData) {
-      const { o, t } = loginParams
-      o && (orgRef.current.value = o)
-      t && (teamRef.current.value = t)
-      setOrgValidity()
-    }
-  }, [fillTeamData, loginParams, teamRef, orgRef])
-
-  const tooltipTriggers = useMemo(() => {
-    if (isMobile) {
-      return {
-        onTouchStart: openTooltip,
-        onTouchEnd: closeTooltip
-      }
-    } else {
-      return {
-        onMouseEnter: openTooltip,
-        onMouseLeave: closeTooltip
-
-      }
-    }
-  }, [isMobile, openTooltip, closeTooltip])
+  }, [onModalClose, router])
   
   return (
     <>
@@ -221,10 +115,10 @@ const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
       </ModalHeader>
 
       <ModalBody mt='-15px'>
-        <VStack justify='center'  mb='-5px'>
+        <VStack justify='center' mb='-5px'>
           <Heading as='h3' size='sm' >LOG IN</Heading>
           <form>
-            <FormControl id="email" isRequired isInvalid={!isEmailValid}>
+            <FormControl id="email" isRequired isInvalid={!urlValid}>
               <InputGroup mt='10px'>
                 <InputLeftElement
                   pointerEvents="none"
@@ -233,110 +127,15 @@ const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
                 <Input
                   backgroundColor='white'
                   pr="4.5rem"
-                  type='email'
+                  type='text'
                   placeholder="Email address"
                   color='black'
                   required
-                  ref={emailRef}
-                  onFocus={onEmailFocus}
-                  onBlur={setEmailValidity}
-                  autoComplete='username'
+                  ref={hashUrlRef}
                 />
               </InputGroup>
               <FormErrorMessage>The email address is invalid</FormErrorMessage>
             </FormControl>
-            <FormControl id="password" isRequired isInvalid={!isPasswordValid}>
-              <InputGroup mt='10px' mb='10px'>
-                <InputLeftElement
-                  pointerEvents="none"
-                  children={<Icon as={BsShieldLock} w='1.2rem' h='1.2rem' color='gray.400' />}
-                />
-                <Input
-                  backgroundColor='white'
-                  colorScheme='white'
-                  pr="5.8rem"
-                  type={showPw ? "text" : "password"}
-                  placeholder="Password"
-                  color='black'
-                  required
-                  onFocus={onPasswordFocus}
-                  ref={passwordRef}
-                  autoComplete='current-password'
-                />
-                <InputRightElement width='4.5rem'>
-                  <Button
-                    h="1.75rem"
-                    size="sm"
-                    onClick={handleShowPasswordClick}
-                    _hover={showPasswordHoverStyle}>
-                    {showPw ? <ViewOffIcon w='1.2rem' h='1.2rem'/> : <ViewIcon w='1.2rem' h='1.2rem'/>}
-                  </Button>
-                </InputRightElement>
-              </InputGroup>
-              <FormErrorMessage>The password is missing</FormErrorMessage>
-            </FormControl>
-            <Box w='100%' mb={isMember? '0' : '12px'}>
-              <AdminCheckbox color='#6f6f6f' isChecked={isMember} onChange={onCheckboxChange} mr='5px'>This is a team account</AdminCheckbox>
-              <Tooltip
-                label="Whether it's a team member or an organization admin please check this box."
-                aria-label="A tooltip saying: Whether it's a team member or an organization admin please check this box."
-                fontSize="sm"
-                placement={tooltipStart}
-                closeOnClick
-                isOpen={isTooltipOpen}>
-                <Button
-                  as={InfoOutlineIcon}
-                  onClick={toggleTooltip}
-                  width='15px'
-                  minWidth='15px'
-                  padding='0'
-                  height='15px'
-                  backgroundColor='transparent'
-                  {...tooltipTriggers}
-                />
-              </Tooltip>
-            </Box>
-            {isMember ? (
-              <>
-                <Text color='#6f6f6f' fontSize='0.9rem'>Organization admins shouldn't fill in the team name.</Text>
-                <FormControl id="org" isRequired isInvalid={!isOrgValid} mb='12px'>
-                  <InputGroup mt='10px'>
-                    <InputLeftElement
-                      pointerEvents="none"
-                      children={<Icon as={BsBuilding} w='1.2rem' h='1.2rem' color='gray.400' />}
-                    />
-                    <Input
-                      backgroundColor='white'
-                      pr="4.5rem"
-                      type='text'
-                      placeholder="Organization name/handler"
-                      color='black'
-                      required
-                      ref={orgRef}
-                      onBlur={setOrgValidity}
-                    />
-                  </InputGroup>
-                  <FormErrorMessage>Organization name/handler is missing</FormErrorMessage>
-                </FormControl>
-                <FormControl id="team" mb='12px'>
-                  <InputGroup>
-                    <InputLeftElement
-                      pointerEvents="none"
-                      children={<Icon as={VscOrganization} w='1.2rem' h='1.2rem' color='gray.400' />}
-                    />
-                    <Input
-                      backgroundColor='white'
-                      pr="4.5rem"
-                      type='text'
-                      placeholder="Team name/handler"
-                      color='black'
-                      ref={teamRef}
-                    />
-                  </InputGroup>
-                  <FormErrorMessage>Team name/handler is missing</FormErrorMessage>
-                </FormControl>
-              </>
-            ) : null}
             {Boolean(errorMessage) && (<Box mb='0.5rem' textAlign='center' pos='relative'>
               <ErrorMessage 
                 color='#000' 
@@ -357,7 +156,7 @@ const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
               _hover={SendButtonHoverStyles}
               onClick={onSend}
               isLoading={loginProgress}
-              loadingText="In progress"
+              loadingText="Signing in"
             >
               SEND
             </Button>

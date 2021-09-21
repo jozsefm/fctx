@@ -11,7 +11,6 @@ import br from 'lib/badRequest'
 import { isValidByProEmailValidator } from 'lib/emailValidator'
 import { validPassword } from 'lib/passwordValidator'
 import { dynamoGetUser, dbSignup, dbDeleteUser, dbGetTeamUserByEmail } from 'lib/dynamoDb'
-import { isAllowed } from 'lib/rateLimiter'
 import { normalize } from 'lib/normalizeString'
 import { DEFAULT_GROUP_ID, DEFAULT_GROUP_NAME, USER_TYPES } from 'constants/generic'
 import { checkEmailParam } from 'lib/emailUtilsServerOnly'
@@ -277,6 +276,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
     return res.status(200).send('SUCCESS')
   } else if (action === 'check') {
+    const errors = {}
 
     const { allow } = await checkRateLimit({
       id,
@@ -285,10 +285,10 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     })
 
     if (!allow) {
-      return res.status(400).json({ message: '027 -- Ratelimit exceeded' })
+      errors['limited'] = true
+      return res.status(400).send(`082 -- ${JSON.stringify(errors)}`)
     }
 
-    const errors = {}
     if (!email || !accountType) {
       logger.send({ message: `Bad request - address: ${!email} and/or account type: ${!accountType}`, severity: 'ATTACK' })
       return res.status(403).send('015 -- Stop right there criminal scum!')
@@ -311,17 +311,6 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     logger.config({
       email: email
     })
-    
-    //-------------- RATE LIMITING START -----------------
-    
-    const rateLimitStatus = await isAllowed(email, 'signup', logger)
-    
-    if (!rateLimitStatus.allow) {
-      errors['limited'] = true
-      return res.status(400).send(`082 -- ${JSON.stringify(errors)}`)
-    }
-    
-    //-------------- RATE LIMITING END -------------------
     
     if (!accountTypes.includes(accountType)) {
       logger.send({ message: `Bad request - invalid account type. First 30 chars: ${accountType.slice(0, 30)}`, severity: 'ATTACK' })
@@ -385,7 +374,6 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     if (!allow) {
       return res.status(400).send('027 -- Ratelimit exceeded' )
     }
-
 
     const { error } = checkEmailParam(email, logger)
 

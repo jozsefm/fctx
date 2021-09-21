@@ -10,7 +10,7 @@ const errorResponse = {
   error: SERVER_ERROR
 }
 
-export const clientSignup = async (data): Promise<{ error?: string; message?: string; }> => {
+export const clientSignup = async (data): Promise<{ error?: string; message?: string; hash?: string | null }> => {
   try {
     const options = {
       method: 'POST',
@@ -23,12 +23,13 @@ export const clientSignup = async (data): Promise<{ error?: string; message?: st
       options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
     }
 
-    const result = await fetch(`/api/account/signup`, options)
+    const result = await fetch(`/api/account-next/signup`, options)
 
-    const response = await result.text()
+    const response = await result.json()
     const serverAnswer = {
       status: result.status,
-      message: response,
+      message: response.message,
+      hash: response.hash
     }
     return mapSignupResponse(serverAnswer)
   } catch (error) {
@@ -50,12 +51,12 @@ export const checkAccountData = async (data): Promise<{ error?: string; message?
       options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
     }
 
-    const result = await fetch(`/api/account/check`, options)
+    const result = await fetch(`/api/account-next/check`, options)
 
-    const response = await result.text()
+    const response = await result.json()
     const serverAnswer = {
       status: result.status,
-      message: response,
+      message: response.message,
     }
     return mapCheckResponse(serverAnswer)
   } catch (error) {

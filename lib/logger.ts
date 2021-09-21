@@ -46,6 +46,8 @@ export function sendLog({ worker, message, action, error, severity, ...rest }: a
   })
 }
 
+let sessionLogger
+
 export function getLogger(config) {
   let _config = { ...config }
 
@@ -61,8 +63,16 @@ export function getLogger(config) {
         ..._config,
         ...newConfig
       }
-    }
+    },
   }
 
+  sessionLogger = logger
+
   return logger
+}
+
+// Used to tap into the current logger object during a serverless function execution (there shouldn't be more than one ATM)
+// aways from the site of initializing the logger.
+export function pushLog(log) {
+  return sessionLogger.send(log)
 }

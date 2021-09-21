@@ -1,0 +1,7 @@
+import { getUserWithSupabase } from 'lib/supabase'
+
+
+export const getUser = async ({ hash, email }: { hash?, email? }) => {
+  const { data, error } = await getUserWithSupabase({ hash, email })
+  return { user: data && data.length && data[0], error }
+}

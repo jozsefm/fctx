@@ -1,19 +1,11 @@
 import { SERVER_ERROR } from './commonResponseHelper'
 import { mapSessionResponse, statusMap } from './sessionResponseHelper'
 
-type LoginParams = { email: string, password: string, teamHandler?: string, orgHandler?: string }
-export const login = async ({ email, password, teamHandler, orgHandler } : LoginParams ) => {
+type LoginParams = { hash: string }
+export const login = async ({ hash } : LoginParams ) => {
   try {
     const requestBody = {
-      email, password
-    }
-
-    if (teamHandler) {
-      requestBody['teamHandler'] = teamHandler
-    }
-
-    if (orgHandler) {
-      requestBody['orgHandler'] = orgHandler
+      hash
     }
 
     const options = {
