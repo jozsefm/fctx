@@ -14,6 +14,8 @@ export default function withSession(handler: HandlerWithSession | SSRHandlerWith
       // the next line allows to use the session in non-https environements like
       // Next.js dev mode (http://localhost:3000)
       secure: process.env.NODE_ENV === 'production',
+      sameSite: true,
+      maxAge: 1209600, // 14 days
     },
   });
 }

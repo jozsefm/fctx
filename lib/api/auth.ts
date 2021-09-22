@@ -1,0 +1,48 @@
+import { createSession } from 'lib/db/createSession'
+import { getSessionCount } from 'lib/db/getSessionCount'
+import { getUser } from 'lib/db/getUser'
+
+export const authHandler = async (hash, logger) => {
+  let res
+  res = await getUser({ hash })
+
+  if (res.error) {
+    logger.send({ message: 'Problem getting the user', db: 'supabase', error: res.error})
+    return { status: 500, message: '014 -- Database error while authenticating.' }
+  }
+
+  const { sessionLimit, confirmed } = res.user
+  if (typeof sessionLimit === 'undefined' || typeof confirmed === 'undefined') {
+    return { status: 500, message: '014 -- Database error while authenticating.' }
+  }
+
+  if (!confirmed) {
+    // TODO confirm user otherwise block access.
+  }
+
+  res = await getSessionCount({ hash })
+
+  if (res.error) {
+    logger.send({ message: 'Problem counting the sessions', db: 'supabase', error: res.error})
+    return { status: 500, message: '014 -- Database error while authenticating.' }
+  }
+
+  const { sessions } = res
+  if (sessions <= sessionLimit) {
+    const { session, error } = await createSession({ hash })
+    if (error) {
+      logger.send({ message: 'Problem creating new session', db: 'supabase', error: res.error})
+      return { status: 500, message: '014 -- Database error while authenticating.' }
+    }
+    console.log(session)
+    if (session) {
+      return { OK: true, id: session.id }
+    } else {
+      return { status: 500, message: '014 -- Database error while authenticating.' }
+    }
+  } else {
+    // TODO maybe redirect to a description page about too many logins.
+    return { OK: true }
+  }
+}
+

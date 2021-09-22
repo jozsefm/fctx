@@ -6,6 +6,7 @@ import { getLogger } from 'lib/logger'
 import { normalize } from 'lib/normalizeString'
 import { isEmailBurner } from 'burner-email-providers'
 import { pageIds } from 'constants/pageIds'
+import { getServerFingerprint } from 'lib/serverFingerprint'
 
 type CheckSessionUserParams = {
   sessionUser, logger, checkTeam?, noAttack?
@@ -125,6 +126,16 @@ export const validateTeamId = (teamId, logger) => {
   }
 
   return { OK: true }
+}
+
+export const validateHash = (req, logger) => {
+  const hash = req.query?.hash as string // It can be a string[] as well per official type declaration
+  if (!hash || typeof hash !== 'string' || hash.length !== 64) {
+    logger.send({ message: 'Bad request - Invalid hash used', severity: 'ATTACK' })
+    return { }
+  }
+
+  return { OK: true, hash }
 }
 
 export const validateHandler = (handler, type, logger) => {
@@ -281,12 +292,12 @@ export const validateName = (name, logger) => {
 export const validateEmail = (email, logger) => {
   if (typeof email !== 'string') {
     logger.send({ message: `Wrong type of email param: ${typeof email}`, severity: 'ATTACK' })
-    return { status: 400, message: '019 -- Wrong email' }
+    return { status: 403, message: '019 -- Stop right there criminal scum!' }
   }
 
   if (!email.length || email.length > 100) {
     logger.send({ message: `Out of bounds email length. Length: ${email.length}. First 30 chars: ${email.slice(0, 30)}`, severity: 'ATTACK' })
-    return { status: 400, message: '019 -- Wrong email' }
+    return { status: 403, message: '019 -- Stop right there criminal scum!' }
   }
   
   if (!isValidByProEmailValidator(email)) {
@@ -338,12 +349,83 @@ export const validateChapter = (chapter, logger) => {
 
   if (!chapter.length || chapter.length > 20) {
     logger.send({ message: `Attempt with invalid chapter. First 20 characters: ${chapter.slice(0, 20)}`, severity: 'ATTACK'})
-    return { }
+    return {}
   }
 
   if (!Object.keys(pageIds).includes(chapter)) {
     logger.send({ message: `Attempt with invalid chapter.`, severity: 'ATTACK'})
     return {}
+  }
+
+  return { OK: true }
+}
+
+export const validateAction = (req, allowedActions, logger) => {
+  const action = req.query?.action as string // It can be a string[] as well per official type declaration
+  if (!action) {
+    logger.send({message: `Access attempt without action`, severity: 'ATTACK' })
+    return { end: true }
+  }
+  if (!allowedActions.includes(action)) {
+    logger.send({ message: `Bad request - wrong action: ${action.slice(0, 30)}`, severity: 'ATTACK' })
+    return { end: true }
+  }
+
+  logger.config({ action })
+
+  return { OK: true, action }
+}
+
+export const validateRequest = ({
+  req,
+  allowedMethods,
+  worker,
+}: GeneralRequestParams) => {
+  const sessionId = req.cookies['fcd-session-id']  // the second option is for signup which is called from the client and doesn't follow the structure of the internal calls from the Captcha API
+  const deviceId = req.cookies['fcd-device-id']
+  // TODO check userType and sessionId are valid befor setting them
+  const logger = getLogger({ worker, sessionId, deviceId })
+
+  if (!allowedMethods.includes(req.method)) {
+    logger.send({ message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
+    return { end: true }
+  }
+
+  if (!isAuthorized(req)) {
+    logger.send({ message: `Unauthorized access attempt`, severity: 'ATTACK' })
+    return { end: true }
+  }
+
+  if (!sessionId) {
+    logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
+    return { end: true }
+  }
+
+  if (!deviceId) {
+    logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
+    return { end: true }
+  }
+
+  const serverFingerPrint = getServerFingerprint(req.headers)
+  const id = deviceId + serverFingerPrint
+  
+  return { OK: true, id, logger }
+}
+
+const accountTypes = ['personal', 'team']
+
+export const validateAccountType = (type, logger) => {
+  if (typeof type !== 'string') {
+    logger.send({ message: `Bad request - account type missing`, severity: 'ATTACK' })
+    return { status: 403, message: '015 -- Stop right there criminal scum!' }
+  }
+  if (!type.length || type.length > 100) {
+    logger.send({ message: `Bad request - invalid type is used. length: ${type.length}. First 30 chars: ${type?.slice(0, 30)}`, severity: 'ATTACK' })
+    return { status: 403, message: '015 -- Stop right there criminal scum!' }
+  }
+  if (!accountTypes.includes(type)) {
+    logger.send({ message: `Bad request - invalid account type:${type}`, severity: 'ATTACK' })
+    return { status: 403, message: '015 -- Stop right there criminal scum!' }
   }
 
   return { OK: true }

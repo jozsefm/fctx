@@ -1,12 +1,14 @@
-import { Flex, Text, Heading, Image, Box } from '@chakra-ui/react'
+import { Flex, Text, Heading, Image, Box, useDisclosure, Collapse, Button } from '@chakra-ui/react'
 import Head from 'components/Head'
 import { useCallback, useContext, useEffect, useState } from 'react'
+import styled from '@emotion/styled'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { BlogTags } from 'components/blog/BlogTags'
 import { LatestPosts } from 'components/blog/LatestPosts'
 import { NewsletterSubscribe } from 'components/NewsletterSubscribe'
 import commentBox from 'commentbox.io'
 import { MobileContext } from 'contexts/MobileProvider'
+import { ChatIcon } from '@chakra-ui/icons'
 
 const contentMt = { base: '0', md: '-30vh' }
 const contentP = { base: 0, md: 12 }
@@ -27,6 +29,14 @@ const LayoutFixer = () => <Flex
   w='100%'
 />
 
+const CommentWrapper = styled.section`
+  width: 100%;
+
+  .comment-collapse {
+    width: 100%
+  }
+`
+
 const headerH = { base: 'calc(100vh - 90px)', md: '100vh'}
 const imageT = { base: '64px', md: '0'}
 
@@ -35,6 +45,8 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, chil
   const imgDataUri = `data:image/svg+xml;base64,${svg}`
   const [imgLoaded, setImgLoaded] = useState(false)
   const { isMobile } = useContext(MobileContext)
+  const { isOpen, onToggle } = useDisclosure()
+
   const onImgLoaded = useCallback(() => {
     setTimeout(() => setImgLoaded(true), 200)
   }, [])
@@ -159,11 +171,20 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, chil
             border='1px solid #e0e0e0'
           />
         </Flex>
-        <Flex mb='100px' maxW='90%' w='600px' direction='column' align='center'>
+        <Flex mb='50px' maxW='90%' w='600px' direction='column' align='center'>
           <Text fontFamily='Gerogia, serif' fontStyle='italic' mb='60px' fontSize='1.4rem' textAlign='center'>If you want to get notified when similar content is coming out</Text>
           <NewsletterSubscribe />
+          <Button onClick={onToggle} mt='50px' leftIcon={<ChatIcon />}>Show Comments</Button>
         </Flex>
-        <Box className="commentbox" maxW='900px' w={commentW} mb='100px'/>
+        <CommentWrapper>
+          <Collapse in={isOpen} animateOpacity className='comment-collapse'>
+            <Box
+              minW='100%'
+            >
+              <Box className="commentbox" maxW='900px' w={commentW} m='0 auto 100px auto'/>
+            </Box>
+          </Collapse>
+        </CommentWrapper>
       </Flex>
     </>
   )

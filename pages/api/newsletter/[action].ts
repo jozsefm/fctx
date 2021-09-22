@@ -56,9 +56,9 @@ export default async (req, res) => {
     return res.end()
   }
 
-  if (action === 'subscribe') {
-    const id = deviceId + serverFingerPrint
+  const id = deviceId + serverFingerPrint
 
+  if (action === 'subscribe') {
     const { allow } = await checkRateLimit({
       id,
       type: 'subscribe',
@@ -74,8 +74,6 @@ export default async (req, res) => {
   }
 
   if (action === 'confirmSubscribe') {
-    const id = deviceId + serverFingerPrint
-
     const { allow } = await checkRateLimit({
       id,
       type: 'confirmSubscribe',
@@ -91,8 +89,6 @@ export default async (req, res) => {
   }
 
   if (action === 'unsubscribe') {
-    const id = deviceId + serverFingerPrint
-    
     const { allow } = await checkRateLimit({
       id,
       type: 'unsubscribe',
