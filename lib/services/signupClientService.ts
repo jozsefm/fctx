@@ -15,7 +15,7 @@ export const clientSignup = async (data): Promise<{ error?: string; message?: st
     const options = {
       method: 'POST',
       body: JSON.stringify({
-        data
+        ...data
       }) 
     }
 
@@ -43,7 +43,7 @@ export const checkAccountData = async (data): Promise<{ error?: string; message?
     const options = {
       method: 'POST',
       body: JSON.stringify({
-        data
+        ...data
       }) 
     }
 

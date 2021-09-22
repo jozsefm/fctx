@@ -1,5 +1,5 @@
 import { SERVER_ERROR } from './commonResponseHelper'
-import { mapSessionResponse, statusMap } from './sessionResponseHelper'
+import { mapHeartbeatResponse, mapSessionResponse, statusMap } from './sessionResponseHelper'
 
 type LoginParams = { hash: string }
 export const login = async ({ hash } : LoginParams ) => {
@@ -59,6 +59,34 @@ export const logout = async () => {
     }
 
     return mapSessionResponse(serverAnswer)
+  } catch (error) {
+    console.error(error)
+    return {
+      status: statusMap.ERROR,
+      message: SERVER_ERROR
+    }
+  }
+}
+
+export const heartbeat = async () => {
+  try {
+    const options = {
+      method: 'POST'
+    }
+
+    if (process.env.NEXT_PUBLIC_DEV) {
+      options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+    }
+
+    const result = await fetch(`/api/heartbeat`, options)
+    const response = await result.json()
+    const serverAnswer = {
+      status: result.status,
+      message: response.message,
+      loggedIn: response.loggedIn
+    }
+
+    return mapHeartbeatResponse(serverAnswer)
   } catch (error) {
     console.error(error)
     return {

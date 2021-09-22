@@ -28,15 +28,14 @@ export const authHandler = async (hash, logger) => {
   }
 
   const { sessions } = res
-  if (sessions <= sessionLimit) {
+  if (sessions < sessionLimit) {
     const { session, error } = await createSession({ hash })
     if (error) {
       logger.send({ message: 'Problem creating new session', db: 'supabase', error: res.error})
       return { status: 500, message: '014 -- Database error while authenticating.' }
     }
-    console.log(session)
     if (session) {
-      return { OK: true, id: session.id }
+      return { OK: true, id: session.sessionId }
     } else {
       return { status: 500, message: '014 -- Database error while authenticating.' }
     }

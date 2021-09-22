@@ -1,4 +1,4 @@
-import { errorMap, SERVER_ERROR } from "./commonResponseHelper"
+import { CLIENT_ERROR, errorMap, SERVER_ERROR } from "./commonResponseHelper"
 
 export const INVALID = 'INVALID'
 export const statusMap = {
@@ -24,10 +24,11 @@ type SessionResponse = {
   type?: 'personal' | 'team'
   period?: string;
   accountId?: string;
+  loggedIn?: boolean;
 }
 
 //TODO display the messages somehow
-export function mapSessionResponse({ status, message, userName, isOrgAdmin, isTeamAdmin, type, remaining, period, accountId }: SessionResponse) {
+export function mapSessionResponse({ status, message, userName, isOrgAdmin, isTeamAdmin, type, remaining, period, accountId, loggedIn }: SessionResponse) {
   if (status !== 200) {
     const errorCode = message.split(' -- ')[0]
     const errorMessage = mapError(errorCode, remaining, period)
@@ -64,4 +65,19 @@ function mapError(errorCode, remaining, period) {
     }
   }
   return `${errorMap[errorCode]} You have ${remaining} more tries before temporarily restricting login for the account.`
+}
+
+export function mapHeartbeatResponse({ status, message, loggedIn }) {
+  if (status !== 200) {
+    const errorCode = message.split(' -- ')[0]
+    const errorMessage = errorMap[errorCode]
+    if (!errorMessage) {
+      console.error(`Unknown error received from the backend, OMG! - ${message}`)
+    }
+    return {
+      message: errorMessage || CLIENT_ERROR
+    }
+  } else {
+    return { loggedIn }
+  }
 }

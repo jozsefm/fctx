@@ -70,7 +70,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
 
     if (!email) {
-      logger.send({ message: `Bad request - address: ${!email} and/or account type:`, severity: 'ATTACK' })
+      logger.send({ message: `Bad request - missing email`, severity: 'ATTACK' })
       return res.status(403).json({message: '015 -- Stop right there criminal scum!'})
     }
     
@@ -80,7 +80,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
     
     if (!isValidByProEmailValidator(email)) {
-      logger.send({ message: `Invalid email address was use to check sign up data`, email, severity: 'ATTACK' })
+      logger.send({ message: `Invalid email address was used to check sign up data`, email, severity: 'ATTACK' })
       return res.status(403).json({message: '015 -- Stop right there criminal scum!'})
     }
     
@@ -162,9 +162,4 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   }
 
   return res.end() // just to make sure it won't hang in some weird and mystical case
-}
-
-function getMaxSessionsAllowed(size) {
-  return !size ? 4 :
-    size * 2
 }

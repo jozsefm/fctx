@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { useRouter } from 'next/router'
-import { ChakraProvider, Spinner, theme } from '@chakra-ui/react'
+import { ChakraProvider, theme } from '@chakra-ui/react'
 import SiteLayout from 'components/SiteLayout'
 import BookLayout from 'components/BookLayout'
 import setCookies from 'lib/cookies'
@@ -10,6 +10,7 @@ import { MobileProvider } from 'contexts/MobileProvider'
 import { BackgroundProvider } from 'contexts/BackgroundProvider'
 import { NavigationProvider } from 'contexts/NavigationProvider'
 import { HeaderProvider } from 'contexts/HeaderProvider'
+import { heartbeat } from 'lib/services/sessionClientService'
 import Head from 'next/head'
 import 'styles/global.css'
 import 'styles/notion.css'
@@ -22,6 +23,7 @@ function FullContextDevelopment({ Component, pageProps }) {
 
   useEffect(() => {
     setCookies()
+    heartbeat().then((resp) => {console.log(resp)})
   }, [])
 
   return (

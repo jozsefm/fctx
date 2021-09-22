@@ -1,13 +1,13 @@
-import { NextApiRequest, NextApiResponse } from 'next'
 import { validateHash } from 'lib/api/general'
 import { authHandler } from 'lib/api/auth'
 import { checkRateLimit } from 'lib/rateLimiter'
 import { getServerFingerprint } from 'lib/serverFingerprint'
 import { getLogger } from 'lib/logger'
+import withSession from 'lib/session'
 
 const allowedMethods = ['GET']
 
-export default async (req: NextApiRequest, res: NextApiResponse) => {
+export default withSession(async (req, res) => {
   let vr
   const logger = getLogger({ worker: 'AUTH' })
 
@@ -39,11 +39,12 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   const { allow } = await checkRateLimit(rateLimitConfig)
   if (!allow) res.end()
   
-  const { OK, status, message } = await authHandler(hash, logger)
+  const { OK, id, status, message } = await authHandler(hash, logger)
   if (!OK) {
     return res.status(status).json({ message })
   } else {
-    return res.redirect('../../')
+    req.session.set('session', id)
+    await req.session.save()
+    return res.redirect('../../signin')
   }
-
-}
+})

@@ -2,7 +2,7 @@ import { createClient } from '@supabase/supabase-js'
 import { SignupParams } from 'lib/db/signup'
 import { pushLog } from './logger'
 
-const supabase = createClient('https://covpygqhmofwekbdxqvc.supabase.co', process.env.SUPABASE_KEY)
+const supabase = createClient(process.env.SUPABASE_HOST, process.env.SUPABASE_KEY)
 
 export const signupUserWithSupabase = async (params: SignupParams) => {
   try {
@@ -55,12 +55,13 @@ export const getUserWithSupabase = async ({ email, hash }) => {
   }
 }
 
-export const createSessionWithSupabase = async ({ hash }) => {
+export const createSessionWithSupabase = async ({ hash, sessionId }) => {
   try {
     let { data, error } = await supabase
       .from('Sessions')
       .insert([{
         hash,
+        sessionId,
       }])
     
     if (error) {
@@ -87,6 +88,23 @@ export const getSessionCountWithSupabase = async ({ hash }) => {
     return { data, error: Boolean(error) }
   } catch (error) {
     pushLog({ message: 'Failed to create session', db: 'supabase', error })
+    return { error: true }
+  }
+}
+
+export const getSessionWithSupabase = async ({ sessionId }) => {
+  try {
+    let { data, error } = await supabase
+      .from('Sessions')
+      .select('hash')
+      .eq('sessionId', sessionId)
+    
+    if (error) {
+      pushLog({ message: 'Supabase returned an error - instead of throwing one', db: 'supabase', error})
+    }
+    return { data, error: Boolean(error) }
+  } catch (error) {
+    pushLog({ message: 'Failed to query session', db: 'supabase', error })
     return { error: true }
   }
 }
