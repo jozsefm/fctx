@@ -99,4 +99,6 @@ export const errorMap = {
   '090': CLIENT_ERROR, // No Discord Invite was stored in the DB for the user.
   '091': CLIENT_ERROR, // The user to delete was not found in Fauna
   '092': SERVER_ERROR, // Either Fauna or Dynamo died during user account deletion
+  '093': 'You are already logged in from the maximum number of allowed devices, please log out elsewhere to be able to access the book from here.',
+  '094': CLIENT_ERROR, //  Invalid hash used to attempt login
 }

@@ -46,8 +46,8 @@ const defaultHeaderBackground = {
   background: 'black'
 }
 
-const mobileBackgroundHeight = { index: '270px', blog: '270px', signup: '435px', accountType: '530px', account: '220px', finishSignup: '375px' }
-const backgroundHeights = { index: '377px', blog: '377px', signup: '425px', accountType: '425px', account: '425px', finishSignup: '425px' }
+const mobileBackgroundHeight = { index: '270px', signup: '435px', accountType: '530px', account: '220px', finishSignup: '375px' }
+const backgroundHeights = { index: '377px', signup: '425px', accountType: '425px', account: '425px', finishSignup: '425px' }
 const signupSiteMarginTops = ['74px !important', '74px !important', '100px !important', '91px !important']
 const generictSiteMarginTops = ['64px !important', '64px !important', '100px !important', '91px !important']
 export const siteMarginTops = {
@@ -58,6 +58,7 @@ export const siteMarginTops = {
   accountType: signupSiteMarginTops,
   account: signupSiteMarginTops,
   finishSignup: signupSiteMarginTops,
+  generic: signupSiteMarginTops,
 }
 
 export default function SiteLayout(props) {

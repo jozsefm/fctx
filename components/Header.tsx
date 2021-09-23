@@ -275,7 +275,6 @@ const menuFlexContainerAlign = { base: 'flex-start', md: 'center' }
 const Header = (props) => {
   const { background, padding, fontStyles, bookView, atTop } = props
   const { user, setLoggedOut } = useContext(UserContext)
-  const [ loginParams, setLoginParams ] = useState(null)
   const [ showMenu, setShowMenu ] = useState(false)
   const [ email, setEmail ] = useState('')
   const [ action, setAction ] = useState('')
@@ -301,14 +300,6 @@ const Header = (props) => {
       setShowMenu(!showMenu) 
     }
   }, [showMenu, isMobile])
-
-  useEffect(() => {
-    const { action, u, o, t } = router.query
-    if (action) {
-      setLoginParams({ action, u, o, t })
-      onOpen()
-    }
-  }, [router.query])
 
   useEffect(() => {
     storeContext({ onClick: toggleMenu })
@@ -337,6 +328,8 @@ const Header = (props) => {
     const result = await logout()
     if (result.status === statusMap.LOGGEDOUT) {
       setLoggedOut()
+    } else if (result.status === statusMap.ERROR) {
+      // TODO show error toast
     }
   }, [])
 
@@ -545,7 +538,7 @@ const Header = (props) => {
       <Modal isOpen={isOpen} onClose={onClose} isCentered size={modalContent === ModalViews.CAPTCHA_VIEW ? 'xl' : 'sm'} preserveScrollBarGap='false'>
         <ModalOverlay />
         <StyledModalContent w={modalWidths}>
-          {(modalContent === ModalViews.SIGNIN_VIEW) && <LogInModalContent onNavigation={setModalContent} onModalClose={onModalClose} loginParams={loginParams}/>}
+          {(modalContent === ModalViews.SIGNIN_VIEW) && <LogInModalContent onNavigation={setModalContent} onModalClose={onModalClose}/>}
           {(modalContent === ModalViews.FORGOT_VIEW) && <ForgotModalContent onNavigation={setModalContentOnNavigation} />}
           {(modalContent === ModalViews.CAPTCHA_VIEW) && <CaptchaModalContent isOpen={isOpen} handleClose={onClose} getCaptchaData={getCaptchaData} successMessage={getSuccessMessage(action)} />}
         </StyledModalContent>

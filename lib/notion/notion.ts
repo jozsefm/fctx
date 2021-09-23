@@ -33,7 +33,6 @@ export async function getPage(pageId: string): Promise<ExtendedRecordMap> {
 
   let recordMap
   if (response.status === 204) {  // No content => it's not cached yet
-    console.log('not in cache')
     recordMap = await notion.getPage(pageId)
     try {
       fetch(`https://fullcontextdevelopment.com/notion-cache`, {
@@ -47,7 +46,6 @@ export async function getPage(pageId: string): Promise<ExtendedRecordMap> {
     }
 
   } else if (response.status === 200) {
-    console.log('got from cache')
     try {
       recordMap = await response.json()
     } catch (error) {

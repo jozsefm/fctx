@@ -1,37 +1,29 @@
 import { SERVER_ERROR } from './commonResponseHelper'
-import { mapHeartbeatResponse, mapSessionResponse, statusMap } from './sessionResponseHelper'
+import { mapHeartbeatResponse, mapLoginResponse, mapLogoutResponse, mapSessionResponse, statusMap } from './sessionResponseHelper'
 
 type LoginParams = { hash: string }
 export const login = async ({ hash } : LoginParams ) => {
   try {
-    const requestBody = {
-      hash
-    }
-
     const options = {
       method: 'POST',
-      body: JSON.stringify(requestBody) 
+      body: JSON.stringify({
+        hash
+      }) 
     }
 
     if (process.env.NEXT_PUBLIC_DEV) {
       options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
     }
 
-    const result = await fetch(`/api/session/login`, options)
+    const result = await fetch(`/api/auth/login`, options) // /login is only there to trigger Next.js route maching
     const response = await result.json()
+
     const serverAnswer = {
       status: result.status,
-      message: response.message,
-      userName: response.name,
-      isOrgAdmin: response.isOrgAdmin,
-      isTeamAdmin: response.isTeamAdmin,
-      type: response.type,
-      remaining: response.remaining,
-      period: response.period,
-      accountId: response.accountId
+      message: response.message
     }
 
-    return mapSessionResponse(serverAnswer)
+    return mapLoginResponse(serverAnswer)
   } catch (error) {
     console.error(error)
     return {
@@ -44,21 +36,22 @@ export const login = async ({ hash } : LoginParams ) => {
 export const logout = async () => {
   try {
     const options = {
-      method: 'GET'
+      method: 'POST' 
     }
 
     if (process.env.NEXT_PUBLIC_DEV) {
       options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
     }
 
-    const result = await fetch(`/api/session/logout`, options)
-    const message = await result.text()
+    const result = await fetch(`/api/logout`, options) // /login is only there to trigger Next.js route maching
+    const response = await result.json()
+
     const serverAnswer = {
       status: result.status,
-      message
+      message: response.message
     }
 
-    return mapSessionResponse(serverAnswer)
+    return mapLogoutResponse(serverAnswer)
   } catch (error) {
     console.error(error)
     return {

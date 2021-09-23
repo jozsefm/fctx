@@ -1,6 +1,6 @@
 import { createContext, useCallback, useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
-import { getStoredLoginStatus, setupLoginTracking, storeLoginStatus } from 'lib/client/localSession'
+import { getStoredLoginStatus, setupLoginTracking, storeLoginStatus } from 'lib/client/localStorage'
 
 const init = {
   loggedIn: false

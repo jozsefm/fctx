@@ -13,12 +13,10 @@ export const signupUserWithSupabase = async (params: SignupParams) => {
     ])
 
     if (error) {
-      pushLog({ message: 'Supabase returned an error - instead of throwing one', db: 'supabase', error})
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error})
     }
-    console.log(data, error)
     return { data, error: Boolean(error) }
   } catch (error) {
-    console.log('fail signup')
     pushLog({ message: 'Failed to sign up the user', db: 'supabase', error })
     return { error: true }
   }
@@ -33,7 +31,7 @@ export const getUserWithSupabase = async ({ email, hash }) => {
         .eq('email', email)
       
       if (error) {
-        pushLog({ message: 'Supabase returned an error - instead of throwing one', db: 'supabase', error})
+        pushLog({ message: 'Supabase SQL error', db: 'supabase', error})
       }
 
       return { data, error: Boolean(error) }
@@ -45,7 +43,7 @@ export const getUserWithSupabase = async ({ email, hash }) => {
         .eq('hash', hash)
       
       if (error) {
-        pushLog({ message: 'Supabase returned an error - instead of throwing one', db: 'supabase', error})
+        pushLog({ message: 'Supabase SQL error', db: 'supabase', error})
       }
       return { data, error: Boolean(error) }
     }
@@ -65,8 +63,7 @@ export const createSessionWithSupabase = async ({ hash, sessionId }) => {
       }])
     
     if (error) {
-      console.log(error)
-      pushLog({ message: 'Supabase returned an error - instead of throwing one', db: 'supabase', error})
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error})
     }
     return { data, error: Boolean(error) }
   } catch (error) {
@@ -79,15 +76,15 @@ export const getSessionCountWithSupabase = async ({ hash }) => {
   try {
     let { data, error } = await supabase
       .from('Sessions')
-      .select('*', { count: 'exact', head: true })
-      .eq('hash', hash)
+      .select('hash')
+      .filter('hash', 'eq', hash)
     
     if (error) {
-      pushLog({ message: 'Supabase returned an error - instead of throwing one', db: 'supabase', error})
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error })
     }
     return { data, error: Boolean(error) }
   } catch (error) {
-    pushLog({ message: 'Failed to create session', db: 'supabase', error })
+    pushLog({ message: 'Failed to count sessions', db: 'supabase', error })
     return { error: true }
   }
 }
@@ -100,11 +97,28 @@ export const getSessionWithSupabase = async ({ sessionId }) => {
       .eq('sessionId', sessionId)
     
     if (error) {
-      pushLog({ message: 'Supabase returned an error - instead of throwing one', db: 'supabase', error})
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error})
     }
     return { data, error: Boolean(error) }
   } catch (error) {
     pushLog({ message: 'Failed to query session', db: 'supabase', error })
+    return { error: true }
+  }
+}
+
+export const deleteSessionWithSupabase = async ({ sessionId }) => {
+  try {
+    let { data, error } = await supabase
+      .from('Sessions')
+      .delete()
+      .match({ sessionId })
+    
+    if (error) {
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error })
+    }
+    return { error: Boolean(error || data?.length !== 1) }
+  } catch (error) {
+    pushLog({ message: 'Failed to delete session', db: 'supabase', error })
     return { error: true }
   }
 }

@@ -41,7 +41,7 @@ export const authHandler = async (hash, logger) => {
     }
   } else {
     // TODO maybe redirect to a description page about too many logins.
-    return { OK: true }
+    return { status: 400, message: '093 -- Max sessions reached' }
   }
 }
 

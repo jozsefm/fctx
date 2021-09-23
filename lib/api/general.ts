@@ -129,10 +129,17 @@ export const validateTeamId = (teamId, logger) => {
 }
 
 export const validateHash = (req, logger) => {
-  const hash = req.query?.hash as string // It can be a string[] as well per official type declaration
+  let hash
+  if (req.method === 'GET') {
+    hash = req.query?.hash as string // It can be a string[] as well per official type declaration
+  } else if (req.method === 'POST') {
+    const vr = validateRequestData(req, logger)
+    if (!vr.OK) return { status: vr.status, message: vr.message }
+    hash = vr.data.hash
+  }
   if (!hash || typeof hash !== 'string' || hash.length !== 64) {
     logger.send({ message: 'Bad request - Invalid hash used', severity: 'ATTACK' })
-    return { }
+    return { status: 400, message: '094 -- Wrong request' }
   }
 
   return { OK: true, hash }

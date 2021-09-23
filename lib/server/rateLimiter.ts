@@ -180,7 +180,6 @@ export const isAllowed = async (id, type, logger): Promise<{ allow: boolean; cas
     }
   })()
 
-  // console.log(result)
   return result
 }
 

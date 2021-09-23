@@ -15,7 +15,7 @@ import Head from 'next/head'
 import 'styles/global.css'
 import 'styles/notion.css'
 import 'react-notion-x/src/styles.css'
-import { storeLoginStatus } from 'lib/client/localSession';
+import { storeLoginStatus } from 'lib/client/localStorage';
 
 function FullContextDevelopment({ Component, pageProps }) {
   const router = useRouter()

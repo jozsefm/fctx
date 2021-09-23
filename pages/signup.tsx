@@ -183,7 +183,7 @@ const thanksPadding = { base: '0', lg: null }
 const descriptionBg = ['transparent']
 const descIconSize = { base: '1.8rem', lg: '2.5rem'}
 const marginTopsNotAtTop = ['64px', '64px']
-const accountInfoInit = { email: '', type: '', quantity: '', name: '', teamName: '', hash: '' }
+const accountInfoInit = { email: '', type: '', quantity: '', name: '', teamName: '' }
 
 const eventCallback = (data) => {
   const win = window as any
@@ -255,7 +255,7 @@ export default function Signup() {
       delete win.FCD
       win.Paddle = null // otherwise Paddle didn't load if I abandoned a payment by navigating away and then coming back and starting over
       delete win.Paddle
-      setBgView('index') // to make sure it's cleaned up on back navigation 
+      setBgView('generic') // to make sure it's cleaned up on back navigation 
     }
   }, [])
 
@@ -397,8 +397,7 @@ export default function Signup() {
         name: nameRef.current?.value,
         email: emailRef.current?.value,
         teamName: teamNameRef.current?.value,
-        quantity: membersRef.current?.value,
-        hash: ''
+        quantity: membersRef.current?.value
       }
       setSignupIssues(null)
       setCheckingAccountData(true)
@@ -508,12 +507,11 @@ export default function Signup() {
   }, [currentPage, accountData])
 
   const onLogin = useCallback(async () => {
-    const { hash } = accountData
     setLoginProgress(true)
-    const result = await login({ hash })
+    const result = await login({ hash: loginHash })
     setLoginProgress(false)
     if (result.status === statusMap.LOGGEDIN) {
-      setLoggedIn(result.data)
+      setLoggedIn(true)
       router.push('/')
     } else if (result.status === statusMap.ERROR) {
       toast({
@@ -524,7 +522,7 @@ export default function Signup() {
         isClosable: true,
       })
     }
-  }, [router, accountData])
+  }, [router, accountData, loginHash])
 
   const forwardMobileStep = useCallback(() => {
     const nextStep = mobileStep + 1

@@ -37,7 +37,7 @@ const CommentWrapper = styled.section`
   }
 `
 
-const headerH = { base: 'calc(100vh - 90px)', md: '100vh'}
+const headerH = { base: 'calc(100vh - 165px)', md: '100vh'}
 const imageT = { base: '64px', md: '0'}
 
 export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, children, emphasis = false }) {
@@ -62,7 +62,7 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, chil
     }
 
     return () => {
-      setBgView('index')
+      setBgView('generic')
       removeComments()
     }
   }, []) 

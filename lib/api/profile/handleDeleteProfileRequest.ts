@@ -109,7 +109,6 @@ export const handleDeleteProfileRequest = async (req, logger): Promise<any> => {
     
         try {
           users = await Promise.all(memberIds.map(accountId => {
-            console.log(accountId)
             return dbQueryUserByAccountId(accountId)
           }))
         } catch (error) {

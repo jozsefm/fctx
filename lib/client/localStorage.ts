@@ -1,6 +1,10 @@
 export const storeLoginStatus = (status) => {
   if (status !== 'keep') {
-    window.localStorage.setItem('loggedIn', status ? 'true' : 'false')
+    if (status) {
+      window.localStorage.setItem('loggedIn', 'true')
+    } else {
+      window.localStorage.removeItem('loggedIn')
+    }
   }
 }
 
@@ -18,3 +22,10 @@ export const setupLoginTracking = (callback) => {
   })
 }
 
+export const storeHash = (hash) => {
+  window.localStorage.setItem('ruaD', hash)
+}
+
+export const getHash = () => {
+  return window.localStorage.getItem('ruaD')
+}

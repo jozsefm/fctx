@@ -77,7 +77,7 @@ export async function getStaticProps() {
     })
     encodedSvgs['author'] = getBase64Svg('/preview/joe2.svg')
   } catch (err) {
-      console.log(err)
+      console.error(err)
   }
 
   return {
