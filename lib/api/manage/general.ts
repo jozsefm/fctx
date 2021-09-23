@@ -1,5 +1,5 @@
-import { dbQueryUsersByAccountIds } from "lib/dynamoDb"
-import { faunaGetUsersbyAccountIds } from "lib/faunaDb"
+import { dbQueryUsersByAccountIds } from "lib/server/dynamoDb"
+import { faunaGetUsersbyAccountIds } from "lib/server/faunaDb"
 
 export const getDetailedTeamData = async (memberIds, teamId, logger) => {
   let users

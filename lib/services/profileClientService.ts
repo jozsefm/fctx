@@ -1,4 +1,4 @@
-import { clearInvalidationMark, getCacheEntry, markForInvalidation, setCacheEntry } from 'lib/clientCache'
+import { clearInvalidationMark, getCacheEntry, markForInvalidation, setCacheEntry } from 'lib/client/clientCache'
 import { SERVER_ERROR } from './commonResponseHelper'
 import { mapProfileResponse } from './profileResponseHelper'
 

@@ -1,9 +1,7 @@
 import { resolveNotionPage } from 'lib/notion/resolve-notion-page'
 import { NotionPage } from 'components/notion/NotionPage'
-import withSession, { SSRHandlerWithSession } from 'lib/session'
+import withSession, { SSRHandlerWithSession } from 'lib/server/withSession'
 import { pageIds, footerConfig, freeUrls } from 'constants/pageIds'
-import { isAuthorized } from 'lib/userAuthorizer'
-import { SessionUser } from 'types/SessionUser'
 
 export const getServerSideProps = withSession(async function (props) {
   const { req, res } = props
@@ -15,16 +13,9 @@ export const getServerSideProps = withSession(async function (props) {
       page = page.split('.json?page=')[1]
     }
   
-    const user: SessionUser = req.session.get('user')
-    if (((user === undefined || user.orgData?.isOrgAdmin) && !freeUrls.includes(page))) {
+    const session = req.session.get('session')
+    if (session === undefined  && !freeUrls.includes(page)) {
       return { props: { locked: true } }
-    } else if (!isAuthorized(user, 'BOOK')) { // TODO implement proper authorization check
-      return {
-        redirect: {
-          destination: '/',
-          permanent: false,
-        }
-      }
     }
   
     const footerData = footerConfig[page]

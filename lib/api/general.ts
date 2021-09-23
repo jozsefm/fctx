@@ -1,12 +1,12 @@
-import isAuthorized from 'lib/devAuthorizer'
+import isAuthorized from 'lib/server/devAuthorizer'
 import { isValidByProEmailValidator } from 'lib/emailValidator'
-import { faunaGetSessionsByRef, faunaGetUserByAccountId, faunaGetUserByRef } from 'lib/faunaDb'
-import { dbQueryUserByAccountId } from 'lib/dynamoDb'
-import { getLogger } from 'lib/logger'
+import { faunaGetSessionsByRef, faunaGetUserByAccountId, faunaGetUserByRef } from 'lib/server/faunaDb'
+import { dbQueryUserByAccountId } from 'lib/server/dynamoDb'
+import { getLogger } from 'lib/server/logger'
 import { normalize } from 'lib/normalizeString'
 import { isEmailBurner } from 'burner-email-providers'
 import { pageIds } from 'constants/pageIds'
-import { getServerFingerprint } from 'lib/serverFingerprint'
+import { getServerFingerprint } from 'lib/server/serverFingerprint'
 
 type CheckSessionUserParams = {
   sessionUser, logger, checkTeam?, noAttack?

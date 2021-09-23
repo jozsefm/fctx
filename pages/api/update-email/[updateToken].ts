@@ -1,11 +1,11 @@
-import withSession from 'lib/session'
+import withSession from 'lib/server/withSession'
 import { query as q } from 'faunadb'
-import { faunaRemoveEmailUpdateData, serverClient } from '../../../lib/faunaDb'
-import { getLogger } from '../../../lib/logger'
+import { faunaRemoveEmailUpdateData, serverClient } from '../../../lib/server/faunaDb'
+import { getLogger } from '../../../lib/server/logger'
 import { TIME_LIMIT } from '../../../constants/registrationStatus'
-import { isAllowed, resetLimit } from 'lib/rateLimiter'
+import { isAllowed, resetLimit } from 'lib/server/rateLimiter'
 import { checkSessionUser } from 'lib/api/general'
-import { dbQueryUserByAccountId, dynamoUpdateEmailAddress } from 'lib/dynamoDb'
+import { dbQueryUserByAccountId, dynamoUpdateEmailAddress } from 'lib/server/dynamoDb'
 
 export default withSession(async (req, res) => {
   const updateToken = req.query?.updateToken

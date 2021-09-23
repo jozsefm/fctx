@@ -1,4 +1,4 @@
-import { signupUserWithSupabase } from 'lib/supabase'
+import { signupUserWithSupabase } from 'lib/server/supabase'
 import { nanoid } from 'nanoid'
 
 export interface PartialSignupParams {

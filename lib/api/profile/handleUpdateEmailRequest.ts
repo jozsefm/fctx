@@ -1,8 +1,8 @@
 import { authorizeOwnUser, checkSessionUser, validateRequestData, validateEmail } from '../general'
 import { query as q } from 'faunadb'
-import { dynamoGetUser, dynamoSetNewEmail } from 'lib/dynamoDb'
-import { faunaStoreEmailUpdateData, faunaRemoveEmailUpdateData } from 'lib/faunaDb'
-import { getEmailActionData, sendUpdateEmailConfirmation } from 'lib/sendEmail'
+import { dynamoGetUser, dynamoSetNewEmail } from 'lib/server/dynamoDb'
+import { faunaStoreEmailUpdateData, faunaRemoveEmailUpdateData } from 'lib/server/faunaDb'
+import { getEmailActionData, sendUpdateEmailConfirmation } from 'lib/server/sendEmail'
 import { DEFAULT_GROUP_NAME } from 'constants/generic'
 
 export const handleUpdateEmailRequest = async (req, logger): Promise<any> => {

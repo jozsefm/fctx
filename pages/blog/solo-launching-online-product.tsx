@@ -4,7 +4,7 @@ import { CustomLink } from 'components/CustomLink'
 import { PostLayout } from 'components/blog/PostLayout'
 import { Paragraph, PostHeading } from 'components/blog/PostElements'
 
-import { getBase64Svg } from 'lib/getBase64Svg'
+import { getBase64Svg } from 'lib/server/getBase64Svg'
 
 export default function Post({ svg }) {
   return (

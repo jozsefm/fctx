@@ -1,5 +1,5 @@
 import { isEmailBurner } from "burner-email-providers"
-import { isValidByProEmailValidator } from "./emailValidator"
+import { isValidByProEmailValidator } from "../emailValidator"
 
 export const EMAIL_ERRORS = {
   MISSING: 'missing',

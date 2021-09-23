@@ -1,7 +1,7 @@
 import { NextApiRequest, NextApiResponse } from 'next'
 import { isEmailBurner } from 'burner-email-providers'
 import { isValidByProEmailValidator } from 'lib/emailValidator'
-import { checkRateLimit } from 'lib/rateLimiter'
+import { checkRateLimit } from 'lib/server/rateLimiter'
 import { getUser } from 'lib/db/getUser'
 import { validateAction, validateRequest, validateRequestData } from 'lib/api/general'
 import { signupHandler } from 'lib/api/account/signupHandler'

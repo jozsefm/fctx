@@ -1,9 +1,9 @@
 import { validateHash } from 'lib/api/general'
 import { authHandler } from 'lib/api/auth'
-import { checkRateLimit } from 'lib/rateLimiter'
-import { getServerFingerprint } from 'lib/serverFingerprint'
-import { getLogger } from 'lib/logger'
-import withSession from 'lib/session'
+import { checkRateLimit } from 'lib/server/rateLimiter'
+import { getServerFingerprint } from 'lib/server/serverFingerprint'
+import { getLogger } from 'lib/server/logger'
+import withSession from 'lib/server/withSession'
 
 const allowedMethods = ['GET']
 

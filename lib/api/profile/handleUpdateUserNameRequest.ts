@@ -1,6 +1,6 @@
 import { authorizeOwnUser, checkSessionUser, validateRequestData, validateName } from '../general'
 import { query as q } from 'faunadb'
-import { dynamoUpdateUserName } from 'lib/dynamoDb'
+import { dynamoUpdateUserName } from 'lib/server/dynamoDb'
 
 export const handleUpdateUserNameRequest = async (req, logger): Promise<any> => {
   let vr //validation result

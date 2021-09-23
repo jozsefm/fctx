@@ -1,5 +1,5 @@
 import { Flex, Heading, Spinner, Text, Icon, useBreakpointValue, Button, FormControl, InputGroup, Input, FormErrorMessage, InputRightElement, useToast, Link } from '@chakra-ui/react'
-import withSession, { SSRHandlerWithSession } from 'lib/session'
+import withSession, { SSRHandlerWithSession } from 'lib/server/withSession'
 import Head from 'components/Head'
 import { Ref, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { IoPersonOutline, IoTrashBinSharp } from 'react-icons/io5'
@@ -63,7 +63,7 @@ export default function MyAccount({ ssrUser }) {
     type: getUserType(ssrUser),
     newEmail: ssrUser.newEmail
   })
-  const { user, updateUser, loggedOut } = useContext(UserContext)
+  const { user, updateUser, setLoggedOut } = useContext(UserContext)
   const nameRef: Ref<HTMLInputElement> = useRef()
   const emailRef: Ref<HTMLInputElement> = useRef()
   const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
@@ -233,7 +233,7 @@ export default function MyAccount({ ssrUser }) {
       })
     }
 
-    loggedOut()
+    setLoggedOut()
   }, [])
   
   const onEditName = useCallback(() => { setEditingName(true) }, [])

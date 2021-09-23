@@ -1,5 +1,5 @@
 import { query as q } from 'faunadb'
-import { serverClient, faunaGetTeamByTeamId } from 'lib/faunaDb'
+import { serverClient, faunaGetTeamByTeamId } from 'lib/server/faunaDb'
 import { validPassword } from 'lib/passwordValidator'
 import { validateRequestData, validateToken } from './general'
 import { CONFIRMED, INVITE_TIME_LIMIT } from 'constants/registrationStatus'

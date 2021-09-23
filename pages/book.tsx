@@ -1,4 +1,4 @@
-import { useCallback, useContext, useMemo, useState } from 'react'
+import { useContext, useMemo } from 'react'
 import { Flex, Heading, Text, LinkBox, LinkOverlay, Tag, Icon } from '@chakra-ui/react'
 import { TimeIcon, ExternalLinkIcon } from '@chakra-ui/icons'
 import Head from 'components/Head'
@@ -7,20 +7,13 @@ import useExternalColorModeValue from 'hooks/useExternalColorModeValue'
 import { UserContext } from 'contexts/UserProvider'
 import { FlexGrid } from 'components/FlexGrid'
 import { VscUnlock } from 'react-icons/vsc'
-import useDarkMode from 'use-dark-mode'
 
 export default function BookOverview() {
-  const darkMode = useDarkMode(false)
   const { isMobile } = useContext(MobileContext)
   const { user } = useContext(UserContext)
   const restricted = useMemo(() => {
-    return !user.loggedIn || user.isOrgAdmin
+    return !user.loggedIn
   }, [user])
-  const [showInstructions, setShowInstructions] = useState(false)
-
-  const revealInstructions = useCallback(() => {
-    setShowInstructions(!showInstructions)
-  }, [showInstructions])
   
   return <>
     <Head title='Book Overview • Full Context Development'/>
@@ -49,36 +42,13 @@ export default function BookOverview() {
         textTransform='uppercase'
         fontSize={isMobile ? '1.2rem' : '1.5rem'}
         mb='30px'
-        color={!user.isOrgAdmin ? useExternalColorModeValue('#666', '#afafaf') : '#bd6464'}
+        color={useExternalColorModeValue('#666', '#afafaf')}
         fontWeight='bold'
         maxW='720px'
-        textAlign={user.isOrgAdmin ? 'center' : 'start'}
-      >
-        {!user.isOrgAdmin ? 'content overview' : <Text p='0 20px'>You can't read the full book with the admin user, <Flex
-            as='button'
-            onClick={revealInstructions}
-            display='inline-flex'
-            textTransform='uppercase'
-            textDecor='underline'
-            fontWeight='bold'
-          >
-            click here
-          </Flex> to find out how can you access it</Text>}
-      </Text>
-      {user.isOrgAdmin && showInstructions && <Text
-        fontSize={isMobile ? '0.9rem' : '1rem'}
-        mb='50px'
-        color={darkMode.value ? '#d3d3d3' : '#666'}
-        maxW='585px'
-        p='0 30px'
         textAlign='start'
       >
-        The only purpose of the organization admin user is to manage the team members' access to the site.
-        For this reason it doesn't take any seat from the team capacity. In order to read the book,
-        you can simply send a team member invitation to yourself. Because the login process is different
-        for org admins than to team members, you can use the same address as you have signed up with, and
-        get a team member account as well. Of course you can use any other email address.
-      </Text>}
+        CONTENT OVERVIEW
+      </Text>
       <FlexGrid maxW='1400px' margin='0 auto' color={useExternalColorModeValue('black', 'white')}>
         <LinkBox
           as={Flex}

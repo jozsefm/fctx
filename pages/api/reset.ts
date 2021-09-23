@@ -1,13 +1,13 @@
 import { query as q } from 'faunadb'
-import { serverClient } from 'lib/faunaDb'
-import { getLogger } from 'lib/logger'
+import { serverClient } from 'lib/server/faunaDb'
+import { getLogger } from 'lib/server/logger'
 import { TIME_LIMIT } from 'constants/registrationStatus'
-import { isAllowed, resetLimit } from 'lib/rateLimiter'
-import isAuthorized from 'lib/devAuthorizer'
-import br from 'lib/badRequest'
+import { isAllowed, resetLimit } from 'lib/server/rateLimiter'
+import isAuthorized from 'lib/server/devAuthorizer'
+import br from 'lib/server/badRequest'
 import { validPassword } from 'lib/passwordValidator'
-import { dbQueryUserByAccountId } from 'lib/dynamoDb'
-import { sendPasswordUpdateNotification } from 'lib/sendEmail'
+import { dbQueryUserByAccountId } from 'lib/server/dynamoDb'
+import { sendPasswordUpdateNotification } from 'lib/server/sendEmail'
 
 export default async (req, res) => {
   const userType = req.cookies['userType']

@@ -1,4 +1,4 @@
-import { faunaCheckIfTeamHandlerIsUnique } from 'lib/faunaDb'
+import { faunaCheckIfTeamHandlerIsUnique } from 'lib/server/faunaDb'
 import { authorizeTeamAdmin, checkSessionUser, validateHandler, validateRequestData, validateTeamId } from '../general'
 
 export const handleTeamUniquenessCheckRequest = async (req, logger) => {

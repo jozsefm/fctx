@@ -1,13 +1,13 @@
 import { query as q } from 'faunadb'
 import { isEmailBurner } from 'burner-email-providers'
-import withSession from "lib/session"
-import { faunaGetOrgByOrgId, faunaGetSessionsByRef, faunaGetTeamByTeamId, serverClient, sessionClient } from 'lib/faunaDb'
+import withSession from "lib/server/withSession"
+import { faunaGetOrgByOrgId, faunaGetSessionsByRef, faunaGetTeamByTeamId, serverClient, sessionClient } from 'lib/server/faunaDb'
 import { BLOCKED, CONFIRMED, INVITED, UNCONFIRMED } from 'constants/registrationStatus'
-import br from 'lib/badRequest'
+import br from 'lib/server/badRequest'
 import { isValidByProEmailValidator } from 'lib/emailValidator'
 import { validPassword } from 'lib/passwordValidator'
-import { dynamoGetUser } from 'lib/dynamoDb'
-import { isAllowed, resetLimit } from 'lib/rateLimiter'
+import { dynamoGetUser } from 'lib/server/dynamoDb'
+import { isAllowed, resetLimit } from 'lib/server/rateLimiter'
 import { normalize } from 'lib/normalizeString'
 import { DEFAULT_GROUP_ID, DEFAULT_GROUP_NAME, USER_TYPES } from 'constants/generic'
 import { generalRequestHandler } from 'lib/api/general'

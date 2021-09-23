@@ -1,4 +1,4 @@
-import { faunaCheckIfOrgIsUnique } from 'lib/faunaDb'
+import { faunaCheckIfOrgIsUnique } from 'lib/server/faunaDb'
 import { authorizeOrgAdmin, checkSessionUser, validateHandler, validateRequestData } from '../general'
 
 export const handleOrgUniquenessCheckRequest = async (req, logger) => {

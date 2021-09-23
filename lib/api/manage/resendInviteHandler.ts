@@ -1,7 +1,7 @@
-import { dbQueryUserByAccountId } from "lib/dynamoDb"
-import { faunaGetUserByAccountId, faunaUpdateInvitedUser } from "lib/faunaDb"
+import { dbQueryUserByAccountId } from "lib/server/dynamoDb"
+import { faunaGetUserByAccountId, faunaUpdateInvitedUser } from "lib/server/faunaDb"
 import { normalize } from "lib/normalizeString"
-import { getEmailActionData, sendTeamInvitation } from "lib/sendEmail"
+import { getEmailActionData, sendTeamInvitation } from "lib/server/sendEmail"
 import { authorizeTeamAdmin, checkSessionUser, validateMemberId, validateRequestData, validateDisplayName, validateTeamId } from "../general"
 
 export const handleResendInvitationRequest = async (req, logger) => {

@@ -1,7 +1,7 @@
 import { authorizeOwnUser, checkSessionUser } from '../general'
 import { query as q } from 'faunadb'
-import { dynamoGetUser, dynamoSetNewEmail } from 'lib/dynamoDb'
-import { faunaRemoveEmailUpdateData } from 'lib/faunaDb'
+import { dynamoGetUser, dynamoSetNewEmail } from 'lib/server/dynamoDb'
+import { faunaRemoveEmailUpdateData } from 'lib/server/faunaDb'
 import { DEFAULT_GROUP_NAME } from 'constants/generic'
 
 export const handleCancelEmailChangeRequest = async (req, logger): Promise<any> => {

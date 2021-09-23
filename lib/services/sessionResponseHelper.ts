@@ -75,7 +75,8 @@ export function mapHeartbeatResponse({ status, message, loggedIn }) {
       console.error(`Unknown error received from the backend, OMG! - ${message}`)
     }
     return {
-      message: errorMessage || CLIENT_ERROR
+      message: errorMessage || CLIENT_ERROR,
+      loggedIn: 'keep'
     }
   } else {
     return { loggedIn }

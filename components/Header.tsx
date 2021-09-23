@@ -20,9 +20,8 @@ import {
   Divider,
 } from '@chakra-ui/react'
 import { ChevronRightIcon, CloseIcon, HamburgerIcon } from '@chakra-ui/icons'
-import { BsPeopleCircle, BsBuilding } from 'react-icons/bs'
+import { BsPeopleCircle } from 'react-icons/bs'
 import { IoLogOutOutline, IoPersonOutline } from 'react-icons/io5'
-import { VscOrganization } from 'react-icons/vsc'
 import styled from '@emotion/styled'
 import Logo from './Logo'
 import { unselectable } from 'styles/util'
@@ -214,7 +213,7 @@ const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, bookView, i
     <HeaderMenuItem to='/'><Text as='a'>{isMobile && <ChevronRightIcon />}Home</Text></HeaderMenuItem>
     <HeaderMenuItem to='/book'><Text as='a'>{isMobile && <ChevronRightIcon />}Book</Text></HeaderMenuItem>
     <HeaderMenuItem to='/blog'><Text as='a'>{isMobile && <ChevronRightIcon />}Blog</Text></HeaderMenuItem>
-    {!user.isOrgAdmin && <HeaderMenuItem to='https://discord.com/channels/720263958262710332' skipStyle>
+    <HeaderMenuItem to='https://discord.com/channels/720263958262710332' skipStyle>
       <Text pos='relative' as='a' target='_blank'>
         {isMobile && <ChevronRightIcon pos='absolute' top='0' />}
         <Text
@@ -229,7 +228,7 @@ const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, bookView, i
           top='5px'
         ></Text>
       </Text>
-    </HeaderMenuItem>}
+    </HeaderMenuItem>
     {!isMobile && <HeaderMenuItem noNav skipStyle>
       <Menu placement='bottom-start'>
         <MenuButton
@@ -245,17 +244,12 @@ const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, bookView, i
           _active={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
           transition='none'
         >
-           <Icon as={BsPeopleCircle} w='1.2rem' h='1.2rem' mr='5px' /> {user.userName || 'Hi!'}
+          <Icon as={BsPeopleCircle} w='1.2rem' h='1.2rem' mr='5px' />
+          User
         </MenuButton>
         <MenuList color='black'>
           <MenuGroup title="Account">
             <MenuItem as='div' pos='relative'><Icon as={IoPersonOutline} w='1.2rem' h='1.2rem' mr='5px' /><StyledSimpleMenuItem to='/account'> My Profile</StyledSimpleMenuItem></MenuItem>
-            {user.isOrgAdmin ? (
-              <MenuItem as='div' pos='relative'><Icon as={BsBuilding} w='1.2rem' h='1.2rem' mr='5px' pos='relative' left='-2px' /><StyledSimpleMenuItem to='/manage'> Organization</StyledSimpleMenuItem></MenuItem>
-            ) : null}
-              {!user.isOrgAdmin && user.isTeamAdmin ? (
-              <MenuItem as='div' pos='relative'><Icon as={VscOrganization} w='1.2rem' h='1.2rem' mr='5px' pos='relative' left='-2px' /><StyledSimpleMenuItem to='/manage'> Team</StyledSimpleMenuItem></MenuItem>
-            ) : null}
             <MenuItem onClick={onLogout}><Icon as={IoLogOutOutline} w='1.2rem' h='1.2rem' mr='5px' /> Sign Out</MenuItem>
           </MenuGroup>
           <MenuDivider />
@@ -280,7 +274,7 @@ const menuFlexContainerAlign = { base: 'flex-start', md: 'center' }
 
 const Header = (props) => {
   const { background, padding, fontStyles, bookView, atTop } = props
-  const { user, loggedOut } = useContext(UserContext)
+  const { user, setLoggedOut } = useContext(UserContext)
   const [ loginParams, setLoginParams ] = useState(null)
   const [ showMenu, setShowMenu ] = useState(false)
   const [ email, setEmail ] = useState('')
@@ -342,7 +336,7 @@ const Header = (props) => {
   const onLogout = useCallback(async () => {
     const result = await logout()
     if (result.status === statusMap.LOGGEDOUT) {
-      loggedOut()
+      setLoggedOut()
     }
   }, [])
 
@@ -463,10 +457,7 @@ const Header = (props) => {
         >
           <Flex fontSize='0.9rem' align='center' mb='1' wrap='wrap' color='#adb7bb' justify='space-between' w='100%'>
             <Text>ACCOUNT</Text>
-            {user.userName
-              ? <Text maxW='200px' whiteSpace='nowrap' overflow='hidden' textOverflow='ellipsis'>Logged in as: {user.userName}</Text>
-              : <Link as={NextLink} href='/account'>{"Hey, what's your name? 🤔"}</Link>
-            }
+            <Text maxW='200px' whiteSpace='nowrap' overflow='hidden' textOverflow='ellipsis'>Logged in</Text>
           </Flex>
           <Divider mb='4' borderColor='#adb7bb' opacity='1'/>
           <NextLink href='/account' passHref>
@@ -474,22 +465,6 @@ const Header = (props) => {
               <Icon as={IoPersonOutline} w='1.2rem' h='1.2rem' mr='5px' /> Profile
             </Link>
           </NextLink>
-          {user.isOrgAdmin ? (
-            <NextLink href='/manage' passHref>
-              <Link display='flex' justifyContent='flex-start' mb='4' alignItems='center' onClick={toggleMenu}>
-                <Icon as={BsBuilding} w='1.2rem' h='1.2rem' mr='5px' pos='relative' left='-2px' /> Organization
-              </Link>
-            </NextLink>)
-            : null
-          }
-          {!user.isOrgAdmin && user.isTeamAdmin ? (
-            <NextLink href='/manage' passHref>
-              <Link display='flex' justifyContent='flex-start' mb='4' alignItems='center' onClick={toggleMenu}>
-                <Icon as={VscOrganization} w='1.2rem' h='1.2rem' mr='5px' pos='relative' left='-2px' /> Team
-              </Link>
-            </NextLink>)
-            : null
-          }
           <Flex as='button' justifyContent='flex-start' alignItems='center' onClick={onLogout}>
             <Icon as={IoLogOutOutline} w='1.2rem' h='1.2rem' mr='5px' /> Log out
           </Flex>

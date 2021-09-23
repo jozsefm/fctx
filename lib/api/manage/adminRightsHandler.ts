@@ -1,4 +1,4 @@
-import { faunaGetUserByAccountId, faunaChangeTeamAdminStatus } from "lib/faunaDb"
+import { faunaGetUserByAccountId, faunaChangeTeamAdminStatus } from "lib/server/faunaDb"
 import { authorizeOrgAdmin, authorizeTeamAdmin, checkSessionUser, validateMemberId, validatePromoteParam, validateRequestData, validateTeamId } from "../general"
 
 export const handleChangeAdminRightsRequest = async (req, logger) => {

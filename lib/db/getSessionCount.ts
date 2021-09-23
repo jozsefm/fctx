@@ -1,4 +1,4 @@
-import { getSessionCountWithSupabase } from 'lib/supabase'
+import { getSessionCountWithSupabase } from 'lib/server/supabase'
 
 
 export const getSessionCount = async ({ hash }) => {

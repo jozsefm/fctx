@@ -10,7 +10,7 @@ import { IoTrashBinSharp } from 'react-icons/io5'
 import { BsCheckCircle, BsInfoCircle } from 'react-icons/bs'
 import { SiMinutemailer } from 'react-icons/si'
 import styled from '@emotion/styled'
-import { getDuplicatedAddresses, getEmailList } from "lib/emailUtils"
+import { getDuplicatedAddresses, getEmailList } from "lib/client/emailUtils"
 import { closeExplanationActiveStyles, closeExplanationHoverStyles, TextButtonsActiveStyles, TextButtonsFocusStyles, TextButtonsHoverStyles } from 'elements/Button'
 import { inviteTeamMembers } from "lib/services/manageClientService"
 import { OrganizationContext } from 'contexts/OrganizationProvider'

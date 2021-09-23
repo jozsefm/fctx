@@ -1,5 +1,5 @@
-import { dbDeleteUser, dbQueryUserByAccountId } from 'lib/dynamoDb'
-import { faunaGetOrgByOrgId, faunaGetTeamsByTeamIds, faunaGetUserByAccountId, faunaGetUsersbyAccountIds, serverClient, sessionClient } from 'lib/faunaDb'
+import { dbDeleteUser, dbQueryUserByAccountId } from 'lib/server/dynamoDb'
+import { faunaGetOrgByOrgId, faunaGetTeamsByTeamIds, faunaGetUserByAccountId, faunaGetUsersbyAccountIds, serverClient, sessionClient } from 'lib/server/faunaDb'
 import { checkSessionUser } from '../general'
 import { query as q } from 'faunadb'
 import { SessionUser } from 'types/SessionUser'

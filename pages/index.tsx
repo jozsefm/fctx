@@ -825,12 +825,11 @@ export default function Index() {
                 m='30px 0'
                 fontSize={introTextFs}
                 w='auto'
-                pl='20px'
               >
                 <ListItem><ListIcon as={GiTechnoHeart} color='red.500' />New chapters with related topics</ListItem>
-                <ListItem><ListIcon as={GiTechnoHeart} color='red.500' />The audio version of the book</ListItem>
-                <ListItem><ListIcon as={GiTechnoHeart} color='red.500' />Additional video content</ListItem>
-                <ListItem><ListIcon as={GiTechnoHeart} color='red.500' />A more interactive learning enviornment</ListItem>
+                <ListItem><ListIcon as={GiTechnoHeart} color='red.500' />More charts and diagrams</ListItem>
+                <ListItem><ListIcon as={GiTechnoHeart} color='red.500' />More examples</ListItem>
+                <ListItem><ListIcon as={GiTechnoHeart} color='red.500' />A more interactive learning experience</ListItem>
               </List>
               <Text textAlign='start' fontSize={introTextFs} lineHeight='28px' w='80%' minW='292px' >
                 We would like to tune this list based on the needs of the community.
@@ -873,10 +872,10 @@ export default function Index() {
           </Heading>
           <Flex direction='column' w='100%' mt='50px' color='#64acff'>
             <Flex direction='row' w='100%' justify='center'>
-              <Flex as='a' href={user.isOrgAdmin ? '/manage' : '/book'} justify='center' align='center' color='#64acff' border='3px solid #64acff' py='1' px='2' borderRadius='8' h='50px'>
-                <Icon fontSize='2.5rem' as={user.isOrgAdmin ? BsBuilding : HiBookOpen} mr='10px' p={user.isOrgAdmin ? '5px' : null}/>
+              <Flex as='a' href='/book' justify='center' align='center' color='#64acff' border='3px solid #64acff' py='1' px='2' borderRadius='8' h='50px'>
+                <Icon fontSize='2.5rem' as={HiBookOpen} mr='10px'/>
                 <Text textAlign='center' fontSize='1.2rem'>
-                  {user.isOrgAdmin ? 'Organization Overview' : 'Go to the book'} ➞
+                  Go to the book ➞
                 </Text>
               </Flex>
             </Flex>

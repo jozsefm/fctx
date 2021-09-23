@@ -1,4 +1,4 @@
-import withSession from 'lib/session'
+import withSession from 'lib/server/withSession'
 import { handleProfileRequest } from 'lib/api/profile/handleProfileRequest'
 import { generalRequestHandler } from 'lib/api/general'
 import { handleUpdateUserNameRequest } from 'lib/api/profile/handleUpdateUserNameRequest'

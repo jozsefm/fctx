@@ -1,4 +1,4 @@
-import { storeRating } from 'lib/faunaDb'
+import { storeRating } from 'lib/server/faunaDb'
 import { validateRequestData, validateRating, validateChapter } from './general'
 
 export async function handleRatingFeedbackRequest(req, logger) : Promise<{ error? }> {

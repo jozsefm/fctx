@@ -1,4 +1,4 @@
-import { getSessionWithSupabase } from 'lib/supabase'
+import { getSessionWithSupabase } from 'lib/server/supabase'
 
 export const getSession = async ({ sessionId }) => {
   const { data, error } = await getSessionWithSupabase({ sessionId })

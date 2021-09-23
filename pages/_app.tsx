@@ -3,7 +3,7 @@ import { useRouter } from 'next/router'
 import { ChakraProvider, theme } from '@chakra-ui/react'
 import SiteLayout from 'components/SiteLayout'
 import BookLayout from 'components/BookLayout'
-import setCookies from 'lib/cookies'
+import setCookies from 'lib/client/cookies'
 import { CaptchaProvider } from 'contexts/CaptchaProvider'
 import { UserProvider } from 'contexts/UserProvider'
 import { MobileProvider } from 'contexts/MobileProvider'
@@ -15,6 +15,7 @@ import Head from 'next/head'
 import 'styles/global.css'
 import 'styles/notion.css'
 import 'react-notion-x/src/styles.css'
+import { storeLoginStatus } from 'lib/client/localSession';
 
 function FullContextDevelopment({ Component, pageProps }) {
   const router = useRouter()
@@ -23,7 +24,7 @@ function FullContextDevelopment({ Component, pageProps }) {
 
   useEffect(() => {
     setCookies()
-    heartbeat().then((resp) => {console.log(resp)})
+    heartbeat().then(({ loggedIn }) => storeLoginStatus(loggedIn))
   }, [])
 
   return (

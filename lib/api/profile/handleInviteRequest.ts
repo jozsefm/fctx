@@ -1,6 +1,6 @@
 import { checkSessionUser } from '../general'
 import { query as q } from 'faunadb'
-import { faunaGetUserByRef } from 'lib/faunaDb'
+import { faunaGetUserByRef } from 'lib/server/faunaDb'
 
 export const handleInviteRequest = async (req, logger): Promise<any> => {
   const { sessionError, accountId, ref } = checkSessionUser({ sessionUser: req.session?.get('user'), logger })

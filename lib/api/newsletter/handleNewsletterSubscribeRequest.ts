@@ -1,5 +1,5 @@
-import { dbDeleteUser, subscribeToNewsletter } from 'lib/dynamoDb'
-import { getEmailActionData, sendNewsletterSignupConfirmation } from 'lib/sendEmail'
+import { dbDeleteUser, subscribeToNewsletter } from 'lib/server/dynamoDb'
+import { getEmailActionData, sendNewsletterSignupConfirmation } from 'lib/server/sendEmail'
 import {validateEmail, validateRequestData } from '../general'
 
 export const handleNewsletterSubscribeRequest = async (req, logger) => {

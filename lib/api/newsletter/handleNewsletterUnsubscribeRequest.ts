@@ -1,4 +1,4 @@
-import { dbDeleteUser, dbQueryUserByUnsubToken } from 'lib/dynamoDb'
+import { dbDeleteUser, dbQueryUserByUnsubToken } from 'lib/server/dynamoDb'
 import { validateRequestData, validateToken } from '../general'
 
 export const handleNewsletterUnsubscribeRequest = async (req, logger) => {

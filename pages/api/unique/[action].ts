@@ -1,7 +1,7 @@
-import withSession from "lib/session"
-import isAuthorized from 'lib/devAuthorizer'
-import { getLogger } from 'lib/logger'
-import br from 'lib/badRequest'
+import withSession from "lib/server/withSession"
+import isAuthorized from 'lib/server/devAuthorizer'
+import { getLogger } from 'lib/server/logger'
+import br from 'lib/server/badRequest'
 import { handleTeamUniquenessCheckRequest } from "lib/api/unique/handleTeamUniquenessCheckRequest"
 import { handleOrgUniquenessCheckRequest } from "lib/api/unique/handleOrgUniquenessCheckRequest"
 

@@ -1,4 +1,4 @@
-import { getLogger } from 'lib/logger'
+import { getLogger } from 'lib/server/logger'
 import { NotionAPI } from 'notion-client'
 import { ExtendedRecordMap } from 'notion-types'
 import intro from 'constants/chapters/intro.json'

@@ -1,7 +1,7 @@
 import { validateRequest } from 'lib/api/general'
 import { getSession } from 'lib/db/getSession'
-import { checkRateLimit } from 'lib/rateLimiter'
-import withSession from 'lib/session'
+import { checkRateLimit } from 'lib/server/rateLimiter'
+import withSession from 'lib/server/withSession'
 
 const allowedMethods = ['POST']
 

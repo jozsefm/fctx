@@ -1,4 +1,4 @@
-import { getEmailList } from 'lib/emailUtils'
+import { getEmailList } from 'lib/client/emailUtils'
 import { Ref, useCallback, useRef, useState } from 'react'
 import { isValidByProEmailValidator } from '../lib/emailValidator'
 

@@ -91,7 +91,8 @@ export const heartbeat = async () => {
     console.error(error)
     return {
       status: statusMap.ERROR,
-      message: SERVER_ERROR
+      message: SERVER_ERROR,
+      loggedIn: 'keep'
     }
   }
 }

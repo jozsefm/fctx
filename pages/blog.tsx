@@ -9,7 +9,7 @@ import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { useContext, useEffect } from 'react'
 import fs from 'fs'
 import { join } from 'path'
-import { getBase64Svg } from 'lib/getBase64Svg'
+import { getBase64Svg } from 'lib/server/getBase64Svg'
 
 const mainP = { base: 6, md: 12}
 const titleMb = { base: '25px', md: '40px'}

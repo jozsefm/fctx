@@ -67,7 +67,7 @@ const ErrorMessage = styled(Text)`
 `
 
 const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
-  const { loggedIn } = useContext(UserContext)
+  const { setLoggedIn } = useContext(UserContext)
   const [ urlValid, setUrlValid ] = useState(false)
   const [ actionType, setActionType ] = useState(null)
   const [errorMessage, setErrorMessage] = useState('')
@@ -90,7 +90,7 @@ const LogInModalContent = ({ onNavigation, onModalClose, loginParams }) => {
       const result = await login(loginParams)
       setLoginProgress(false)
       if (result.status === statusMap.LOGGEDIN) {
-        loggedIn(result.data)
+        setLoggedIn(result.data)
         onModalClose()
         router.push('/')
       } else if (result.status === statusMap.ERROR) {

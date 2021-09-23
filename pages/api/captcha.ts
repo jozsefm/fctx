@@ -1,12 +1,12 @@
 import { NextApiRequest, NextApiResponse } from 'next'
 import { Session } from 'next-iron-session'
-import { getLogger } from '../../lib/logger'
-import isAuthorized from '../../lib/devAuthorizer'
-import br from '../../lib/badRequest'
+import { getLogger } from '../../lib/server/logger'
+import isAuthorized from '../../lib/server/devAuthorizer'
+import br from '../../lib/server/badRequest'
 import { qa } from '../../constants/QandA'
 import { normalize } from '../../lib/normalizeString'
-import { checkRateLimit } from 'lib/rateLimiter'
-import { getServerFingerprint } from 'lib/serverFingerprint'
+import { checkRateLimit } from 'lib/server/rateLimiter'
+import { getServerFingerprint } from 'lib/server/serverFingerprint'
 
 const allowedRequestTypes = ['GET', 'POST']
 const actionTypes = ['FORGOT_PASSWORD', 'FORGOT_TEAM', 'NEW_PASSWORD', 'ACCEPT_INVITE']

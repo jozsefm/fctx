@@ -1,7 +1,7 @@
 import { USER_TYPES } from "constants/generic"
 import { getUser } from "lib/db/getUser"
 import { signupUser } from "lib/db/signup"
-import { checkRateLimit } from "lib/rateLimiter"
+import { checkRateLimit } from "lib/server/rateLimiter"
 import { createDiscordInvite } from "../discord"
 import { validateAccountType, validateEmail } from "../general"
 

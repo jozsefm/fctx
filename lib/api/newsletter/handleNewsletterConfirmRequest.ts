@@ -1,4 +1,4 @@
-import { confirmNewsletterSubscription, dbQueryUserByConfirmToken } from 'lib/dynamoDb'
+import { confirmNewsletterSubscription, dbQueryUserByConfirmToken } from 'lib/server/dynamoDb'
 import { validateRequestData, validateToken } from '../general'
 
 export const handleNewsletterConfirmRequest = async (req, logger) => {

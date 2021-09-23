@@ -229,7 +229,7 @@ export default function Signup() {
   const [revealWelcome, setRevealWelcome] = useState(false)
   const [generationError, setGenerationError] = useState(0)
   const [loginProgress, setLoginProgress] = useState(false)
-  const {loggedIn} = useContext(UserContext)
+  const {setLoggedIn} = useContext(UserContext)
   const toast = useToast()
   const router = useRouter()
   const [checkingAccountData, setCheckingAccountData] = useState(false)
@@ -513,7 +513,7 @@ export default function Signup() {
     const result = await login({ hash })
     setLoginProgress(false)
     if (result.status === statusMap.LOGGEDIN) {
-      loggedIn(result.data)
+      setLoggedIn(result.data)
       router.push('/')
     } else if (result.status === statusMap.ERROR) {
       toast({

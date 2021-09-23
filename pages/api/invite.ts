@@ -1,7 +1,7 @@
-import { getLogger } from 'lib/logger'
-import { checkRateLimit, resetRateLimit } from 'lib/rateLimiter'
-import isAuthorized from 'lib/devAuthorizer'
-import { getServerFingerprint } from 'lib/serverFingerprint'
+import { getLogger } from 'lib/server/logger'
+import { checkRateLimit, resetRateLimit } from 'lib/server/rateLimiter'
+import isAuthorized from 'lib/server/devAuthorizer'
+import { getServerFingerprint } from 'lib/server/serverFingerprint'
 import { handleAcceptInviteRequest } from 'lib/api/invite'
 
 const allowedMethods = ['POST']

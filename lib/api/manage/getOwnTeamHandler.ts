@@ -1,4 +1,4 @@
-import { faunaGetTeamByTeamId } from "lib/faunaDb"
+import { faunaGetTeamByTeamId } from "lib/server/faunaDb"
 import { checkSessionUser, authorizeTeamAdmin } from "../general"
 import { getDetailedTeamData } from "./general"
 

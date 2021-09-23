@@ -1,10 +1,10 @@
-import { getLogger } from 'lib/logger'
+import { getLogger } from 'lib/server/logger'
 import { handleNewsletterSubscribeRequest } from 'lib/api/newsletter/handleNewsletterSubscribeRequest'
 import { handleNewsletterUnsubscribeRequest } from 'lib/api/newsletter/handleNewsletterUnsubscribeRequest'
 import { handleNewsletterConfirmRequest } from 'lib/api/newsletter/handleNewsletterConfirmRequest'
-import { getServerFingerprint } from 'lib/serverFingerprint'
-import { checkRateLimit } from 'lib/rateLimiter'
-import isAuthorized from 'lib/devAuthorizer'
+import { getServerFingerprint } from 'lib/server/serverFingerprint'
+import { checkRateLimit } from 'lib/server/rateLimiter'
+import isAuthorized from 'lib/server/devAuthorizer'
 
 const actionTypes = ['subscribe', 'confirmSubscribe', 'unsubscribe']
 const allowedMethods = ['POST']

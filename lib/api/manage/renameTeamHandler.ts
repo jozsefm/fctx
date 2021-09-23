@@ -1,5 +1,5 @@
-import { dynamoRenameTeam } from 'lib/dynamoDb'
-import { faunaRenameTeam, faunaGetTeamByTeamId } from 'lib/faunaDb'
+import { dynamoRenameTeam } from 'lib/server/dynamoDb'
+import { faunaRenameTeam, faunaGetTeamByTeamId } from 'lib/server/faunaDb'
 import { normalize } from 'lib/normalizeString'
 import { checkSessionUser, authorizeTeamAdmin, validateDisplayName, validateRequestData, validateTeamId } from '../general'
 

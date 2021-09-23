@@ -1,9 +1,9 @@
 import { NextApiRequest, NextApiResponse } from 'next'
 import crypto from 'crypto'
 import { serialize } from 'php-serialize'
-import { getLogger } from 'lib/logger'
+import { getLogger } from 'lib/server/logger'
 import { query as q } from 'faunadb'
-import { serverClient } from 'lib/faunaDb'
+import { serverClient } from 'lib/server/faunaDb'
 import { CONFIRMED } from 'constants/registrationStatus'
 
 const notificationTypes = ['purchase']

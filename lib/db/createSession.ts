@@ -1,4 +1,4 @@
-import { createSessionWithSupabase } from 'lib/supabase'
+import { createSessionWithSupabase } from 'lib/server/supabase'
 import { nanoid } from 'nanoid'
 
 

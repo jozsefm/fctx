@@ -372,12 +372,12 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
                       <Box maxW='210px' mt='5px'>
                         <Text as='span' fontSize='16px' display='inline-block' mr='3px'>{entry.emoji}</Text>
                         <Text as='span' fontWeight='bold'>{entry.title}</Text>
-                        {hasSub && (<><br /><Text display='inline-block' color='#4f4f4f' mt='5px' ml='4px' fontSize='13px' fontWeight='700'>{entry.sub}</Text></>)}
-                        {hasAlt && (<Text  color='#4f4f4f' mt='1px' ml='4px' fontSize='13px' fontStyle='italic'>{entry.alt}</Text>)}
+                        {hasSub && (<><br /><Text display='inline-block' color='#4f4f4f' mt='5px' ml='2px' fontSize='13px' fontWeight='700'>{entry.sub}</Text></>)}
+                        {hasAlt && (<Text  color='#4f4f4f' mt='1px' ml='2px' fontSize='13px' fontStyle='italic'>{entry.alt}</Text>)}
                       </Box>
                     </TOCLink>
                   </NextLink>
-                  {(!user.loggedIn || user.isOrgAdmin) && entry.free && (
+                  {!user.loggedIn && entry.free && (
                     <Tag
                       colorScheme='green'
                       boxShadow='md'
@@ -439,7 +439,7 @@ export default function BookLayout({children}) {
 
   const lockedContent = useMemo(() => {
     let page = (router.asPath as string).replace('/book/', '')
-    return user.loggedIn && !user.isOrgAdmin ? false : !freeUrls.includes(page)
+    return user.loggedIn ? false : !freeUrls.includes(page)
   }, [router.asPath, user])
 
   let route = ''
@@ -578,7 +578,7 @@ export default function BookLayout({children}) {
         // the topBar is part of the notionContent if navigating from such a page
         // we need to put it back to the standard layout to be able to display it on the continue page
         // otherwise it would simply be gone from the DOM with the notion content.
-        if ((!user.loggedIn || user.isOrgAdmin) && !freeUrls.includes(page)) {
+        if (!user.loggedIn && !freeUrls.includes(page)) {
           const parent = contentRef.current
           const customTopBar = customNotionTopBarRef.current
           customTopBar?.parentNode?.removeChild(customTopBar)
@@ -689,9 +689,9 @@ export default function BookLayout({children}) {
         </Box>
 
         <Box ref={customNotionTopBarRef} className={(lockedContent ? 'locked ' : '') + 'buttons'} display={router.asPath === '/book' ? 'none !important' : 'block'}>
-          <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={onOpen} ref={feedbackRef}>
+          {!lockedContent && <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={onOpen} ref={feedbackRef}>
             <Icon as={HiSpeakerphone} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
-          </Button>
+          </Button>}
           <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleReadMode} ref={toggleRef}>
             {readMode || (isMobile && firstToggle)
               ? <Icon as={FaBookReader} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />

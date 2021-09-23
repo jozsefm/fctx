@@ -21,17 +21,12 @@ export const ContinueReading = () => {
   return (
     <Flex direction='column' justify='flex-start' align='center' color={useExternalColorModeValue('#2f3437', '#f9f9f9')}>
       <Text textAlign='center' p='0 20px 0 45px' maxW='680px' fontSize='1.6rem' lineHeight='2.1rem'>
-        {!user.isOrgAdmin
-          ? 'We are really happy that you are interested in learning more about Full Context Software Development!'
-          : "Hi Admin! Did you know that while you can't access the full book with this user"
-        }
+        We are really happy that you are interested in learning more about Full Context Software Development!
       </Text>
       <Text textAlign='center' m='20px 0' maxW='680px' fontSize='2rem' >🔏</Text>
       <Text textAlign='start' p='0 30px 0 45px' maxW='680px'>
-        {!user.isOrgAdmin
-          ? 'This part of the book however is not available for free. Consider buying an account to access it or if you want to enjoy similar content check out the blog or the Youtube channel. We hope to see you around in our communities!'
-          : 'you can easily send a team member invitation to yourself and use that account to access the book? You can even reuse the email address you are now signed in with, because the login process is different for team members and the org admins.'
-        }
+        This part of the book however is not available for free. Consider buying an account to access it or if
+        you want to enjoy similar content check out the blog or the Youtube channel. We hope to see you around in our communities!
       </Text>
       <LinkButton
         lh='38px'
@@ -50,7 +45,7 @@ export const ContinueReading = () => {
         _focus={useExternalColorModeValue(lightAlt, darkAlt)}
       >
         <Icon
-          as={!user.isOrgAdmin ? VscUnlock : SiMinutemailer}
+          as={VscUnlock}
           fontSize='1.3rem'
           pos='absolute'
           top='8px'
@@ -58,9 +53,9 @@ export const ContinueReading = () => {
           left='30px'
         />
         <Link
-          href={!user.isOrgAdmin ? '/signup' : '/manage'}
+          href='/signup'
           as={NextLink}
-        >{!user.isOrgAdmin ? 'UNLOCK THE FULL BOOK' : 'GO TO SEND INVITE'}</Link>
+        >UNLOCK THE FULL BOOK</Link>
       </LinkButton>
     </Flex>
   )
