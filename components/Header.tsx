@@ -26,16 +26,13 @@ import styled from '@emotion/styled'
 import Logo from './Logo'
 import { unselectable } from 'styles/util'
 import LogInModalContent from './modal/LogInContent'
+import ForgotModalContent from './modal/ForgotContent'
 import { ModalViews } from 'constants/singInModal'
 import { CaptchaModalContent } from './modal/CaptchaContent'
-import { CaptchaSuccess as ConfirmCaptchaSuccess } from './success/confirm/CaptchaSuccess'
-import { CaptchaSuccess as ResetCaptchaSuccess } from './success/reset/CaptchaSuccess'
-import { CaptchaSuccess as TeamReminderCaptchaSuccess } from './success/team/CaptchaSuccess'
+import { CaptchaSuccess as ReminderCaptchaSuccess } from './success/reminder/CaptchaSuccess'
 import { UserContext } from 'contexts/UserProvider'
 import { logout } from 'lib/services/sessionClientService'
 import { statusMap } from 'lib/services/sessionResponseHelper'
-import ForgotModalContent from './modal/ForgotContent'
-import { normalize } from 'lib/normalizeString'
 import { useRouter } from 'next/router'
 import { HeaderContext } from 'contexts/HeaderProvider'
 import { MobileContext } from 'contexts/MobileProvider'
@@ -47,14 +44,8 @@ import { RiShoppingCartLine } from 'react-icons/ri'
 
 const getSuccessMessage = action => {
   switch (action) {
-    case 'CONFIRM_RESEND': {
-      return ConfirmCaptchaSuccess
-    }
-    case 'FORGOT_PASSWORD': {
-      return ResetCaptchaSuccess
-    }
-    case 'FORGOT_TEAM': {
-      return TeamReminderCaptchaSuccess
+    case 'REMINDER': {
+      return ReminderCaptchaSuccess
     }
   }
 }

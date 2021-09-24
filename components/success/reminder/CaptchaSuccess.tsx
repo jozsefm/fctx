@@ -20,10 +20,11 @@ export const CaptchaSuccess = () => {
       >
         <AlertIcon boxSize="40px" mr={0} />
         <AlertTitle mt={4} mb={1} fontSize="lg">
-          Team reminder request received!
+          Reminder request received!
         </AlertTitle>
         <AlertDescription>
-          If an account with this address belongs to any team(s), you will soon receive an email with a list of them.
+          If an account is already registered with this address, you will soon receive a new access link.
+          All sessions started with the old link are automatically terminated.
           <br />
           <br />
           <i>I also hope you learned something fun!</i> 😀

@@ -61,6 +61,7 @@ import { UserContext } from 'contexts/UserProvider'
 import { useRouter } from 'next/router'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { CustomLink } from 'components/CustomLink'
+import { normalize } from 'lib/normalizeString'
 
 const SignupButton = styled(Button)`
   min-width: 100px;
@@ -241,6 +242,7 @@ export default function Signup() {
   const [ loginHash, setLoginHash ] = useState(null)
 
   useEffect(() => {
+    cleanupPaddle()
     const win = window as any
     win.FCD = {
       setSubTotal,
@@ -253,8 +255,6 @@ export default function Signup() {
     return () => {
       win.FCD = null
       delete win.FCD
-      win.Paddle = null // otherwise Paddle didn't load if I abandoned a payment by navigating away and then coming back and starting over
-      delete win.Paddle
       setBgView('generic') // to make sure it's cleaned up on back navigation 
     }
   }, [])
@@ -290,20 +290,21 @@ export default function Signup() {
   }, [])
 
   const finishSignup = useCallback(async (checkoutId) => {
+    cleanupPaddle()
     setBgView('finishSignup')
     window.scrollTo(0, 0)
     const win = window as any
     const { type, name, email, teamName, quantity } = win.FCD.accountData
 
     const signupData: any = {
-      name,
+      name: normalize(name),
       email,
       checkoutId,
       type
     }
 
     if (type === 'team') {
-      signupData.team = teamName
+      signupData.team = normalize(teamName)
       signupData.size = parseInt(quantity)
     }
     
@@ -318,12 +319,12 @@ export default function Signup() {
 
     try {
       setIsGenerating(true)
-      const { hash } = await clientSignup(signupData)
+      const { hash, message } = await clientSignup(signupData)
       setLoginHash(hash)
       clearTimeout(fiveSec)
       clearTimeout(thirtySec)
       setIsGenerating(false)
-      setGenerationError(0)
+      setGenerationError(message ? 30 : 0)
     } catch (error) {
       clearTimeout(fiveSec)
       clearTimeout(thirtySec)
@@ -401,12 +402,11 @@ export default function Signup() {
       }
       setSignupIssues(null)
       setCheckingAccountData(true)
-      // TODO migrate to new DB
       const { message, issues } = await checkAccountData({
         email: accountData.email
       })
       setCheckingAccountData(false)
-
+      console.log(issues)
       if (message) {
         toast({
           title: 'Error',
@@ -479,7 +479,7 @@ export default function Signup() {
         frameTarget: 'paddle-checkout',
         frameInitialHeight: 600,
         frameStyle: 'width:100%; min-width:312px; background-color: white; border: none;',
-        successCallback: paddleSuccessHandler // TODO mmultiple signup requests go out, maybe somehow these listeners doesn't go away...
+        successCallback: paddleSuccessHandler, // TODO mmultiple signup requests go out, maybe somehow these listeners doesn't go away...
       })
 
       setInitCheckout(false)
@@ -813,11 +813,11 @@ export default function Signup() {
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Lifetime access to the online book</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Simultanious login from up to 4 devices</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Membership in our private community</ListItem>
-                        <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />The right to contribute to the material</ListItem>
+                        <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />The right to contribute to the material*</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />A public showcase of your contributions</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />All future updates</ListItem>
                       </List>
-                      {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>See the <CustomLink to='/features#contribution'>Features</CustomLink> page for an in depth explanation of how contribution work</Text>}
+                      {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>Under development, see the <CustomLink to='/features#contribution'>Features</CustomLink> page for the details</Text>}
                     </>
                     : <>
                       {!isMobile && <Heading as="h2" size='xl' textAlign='center'  fontSize={accTypeFs}>
@@ -849,7 +849,7 @@ export default function Signup() {
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Lifetime access to the online book</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />All future updates</ListItem>
                       </List>
-                      {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>See the <CustomLink to='/features#management'>Features</CustomLink> page for an in depth explanation of how Teams work</Text>}
+                      {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>See the <CustomLink to='/features#teams'>Features</CustomLink> page for an in depth explanation of how Teams work</Text>}
                     </>
                   }
                 </Box>
@@ -944,18 +944,18 @@ export default function Signup() {
             <Heading size='2xl' fontSize={thankYouFs} color='white' mt='30px' textAlign={isMobile ? 'center' : null}>Thank you for your purchase</Heading>
             <Text color='white' mt='30px' fontSize='1.2rem'>The payment was successful</Text>
             <ScaleFade in={revealWelcome} initialScale={0.7}>
-              <Flex direction='column' align='center' mt={isMobile ? '90px' : null}>
+              <Flex direction='column' align='center' mt={isMobile ? '120px' : null}>
                 {!isMobile && <Text color='#585e75' mt={welcomeMt} mb='50px' fontSize={welcomeFs} fontWeight='600' maxW='1000px' textAlign='center' lineHeight='3rem' p='0 20px'>Welcome in the <Text as='span' whiteSpace='nowrap'>Full Context Development</Text> community!</Text>}
                 {isGenerating && <Text color='#585e75' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>Your account is being generated.</Text>}
                 <Text color='#585e75' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>{isGenerating ? 'Once done ' : null}You can log in automatically using the button below.</Text>
                 {generationError === 5
                   ? <Text color='#64acff' mt='20px' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>The process seems to take more time than usual but it's still normal, please wait a bit more, for maximum a half minute.</Text>
                   : generationError === 30
-                  ? <Text color='red.500' mt='20px' fontSize='1.1rem' lineHeight='1.5rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>It's so emberassing but our system likely run into a major technical issue. Don't worry, your payment is recorded. Try logging in manually in a minute, our auto recovery might be able to solve the problem by then, if not please contact support and we will get your account ready ASAP.</Text>  
+                  ? <Text color='red.500' mt='20px' fontSize='1.1rem' lineHeight='1.5rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>It's so emberassing but our system likely run into a major technical issue. Don't worry, your payment is recorded. Check out if you received the email with the access link and try using that, if that does not work out please contact support and we will get your account ready ASAP.</Text>  
                   : null
                 }
                 {!isGenerating &&
-                  <Text color='#585e75' mt='10px' fontSize='0.95rem' maxW='700px' w='90%' textAlign='center' fontStyle='italic'>Our payment provider Paddle sent the receipt to your email address.</Text>
+                  <Text color='#585e75' mt='10px' fontSize='0.95rem' maxW='700px' w='90%' textAlign='center' fontStyle='italic'>We sent your personal access link and receipt to the email address.</Text>
                 }
                 <Button m='50px' variant="solid" size='md' onClick={onLogin} colorScheme='green' isLoading={isGenerating || loginProgress} loadingText={isGenerating ? 'We are working' : 'Logging in'} leftIcon={<Icon as={IoMdLogIn} fontSize='1.5rem' m='0 -3px'/>}>
                   <Text fontWeight='bold'>Get Started</Text>
@@ -1060,7 +1060,7 @@ const SignupIssuesInfo = ({ issues, dismiss }) => {
         There are some problems:<br />
       </Text>
       <ul>
-        {issues.limit && <li>You exceeded the maximum number of attempts for a while.</li>}
+        {issues.limited && <li>You exceeded the maximum number of attempts for a while.</li>}
         {issues.email && <li>The email address is already in use.</li>}
         {issues.burner && <li>You tried to use a burner or low reputation email provider.</li>}
       </ul>
@@ -1078,4 +1078,23 @@ const AccountChooser = ({ headingMb, headingMt, headingTa, onRadio, radioValue, 
       </Stack>
     </RadioGroup>
   </>
+}
+
+function cleanupPaddle() {
+  const win = window as any
+  // otherwise Paddle didn't load if I abandoned a payment by navigating away and then coming back and starting over
+  win.Paddle = null
+  delete win.Paddle
+
+  // otherwise Paddle fired multiple signup events after finishig if it was reloaded multiple times.
+  if (win._activeCheckout) {
+    win._activeCheckout.successCallback = null
+    delete win._activeCheckout.successCallback
+    win._activeCheckout = { frameTarget: '' } // to prevent issues inside paddle.js, just to keep the console clean of errors, works correctly even without this
+  }
+  win.paddleSuccessCallback = null
+  delete win.paddleSuccessCallback
+  win.PaddleFrame = null
+  delete win.PaddleFrame
+  
 }

@@ -10,13 +10,10 @@ const allowedMethods = ['POST']
 export default withSession(async (req, res) => {
   const sessionId = req.cookies['fcd-session-id']
   const deviceId = req.cookies['fcd-device-id']
-  const userId = req.session?.get('user')?.accountId
-  const userType = userId ? 'registered' : 'anonim'
-  const logConfig = { worker: 'FEEDBACK', sessionId, userType }
-
-  if (userId) {
-    logConfig['identity'] = userId
-  }
+  const dbSession = req.session?.get('session')
+  const userType = dbSession ? 'registered' : 'anonim'
+  const serverFingerPrint = getServerFingerprint(req.headers)
+  const logConfig = { worker: 'FEEDBACK', sessionId, userType, serverFingerPrint, action: 'feedback-rating' }
 
   const logger = getLogger(logConfig)
   const rateLimitConfig = {
@@ -37,8 +34,6 @@ export default withSession(async (req, res) => {
     return res.end()
   }
   
-  logger.config({ action: 'feedback-rating' })
-  
   if (!sessionId) {
     logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
     return res.end()
@@ -48,8 +43,6 @@ export default withSession(async (req, res) => {
     logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
     return res.end()
   }
-
-  const serverFingerPrint = getServerFingerprint(req.headers)
 
   const id = deviceId + serverFingerPrint
 

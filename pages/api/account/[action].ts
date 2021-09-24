@@ -44,8 +44,12 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
   if (action === 'signup') {
 
-    const { status, message } = await signupHandler(id, data, logger)
-    return res.status(status).json({ message })
+    const { status, message, hash } = await signupHandler(id, data, logger)
+    const payload = { message }
+    if (hash) {
+      payload['hash'] = hash
+    }
+    return res.status(status).json(payload)
 
   } else if (action === 'check') {
     const rateLimitConfig = {

@@ -415,6 +415,8 @@ export const validateRequest = ({
 
   const serverFingerPrint = getServerFingerprint(req.headers)
   const id = deviceId + serverFingerPrint
+
+  logger.config({ serverFingerPrint })
   
   return { OK: true, id, logger }
 }

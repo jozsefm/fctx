@@ -9,7 +9,7 @@ import { checkRateLimit } from 'lib/server/rateLimiter'
 import { getServerFingerprint } from 'lib/server/serverFingerprint'
 
 const allowedRequestTypes = ['GET', 'POST']
-const actionTypes = ['REMINDER', 'FORGOT_PASSWORD', 'FORGOT_TEAM', 'NEW_PASSWORD', 'ACCEPT_INVITE']
+const actionTypes = ['REMINDER']
 
 
 export default async function (req: NextApiRequest & { session?: Session }, res: NextApiResponse) {
@@ -45,11 +45,11 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
     return res.end()
   }
 
-  logger.config({ action: 'check-answer' })
-
+  
   const serverFingerPrint = getServerFingerprint(req.headers)
-
   const id = deviceId + serverFingerPrint
+
+  logger.config({ action: 'check-answer', serverFingerPrint })
 
   const { allow } = await checkRateLimit({
     id,

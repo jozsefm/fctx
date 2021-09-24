@@ -24,6 +24,6 @@ export const signupUser = async ({...params}: PartialSignupParams) => {
     return { error }
   }
   return {
-    user: data
+    user: data[0]
   }
 }

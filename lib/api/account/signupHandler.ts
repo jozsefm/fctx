@@ -1,7 +1,9 @@
 import { USER_TYPES } from "constants/generic"
 import { getUser } from "lib/db/getUser"
 import { signupUser } from "lib/db/signup"
+import { normalize } from "lib/normalizeString"
 import { checkRateLimit } from "lib/server/rateLimiter"
+import { sendHashLink } from "lib/server/sendEmail"
 import { createDiscordInvite } from "../discord"
 import { validateAccountType, validateEmail } from "../general"
 
@@ -42,6 +44,10 @@ export const signupHandler = async (id, data, logger) => {
       logger.send({ message: `Bad request - Name is missing or out of bounds. Length: ${name?.length}. First 30 chars: ${name?.slice(0, 30)}`, severity: 'ATTACK' })
       return { status: 400, message: '021 -- Stop right there criminal scum!' }
     }
+    if (normalize(name) !== name) {
+      logger.send({ message: `Non-normalized name sent`, severity: 'ATTACK' })
+      return { status: 400, message: '021 -- Stop right there criminal scum!' }
+    }
     logger.config({
       accountType: USER_TYPES.PERSONAL
     })
@@ -60,6 +66,10 @@ export const signupHandler = async (id, data, logger) => {
     if (!team || typeof team !== 'string' || team.length > 100) {
       logger.send({ message: `Bad request - invalid team name`, severity: 'ATTACK' })
       return { status: 400, message: '037 -- Stop right there criminal scum!' }
+    }
+    if (normalize(team) !== team) {
+      logger.send({ message: `Non-normalized team sent`, severity: 'ATTACK' })
+      return { status: 400, message: '021 -- Stop right there criminal scum!' }
     }
   }
   
@@ -92,7 +102,9 @@ export const signupHandler = async (id, data, logger) => {
     return { status: 500, message: '061 -- Failed to generate invites' }
   }
 
-  const params = { email, discordInvite, checkoutId, name: isTeam ? team : name, role: type, confirmed: false, sessionLimit: getMaxSessionsAllowed(size) }
+  const userName = isTeam ? team : name
+
+  const params = { email, discordInvite, checkoutId, name: userName, role: type, confirmed: false, sessionLimit: getMaxSessionsAllowed(size) }
 
   { // creating block scope to allow using const { user, error } multiple times in the file
 
@@ -101,8 +113,15 @@ export const signupHandler = async (id, data, logger) => {
       return { status: 500, message: '014 -- Database error at signup.' }
     }
     if (user) {
+      try {
+        await sendHashLink(email, user.hash, userName, isTeam)
+      } catch (error) {
+        logger.send({ message: `Failed to deliver the access code email`, error, severity: 'FATAL' })
+        return { status: 500, message: '014 -- Database error at signup.' }
+      }
+
       logger.send({ message: `Success creating the new account` })
-      return { status: 200, message: 'SUCCESS' } // TODO return THE HASH so autologin can happen.
+      return { status: 200, message: 'SUCCESS', hash: user.hash }
     }
   }
 }

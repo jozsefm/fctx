@@ -16,6 +16,7 @@ const introIconFs = {base: '2rem', md: '3rem'}
 const introHeaderFs = {base: '1.5rem', md: '1.8rem'}
 const sidenoterFs = {base: '0.9rem', md: '1rem'}
 const introTextFs = {base: '1.1rem', md: '16px'}
+const footerTextFs = {base: '0.8rem', md: '0.9rem'}
 
 export default function Features() {
   return (
@@ -55,15 +56,14 @@ export default function Features() {
           </Text>
         </Flex>
 
-        <Flex overflowX={tableOverflowX} w='100%' maxW='1200px'>
+        <Flex overflowX={tableOverflowX} w='100%' maxW='700px'>
           <Table variant='simple' minW='100%' py='20px' mb='70px'>
             <TableCaption>Full Context Development Feature List</TableCaption>
             <Thead>
               <Tr>
                 <Th>Feature / Account Type</Th>
                 <Th textAlign='center'>Personal</Th>
-                <Th textAlign='center'>Team Member</Th>
-                <Th textAlign='center'>Organization Admin</Th>
+                <Th textAlign='center'>Team</Th>
               </Tr>
             </Thead>
             <Tbody>
@@ -71,42 +71,20 @@ export default function Features() {
                 <Td><Link href='#access'>Lifetime access</Link></Td>
                 <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
                 <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-              </Tr>
-              <Tr>
-                <Td><Link href='#read'>Read the book</Link></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='red.200' as={IoIosClose} /></Td>
               </Tr>
               <Tr>
                 <Td><Link href='#discount'>Discounted price</Link></Td>
                 <Td fontSize='2rem' textAlign='center'><Icon color='red.200' as={IoIosClose} /></Td>
-                <Td fontSize='0.9rem' textAlign='center' color='gray.500'><Text>N/A</Text></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-              </Tr>
-              <Tr>
-                <Td><Link href='#management'>Organization management</Link></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='red.200' as={IoIosClose} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='red.200' as={IoIosClose} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-              </Tr>
-              <Tr>
-                <Td><Link href='#invite'>Inviting team members</Link></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='red.200' as={IoIosClose} /></Td>
-                <Td fontSize='1.4rem' textAlign='center'><Icon color='gray.500' as={BiQuestionMark} /></Td>
                 <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
               </Tr>
               <Tr>
                 <Td><Link href='#community'>Community membership</Link></Td>
                 <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
                 <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='red.200' as={IoIosClose} /></Td>
               </Tr>
               <Tr>
                 <Td><Link href='#contribution'>Contribution right</Link></Td>
                 <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='red.200' as={IoIosClose} /></Td>
                 <Td fontSize='2rem' textAlign='center'><Icon color='red.200' as={IoIosClose} /></Td>
               </Tr>
             </Tbody>
@@ -184,40 +162,11 @@ export default function Features() {
             See Terms of Service for all the nitty-gritty details.
           </Text>
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='read' pos='absolute' top='-80px'/>
-            Read the book
-          </Text>
-          <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
-            You will be given online access through this site to the book.
-            The organization admin user type is a special case. That's a 'technical' account.
-            It doesn't take up space from the team size you initially purchase and can't be used for anything other than managing
-            the teams. See the Organization management section for details.
-          </Text>
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='discount' pos='absolute' top='-80px'/>
             Discounted price
           </Text>
           <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
             We offer a varying discount between 15% and 30% to teams base on the number of accounts. Check the pricing table above for details.
-          </Text>
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='management' pos='absolute' top='-80px'/>
-            Organization management
-          </Text>
-          <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
-            When you register with an organization account you create two entities: the organization and a team. The organization is a way
-            to group together multiple teams. It can only be managed by a single organization administrator. They can create, modify and delete
-            teams. The first team is automatically created at registration with the bought capacity.
-          </Text>
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='invite' pos='absolute' top='-80px'/>
-            Inviting team members
-          </Text>
-          <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
-            The organization admin can invite users into their managed teams by sending them emails with the invite function of the app.
-            They can invite themselves as team members using the same email address.
-            They can give or revoke the team administrator right to team members.
-            The team admins will be able to send invitations for that team, remove existing members or rename the team.
           </Text>
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='community' pos='absolute' top='-80px'/>
@@ -241,7 +190,7 @@ export default function Features() {
               top='-2px'
             > (under development)</Text>
           </Text>
-          <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
+          <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='5px' w={textW90} p={textP20} >
             Contribution in short works like giving suggestions.
             Ideas submitted through the designated Discord channels wont't be used by the author without acknowleding the contributor.
             However the author can decide on his sole discretion if he wants to include them or not and in what form.
@@ -255,14 +204,30 @@ export default function Features() {
             <br />
             This feature will be rolled out when enough contributions are made.
             I want to be transparent about my work on this project, currently I'm overwhelmed with tasks and I try to focus on
-            what's essential right now and what's most impactful for the long term. I'm committed to get this done as soon as it's meaningful and I can manage because
-            creating a community of people who's willing to improve the ideas and approach of the book through collaboration is one of my main goals.
-            <br />
-            <br />
-            More conditions apply, detailed in the Terms of Service to prevent abuse or fraud.
+            what's essential right now and what's most impactful for the long term. I'm committed to get this done as soon as it's meaningful.
+            Creating a community of people who's willing to improve the ideas and approach of the book through collaboration is one of my main goals.
+          </Text>
+          <Text textAlign='start' fontSize={footerTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} fontStyle='italic' fontFamily='"Trebuchet MS", Tahoma, Verdana, Geneva, sans-serif;'>
+            *More conditions apply, detailed in the Terms of Service to prevent abuse or fraud.
+          </Text>
+          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+            <Flex id='teams' pos='absolute' top='-80px'/>
+              How teams work?
+          </Text>
+          <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
+            We use a simple method to grant teams access to the site. The link/code generated for the owner of the team account enables
+            2 simultaneous login sessions per member. This is not counted individually, only on the team level. Simply share the link with the
+            members and they will be able to read the book.
+            < br/>
+            < br/>
+            If somebody deliberately uses up the whole session allowance, simply request a
+            new code through the Login menu -&gt; Need a reminder?. That will invalidate all current sessions, and only you will have access to the new code.
+            < br/>
+            < br/>
+            To disallow simple members from accessing the few management option we currently provide, the Profile menu of team accounts
+            requires a passcode that we will send in email to the registered address if requested.
           </Text>
         </Flex>
-
       </Flex>
     </>
   )

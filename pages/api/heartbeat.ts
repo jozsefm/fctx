@@ -20,8 +20,8 @@ export default withSession(async (req, res) => {
   const { id, logger } = vr
   
   const rateLimitConfig = {
-    shortTermLimit: 5,
-    longTermLimit: 30,
+    shortTermLimit: 8,
+    longTermLimit: 40,
     shortTermTTL: 60,
     longTermTTL: 24 * 60 * 60,
     type: 'heartbeat',
