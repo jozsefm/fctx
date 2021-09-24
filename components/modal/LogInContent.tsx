@@ -32,7 +32,7 @@ import { TextButtonsActiveStyles, TextButtonsFocusStyles, TextButtonsHoverStyles
 import { useRouter } from 'next/router'
 import { HiLink } from 'react-icons/hi'
 import { FiCheckCircle } from 'react-icons/fi'
-import { getHash, storeHash } from 'lib/client/localStorage'
+import { deleteHash, getHash, storeHash } from 'lib/client/localStorage'
 
 const SendButtonHoverStyles = {
   bg: [
@@ -85,16 +85,16 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
       setLoginProgress(true)
       if (remember) {
         storeHash(hashCode)
+      } else {
+        deleteHash() // to clean up an existing stored hash, if they don't want to keep it further.
       }
       const { status, message } = await login({hash: hashCode})
       setLoginProgress(false)
       if (status === statusMap.LOGGEDIN) {
         setLoginSuccess(true)
-        setTimeout(() => {
-          setLoggedIn(true)
-          onModalClose()
-          router.push('/')
-        }, 600)
+        setLoggedIn(true)
+        onModalClose()
+        router.push('/')
       } else if (status === statusMap.ERROR) {
         setErrorMessage(message)
       }
@@ -130,7 +130,7 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
 
   const resetHashValidity = useCallback(() => {
     setHashValid(true)
-  }, [hashRef])
+  }, [])
 
   useEffect(() => {
     const hash = getHash()

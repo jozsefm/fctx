@@ -2,6 +2,7 @@ import { resolveNotionPage } from 'lib/notion/resolve-notion-page'
 import { NotionPage } from 'components/notion/NotionPage'
 import withSession, { SSRHandlerWithSession } from 'lib/server/withSession'
 import { pageIds, footerConfig, freeUrls } from 'constants/pageIds'
+import { getSession } from 'lib/db/getSession'
 
 export const getServerSideProps = withSession(async function (props) {
   const { req, res } = props
@@ -13,9 +14,16 @@ export const getServerSideProps = withSession(async function (props) {
       page = page.split('.json?page=')[1]
     }
   
-    const session = req.session.get('session')
-    if (session === undefined  && !freeUrls.includes(page)) {
+    const sessionId = req.session?.get('session')
+    if (sessionId === undefined  && !freeUrls.includes(page)) {
       return { props: { locked: true } }
+    }
+
+    if (sessionId) {
+      const { exists } = await getSession({ sessionId })
+      if (!exists) {
+        return { props: { locked: true } }
+      }
     }
   
     const footerData = footerConfig[page]

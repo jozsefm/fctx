@@ -29,3 +29,7 @@ export const storeHash = (hash) => {
 export const getHash = () => {
   return window.localStorage.getItem('ruaD')
 }
+
+export const deleteHash = () => {
+  return window.localStorage.removeItem('ruaD')
+}

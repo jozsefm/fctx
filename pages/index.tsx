@@ -431,7 +431,7 @@ export default function Index() {
               <Icon as={IoMdRocket} />
             </Text>
             <Text textAlign='center' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
-              We should do better!
+              We can do better!
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w={textW90} p={textP20} >
               I wanted to do better. That's why I decided to get to the bottom of this topic and I invite you to come along.
@@ -457,10 +457,11 @@ export default function Index() {
               <Icon as={RiUserStarLine} />
             </Text>
             <Text textAlign='center' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
-              Better tech decisions = Better life
+              Better Tech Decisions = Better World
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='70px' w={textW90} p={textP20} >
-              OK, this one is probably a little over-the-top marketing, but still, improving how you make tech decisions will immensely pay off for your career progress or IT business.
+              OK, this one is probably a little over-the-top marketing, but still, improving how you make tech decisions
+              will immensely pay off for your career progress or IT business and benefit your users at the same time.
               It's an essential skill for every developer and a basic need for all software companies. Make sure you
               are at the top of the game!
             </Text>
@@ -828,7 +829,7 @@ export default function Index() {
               >
                 <ListItem><ListIcon as={GiTechnoHeart} color='red.500' />New chapters with related topics</ListItem>
                 <ListItem><ListIcon as={GiTechnoHeart} color='red.500' />More charts and diagrams</ListItem>
-                <ListItem><ListIcon as={GiTechnoHeart} color='red.500' />More examples</ListItem>
+                <ListItem><ListIcon as={GiTechnoHeart} color='red.500' />More practical examples</ListItem>
                 <ListItem><ListIcon as={GiTechnoHeart} color='red.500' />A more interactive learning experience</ListItem>
               </List>
               <Text textAlign='start' fontSize={introTextFs} lineHeight='28px' w='80%' minW='292px' >

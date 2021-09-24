@@ -278,8 +278,6 @@ const Header = (props) => {
   const [ showMenu, setShowMenu ] = useState(false)
   const [ email, setEmail ] = useState('')
   const [ action, setAction ] = useState('')
-  const [ team, setTeam ] = useState('')
-  const [ org, setOrg ] = useState('')
   const [ modalContent, setModalContent ] : [ModalViewValues, Dispatch<SetStateAction<ModalViewValues>>] = useState(ModalViews.SIGNIN_VIEW as ModalViewValues)
   const { isOpen, onOpen, onClose } = useDisclosure()
   const router = useRouter()
@@ -344,37 +342,25 @@ const Header = (props) => {
 
   useEffect(() => {
     if (modalContent !== 'CAPTCHA_VIEW') {
-      setTeam('')
-      setOrg('')
       setAction('')
       setEmail('')
     }
   }, [modalContent])
 
-  const setModalContentOnNavigation = useCallback((view: ModalViewValues, email?: string, team?: string, org?: string, action?: string) => {
+  const setModalContentOnNavigation = useCallback((view: ModalViewValues, email?: string, action?: string) => {
     if (email) {
       setEmail(email)
     }
     if (action) {
       setAction(action)
     }
-    if (team) {
-      setTeam(team)
-    }
-    if (org) {
-      setOrg(org)
-    }
     setModalContent(view)
   }, [])
 
   const getCaptchaData = useCallback(() => {
     const data = { action, email }
-    if (action !== 'FORGOT_TEAM') {
-      data['teamHandler'] = normalize(team)
-      data['orgHandler'] = normalize(org)
-    }
     return data
-  }, [email, action, team])
+  }, [email, action])
 
   const menuState = useMemo(() => {
     return getMenuState({isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage, bgView, user})

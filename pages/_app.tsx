@@ -10,12 +10,11 @@ import { MobileProvider } from 'contexts/MobileProvider'
 import { BackgroundProvider } from 'contexts/BackgroundProvider'
 import { NavigationProvider } from 'contexts/NavigationProvider'
 import { HeaderProvider } from 'contexts/HeaderProvider'
-import { heartbeat } from 'lib/services/sessionClientService'
+import LocalSession from 'components/LocalSession'
 import Head from 'next/head'
 import 'styles/global.css'
 import 'styles/notion.css'
 import 'react-notion-x/src/styles.css'
-import { storeLoginStatus } from 'lib/client/localStorage';
 
 function FullContextDevelopment({ Component, pageProps }) {
   const router = useRouter()
@@ -24,7 +23,6 @@ function FullContextDevelopment({ Component, pageProps }) {
 
   useEffect(() => {
     setCookies()
-    heartbeat().then(({ loggedIn }) => storeLoginStatus(loggedIn))
   }, [])
 
   return (
@@ -39,9 +37,11 @@ function FullContextDevelopment({ Component, pageProps }) {
               <BackgroundProvider>
                 <NavigationProvider>
                   <HeaderProvider>
-                    <Layout>
-                      <Component {...pageProps} />
-                    </Layout>
+                    <LocalSession>
+                      <Layout>
+                        <Component {...pageProps} />
+                      </Layout>
+                    </LocalSession>
                   </HeaderProvider>
                 </NavigationProvider>
               </BackgroundProvider>

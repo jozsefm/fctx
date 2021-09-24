@@ -47,7 +47,8 @@ export default function InvalidAccess() {
           </Text>
           <Text textAlign='center' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' w={textW90} p={textP20} >
             It seems, you are currently logged in from the maximum allowed number of devices for your account.
-            Please log out on some of them to access the book from this place.
+            Please log out on some of them to read the book here. In case you lost access to them,
+            the sessions auto-expire after 14 days and you can always <CustomLink to='/support'>contact support</CustomLink>.
           </Text>
         </Flex>
       </Flex>

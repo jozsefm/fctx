@@ -23,7 +23,7 @@ export const clientSignup = async (data): Promise<{ error?: string; message?: st
       options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
     }
 
-    const result = await fetch(`/api/account-next/signup`, options)
+    const result = await fetch(`/api/account/signup`, options)
 
     const response = await result.json()
     const serverAnswer = {
@@ -51,7 +51,7 @@ export const checkAccountData = async (data): Promise<{ error?: string; message?
       options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
     }
 
-    const result = await fetch(`/api/account-next/check`, options)
+    const result = await fetch(`/api/account/check`, options)
 
     const response = await result.json()
     const serverAnswer = {

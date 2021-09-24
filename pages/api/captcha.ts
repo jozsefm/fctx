@@ -9,7 +9,7 @@ import { checkRateLimit } from 'lib/server/rateLimiter'
 import { getServerFingerprint } from 'lib/server/serverFingerprint'
 
 const allowedRequestTypes = ['GET', 'POST']
-const actionTypes = ['FORGOT_PASSWORD', 'FORGOT_TEAM', 'NEW_PASSWORD', 'ACCEPT_INVITE']
+const actionTypes = ['REMINDER', 'FORGOT_PASSWORD', 'FORGOT_TEAM', 'NEW_PASSWORD', 'ACCEPT_INVITE']
 
 
 export default async function (req: NextApiRequest & { session?: Session }, res: NextApiResponse) {
@@ -18,8 +18,8 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
   const deviceId = req.cookies['fcd-device-id']
   const logger = getLogger({ worker: 'CAPTCHA', sessionId, userType })
   const rateLimitConfig = {
-    shortTermLimit: 10,
-    longTermLimit: 20,
+    shortTermLimit: 15,
+    longTermLimit: 25,
     shortTermTTL: 60,
     longTermTTL: 24 * 60 * 60,
     logger
@@ -36,12 +36,12 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
   }
   
   if (!allowedRequestTypes.includes(req.method)) {
-    logger.send({ message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
+    logger.send({ message: `Wrong method access attempt: ${req.method}`, severity: 'ATTACK' })
     return res.end()
   }
 
   if (!isAuthorized(req)) {
-    logger.send({ message: 'Unauthorized access attempt', severity: 'WARNING' })
+    logger.send({ message: 'Unauthorized access attempt', severity: 'ATTACK' })
     return res.end()
   }
 
@@ -73,42 +73,38 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
     try {
       const { number, answer, action, data }: {
         number: number; answer: string; action: string; data?: {
-          name?: string;
-          email?: string;
-          password?: string;
-          token?: string;
-          resetToken?: string;
+          email: string;
       } } = JSON.parse(req.body)
   
       if (typeof action !== 'undefined' && !actionTypes.includes(action)) {
-        logger.send({ message: 'Bad request - wrong action', severity: 'WARNING' })
-        return res.status(400).json({ message: br('004', 'Wrong action') })
+        logger.send({ message: 'Bad request - wrong action', severity: 'ATTACK' })
+        return res.status(400).json({ message: '015 -- Stop right there criminal scum!' })
       }
 
       logger.config({action})
 
       if (typeof number === 'undefined' || typeof answer === 'undefined') {
-        logger.send({ message: 'Bad request - missing parameters', severity: 'WARNING' })
-        return res.status(400).json({ message: br('003', 'Missing parameters') })
+        logger.send({ message: 'Bad request - missing parameters', severity: 'ATTACK' })
+        return res.status(400).json({ message: '015 -- Stop right there criminal scum!' })
       }
 
       if (typeof action !== 'undefined' && typeof data === 'undefined') {
-        logger.send({ message: 'Bad request - missing action data', severity: 'WARNING' })
-        return res.status(400).json({ message: br('005', 'Missing action data') })
+        logger.send({ message: 'Bad request - missing action data', severity: 'ATTACK' })
+        return res.status(400).json({ message: '015 -- Stop right there criminal scum!' })
       }
 
       if (typeof number !== 'undefined' && (number < 0 || number >= qa.length)) {
-        logger.send({ message: 'Bad request - out of bounds question number', severity: 'WARNING' })
-        return res.status(400).json({ message: br('006', 'Wrong question') })
+        logger.send({ message: 'Bad request - out of bounds question number', severity: 'ATTACK' })
+        return res.status(400).json({ message: '015 -- Stop right there criminal scum!' })
       }
 
       if (answer.length > 30) {
-        logger.send({ message: `Bad request - out of bounds answer length. Fist 30 characters: ${answer.slice(0, 30)}`, severity: 'WARNING' })
-        return res.status(400).json({ message: br('017', 'Wrong answer') })
+        logger.send({ message: `Bad request - out of bounds answer length. Fist 30 characters: ${answer.slice(0, 30)}`, severity: 'ATTACK' })
+        return res.status(400).json({ message: '015 -- Stop right there criminal scum!' })
       }
 
       if (answer !== normalize(answer)) {
-        logger.send({ message: `Answer sent was not normalized - likely a bot or attacker`, severity: 'WARNING' })
+        logger.send({ message: `Answer sent was not normalized - likely a bot or attacker`, severity: 'ATTACK' })
         return res.status(403).json({ message: '015 -- Stop right there criminal scum!' })
       }
 
@@ -117,15 +113,15 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
       if (question && question[3] === answer) {
         logger.send({ message: `Correct answer ` })
 
-        if (action === 'FORGOT_PASSWORD') { // TODO extract these three blocks to a single function
+        if (action === 'REMINDER') {
           try {
             const options: any = {
               method: 'POST',
               body: JSON.stringify({
-                data, userType, sessionId
+                data
               }),
               headers: {
-                'Cookie': `userType=${userType}; sessionId=${sessionId}; fcd-device-id=${deviceId};`
+                'Cookie': `fcd-session-id=${sessionId}; fcd-device-id=${deviceId};`
               },
               credentials: 'include'
             }
@@ -134,59 +130,11 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
               options.headers['x-dev-authorized'] = process.env.NEXT_PUBLIC_DEV_API_KEY
             }
         
-            const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/account/reset`, options)
+            const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/account/reminder`, options)
             const message = await result.text()
             return res.status(result.status).json({ result: 'CORRECT', message })
           } catch (error) {
             logger.send({ message: `Error calling the Account API.`, error })
-            return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
-          }
-        } else if (action === 'FORGOT_TEAM') { // TODO extract these three blocks to a single function
-          try {
-            const options: any = {
-              method: 'POST',
-              body: JSON.stringify({
-                data, userType, sessionId
-              }),
-              headers: {
-                'Cookie': `userType=${userType}; sessionId=${sessionId}; fcd-device-id=${deviceId};`
-              },
-              credentials: 'include'
-            }
-        
-            if (process.env.NEXT_PUBLIC_DEV) {
-              options.headers['x-dev-authorized'] = process.env.NEXT_PUBLIC_DEV_API_KEY
-            }
-
-            const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/account/team`, options)
-            const message = await result.text()
-            return res.status(result.status).json({ result: 'CORRECT', message })
-          } catch (error) {
-            logger.send({ message: `Error calling the Account API.`, error })
-            return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
-          }
-        } else if (action === 'NEW_PASSWORD') {
-          try {
-            const options: any = {
-              method: 'POST',
-              body: JSON.stringify({
-                data, userType, sessionId
-              }),
-              headers: {
-                'Cookie': `userType=${userType}; sessionId=${sessionId}; fcd-device-id=${deviceId};`
-              },
-              credentials: 'include'
-            }
-        
-            if (process.env.NEXT_PUBLIC_DEV) {
-              options.headers['x-dev-authorized'] = process.env.NEXT_PUBLIC_DEV_API_KEY
-            }
-
-            const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/reset`, options)
-            const message = await result.text()
-            return res.status(result.status).json({ result: 'CORRECT', message })
-          } catch (error) {
-            logger.send({ message: `Error calling the Reset API.`, error })
             return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
           }
         } else {
