@@ -247,7 +247,7 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
             _hover={TextButtonsHoverStyles}
             _focus={TextButtonsFocusStyles}
             _active={TextButtonsActiveStyles}>
-            <Text fontSize={12} color='#6f6f6f;' fontWeight='bold'>Need a reminder?</Text>
+            <Text fontSize={12} color='#6f6f6f;' fontWeight='bold'>Need a new access link?</Text>
           </Button>
         </HStack>
       </ModalFooter>

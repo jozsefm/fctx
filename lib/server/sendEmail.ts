@@ -26,7 +26,7 @@ export const sendUpdateEmailConfirmation = async (address, name, updateEmailLink
 
 export const sendNewsletterSignupConfirmation = async (address, confirmLink, unsubLink) => {
   const email = new SendTemplatedEmailCommand({
-    Template: 'NewsSub',
+    Template: 'Subscribed',
     Destination: {
       ToAddresses: [address]
     },
@@ -39,7 +39,7 @@ export const sendNewsletterSignupConfirmation = async (address, confirmLink, uns
 }
 
 export const sendHashLink = async (address, hash, name, team = false) => {
-  const { link } = getEmailActionData('signup', hash)
+  const { link } = getEmailActionData('hash', hash)
   const email = new SendTemplatedEmailCommand({
     Template: team ? 'TeamSignup' : 'Signup',
     Destination: {
@@ -48,6 +48,35 @@ export const sendHashLink = async (address, hash, name, team = false) => {
     Source: EMAIL_FROM,
     ConfigurationSetName: 'fullcontextdevelopment',
     TemplateData: JSON.stringify({ hashLink: link, name })
+  })
+
+  return ses.send(email)
+}
+
+export const sendNewHash = async (address, hash, name) => {
+  const { link } = getEmailActionData('hash', hash)
+  const email = new SendTemplatedEmailCommand({
+    Template: 'NewHash',
+    Destination: {
+      ToAddresses: [address]
+    },
+    Source: EMAIL_FROM,
+    ConfigurationSetName: 'fullcontextdevelopment',
+    TemplateData: JSON.stringify({ hashLink: link, name })
+  })
+
+  return ses.send(email)
+}
+
+export const sendResetHash = async (address, name, link) => {
+  const email = new SendTemplatedEmailCommand({
+    Template: 'HashReset',
+    Destination: {
+      ToAddresses: [address]
+    },
+    Source: EMAIL_FROM,
+    ConfigurationSetName: 'fullcontextdevelopment',
+    TemplateData: JSON.stringify({ resetLink:link, name })
   })
 
   return ses.send(email)
@@ -64,8 +93,11 @@ export function getEmailActionData(action, token = null) {
   if (action === 'unsubscribe') {
     link = `${baseUrl}/unsubscribe?unsubToken=${id}&token=${process.env.EMAIL_TOKEN}`
   }
-  if (action === 'signup') {
+  if (action === 'hash') {
     link = `${baseUrl}/api/auth/${token}`
+  }
+  if (action === 'reset') {
+    link = `${baseUrl}/api/reset/${id}?token=${process.env.EMAIL_TOKEN}`
   }
     
   return { appEnvironment, id, link }

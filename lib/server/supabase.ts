@@ -22,12 +22,12 @@ export const signupUserWithSupabase = async (params: SignupParams) => {
   }
 }
 
-export const getUserWithSupabase = async ({ email, hash }) => {
+export const getUserWithSupabase = async ({ email, hash, query }) => {
   try {
     if (email) {
       let { data, error } = await supabase
         .from('Users')
-        .select('hash')
+        .select(query)
         .eq('email', email)
       
       if (error) {
@@ -39,7 +39,7 @@ export const getUserWithSupabase = async ({ email, hash }) => {
     if (hash) {
       let { data, error } = await supabase
         .from('Users')
-        .select('sessionLimit, confirmed')
+        .select(query)
         .eq('hash', hash)
       
       if (error) {
@@ -106,19 +106,130 @@ export const getSessionWithSupabase = async ({ sessionId }) => {
   }
 }
 
-export const deleteSessionWithSupabase = async ({ sessionId }) => {
+export const deleteSessionWithSupabase = async ({ sessionId, optional = true }) => {
   try {
     let { data, error } = await supabase
       .from('Sessions')
       .delete()
-      .match({ sessionId })
+      .eq('sessionId', sessionId)
+    
+    let failed = false
+
+    if (error) {
+      failed = true
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error })
+    }
+
+    if (!optional && data?.length !== 1) {
+      failed = true
+      pushLog({ message: 'The data to delete was not found in the DB' })
+    }
+    return { error: failed }
+  } catch (error) {
+    pushLog({ message: 'Failed to delete session', db: 'supabase', error })
+    return { error: true }
+  }
+}
+
+export const deleteSessionsWithSupabase = async ({ hash, optional = true }) => {
+  try {
+    let { data, error } = await supabase
+      .from('Sessions')
+      .delete()
+      .match({ hash })
+    
+    let failed = false
+    
+    if (error) {
+      failed = true
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error })
+    }
+
+    if (!optional && data?.length !== 1) {
+      failed = true
+      pushLog({ message: 'The data to delete was not found in the DB' })
+    }
+    return { error: failed }
+  } catch (error) {
+    pushLog({ message: 'Failed to delete sessions', db: 'supabase', error })
+    return { error: true }
+  }
+}
+
+export const updateHashWithSupabase = async ({ hash, newHash }) => {
+  try {
+    let { data, error } = await supabase
+      .from('Users')
+      .update({ hash: newHash })
+      .eq('hash', hash)
     
     if (error) {
       pushLog({ message: 'Supabase SQL error', db: 'supabase', error })
     }
     return { error: Boolean(error || data?.length !== 1) }
   } catch (error) {
-    pushLog({ message: 'Failed to delete session', db: 'supabase', error })
+    pushLog({ message: 'Failed to update user', db: 'supabase', error })
+    return { error: true }
+  }
+}
+
+export const storeResetTokenWithSupabase = async ({ token, email }) => {
+  try {
+    let { error } = await supabase
+      .from('DataUpdates')
+      .insert([{
+        token,
+        type: 'reset',
+        current: email
+      }])
+    
+    if (error) {
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error})
+    }
+    return { error: Boolean(error) }
+  } catch (error) {
+    pushLog({ message: 'Failed to store reset token', db: 'supabase', error })
+    return { error: true }
+  }
+}
+
+export const getResetTokenWithSupabase = async ({ token }) => {
+  try {
+    let { data, error } = await supabase
+      .from('DataUpdates')
+      .select('created_at, current')
+      .eq('token', token)
+    
+    if (error) {
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error})
+    }
+    return { data, error: Boolean(error) }
+  } catch (error) {
+    pushLog({ message: 'Failed to query reset token', db: 'supabase', error })
+    return { error: true }
+  }
+}
+
+export const deleteResetTokenWithSupabase = async ({ token, optional = true }) => {
+  try {
+    let { data, error } = await supabase
+      .from('DataUpdates')
+      .delete()
+      .eq('token', token)
+    
+    let failed = false
+    
+    if (error) {
+      failed = true
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error })
+    }
+    if (!optional && data?.length !== 1) {
+      failed = true
+      pushLog({ message: 'The data to delete was not found in the DB' })
+    }
+    return { error: failed }
+  } catch (error) {
+    pushLog({ message: 'Failed to delete reset token', db: 'supabase', error })
     return { error: true }
   }
 }

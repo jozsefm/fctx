@@ -44,7 +44,7 @@ import { RiShoppingCartLine } from 'react-icons/ri'
 
 const getSuccessMessage = action => {
   switch (action) {
-    case 'REMINDER': {
+    case 'RESET': {
       return ReminderCaptchaSuccess
     }
   }

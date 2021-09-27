@@ -20,14 +20,14 @@ export const CaptchaSuccess = () => {
       >
         <AlertIcon boxSize="40px" mr={0} />
         <AlertTitle mt={4} mb={1} fontSize="lg">
-          Reminder request received!
+          Request received!
         </AlertTitle>
         <AlertDescription>
-          If an account is already registered with this address, you will soon receive a new access link.
+          If an account is already registered with this email, you will soon receive a new access link.
           All sessions started with the old link are automatically terminated.
           <br />
           <br />
-          <i>I also hope you learned something fun!</i> 😀
+          <i>I hope you learned something fun!</i> 😀
         </AlertDescription>
       </Alert>
     </>)

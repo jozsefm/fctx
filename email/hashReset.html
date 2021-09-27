@@ -8,7 +8,7 @@
   </head>
   <body style="font-family: Tahoma, Verdana, Geneva, sans-serif; width: 100% !important; height: 100%; margin: 0;">
     <span style="display: none !important; visibility: hidden; mso-hide: all; font-size: 1px; line-height: 1px; max-height: 0; max-width: 0; opacity: 0; overflow: hidden;">
-      Use this link to reset your password in the next 12 hours.
+      Use this link to generate a new access code in the next hour.
     </span>
     <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
       <tr>
@@ -24,49 +24,36 @@
             </tr>
             <tr>
               <td width="100%" cellpadding="0" cellspacing="0" style="word-break: break-word;">
-                <table align="center" cellpadding="0" cellspacing="0" role="presentation" style="max-width: 580px; width: 100%;">
+                <table align="center" cellpadding="0" cellspacing="0" role="presentation" style="max-width: 680px; width: 100%;">
                   <tr>
                     <td style="word-break: break-word; padding: 35px; font-size: 15px; color:#51545E;">
-                      <h1 style="font-size: 22px; margin: 0 auto 35px auto; line-height: 1.6; color: #333333; text-align: center;">
-                        Hi{{#if name}} {{name}}{{/if}}! 👋
+                      <h1 style="font-size: 22px; margin: 0 auto 15px auto; line-height: 1.6; color: #333333;">Hi{{#if name}} {{name}}{{/if}}! 👋</h1>
+                      <p style="line-height: 1.8;">Somebody just requested a new access link for this account.
+                        If it wasn't you, no need to worry, most likely one of our users made a typo in their address.
+                        Nothing happens until you hit the link down below. <b>It's only valid for 1 hour.</b>
+                      </p>
+                      <h1 style="font-size: 22px; margin: 35px auto 15px auto; line-height: 1.6; color: #333333;">
+                        Confirm the request
                       </h1>
                       <p style="line-height: 1.8; margin-bottom: 35px;">
-                        We received a password reset request for this email address. 
-                        If it was you please use the button below to set a new password.
-                        <strong>It's only valid for the next 12 hours.</strong> In
-                        case you miss it just send a new request on the site!
+                        Follow this URL to get your new access link. Remember, this will terminate all current login sessions of this account.
                       </p>
-                     
-                      <table align="center" width="100%" cellpadding="0" cellspacing="0" role="presentation">
+                      <table align="center" width="95%" cellpadding="0" cellspacing="0" role="presentation" style="background-color: #f1f1f1; padding: 30px; margin: 10px auto; font-family: Consolas,'courier new';">
                         <tr>
                           <td align="center" style="word-break: break-word;">
                             <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
                               <tr>
                                 <td align="center" style="word-break: break-word;">
-                                  <a 
-                                    href="{{resetLink}}" 
-                                    target="_blank"
-                                    style="
-                                      background-color: #666975;
-                                      border-top: 10px solid #666975;
-                                      border-right: 20px solid #666975;
-                                      border-bottom: 10px solid #666975;
-                                      border-left: 20px solid #666975;
-                                      color: white;
-                                      text-decoration: none;
-                                      border-radius: 6px;
-                                      box-shadow: 0 2px 3px rgb(0 0 0 / 16%);"
-                                  >Reset</a>
+                                  <a style='color: black;'href="{{resetLink}}">{{resetLink}}</a>
                                 </td>
                               </tr>
                             </table>
                           </td>
                         </tr>
                       </table>
-                      
-                      <p style="margin-top: 40px; line-height: 1.8;">
-                        If you didn't request it don't worry, most likely one of our users made a typo in their own address. 
-                        In case of trouble with the process please <a href="https://fullcontextdevelopment.com/support" target="_blank" style="color: #666975;">contact support</a>.
+                      <p style="margin-top: 35px; line-height: 1.8;">
+                        If you face any problems with the process 
+                        please <a href="https://fullcontextdevelopment.com/support" target="_blank" style="color: #808080;">contact support</a>. 
                       </p>
                       <p style="line-height: 1.5; font-style: italic; margin-top: 30px; margin-bottom: 0;">Best Regards,
                         <br>Joe
@@ -78,10 +65,24 @@
             </tr>
             <tr>
               <td>
+                <table align="center" cellpadding="0" cellspacing="0" role="presentation" style="max-width: 580px; width: 100%;">
+                  <tr>
+                    <td align="start" style="font-size: 12px; color: gray; line-height: 1.5; word-break: break-word; padding: 0 35px; text-align: start;">
+                      <p style="padding-top: 35px; border-top: 1px solid #cacaca; margin-top:0;">
+                        You received this message, because you are signed up to Full Context Software Development and used our services. 
+                        We don't deliver email that's not transactional, so there's <u>nothing to unsubscribe</u> from.
+                      </p>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td>
                 <table align="center" cellpadding="0" cellspacing="0" role="presentation" style="max-width: 602px; width: 100%; padding: 0 35px 35px 35px;">
                   <tr>
                     <td align="center" style="font-size: 12px; color: gray; line-height: 1.5; word-break: break-word;">
-                      <p style="text-align: center; padding-top: 35px; border-top: 1px solid #cacaca; margin-top:0;">
+                      <p style="max-width: 350px; width: 100%; margin-top: 10px; text-align: center;">
                         &copy; 2021 Full Context Development. All rights reserved.
                         <br>Miskolczy József - Personal Enterprise
                         <br>4031 Debrecen

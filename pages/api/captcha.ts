@@ -1,25 +1,24 @@
 import { NextApiRequest, NextApiResponse } from 'next'
 import { Session } from 'next-iron-session'
-import { getLogger } from '../../lib/server/logger'
-import isAuthorized from '../../lib/server/devAuthorizer'
-import br from '../../lib/server/badRequest'
-import { qa } from '../../constants/QandA'
-import { normalize } from '../../lib/normalizeString'
+import { getLogger } from 'lib/server/logger'
+import isAuthorized from 'lib/server/devAuthorizer'
+import br from 'lib/server/badRequest'
+import { qa } from 'constants/QandA'
+import { normalize } from 'lib/normalizeString'
 import { checkRateLimit } from 'lib/server/rateLimiter'
 import { getServerFingerprint } from 'lib/server/serverFingerprint'
 
 const allowedRequestTypes = ['GET', 'POST']
-const actionTypes = ['REMINDER']
+const actionTypes = ['RESET']
 
 
 export default async function (req: NextApiRequest & { session?: Session }, res: NextApiResponse) {
-  const userType = 'anonim'
   const sessionId = req.cookies['fcd-session-id']
   const deviceId = req.cookies['fcd-device-id']
-  const logger = getLogger({ worker: 'CAPTCHA', sessionId, userType })
+  const logger = getLogger({ worker: 'CAPTCHA', sessionId })
   const rateLimitConfig = {
-    shortTermLimit: 15,
-    longTermLimit: 25,
+    shortTermLimit: 30,
+    longTermLimit: 60,
     shortTermTTL: 60,
     longTermTTL: 24 * 60 * 60,
     logger
@@ -45,7 +44,6 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
     return res.end()
   }
 
-  
   const serverFingerPrint = getServerFingerprint(req.headers)
   const id = deviceId + serverFingerPrint
 
@@ -113,12 +111,12 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
       if (question && question[3] === answer) {
         logger.send({ message: `Correct answer ` })
 
-        if (action === 'REMINDER') {
+        if (action === 'RESET') {
           try {
             const options: any = {
               method: 'POST',
               body: JSON.stringify({
-                data
+                ...data
               }),
               headers: {
                 'Cookie': `fcd-session-id=${sessionId}; fcd-device-id=${deviceId};`
@@ -130,8 +128,8 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
               options.headers['x-dev-authorized'] = process.env.NEXT_PUBLIC_DEV_API_KEY
             }
         
-            const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/account/reminder`, options)
-            const message = await result.text()
+            const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/account/reset`, options)
+            const { message } = await result.json()
             return res.status(result.status).json({ result: 'CORRECT', message })
           } catch (error) {
             logger.send({ message: `Error calling the Account API.`, error })

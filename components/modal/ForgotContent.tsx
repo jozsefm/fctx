@@ -56,7 +56,7 @@ const ForgotModalContent = ({onNavigation}) => {
 
     setEmailValidity()
     if (email && isEmailValid ) {
-      onNavigation(ModalViews.CAPTCHA_VIEW, email, 'REMINDER')
+      onNavigation(ModalViews.CAPTCHA_VIEW, email, 'RESET')
     }
   }, [emailRef, isEmailValid, setEmailValidity, onNavigation])
 
