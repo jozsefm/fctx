@@ -221,7 +221,8 @@ export default function Features() {
             < br/>
             < br/>
             If somebody deliberately uses up the whole session allowance, simply request a
-            new code through the Login menu -&gt; Need a reminder?. That will invalidate all current sessions, and only you will have access to the new code.
+            new code through the Login menu -&gt; Need a new access link? functionality.
+            That will invalidate all current sessions, and only you will have access to the new code.
             < br/>
             < br/>
             To disallow simple members from accessing the few management option we currently provide, the Profile menu of team accounts

@@ -23,7 +23,6 @@ import { NewsletterCard } from 'components/NewsletterCard'
 import { HiBookOpen, HiOutlineUserGroup } from 'react-icons/hi'
 import { News } from 'components/News'
 import { Fade } from 'react-awesome-reveal'
-import { BsBuilding } from 'react-icons/bs'
 
 const fontSizes = ['2.7rem', '2.9rem', '65px', '80px']
 const insideFontSizes = ['2.7rem', '2.9rem', '60px', '70px']
@@ -333,7 +332,7 @@ export default function Index() {
                     </ColUpper>
                     <ColLower>
                       <ColLowerHeader>Master the business</ColLowerHeader>
-                      <ColLowerText>Understand all the different ways tech choices affect the financial performace of the created software.</ColLowerText>
+                      <ColLowerText>Understand all the different ways tech is connected to the financial performace of the created software.</ColLowerText>
                     </ColLower>
                   </ThirdCol>
                 </div>

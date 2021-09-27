@@ -46,8 +46,8 @@ export default function InvalidAccess() {
             There are some issues with the link you used
           </Text>
           <Text textAlign='center' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' w={textW90} p={textP20} >
-            Either there's a mistake in the text or the access might not exist or got deleted.
-            Please double check the link. You can request a reminder from the Login menu.
+            Either there's typo in it or the access code might not exist or got deleted.
+            Please double check the link. You can request a new link from the Login menu.
             In the worst case please <CustomLink to='/support'>contact support</CustomLink>.
           </Text>
         </Flex>

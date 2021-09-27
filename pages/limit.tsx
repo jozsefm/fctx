@@ -12,7 +12,7 @@ const introIconFs = {base: '2rem', md: '3rem'}
 const introHeaderFs = {base: '1.3rem', md: '1.6rem'}
 const introTextFs = {base: '1rem', md: '16px'}
 
-export default function InvalidAccess() {
+export default function SessionLimit() {
   return (
     <>
       <Head title='Session Limit Reached • Full Context Development'/>

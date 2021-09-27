@@ -116,5 +116,7 @@ export default withSession(async (req, res) => {
   // At this point it doesn't make sense to fail the process even if we couldn't delete the reset token so no try-catch
   await deleteResetToken({ token: id })
 
-  return res.redirect(`../../access-link?hash=${newHash}` )
+  res.setHeader('fcd-hash', id)
+
+  return res.redirect(`../../access-link?state=success` )
 })

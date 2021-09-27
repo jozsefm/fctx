@@ -10,7 +10,7 @@ export default function LocalSession({ children }) {
     heartbeat()
       .then(({ loggedIn }) => {
         if (loggedIn !== 'keep') {
-          loggedIn === true ? setLoggedIn(true) : setLoggedOut()
+          loggedIn === true ? setLoggedIn(true) : setLoggedOut(false, false)
         }
       }).finally(() => {
         setChecking(false)
