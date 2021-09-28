@@ -9,7 +9,7 @@ const allowedMethods = ['GET', 'POST']
 
 export default withSession(async (req, res) => {
   let vr
-  const logger = getLogger({ worker: 'AUTH' })
+  const logger = getLogger({ worker: 'AUTH', action: 'login' })
   const serverFingerPrint = getServerFingerprint(req.headers)
   const method = req.method
 

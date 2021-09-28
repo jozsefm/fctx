@@ -116,7 +116,9 @@ export default withSession(async (req, res) => {
   // At this point it doesn't make sense to fail the process even if we couldn't delete the reset token so no try-catch
   await deleteResetToken({ token: id })
 
-  res.setHeader('fcd-hash', id)
+  const buff = Buffer.from(newHash, 'utf-8')
+  const base64Hash = buff.toString('base64')
+  const urlSafeHash = encodeURIComponent(base64Hash)
 
-  return res.redirect(`../../access-link?state=success` )
+  return res.redirect(`../../access-link?state=success&hash=${urlSafeHash}`)
 })

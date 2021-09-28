@@ -7,16 +7,6 @@ import {  GiMineExplosion } from 'react-icons/gi'
 import { FiCheckCircle } from 'react-icons/fi'
 import NextLink from 'next/link'
 
-export const getServerSideProps = async function (props) {
-  const { req } = props
-  const hash = req.headers['fcd-hash']
-
-  console.log(hash)
-  
-  return { props: { hash: hash || null } }
-  
-}
-
 const titleM = { base: '60px auto 25px auto' }
 const sloganFontSize = { base: '1.2rem', md: '1.5rem' }
 const textW80 = {base: '80%', md: '100%'}
@@ -26,9 +16,16 @@ const introIconFs = {base: '2rem', md: '3rem'}
 const introHeaderFs = {base: '1.3rem', md: '1.6rem'}
 const introTextFs = {base: '1rem', md: '16px'}
 
-export default function AccessLink({ hash }) {
-  const { state } = useMemo(() => {
-    return getQueryParams()
+export default function AccessLink() {
+  const { state, hash } = useMemo(() => {
+    const { state, hash } = getQueryParams()
+    let decodedHash = null
+    try {
+      decodedHash = atob(decodeURIComponent(hash))
+    } catch (error) {
+      console.error(error)
+    }
+    return { state, hash: decodedHash }
   }, [])
 
   return (
@@ -53,7 +50,7 @@ export default function AccessLink({ hash }) {
           letterSpacing='0.08rem'
           textShadow='0px 0px 6px #00000038'
         >
-          {(!state && hash) ? 'Your ' : null }New Access Link
+          {(state === 'success' && hash) ? 'Your ' : null }New Access Link
         </Text>
 
         <Flex maxW='620px' direction='column' align='center' mb='50px' id='list'>
@@ -88,7 +85,8 @@ export default function AccessLink({ hash }) {
 const getQueryParams = () => {
   const url = new URL(window.location.href)
   const query: {
-    state?: string
+    state?: string,
+    hash?: string
   } = {}
   for (let entry of url.searchParams.entries()) {
     query[entry[0]] = entry[1]
