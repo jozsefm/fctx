@@ -99,6 +99,9 @@ export function getEmailActionData(action, token = null) {
   if (action === 'reset') {
     link = `${baseUrl}/api/reset/${id}?token=${process.env.EMAIL_TOKEN}`
   }
+  if (action === 'update-email') {
+    link = `${baseUrl}/api/update-email/${id}?token=${process.env.EMAIL_TOKEN}`
+  }
     
   return { appEnvironment, id, link }
 }

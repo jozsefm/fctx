@@ -72,6 +72,85 @@ export const createSessionWithSupabase = async ({ hash, sessionId }) => {
   }
 }
 
+export const createNewEmailWithSupabase = async ({ hash, email, token }) => {
+  let failed = false
+
+  try {
+    let { error } = await supabase
+      .from('Users')
+      .update({
+        updateToken: token,
+      })
+      .eq('hash', hash)
+    
+    if (error) {
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error })
+      failed = true
+    }
+  } catch (error) {
+    pushLog({ message: 'Failed to update user with email change token', db: 'supabase', error })
+    failed = true
+  }
+
+  try {
+    let { error } = await supabase
+      .from('DataUpdates')
+      .insert([{
+        token,
+        type: 'email',
+        new: email
+      }])
+    
+    if (error) {
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error })
+      failed = true
+    }
+  } catch (error) {
+    pushLog({ message: 'Failed to create email change DataUpdate', db: 'supabase', error })
+    failed = true
+  }
+
+  return { error: failed }
+}
+
+export const deleteNewEmailWithSupabase = async ({ hash, token }) => {
+  let failed = false
+
+  try {
+    let { error } = await supabase
+      .from('Users')
+      .update({
+        updateToken: null,
+      })
+      .eq('hash', hash)
+    
+    if (error) {
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error })
+      failed = true
+    }
+  } catch (error) {
+    pushLog({ message: 'Failed to revert user email change token', db: 'supabase', error })
+    failed = true
+  }
+
+  try {
+    let { error } = await supabase
+      .from('DataUpdates')
+      .delete()
+      .eq('token', token)
+    
+    if (error) {
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error })
+      failed = true
+    }
+  } catch (error) {
+    pushLog({ message: 'Failed to revert email change DataUpdate', db: 'supabase', error })
+    failed = true
+  }
+
+  return { error: failed }
+}
+
 export const getSessionCountWithSupabase = async ({ hash }) => {
   try {
     let { data, error } = await supabase
@@ -173,6 +252,23 @@ export const updateHashWithSupabase = async ({ hash, newHash }) => {
   }
 }
 
+export const updateNameWithSupabase = async ({ hash, name }) => {
+  try {
+    let { data, error } = await supabase
+      .from('Users')
+      .update({ name })
+      .eq('hash', hash)
+    
+    if (error) {
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error })
+    }
+    return { error: Boolean(error || data?.length !== 1) }
+  } catch (error) {
+    pushLog({ message: 'Failed to update username', db: 'supabase', error })
+    return { error: true }
+  }
+}
+
 export const storeResetTokenWithSupabase = async ({ token, email }) => {
   try {
     let { error } = await supabase
@@ -230,6 +326,23 @@ export const deleteResetTokenWithSupabase = async ({ token, optional = true }) =
     return { error: failed }
   } catch (error) {
     pushLog({ message: 'Failed to delete reset token', db: 'supabase', error })
+    return { error: true }
+  }
+}
+
+export const getUpdateWithSupabase = async ({ token }) => {
+  try {
+    let { data, error } = await supabase
+      .from('DataUpdates')
+      .select('*')
+      .eq('token', token)
+    
+    if (error) {
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error })
+    }
+    return { data, error: Boolean(error) }
+  } catch (error) {
+    pushLog({ message: 'Failed to get update data', db: 'supabase', error })
     return { error: true }
   }
 }

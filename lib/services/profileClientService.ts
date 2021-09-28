@@ -48,39 +48,6 @@ export const getProfile = async (force?: boolean): Promise<{ error?: string; ema
   return getCacheEntry('profile').cachedValue
 }
 
-export const getUserInvite = async (force?: boolean): Promise<{ error?: string; email?: string }> => {
-  const { cachedValue, invalidate } = getCacheEntry('invite')
-  if (!cachedValue || invalidate || force) {
-    try {
-      const options = {
-        method: 'POST'
-      }
-  
-      if (process.env.NEXT_PUBLIC_DEV) {
-        options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
-      }
-  
-      const result = await fetch(`/api/profile/get-invite`, options)
-    
-      const response = await result.json()
-      if (result.status !== 200) {
-        setCacheEntry('invite', errorResponse)
-      } else {
-        setCacheEntry('invite', {
-          invite: response.invite,
-        })
-      }
-      clearInvalidationMark('invite')
-    } catch (error) {
-      markForInvalidation('invite')
-      console.error(error)
-      return errorResponse
-    }
-  }
-  
-  return getCacheEntry('invite').cachedValue
-}
-
 export const updateUserName = async (name): Promise<{ error?: string; }> => {
   try {
     const options = {

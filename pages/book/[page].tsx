@@ -20,8 +20,8 @@ export const getServerSideProps = withSession(async function (props) {
     }
 
     if (sessionId) {
-      const { exists } = await getSession({ sessionId })
-      if (!exists) {
+      const { hash } = await getSession({ sessionId })
+      if (!hash) {
         return { props: { locked: true } }
       }
     }

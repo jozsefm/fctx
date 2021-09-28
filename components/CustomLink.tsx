@@ -7,7 +7,7 @@ import {
 import NextLink from 'next/link'
 import { useCallback, useState } from 'react'
 
-export const CustomLink = ({ children, to, target = null }) => {
+export const CustomLink = ({ children, to, target = null, b = null, h = null }) => {
   const [hovering, setHovering] = useState(false)
   const onEnter = useCallback(() => setHovering(true), [])
   const onLeave = useCallback(() => setHovering(false), [])
@@ -18,10 +18,10 @@ export const CustomLink = ({ children, to, target = null }) => {
         <Box
           pos='absolute'
           display='inline-block'
-          bottom='15%'
+          bottom={`${b ? b : '15'}%`}
           left='0'
           width='100%'
-          height={hovering ? '70%' : '15%'}
+          height={hovering ? '70%' : `${h ? h : '15'}%`}
           backgroundColor='blue.500'
           opacity='0.4'
           transition='height 150ms ease-in-out'

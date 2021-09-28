@@ -1,7 +1,7 @@
 import { getUserWithSupabase } from 'lib/server/supabase'
 
 
-export const getUser = async ({ hash, email }: { hash?, email? }) => {
-  const { data, error } = await getUserWithSupabase({ hash, email, query : hash ? 'sessionLimit, confirmed' : 'hash, name' })
+export const getUser = async({ hash, email, info = false }: { hash?, email?, info? }) => {
+  const { data, error } = await getUserWithSupabase({ hash, email, query : hash ? info ? 'email, name, role, discordInvite, sessionLimit, updateToken' : 'sessionLimit, confirmed' : 'hash, name' })
   return { user: data && data.length && data[0], error }
 }

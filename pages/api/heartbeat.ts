@@ -37,13 +37,13 @@ export default withSession(async (req, res) => {
     return res.end()
   }
 
-  const { exists, error } = await getSession({ sessionId })
+  const { hash, error } = await getSession({ sessionId })
   if (error) {
     logger.send({ message: 'Problem querying new session', db: 'supabase', error})
     return res.status(500).json({ message: '014 -- Database error while heartbeat.' })
   }
 
-  if (!exists) {
+  if (!hash) {
     try {
       req.session.destroy()
     } catch (error) {
@@ -51,5 +51,5 @@ export default withSession(async (req, res) => {
     }
   }
   
-  return res.status(200).json({ loggedIn: exists })
+  return res.status(200).json({ loggedIn: Boolean(hash) })
 })
