@@ -6,7 +6,7 @@ export const SERVER_ERROR = `An unexpected issue happened on the backend system!
 const INVITE_ERROR =  `Something was wrong with your invitation data, please make sure it was not used before or didn't expire.`
 
 export const errorMap = {
-  '001': CLIENT_ERROR,
+  '001': 'Failed to log in. Please check your access link.',
   '002': CLIENT_ERROR,
   '003': CLIENT_ERROR,
   '004': CLIENT_ERROR,

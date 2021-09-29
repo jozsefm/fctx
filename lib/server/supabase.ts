@@ -235,6 +235,31 @@ export const deleteSessionsWithSupabase = async ({ hash, optional = true }) => {
   }
 }
 
+export const deleteUserWithSupabase = async ({ hash }) => {
+  try {
+    let { data, error } = await supabase
+      .from('Users')
+      .delete()
+      .eq('hash', hash)
+    
+    let failed = false
+
+    if (error) {
+      failed = true
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error })
+    }
+
+    if (data?.length !== 1) {
+      failed = true
+      pushLog({ message: 'The data to delete was not found in the DB' })
+    }
+    return { error: failed }
+  } catch (error) {
+    pushLog({ message: 'Failed to delete user', db: 'supabase', error })
+    return { error: true }
+  }
+}
+
 export const updateHashWithSupabase = async ({ hash, newHash }) => {
   try {
     let { data, error } = await supabase

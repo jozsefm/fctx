@@ -89,6 +89,14 @@ export const validateRequestData = (req, logger) => {
   return { OK: true, data }
 }
 
+export const validateName = (name, logger) => {
+  if (!name || typeof name !== 'string' || !name.length || name.length > 100) {
+    logger.send({ message: `Bad request - invalid name - likely a bot or attacker`, severity: 'ATTACK' })
+    return { status: 400, message: '037 -- Wrong request'}
+  }
+
+  return { OK: true }
+}
 
 export const validateEmail = (email, logger) => {
   if (typeof email !== 'string') {

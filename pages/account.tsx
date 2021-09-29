@@ -4,7 +4,7 @@ import Head from 'components/Head'
 import { Ref, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { IoPersonOutline, IoTrashBinSharp } from 'react-icons/io5'
 import { UserContext } from 'contexts/UserProvider'
-import { cancelEmailChange, deleteUser, updateEmailAddress, updateUserName } from 'lib/services/profileClientService'
+import { cancelEmailChange, deleteAccount, updateEmailAddress, updateUserName } from 'lib/services/profileClientService'
 import { BiEdit, BiIdCard, BiQuestionMark } from 'react-icons/bi'
 import { HiOutlineMail } from 'react-icons/hi'
 import { ActionButton } from 'elements/Button'
@@ -255,7 +255,7 @@ export default function MyAccount({ data, error }) {
 
   const onDeleteAccount = useCallback(async () => {
     setDeletingUser(true)
-    const { error } = await deleteUser()
+    const { error } = await deleteAccount()
     setDeletingUser(false)
 
     if (error) {

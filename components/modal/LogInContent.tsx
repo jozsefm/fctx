@@ -85,8 +85,6 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
       setLoginProgress(true)
       if (remember) {
         storeHash(hashCode)
-      } else {
-        deleteHash() // to clean up an existing stored hash, if they don't want to keep it further.
       }
       const { status, message } = await login({hash: hashCode})
       setLoginProgress(false)
@@ -102,6 +100,13 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
   }, [hashCode, onModalClose, router, remember])
 
   const onCheckboxChange = useCallback((event) => {
+    const checked = event.target.checked
+    if (!checked) {
+      deleteHash()
+      setHashCode(null)
+      hashRef.current.value = ''
+      setStoredHash(false)
+    }
     setRemember(event.target.checked)
   }, [])
 

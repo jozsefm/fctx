@@ -11,7 +11,14 @@ export const authHandler = async (hash, logger) => {
     return { status: 500, message: '014 -- Database error while authenticating.' }
   }
 
-  const { sessionLimit, confirmed } = res.user
+  const { user } = res
+
+  if (!user) {
+    logger.send({ message: 'Login attempt for non-existent user', severity: 'WARNING'})
+    return { status: 500, message: '001 -- Auth error' }
+  }
+
+  const { sessionLimit, confirmed } = user
   if (typeof sessionLimit === 'undefined' || typeof confirmed === 'undefined') {
     return { status: 500, message: '014 -- Database error while authenticating.' }
   }

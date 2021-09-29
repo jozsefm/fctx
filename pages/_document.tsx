@@ -5,9 +5,9 @@ const bodyCss = {
   overflow: 'var(--body-overflow, auto)'
 }
 
-let canonical
+let canonical 
 export default class MyDocument extends Document {
-  static async getInitialProps(ctx) {
+  static async getInitialProps(ctx) { // Document's getInitialProps function is not called during client-side transitions, nor when a page is statically optimized.
     const initialProps = await Document.getInitialProps(ctx)
     canonical = process.env.VERCEL_URL !== 'fullcontextdevelopment.com' ? `https://fullcontextdevelopment.com${ctx.asPath}` : null
     return { ...initialProps }
@@ -29,6 +29,7 @@ export default class MyDocument extends Document {
           <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&display=swap" rel="stylesheet" />
           <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
           {canonical && <link rel="canonical" href={canonical} />}
+          {canonical && <meta name="robots" content="noindex" />}
         </Head>
         <body style={bodyCss}>
           <script src='/noflash.js' />

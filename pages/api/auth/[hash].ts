@@ -49,7 +49,6 @@ export default withSession(async (req, res) => {
 
   const { OK, id, status, message } = await authHandler(hash, logger)
   if (!OK) {
-    logger.send({ message: 'Reached the session limit'})
     if (method === 'GET') {
       return res.redirect('../../limit')
     }

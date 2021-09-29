@@ -125,7 +125,7 @@ export const cancelEmailChange = async (): Promise<any> => {
   }
 }
 
-export const deleteUser = async (): Promise<any> => {
+export const deleteAccount = async (): Promise<any> => {
   try {
     const options = {
       method: 'POST'
