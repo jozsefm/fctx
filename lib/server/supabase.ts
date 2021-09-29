@@ -269,6 +269,23 @@ export const updateNameWithSupabase = async ({ hash, name }) => {
   }
 }
 
+export const updateUserWithSupabase = async ({ hash, token, update } : { hash?, token?, update}) => {
+  try {
+    let { data, error } = await supabase
+      .from('Users')
+      .update(update)
+      .eq(`${hash ? 'hash' : 'updateToken'}`, hash ? hash : token)
+    
+    if (error) {
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error })
+    }
+    return { error: !!error || data?.length !== 1 }
+  } catch (error) {
+    pushLog({ message: 'Failed to update user', db: 'supabase', error })
+    return { error: true }
+  }
+}
+
 export const storeResetTokenWithSupabase = async ({ token, email }) => {
   try {
     let { error } = await supabase
@@ -289,11 +306,11 @@ export const storeResetTokenWithSupabase = async ({ token, email }) => {
   }
 }
 
-export const getResetTokenWithSupabase = async ({ token }) => {
+export const getUpdateTokenWithSupabase = async ({ token }) => {
   try {
     let { data, error } = await supabase
       .from('DataUpdates')
-      .select('created_at, current')
+      .select('created_at, current, new')
       .eq('token', token)
     
     if (error) {
@@ -301,12 +318,12 @@ export const getResetTokenWithSupabase = async ({ token }) => {
     }
     return { data, error: Boolean(error) }
   } catch (error) {
-    pushLog({ message: 'Failed to query reset token', db: 'supabase', error })
+    pushLog({ message: 'Failed to query update token', db: 'supabase', error })
     return { error: true }
   }
 }
 
-export const deleteResetTokenWithSupabase = async ({ token, optional = true }) => {
+export const deleteUpdateTokenWithSupabase = async ({ token, optional = true }) => {
   try {
     let { data, error } = await supabase
       .from('DataUpdates')
@@ -325,7 +342,7 @@ export const deleteResetTokenWithSupabase = async ({ token, optional = true }) =
     }
     return { error: failed }
   } catch (error) {
-    pushLog({ message: 'Failed to delete reset token', db: 'supabase', error })
+    pushLog({ message: 'Failed to delete update token', db: 'supabase', error })
     return { error: true }
   }
 }

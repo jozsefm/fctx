@@ -1,131 +1,107 @@
 import withSession from 'lib/server/withSession'
-import { query as q } from 'faunadb'
-import { faunaRemoveEmailUpdateData, serverClient } from '../../../lib/server/faunaDb'
-import { getLogger } from '../../../lib/server/logger'
-import { TIME_LIMIT } from '../../../constants/registrationStatus'
-import { isAllowed, resetLimit } from 'lib/server/rateLimiter'
-import { checkSessionUser } from 'lib/api/general'
-import { dbQueryUserByAccountId, dynamoUpdateEmailAddress } from 'lib/server/dynamoDb'
+import { getLogger } from 'lib/server/logger'
+import { checkRateLimit } from 'lib/server/rateLimiter'
+import { validateSession, validateToken } from 'lib/api/general'
+import { HOUR_IN_MILIS } from 'constants/generic'
+import { getUpdateToken } from 'lib/db/getUpdateToken'
+import { deleteUpdateToken } from 'lib/db/deleteUpdateToken'
+import { updateUser } from 'lib/db/updateUser'
+import { getServerFingerprint } from 'lib/server/serverFingerprint'
+
+const allowedMethods = ['GET']
 
 export default withSession(async (req, res) => {
+  let vr // validation result
+  let result // of DB calls
   const updateToken = req.query?.updateToken
   const emailToken = req.query?.token
-  const logger = getLogger({ worker: 'UPDATE_EMAIL' })
-  const sessionUser = req.session?.get('user')
-  const { sessionError } = checkSessionUser({ sessionUser, logger, noAttack: true })
 
-  if (sessionError) {
-    return res.redirect(`../../error/update-email-session`)
-  }
+  const logger = getLogger({ worker: 'EMAIL_UPDATE' })
+  const serverFingerPrint = getServerFingerprint(req.headers)
+  const method = req.method
 
-  if (req.method !== 'GET') {
-    logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'ATTACK' })
+  logger.config({ serverFingerPrint })
+
+  if (!allowedMethods.includes(method)) {
+    logger.send({ message: `Wrong method access attempt: ${method}`, serverFingerPrint, severity: 'ATTACK' })
     return res.end()
   }
 
-  if (!updateToken || !emailToken) {
-    logger.send({ message: `Confirm email update attempt without updateEmailToken: ${!updateToken} and/or emailToken: ${!emailToken}`, severity: 'ATTACK'})
-    return res.end()
+  const rateLimitConfig = {
+    shortTermLimit: 30,
+    longTermLimit: 600,
+    shortTermTTL: 60,
+    longTermTTL: 24 * 60 * 60,
+    type: 'update-email',
+    logger,
+    id: serverFingerPrint
   }
 
-  if (!updateToken.length || updateToken.length > 36) {
-    logger.send({ message: `UpdateToken doesn't match the format`, severity: 'ATTACK'})
-    return res.end()
+  const { allow } = await checkRateLimit(rateLimitConfig)
+  if (!allow) res.redirect(`../../error/update-email-limit-exceeded`)
+
+  vr = validateToken(updateToken, logger)
+  if (!vr.OK) {
+    return res.redirect('../../error/update-emai')
   }
 
   logger.config({
     updateToken
   })
 
+  vr = validateToken(emailToken, logger)
+  if (!vr.OK) {
+    return res.redirect('../../error/update-emai')
+  }
+
   if (emailToken !== process.env.EMAIL_TOKEN) {
     logger.send({ message: `Confirm email update attempt with wrong emailToken`, severity: 'ATTACK'})
-    return res.end()
+    return res.redirect('../../error/update-emai')
   }
 
-  //-------------- RATE LIMITING START -----------------
+  result = await getUpdateToken({ token: updateToken })
 
-  const { allow } = await isAllowed(updateToken, 'updateEmail', logger)
+  if (result.error) {
+    return res.redirect('../../error/update-emai')
+  }
   
-  if (!allow) {
-    return res.redirect(`../../error/update-email-limit-exceeded`)
+  if (!result.update) {
+    logger.send({ message: 'The used token is not found', severity: 'ATTACK' })
+    return res.redirect('../../error/token-not-found-or-already-used')
   }
 
-  //-------------- RATE LIMITING END -------------------
+  const { update } = result
 
-  let user: any
-  try {
-    user = await serverClient.query(q.Get(q.Match(q.Index('user_by_updateEmailToken'), updateToken)))
+  const { new: newEmail } = update
 
-    if (user?.data?.email) { 
-      logger.config({
-        by: user.data.email
-      })
-    }
-
-    const expiryStart = user.data?.updateEmailExpiryStart
+  const createdAt = update['created_at']
+  if (createdAt) {
+    const then = new Date(createdAt).getTime()
     const now = Date.now()
-    const expired = (now - expiryStart) > TIME_LIMIT
-    if (expired) {
-      // TODO on that page offer to resend a confirm email
-      logger.send({message: `The user: ${user?.data?.email} tried to change their email address using an expired link`, expiryStart})
+    if ((now - then) > HOUR_IN_MILIS) {
+      const { error } = await deleteUpdateToken({ token: updateToken })
+
+      if (error) {
+        return res.redirect('../../error/update-emai')
+      }
+
       return res.redirect(`../../error/update-email-expired`)
     }
-  } catch (error) {
-    if (error && error.name === 'NotFound') {
-      logger.send({message: `Attempt to confirm an email update using a non-existent updateEmailToken`, error})
-      return res.redirect('../../error/update-emai')
-    } else {
-      logger.send({message: `Error while querying the user by updateEmailToken`, error, db: 'fauna'})
-      return res.redirect('../../error/update-emai')
-    }
-  }
-
-  let dynamoUser
-  try {
-    dynamoUser = await dbQueryUserByAccountId(user.data.email)
-    if (!dynamoUser?.Items?.[0]) {
-      logger.send({ message: `Didn't find the user in Dynamo that is stored in Fanuna`, severity: 'FATAL' })
-      return res.redirect('../../error/update-emai')
-    }
-    dynamoUser = dynamoUser.Items[0]
-  } catch (error) {
-    logger.send({ message: `Error while querying user data for email address update.`, error, db: 'dynamo' })
+  } else {
+    logger.send({ message: 'No created_at date stored', severity: 'ERROR' })
     return res.redirect('../../error/update-emai')
   }
 
-  try {
-    await dynamoUpdateEmailAddress(dynamoUser)
-  } catch (error) {
-    logger.send({ message: `Failed to update`, error, db: 'dynamo' })
-    return res.redirect('../../error/update-emai')
+  result = await updateUser({ token: updateToken, update: { updateToken: null, email: newEmail } })
+  
+  if (result.error) {
+    return res.redirect('../../error/email-already-registered')
   }
 
-  try {
-    await faunaRemoveEmailUpdateData(user)
-  } catch (error) {
-    logger.send({ message: `Error while removing email update token of a user`, error, db: 'fauna' })
-    
-    // try to restore DyanmoDB state
-    try {
-      await dynamoUpdateEmailAddress(dynamoUser, dynamoUser.newEmail.S)
-    } catch (error) {
-      logger.send({ message: `Error while restoring updated email address`, error, db: 'dynamo', severity: 'FATAL' })
-    }
+  // At this point it doesn't make sense to fail the process even if we couldn't delete the reset token so no try-catch
+  await deleteUpdateToken({ token: updateToken })
 
-    return res.redirect('../../error/update-emai')
-  }
-
-  const { newEmail, ...userData } = sessionUser
-
-  req.session.set('user', {
-    ...userData,
-    userEmail: dynamoUser.newEmail.S
-  })
-
-  await req.session.save()
-  await resetLimit(updateToken, 'updateEmail', logger)
-
-  logger.send({ message: `Success changing user email address` })
+  logger.send({ message: `Success` })
   
   return res.redirect(`../../account?action=updated-email`) //TODO give some feedback
 

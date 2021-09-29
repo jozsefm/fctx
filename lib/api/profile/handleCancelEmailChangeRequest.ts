@@ -1,67 +1,45 @@
-import { authorizeOwnUser, checkSessionUser } from '../general'
-import { query as q } from 'faunadb'
-import { dynamoGetUser, dynamoSetNewEmail } from 'lib/server/dynamoDb'
-import { faunaRemoveEmailUpdateData } from 'lib/server/faunaDb'
-import { DEFAULT_GROUP_NAME } from 'constants/generic'
+import { validateSession } from '../general'
+import { getUser } from 'lib/db/getUser'
+import { updateUser } from 'lib/db/updateUser'
+import { deleteUpdateToken } from 'lib/db/deleteUpdateToken'
 
 export const handleCancelEmailChangeRequest = async (req, logger): Promise<any> => {
-  let vr //validation result
-  const sessionUser = req.session?.get('user')
-  const { sessionError, accountId, userEmail, orgData, teamData, ref } = checkSessionUser({ sessionUser, logger })
-
-  if (sessionError) {
-    return { status: 400, message: sessionError }
-  }
-  vr = await authorizeOwnUser({ accountId, email: userEmail, ref: q.Ref(q.Collection('Users'), ref['@ref'].id), logger })
+  let vr, result //validation result
+  const sessionId = req.session?.get('session')
+  vr = await validateSession(sessionId)
   if (!vr.OK) return { status: vr.status, message: vr.message }
 
-  const { dynaUser, faunaUser } = vr
+  const { hash } = vr
 
   logger.config({
-    by: accountId
+    hash
   })
 
-  let orgHandler = DEFAULT_GROUP_NAME, teamHandler = DEFAULT_GROUP_NAME
-  
-  if (orgData) {
-    orgHandler = orgData.orgHandler
-  }
+  result = await getUser({ hash, info: true })
 
-  if (teamData) {
-    teamHandler = teamData.teamHandler
-  }
-
-  let existingUser
-  try {
-    existingUser = await dynamoGetUser(userEmail, orgHandler + '/' + teamHandler)
-  } catch (error) {
-    logger.send({ message: `Failed to update`, error, db: 'dynamo' })
+  if (result.error) {
+    logger.send({ message: `Failed to update`, severity: 'ERROR' })
     return { status: 500, message: '079 -- Database error' }
   }
 
-  if (!existingUser.Item) {
+  const { user } = result
+
+  if (!user) {
     logger.send({ message: `Tried the operation on non existent user`, severity: 'ATTACK' })
     return { status: 403, message: 'Stop right there, criminal scum!' }
   }
 
-  try {
-    await dynamoSetNewEmail({ dynaUser, remove: true })
-  } catch (error) {
-    logger.send({ message: `Failed to update`, error, db: 'dynamo' })
-    return { status: 500, message: '079 -- Database error' }
-  }
- 
-  try {
-    await faunaRemoveEmailUpdateData(faunaUser)
-  } catch (error) {
-    logger.send({ message: `Error while removing email update token of a user`, error, db: 'fauna' })
+  result = await updateUser({ hash, update: { updateToken: null } })
+  
+  if (result.error) {
     return { status: 500, message: '079 -- Database error' }
   }
 
-  const { newEmail, ...updatedSessionUser } = sessionUser
+  result = await deleteUpdateToken({ token: user.updateToken })
 
-  req.session.set('user', updatedSessionUser)
-  await req.session.save()
+  if (result.error) {
+    return { status: 500, message: '079 -- Database error' }
+  }
 
   logger.send({ message: `Success` })
   return { status: 200, message: 'OK'}

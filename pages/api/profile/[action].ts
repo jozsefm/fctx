@@ -1,28 +1,48 @@
 import withSession from 'lib/server/withSession'
-import { generalRequestHandler } from 'lib/api/general'
+import { validateAction, validateRequest } from 'lib/api/general'
 import { handleUpdateUserNameRequest } from 'lib/api/profile/handleUpdateUserNameRequest'
 import { handleUpdateEmailRequest } from 'lib/api/profile/handleUpdateEmailRequest'
 import { handleDeleteProfileRequest } from 'lib/api/profile/handleDeleteProfileRequest'
 import { handleCancelEmailChangeRequest } from 'lib/api/profile/handleCancelEmailChangeRequest'
+import { checkRateLimit } from 'lib/server/rateLimiter'
 
 const actionTypes = ['update-name', 'update-email', 'delete-account', 'cancel-email']
 const allowedMethods = ['POST']
 
 export default withSession(async (req, res) => {
-  const { end, status, message, action, logger } = generalRequestHandler({
+  let vr // validation result
+  vr = validateRequest({
     req,
-    actionTypes,
     allowedMethods,
     worker: 'PROFILE'
   })
 
-  if (end) {
+  if (vr.end) {
     return res.end()
   }
 
-  if (status) {
-    return res.status(status).json({ message })
+  const { id, logger } = vr
+
+  vr = validateAction(req, actionTypes, logger)
+  
+  if (vr.end) {
+    return res.end()
   }
+
+  const { action } = vr
+
+  const rateLimitConfig = {
+    shortTermLimit: 10,
+    longTermLimit: 20,
+    shortTermTTL: 60,
+    longTermTTL: 24 * 60 * 60,
+    type: 'profile',
+    logger,
+    id
+  }
+
+  const { allow } = await checkRateLimit(rateLimitConfig)
+  if (!allow) res.end()
 
   if (action === 'update-name') {
     const { status, message } = await handleUpdateUserNameRequest(req, logger)

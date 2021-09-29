@@ -11,3 +11,4 @@ export const TEAM_STATUS = {
   PENDING: 'pending'
 }
 
+export const HOUR_IN_MILIS = 60 * 60 * 1000

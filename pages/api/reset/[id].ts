@@ -3,15 +3,15 @@ import { getServerFingerprint } from 'lib/server/serverFingerprint'
 import { getLogger } from 'lib/server/logger'
 import withSession from 'lib/server/withSession'
 import { validateToken } from 'lib/api/general'
-import { getResetToken } from 'lib/db/getResetToken'
+import { getUpdateToken } from 'lib/db/getUpdateToken'
 import { getUser } from 'lib/db/getUser'
 import { updateHash } from 'lib/db/updateHash'
 import { deleteSessions } from 'lib/db/deleteSessions'
 import { sendNewHash } from 'lib/server/sendEmail'
-import { deleteResetToken } from 'lib/db/deleteResetToken'
+import { deleteUpdateToken } from 'lib/db/deleteUpdateToken'
+import { HOUR_IN_MILIS } from 'constants/generic'
 
 const allowedMethods = ['GET']
-const HOUR_IN_MILIS = 60 * 60 * 1000
 
 export default withSession(async (req, res) => {
   const logger = getLogger({ worker: 'RESET' })
@@ -26,8 +26,8 @@ export default withSession(async (req, res) => {
   }
 
   const rateLimitConfig = {
-    shortTermLimit: 3,
-    longTermLimit: 6,
+    shortTermLimit: 30,
+    longTermLimit: 600,
     shortTermTTL: 60,
     longTermTTL: 24 * 60 * 60,
     type: 'reset',
@@ -43,35 +43,34 @@ export default withSession(async (req, res) => {
   const emailToken = req.query?.token
 
   if (emailToken !== process.env.EMAIL_TOKEN) {
-    logger.send({ message: 'Invalid email-token used, first 32 chars recorded.', token: emailToken?.slice?.(0, 32), severity: 'ATTACK' })
+    logger.send({ message: 'Invalid email-token used, first 36 chars recorded.', token: emailToken?.slice?.(0, 36), severity: 'ATTACK' })
     return res.redirect('../../access-link?state=error')
   }
 
   let vr = validateToken(id, logger)
   if (!vr.OK) {
-    logger.send({ message: 'Invalid token used, first 32 chars recorded.', token: id?.slice?.(0, 32), severity: 'ATTACK' })
     return res.redirect('../../access-link?state=error')
   }
 
   logger.config({ token: id })
 
-  const { token, error: rtError } = await getResetToken({ token: id })
+  const { update, error: rtError } = await getUpdateToken({ token: id })
 
   if (rtError) {
     return res.redirect('../../access-link?state=error')
   }
 
-  if (!token) {
+  if (!update) {
     logger.send({ message: 'The used token is not found', severity: 'ATTACK' })
     return res.redirect('../../access-link?state=error')
   }
 
-  const createdAt = token['created_at']
+  const createdAt = update['created_at']
   if (createdAt) {
     const then = new Date(createdAt).getTime()
     const now = Date.now()
     if ((now - then) > HOUR_IN_MILIS) {
-      const { error } = await deleteResetToken({ token: id })
+      const { error } = await deleteUpdateToken({ token: id })
 
       if (error) {
         return res.redirect('../../access-link?state=error')
@@ -84,7 +83,7 @@ export default withSession(async (req, res) => {
     return res.redirect('../../access-link?state=error')
   }
 
-  const email = token.current
+  const email = update.current
 
   const { user, error: getError } = await getUser({ email })
   const { hash, name } = user
@@ -114,7 +113,7 @@ export default withSession(async (req, res) => {
   }
 
   // At this point it doesn't make sense to fail the process even if we couldn't delete the reset token so no try-catch
-  await deleteResetToken({ token: id })
+  await deleteUpdateToken({ token: id })
 
   const buff = Buffer.from(newHash, 'utf-8')
   const base64Hash = buff.toString('base64')

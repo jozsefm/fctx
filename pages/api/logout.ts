@@ -6,17 +6,11 @@ import withSession from 'lib/server/withSession'
 const allowedMethods = ['POST']
 
 export default withSession(async (req, res) => {
-  let vr
-  vr = validateRequest({ req, allowedMethods, worker: 'LOGOUT' })
-  if (!vr.OK) {
-    const { end, status, message } = vr
-    if (end) {
-      return res.end()
-    }
-    return res.status(status).json({ message })
+  const { end, id, logger } = validateRequest({ req, allowedMethods, worker: 'LOGOUT'})
+  
+  if (end) {
+    return res.end()
   }
-
-  const { id, logger } = vr
 
   const rateLimitConfig = {
     shortTermLimit: 50,

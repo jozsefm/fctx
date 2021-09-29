@@ -100,7 +100,7 @@ export const errorMap = {
   '091': CLIENT_ERROR, // The user to delete was not found in Fauna
   '092': SERVER_ERROR, // Either Fauna or Dynamo died during user account deletion
   '093': 'You are already logged in from the maximum number of allowed devices, please log out elsewhere to be able to access the book from here.',
-  '094': CLIENT_ERROR, //  Invalid hash used to attempt login
+  '094': 'Invalid access code', //  Invalid hash used to attempt login
   '095': SERVER_ERROR, //  Various database errors at hash reset sending
   '096': SERVER_ERROR, //  Failed to deliver hash reset request email to recipient
 }

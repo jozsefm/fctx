@@ -1,7 +1,5 @@
 import isAuthorized from 'lib/server/devAuthorizer'
 import { isValidByProEmailValidator } from 'lib/emailValidator'
-import { faunaGetSessionsByRef, faunaGetUserByRef } from 'lib/server/faunaDb'
-import { dbQueryUserByAccountId } from 'lib/server/dynamoDb'
 import { getLogger } from 'lib/server/logger'
 import { isEmailBurner } from 'burner-email-providers'
 import { pageIds } from 'constants/pageIds'
@@ -91,131 +89,6 @@ export const validateRequestData = (req, logger) => {
   return { OK: true, data }
 }
 
-export const validatePromoteParam = (promote, logger) => {
-  if (typeof promote === 'undefined' || typeof promote !== 'boolean') {
-    logger.send({ message: 'Bad request - invalid promote parameter', severity: 'ATTACK' })
-    return { status: 400, message: `046 -- Invalid request` }
-  }
-
-  return { OK: true }
-}
-
-type GeneralRequestParams = {
-  req,
-  allowedMethods,
-  actionTypes?,
-  worker
-}
-
-export const generalRequestHandler = ({
-  req,
-  allowedMethods,
-  actionTypes,
-  worker
-}: GeneralRequestParams) => {
-  const action = req.query?.action as string // It can be a string[] as well per official type declaration
-  const userId = req.session?.get('user')?.accountId
-  const userType = userId ? 'registered' : 'anonim'
-  const identity = userId
-  const sessionId = req.cookies['fcd-session-id']
-  // TODO check userType and identity are valid befor setting them
-  const logger = getLogger({ worker, userType, identity, sessionId })
-
-  if (!allowedMethods.includes(req.method)) {
-    logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
-    return { end: true }
-  }
-
-  if (actionTypes && !action) {
-    logger.send({message: `Access attempt without action`, severity: 'WARNING' })
-    return { end: true }
-  }
-
-  if (actionTypes && !actionTypes.includes(action)) {
-    logger.send({ message: `Bad request - wrong action: ${action.slice(0, 30)}`, severity: 'WARNING' })
-    return { status: 400, message: '004 -- Wrong action'}
-  }
-
-  logger.config({action})
-
-  if (!isAuthorized(req)) {
-    logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
-    return { end: true }
-  }
-
-  if (!sessionId || !userType) {
-    logger.send({ message: `Access attempt without sessionId`, severity: 'WARNING' })
-    return { end: true }
-  }
-
-  return { action, logger }
-}
-
-export const authorizeOwnUser = async ({ ref, accountId, email, logger }) => {
-  try {
-    const sessions: any = await faunaGetSessionsByRef(ref)
-    if (!sessions?.data?.length) {
-      logger.send({ message: `No user session was found in the DB for the ref from request session`, severity: 'ATTACK'})
-      return { status: 400, message: `076 -- Invalid data` }
-    }
-  } catch (error) {
-    if (error && error.name === 'NotFound') {
-      logger.send({ message: `Didn't find a session in the DB for the user that initiated the request`, db: 'fauna', severity: 'ATTACK' })
-      return { status: 400, message: `076 -- Not found` }
-    } else {
-      logger.send({ message: `Error while querying session data for own user authorization check.`, error, db: 'fauna' })
-      return { status: 500, message: `077 -- Database error` }
-    }
-  }
-
-  let user
-  try {
-    user = await faunaGetUserByRef(ref)
-  } catch (error) {
-    if (error && error.name === 'NotFound') {
-      logger.send({ message: `Didn't find the user in the DB that initiated the request`, db: 'fauna', severity: 'ERROR' })
-      return { status: 400, message: `047 -- Not found` }
-    } else {
-      logger.send({ message: `Error while querying user data for own user authorization check.`, error, db: 'fauna' })
-      return { status: 500, message: `077 -- Database error` }
-    }
-  }
-
-  if (user.data.email !== accountId) {
-    logger.send({ message: `User accountId stored in Fauna doesn't match accountId in session`, severity: 'ATTACK' })
-    return { status: 400, message: `078 -- Not found` }
-  }
-
-  let dynamoUserData
-  try {
-    const dynamoUser = await dbQueryUserByAccountId(accountId)
-    if (!dynamoUser?.Items?.[0]) {
-      logger.send({ message: `Didn't find the user in Dynamo that is stored and verified in Fanuna`, severity: 'FATAL' })
-      return { status: 400, message: `078 -- Not found` }
-    }
-
-    dynamoUserData = dynamoUser.Items[0]
-
-    if (dynamoUserData.email.S !== email) {
-      logger.send({ message: `Email address stored in DynamoDB doesn't match email in session`, severity: 'ATTACK' })
-      return { status: 400, message: `078 -- Not found` }
-    }
-  } catch (error) {
-    logger.send({ message: `Error while querying user data for own user authorization check.`, error, db: 'dynamo' })
-    return { status: 500, message: `077 -- Database error` }
-  }
-
-  return { OK: true, dynaUser: dynamoUserData, faunaUser: user }
-}
-
-export const validateName = (name, logger) => {
-  if (!name || typeof name !== 'string' || name.length > 100) {
-    logger.send({ message: `Bad request - invalid name - likely a bot or attacker`, severity: 'ATTACK' })
-    return { status: 400, message: '037 -- Wrong request'}
-  }
-
-  return { OK: true }
-}
 
 export const validateEmail = (email, logger) => {
   if (typeof email !== 'string') {
@@ -304,11 +177,7 @@ export const validateAction = (req, allowedActions, logger) => {
   return { OK: true, action }
 }
 
-export const validateRequest = ({
-  req,
-  allowedMethods,
-  worker,
-}: GeneralRequestParams) => {
+export const validateRequest = ({ req, allowedMethods, worker, skipAuthorization = false }) => {
   const sessionId = req.cookies['fcd-session-id']  // the second option is for signup which is called from the client and doesn't follow the structure of the internal calls from the Captcha API
   const deviceId = req.cookies['fcd-device-id']
   // TODO check userType and sessionId are valid befor setting them
@@ -319,7 +188,7 @@ export const validateRequest = ({
     return { end: true }
   }
 
-  if (!isAuthorized(req)) {
+  if (!skipAuthorization && !isAuthorized(req)) {
     logger.send({ message: `Unauthorized access attempt`, severity: 'ATTACK' })
     return { end: true }
   }

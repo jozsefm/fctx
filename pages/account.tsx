@@ -21,7 +21,6 @@ import { getSession } from 'lib/db/getSession'
 import { getLogger } from 'lib/server/logger'
 import { getUser } from 'lib/db/getUser'
 import { CustomLink } from 'components/CustomLink'
-import { normalize } from 'lib/normalizeString'
 import { getUpdate } from 'lib/db/getUpdate'
 
 export const getServerSideProps = withSession(async function (props) {
@@ -48,6 +47,15 @@ export const getServerSideProps = withSession(async function (props) {
   }
 
   const result = await getUser({ hash, info: true })
+  if (result.error) {
+    logger.send({ message: 'Failed to get user for Profile', error: result.error })
+      return {
+        props: {
+          data: {},
+          error: true
+        }
+      }
+  }
   const { user } = result
 
   let newEmail = null
@@ -55,16 +63,22 @@ export const getServerSideProps = withSession(async function (props) {
     const { update, error } = await getUpdate({ token: user.updateToken })
 
     if (error) {
-      logger.send({ message: 'Failed to render Profile', severity: 'ERROR' })
+      logger.send({ message: 'Failed to render Profile', error })
       return {
         props: {
+          data: {},
           error: true
         }
       }
     }
 
-    const { new: address } = update
-    newEmail = address
+    if (!update) { // it is an inconsistent state that should not happen.
+      logger.send({ message: 'No update found for update-token in User record', token: user.updateToken, severity: 'ERROR' })
+      newEmail = null
+    } else {
+      const { new: address } = update
+      newEmail = address
+    }
   }
     
   return {
@@ -115,6 +129,7 @@ export default function MyAccount({ data, error }) {
   const [ savingName, setSavingName ] = useState(false)
   const [ savingEmail, setSavingEmail ] = useState(false)
   const [ deletingUser, setDeletingUser ] = useState(false)
+  const [ cancellingEmail, setCancellingEmail ] = useState(false)
   const toast = useToast()
 
   // This maxW sets the width of the whole page.
@@ -217,6 +232,7 @@ export default function MyAccount({ data, error }) {
 
   const CancelChangingEmailRenderFn = useCallback((openTooltip, closeTooltip) => {
     return <ActionButton
+      {...(cancellingEmail ? { isLoading: true} : null)}
       leftIcon={<ImCancelCircle fontSize='1.2rem' />}
       variant='outline'
       size='sm'
@@ -225,7 +241,7 @@ export default function MyAccount({ data, error }) {
       onMouseLeave={closeTooltip}
       onClick={onCancelEmailChange}
     />
-  }, [])
+  }, [cancellingEmail])
 
   const ExplainRenderFn = useCallback((openPopup) => {
     return <ActionButton
@@ -306,7 +322,7 @@ export default function MyAccount({ data, error }) {
   }, [profile])
 
   const onCancelEmailChange = useCallback(async () => {
-    setSavingEmail(true)
+    setCancellingEmail(true)
     const { message } = await cancelEmailChange()
     if (message) {
       toast({
@@ -320,8 +336,7 @@ export default function MyAccount({ data, error }) {
       const { newEmail, ...updatedProfile } = profile
       setProfile(updatedProfile)
     }
-    setSavingEmail(false)
-    setEditingEmail(false)
+    setCancellingEmail(false)
   }, [])
 
   useEffect(() => {
@@ -568,7 +583,9 @@ export default function MyAccount({ data, error }) {
                           You start by setting the new one here. We will send a confirmation email to that address.
                           Once you validate the change by using the link in the message, you will be able to
                           log in to your account with the new email.
-                          If the process fails you can try again by changing the address here.'
+                          If the process fails you can try again by changing the address here.
+                          You can cancel the change with the "X" button, that will invalidate the code sent in the
+                          confirmation email.'
                       >
                         {ExplainRenderFn}
                       </Explanation>

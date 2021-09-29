@@ -12,17 +12,12 @@ const allowedMethods = ['POST']
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
   let vr //validation results
-  
-  vr = validateRequest({ req, allowedMethods, worker: 'ACCOUNT-NEXT'})
-  if (!vr.OK) {
-    const { end, status, message } = vr
-    if (end) {
-      return res.end()
-    }
-    return res.status(status).json({ message })
-  }
 
-  const { id, logger } = vr
+  const { end, id, logger } = validateRequest({ req, allowedMethods, worker: 'ACCOUNT'})
+  
+  if (end) {
+    return res.end()
+  }
 
   vr = validateAction(req, actionTypes, logger)
   if (!vr.OK) {
