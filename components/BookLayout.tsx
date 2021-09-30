@@ -76,8 +76,11 @@ const globalCss = css`
     margin-top: 56px;
   }
 
+  #content {
+    background-color: #f9f9f9;
+  }
+
   .dark-mode {
-    background: var(--bg-color);
 
     #page-header {
       background: var(--bg-color);

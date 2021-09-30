@@ -57,12 +57,12 @@
     max-width: 80vw !important;
   }
 
-  #page-wrapper.chapter-12 div.notion-table {
+  #page-wrapper.chapter-13 div.notion-table {
     position: relative;
     left: -30px;
   }
 
-  #page-wrapper.chapter-12 div.notion-collection-header-title {
+  #page-wrapper.chapter-13 div.notion-collection-header-title {
     left: 0;
   }
 
@@ -264,11 +264,11 @@
   margin: 30px auto 0 auto;
 }
 
-#page-wrapper.chapter-12 div.notion-collection-header {
+#page-wrapper.chapter-13 div.notion-collection-header {
   display: flex;
 }
 
-#page-wrapper.chapter-12 .notion-collection-header-title {
+#page-wrapper.chapter-13 .notion-collection-header-title {
   width: 100%;
   justify-content: center;
   display: flex;
@@ -279,7 +279,7 @@
   white-space: nowrap;
 }
 
-#page-wrapper.chapter-12 .notion-table {
+#page-wrapper.chapter-13 .notion-table {
   max-width: var(--notion-max-width) !important;
   margin: 0 auto;
   position: relative;
@@ -287,15 +287,15 @@
   background-color: var(--notion-gray_background_co);
 }
 
-#page-wrapper.chapter-12 .notion-table-header-inner .notion-table-th:first-of-type {
+#page-wrapper.chapter-13 .notion-table-header-inner .notion-table-th:first-of-type {
   display: none;
 }
 
-#page-wrapper.chapter-12 .notion-table-cell.notion-table-cell-title {
+#page-wrapper.chapter-13 .notion-table-cell.notion-table-cell-title {
   display: none;
 }
 
-#page-wrapper.chapter-12 .notion-list {
+#page-wrapper.chapter-13 .notion-list {
   max-width: var(--notion-max-width) !important;
 }
 
@@ -307,7 +307,7 @@
   display: none;
 }
 
-#page-wrapper.chapter-12 .notion-table-row:last-of-type {
+#page-wrapper.chapter-13 .notion-table-row:last-of-type {
   display: flex;
 }
 

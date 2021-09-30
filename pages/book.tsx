@@ -14,7 +14,7 @@ export default function BookOverview() {
   const restricted = useMemo(() => {
     return !user.loggedIn
   }, [user])
-  
+
   return <>
     <Head title='Book Overview • Full Context Development'/>
     <Flex
@@ -25,12 +25,11 @@ export default function BookOverview() {
       minH='100vh'
       mt='60px'
       mb='80px'
-      bg={useExternalColorModeValue('#f9f9f9', '#2f3437')}
     >
       <Heading
         as='h1'
         size={isMobile ? 'xl' : '3xl'}
-        color={useExternalColorModeValue('black', 'white')}
+        color='black'
         textAlign='center'
         p={['10px 20px 10px 20px']}
         mb='15px'
@@ -42,20 +41,20 @@ export default function BookOverview() {
         textTransform='uppercase'
         fontSize={isMobile ? '1.2rem' : '1.5rem'}
         mb='30px'
-        color={useExternalColorModeValue('#666', '#afafaf')}
+        color='#666'
         fontWeight='bold'
         maxW='720px'
         textAlign='start'
       >
         CONTENT OVERVIEW
       </Text>
-      <FlexGrid maxW='1400px' margin='0 auto' color={useExternalColorModeValue('black', 'white')}>
+      <FlexGrid maxW='1400px' margin='0 auto' color='black'>
         <LinkBox
           as={Flex}
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
+          bg='white'
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -96,7 +95,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
+          bg='white'
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -136,7 +135,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
+          bg='white'
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -178,7 +177,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
+          bg='white'
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -220,7 +219,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
+          bg='white'
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -260,7 +259,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
+          bg='white'
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -301,7 +300,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
+          bg='white'
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -342,7 +341,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
+          bg='white'
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -383,7 +382,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
+          bg='white'
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -424,7 +423,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
+          bg='white'
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -465,7 +464,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
+          bg='white'
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -506,7 +505,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
+          bg='white'
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -546,7 +545,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
+          bg='white'
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -587,7 +586,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
+          bg='white'
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -628,7 +627,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
+          bg='white'
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -668,7 +667,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
+          bg='white'
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -708,7 +707,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
+          bg='white'
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
@@ -748,7 +747,7 @@ export default function BookOverview() {
           direction='column'
           w='85%'
           maxW='405px'
-          bg={useExternalColorModeValue('white', 'rgb(34, 40, 45)')}
+          bg='white'
           borderRadius='10px'
           boxShadow='xl'
           minH='150px'
