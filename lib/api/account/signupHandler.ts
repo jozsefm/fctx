@@ -1,7 +1,6 @@
 import { USER_TYPES } from "constants/generic"
 import { getUser } from "lib/db/getUser"
 import { signupUser } from "lib/db/signup"
-import { normalize } from "lib/normalizeString"
 import { checkRateLimit } from "lib/server/rateLimiter"
 import { sendHashLink } from "lib/server/sendEmail"
 import { createDiscordInvite } from "../discord"
@@ -44,10 +43,6 @@ export const signupHandler = async (id, data, logger) => {
       logger.send({ message: `Bad request - Name is missing or out of bounds. Length: ${name?.length}. First 30 chars: ${name?.slice(0, 30)}`, severity: 'ATTACK' })
       return { status: 400, message: '021 -- Stop right there criminal scum!' }
     }
-    if (normalize(name) !== name) {
-      logger.send({ message: `Non-normalized name sent`, severity: 'ATTACK' })
-      return { status: 400, message: '021 -- Stop right there criminal scum!' }
-    }
     logger.config({
       accountType: USER_TYPES.PERSONAL
     })
@@ -66,10 +61,6 @@ export const signupHandler = async (id, data, logger) => {
     if (!team || typeof team !== 'string' || team.length > 100) {
       logger.send({ message: `Bad request - invalid team name`, severity: 'ATTACK' })
       return { status: 400, message: '037 -- Stop right there criminal scum!' }
-    }
-    if (normalize(team) !== team) {
-      logger.send({ message: `Non-normalized team sent`, severity: 'ATTACK' })
-      return { status: 400, message: '021 -- Stop right there criminal scum!' }
     }
   }
   

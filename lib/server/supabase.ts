@@ -53,6 +53,26 @@ export const getUserWithSupabase = async ({ email, hash, query }) => {
   }
 }
 
+export const createAuthCodeWithSupabase = async ({ hash, authCode }) => {
+  try {
+    let { data, error } = await supabase
+      .from('DataUpdates')
+      .insert([{
+        type: 'auth-code',
+        token: authCode,
+        current: hash
+      }])
+    
+    if (error) {
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error})
+    }
+    return { data, error: Boolean(error) }
+  } catch (error) {
+    pushLog({ message: 'Failed to create auth code', db: 'supabase', error })
+    return { error: true }
+  }
+}
+
 export const createSessionWithSupabase = async ({ hash, sessionId }) => {
   try {
     let { data, error } = await supabase

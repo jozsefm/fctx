@@ -61,7 +61,6 @@ import { UserContext } from 'contexts/UserProvider'
 import { useRouter } from 'next/router'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { CustomLink } from 'components/CustomLink'
-import { normalize } from 'lib/normalizeString'
 
 const SignupButton = styled(Button)`
   min-width: 100px;
@@ -297,15 +296,16 @@ export default function Signup() {
     const { type, name, email, teamName, quantity } = win.FCD.accountData
 
     const signupData: any = {
-      name: normalize(name),
       email,
       checkoutId,
       type
     }
 
     if (type === 'team') {
-      signupData.team = normalize(teamName)
+      signupData.team = teamName
       signupData.size = parseInt(quantity)
+    } else {
+      signupData.name = name
     }
     
     const fiveSec = setTimeout(() => {

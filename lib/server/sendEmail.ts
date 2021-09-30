@@ -8,6 +8,7 @@ import { getSignupHTML } from 'email/getSignupHTML'
 import { getTeamSignupHTML } from 'email/getTeamSignupHTML'
 import { getSubscribedHTML } from 'email/getSubscribedHTML'
 import { getUpdateEmailHTML } from 'email/getUpdateEmailHTML'
+import { getAuthCodeHTML } from 'email/getAuthCodeHTML'
 
 const ses = new aws.SES({
   credentials: {
@@ -28,6 +29,21 @@ export const sendUpdateEmailConfirmation = async (to, name, link) => {
       to,
       subject: 'Confirm New Address',
       html: getUpdateEmailHTML({ link, name }),
+      ses: {
+        ConfigurationSetName: 'fullcontextdevelopment'
+      },
+      attachDataUrls: true
+    }
+  )
+}
+
+export const sendAuthCode = async (to, code) => {
+  return transporter.sendMail(
+    {
+      from: EMAIL_FROM,
+      to,
+      subject: 'Team Admin Authorization Code',
+      html: getAuthCodeHTML({ code }),
       ses: {
         ConfigurationSetName: 'fullcontextdevelopment'
       },

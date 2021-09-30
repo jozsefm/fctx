@@ -43,7 +43,7 @@ export const getTeamSignupHTML = ({ name, hashLink }) => {
                           <p style="line-height: 1.8;">I'm absolutely thrilled that your team have joined us and
                             sincerely hope you all will enjoy the book and take away a lot of useful ideas and practices.
                             I'd love to hear about your experience, feel free to hit me up through any of our channels!
-                            You might wonder how team management works our site, if that's the case make sure to check out the detailed
+                            You might wonder how team management works on our site, if that's the case make sure to check out the detailed
                             <a href="https://fullcontextdevelopment.com/features#teams" target="_blank" style="color: #808080;">description</a>.
                           </p>
                           <h1 style="font-size: 22px; margin: 35px auto 15px auto; line-height: 1.6; color: #333333;">

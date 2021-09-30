@@ -227,6 +227,9 @@ export default function Features() {
             < br/>
             To disallow simple members from accessing the few management option we currently provide, the Profile menu of team accounts
             requires a passcode that we will send in email to the registered address if requested.
+            < br/>
+            < br/>
+            The current max size of a team is 100 members.
           </Text>
         </Flex>
       </Flex>

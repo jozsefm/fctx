@@ -22,6 +22,8 @@ import { getLogger } from 'lib/server/logger'
 import { getUser } from 'lib/db/getUser'
 import { CustomLink } from 'components/CustomLink'
 import { getUpdate } from 'lib/db/getUpdate'
+import { createAuthCode } from 'lib/db/createAuthCode'
+import { sendAuthCode } from 'lib/server/sendEmail'
 
 export const getServerSideProps = withSession(async function (props) {
   const { req, res } = props
@@ -30,7 +32,7 @@ export const getServerSideProps = withSession(async function (props) {
   if (sessionId === undefined) {
     res.setHeader('location', '/')
     res.statusCode = 302
-    res.end()
+    return res.end()
   }
 
   const logger = getLogger({ worker: 'PROFILE_SSR', sessionId }) // getSession uses the 'pushLog' that needs an existing global logger
@@ -48,7 +50,6 @@ export const getServerSideProps = withSession(async function (props) {
 
   const result = await getUser({ hash, info: true })
   if (result.error) {
-    logger.send({ message: 'Failed to get user for Profile', error: result.error })
       return {
         props: {
           data: {},
@@ -57,6 +58,28 @@ export const getServerSideProps = withSession(async function (props) {
       }
   }
   const { user } = result
+
+  if (user.role === 'team') {
+    const authorized = req.session.get('team-auth')
+    if (!authorized) {
+      const { authCode, error } = await createAuthCode({ hash })
+      if (error || !authCode?.token) {
+        res.setHeader('location', '/team-admin?status=error')
+        res.statusCode = 302
+        res.end()
+      }
+      try {
+        await sendAuthCode(user.email, authCode.token)
+      } catch (error) {
+        res.setHeader('location', '/team-admin?status=error')
+        res.statusCode = 302
+        res.end()
+      }
+      res.setHeader('location', '/team-admin')
+      res.statusCode = 302
+      res.end()
+    }
+  }
 
   let newEmail = null
   if (user.updateToken) {
@@ -117,7 +140,7 @@ export default function MyAccount({ data, error }) {
     size: data.size || 'FAILED TO LOAD',
     newEmail: data.newEmail
   })
-  const { user, setLoggedOut } = useContext(UserContext)
+  const { setLoggedOut } = useContext(UserContext)
   const nameRef: Ref<HTMLInputElement> = useRef()
   const emailRef: Ref<HTMLInputElement> = useRef()
   const tooltipStart: any = useBreakpointValue({ sm: 'auto-end', md: 'right-end' })
