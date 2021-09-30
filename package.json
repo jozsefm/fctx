@@ -39,6 +39,7 @@
     "next": "^11.0.0",
     "next-iron-session": "^4.2.0",
     "node-fetch": "^2.6.1",
+    "nodemailer": "^6.6.5",
     "notion-client": "^4.7.9",
     "notion-types": "^4.7.9",
     "notion-utils": "^4.7.9",

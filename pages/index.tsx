@@ -612,7 +612,7 @@ export default function Index() {
                   bg={isMobile ? null : '#f5f5f5'}
                   border={isMobile ? null : '1px solid #e0e0e0'}
                   borderRadius='6px'
-                  minH='334px'
+                  minH='354px'
                 >
                   <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
                     ⛩️ + 📊
@@ -648,7 +648,7 @@ export default function Index() {
                   bg={isMobile ? null : '#f5f5f5'}
                   border={isMobile ? null : '1px solid #e0e0e0'}
                   borderRadius='6px'
-                  minH='314px'
+                  minH='354px'
                 >
                   <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
                     ⌛ + 🛠️

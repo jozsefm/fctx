@@ -1,8 +1,15 @@
-import { SESClient, SendTemplatedEmailCommand } from '@aws-sdk/client-ses'
+import * as aws from '@aws-sdk/client-ses'
 import { v4 as uuidv4 } from 'uuid'
 import { EMAIL_FROM } from 'constants/generic'
+import nodemailer from 'nodemailer'
+import { getHashResetHTML } from 'email/getHashResetHTML'
+import { getNewHashHTML } from 'email/getNewHashHTML'
+import { getSignupHTML } from 'email/getSignupHTML'
+import { getTeamSignupHTML } from 'email/getTeamSignupHTML'
+import { getSubscribedHTML } from 'email/getSubscribedHTML'
+import { getUpdateEmailHTML } from 'email/getUpdateEmailHTML'
 
-const ses = new SESClient({
+const ses = new aws.SES({
   credentials: {
     accessKeyId: process.env.OWN_AWS_ACCESS_KEY_ID,
     secretAccessKey: process.env.OWN_AWS_SECRET_ACCESS_KEY
@@ -10,76 +17,88 @@ const ses = new SESClient({
   region: process.env.OWN_AWS_REGION
 })
 
-export const sendUpdateEmailConfirmation = async (address, name, updateEmailLink) => {
-  const email = new SendTemplatedEmailCommand({
-    Template: 'UpdateEmail',
-    Destination: {
-      ToAddresses: [address]
-    },
-    Source: EMAIL_FROM,
-    ConfigurationSetName: 'fullcontextdevelopment',
-    TemplateData: JSON.stringify({ name, link: updateEmailLink })
-  })
+let transporter = nodemailer.createTransport({
+  SES: { ses, aws }
+})
 
-  return ses.send(email)
+export const sendUpdateEmailConfirmation = async (to, name, link) => {
+  return transporter.sendMail(
+    {
+      from: EMAIL_FROM,
+      to,
+      subject: 'Confirm New Address',
+      html: getUpdateEmailHTML({ link, name }),
+      ses: {
+        ConfigurationSetName: 'fullcontextdevelopment'
+      },
+      attachDataUrls: true
+    }
+  )
 }
 
-export const sendNewsletterSignupConfirmation = async (address, confirmLink, unsubLink) => {
-  const email = new SendTemplatedEmailCommand({
-    Template: 'Subscribed',
-    Destination: {
-      ToAddresses: [address]
-    },
-    Source: EMAIL_FROM,
-    ConfigurationSetName: 'fullcontextdevelopment',
-    TemplateData: JSON.stringify({ confirmLink, unsubLink })
-  })
-
-  return ses.send(email)
+export const sendNewsletterSignupConfirmation = async (to, confirmLink, unsubLink) => {
+  return transporter.sendMail(
+    {
+      from: EMAIL_FROM,
+      to,
+      subject: 'Welcome & Confirm Newsletter',
+      html: getSubscribedHTML({ confirmLink, unsubLink }),
+      ses: {
+        ConfigurationSetName: 'fullcontextdevelopment'
+      },
+      attachDataUrls: true
+    }
+  )
 }
 
-export const sendHashLink = async (address, hash, name, team = false) => {
+export const sendHashLink = async (to, hash, name, team = false) => {
   const { link } = getEmailActionData('hash', hash)
-  const email = new SendTemplatedEmailCommand({
-    Template: team ? 'TeamSignup' : 'Signup',
-    Destination: {
-      ToAddresses: [address]
-    },
-    Source: EMAIL_FROM,
-    ConfigurationSetName: 'fullcontextdevelopment',
-    TemplateData: JSON.stringify({ hashLink: link, name })
-  })
+  const getHtml = team ? getTeamSignupHTML : getSignupHTML
+  const subject = team ? 'Team Access Link' : 'Access Link'
 
-  return ses.send(email)
+  return transporter.sendMail(
+    {
+      from: EMAIL_FROM,
+      to,
+      subject,
+      html: getHtml({ name, hashLink: link }),
+      ses: {
+        ConfigurationSetName: 'fullcontextdevelopment'
+      },
+      attachDataUrls: true
+    }
+  )
 }
 
-export const sendNewHash = async (address, hash, name) => {
+export const sendNewHash = async (to, hash, name) => {
   const { link } = getEmailActionData('hash', hash)
-  const email = new SendTemplatedEmailCommand({
-    Template: 'NewHash',
-    Destination: {
-      ToAddresses: [address]
-    },
-    Source: EMAIL_FROM,
-    ConfigurationSetName: 'fullcontextdevelopment',
-    TemplateData: JSON.stringify({ hashLink: link, name })
-  })
-
-  return ses.send(email)
+  return transporter.sendMail(
+    {
+      from: EMAIL_FROM,
+      to,
+      subject: 'New Access Link',
+      html: getNewHashHTML({ name, hashLink: link }),
+      ses: {
+        ConfigurationSetName: 'fullcontextdevelopment'
+      },
+      attachDataUrls: true
+    }
+  )
 }
 
-export const sendResetHash = async (address, name, link) => {
-  const email = new SendTemplatedEmailCommand({
-    Template: 'HashReset',
-    Destination: {
-      ToAddresses: [address]
-    },
-    Source: EMAIL_FROM,
-    ConfigurationSetName: 'fullcontextdevelopment',
-    TemplateData: JSON.stringify({ resetLink:link, name })
-  })
-
-  return ses.send(email)
+export const sendResetHash = async (to, name, link) => {
+  return transporter.sendMail(
+    {
+      from: EMAIL_FROM,
+      to,
+      subject: 'New Access Link Request',
+      html: getHashResetHTML({ name, resetLink: link }),
+      ses: {
+        ConfigurationSetName: 'fullcontextdevelopment'
+      },
+      attachDataUrls: true
+    }
+  )
 }
 
 export function getEmailActionData(action, token = null) {
