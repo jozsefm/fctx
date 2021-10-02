@@ -103,4 +103,9 @@ export const errorMap = {
   '094': 'Invalid access code', //  Invalid hash used to attempt login
   '095': SERVER_ERROR, //  Various database errors at hash reset sending
   '096': SERVER_ERROR, //  Failed to deliver hash reset request email to recipient
+  '097': SERVER_ERROR, //  Failed to create team admin authorization code
+  '098': CLIENT_ERROR, //  Bad request of submitted auth code
+  '099': CLIENT_ERROR, //  Attack attempt
+  '100': SERVER_ERROR, //  Failed to set session cookie after login
+  '101': SERVER_ERROR, //  Failed to set team-auth in session cookie after validation
 }

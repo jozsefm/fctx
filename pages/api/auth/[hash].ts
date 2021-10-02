@@ -54,8 +54,12 @@ export default withSession(async (req, res) => {
     }
     return res.status(status).json({ message })
   } else {
-    req.session.set('session', id)
-    await req.session.save()
+    try {
+      req.session.set('session', id)
+      await req.session.save()
+    } catch (error) {
+      return res.status(500).json({ message: '100 -- Failed to log in' })
+    }
     logger.send({ message: 'Success'})
     if (method === 'GET') {
       return res.redirect('../../')

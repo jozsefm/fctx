@@ -1,7 +1,7 @@
 import withSession from 'lib/server/withSession'
 import { getLogger } from 'lib/server/logger'
 import { checkRateLimit } from 'lib/server/rateLimiter'
-import { validateSession, validateToken } from 'lib/api/general'
+import { validateToken } from 'lib/api/general'
 import { HOUR_IN_MILIS } from 'constants/generic'
 import { getUpdateToken } from 'lib/db/getUpdateToken'
 import { deleteUpdateToken } from 'lib/db/deleteUpdateToken'
@@ -23,7 +23,7 @@ export default withSession(async (req, res) => {
   logger.config({ serverFingerPrint })
 
   if (!allowedMethods.includes(method)) {
-    logger.send({ message: `Wrong method access attempt: ${method}`, serverFingerPrint, severity: 'ATTACK' })
+    logger.send({ message: `Wrong method access attempt: ${method}`, severity: 'ATTACK' })
     return res.end()
   }
 

@@ -18,7 +18,6 @@ export const handleCancelEmailChangeRequest = async (req, logger): Promise<any> 
   result = await getUser({ hash, info: true })
 
   if (result.error) {
-    logger.send({ message: `Failed to update`, severity: 'ERROR' })
     return { status: 500, message: '079 -- Database error' }
   }
 

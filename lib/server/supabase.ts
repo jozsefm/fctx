@@ -133,6 +133,27 @@ export const createNewEmailWithSupabase = async ({ hash, email, token }) => {
   return { error: failed }
 }
 
+export const deleteAuthCodeWithSupabase = async ({ code }) => {
+  let failed = false
+
+  try {
+    let { error } = await supabase
+      .from('DataUpdates')
+      .delete()
+      .eq('token', code)
+    
+    if (error) {
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error })
+      failed = true
+    }
+  } catch (error) {
+    pushLog({ message: 'Failed to delete team auth code DataUpdate', db: 'supabase', error })
+    failed = true
+  }
+
+  return { error: failed }
+}
+
 export const deleteNewEmailWithSupabase = async ({ hash, token }) => {
   let failed = false
 
@@ -169,6 +190,23 @@ export const deleteNewEmailWithSupabase = async ({ hash, token }) => {
   }
 
   return { error: failed }
+}
+
+export const getAuthCodeWithSupabase = async ({ code }) => {
+  try {
+    let { data, error } = await supabase
+      .from('DataUpdates')
+      .select('current')
+      .eq('token', code)
+    
+    if (error) {
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error })
+    }
+    return { data, error: Boolean(error) }
+  } catch (error) {
+    pushLog({ message: 'Failed to query the authorization code', db: 'supabase', error })
+    return { error: true }
+  }
 }
 
 export const getSessionCountWithSupabase = async ({ hash }) => {

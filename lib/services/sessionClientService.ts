@@ -1,5 +1,5 @@
 import { SERVER_ERROR } from './commonResponseHelper'
-import { mapHeartbeatResponse, mapLoginResponse, mapLogoutResponse, mapSessionResponse, statusMap } from './sessionResponseHelper'
+import { mapHeartbeatResponse, mapLoginResponse, mapLogoutResponse, statusMap } from './sessionResponseHelper'
 
 type LoginParams = { hash: string }
 export const login = async ({ hash } : LoginParams ) => {

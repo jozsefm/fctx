@@ -22,17 +22,18 @@ import { getLogger } from 'lib/server/logger'
 import { getUser } from 'lib/db/getUser'
 import { CustomLink } from 'components/CustomLink'
 import { getUpdate } from 'lib/db/getUpdate'
-import { createAuthCode } from 'lib/db/createAuthCode'
-import { sendAuthCode } from 'lib/server/sendEmail'
 
 export const getServerSideProps = withSession(async function (props) {
   const { req, res } = props
   const sessionId = req.session.get('session')
   
   if (sessionId === undefined) {
-    res.setHeader('location', '/')
-    res.statusCode = 302
-    return res.end()
+    return {
+      redirect: {
+        destination: '/',
+        permanent: false,
+      }
+    }
   }
 
   const logger = getLogger({ worker: 'PROFILE_SSR', sessionId }) // getSession uses the 'pushLog' that needs an existing global logger
@@ -58,65 +59,52 @@ export const getServerSideProps = withSession(async function (props) {
       }
   }
   const { user } = result
+  const authorized = req.session.get('team-auth')
 
-  if (user.role === 'team') {
-    const authorized = req.session.get('team-auth')
-    if (!authorized) {
-      const { authCode, error } = await createAuthCode({ hash })
-      if (error || !authCode?.token) {
-        res.setHeader('location', '/team-admin?status=error')
-        res.statusCode = 302
-        res.end()
+  if (user.role === 'personal' || authorized) {
+    let newEmail = null
+    if (user.updateToken) {
+      const { update, error } = await getUpdate({ token: user.updateToken })
+
+      if (error) {
+        logger.send({ message: 'Failed to render Profile', error })
+        return {
+          props: {
+            data: {},
+            error: true
+          }
+        }
       }
-      try {
-        await sendAuthCode(user.email, authCode.token)
-      } catch (error) {
-        res.setHeader('location', '/team-admin?status=error')
-        res.statusCode = 302
-        res.end()
+
+      if (!update) { // it is an inconsistent state that should not happen.
+        logger.send({ message: 'No update found for update-token in User record', token: user.updateToken, severity: 'ERROR' })
+        newEmail = null
+      } else {
+        const { new: address } = update
+        newEmail = address
       }
-      res.setHeader('location', '/team-admin')
-      res.statusCode = 302
-      res.end()
     }
-  }
-
-  let newEmail = null
-  if (user.updateToken) {
-    const { update, error } = await getUpdate({ token: user.updateToken })
-
-    if (error) {
-      logger.send({ message: 'Failed to render Profile', error })
-      return {
-        props: {
-          data: {},
-          error: true
+      
+    return {
+      props: {
+        data: {
+          name: user.name || null,
+          email: user.email  || null,
+          type: user.role || null,
+          size: user.sessionLimit ? user.sessionLimit / 2 : null,
+          invite: user.discordInvite || null,
+          newEmail
         }
       }
     }
-
-    if (!update) { // it is an inconsistent state that should not happen.
-      logger.send({ message: 'No update found for update-token in User record', token: user.updateToken, severity: 'ERROR' })
-      newEmail = null
-    } else {
-      const { new: address } = update
-      newEmail = address
-    }
-  }
-    
-  return {
-    props: {
-      data: {
-        name: user.name || null,
-        email: user.email  || null,
-        type: user.role || null,
-        size: user.sessionLimit ? user.sessionLimit / 2 : null,
-        invite: user.discordInvite || null,
-        newEmail
+  } else if (user.role === 'team') {
+      return {
+        redirect: {
+          destination: '/team-auth',
+          permanent: false,
+        }
       }
-    }
   }
-  
 } as SSRHandlerWithSession)
 
 const deleteButtonHoverStyles = {

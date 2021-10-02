@@ -28,7 +28,6 @@ export const handleUpdateEmailRequest = async (req, logger): Promise<any> => {
   result = await getUser({ hash, info: true })
 
   if (result.error) {
-    logger.send({ message: `Failed to update`, severity: 'ERROR' })
     return { status: 500, message: '079 -- Database error' }
   }
 
@@ -38,7 +37,6 @@ export const handleUpdateEmailRequest = async (req, logger): Promise<any> => {
 
   const { error } = await createNewEmail({ hash, email, token })
   if (error) {
-    logger.send({ message: `Failed to update`, severity: 'ERROR' })
     return { status: 500, message: '079 -- Database error' }
   }
 
@@ -47,11 +45,8 @@ export const handleUpdateEmailRequest = async (req, logger): Promise<any> => {
   } catch (error) {
     logger.send({ message: `Failed to deliver the confirmation email`, error })
 
-    // Try to roll back every change
-    const result = await deleteNewEmail({ hash, token })
-    if (result.error) {
-      logger.send({ message: `Failed to roll back the email update data`, error: result.error, severity: 'FATAL' })
-    }
+    // Try to roll back every change -- errors are logged inside
+    await deleteNewEmail({ hash, token })
 
     return { status: 500, message: `080 -- Delivery failed` }
   }
