@@ -9,13 +9,34 @@ const allowedMethods = ['GET', 'POST']
 
 export default withSession(async (req, res) => {
   let vr
-  const logger = getLogger({ worker: 'AUTH', action: 'login' })
+
   const serverFingerPrint = getServerFingerprint(req.headers)
   const method = req.method
+  const logger = getLogger({ worker: 'AUTH', action: 'login', serverFingerPrint })
 
   if (!allowedMethods.includes(method)) {
-    logger.send({ message: `Wrong method access attempt: ${method}`, serverFingerPrint, severity: 'ATTACK' })
+    logger.send({ message: `Wrong method access attempt: ${method}`, severity: 'ATTACK' })
     return res.end()
+  }
+
+  logger.config({
+    method
+  })
+
+  if (method === 'POST') {
+    const sessionId = req.cookies['fcd-session-id']
+    const deviceId = req.cookies['fcd-device-id']
+    if (!sessionId) {
+      logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
+      return res.end()
+    }
+  
+    if (!deviceId) {
+      logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
+      return res.end()
+    }
+
+    logger.config ({ sessionId, deviceId })
   }
 
   vr = validateHash(req, logger)
@@ -30,8 +51,7 @@ export default withSession(async (req, res) => {
   const { hash } = vr
   
   logger.config({
-    hash,
-    method
+    hash
   })
   
   const rateLimitConfig = {

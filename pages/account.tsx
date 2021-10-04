@@ -24,7 +24,7 @@ import { CustomLink } from 'components/CustomLink'
 import { getUpdate } from 'lib/db/getUpdate'
 
 export const getServerSideProps = withSession(async function (props) {
-  const { req, res } = props
+  const { req } = props
   const sessionId = req.session.get('session')
   
   if (sessionId === undefined) {
@@ -36,7 +36,7 @@ export const getServerSideProps = withSession(async function (props) {
     }
   }
 
-  const logger = getLogger({ worker: 'PROFILE_SSR', sessionId }) // getSession uses the 'pushLog' that needs an existing global logger
+  const logger = getLogger({ worker: 'PROFILE_SSR', action: 'fetch-profile', dbSession: sessionId }) // getSession uses the 'pushLog' that needs an existing global logger
   
   const { hash, error } = await getSession({ sessionId })
 

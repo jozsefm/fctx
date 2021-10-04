@@ -45,13 +45,13 @@ const ArticleList = ({ encodedSvgs }) => {
         attribution={<>
           Photo by <a target='_blank' href="https://unsplash.com/@ikukevk?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Kevin Ku</a> on <a target='_blank' href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
         </>}
-        title='Why Do We Need Full Context Development?'
+        title='What is Full Context Development and why do we need it?'
         description="The perspective of developers is often focused on the technical details.
           When we are told to care about the company, the users and focus on delivering value many of us feel lost.
           What does value even mean? How can I help a company or users?
           You might think there's no way a developer can find the answers to these questions.
           It's time to change that!"
-        link='/blog/why-full-context-development'
+        link='/blog/what-and-why-full-context-development'
         tags={POST_TAGS.why}
         imageSrc={IMG_DATA.why.src}
         imageAlt={IMG_DATA.why.alt}

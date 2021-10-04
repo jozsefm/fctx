@@ -88,8 +88,8 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, chil
           color='white'
           zIndex='2'
         >
-          <Heading maxW='1200px' as='h1' size={isMobile ? '2xl' : '4xl'} lineHeight={isMobile ? '2xl' : '4xl'} mt='25vh' textAlign='center' textShadow='0 0 5px black' px={titleP} >{title}</Heading>
-          <Flex maxW='1200px' w='80%' justify='center' align='center' mt='25px' ><BlogTags tags={tags} justify='center' alt emphasis={emphasis}/></Flex>
+          <Heading maxW='1240px' as='h1' size={isMobile ? '2xl' : '4xl'} lineHeight={isMobile ? '2xl' : '4xl'} mt='25vh' textAlign='center' textShadow='0 0 5px black' px={titleP} >{title}</Heading>
+          <Flex maxW='1240px' w='80%' justify='center' align='center' mt='25px' ><BlogTags tags={tags} justify='center' alt emphasis={emphasis}/></Flex>
         </Flex>
         <Flex
           pos='absolute'
@@ -166,8 +166,7 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, chil
             right='0'
             top='80px'
             bg='white'
-            boxShadow='xl'
-            borderRadius='lg'
+            borderRadius='md'
             border='1px solid #e0e0e0'
           />
         </Flex>

@@ -16,11 +16,9 @@ export default withSession(async (req, res) => {
   const updateToken = req.query?.updateToken
   const emailToken = req.query?.token
 
-  const logger = getLogger({ worker: 'EMAIL_UPDATE' })
   const serverFingerPrint = getServerFingerprint(req.headers)
   const method = req.method
-
-  logger.config({ serverFingerPrint })
+  const logger = getLogger({ worker: 'EMAIL_UPDATE', action: 'set-new-email', serverFingerPrint })
 
   if (!allowedMethods.includes(method)) {
     logger.send({ message: `Wrong method access attempt: ${method}`, severity: 'ATTACK' })

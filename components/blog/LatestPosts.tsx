@@ -5,15 +5,14 @@ import {
   Icon
 } from '@chakra-ui/react'
 import NextLink from 'next/link'
-import { ExternalLinkIcon } from '@chakra-ui/icons'
 import { BsFileRichtext } from 'react-icons/bs'
 
 const posts = [
   { title: 'Solo Launching An Online Product', link: '/blog/solo-launching-online-product' },
-  { title: 'Why Do We Need Full Context Development', link: '/blog/why-full-context-development' }
+  { title: 'What is Full Context Development and why do we need it', link: '/blog/what-and-why-full-context-development' }
 ]
 
-export const LatestPosts = ({ color = 'blue.500', ...props }) => {
+export const LatestPosts = ({ ...props }) => {
   return (
     <Flex
       direction='column'
@@ -31,12 +30,12 @@ export const LatestPosts = ({ color = 'blue.500', ...props }) => {
         textAlign='center'
         color='#565e6c'
       >
-        <Icon as={BsFileRichtext} fontSize='1.5rem' mr='5px' />Check out the latest posts
+        Check out the latest posts
       </Text>
       {posts.map(({ title, link }) => (
         <Flex mb='12px' key={link}>
           <Link href={link} as={NextLink} passHref>
-            <Text as='a' color={color} lineHeight='1.1rem' fontSize='0.9rem'>{title} <ExternalLinkIcon fontSize='0.8rem' pos='relative' top='-1px'/></Text>
+            <Text as='a' lineHeight='1.1rem' fontSize='0.9rem'><Flex align='flex-start'><Icon as={BsFileRichtext} fontSize='1.1rem' mr='5px' />{title}</Flex></Text>
           </Link>
         </Flex>
       ))}

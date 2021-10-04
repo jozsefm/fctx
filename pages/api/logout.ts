@@ -12,6 +12,8 @@ export default withSession(async (req, res) => {
     return res.end()
   }
 
+  logger.config({ action: 'logout' })
+
   const rateLimitConfig = {
     shortTermLimit: 50,
     longTermLimit: 300,

@@ -1,5 +1,5 @@
 import { Ref, useCallback, useContext, useEffect, useRef, useState } from 'react'
-import { Flex, Heading, List, ListIcon, ListItem, Text, Icon, useColorModeValue, Box, Center, Stack, Divider, Link, SlideFade } from '@chakra-ui/react'
+import { Flex, Heading, List, ListIcon, ListItem, Text, Icon, useColorModeValue, Box, Center, Stack, Divider, Link } from '@chakra-ui/react'
 import { CheckIcon } from '@chakra-ui/icons'
 import styled from '@emotion/styled'
 import { motion, useMotionValue } from 'framer-motion'
@@ -348,7 +348,7 @@ export default function Index() {
           >
             <Fade direction={isMobile ? 'up' : 'left'} triggerOnce delay={500}>
               <Text textAlign='center' fontFamily='Roboto, sans-serif' fontSize='22px' color='#737a86'>
-                These become essential skills as we progress in our careers because from the perspective of our employers and users
+                Mastering technical deicision making becomes essential as we progress in our careers because from the perspective of the businesses and the users
               </Text>
             </Fade>
           </Box>
