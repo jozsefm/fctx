@@ -29,6 +29,7 @@ function FullContextDevelopment({ Component, pageProps }) {
     <>
       <Head>
         <meta name="viewport" content="viewport-fit=cover, initial-scale=1.0, width=device-width" />
+        <script defer data-domain="fullcontextdevelopment.com" data-api="/scripts/api/event" src="/scripts/js/ps.js"></script>
       </Head>
       <ChakraProvider theme={theme}>
         <UserProvider>

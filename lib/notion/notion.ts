@@ -66,7 +66,7 @@ export async function getPage(pageId: string): Promise<ExtendedRecordMap> {
   //   recordMap = await notion.getPage(pageId)
   // }
 
-//  fs.writeFileSync('recordMap.json', JSON.stringify(recordMap))
+  // fs.writeFileSync('recordMap.json', JSON.stringify(recordMap))
 
   return recordMap
 }
