@@ -121,7 +121,7 @@ const globalCss = css`
     background-color: white;
     border-bottom: 1px solid rgba(150,150,150,0.3);
     position: sticky;
-    top: 60px;
+    top: 59px;
     z-index: 98; // notion table borders are above it till z-index 83. The ToC is z-index 99 for the same reason and should cover this.
 
     display: flex;

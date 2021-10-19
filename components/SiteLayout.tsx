@@ -8,7 +8,7 @@ import { footerHeight } from 'constants/footer'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { UserContext } from 'contexts/UserProvider'
 
-const waveTop = { index: ['216px'], default: ['264px'], accountType: ['264px'], account: ['264px'], finishSignup: ['264px'] }
+const waveTop = { index: ['220px'], default: ['266px'], accountType: ['266px'], account: ['266px'], finishSignup: ['266px'] }
 
 const StyledDiv = styled.div``
 const FilteringDiv = ({ bgView, ...restProps }: {bgView?: string, [key: string] : any}) => <StyledDiv {...restProps} />

@@ -58,8 +58,7 @@
   }
 
   #page-wrapper.chapter-13 div.notion-table {
-    position: relative;
-    left: -30px;
+    margin-top: 10px;
   }
 
   #page-wrapper.chapter-13 div.notion-collection-header-title {
@@ -68,6 +67,13 @@
 
   #page-wrapper div.notion-table-view {
     padding: 0 !important;
+  }
+
+  #page-wrapper.chapter-7 .notion-table-row .notion-table-cell:first-of-type{
+    position: -webkit-sticky; /* Safari */
+    position: sticky;
+    left: 0;
+    background: var(--bg-color);
   }
 }
 
@@ -255,28 +261,74 @@
   width: 135px !important;
 }
 
-#page-wrapper .notion-table-header-inner .notion-table-th:nth-of-type(5) .notion-table-view-header-cell {
-  width: 230px !important;
-}
-
 #page-wrapper .notion-table {
   max-width: var(--notion-max-width) !important;
   margin: 30px auto 0 auto;
 }
 
-#page-wrapper.chapter-13 div.notion-collection-header {
-  display: flex;
+#page-wrapper.chapter-1 .notion-block-cc1e3c0b3ed64bfb8be2a7e73e8177fe {
+  width: 100%;
 }
 
-#page-wrapper.chapter-13 .notion-collection-header-title {
+#page-wrapper.chapter-7 .notion-toggle .notion-text {
+  background-image: none !important;
+  border-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+  margin-bottom: 5px;
+}
+
+#page-wrapper.chapter-7 .notion-block-d66e1e009db64247af897ffb676de7bb,
+#page-wrapper.chapter-7 .notion-block-a543eb67826e4ae695da7136837f8185,
+#page-wrapper.chapter-7 .notion-block-2d519fa73d1044098edb20cc080e2383,
+#page-wrapper.chapter-7 .notion-block-ece3d88fcaf9496aac3fa1090c124258,
+#page-wrapper.chapter-7 .notion-block-3fbfb7c7dbc44d069248e57e31a8b195,
+#page-wrapper.chapter-7 .notion-block-7f7dcb12a91642fbbf1d99897feb7f11,
+#page-wrapper.chapter-7 .notion-block-dc152c760eca45459f87d0e545b245ac,
+#page-wrapper.chapter-7 .notion-block-2a60a4ddf56e46cda89d1af13e0c6c21,
+#page-wrapper.chapter-7 .notion-block-4c4421256eec4fb098ae98297481e987,
+#page-wrapper.chapter-7 .notion-block-86a0f92f168245d287e9181b3b0e7b88,
+#page-wrapper.chapter-7 .notion-block-2a541617ee1846e9bc819c2454ae608b,
+#page-wrapper.chapter-7 .notion-block-ea916c0506454465bad0a924216bb4d4,
+#page-wrapper.chapter-7 .notion-block-35a12bfe6c084afcad08b3e7faa7689e,
+#page-wrapper.chapter-7 .notion-block-70734e515af54565b2d9301b13e91739,
+#page-wrapper.chapter-7 .notion-block-9d57bd32a0bf4f858fdfadc874570d5e {
   width: 100%;
-  justify-content: center;
+  margin-top: 10px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  border-radius: 0;
+}
+
+#page-wrapper.chapter-7 .notion-collection-header-title {
+  width: 100%;
+  justify-content: flex-start;
   display: flex;
-  font-size: 1.1rem;
-  margin-right: 0;
+  font-size: 1rem;
   position: relative;
-  left: -15px;
+  left: 3px;
+  margin-right: 0;
   white-space: nowrap;
+}
+
+#page-wrapper.chapter-7 .notion-row .notion-toggle {
+  border-radius: 2px;
+  background: var(--notion-gray_background);
+  padding-left: 8px;
+  color: var(--fg-color);
+}
+
+#page-wrapper.chapter-7 .notion-row .notion-toggle div:first-of-type {
+  margin-right:1.1rem;
+}
+
+#page-wrapper.chapter-7 .notion-table-row .notion-table-cell:first-of-type{
+  pointer-events: none;
+  text-decoration: none;
+}
+
+#page-wrapper.chapter-7 .notion-table-row .notion-table-cell:first-of-type .notion-page-title-text{
+  border-bottom: none;
+  white-space: normal
 }
 
 #page-wrapper.chapter-13 .notion-table {
@@ -299,20 +351,20 @@
   max-width: var(--notion-max-width) !important;
 }
 
-#page-wrapper .notion-table-view {
-  padding: 0 3vw !important;
-}
-
-#page-wrapper .notion-table-row:last-of-type {
-  display: none;
-}
-
 #page-wrapper.chapter-13 .notion-table-row:last-of-type {
   display: flex;
 }
 
-#page-wrapper .notion-table-row > .notion-table-cell:nth-of-type(5) {
+#page-wrapper.chapter-13 .notion-table-row > .notion-table-cell:nth-of-type(5) {
   width: 230px !important;
+}
+
+#page-wrapper.chapter-13 .notion-table-header-inner > .notion-table-th:nth-of-type(5) .notion-table-view-header-cell {
+  width: 230px !important;
+}
+
+#page-wrapper .notion-table-view {
+  padding: 0 3vw !important;
 }
 
 #page-wrapper .notion-collection-row-property .notion-property {
@@ -372,92 +424,7 @@
   padding: 0 0.5rem;
   margin: 0 -0.5rem 0 -0.25rem;
   border-radius: 0.5rem;
-  border-bottom-left-radius: 0.125rem;
   box-decoration-break: clone;
-
-  background-color: none;
-
-  /* light yellow */
-  background-image: linear-gradient(
-    119deg,
-    var(--bg-color),
-    #fff697 10.5%,
-    #fdf59d 85.29%,
-    var(--bg-color)
-  );
-}
-
-#page-wrapper .notion-purple_background,
-#page-wrapper .notion-pink_background {
-  /* light pink */
-  background-image: linear-gradient(
-    119deg,
-    var(--bg-color),
-    #f5b8d1 10.5%,
-    #f9bcd3 85.29%,
-    var(--bg-color)
-  );
-}
-
-#page-wrapper .notion-blue_background,
-#page-wrapper .notion-gray_background {
-  /* light blue */
-  background-image: linear-gradient(
-    119deg,
-    var(--bg-color),
-    #adedfc 10.5%,
-    #adebfd 85.29%,
-    var(--bg-color)
-  );
-}
-
-#page-wrapper .notion-red_background,
-#page-wrapper .notion-orange_background {
-  /* light red */
-  background-image: linear-gradient(
-    119deg,
-    var(--bg-color),
-    #f5c4ff 10.5%,
-    #e7a8fc 85.29%,
-    var(--bg-color)
-  );
-}
-
-#page-wrapper .notion-teal_background {
-  /* light green */
-  background-image: linear-gradient(
-    119deg,
-    var(--bg-color),
-    #d4eabc 10.5%,
-    #d2eabc 85.29%,
-    var(--bg-color)
-  );
-}
-
-#page-wrapper .notion-brown_background {
-  /* dark blue */
-  background-image: linear-gradient(
-    119deg,
-    var(--bg-color),
-    #96b8ec 10.5%,
-    #a6c3f0 85.29%,
-    var(--bg-color)
-  );
-}
-
-#page-wrapper .dark-mode .notion-red_background,
-#page-wrapper .dark-mode .notion-pink_background,
-#page-wrapper .dark-mode .notion-blue_background,
-#page-wrapper .dark-mode .notion-purple_background,
-#page-wrapper .dark-mode .notion-teal_background,
-#page-wrapper .dark-mode .notion-yellow_background,
-#page-wrapper .dark-mode .notion-orange_background,
-#page-wrapper .dark-mode .notion-brown_background,
-#page-wrapper .dark-mode .notion-gray_background {
-  padding: 0;
-  margin: 0;
-  border-radius: 0;
-  background: none !important;
 }
 
 #page-wrapper .notion-block-f382a57807bc40779860eb079d0144f2 .lazy-image-wrapper {
