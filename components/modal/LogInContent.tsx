@@ -92,7 +92,6 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
         setLoginSuccess(true)
         setLoggedIn(true)
         onModalClose()
-        router.push('/')
       } else if (status === statusMap.ERROR) {
         setErrorMessage(message)
       }

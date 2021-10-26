@@ -207,6 +207,7 @@ export default function Explorer() {
         })
         const selectedEdge = cyGraph.data('selectedEdge')
         if (selectedEdge) {
+          selectedEdge.data('highlighted', true) // if it was not the first part of a longer highlighted path in a node highlight this gets removed
           highlightPath({ target: selectedEdge })
         }
       }
@@ -219,22 +220,29 @@ export default function Explorer() {
       }
     })
 
-    // cyGraph.on('tap', 'node', function (evt) {
-    //   const node = evt.target;
+    cyGraph.on('tap', 'node', function (evt) {
+      const node = evt.target;
 
-    //   const selectedEdge = cyGraph.data('selectedEdge')
-    //   if (selectedEdge) {
-    //     selectedEdge.data('highlighted', false)
-    //     removePathHighlight({ target: selectedEdge })
-    //     cyGraph.data('selectedEdge', null) // it can't preceed removePathHighlight
-    //   }
+      const selectedEdge = cyGraph.data('selectedEdge')
+      if (selectedEdge) {
+        selectedEdge.data('highlighted', false)
+        removePathHighlight({ target: selectedEdge })
+        cyGraph.data('selectedEdge', null) // it can't preceed removePathHighlight
+      }
 
-    //   const edges = node.outgoers()
-    //   cyGraph.data('selectedNode', node)
-    //   edges.forEach(edge => {
-    //     highlightPath({ target: edge })
-    //   })
-    // })
+      cyGraph.data('selectedNode', node)
+      const edges = node.outgoers()
+      edges.forEach(edge => {
+        if (edge.group === 'edges')
+        highlightPath({ target: edge })
+      })
+      cyGraph.nodes().forEach(function (node) {
+        const marked = node.data('marked')
+        if (!marked) {
+          node.style('opacity', 0.4)
+        }
+      })
+    })
 
     cyGraph.on('render cyCanvas.resize', function () {
       ctx.font = '26px Arial'
