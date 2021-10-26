@@ -64,8 +64,8 @@ const callToActionMaxW = { base: '305px', md: '670px' }
 const secondaryHeaderMb = { base: '20px', md: '80px' }
 const FeaturesMb = { base: '50px', md: '120px' }
 
-const personalFeatures = ['Lifetime Online Access', 'Community Membership', 'The Right to Contribute', 'All Future Updates']
-const organizationFeatures = ['Flexible Team Sizing', 'Management Capabilities', 'Lifetime Online Access', 'All Future Updates']
+const personalFeatures = ['Lifetime Online Access', 'Community Membership', 'Interactive Visalizations', 'All Future Updates']
+const organizationFeatures = ['Everything in Personal', 'Better Price Per Account', 'Hassle Free Management', 'Easy Invitation']
 const AlternateStartStyle = {
   bg: 'blue.600',
 }
@@ -579,10 +579,10 @@ export default function Index() {
                   minH='352px'
                 >
                   <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
-                    💭 + 🌐
+                    🌌 + 🧠
                   </Text>
-                  <Text textAlign='center' fontSize='1.75rem' color='black' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
-                    To fully understand the context
+                  <Text textAlign='center' fontSize='1.75rem' color='black' fontWeight='700' lineHeight='1.1' mb='25px' w='75%'>
+                    Become one with the context
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='15px' w='70%' minW='310px' >
                     All the essential knowledge about the effects of related fields on development and our influence over them.
@@ -747,7 +747,7 @@ export default function Index() {
                 Pricing
               </Text>
               <Text textAlign='center' fontSize='1.5rem' color='blue.500' fontWeight='700' lineHeight='1.1' mb='25px' w='82%' fontStyle='italic' >
-                ~50% Early Access Discount until November 2021
+                ~50% Early Access Discount until everything is ready
               </Text>
               <DragSlider>
                 <Card

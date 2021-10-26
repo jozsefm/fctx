@@ -29,7 +29,7 @@
     "commentbox.io": "^2.1.0",
     "crypto-js": "^4.0.0",
     "cytoscape": "^3.20.0",
-    "cytoscape-popper": "^2.0.0",
+    "cytoscape-canvas": "^3.0.1",
     "discord-api-types": "^0.22.0",
     "email-validator-pro": "^1.0.1",
     "faunadb": "^4.3.0",

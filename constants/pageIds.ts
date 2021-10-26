@@ -20,30 +20,29 @@ export const pageIds = {
   'guide-4' : 'eed4388fab1e4f6fb45ba1f2a189db08',
 }
 
-export const freeUrls = ['', 'intro', 'chapter-1', 'chapter-2', 'chapter-3']
+export const freeUrls = ['', 'intro', 'chapter-1', 'chapter-2']
 
 export const navConfig = [
   { type: 'group', title: 'Table of Contents' },
   { type: 'element', path: 'intro', emoji: '📣', title: 'Introduction', free: true },
   { type: 'element', path: 'chapter-1', title: 'Chapter 1', emoji: '👩‍💻', sub: 'Redefine Software Development', alt: 'Discovering The Axioms', free: true },
   { type: 'element', path: 'chapter-2', title: 'Chapter 2', emoji: '⚰️', sub: 'R.I.P. Car & CPU-B', alt: 'Defining Business Value', free: true },
-  { type: 'element', path: 'chapter-3', title: 'Chapter 3', emoji: '🦾', sub: 'CPU-Biceps', alt: 'Business & Development', free: true },
-  { type: 'element', path: 'chapter-4', title: 'Chapter 4', emoji: '📈', sub: 'The Big Boring', alt: 'Influencing Business Value' },
-  { type: 'element', path: 'chapter-5', title: 'Chapter 5', emoji: '🤓', sub: 'Debugging The User', alt: 'Defining User Value' },
-  { type: 'element', path: 'chapter-6', title: 'Chapter 6', emoji: '🖱️', sub: 'Compile to Human Native', alt: 'Users & Development' },
-  { type: 'element', path: 'chapter-7', title: 'Chapter 7', emoji: '⛵', sub: "Sea Puffers", alt: 'Influencing User Value' },
-  { type: 'element', path: 'chapter-8', title: 'Chapter 8', emoji: '⌨️', sub: 'The Realm of Developers', alt: 'Our Role in The Organization' },
-  { type: 'element', path: 'chapter-9', title: 'Chapter 9', emoji: '🏢', sub: 'Organization Theory', alt: 'Defining Organization Value' },
-  { type: 'element', path: 'chapter-10', title: 'Chapter 10', emoji: '⚡', sub: 'Maximizing Performance', alt: 'Organization & Development' },
-  { type: 'element', path: 'chapter-11', title: 'Chapter 11', emoji: '🌀', sub: 'WARP Method', alt: 'Influencing Organization Value' },
-  { type: 'element', path: 'chapter-12', title: 'Chapter 12', emoji: '🛡️', sub: 'The Final Quest of Programming', alt: 'Defining Code Value' },
-  { type: 'element', path: 'chapter-13', title: 'Chapter 13', emoji: '⚖️', sub: 'Tech Evaluation', alt: 'Defining Technology Value' },
-  { type: 'element', path: 'chapter-14', title: 'Chapter 14', emoji: '👩‍🏭', sub: 'Work Methodology', alt: 'Full Context Development' },
+  { type: 'element', path: 'chapter-4', title: 'Chapter 3', emoji: '📈', sub: 'The Big Boring', alt: 'Influencing Business Value' },
+  { type: 'element', path: 'chapter-5', title: 'Chapter 4', emoji: '🤓', sub: 'Debugging The User', alt: 'Defining User Value' },
+  { type: 'element', path: 'chapter-6', title: 'Chapter 5', emoji: '🖱️', sub: 'Compile to Human Native', alt: 'Users & Development' },
+  { type: 'element', path: 'chapter-7', title: 'Chapter 6', emoji: '⛵', sub: "Sea Puffers", alt: 'Influencing User Value' },
+  { type: 'element', path: 'chapter-8', title: 'Chapter 7', emoji: '⌨️', sub: 'The Realm of Developers', alt: 'Our Role in The Organization' },
+  { type: 'element', path: 'chapter-9', title: 'Chapter 8', emoji: '🏢', sub: 'Organization Theory', alt: 'Defining Organization Value' },
+  { type: 'element', path: 'chapter-10', title: 'Chapter 9', emoji: '⚡', sub: 'Maximizing Performance', alt: 'Organization & Development' },
+  { type: 'element', path: 'chapter-11', title: 'Chapter 1ö', emoji: '🌀', sub: 'WARP Method', alt: 'Influencing Organization Value' },
+  { type: 'element', path: 'chapter-12', title: 'Chapter 11', emoji: '🛡️', sub: 'The Final Quest of Programming', alt: 'Defining Code Value' },
+  { type: 'element', path: 'chapter-13', title: 'Chapter 12', emoji: '⚖️', sub: 'Tech Evaluation', alt: 'Defining Technology Value' },
+  { type: 'element', path: 'chapter-14', title: 'Chapter 13', emoji: '👩‍🏭', sub: 'Work Methodology', alt: 'Full Context Development' },
   { type: 'group', title: 'How to' },
   { type: 'element', path: 'guide-1', title: 'Guide 1', emoji: '🧭', sub: 'Business Context Definition' },
   { type: 'element', path: 'guide-2', title: 'Guide 2', emoji: '🧭', sub: 'User Context Definition' },
   { type: 'element', path: 'guide-3', title: 'Guide 3', emoji: '🧭', sub: 'Organization Context Definition' },
-  { type: 'element', path: 'guide-4', title: 'Guide 4', emoji: '🧭', sub: 'Development Context Definition' }
+  { type: 'element', path: 'guide-4', title: 'Guide 4', emoji: '🧭', sub: 'Project Context Definition' }
 ]
 
 export const footerConfig = navConfig.reduce((acc, curr, idx, nav) => {

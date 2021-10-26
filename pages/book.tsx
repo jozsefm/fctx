@@ -3,7 +3,6 @@ import { Flex, Heading, Text, LinkBox, LinkOverlay, Tag, Icon } from '@chakra-ui
 import { TimeIcon, ExternalLinkIcon } from '@chakra-ui/icons'
 import Head from 'components/Head'
 import { MobileContext } from 'contexts/MobileProvider'
-import useExternalColorModeValue from 'hooks/useExternalColorModeValue'
 import { UserContext } from 'contexts/UserProvider'
 import { FlexGrid } from 'components/FlexGrid'
 import { VscUnlock } from 'react-icons/vsc'
@@ -24,7 +23,8 @@ export default function BookOverview() {
       h='100%'
       minH='100vh'
       mt='60px'
-      mb='80px'
+      pb='80px'
+      bg='#f9f9f9'
     >
       <Heading
         as='h1'
@@ -211,7 +211,6 @@ export default function BookOverview() {
             that helps to see our actions as developers in their full context.
             </Text>
           </Text>
-          {restricted && <Tag pos='absolute' bottom='-14px' right='14px' colorScheme='green' boxShadow='md'><Icon as={VscUnlock} mr='5px'/> Free Access</Tag>}
         </LinkBox>
 
         <LinkBox
