@@ -2,7 +2,7 @@ import { NextApiRequest, NextApiResponse } from 'next'
 import crypto from 'crypto'
 import { serialize } from 'php-serialize'
 import { getLogger } from 'lib/server/logger'
-import { query as q } from 'faunadb'
+// import { query as q } from 'faunadb'
 import { serverClient } from 'lib/server/faunaDb'
 import { CONFIRMED } from 'constants/registrationStatus'
 
@@ -44,42 +44,42 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     
     for await (let attempt of getRetries(retries)) {
       let user: any, retry
-      try {
-        user = await serverClient.query(q.Get(q.Match(q.Index('user_by_confirmToken'), confirmToken)))
-      } catch (error) {
-        if (error && error.name === 'NotFound') {
-          logger.send({ message: `Attempt to confirm an account using a non-existent checkoutId`, severity: 'WARNING', attempt })
-        } else {
-          logger.send({ message: `Error while querying the user`, error, db: 'fauna', attempt })
-        }
-        retry = true
-      }
+      // try {
+      //   user = await serverClient.query(q.Get(q.Match(q.Index('user_by_confirmToken'), confirmToken)))
+      // } catch (error) {
+      //   if (error && error.name === 'NotFound') {
+      //     logger.send({ message: `Attempt to confirm an account using a non-existent checkoutId`, severity: 'WARNING', attempt })
+      //   } else {
+      //     logger.send({ message: `Error while querying the user`, error, db: 'fauna', attempt })
+      //   }
+      //   retry = true
+      // }
   
-      if (!retry) {
-        logger.config({
-          userId: user.data.email
-        })
+      // if (!retry) {
+      //   logger.config({
+      //     userId: user.data.email
+      //   })
     
-        try {
-          await serverClient.query(
-            q.Update(
-              user.ref,
-              {
-                data: {
-                  status: CONFIRMED,
-                  confirmToken: null
-                }
-              }
-            )
-          )
-        } catch (error) {
-          logger.send({ message: `Error while updating user status to confirmed`, error, db: 'fauna' })
-          return res.send(200) // we need to signal we managed to process the call so they won't try to resend it
-        }
+      //   try {
+      //     await serverClient.query(
+      //       q.Update(
+      //         user.ref,
+      //         {
+      //           data: {
+      //             status: CONFIRMED,
+      //             confirmToken: null
+      //           }
+      //         }
+      //       )
+      //     )
+      //   } catch (error) {
+      //     logger.send({ message: `Error while updating user status to confirmed`, error, db: 'fauna' })
+      //     return res.send(200) // we need to signal we managed to process the call so they won't try to resend it
+      //   }
   
-        logger.send({ message: `Confirmed user` })
-        return res.send(200) // we need to signal we managed to process the call so they won't try to resend it
-      }
+      //   logger.send({ message: `Confirmed user` })
+      //   return res.send(200) // we need to signal we managed to process the call so they won't try to resend it
+      // }
     }
 
     logger.send({ message: `Failed to confirm user` })
