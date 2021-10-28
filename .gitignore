@@ -4,3 +4,4 @@ node_modules/*
 .vercel
 .vscode
 /email/temp.html
+tsconfig.tsbuildinfo

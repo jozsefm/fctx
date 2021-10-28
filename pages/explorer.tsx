@@ -4,8 +4,7 @@ import { MdTravelExplore } from 'react-icons/md'
 import { useEffect, useState } from 'react'
 import { contextExplanations } from 'constants/graphs/main'
 import { useCallback } from 'react'
-import { createDetailsGraph } from 'lib/graphs/cx.graph'
-import { createMainGraph } from 'lib/graphs/main.graph'
+import { createMainGraph } from 'lib/graphs/main.vis'
 
 
 const titleM = { base: '60px auto 25px auto', md: '25px auto 0 auto' }
@@ -18,7 +17,6 @@ export default function Explorer() {
   const [contextItem, setCtxItem] = useState(null)
 
   const initiateDetailsGraph = useCallback((detail) => {
-    createDetailsGraph(detail, setCtxItem)
   }, [])
   
   const setContextItem = useCallback((item) => {
