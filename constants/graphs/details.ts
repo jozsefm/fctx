@@ -105,8 +105,6 @@ const nodeConfig = ((): ConfigType => {
   }, {}) as unknown as ConfigType
 })()
 
-console.log(nodeConfig)
-
 const createNodes = (descriptor, circleConfig) => {
   const keys = Object.keys(descriptor)
   const total = keys.length
@@ -173,7 +171,6 @@ export const CXDescription = {
 
 const createLinks = (descriptor) => {
   return Object.entries(descriptor).map(([key, value]: [string, any]) => {
-    console.log(key.split('-'))
     const [source, target] = key.split('-')
     const width = value.width || 5
     return {
@@ -201,16 +198,13 @@ const detailConfig = {
 }
 
 export const getDetailsGrapData = (item) => {
-  console.log(item)
   const config = detailConfig[item.n1]
   if (config) {
     const { nodes, links, circleConfig } = config
-    console.log(nodes, links, circleConfig)
     const graph = [
       ...createNodes(nodes, circleConfig),
       ...createLinks(links)
     ]
-    console.log(graph)
     return graph
   }
   return []

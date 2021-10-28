@@ -4,7 +4,7 @@ import { MdTravelExplore } from 'react-icons/md'
 import { useEffect, useState } from 'react'
 import { contextExplanations } from 'constants/graphs/main'
 import { useCallback } from 'react'
-import { createDetailsGraph } from 'lib/graphs/details.graph'
+import { createDetailsGraph } from 'lib/graphs/cx.graph'
 import { createMainGraph } from 'lib/graphs/main.graph'
 
 
@@ -75,7 +75,7 @@ export default function Explorer() {
         <Flex w='100%' direction='row' align='center' mb='60px' justify='space-around' px='60px'>
           <Flex maxW='500px' direction='column' w='100%' h='100%' mr='40px' align='center'>
             <Box><Text fontSize='xl' mb='10px' fontWeight='bold'>Item Details</Text></Box>
-            <Flex w='100%' h='500px' bg='#f3f3f3' borderRadius='md' direction='column' align='center' padding='20px'>
+            <Flex w='100%' h='500px' bg='#f3f3f3' borderRadius='md' direction='column' align='center' padding='10px'>
               <Box id='details-graph' w='100%' h='100%' display={contextItem ? 'block' : 'none'}/>
               <Flex w='100%' h='100%' direction='column' align='center' display={contextItem ? 'none' : 'flex'}>
                 <Text mt='30px' px='30px' fontSize='md'>
