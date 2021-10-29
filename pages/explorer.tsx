@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { contextExplanations } from 'constants/graphs/main'
 import { useCallback } from 'react'
 import { createMainGraph } from 'lib/graphs/main.vis'
+import 'vis-network/styles/vis-network.css'
 
 
 const titleM = { base: '60px auto 25px auto', md: '25px auto 0 auto' }

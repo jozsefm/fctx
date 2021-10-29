@@ -293,24 +293,12 @@ export const contextExplanations = {
   },
 }
 
-const createLink = (source, target, w = 5) => ({
+const createLink = (source, target, w) => ({
     id: `${source}-${target}`,
     from: `${source}`,
     to: `${target}`,
     value: w
 })
-
-const createPosition = (...forTypeScript) => {
-  const [group, num] = forTypeScript[0]
-  const columnHeight = group === groups.USER ? 700 : 500
-  const yOffset = group === groups.USER ? 0 : 100
-  const step = group.size <= 1 ? 0 : columnHeight / (group.size)
-  const col = group.order - 1
-  return {
-    y: yOffset + (step * num), // EVERY GROUP MUST START WITH NUM 0,
-    x: col * 800
-  }
-}
 
 export const nodes = [
   {
@@ -318,144 +306,183 @@ export const nodes = [
     label: mnc.INCREV.name,
     value: 90,
     group: (mnc.INCREV.group[0] as any).id,
-    ...createPosition(mnc.INCREV.group),
+    ...{ x: -165, y: 0 },
+    borderWidth: 0,
+    color: 'rgb(103, 220, 117)',
   },
   {
     id: `${mnc.PRTREV.id}`,
     label: mnc.PRTREV.name,
-    value: 50,
+    value: 80,
     group: (mnc.PRTREV.group[0] as any).id,
-    ...createPosition(mnc.PRTREV.group),
+    ...{ x: -165, y: 215 },
+    borderWidth: 0,
+    color: 'rgb(103, 220, 117)',
   },
   {
     id: `${mnc.AVDCOS.id}`,
     label: mnc.AVDCOS.name,
-    value: 25,
+    value: 60,
     group: (mnc.AVDCOS.group[0] as any).id,
-    ...createPosition(mnc.AVDCOS.group),
+    ...{x: -165, y: 580},
+    borderWidth: 0,
+    color: 'rgb(103, 220, 117)',
   },
   {
     id: `${mnc.REDCOS.id}`,
     label: mnc.REDCOS.name,
-    value: 40,
+    value: 70,
     group: (mnc.REDCOS.group[0] as any).id,
-    ...createPosition(mnc.REDCOS.group),
+    ...{x: -165, y: 404},
+    borderWidth: 0,
+    color: 'rgb(103, 220, 117)',
   },
   {
     id: `${mnc.CX.id}`,
     label: mnc.CX.name,
     value: 90,
     group: (mnc.CX.group[0] as any).id,
-    ...createPosition(mnc.CX.group),
+    ...{x: 445, y: 0},
+    borderWidth: 0,
+    color: 'rgb(103, 183, 220)',
   },
   {
     id: `${mnc.PROD.id}`,
     label: mnc.PROD.name,
-    value: 50,
+    value: 70,
     group: (mnc.PROD.group[0] as any).id,
-    ...createPosition(mnc.PROD.group),
+    ...{x: 445, y: 215},
+    borderWidth: 0,
+    color: 'rgb(220, 103, 206)',
   },
   {
     id: `${mnc.UTIL.id}`,
     label: mnc.UTIL.name,
-    value: 40,
+    value: 60,
     group: (mnc.UTIL.group[0] as any).id,
-    ...createPosition(mnc.UTIL.group),
+    ...{x: 445, y: 412},
+    borderWidth: 0,
+    color: 'rgb(220, 103, 136)',
   },
   {
     id: `${mnc.BUSOP.id}`,
     label: mnc.BUSOP.name,
-    value: 70,
+    value: 80,
     group: (mnc.BUSOP.group[0] as any).id,
-    ...createPosition(mnc.BUSOP.group),
+    ...{x: 445, y: 571},
+    borderWidth: 0,
+    color: 'rgb(103, 113, 220)',
   },
   {
     id: `${mnc.FUNC.id}`,
     label: mnc.FUNC.name,
-    value: 72,
+    value: 80,
     group: (mnc.FUNC.group[0] as any).id,
-    ...createPosition(mnc.FUNC.group),
+    ...{x: 1085, y: -10},
+    borderWidth: 0,
+    color: 'rgb(180, 128, 245)',
   },
   {
     id: `${mnc.UX.id}`,
     label: mnc.UX.name,
-    value: 60,
+    value: 70,
     group: (mnc.UX.group[0] as any).id,
-    ...createPosition(mnc.UX.group),
+    ...{x: 1085, y: 112},
+    borderWidth: 0,
+    color: 'rgb(245, 147, 128)',
   },
   {
     id: `${mnc.RELPERF.id}`,
     label: mnc.RELPERF.name,
-    value: 40,
+    value: 60,
     group: (mnc.RELPERF.group[0] as any).id,
-    ...createPosition(mnc.RELPERF.group),
+    ...{x: 1085, y: 228},
+    borderWidth: 0,
+    color: 'rgb(128, 143, 245)',
   },
   {
     id: `${mnc.PRC.id}`,
     label: mnc.PRC.name,
-    value: 40,
+    value: 50,
     group: (mnc.PRC.group[0] as any).id,
-    ...createPosition(mnc.PRC.group),
+    ...{x: 1085, y: 324},
+    borderWidth: 0,
+    color: 'rgb(220, 210, 103)',
   },
   {
     id: `${mnc.SUP.id}`,
     label: mnc.SUP.name,
-    value: 44,
+    value: 55,
     group: (mnc.SUP.group[0] as any).id,
-    ...createPosition(mnc.SUP.group),
+    ...{x: 1085, y: 416},
+    borderWidth: 0,
+    color: 'rgb(160, 220, 103)',
   },
   {
     id: `${mnc.FEED.id}`,
     label: mnc.FEED.name,
     value: 50,
     group: (mnc.FEED.group[0] as any).id,
-    ...createPosition(mnc.FEED.group),
+    ...{x: 1085, y: 507},
+    borderWidth: 0,
+    color: 'rgb(128, 245, 180)',
   },
   {
     id: `${mnc.COM.id}`,
     label: mnc.COM.name,
     value: 50,
     group: (mnc.COM.group[0] as any).id,
-    ...createPosition(mnc.COM.group),
+    ...{x: 1085, y: 597},
+    borderWidth: 0,
+    color: 'rgb(220, 103, 136)',
   }
 ]
 
+const impact = {
+  sm: 1,
+  md: 2,
+  lg: 3,
+  xl: 4
+}
+
 export const edges = [
-  createLink(mnc.CX.id, mnc.INCREV.id, 52),
-  createLink(mnc.CX.id, mnc.PRTREV.id, 38),
-  createLink(mnc.CX.id, mnc.REDCOS.id, 28),
+  createLink(mnc.CX.id, mnc.INCREV.id, impact.xl),
+  createLink(mnc.CX.id, mnc.PRTREV.id, impact.md),
+  createLink(mnc.CX.id, mnc.REDCOS.id, impact.md),
 
-  createLink(mnc.PROD.id, mnc.INCREV.id, 28),
-  createLink(mnc.PROD.id, mnc.AVDCOS.id),
-  createLink(mnc.PROD.id, mnc.REDCOS.id, 16),
-  createLink(mnc.PROD.id, mnc.UTIL.id, 14),
+  createLink(mnc.PROD.id, mnc.INCREV.id, impact.lg),
+  createLink(mnc.PROD.id, mnc.AVDCOS.id, impact.sm),
+  createLink(mnc.PROD.id, mnc.REDCOS.id, impact.md),
+  createLink(mnc.PROD.id, mnc.UTIL.id, impact.md),
 
-  createLink(mnc.UTIL.id, mnc.AVDCOS.id, 12),
-  createLink(mnc.UTIL.id, mnc.REDCOS.id, 32),
+  createLink(mnc.UTIL.id, mnc.AVDCOS.id, impact.md),
+  createLink(mnc.UTIL.id, mnc.REDCOS.id, impact.lg),
 
-  createLink(mnc.BUSOP.id, mnc.INCREV.id, 64),
-  createLink(mnc.BUSOP.id, mnc.REDCOS.id),
+  createLink(mnc.BUSOP.id, mnc.INCREV.id, impact.xl),
+  createLink(mnc.BUSOP.id, mnc.REDCOS.id, impact.sm),
 
-  createLink(mnc.PROD.id, mnc.RELPERF.id, 28),
-  createLink(mnc.PROD.id, mnc.PRC.id, 20),
-  createLink(mnc.PROD.id, mnc.FEED.id, 8),
-  createLink(mnc.PROD.id, mnc.SUP.id, 14),
+  createLink(mnc.PROD.id, mnc.RELPERF.id, impact.lg),
+  createLink(mnc.PROD.id, mnc.PRC.id, impact.md),
+  createLink(mnc.PROD.id, mnc.FEED.id, impact.sm),
+  createLink(mnc.PROD.id, mnc.SUP.id, impact.md),
 
-  createLink(mnc.UTIL.id, mnc.RELPERF.id),
-  createLink(mnc.UTIL.id, mnc.PRC.id, 12),
-  createLink(mnc.UTIL.id, mnc.FEED.id),
-  createLink(mnc.UTIL.id, mnc.SUP.id),
+  createLink(mnc.UTIL.id, mnc.RELPERF.id, impact.sm),
+  createLink(mnc.UTIL.id, mnc.PRC.id, impact.md),
+  createLink(mnc.UTIL.id, mnc.FEED.id, impact.sm),
+  createLink(mnc.UTIL.id, mnc.SUP.id, impact.sm),
 
-  createLink(mnc.FUNC.id, mnc.CX.id, 52),
-  createLink(mnc.FUNC.id, mnc.BUSOP.id, 44),
+  createLink(mnc.FUNC.id, mnc.CX.id, impact.lg),
+  createLink(mnc.FUNC.id, mnc.BUSOP.id, impact.lg),
 
-  createLink(mnc.UX.id, mnc.CX.id, 44),
-  createLink(mnc.RELPERF.id, mnc.CX.id, 18),
-  createLink(mnc.PRC.id, mnc.CX.id, 18),
-  createLink(mnc.SUP.id, mnc.CX.id, 34),
+  createLink(mnc.UX.id, mnc.CX.id, impact.lg),
+  createLink(mnc.RELPERF.id, mnc.CX.id, impact.md),
+  createLink(mnc.PRC.id, mnc.CX.id, impact.sm),
+  createLink(mnc.SUP.id, mnc.CX.id, impact.md),
   
-  createLink(mnc.FEED.id, mnc.CX.id, 28),
-  createLink(mnc.FEED.id, mnc.BUSOP.id, 16),
+  createLink(mnc.FEED.id, mnc.CX.id, impact.md),
+  createLink(mnc.FEED.id, mnc.BUSOP.id, impact.md),
 
-  createLink(mnc.COM.id, mnc.CX.id, 34),
+  createLink(mnc.COM.id, mnc.CX.id, impact.lg),
+  createLink(mnc.COM.id, mnc.FEED.id, impact.sm),
+  createLink(mnc.COM.id, mnc.SUP.id, impact.sm),
 ]
