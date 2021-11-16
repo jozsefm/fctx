@@ -2,10 +2,11 @@ import { Flex, Text, Icon, Box } from '@chakra-ui/react'
 import Head from 'components/Head'
 import { MdTravelExplore } from 'react-icons/md'
 import { useEffect, useState } from 'react'
-import { contextExplanations } from 'constants/graphs/main'
 import { useCallback } from 'react'
-import { createMainGraph } from 'lib/graphs/main.vis'
+import { createMainGraph } from 'lib/graphs/graph.vis'
 import 'vis-network/styles/vis-network.css'
+import { descriptions } from 'constants/graphs/main.vis'
+// import { DeckGraph } from 'components/DeckGl'
 
 
 const titleM = { base: '60px auto 25px auto', md: '25px auto 0 auto' }
@@ -16,21 +17,20 @@ const introIconFs = { base: '2rem', md: '3rem' }
 
 export default function Explorer() {
   const [contextItem, setCtxItem] = useState(null)
-
-  const initiateDetailsGraph = useCallback((detail) => {
-  }, [])
   
   const setContextItem = useCallback((item) => {
-    const ctxItem = contextExplanations[item?.id] || null
+    // console.log(item)
+    const ctxItem = descriptions[item?.[0]] || null
     setCtxItem(ctxItem)
-    ctxItem && initiateDetailsGraph(ctxItem)
   }, [])
 
   
   useEffect(() => {
     createMainGraph(setContextItem)
 
-  },[])
+  }, [])
+  
+  const Description = contextItem?.text
 
   return (
     <>
@@ -75,17 +75,25 @@ export default function Explorer() {
           <Flex maxW='500px' direction='column' w='100%' h='100%' mr='40px' align='center'>
             <Box><Text fontSize='xl' mb='10px' fontWeight='bold'>Item Details</Text></Box>
             <Flex w='100%' h='500px' bg='#f3f3f3' borderRadius='md' direction='column' align='center' padding='10px'>
-              <Box id='details-graph' w='100%' h='100%' display={contextItem ? 'block' : 'none'}/>
-              <Flex w='100%' h='100%' direction='column' align='center' display={contextItem ? 'none' : 'flex'}>
-                <Text mt='30px' px='30px' fontSize='md'>
-                  As you click / tap a line or a square in the main graph you will see their detailed components here.
-                </Text>
-              </Flex>
+              {!contextItem ? 
+                <Flex w='100%' h='100%' direction='column' align='center' display={contextItem ? 'none' : 'flex'}>
+                  <Text mt='30px' px='30px' fontSize='md'>
+                    As you click / tap a line or a square in the main graph you will see their detailed components here.
+                  </Text>
+                </Flex>
+                : 
+                <Flex direction='column' align='center'>
+                  <Text textAlign='center'>{contextItem.title}</Text>
+                  <Description />
+                </Flex>
+              }
             </Flex>
           </Flex>
           <Flex maxW='1100px' direction='column' w='100%' h='100%' align='center'>
             <Box><Text fontSize='xl' mb='10px' fontWeight='bold'>Business Values &lt;--&gt; Financial API &lt;--&gt; User API</Text></Box>
-            <Box id='graph' maxW='1100px' w='100%' h='500px' bg='#222' borderRadius='lg' />
+            <Box id='graph' maxW='1100px' w='100%' h='500px' bg='#222' borderRadius='lg' pos='relative'>
+              {/* <DeckGraph /> */}
+            </Box>
           </Flex>
         </Flex>
         <Flex maxW='1680px' w='95%' minH='80px' direction='row' align='center' bg='#f3f3f3' borderRadius='md' mb='100px' justify='space-around'>
@@ -98,10 +106,10 @@ export default function Explorer() {
               </Text>
             </>
             : 
-            contextItem.type === 'edge' ? <Flex direction='column'>
-              {contextItem.lvl === 1 ? <Text textAlign='center'>How <Text as='span' fontWeight='bold'>{contextItem.n1}</Text> can <Text as='span' fontWeight='bold'>{contextItem.n2}</Text></Text>: null}
-              {contextItem.lvl > 1 ? <Text textAlign='center'>The influence of <Text as='span' fontWeight='bold'>{contextItem.n1}</Text> over <Text as='span' fontWeight='bold'>{contextItem.n2}</Text></Text>: null}
-            </Flex> : null
+            <Flex direction='column'>
+              <Text textAlign='center'>{contextItem.title}</Text>
+              {contextItem.description}
+            </Flex>
           }
         </Flex>
 

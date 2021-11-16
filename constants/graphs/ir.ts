@@ -1,109 +1,92 @@
-export const cxData = [
-  {
-    name:'Customer Lifecycle',
-    value: 120,
-    children: [  
-      {  
-        name: 'Awareness',
-        value: 30,
-      },
-      {  
-        name: 'Engagement',
-        value: 30,
-      },
-      {  
-        name: 'Evaluation',
-        value: 30,
-      },
-      {  
-        name: 'Purchase',
-        value: 30,
-      },
-      {  
-        name: 'Experience',
-        value: 30,
-      },
-      {  
-        name: 'Bonding',
-        value: 30,
-        linkWith:[  
-          'Customer Engagement',
-          'Customer Loyalty',
-          'Getting Feedback',
-          'Recommendations',
-        ],
-      }
-    ]
+import { clusters } from './clusters'
+import { cxClusterConfig } from './cx';
+import { edges } from './main.vis';
+
+export const irNodes = { // customer experience nodes
+  NOSALE: {
+    id: 31,
+    name: 'Increased Number of Sales',
+    cluster: clusters.INCREV,
   },
-  {
-    name:'User Experience',
-    value: 80,
-    linkWith:[  
-      'Customer Lifecycle'
-    ],
-    children: [  
-      {  
-        name: 'Useful',
-        value: 30,
-        linkWith:[  
-          'Evaluation',
-        ],
-      },
-      {  
-        name: 'Usable',
-        value: 30,
-        linkWith:[  
-          'Experience',
-        ],
-      },
-      {  
-        name: 'Desirable',
-        value: 30,
-        linkWith:[  
-          'Evaluation',
-        ],
-      },
-      {  
-        name: 'Findable',
-        value: 30,
-        linkWith:[  
-          'Awareness',
-        ],
-      },
-      {  
-        name: 'Accessible',
-        value: 30,
-        linkWith:[  
-          'Evaluation',
-        ],
-      },
-      {  
-        name: 'Credible',
-        value: 30,
-        linkWith:[  
-          'Experience',
-        ],
-      },
-      {  
-        name: 'Valuable',
-        value: 30,
-      }
-    ]
+  CUSTENG: {
+    id: 32,
+    name: 'Customer Engagement',
+    cluster: clusters.INCREV,
   },
-  {
-    name:'Customer Engagement',
-    value: 75,
+  CUSTLOYL: {
+    id: 33,
+    name: 'Customer Loyalty',
+    cluster: clusters.INCREV,
   },
-  {
-    name:'Customer Loyalty',
-    value: 75,
+  RECOM: {
+    id: 34,
+    name: 'Recommendations',
+    cluster: clusters.INCREV,
   },
-  {
-    name:'Getting Feedback',
-    value: 75,
+  FEED: {
+    id: 35,
+    name: 'Recieving feedback',
+    cluster: clusters.INCREV,
   },
-  {
-    name:'Recommendations',
-    value: 75,
+  PROFIT: {
+    id: 36,
+    name: 'Profitability',
+    cluster: clusters.INCREV,
   },
-]
+  SERVICE: {
+    id: 37,
+    name: 'New Services',
+    cluster: clusters.INCREV,
+  },
+  MARKET: {
+    id: 38,
+    name: 'New Markets',
+    cluster: clusters.INCREV,
+  }
+}
+
+const ownId = 'IR_Cluster'
+
+export const irClusterConfig = {
+  id: ownId,
+  name: 'Increase Revenue',
+  options: {
+    joinCondition: function (opts) {
+      return opts.cluster === clusters.INCREV;
+    },
+    clusterNodeProperties: {
+      id: ownId,
+      borderWidth: 3,
+      color: 'rgb(103, 220, 117)',
+      shape: 'dot',
+      value: 90,
+      label: 'Increase Revenue',
+      cluster: clusters.INCREV,
+      ...{ x: -165, y: 0 },
+    },
+    clusterEdgeProperties: {
+      color: {
+        inherit: 'from',
+        opacity: 0.3,
+      },
+      arrows: {
+        to: {
+          enabled: true,
+          scaleFactor: 0.1,
+          type: "arrow"
+        },
+      },
+      arrowStrikethrough: false,
+      smooth: {
+        enabled: true,
+        type: 'curvedCW',
+        forceDirection: 'none',
+        roundness: 0.17
+      },
+      scaling: {
+        min: 4,
+        max: 24
+      },
+    }
+  }
+}
