@@ -1,14 +1,14 @@
 import { Network } from 'vis-network'
 import { DataSet } from 'vis-data'
-import { clnc, edges, nodes, closeClusters, openClusters, nodeColorMap } from 'constants/graphs/main.vis'
+import { clnc, edges, nodes, closeClusters, openClusters, nodeColorMap } from 'constants/graphs/main'
 
 const isClusterOpen = {
   CX: false,
   INCREV: false
 }
 
-export const createMainGraph = (set) => {
-  const nodeSet = new DataSet(nodes);
+export const createMainGraph = (set, loggedIn, isMobile) => {
+  const nodeSet = new DataSet(nodes(loggedIn));
 
   // create an array with edges
   const edgeSet = new DataSet(edges);
@@ -66,7 +66,10 @@ export const createMainGraph = (set) => {
     },
     interaction: {
       tooltipDelay: 200,
-      hover: true
+      hover: true,
+      dragNodes: false,
+      hoverConnectedEdges: false,
+      selectConnectedEdges: false,
     }
   };
 
@@ -84,6 +87,7 @@ export const createMainGraph = (set) => {
       if (!closeClusters[nodeId]) {
         highlightedEdges = highlightAllPaths(network, nodeId, nodeSet)
       }
+      set(nodeId)
     }
   })
 
@@ -102,7 +106,7 @@ export const createMainGraph = (set) => {
     if (!selectedEdge && !selectedNode) {
       const edgeId = event.edge
       highlightedEdges = highlightSingePath(network, edgeId, nodeSet)
-      set(network.getBaseEdges(edgeId))
+      set(network.getBaseEdges(edgeId), edgeId)
     }
   })
 
@@ -144,6 +148,14 @@ export const createMainGraph = (set) => {
   Object.values(clnc).forEach(cluster => {
     network.cluster(cluster.options)
   })
+
+  network.moveTo({
+    position: network.getPosition(6),
+    offset: { x: 0, y: isMobile ? -20 : -65 },
+    scale: isMobile ? 0.26 : 0.69,
+    animation: false
+  })
+
 }
 
 const handleNodeClick = ({ nodes }, network, nodeSet, highlightedEdges, selectedNode) => {
@@ -292,7 +304,7 @@ const highlightSingePath = (network, edgeId, nodeSet) => {
     }
   })
 
-  network.updateEdge(edgeId, { // in case of cluster edges the above changes to the base edges override it's style so we need to restore it
+  network.updateEdge(edgeId, { // in case of cluster edges the above changes to the base edges overriding it's style so we need to restore it
     color: {
       inherit: 'from',
       opacity: 1

@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import cs from 'classnames'
-import { useRouter } from 'next/router'
 import { useSearchParam } from 'react-use'
 import { NotionRenderer } from 'react-notion-x' // core notion renderer
 
@@ -45,17 +44,12 @@ export const NotionPage: React.FC<types.PageProps> = ({
   if (locked) {
     return <ContinueReading />
   }
-  const router = useRouter()
   const lite = useSearchParam('lite')
 
   const params: any = {}
   if (lite) params.lite = lite
 
   const searchParams = new URLSearchParams(params)
-
-  if (router.isFallback) {
-    return <Loading />
-  }
 
   const mapImages = useCallback((url, block) => mapNotionImageUrl(url, block, pageId), [pageId])
 

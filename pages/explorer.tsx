@@ -1,36 +1,71 @@
-import { Flex, Text, Icon, Box } from '@chakra-ui/react'
+import { Flex, Text, Icon, Box, Accordion, AccordionItem, AccordionButton, AccordionIcon, AccordionPanel } from '@chakra-ui/react'
 import Head from 'components/Head'
 import { MdTravelExplore } from 'react-icons/md'
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { useCallback } from 'react'
 import { createMainGraph } from 'lib/graphs/graph.vis'
+import { descriptions } from 'constants/graphs/main'
+import withSession, { SSRHandlerWithSession } from 'lib/server/withSession'
+import { getSession } from 'lib/db/getSession'
 import 'vis-network/styles/vis-network.css'
-import { descriptions } from 'constants/graphs/main.vis'
+import { MobileContext } from 'contexts/MobileProvider'
 // import { DeckGraph } from 'components/DeckGl'
 
+export const getServerSideProps = withSession(async function (props) {
+  const { req, res } = props
+  try {
+    const sessionId = req.session?.get('session')
+    if (sessionId === undefined) {
+      return { props: { loggedIn: false } }
+    }
+
+    if (sessionId) {
+      const { hash } = await getSession({ sessionId })
+      if (!hash) {
+        return { props: { loggedIn: false } }
+      }
+    }
+    return { props: { loggedIn: true } }
+  } catch (error) {
+    console.error('Explorer rendering issue: ', error)
+    res.statusCode = 500
+    return { props: { error: true } }
+  }
+} as SSRHandlerWithSession)
 
 const titleM = { base: '60px auto 25px auto', md: '25px auto 0 auto' }
 const sloganFontSize = { base: '1.2rem', md: '1.5rem' }
+const textFontSize = { base: '.9rem', md: '1.1rem' }
 const textW90 = { base: '90%', md: '100%' }
 const textP20 = { base: '0 20px', md: '0' }
 const introIconFs = { base: '2rem', md: '3rem' }
+const layoutDir: any = {base: 'column-reverse', md: 'row'}
+const layoutPadding = {base: '15px', md: '60px'}
+const graphTitleFs = {base: 'md', md: 'xl'}
+const descBoxMr = {base: '0', md: '40px'}
+const descBoxW = {base: '100%', md: '60%'}
 
-export default function Explorer() {
+export default function Explorer({ loggedIn, error }) {
   const [contextItem, setCtxItem] = useState(null)
+  const { isMobile } = useContext(MobileContext)
   
-  const setContextItem = useCallback((item) => {
-    // console.log(item)
-    const ctxItem = descriptions[item?.[0]] || null
+  const setContextItem = useCallback((items, edge) => {
+    console.log(items, edge)
+    const firstItem = edge ? items?.[0] : items
+    const ctxItem = descriptions[firstItem] || null
+    if (ctxItem && edge && firstItem !== edge) {
+      ctxItem.clustered = true
+    }
     setCtxItem(ctxItem)
   }, [])
 
   
   useEffect(() => {
-    createMainGraph(setContextItem)
-
+    createMainGraph(setContextItem, loggedIn, isMobile)
   }, [])
   
   const Description = contextItem?.text
+  const Title = contextItem?.title
 
   return (
     <>
@@ -41,6 +76,7 @@ export default function Explorer() {
         direction='column'
         align='center'
         fontFamily='Inter,"Trebuchet MS",Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+        mb='100px'
       >
         <Text
           textAlign='center'
@@ -55,64 +91,81 @@ export default function Explorer() {
           textShadow='0px 0px 6px #00000038'
         >
           Full Context Explorer
+          <Text as='span' color='blue.600'> - Demo version</Text>
         </Text>
 
         <Flex maxW='900px' direction='column' align='center' mb='40px' id='list'>
           <Text textAlign='center' fontSize={introIconFs} color='black' mb='15px'>
             <Icon as={MdTravelExplore} />
           </Text>
-          <Text textAlign='start' fontSize='sm' color='rgb(55, 65, 81)' lineHeight='28px' w={textW90} p={textP20} >
+          <Text maxW='700px' textAlign='start' fontSize={textFontSize} color='black' mb='15px' w={textW90} p={textP20}>
             We will offer powerful, interactive visualizations to help you navigate the complex relationships of technology
-            and financial results in the Full Context of your project. This graph highlights the fundamental ways how technology
-            can deliver business value for software (or any kind of) products. It's also detailed in Chapter 2 & 3 of the book.
-            You as a software engineer can influence all of them through your work. The way you do that is explored in the material
-            but it's not that hard to figure out the basic effects even only using this (relatively simple) chart.
-            Similar visualizations adding fine-grained technology properties into the mix will be part of the final release.
+            and financial results in the Full Context of your project. 
           </Text>
+          <Accordion allowToggle  maxW='740px'>
+            <AccordionItem>
+              <h2>
+                <AccordionButton>
+                  <Box flex="1" textAlign="left">
+                    See the explanation & instructions
+                  </Box>
+                  <AccordionIcon />
+                </AccordionButton>
+              </h2>
+              <AccordionPanel pb={4}>
+                <Text textAlign='start' fontSize='sm' color='rgb(55, 65, 81)' lineHeight='28px' p={textP20} >
+                  This graph highlights the fundamental ways how technology can deliver business value for software (or any other kind of) products.
+                  You can use it to visually see the consequences of technology choices over the most generic elements of the full context and get a feel for their impact.
+                </Text>
+                <Text textAlign='start' fontSize='sm' color='rgb(55, 65, 81)' lineHeight='28px' p={textP20} fontWeight='bold' >
+                  How does it work?
+                </Text>
+                <Text textAlign='start' fontSize='sm' color='rgb(55, 65, 81)' lineHeight='28px' p={textP20} >
+                  Hover over or click/tap the different elements to see their connections highlighted and their details explained.
+                  Hovering does this temporarily but clicking/taping selects an element permanently untill it's deselected or another element is choosen.
+                  The circles with a border represent a category of subitems, they can be opened/closed by clicking them.
+                  The size of nodes represents the level of influence we developers have over them.
+                  The width of the edges show the relative impact of the source element over the target element.
+                </Text>
+                <Text textAlign='start' fontSize='sm' color='rgb(55, 65, 81)' lineHeight='28px' p={textP20} fontWeight='bold' >
+                  Status
+                </Text>
+                <Text textAlign='start' fontSize='sm' color='rgb(55, 65, 81)' lineHeight='28px' p={textP20} >
+                  Right now it's a very early version with limited information and functionality.
+                  The main goal is to show how you will be able effectively use all the information discussed in the book.
+                  The final product will have every technical property included and connected to the relevant aspects of the full context.
+                  Once the data is there we will also add search capability to the graph so you could look up relationships or elements based on their name or description.
+                </Text>
+              </AccordionPanel>
+            </AccordionItem>
+          </Accordion>
         </Flex>
 
-        <Flex w='100%' direction='row' align='center' mb='60px' justify='space-around' px='60px'>
-          <Flex maxW='500px' direction='column' w='100%' h='100%' mr='40px' align='center'>
+        <Flex w='100%' direction={layoutDir} align='center' mb='60px' justify='space-around' px={layoutPadding}>
+          <Flex maxW='500px' direction='column' w={descBoxW} h='100%' mr={descBoxMr} align='center'>
             <Box><Text fontSize='xl' mb='10px' fontWeight='bold'>Item Details</Text></Box>
             <Flex w='100%' h='500px' bg='#f3f3f3' borderRadius='md' direction='column' align='center' padding='10px'>
               {!contextItem ? 
                 <Flex w='100%' h='100%' direction='column' align='center' display={contextItem ? 'none' : 'flex'}>
                   <Text mt='30px' px='30px' fontSize='md'>
-                    As you click / tap a line or a square in the main graph you will see their detailed components here.
+                    As you click / tap the edges and nodes of the graph you will see their detailed explanation here.
                   </Text>
                 </Flex>
                 : 
                 <Flex direction='column' align='center'>
-                  <Text textAlign='center'>{contextItem.title}</Text>
-                  <Description />
+                  <Title loggedIn={loggedIn} clustered={contextItem.clustered} />
+                  <Description loggedIn={loggedIn}/>
                 </Flex>
               }
             </Flex>
           </Flex>
           <Flex maxW='1100px' direction='column' w='100%' h='100%' align='center'>
-            <Box><Text fontSize='xl' mb='10px' fontWeight='bold'>Business Values &lt;--&gt; Financial API &lt;--&gt; User API</Text></Box>
+            <Box><Text fontSize={graphTitleFs} mb='10px' fontWeight='bold'>Business Values &lt;--&gt; Financial API &lt;--&gt; User API</Text></Box>
             <Box id='graph' maxW='1100px' w='100%' h='500px' bg='#222' borderRadius='lg' pos='relative'>
               {/* <DeckGraph /> */}
             </Box>
           </Flex>
         </Flex>
-        <Flex maxW='1680px' w='95%' minH='80px' direction='row' align='center' bg='#f3f3f3' borderRadius='md' mb='100px' justify='space-around'>
-          {!contextItem ? 
-            <>
-              <Text fontSize='xl'>Instructions</Text>
-              <Text fontSize='sm'>
-                You can hover over the lines and the squares to see every connected value highlighted on the chart.
-                If you click / tap them you will see an explanation in this box about the item or connection.
-              </Text>
-            </>
-            : 
-            <Flex direction='column'>
-              <Text textAlign='center'>{contextItem.title}</Text>
-              {contextItem.description}
-            </Flex>
-          }
-        </Flex>
-
       </Flex>
     </>
   )

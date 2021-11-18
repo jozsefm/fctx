@@ -1,6 +1,4 @@
 import { clusters } from './clusters'
-import { irClusterConfig } from './ir'
-import { edges } from './main.vis'
 
 export const cxNodes = { // customer experience nodes
   CL: {

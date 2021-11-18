@@ -94,7 +94,7 @@ export default function Features() {
           </Text>
           
           <Text textAlign='start' fontSize={contactTextFs} color='rgb(55, 65, 81)' lineHeight='28px' w={textW80} p={textP20} >
-            You can post a Question on our sub-reddit: <CustomLink to='https://reddit.com/r/fullctxdev' target='_blank'><b>r/fullctxdev</b></CustomLink>. Please start the title with "SUPPORT:" followed by a short description of your issue.
+            You can post a Question on our sub-reddit: <CustomLink to='https://reddit.com/r/fullcontextdev' target='_blank'><b>r/fullcontextdev</b></CustomLink>. Please start the title with "SUPPORT:" followed by a short description of your issue.
             I really hope the commuinity will be kind & caring and offer help as well but we will also monitor the sub for issues.
           </Text>
         </Flex>

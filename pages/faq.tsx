@@ -44,11 +44,11 @@ export default function Features() {
             <Icon as={RiQuestionAnswerLine} />
           </Text>
           <Text textAlign='center' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
-            Wow, such empty!
+            Wow, it's empty!
           </Text>
           <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' w={textW90} p={contactP} >
-            The site has just launched (or I didn't have the time to to update this page 😓, anyways) and we are yet to receive
-            those questions. This page is here to encourage you ask us about anything. Go to the <CustomLink to='/support'>Support</CustomLink> page and
+            The site has just launched (or I didn't have the time to to update this page 😓, anyways) and we are yet to frequently receive
+            any questions. This page is here to encourage you ask us about anything. Go to the <CustomLink to='/support'>Support</CustomLink> page and
             reach out through any of the channels!
           </Text>
         </Flex>

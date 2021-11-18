@@ -1,11 +1,16 @@
 import { useContext, useMemo } from 'react'
-import { Flex, Heading, Text, LinkBox, LinkOverlay, Tag, Icon } from '@chakra-ui/react'
+import { Flex, Heading, Text, LinkBox, LinkOverlay, Tag, Icon, Progress } from '@chakra-ui/react'
 import { TimeIcon, ExternalLinkIcon } from '@chakra-ui/icons'
 import Head from 'components/Head'
 import { MobileContext } from 'contexts/MobileProvider'
 import { UserContext } from 'contexts/UserProvider'
 import { FlexGrid } from 'components/FlexGrid'
 import { VscUnlock } from 'react-icons/vsc'
+import { navConfig } from 'constants/pageIds'
+import { ChapterStats } from 'components/ChapterStats'
+import { ChapterSub } from 'components/ChapterSub'
+
+
 
 export default function BookOverview() {
   const { isMobile } = useContext(MobileContext)
@@ -63,30 +68,27 @@ export default function BookOverview() {
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
               <Flex>
-                <Text fontSize='1.3rem'>📣</Text>
-              </Flex>
-              <Flex color='#888' mt='6px'>
-                <Text fontSize='0.8rem' lineHeight='1.3rem' mr='10px'>Last updated:</Text> <Text fontSize='0.8rem' lineHeight='1.3rem'>09.07.2021</Text>
+                <Text fontSize='1.3rem'>{navConfig[1].emoji}</Text>
               </Flex>
             </Flex>
             <Flex direction='row' justify='space-between'>
               <Flex>
                 <LinkOverlay href='/book/intro'>
-                  <Text textTransform='uppercase' fontSize='0.85rem' ml='2px'>Words from the author</Text>
+                  <Text textTransform='uppercase' fontSize='0.85rem' ml='2px'>{navConfig[1].title}</Text>
                 </LinkOverlay>
               </Flex>
-              <Flex color='#888' mt='4px'>
-                <TimeIcon mr='5px' fontSize='0.85rem'/> <Text fontSize='0.8rem' lineHeight='0.8rem'>~ 4 min</Text>
-              </Flex>
             </Flex>
-            <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>Introduction <ExternalLinkIcon fontSize='1rem' pos='relative' top='-2px'/></Text>
+            <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>{navConfig[1].sub} <ExternalLinkIcon fontSize='1rem' pos='relative' top='-2px'/></Text>
           </Flex>
 
-          <Text mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>
+          <Text mt='20px' minH='115px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>
             The introduction explains what are the industy wide problems the book aims to tackle, why are they worth solving
             and how can all this benefit You. Of course there's some personal introduction and you will read about how the author came up with this whole idea. 
             </Text>
           </Text>
+
+          <ChapterStats time='4 min' date='Nov. 11, 2021' version='1st revision' progress='100' enjoy='65' theop='15'/>
+
           {restricted && <Tag pos='absolute' bottom='-14px' right='14px' colorScheme='green' boxShadow='md'><Icon as={VscUnlock} mr='5px'/> Free Access</Tag>}
         </LinkBox>
       
@@ -104,29 +106,29 @@ export default function BookOverview() {
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
               <Flex>
-                <Text fontSize='1.3rem'>💻</Text>
+                <Text fontSize='1.3rem'>{navConfig[2].emoji}</Text>
               </Flex>
-              <Flex color='#888' mt='6px'>
-                <Text fontSize='0.8rem' lineHeight='1.3rem' mr='10px'>Last updated:</Text> <Text fontSize='0.8rem' lineHeight='1.3rem'>09.07.2021</Text>
+              <Flex>
+                <ChapterSub>{navConfig[2].alt}</ChapterSub>
               </Flex>
             </Flex>
             <Flex direction='row' justify='space-between'>
               <Flex>
                 <LinkOverlay href='/book/chapter-1'>
-                  <Text textTransform='uppercase' fontSize='0.85rem' ml='2px'>Chapter 1.</Text>
+                  <Text textTransform='uppercase' fontSize='0.85rem' ml='2px'>{navConfig[2].title}.</Text>
                 </LinkOverlay>
               </Flex>
-              <Flex color='#888' mt='4px'>
-                <TimeIcon mr='5px' fontSize='0.85rem'/> <Text fontSize='0.8rem' lineHeight='0.8rem'>~ 20 min</Text>
-              </Flex>
             </Flex>
-            <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>Redefine Software <ExternalLinkIcon fontSize='1rem' pos='relative' top='-2px'/></Text>
+            <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>{navConfig[2].sub} <ExternalLinkIcon fontSize='1rem' pos='relative' top='-2px'/></Text>
           </Flex>
 
           <Text mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>
             The book starts off with asking then answering some of the most fundamental questions about our work. Questions we usually don't even think about,
-            concerning the very nature of software and development itself. Why? Because these answers define the core philosophy of Full Context Development.</Text>
+            concerning the very nature of software and development itself. Why? Because the answers will define the core philosophy of Full Context Development.</Text>
           </Text>
+
+          <ChapterStats time='20 min' date='Nov. 11, 2021' version='1st revision' progress='100' enjoy='85' theop='30'/>
+
           {restricted && <Tag pos='absolute' bottom='-14px' right='14px' colorScheme='green' boxShadow='md'><Icon as={VscUnlock} mr='5px'/> Free Access</Tag>}
         </LinkBox>
 
@@ -144,31 +146,31 @@ export default function BookOverview() {
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
               <Flex>
-                <Text fontSize='1.3rem'>💵</Text>
+                <Text fontSize='1.3rem'>{navConfig[3].emoji}</Text>
               </Flex>
-              <Flex color='#888' mt='6px'>
-                <Text fontSize='0.8rem' lineHeight='1.3rem' mr='10px'>Last updated:</Text> <Text fontSize='0.8rem' lineHeight='1.3rem'>09.07.2021</Text>
+              <Flex>
+                <ChapterSub>{navConfig[3].sub}</ChapterSub>
               </Flex>
             </Flex>
             <Flex direction='row' justify='space-between'>
               <Flex>
                 <LinkOverlay href='/book/chapter-2'>
-                  <Text textTransform='uppercase' fontSize='0.85rem' ml='2px'>Chapter 2.</Text>
+                  <Text textTransform='uppercase' fontSize='0.85rem' ml='2px'>{navConfig[3].title}.</Text>
                 </LinkOverlay>
               </Flex>
-              <Flex color='#888' mt='4px'>
-                <TimeIcon mr='5px' fontSize='0.85rem'/> <Text fontSize='0.8rem' lineHeight='0.8rem'>~ 17 min</Text>
-              </Flex>
             </Flex>
-            <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>Defining Business Value <ExternalLinkIcon fontSize='1rem' pos='relative' top='-2px'/></Text>
+            <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>{navConfig[3].alt} <ExternalLinkIcon fontSize='1rem' pos='relative' top='-2px'/></Text>
           </Flex>
 
-          <Text mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>
+          <Text minH='115px' mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>
             Here we discuss the frequently mentioned but rarely understood term: business value. Examining what it really is,
             formulating our own definition that's actionable by software engineers and identifying all the ways, on a very high level,
             how software can deliver it.
             </Text>
           </Text>
+
+          <ChapterStats time='17 min' date='Nov. 11, 2021' version='1st revision' progress='100' enjoy='70' theop='40'/>
+
           {restricted && <Tag pos='absolute' bottom='-14px' right='14px' colorScheme='green' boxShadow='md'><Icon as={VscUnlock} mr='5px'/> Free Access</Tag>}
         </LinkBox>
 
@@ -186,23 +188,20 @@ export default function BookOverview() {
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
               <Flex>
-                <Text fontSize='1.3rem'>🏦</Text>
+                <Text fontSize='1.3rem'>{navConfig[4].emoji}</Text>
               </Flex>
-              <Flex color='#888' mt='6px'>
-                <Text fontSize='0.8rem' lineHeight='1.3rem' mr='10px'>Last updated:</Text> <Text fontSize='0.8rem' lineHeight='1.3rem'>09.07.2021</Text>
+              <Flex>
+                <ChapterSub>{navConfig[4].sub}</ChapterSub>
               </Flex>
             </Flex>
             <Flex direction='row' justify='space-between'>
               <Flex>
                 <LinkOverlay href='/book/chapter-3'>
-                  <Text textTransform='uppercase' fontSize='0.85rem' ml='2px'>Chapter 3.</Text>
+                  <Text textTransform='uppercase' fontSize='0.85rem' ml='2px'>{navConfig[4].title}.</Text>
                 </LinkOverlay>
               </Flex>
-              <Flex color='#888' mt='4px'>
-                <TimeIcon mr='5px' fontSize='0.85rem'/> <Text fontSize='0.8rem' lineHeight='0.8rem'>~ 14 min</Text>
-              </Flex>
             </Flex>
-            <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>Business & Development <ExternalLinkIcon fontSize='1rem' pos='relative' top='-2px'/></Text>
+            <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>{navConfig[4].alt} <ExternalLinkIcon fontSize='1rem' pos='relative' top='-2px'/></Text>
           </Flex>
 
           <Text mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>
@@ -211,6 +210,8 @@ export default function BookOverview() {
             that helps to see our actions as developers in their full context.
             </Text>
           </Text>
+
+          <ChapterStats time='14 min' date='Nov. 11, 2021' version='Initial draft' progress='95' enjoy='40' theop='50'/>
         </LinkBox>
 
         <LinkBox
@@ -227,30 +228,29 @@ export default function BookOverview() {
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
               <Flex>
-                <Text fontSize='1.3rem'>📈</Text>
+                <Text fontSize='1.3rem'>{navConfig[5].emoji}</Text>
               </Flex>
-              <Flex color='#888' mt='6px'>
-                <Text fontSize='0.8rem' lineHeight='1.3rem' mr='10px'>Last updated:</Text> <Text fontSize='0.8rem' lineHeight='1.3rem'>09.07.2021</Text>
+              <Flex>
+                <ChapterSub>{navConfig[5].sub}</ChapterSub>
               </Flex>
             </Flex>
             <Flex direction='row' justify='space-between'>
               <Flex>
                 <LinkOverlay href='/book/chapter-4'>
-                  <Text textTransform='uppercase' fontSize='0.85rem' ml='2px'>Chapter 4.</Text>
+                  <Text textTransform='uppercase' fontSize='0.85rem' ml='2px'>{navConfig[5].title}.</Text>
                 </LinkOverlay>
               </Flex>
-              <Flex color='#888' mt='4px'>
-                <TimeIcon mr='5px' fontSize='0.85rem'/> <Text fontSize='0.8rem' lineHeight='0.8rem'>~ 21 min</Text>
-              </Flex>
             </Flex>
-            <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>Influencing Business Value <ExternalLinkIcon fontSize='1rem' pos='relative' top='-2px'/></Text>
+            <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>{navConfig[5].alt} <ExternalLinkIcon fontSize='1rem' pos='relative' top='-2px'/></Text>
           </Flex>
 
-          <Text mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>
+          <Text minH='135px' mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>
             It's time to get concrete. Here we discuss the exact business mechanics how the User API delivers the 4 business value types.
             This ensures our system is grounded on real facts. Then we summarize the actions developers can take to influence each value category.
             </Text>
           </Text>
+
+          <ChapterStats time='9 min' date='Nov. 11, 2021' version='Initial draft' progress='100' enjoy='60' theop='10'/>
         </LinkBox>
 
         <LinkBox
@@ -267,31 +267,31 @@ export default function BookOverview() {
           <Flex direction='column' w='100%'>
             <Flex direction='row' justify='space-between' mt='-8px'>
               <Flex>
-                <Text fontSize='1.3rem'>🙎‍♂️</Text>
+                <Text fontSize='1.3rem'>{navConfig[6].emoji}</Text>
               </Flex>
-              <Flex color='#888' mt='6px'>
-                <Text fontSize='0.8rem' lineHeight='1.3rem' mr='10px'>Last updated:</Text> <Text fontSize='0.8rem' lineHeight='1.3rem'>09.07.2021</Text>
+              <Flex>
+                <ChapterSub>{navConfig[6].sub}</ChapterSub>
               </Flex>
             </Flex>
             <Flex direction='row' justify='space-between'>
               <Flex>
                 <LinkOverlay href='/book/chapter-5'>
-                  <Text textTransform='uppercase' fontSize='0.85rem' ml='2px'>Chapter 5.</Text>
+                  <Text textTransform='uppercase' fontSize='0.85rem' ml='2px'>{navConfig[6].title}.</Text>
                 </LinkOverlay>
               </Flex>
-              <Flex color='#888' mt='4px'>
-                <TimeIcon mr='5px' fontSize='0.85rem'/> <Text fontSize='0.8rem' lineHeight='0.8rem'>~ 23 min</Text>
-              </Flex>
             </Flex>
-            <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>Defining User Value <ExternalLinkIcon fontSize='1rem' pos='relative' top='-2px'/></Text>
+            <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>{navConfig[6].alt} <ExternalLinkIcon fontSize='1rem' pos='relative' top='-2px'/></Text>
           </Flex>
 
-          <Text mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>
+          <Text minH='135px' mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>
             This chapter teaches what's relevant to a software engineer about the fundamentals of user experience 
             so we can later discuss our influence over this area and evaluate our technical decisions with all
             consequences in mind.
             </Text>
           </Text>
+
+          <ChapterStats time='23 min' date='Nov. 11, 2021' version='Initial draft' progress='75' enjoy='80' theop='70'/>
+
         </LinkBox>
 
         <LinkBox

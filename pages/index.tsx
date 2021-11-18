@@ -579,13 +579,13 @@ export default function Index() {
                   minH='352px'
                 >
                   <Text textAlign='center' fontSize='1.3rem' lineHeight='1.1' mb='10px' >
-                    🌌 + 🧠
+                    🖥️ + 👨‍⚖️
                   </Text>
-                  <Text textAlign='center' fontSize='1.75rem' color='black' fontWeight='700' lineHeight='1.1' mb='25px' w='75%'>
-                    Become one with the context
+                  <Text textAlign='center' fontSize='1.75rem' color='black' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
+                    To become a technical decision maker
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='15px' w='70%' minW='310px' >
-                    All the essential knowledge about the effects of related fields on development and our influence over them.
+                    How to evaluate any programming related decisions like a PRO, keeping business goals and stakeholder values in mind.
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='30px' w='70%' minW='310px' >
                     So you can represent the engineering point of view throughout the whole organization.
@@ -657,7 +657,7 @@ export default function Index() {
                     The timeless & technology independent
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='15px' w='70%' minW='310px' >
-                    ... properties of any codebase, software product, system architecture and IT platform, plus their effects on the likelyhood of project success.
+                    properties of any codebase, software product, system architecture and IT platform, plus their effects on the likelyhood of project success.
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='30px' w='70%' minW='310px' >
                     So you can become more productive regardless the tools you use now or in the future.
