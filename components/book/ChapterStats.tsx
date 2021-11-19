@@ -1,10 +1,22 @@
-import { Flex, Text, Progress } from '@chakra-ui/react'
+import { Flex, Text, Progress, RangeSlider, RangeSliderTrack, RangeSliderFilledTrack, RangeSliderThumb, Box } from '@chakra-ui/react'
 import { TimeIcon } from '@chakra-ui/icons'
+import { RiInputCursorMove } from 'react-icons/ri'
+import { BsCursorText } from 'react-icons/bs'
 
 const lookupColor = number => {
   if (number < 20) return 'red'
   if (number < 50) return 'yellow'
   if (number < 80) return 'blue'
+  return 'green'
+}
+
+const lookupRangeColor = number => {
+  if (number < 21) return 'red'
+  if (number < 41) return 'yellow'
+  if (number < 51) return 'pink'
+  if (number < 66) return 'blue'
+  if (number < 76) return 'cyan'
+  if (number < 86) return 'teal'
   return 'green'
 }
 
@@ -46,12 +58,34 @@ export const ChapterStats = ({time, date, version, progress, enjoy, theop}) => {
           <Flex direction='column' color='#888' mt='28px' w='100%'>
             <Text fontSize='0.8rem' lineHeight='1.3rem'>
               ☠️
-              <Progress bg='#cdcdcd' w='65%' display='inline-block' value={enjoy} size="xs" colorScheme={lookupColor(enjoy)} mx={scaleMx} pos='relative' top='-1px' />
+              {/* <Progress bg='#cdcdcd' w='65%' display='inline-block' value={enjoy} size="xs" colorScheme={lookupColor(enjoy)} mx={scaleMx} pos='relative' top='-1px' /> */}
+              <RangeSlider aria-label={["min", "max"]} defaultValue={[enjoy < 50 ? enjoy : 50, enjoy >= 50 ? enjoy: 50]} w='65%' mx={scaleMx} colorScheme={lookupRangeColor(enjoy)} >
+                <RangeSliderTrack bg='#cdcdcd'>
+                  <RangeSliderFilledTrack />
+                </RangeSliderTrack>
+                <RangeSliderThumb index={enjoy < 50 ? 1 : 0} bg='transparent' boxShadow='none'>
+                  <Box bg="#f3f3f3" w='3px' h='4px' />
+                </RangeSliderThumb>
+                <RangeSliderThumb index={enjoy >= 50 ? 0 : 1} bg='transparent' boxShadow='none'>
+                  <Box bg="#f3f3f3" w='3px' h='4px' />
+                </RangeSliderThumb>
+              </RangeSlider>
               😀
             </Text>
             <Text fontSize='0.8rem' lineHeight='1.3rem'>
               🎓
-              <Progress bg='#cdcdcd' w='65%' display='inline-block' value={theop} size="xs" colorScheme={lookupColor(theop)} mx={scaleMx} pos='relative' top='-1px' />
+              {/* <Progress bg='#cdcdcd' w='65%' display='inline-block' value={theop} size="xs" colorScheme={lookupColor(theop)} mx={scaleMx} pos='relative' top='-1px' /> */}
+              <RangeSlider aria-label={["min", "max"]} defaultValue={[theop < 50 ? theop : 50, theop >= 50 ? theop: 50]} w='65%' mx={scaleMx} colorScheme={lookupRangeColor(theop)} >
+                <RangeSliderTrack bg='#cdcdcd'>
+                  <RangeSliderFilledTrack />
+                </RangeSliderTrack>
+                <RangeSliderThumb index={theop < 50 ? 1 : 0} bg='transparent' boxShadow='none'>
+                  <Box bg="#f3f3f3" w='3px' h='4px' />
+                </RangeSliderThumb>
+                <RangeSliderThumb index={theop >= 50 ? 0 : 1} bg='transparent' boxShadow='none'>
+                  <Box bg="#f3f3f3" w='3px' h='4px' />
+                </RangeSliderThumb>
+              </RangeSlider>
               🛠️
             </Text>
           </Flex>

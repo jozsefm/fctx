@@ -1,0 +1,49 @@
+import { Flex, Text, LinkBox, LinkOverlay, Tag, Icon } from '@chakra-ui/react'
+import { VscUnlock } from 'react-icons/vsc'
+import { ExternalLinkIcon } from '@chakra-ui/icons'
+import { ChapterStats } from 'components/book/ChapterStats'
+import { ChapterSub } from 'components/book/ChapterSub'
+
+type ChapterOverviewProps = { config, swap?, noAlt?, description, textMinH?, isFree?, restricted?, time, date, version, progress, enjoy, theop }
+
+export const ChapterOverview = ({ config, swap, noAlt, description, textMinH, isFree, restricted, time, date, version, progress, enjoy, theop }: ChapterOverviewProps) => {
+  const statProps = { time, date, version, progress, enjoy, theop }
+  return (
+    <LinkBox
+      as={Flex}
+      direction='column'
+      w='85%'
+      maxW='405px'
+      bg='white'
+      borderRadius='10px'
+      boxShadow='xl'
+      minH='150px'
+      p='20px'
+      justifyContent='space-between'
+    >
+      <Flex direction='column' w='100%'>
+        <Flex direction='row' justify='space-between' mt='-8px'>
+          <Flex>
+            <Text fontSize='1.3rem'>{config.emoji}</Text>
+          </Flex>
+          {noAlt ? null : <Flex>
+            <ChapterSub>{swap ? config.alt : config.sub}</ChapterSub>
+          </Flex>}
+        </Flex>
+        <Flex direction='row' justify='space-between'>
+          <Flex>
+            <LinkOverlay href={`/book/${config.path}`}>
+              <Text textTransform='uppercase' fontSize='0.85rem' ml='2px'>{config.title}.</Text>
+            </LinkOverlay>
+          </Flex>
+        </Flex>
+        <Text textTransform='uppercase' fontWeight='bold' fontSize='1.15rem'>{swap ? config.sub : config.alt} <ExternalLinkIcon fontSize='1rem' pos='relative' top='-2px'/></Text>
+        <Text minH={textMinH ? textMinH : null} mt='20px' as='span' fontSize='0.8rem' fontWeight='bold'>DESCRIPTION: <Text as='span' fontSize='0.9rem' lineHeight='1rem' fontWeight='400'>{description}</Text></Text>
+      </Flex>
+
+      <ChapterStats {...statProps} />
+      
+      {isFree && restricted && <Tag pos='absolute' bottom='-14px' right='14px' colorScheme='green' boxShadow='md'><Icon as={VscUnlock} mr='5px'/> Free Access</Tag>}
+    </LinkBox>
+  )
+}
