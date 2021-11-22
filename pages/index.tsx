@@ -55,7 +55,7 @@ const introIconLgFs = {base: '2.4rem', md: '3.2rem'}
 const introHeaderFs = {base: '1.5rem', md: '1.8rem'}
 const introTextFs = {base: '1rem', md: '16px'}
 const startButtonsDir: any = {base: 'column', md: 'row'}
-const spacerHeights = ['100px', '200px', '180px']
+const spacerHeights = ['100px', '125px', '180px']
 const spacerMts = ['0', '30px', '0']
 const featuresW = ['100%', '100%', '370px']
 const dividerW = ['86%', '86%', '370px']
@@ -63,6 +63,7 @@ const featuresMaxW = { base: '100%', lg: '906px' }
 const callToActionMaxW = { base: '305px', md: '670px' }
 const secondaryHeaderMb = { base: '20px', md: '80px' }
 const FeaturesMb = { base: '50px', md: '120px' }
+const titleMinH = { base: '135px', sm: 'none' }
 
 const personalFeatures = ['Lifetime Online Access', 'Community Membership', 'Interactive Visalizations', 'All Future Updates']
 const organizationFeatures = ['Everything in Personal', 'Better Price Per Account', 'Hassle Free Management', 'Easy Invitation']
@@ -231,6 +232,7 @@ export default function Index() {
         >
           <Heading
             maxW='1200px'
+            minH={titleMinH}
             as='h1'
             mt={headingMts}
             color='transparent'
@@ -246,7 +248,7 @@ export default function Index() {
           >
             Full Context Software Development
           </Heading>
-          <Flex h={spacerHeights} mt={spacerMts} justify='center' align='center' zIndex='1'></Flex>
+          <Flex h={spacerHeights} mt={spacerMts} justify='center' align='flex-start' zIndex='1'></Flex>
           <Box
             m='0 auto 20px auto'
             w='80%'
@@ -588,7 +590,7 @@ export default function Index() {
                     How to evaluate any programming related decisions like a PRO, keeping business goals and stakeholder values in mind.
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='30px' w='70%' minW='310px' >
-                    So you can represent the engineering point of view throughout the whole organization.
+                    So you can pursue the next steps in your career with confidence.
                   </Text>
                 </Flex>
               </RevealBox>

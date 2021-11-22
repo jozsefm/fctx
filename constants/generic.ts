@@ -11,3 +11,5 @@ export const TEAM_STATUS = {
 }
 
 export const HOUR_IN_MILIS = 60 * 60 * 1000
+
+export const ANNOUNCEMENT_HEIGHT = ['60px', '36px']

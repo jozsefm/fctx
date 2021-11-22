@@ -7,14 +7,14 @@ import {
 import NextLink from 'next/link'
 import { useCallback, useState } from 'react'
 
-export const CustomLink = ({ children, to, target = null, b = null, h = null }) => {
+export const CustomLink = ({ children, to, target = null, b = null, h = null, highlight = 'blue.500', ...rest }) => {
   const [hovering, setHovering] = useState(false)
   const onEnter = useCallback(() => setHovering(true), [])
   const onLeave = useCallback(() => setHovering(false), [])
 
   return (
     <Link href={to} as={NextLink} passHref>
-      <Flex target={target} as='a' cursor='pointer' pos='relative' display='inline-flex' onMouseEnter={onEnter} onMouseLeave={onLeave}>
+      <Flex target={target} as='a' cursor='pointer' pos='relative' display='inline-flex' onMouseEnter={onEnter} onMouseLeave={onLeave} {...rest}>
         <Box
           pos='absolute'
           display='inline-block'
@@ -22,7 +22,7 @@ export const CustomLink = ({ children, to, target = null, b = null, h = null }) 
           left='0'
           width='100%'
           height={hovering ? '70%' : `${h ? h : '15'}%`}
-          backgroundColor='blue.500'
+          backgroundColor={highlight}
           opacity='0.4'
           transition='height 150ms ease-in-out'
         />

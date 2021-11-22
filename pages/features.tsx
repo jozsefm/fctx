@@ -2,7 +2,6 @@ import { Flex, Text, Icon, Table, TableCaption, Thead, Tr, Td, Th, Tbody, Link }
 import Head from 'components/Head'
 import { BsCardChecklist } from 'react-icons/bs'
 import { FaDollarSign } from 'react-icons/fa'
-import { BiQuestionMark } from 'react-icons/bi'
 import { IoIosCheckmark, IoIosClose } from 'react-icons/io'
 
 const titleM = { base: '60px auto 25px auto' }
@@ -16,7 +15,6 @@ const introIconFs = {base: '2rem', md: '3rem'}
 const introHeaderFs = {base: '1.5rem', md: '1.8rem'}
 const sidenoterFs = {base: '0.9rem', md: '1rem'}
 const introTextFs = {base: '1.1rem', md: '16px'}
-const footerTextFs = {base: '0.8rem', md: '0.9rem'}
 
 export default function Features() {
   return (
@@ -83,9 +81,9 @@ export default function Features() {
                 <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
               </Tr>
               <Tr>
-                <Td><Link href='#contribution'>Contribution right</Link></Td>
+                <Td><Link href='#explorer'>Explorer app</Link></Td>
                 <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='red.200' as={IoIosClose} /></Td>
+                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
               </Tr>
             </Tbody>
           </Table>
@@ -178,8 +176,8 @@ export default function Features() {
             and where we work together to improve this system.
           </Text>
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='contribution' pos='absolute' top='-80px'/>
-            Contribution right
+            <Flex id='explorer' pos='absolute' top='-80px'/>
+            Explorer app
             <Text
               as='span'
               fontWeight='400'
@@ -190,29 +188,43 @@ export default function Features() {
               top='-2px'
             > (under development)</Text>
           </Text>
-          <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='5px' w={textW90} p={textP20} >
-            Contribution in short works like giving suggestions.
-            Ideas submitted through the designated Discord channels wont't be used by the author without acknowleding the contributor.
-            However the author can decide on his sole discretion if he wants to include them or not and in what form.
-            This can benefit you because you will get a contributor profile on the site, publicly displayed and referenced in the material.
-            We hope this will encourage some of you to join us in our effort to further improve the material.
+          <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
+            The concept of the Full Context Explorer:
+            <br />
+            An interactive graph that's built from all the 150+ elements of the material and represents all the 2200+ connections between them.
+            It should make it easy to visualize connections and elements that are relevant for a specific concern of interest, to help you see
+            the impact of any tech decision instantaneously together with the mechanisms that produce that effect. It will offer filtering and searching
+            to help narrow down the starting situation if you have something specific in mind. Theme specific (Backend, Data Science, ...) grouping will
+            be added to further help specifing the relevant properties.
             <br />
             <br />
-            The profile consists of your full name, a short bio and up to 5 links of your choosing. You will be able to create and update it through the app.
-            The author will add a description and reference to each of your contributions.
-            <br />
-            <br />
-            This feature will be rolled out when enough contributions are made.
-            I want to be transparent about my work on this project, currently I'm overwhelmed with tasks and I try to focus on
-            what's essential right now and what's most impactful for the long term. I'm committed to get this done as soon as it's meaningful.
-            Creating a community of people who's willing to improve the ideas and approach of the book through collaboration is one of my main goals.
-          </Text>
-          <Text textAlign='start' fontSize={footerTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} fontStyle='italic' fontFamily='"Trebuchet MS", Tahoma, Verdana, Geneva, sans-serif;'>
-            *More conditions apply, detailed in the Terms of Service to prevent abuse or fraud.
+            This feature will take a while to finish. A prototype is currently available which I will fill with more content as I work on the material.
+            I expect some performance issues to crop up, they will be dealt with once the content is there.
           </Text>
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='teams' pos='absolute' top='-80px'/>
               How teams work?
+          </Text>
+          <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
+            We use a simple method to grant teams access to the site. The link/code generated for the owner of the team account enables
+            2 simultaneous login sessions per member. This is not counted individually, only on the team level. Simply share the link with the
+            members and they will be able to read the book.
+            < br/>
+            < br/>
+            If somebody deliberately uses up the whole session allowance, simply request a
+            new code through the Login menu -&gt; Need a new access link? functionality.
+            That will invalidate all current sessions, and only you will have access to the new code.
+            < br/>
+            < br/>
+            To disallow simple members from accessing the few management option we currently provide, the Profile menu of team accounts
+            requires a passcode that we will send in email to the registered address if requested.
+            < br/>
+            < br/>
+            The current max size of a team is 100 members.
+          </Text>
+          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+            <Flex id='early-access' pos='absolute' top='-80px'/>
+              About Early Access
           </Text>
           <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
             We use a simple method to grant teams access to the site. The link/code generated for the owner of the team account enables

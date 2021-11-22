@@ -182,7 +182,7 @@ const subTextMarginTs = { base: '30px', lg: '20px'}
 const thanksPadding = { base: '0', lg: null }
 const descriptionBg = ['transparent']
 const descIconSize = { base: '1.8rem', lg: '2.5rem'}
-const marginTopsNotAtTop = ['64px', '64px']
+const marginTopsNotAtTop = ['63px', '63px']
 const accountInfoInit = { email: '', type: '', quantity: '', name: '', teamName: '' }
 
 const eventCallback = (data) => {
@@ -808,16 +808,14 @@ export default function Signup() {
                         w={featureListW}
                         spacing={2.5}
                         textAlign='start'
-                          
                       >
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Lifetime access to the online book</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Simultanious login from up to 4 devices</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Membership in our private community</ListItem>
-                        <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />The right to contribute to the material*</ListItem>
-                        <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />A public showcase of your contributions</ListItem>
+                        <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Access to the Explorer app*</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />All future updates</ListItem>
                       </List>
-                      {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>Under development, see the <CustomLink to='/features#contribution'>Features</CustomLink> page for the details</Text>}
+                      {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>Under development, see the <CustomLink to='/features#explorer'>Features</CustomLink> page for the details</Text>}
                     </>
                     : <>
                       {!isMobile && <Heading as="h2" size='xl' textAlign='center'  fontSize={accTypeFs}>
@@ -842,12 +840,10 @@ export default function Signup() {
                         spacing={2.5}
                         textAlign='start'
                       >
+                        <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Everything in the Personal plan</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />A discounted per member price</ListItem>
-                        <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />No hassle invitation</ListItem>
-                        <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Access on 2 devices for each member</ListItem>
-                        <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Invitations to our private community</ListItem>
-                        <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Lifetime access to the online book</ListItem>
-                        <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />All future updates</ListItem>
+                        <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Easy team management</ListItem>
+                        <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Access on 2 devices per member</ListItem>
                       </List>
                       {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>See the <CustomLink to='/features#teams'>Features</CustomLink> page for an in depth explanation of how Teams work</Text>}
                     </>

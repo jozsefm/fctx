@@ -7,6 +7,10 @@ import { SiteFooter } from './SiteFooter'
 import { footerHeight } from 'constants/footer'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { UserContext } from 'contexts/UserProvider'
+import { Announcement } from './Announcement'
+import { AnnouncementContext } from 'contexts/AnnouncementProvider'
+import { ANNOUNCEMENT_HEIGHT } from 'constants/generic'
+import { getAnnouncementDismissalVersion } from 'lib/client/localStorage'
 
 const waveTop = { index: ['220px'], default: ['266px'], accountType: ['266px'], account: ['266px'], finishSignup: ['266px'] }
 
@@ -46,12 +50,13 @@ const defaultHeaderBackground = {
   background: 'black'
 }
 
-const mobileBackgroundHeight = { index: '270px', signup: '435px', accountType: '530px', account: '220px', finishSignup: '375px' }
+const mobileBackgroundHeight = { index: '270px', indexWAnnounce: '331px', signup: '435px', accountType: '460px', account: '220px', finishSignup: '375px' }
 const backgroundHeights = { index: '377px', signup: '425px', accountType: '425px', account: '425px', finishSignup: '425px' }
 const signupSiteMarginTops = ['74px !important', '74px !important', '100px !important', '91px !important']
 const generictSiteMarginTops = ['64px !important', '64px !important', '100px !important', '91px !important']
 export const siteMarginTops = {
   index: ['87px !important', '87px !important', '100px !important', '91px !important'],
+  indexWAnnounce: ['147px !important', '147px !important', '136px !important', '91px !important'],
   blog: generictSiteMarginTops,
   blogPost: '0',
   signup: signupSiteMarginTops,
@@ -61,11 +66,20 @@ export const siteMarginTops = {
   generic: signupSiteMarginTops,
 }
 
+const getBgHeightName = (view, announcementVisible, atTop) => {
+  return !announcementVisible ? view : atTop && view === 'index' ? 'indexWAnnounce' : view
+}
+
+const getSiteMTName = (view, announcementVisible, atTop) => {
+  return !announcementVisible ? view : atTop && view === 'index' ? 'indexWAnnounce' : view
+}
+
 export default function SiteLayout(props) {
   const router = useRouter()
   const isMobile: boolean = useBreakpointValue({ base: true, sm: true, md: false })
   const { bgView } = useContext(BackgroundContext)
-  const [atTop, setAtTop] = useState(true)
+  const { announcementVisible, setAnnouncementVisible } = useContext(AnnouncementContext)
+  const [ atTop, setAtTop] = useState(true)
   const { user } = useContext(UserContext)
 
   const { isWavy, pageMaxWidth, onBookView } = useMemo(() => {
@@ -97,6 +111,14 @@ export default function SiteLayout(props) {
     return cloneElement(props.children, { atTop: atTop })
   }, [props.children, atTop])
 
+  useEffect(() => {
+    const dismissVersion = getAnnouncementDismissalVersion()
+    const dismissed = Boolean(dismissVersion)
+    if (isWavy && !dismissed) {
+      setAnnouncementVisible(true)
+    }
+  }, [isWavy])
+
   return (<>
     <Flex
       id='root'
@@ -111,7 +133,8 @@ export default function SiteLayout(props) {
       zIndex='var(--root-z)'
       boxShadow={isMobile ? null : '0 0 30px #2b2b2bb9'}
     >
-      <Header atTop={atTop} bookView={onBookView} background={onBookView ? 'rgb(36, 41, 46)' : 'black'} padding={onBookView ? '14px' : null}/>
+      {announcementVisible && isWavy && atTop ? <Announcement /> : null}
+      <Header atTop={atTop} bookView={onBookView} background={onBookView ? 'rgb(36, 41, 46)' : 'black'} padding={onBookView ? '14px' : null} topOffset={announcementVisible && isWavy && atTop ? ANNOUNCEMENT_HEIGHT : 'initial'}/>
       {!isMobile && isWavy && <Flex
         direction='column'
         align='center'
@@ -124,7 +147,7 @@ export default function SiteLayout(props) {
       </Flex>}
       {isMobile && isWavy && <Flex
         w='100%'
-        h={mobileBackgroundHeight[bgView]}
+        h={mobileBackgroundHeight[getBgHeightName(bgView, announcementVisible, atTop)]}
         m='0 auto'
         pos='absolute'
         zIndex='-1'
@@ -137,7 +160,7 @@ export default function SiteLayout(props) {
         maxW={pageMaxWidth}
         w='100%'
         m='0 auto'
-        mt={siteMarginTops[bgView]}
+        mt={siteMarginTops[getSiteMTName(bgView, announcementVisible, atTop)]}
         h='100%'
         {...props}
       >
