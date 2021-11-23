@@ -29,7 +29,7 @@ export default withSession(async (req, res) => {
   
   const sessionId = req.session?.get('session')
   if (!sessionId) {
-    return res.end()
+    return res.status(200).json({ loggedIn: false })
   }
 
   const { hash, error } = await getSession({ sessionId })

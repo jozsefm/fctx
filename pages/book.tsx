@@ -85,9 +85,9 @@ export default function BookOverview() {
           config={navConfig[3]}
           isFree
           restricted={restricted}
-          description={`This chapter defines the conceptual framework we will use to evaluate technology choices. It shows the entire landscape of software
-          from a high level perspective, starting with business value and arriving at all the tools we have to influence it.
-          Complete with a structural overview of the main ideas of Full Context Development.`}
+          description={`This chapter defines the conceptual, high-level framework we will use to evaluate technology choices.
+          It starts with business value and arrives at all the tools we have to influence it.
+          It finishes with a structural overview of the main ideas of Full Context Development.`}
           time='17 min'
           date='Nov. 11, 2021'
           version='1st revision'
@@ -97,9 +97,9 @@ export default function BookOverview() {
         />
         <ChapterOverview
           config={navConfig[4]}
-          description={`We follow up with the other side of our work: technology. This chapter describes all the fundamental areas where
-          technology changes can influence the business environment and the core effects it can make. This completes a high level framework
-          that helps to see our actions as developers in their full context.`}
+          description={`Here we discuss the exact business mechanics how the User API delivers the 4 business value types.
+          This ensures our system and decisions are grounded in real facts.
+          Then we summarize the actions developers can take to influence each value category.`}
           time='14 min'
           date='Nov. 11, 2021'
           version='Initial Draft'
@@ -109,8 +109,8 @@ export default function BookOverview() {
         />
         <ChapterOverview
           config={navConfig[5]}
-          description={`It's time to get concrete. Here we discuss the exact business mechanics how the User API delivers the 4 business value types.
-          This ensures our system is grounded on real facts. Then we summarize the actions developers can take to influence each value category.`}
+          description={`This chapter teaches what's relevant for a software engineer about the components of customer experience 
+          so we can later discuss our influence over this area and evaluate our technical decisions from the perspective of our users.`}
           time='9 min'
           date='Nov. 11, 2021'
           version='Initial Draft'
@@ -120,9 +120,9 @@ export default function BookOverview() {
         />
         <ChapterOverview
           config={navConfig[6]}
-          description={`This chapter teaches what's relevant to a software engineer about the fundamentals of user experience 
-          so we can later discuss our influence over this area and evaluate our technical decisions with all
-          consequences in mind.`}
+          description={`Here you will learn not only about the ways we have to create positive experiences for the users
+          but all the technical details how we actually implement that (even unknowingly) with the everyday work wo do.
+          Rest assured it's relevant to all engineers regardless of specialization.`}
           time='23 min'
           date='Nov. 11, 2021'
           version='Initial Draft'
@@ -132,9 +132,9 @@ export default function BookOverview() {
         />
         <ChapterOverview
           config={navConfig[7]}
-          description={`Here you will learn not only about the ways we have to create positive experiences for the users
-          but all the nitty-gritty technical details how to actually implement that with the everyday work wo do.
-          Rest assured it's relevant even to all engineers regardless of specialization.`}
+          description={`This chapter introduces how to view the software you create as a product, what defines it's quality
+          in this regard and summarizes all the ways the different technical attributes affect it. It also connects everything discussed
+          in the previous 2 chapters with this topic to offer a systemic overview of our influence over the users.`}
           time='28 min'
           date='Nov. 11, 2021'
           version='Initial Draft'
@@ -144,9 +144,9 @@ export default function BookOverview() {
         />
         <ChapterOverview
           config={navConfig[8]}
-          description={`This chapter offers a clean overview of the discussed practical actions we can take
-          to improve a software product's appeal.
-          It also draws insightful conclusions about the developers' unique role in delivering great UX.`}
+          description={`Here we set the stage for the next couple of chapters about the organizational aspect of our work.
+          It explains how much of the Full Context reaches us in a typical software company
+          and how can we uniquely utilize that knowledge. This defines the baseline the book teaches you how to exceed.`}
           time='5 min'
           date='Nov. 11, 2021'
           version='Initial Draft'
@@ -156,9 +156,9 @@ export default function BookOverview() {
         />
         <ChapterOverview
           config={navConfig[9]}
-          description={`Here we set the stage for the next couple of chapters about the organizational aspect of our work.
-          It explains how much of the full context reaches us in a typical software company
-          and how can we uniquely utilize that knowledge. This clarifies the baseline the book teaches you to exceed.`}
+          description={`Our technical choices can deeply affect the efficiency of organizations.
+          This chapter explains the elementary knowledge about organizational structure and performance
+          to help you understand all the relevant factors while discussing our influence over this area.`}
           time='11 min'
           date='Nov. 11, 2021'
           version='Initial Draft'
@@ -168,9 +168,9 @@ export default function BookOverview() {
         />
         <ChapterOverview
           config={navConfig[10]}
-          description={`Our technical choices can deeply affect the efficiency of organizations. Every semi-experienced developer knows this too well.
-          This chapter explains the elementary knowledge about organizational structure and performance
-          to help you understand all the relevant factors while discussing our influence over this area.`}
+          description={`The main topics discussed here are the 2 major process optimization methodologies,
+          specifically adopted by the author to the software development workflow. This is a hands down take
+          on the subject that's easily applicable in technical decision making.`}
           time='31 min'
           date='Nov. 11, 2021'
           version='Initial Draft'
@@ -180,9 +180,9 @@ export default function BookOverview() {
         />
         <ChapterOverview
           config={navConfig[11]}
-          description={`The main topics discussed here are the 2 major process optimization methodologies,
-          specifically adopted by the author to the software development workflow. This is a hands down take
-          on the subject that's easily applicable in technical decision making.`}
+          description={`You will learn a method how to approach evaluating the consequences of technology choices
+          over the performance of an organization. It also describes the final API of the material the Developer API,
+          describing how technology affects our lives and feelings.`}
           time='29 min'
           date='Nov. 11, 2021'
           version='Initial Draft'
@@ -204,9 +204,9 @@ export default function BookOverview() {
         />
         <ChapterOverview
           config={navConfig[13]}
-          description={`The wider context of our work is finally connected with specific technical attributes in this chapter.
-          You will learn to identify the timeless properties of any software technology and to follow their effects along
-          the full context of the product.`}
+          description={`The cherry on top of the cake, the best part of the material, you will learn how the timeless and universal
+          properties of any software technology ripple through the Full Context and finally deliver business value. This a practical overview
+          that can be used as a checklist at evaluation.`}
           time='41 min'
           date='Nov. 11, 2021'
           version='Initial Draft'
@@ -216,9 +216,8 @@ export default function BookOverview() {
         />
         <ChapterOverview
           config={navConfig[14]}
-          description={`In the final chapter we build up a system that helps to identify and track the real values of any software project
-            and to constantly align our decisions with them. This calls for collaboration between the different professions and functions
-            of a company but there's also advice what to do if there's no central buy-in.`}
+          description={`In the final chapter we build up a complementary work methodology that helps to identify and track the real values of any software project
+            and show how to constantly align our decisions with them.`}
           time='15 min'
           date='Nov. 11, 2021'
           version='Initial Draft'
@@ -229,8 +228,8 @@ export default function BookOverview() {
         <ChapterOverview
           swap
           config={navConfig[16]}
-          description={`These guides offer exact processes to follow when identifying the value-defining elements of the full context.
-            Here you will learn how to analyze the purely business related factors that should influence your decision-making process.`}
+          description={`These guides offer exact processes to follow when identifying the value-defining elements of the Full Context.
+          Here you will learn how to analyze the purely business related factors that should influence your decision-making process.`}
           time='11 min'
           date='Nov. 11, 2021'
           version='Initial Draft'
@@ -242,7 +241,7 @@ export default function BookOverview() {
           swap
           config={navConfig[17]}
           description={`The user context includes the real problems the application is trying to solve and discusses the ways to find the desired software properties
-            that can fulfill them.`}
+          that can fulfill them.`}
           time='11 min'
           date='Nov. 11, 2021'
           version='Initial Draft'
@@ -254,7 +253,7 @@ export default function BookOverview() {
           swap
           config={navConfig[18]}
           description={`Here you will learn to identify the strengths and weaknesses of any development process and a way to make
-            technology choices that further the strengths and counter the weaknesses.`}
+          technology choices that further the strengths and counter the weaknesses.`}
           time='11 min'
           date='Nov. 11, 2021'
           version='Initial Draft'
@@ -266,7 +265,7 @@ export default function BookOverview() {
           swap
           config={navConfig[19]}
           description={`What are the relevant properties of a project that should drive technical decisions? This is another
-          timeless topic that will help you to better align your choices with the real goals regardless the technolgies used.`}
+          timeless topic that will help you to better align your choices with the real goals regardless of the technolgies in use.`}
           time='15 min'
           date='Nov. 11, 2021'
           version='Initial Draft'

@@ -46,7 +46,7 @@ export function Announcement() {
           w='100%'
           >
           <Text w='100%' textAlign='center'>🚀 We are launching in <Text as='span' ml='3px' fontWeight='bold'>Early Access</Text>.
-            Check <CustomLink to='/features/#early-access' mx='3px' highlight='#fff'>Features</CustomLink> to learn more.
+            Check <CustomLink to='/features/#early-access' target='_blank' mx='3px' highlight='#fff'>Features</CustomLink> to learn more.
           </Text>
           <Button
             variant='ghost'

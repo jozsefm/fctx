@@ -50,9 +50,13 @@ export default function Explorer({ loggedIn, error }) {
   const { isMobile } = useContext(MobileContext)
   
   const setContextItem = useCallback((items, edge) => {
-    console.log(items, edge)
     const firstItem = edge ? items?.[0] : items
     const ctxItem = descriptions[firstItem] || null
+    if (ctxItem) {
+      // to clean up any previous setting
+      // the object in the descriptions array persist over the lifetime of the page
+      ctxItem.clustered = false
+    }
     if (ctxItem && edge && firstItem !== edge) {
       ctxItem.clustered = true
     }

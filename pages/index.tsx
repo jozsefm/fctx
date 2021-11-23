@@ -47,7 +47,7 @@ const onlineBookFs = {base: '1.6rem', md: '2.7rem'}
 const onlineBookP = {base: '0 0 0 15px', md: '0'}
 const onlineBookDescFs = {base: '1.2rem', md: '1.4rem'}
 const onlineBookDescP = {base: '0 15px', md: '0 55px'}
-const onlineBookMb = {base: '40px', md: '80px'}
+const onlineBookMb = {base: '40px', md: '70px'}
 const checkToCMb = {base: '40px', md: '80px'}
 const checkToCFs = {base: '0.9rem', md: '1rem'}
 const introIconFs = {base: '2rem', md: '3rem'}
@@ -350,7 +350,7 @@ export default function Index() {
           >
             <Fade direction={isMobile ? 'up' : 'left'} triggerOnce delay={500}>
               <Text textAlign='center' fontFamily='Roboto, sans-serif' fontSize='22px' color='#737a86'>
-                Mastering technical deicision making becomes essential as we progress in our careers because from the perspective of the businesses and the users
+                Mastering technical deicision making becomes essential as we progress in our careers because from the perspective of the businesses and the users ...
               </Text>
             </Fade>
           </Box>
@@ -471,53 +471,58 @@ export default function Index() {
           <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#212020' mb='60px'>
             <IO>
               <RevealBox>
-                <Flex justify='center' align='center' m='50px 0 40px 0' direction='column' maxW='880px'>
-                  <Text textAlign={isMobile ? 'start' : 'center'} fontSize={onlineBookFs} color='white' fontWeight='700' lineHeight='1.2' mb={onlineBookMb} w='80%' minW='305px' maxW={callToActionMaxW} padding={onlineBookP}>
-                    With the Full Context Sofware Development <Text as='span' color='blue.500'>online book</Text> you can level up your
-                    technical decision making skills and much more
-                  </Text>
-                  <Flex mb={checkToCMb} direction={startButtonsDir} maxW='466px' w='100%' justify='space-around' align='center'>
-                    <LinkButton
-                      lh='40px'
-                      variant='outline'
-                      colorScheme='blue'
-                      textAlign='center'
-                      color='#fff'
-                      fontWeight='500'
-                      fontSize='1rem'
-                      boxShadow='0px 5px 15px 0px #000'
-                      bg='#3182cee0'
-                      border='none'
-                      w='200px'
-                      minW='200px'
-                      _hover={AlternateStartStyle}
-                      _focus={AlternateStartStyle}
-                    >
-                      <Link href='/signup' as={NextLink}>START RIGHT NOW</Link>
-                    </LinkButton>
-                    <Text textAlign='center' fontSize='1.1rem' color='#fff' lineHeight='40px' w='100%'>
-                      or
+                <Flex w='100%' direction={['column-reverse', 'column', 'row']}>
+                  <Flex justify='center' align='center' m='50px 0 40px 0' direction='column' maxW='880px'>
+                    <Text textAlign={isMobile ? 'start' : 'start'} fontSize={onlineBookFs} color='white' fontWeight='700' lineHeight='1.2' mb={onlineBookMb} w='80%' minW='305px' maxW={callToActionMaxW} padding={onlineBookP}>
+                      With the Full Context Sofware Development <Text as='span' color='blue.500'>online book</Text> you can level up your
+                      technical decision making skills and much more
                     </Text>
-                    <LinkButton
-                      lh='40px'
-                      variant='outline'
-                      colorScheme='blue'
-                      textAlign='center'
-                      color='#fff'
-                      fontWeight='500'
-                      fontSize={checkToCFs}
-                      boxShadow='0px 5px 15px 0px #000'
-                      w='200px'
-                      minW='200px'
-                      _hover={AlternateCheckStyle}
-                      _focus={AlternateCheckStyle}
-                    >
-                      <Link href='/book' as={NextLink}>CHECK THE CONTENTS</Link>
-                    </LinkButton>
+                    <Flex mb={checkToCMb} direction={startButtonsDir} w='100%' maxW={callToActionMaxW} justify='flex-start' align='center'>
+                      <LinkButton
+                        lh='40px'
+                        variant='outline'
+                        colorScheme='blue'
+                        textAlign='center'
+                        color='#fff'
+                        fontWeight='500'
+                        fontSize='1rem'
+                        boxShadow='0px 5px 15px 0px #000'
+                        bg='#3182cee0'
+                        border='none'
+                        w='200px'
+                        minW='200px'
+                        _hover={AlternateStartStyle}
+                        _focus={AlternateStartStyle}
+                      >
+                        <Link href='/signup' as={NextLink}>START RIGHT NOW</Link>
+                      </LinkButton>
+                      <Text textAlign='center' fontSize='1.1rem' color='#fff' lineHeight='40px' w='100%' maxW='68px'>
+                        or
+                      </Text>
+                      <LinkButton
+                        lh='40px'
+                        variant='outline'
+                        colorScheme='blue'
+                        textAlign='center'
+                        color='#fff'
+                        fontWeight='500'
+                        fontSize={checkToCFs}
+                        boxShadow='0px 5px 15px 0px #000'
+                        w='200px'
+                        minW='200px'
+                        _hover={AlternateCheckStyle}
+                        _focus={AlternateCheckStyle}
+                      >
+                        <Link href='/book' as={NextLink}>CHECK THE CONTENTS</Link>
+                      </LinkButton>
+                    </Flex>
+                    <Text textAlign='start' fontSize={onlineBookDescFs} color='#fff' lineHeight='28px' mb='30px' w='90%' minW='285px' p={onlineBookDescP} >
+                      The material will equip you with an invaluable mindset and practical tools to handle technical questions of any scale by teaching you:
+                    </Text>
                   </Flex>
-                  <Text textAlign='start' fontSize={onlineBookDescFs} color='#fff' lineHeight='28px' mb='30px' w='80%' minW='285px' p={onlineBookDescP} >
-                    The material will equip you with an invaluable mindset and practical tools to handle technical questions of any scale by teaching you:
-                  </Text>
+                  <Flex my='25px' justify='center'>
+                    <Image width={445 * (isMobile ? 0.7 : 1)} height={583 * (isMobile ? 0.7 : 1)} src='/book.png' layout='intrinsic' />
+                  </Flex>
                 </Flex>
               </RevealBox>
             </IO>
