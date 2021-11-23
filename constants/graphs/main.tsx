@@ -1072,7 +1072,6 @@ export const edges = [
       getTitle('How', 'Bonding', 'leads to', 'Recommendations'),
       getTitle('How', 'Customer Experience', 'helps to', 'Increase Revenue'),
       true,
-      true
     ),
     text: generateTextComponent() 
   }),
@@ -1090,7 +1089,6 @@ export const edges = [
       getTitle('How', 'Bonding', 'leads to', 'Customer Engagement'),
       getTitle('How', 'Customer Experience', 'helps to', 'Increase Revenue'),
       true,
-      true
     ),
     text: generateTextComponent() 
   }),
@@ -1099,7 +1097,6 @@ export const edges = [
       getTitle('How', 'Bonding', 'leads to', 'Recieving Feedback'),
       getTitle('How', 'Customer Experience', 'helps to', 'Increase Revenue'),
       true,
-      true
     ),
     text: generateTextComponent() 
   }),
@@ -1109,7 +1106,6 @@ export const edges = [
       getTitle('How', 'Bonding', 'helps to', 'Protect Revenue'),
       getTitle('How', 'Customer Experience', 'helps to', 'Protect Revenue'),
       true,
-      true
     ),
     text: generateTextComponent() 
   }),
@@ -1118,7 +1114,6 @@ export const edges = [
       getTitle('How', 'Bonding', 'leads to', 'Reduce Costs'),
       getTitle('How', 'Customer Experience', 'helps to', 'Reduce Costs'),
       true,
-      true
     ),
     text: generateTextComponent() 
   }),
@@ -1193,7 +1188,6 @@ export const edges = [
       getTitle('How', 'Functionality', 'influences the', 'Useful facet'),
       getTitle('How', 'Functionality', 'influences', 'Customer Experience'),
       true,
-      true
     ),
     text: generateTextComponent() 
   }),

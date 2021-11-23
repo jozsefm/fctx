@@ -1,4 +1,5 @@
 import { Flex, Text, Icon, Table, TableCaption, Thead, Tr, Td, Th, Tbody, Link } from '@chakra-ui/react'
+import { CustomLink } from 'components/CustomLink'
 import Head from 'components/Head'
 import { BsCardChecklist } from 'react-icons/bs'
 import { FaDollarSign } from 'react-icons/fa'
@@ -224,24 +225,23 @@ export default function Features() {
           </Text>
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='early-access' pos='absolute' top='-80px'/>
-              About Early Access
+            About early access
           </Text>
           <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
-            We use a simple method to grant teams access to the site. The link/code generated for the owner of the team account enables
-            2 simultaneous login sessions per member. This is not counted individually, only on the team level. Simply share the link with the
-            members and they will be able to read the book.
+            I have grand dreams of taking Full Context Development much further than what's visible now. However this is the right time
+            to get validation for the whole concept. The material and it's main message took shape. There are still many 'holes'
+            left empty, but for the most part their outline is there, meaning you will have a good guess about what's going to fill them.
+            In the current state you will get a solid taste for the final product alongside all the main ideas and concepts I developed for the material.
             < br/>
             < br/>
-            If somebody deliberately uses up the whole session allowance, simply request a
-            new code through the Login menu -&gt; Need a new access link? functionality.
-            That will invalidate all current sessions, and only you will have access to the new code.
+            On the <CustomLink to='/book'>Book overview page</CustomLink> you can see the detailed brake down of the current progress.
+            The <CustomLink to='/book'>Explorer app</CustomLink> now is just a skeletion
+            of the vision I have for it. The site has rough edges, and a list of additional features to implement but everything is operational and hopefully stable.
             < br/>
-            < br/>
-            To disallow simple members from accessing the few management option we currently provide, the Profile menu of team accounts
-            requires a passcode that we will send in email to the registered address if requested.
-            < br/>
-            < br/>
-            The current max size of a team is 100 members.
+            < br />
+            I plan to finish the book somewhere between 3 months to a year based on my speed so far. I would love to incorporate your feedback into the upcoming version.
+            So I'm more than excited to hear your thoughts, both positive and negative, on the thing, if you feel like sharing,
+            hit me up through any of <CustomLink to='/support'>these channels</CustomLink>.
           </Text>
         </Flex>
       </Flex>

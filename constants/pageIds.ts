@@ -38,10 +38,10 @@ export const navConfig = [
   { type: 'element', path: 'chapter-12', title: 'Chapter 12', emoji: '⚖️', sub: 'Tech Evaluation', alt: 'Defining Technology Value' },
   { type: 'element', path: 'chapter-13', title: 'Chapter 13', emoji: '👩‍🏭', sub: 'Work Methodology', alt: 'Full Context Development' },
   { type: 'group', title: 'How to' },
-  { type: 'element', path: 'guide-1', title: 'Guide 1', emoji: '🧭', sub: 'Business Context Definition' },
-  { type: 'element', path: 'guide-2', title: 'Guide 2', emoji: '🧭', sub: 'User Context Definition' },
-  { type: 'element', path: 'guide-3', title: 'Guide 3', emoji: '🧭', sub: 'Organization Context Definition' },
-  { type: 'element', path: 'guide-4', title: 'Guide 4', emoji: '🧭', sub: 'Project Context Definition' }
+  { type: 'element', path: 'guide-1', title: 'Guide 1', emoji: '🧭', sub: 'Business Context Definition', overviewAlt: 'How-To #1' },
+  { type: 'element', path: 'guide-2', title: 'Guide 2', emoji: '🧭', sub: 'User Context Definition', overviewAlt: 'How-To #2' },
+  { type: 'element', path: 'guide-3', title: 'Guide 3', emoji: '🧭', sub: 'Organization Context Definition', overviewAlt: 'How-To #3' },
+  { type: 'element', path: 'guide-4', title: 'Guide 4', emoji: '🧭', sub: 'Project Context Definition', overviewAlt: 'How-To #4' }
 ]
 
 export const footerConfig = navConfig.reduce((acc, curr, idx, nav) => {

@@ -27,7 +27,7 @@ export const ChapterOverview = ({ config, swap, noAlt, description, textMinH, is
             <Text fontSize='1.3rem'>{config.emoji}</Text>
           </Flex>
           {noAlt ? null : <Flex>
-            <ChapterSub>{swap ? config.alt : config.sub}</ChapterSub>
+            <ChapterSub>{swap ? config.alt || config.overviewAlt : config.sub}</ChapterSub>
           </Flex>}
         </Flex>
         <Flex direction='row' justify='space-between'>

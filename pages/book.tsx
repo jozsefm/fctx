@@ -64,7 +64,7 @@ export default function BookOverview() {
           date='Nov. 11, 2021'
           version='1st revision'
           progress='100'
-          enjoy='65'
+          enjoy='30'
           theop='15'
         />
         <ChapterOverview
@@ -85,9 +85,9 @@ export default function BookOverview() {
           config={navConfig[3]}
           isFree
           restricted={restricted}
-          description={`Here we discuss the frequently mentioned but rarely understood term: business value. Examining what it really is,
-          formulating our own definition that's actionable by software engineers and identifying all the ways, on a very high level,
-          how software can deliver it.`}
+          description={`This chapter defines the conceptual framework we will use to evaluate technology choices. It shows the entire landscape of software
+          from a high level perspective, starting with business value and arriving at all the tools we have to influence it.
+          Complete with a structural overview of the main ideas of Full Context Development.`}
           time='17 min'
           date='Nov. 11, 2021'
           version='1st revision'
@@ -228,7 +228,6 @@ export default function BookOverview() {
         />
         <ChapterOverview
           swap
-          noAlt
           config={navConfig[16]}
           description={`These guides offer exact processes to follow when identifying the value-defining elements of the full context.
             Here you will learn how to analyze the purely business related factors that should influence your decision-making process.`}
@@ -241,7 +240,6 @@ export default function BookOverview() {
         />
         <ChapterOverview
           swap
-          noAlt
           config={navConfig[17]}
           description={`The user context includes the real problems the application is trying to solve and discusses the ways to find the desired software properties
             that can fulfill them.`}
@@ -254,7 +252,6 @@ export default function BookOverview() {
         />
         <ChapterOverview
           swap
-          noAlt
           config={navConfig[18]}
           description={`Here you will learn to identify the strengths and weaknesses of any development process and a way to make
             technology choices that further the strengths and counter the weaknesses.`}
@@ -267,7 +264,6 @@ export default function BookOverview() {
         />
         <ChapterOverview
           swap
-          noAlt
           config={navConfig[19]}
           description={`What are the relevant properties of a project that should drive technical decisions? This is another
           timeless topic that will help you to better align your choices with the real goals regardless the technolgies used.`}

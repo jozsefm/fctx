@@ -835,9 +835,9 @@ export default function Index() {
               </List>
               <Text textAlign='start' fontSize={introTextFs} lineHeight='28px' w='80%' minW='292px' >
                 We would like to tune this list based on the needs of the community.
-                Feel free to give suggestions, constructive criticism or simply tell your opinion. We are listening!
+                Feel free to give suggestions, constructive criticism or simply tell us your opinion. We are listening!
                 Most of the currenty planned updates will be released free of charge for the existing users.
-                There's a lot more going on behind the scenes, so stay in the loop though our communities and the site.
+                There's a lot more going on behind the scenes, so stay in the loop though our communities, the site and the newsletter.
               </Text>
             </Flex>
           </Flex>
