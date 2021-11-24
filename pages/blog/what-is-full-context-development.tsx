@@ -9,7 +9,7 @@ import { getBase64Svg } from 'lib/server/getBase64Svg'
 export default function Post({ svg }) {
   return (
     <PostLayout
-      title='What is Full Context Development and why do we need it'
+      title='What is Full Context Development and why do we need it?'
       tags={POST_TAGS.why}
       svg={svg}
       imgAlt={IMG_DATA.why.alt}

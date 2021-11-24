@@ -29,10 +29,10 @@ const ArticleList = ({ encodedSvgs }) => {
         attribution={<>
           Photo by <a target='_blank' href="https://unsplash.com/@spacex?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">SpaceX</a> on <a target='_blank' href="https://unsplash.com/s/photos/rocket?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
         </>}
-        title='Solo launching an online product'
-        description="After more than 1.5 years in the making, the Full Context Development Online Book is ready to take
-        software engineers to the next level! I share my experience about creating an online product from scratch by myself.
-        It's packed with the lessons learned I wish I had known before."
+        title='Solo launching an online product as a Frontend developer - Part 1'
+        description="Now nearly 2 years in the making, the Full Context Development Online Book is available in early access!
+        I share my experience about creating an online product from scratch by myself.
+        It's packed with the lessons learned I wish I had known before starting."
         link='/blog/solo-launching-online-product'
         tags={POST_TAGS.launch}
         imageSrc={IMG_DATA.launch.src}
@@ -46,12 +46,13 @@ const ArticleList = ({ encodedSvgs }) => {
           Photo by <a target='_blank' href="https://unsplash.com/@ikukevk?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Kevin Ku</a> on <a target='_blank' href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
         </>}
         title='What is Full Context Development and why do we need it?'
-        description="The perspective of developers is often focused on the technical details.
-          When we are told to care about the company, the users and focus on delivering value many of us feel lost.
-          What does value even mean? How can I help a company or users?
-          You might think there's no way a developer can find the answers to these questions.
+        description="
+          Have you ever wondered how to choose a tech stack that matches with some project requirement?
+          Did you feel lost when told to focus on delivering value for the users or to care more about the success of the company?
+          Have you asked yourself: What does value even mean? How can I help a company or users?
+          You might think there's no (easy) way for a developer to find the answers to these questions.
           It's time to change that!"
-        link='/blog/what-and-why-full-context-development'
+        link='/blog/what-is-full-context-development'
         tags={POST_TAGS.why}
         imageSrc={IMG_DATA.why.src}
         imageAlt={IMG_DATA.why.alt}

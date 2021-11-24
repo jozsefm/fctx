@@ -9,7 +9,7 @@ import { getBase64Svg } from 'lib/server/getBase64Svg'
 export default function Post({ svg }) {
   return (
     <PostLayout
-      title='Solo launching an online product'
+      title='Solo launching an online product as a Frontend developer - Part 1'
       tags={POST_TAGS.launch}
       svg={svg}
       imgAlt={IMG_DATA.launch.alt}

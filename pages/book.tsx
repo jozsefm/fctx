@@ -64,7 +64,7 @@ export default function BookOverview() {
           date='Nov. 11, 2021'
           version='1st revision'
           progress='100'
-          enjoy='30'
+          enjoy='60'
           theop='15'
         />
         <ChapterOverview

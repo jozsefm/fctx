@@ -56,7 +56,7 @@ export const SiteFooter = () => {
                 <Icon as={IoLogoTwitter} color='rgb(29, 161, 242)' fontSize='1.75rem' mr='15px' ml='5px' filter='saturate(70%)' />
               </Text>
             </Link>
-            <Link href='https://www.reddit.com/r/fullctxdev' as={NextLink} passHref mb='10px'>
+            <Link href='https://www.reddit.com/r/fullcontextdev' as={NextLink} passHref mb='10px'>
               <Text as='a' fontSize='1rem' display='flex' alignItems='center' target='_blank'>
                 <Text fontSize='1.25rem'>Reddit</Text>
                 <Icon as={FaReddit} color='#FF4500' fontSize='1.75rem' mr='15px' ml='5px' filter='saturate(70%)' />

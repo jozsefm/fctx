@@ -9,7 +9,7 @@ import { BsFileRichtext } from 'react-icons/bs'
 
 const posts = [
   { title: 'Solo Launching An Online Product', link: '/blog/solo-launching-online-product' },
-  { title: 'What is Full Context Development and why do we need it', link: '/blog/what-and-why-full-context-development' }
+  { title: 'What is Full Context Development and why do we need it?', link: '/blog/what-is-full-context-development' }
 ]
 
 export const LatestPosts = ({ ...props }) => {

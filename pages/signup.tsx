@@ -251,6 +251,10 @@ export default function Signup() {
       setPaddleLoading
     }
     setBgView('accountType') // for mobile
+    const { at } = getAccountType()
+    if (at) {
+      setAccountType(at === 't' ? 'team' : 'personal')
+    }
 
     return () => {
       win.FCD = null
@@ -1091,6 +1095,17 @@ function cleanupPaddle() {
   win.paddleSuccessCallback = null
   delete win.paddleSuccessCallback
   win.PaddleFrame = null
-  delete win.PaddleFrame
-  
+  delete win.PaddleFrame 
+}
+
+const getAccountType = () => {
+  const url = new URL(window.location.href)
+  const query: {
+    at?: string
+  } = {}
+  for (let entry of url.searchParams.entries()) {
+    query[entry[0]] = entry[1]
+  }
+
+  return query
 }

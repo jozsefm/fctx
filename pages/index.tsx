@@ -787,7 +787,7 @@ export default function Index() {
                 />
                 <Card
                   key='team'
-                  title='Organization'
+                  title='Team'
                   features={organizationFeatures}
                 />
               </DragSlider>
@@ -999,7 +999,7 @@ const Card = ({ first = false, title, features }) => {
             boxShadow='0 5px 20px 0px rgb(72 129 187 / 43%)'
             _hover={AlternateStyle}
             _focus={AlternateStyle}>
-            <Link href={first ? '/signup?at=p' : '/signup?at=o'} as={NextLink}>{first ? 'Start Learning' : 'Create Your Team'}</Link>
+            <Link href={first ? '/signup?at=p' : '/signup?at=t'} as={NextLink}>{first ? 'Start Learning' : 'Create Your Team'}</Link>
           </LinkButton>
           <Text fontSize='sm' textAlign='center' color='#696969' mt='20px'>see <Text as='span' decoration='underline'><Link href='/features' as={NextLink}>Features</Link></Text> for details</Text>
         </Box>
