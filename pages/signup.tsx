@@ -61,6 +61,7 @@ import { UserContext } from 'contexts/UserProvider'
 import { useRouter } from 'next/router'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { CustomLink } from 'components/CustomLink'
+import { CgSun } from 'react-icons/cg'
 
 const SignupButton = styled(Button)`
   min-width: 100px;
@@ -220,7 +221,7 @@ export default function Signup() {
   const handleAgreedClick = useCallback(() => setIsAgreed(!isAgreed), [isAgreed])
   const isMobile: boolean = useBreakpointValue({ base: true, sm: true, md: false })
   const [paddleLoading, setPaddleLoading] = useState(false)
-  const [perMemberPrice, setPerMemberPrice] = useState(55)
+  const [perMemberPrice, setPerMemberPrice] = useState(28)
   const [subTotal, setSubTotal] = useState(0)
   const [tax, setTax] = useState(0)
   const [total, setTotal] = useState(0)
@@ -398,7 +399,7 @@ export default function Signup() {
         name: nameRef.current?.value,
         email: emailRef.current?.value,
         teamName: teamNameRef.current?.value,
-        quantity: membersRef.current?.value
+        quantity: membersRef.current?.value || '1' // 1 determines if it's a personal account, important!
       }
       setSignupIssues(null)
       setCheckingAccountData(true)
@@ -814,6 +815,7 @@ export default function Signup() {
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Membership in our private community</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Access to the Explorer app*</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />All future updates</ListItem>
+                        <ListItem><ListIcon as={CgSun} color='yellow.500' fontSize='1.3rem' />Early Access: <CustomLink to='/features#early-access' fontSize='1rem'>Read the details</CustomLink></ListItem>
                       </List>
                       {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>Under development, see the <CustomLink to='/features#explorer'>Features</CustomLink> page for the details</Text>}
                     </>
@@ -844,6 +846,7 @@ export default function Signup() {
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />A discounted per member price</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Easy team management</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Access on 2 devices per member</ListItem>
+                        <ListItem><ListIcon as={CgSun} color='yellow.500' fontSize='1.3rem' />Early Access: <CustomLink to='/features#early-access' fontSize='1rem'>Read the details</CustomLink></ListItem>
                       </List>
                       {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>See the <CustomLink to='/features#teams'>Features</CustomLink> page for an in depth explanation of how Teams work</Text>}
                     </>
@@ -923,7 +926,7 @@ export default function Signup() {
                   </Flex>
                   <Flex direction='column' w={accountType === 'personal' ? '10%' : '30%'} justify='flex-start' align='flex-end'>
                     <Text lineHeight='2.2rem'>Price</Text>
-                    <Text mt='20px'>${accountType === 'personal' ? '65' : `${perMemberPrice} / member`}</Text>
+                    <Text mt='20px'>${accountType === 'personal' ? '33' : `${perMemberPrice} / member`}</Text>
                     {accountType === 'team' ? <Text>${parseInt('' + accountData.quantity) * perMemberPrice}</Text> : null}
                     <Box w='100%' m='25px 0 20px 0' borderBottom='2px solid #8e8e8e59'></Box>
                     {paddleLoading ? <Skeleton h='10px' w='90%' mb='15px' /> : <Text>${tax}</Text>}
@@ -1006,32 +1009,29 @@ const MobileStepper = ({ currentPage, goBack, goForward }) => {
 }
 
 const getMemberPrice = (memberCount) => {
-  if (memberCount <= 6) {
-    return 54
+  if (memberCount === 1) {
+    return 33
   }
-  if (memberCount <= 15) {
-    return 50
+  if (memberCount <= 10) {
+    return 28
   }
   if (memberCount <= 50) {
-    return 47.5
+    return 25
   }
-  return 45
+  return 23
 }
 
 const getProductId = (type, quantiy, isDev) => {
   if (type === 'personal') {
-    return isDev ? 12736 : 600033
+    return isDev ? 12736 : 744850
   } else {
-    if (quantiy <= 6) {
-      return isDev ? 12736 : 600033
-    }
-    if (quantiy <= 15) {
-      return isDev ? 12736 : 600033
+    if (quantiy <= 10) {
+      return isDev ? 19984 : 744851
     }
     if (quantiy <= 50) {
-      return isDev ? 12736 : 600033
+      return isDev ? 19987 : 744852
     }
-    return isDev ? 12736 : 600033
+    return isDev ? 19988 : 744854
   }
 }
 

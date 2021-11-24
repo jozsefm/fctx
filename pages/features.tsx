@@ -231,7 +231,7 @@ export default function Features() {
             I have grand dreams of taking Full Context Development much further than what's visible now. However this is the right time
             to get validation for the whole concept. The material and it's main message took shape. There are still many 'holes'
             left empty, but for the most part their outline is there, meaning you will have a good guess about what's going to fill them.
-            In the current state you will get a solid taste for the final product alongside all the main ideas and concepts I developed for the material.
+            In the current state you will get a solid taste of the final product alongside all the main ideas and concepts I developed for the material.
             < br/>
             < br/>
             On the <CustomLink to='/book'>Book overview page</CustomLink> you can see the detailed brake down of the current progress.
@@ -239,8 +239,8 @@ export default function Features() {
             of the vision I have for it. The site has rough edges, and a list of additional features to implement but everything is operational and hopefully stable.
             < br/>
             < br />
-            I plan to finish the book somewhere between 3 months to a year based on my speed so far. I would love to incorporate your feedback into the upcoming version.
-            So I'm more than excited to hear your thoughts, both positive and negative, on the thing, if you feel like sharing,
+            I plan to finish the book somewhere between 3 months to a year based on my speed so far. I would love to incorporate your feedback into the upcoming versions.
+            So I'm more than excited to hear your thoughts, both positive and negative. If you feel like sharing,
             hit me up through any of <CustomLink to='/support'>these channels</CustomLink>.
           </Text>
         </Flex>

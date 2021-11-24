@@ -10,7 +10,6 @@ import { MobileProvider } from 'contexts/MobileProvider'
 import { BackgroundProvider } from 'contexts/BackgroundProvider'
 import { NavigationProvider } from 'contexts/NavigationProvider'
 import { HeaderProvider } from 'contexts/HeaderProvider'
-import { AnnouncementProvider } from 'contexts/AnnouncementProvider'
 import LocalSession from 'components/LocalSession'
 import Head from 'next/head'
 import 'styles/global.css'
@@ -39,13 +38,11 @@ function FullContextDevelopment({ Component, pageProps }) {
               <BackgroundProvider>
                 <NavigationProvider>
                   <HeaderProvider>
-                    <AnnouncementProvider>
-                      <LocalSession>
-                        <Layout>
-                          <Component {...pageProps} />
-                        </Layout>
+                    <LocalSession>
+                      <Layout>
+                        <Component {...pageProps} />
+                      </Layout>
                       </LocalSession>
-                    </AnnouncementProvider>
                   </HeaderProvider>
                 </NavigationProvider>
               </BackgroundProvider>

@@ -1,4 +1,4 @@
-import { confirmNewsletterSubscription, dbQueryUserByConfirmToken } from 'lib/server/dynamoDb'
+import { confirmNewsletterSubscription } from 'lib/db/confirmNewsletterSubscription'
 import { validateRequestData, validateToken } from '../general'
 
 export const handleNewsletterConfirmRequest = async (req, logger) => {
@@ -25,25 +25,12 @@ export const handleNewsletterConfirmRequest = async (req, logger) => {
     confirmToken
   })
 
-  let result, dynaUser
-  try {
-    result = await dbQueryUserByConfirmToken(confirmToken)
-    dynaUser = result.Items[0]
-    if (!dynaUser) {
-      return { status: 400, message: '087 -- Error' }
-    }
-  } catch (error) {
-    logger.send({ message: `Failed to check if the confirm token exists`, error, db: 'dynamo' })
-    return { status: 500, message: '084 -- Database error' }
+  const { subscription, error } = await confirmNewsletterSubscription({ confirmToken })
+
+  if (error) {
+    return !subscription ? { status: 400, message: '087 -- Error' }: { status: 500, message: '084 -- Database error' } // 1st: invalid token, 2nd: DB error
   }
 
-  try {
-    await confirmNewsletterSubscription(dynaUser)
-  } catch (error) {
-    logger.send({ message: `Failed to subscribe to the newsletter`, error, db: 'dynamo' })
-    return { status: 500, message: '084 -- Database error' }
-  }
-  
   logger.send({ message: `Success` })
   return { status: 200, message: 'OK' }  
 }

@@ -35,8 +35,8 @@ export function NewsEntry({ type, heading, summary, date, pinned = false, onRead
         </Text>
         {pinned && <Icon color='white' fontSize='1.8rem' as={AiFillPushpin}/>}
       </Flex>
-      <Heading fontSize='3xl'>{heading}</Heading>
-      <Text color={'gray.500'} fontSize={'lg'}>
+      <Heading fontSize='3xl' minH='72px'>{heading}</Heading>
+      <Text color={'gray.500'} fontSize={'lg'} minH='81px'>
         {summary}
       </Text>
       <Flex justify='space-between' align='center'>

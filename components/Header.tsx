@@ -266,7 +266,7 @@ const menuFlexContainerPaddingTs = [4, 4, 0, 0]
 const menuFlexContainerAlign = { base: 'flex-start', md: 'center' }
 
 const Header = (props) => {
-  const { background, padding, fontStyles, bookView, atTop, topOffset } = props
+  const { background, padding, fontStyles, bookView, atTop } = props
   const { user, setLoggedOut } = useContext(UserContext)
   const [ showMenu, setShowMenu ] = useState(false)
   const [ email, setEmail ] = useState('')
@@ -385,7 +385,7 @@ const Header = (props) => {
       color={menuState.c}
       zIndex='100'
       pos='fixed'
-      top={topOffset}
+      top='initial'
       bottom={showMenu ? '0' : null}
       maxW='100vw'
       maxH={!showMenu ? '91px' : null}

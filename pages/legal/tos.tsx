@@ -89,8 +89,8 @@ export default function TOS() {
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w='100%' mb='15px'>
                 An "Account" represents your legal relationship with Full Context Development.
                 A “User Account” represents an individual User’s authorization to log in to and use the Service
-                and serves as a User’s identity on Full Context Development. “Organizations” are shared workspaces that may
-                be associated with a single entity or with one or more Users where multiple Users can collaborate across many projects at once.
+                and serves as a User’s identity on Full Context Development. “Teams” are shared Accounts that may
+                be associated with a single entity or with one or more Users where multiple Users can access the "Service" with the same credentials.
               </Text>
             </ListItem>
             <ListItem>
@@ -159,10 +159,10 @@ export default function TOS() {
             fontStyle='italic'
             fontFamily='sans-serif'
           >
-            <b>Short version</b>: User Accounts and Organizations have different administrative controls;
-            a human must create your Account; you must be 14 or over; you must provide a valid email address;
-            and you may not have more than one free Account. You alone are responsible for your Account
-            and anything that happens while you are signed in to or using your Account. You are responsible for keeping your Account secure.
+            <b>Short version</b>: User Accounts and Teams have different administrative controls;
+            a human must create your Account; you must be 14 or over; you must provide a valid email address.
+            You alone are responsible for your Account and anything that happens while you are signed in to or using your Account.
+            You are responsible for keeping your Account secure.
           </Text>
           <OrderedList m='0' mb='50px' p='0 10px 0 20px' w={textW90}>
             <ListItem>
@@ -177,11 +177,11 @@ export default function TOS() {
                 </ListItem>
                 <ListItem>
                   <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
-                    Organizations. The "owner" of an Organization that was created under these Terms has ultimate administrative control
-                    over that Organization and the Content within it. Within the Service, an owner can manage User access to
-                    the Organization’s data, teams and projects. An Organization may have multiple owners, but there must be at least
-                    one User Account designated as an owner of an Organization. If you are the owner of an Organization under these Terms,
-                    we consider you responsible for the actions that are performed on or through that Organization.
+                    Teams. The "owner" of a Team that was created under these Terms has ultimate administrative control
+                    over that Team and the Content within it. Within the Service, an owner can manage User access to
+                    the Teams’s data. An Team may have multiple owners, but there must be at least
+                    one User Account designated as an owner of a Team. If you are the owner of a Team under these Terms,
+                    we consider you responsible for the actions that are performed on or through that Team.
                   </Text>
                 </ListItem>
               </UnorderedList>
@@ -196,7 +196,7 @@ export default function TOS() {
                 We only retain the valid email address and your choosen user name after the order is processed.
                 The rest of the data requested for the payment is handled by Paddle according to their <CustomLink to='https://paddle.com/legal/' target='_blank'>Terms of Service</CustomLink>, <CustomLink to='https://paddle.com/privacy/' target='_blank'>Privacy Policy</CustomLink> and
                 other applicable policies. By signing up to our Services you also agree to their conditions.
-                If you are creating an Organization we need to store and process the organization name and team name in addition to the aforementioned information.
+                If you are creating a Team we need to store and process the team name in addition to the aforementioned information.
               </Text>
             </ListItem>
             <ListItem>
@@ -230,7 +230,7 @@ export default function TOS() {
                 <ListItem>
                   <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
                     Your login may only be used by one person — i.e., a single login may not be shared by multiple people.
-                    An Organization may only provide access to as many User Accounts as your subscription allows.
+                    A Team may only provide access to as many User Accounts as your subscription allows.
                   </Text>
                 </ListItem>
                 <ListItem>
@@ -601,8 +601,8 @@ export default function TOS() {
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
                 Any User-Generated Content you post publicly may be viewed by others and used in accordance with the Full Context Development policies
-                and applicable laws. User-Generated Content posted as part of operating an Organization is visible only to those Users who
-                belong to the same Organization. You are bound to handle any User data or User-Generate Content according to these policies. 
+                and applicable laws. User-Generated Content posted as part of operating a Team is visible only to those Users who
+                belong to the same Team. You are bound to handle any User data or User-Generate Content according to these policies. 
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
                 You grant each User of Full Context Development a nonexclusive, worldwide license to use,

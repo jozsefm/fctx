@@ -44,12 +44,12 @@ export const SiteFooter = () => {
         <Flex w='100%' flexDir='column' justifyContent='center' alignItems='center' fontSize='0.8rem'>
           <Text fontSize='1.25rem'>Find us on</Text>
           <Flex w='100%' flexDir='row' justifyContent='center' mt={midMT} mb={midMb} fontSize='0.8rem'>
-            <Link href='https://www.youtube.com/channel/UCjcvSZktdzlQPvSk-gIPiMw' as={NextLink} passHref mb='10px'>
+            {/* <Link href='https://www.youtube.com/channel/UCjcvSZktdzlQPvSk-gIPiMw' as={NextLink} passHref mb='10px'>
               <Text as='a' fontSize='1rem' display='flex' alignItems='center' target='_blank'>
                 <Text fontSize='1.25rem'>YouTube</Text>
                 <Icon as={IoLogoYoutube} color='#FF0000' fontSize='1.75rem' mr='15px' ml='5px' filter='saturate(70%)' />
               </Text>
-            </Link>
+            </Link> */}
             <Link href='https://twitter.com/fullctxdev' as={NextLink} passHref mb='10px'>
               <Text as='a' fontSize='1rem' display='flex' alignItems='center' target='_blank'>
                 <Text fontSize='1.25rem'>Twitter</Text>
@@ -70,10 +70,6 @@ export const SiteFooter = () => {
           <Link href={'/legal/privacy'} as={NextLink} passHref><Text as='a'>Privacy Policy</Text></Link>
           <Text>|</Text>
           <Link href={'/legal'} as={NextLink} passHref><Text as='a'>Other Legal</Text></Link>
-          <Text>|</Text>
-          <Link href={'/sitemap'} as={NextLink} passHref><Text as='a'>Sitemap</Text></Link>
-          <Text>|</Text>
-          <Link href={'/attributions'} as={NextLink} passHref><Text as='a'>Attributions</Text></Link>
         </FlexGrid>
       </Flex>
       <Flex w={footerSectionWidth3} h={footerSectionsHeight} direction='column' justify='center' align='center'>

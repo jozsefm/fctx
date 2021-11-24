@@ -34,6 +34,9 @@ const headingTextStyles = {
   ['box-decoration-break']: 'clone',
   ['-webkit-text-fill-color']: 'transparent',
 }
+const earlyAccessFs = { base: '16px' }
+const earlyAccessLh = { base: '18px' }
+const earlyAccessMt = { base: '20px', lg: '25px' }
 const featuresWrapper = {
   ['-webkit-box-pack']: 'justify',
   ['-webkit-font-smoothing']: 'antialiased',
@@ -45,8 +48,10 @@ const textW90 = {base: '90%', md: '100%'}
 const textP20 = {base: '0 20px', md: '0'}
 const onlineBookFs = {base: '1.6rem', md: '2.7rem'}
 const onlineBookP = {base: '0 0 0 15px', md: '0'}
-const onlineBookDescFs = {base: '1.2rem', md: '1.4rem'}
-const onlineBookDescP = {base: '0 15px', md: '0 55px'}
+const onlineBookDescFs = {base: '1.1rem', md: '1.4rem'}
+const onlineBookDescP = {base: '0 15px', md: '0 55px', lg: '0'}
+const onlineBookDescMw = {base: 'unset', lg: '670px'}
+const onlineBookDescW = {base: '80%', md: '100%'}
 const onlineBookMb = {base: '40px', md: '70px'}
 const checkToCMb = {base: '40px', md: '80px'}
 const checkToCFs = {base: '0.9rem', md: '1rem'}
@@ -55,15 +60,18 @@ const introIconLgFs = {base: '2.4rem', md: '3.2rem'}
 const introHeaderFs = {base: '1.5rem', md: '1.8rem'}
 const introTextFs = {base: '1rem', md: '16px'}
 const startButtonsDir: any = {base: 'column', md: 'row'}
-const spacerHeights = ['100px', '125px', '180px']
+const spacerHeights = ['80px', '125px', '160px']
 const spacerMts = ['0', '30px', '0']
 const featuresW = ['100%', '100%', '370px']
 const dividerW = ['86%', '86%', '370px']
 const featuresMaxW = { base: '100%', lg: '906px' }
-const callToActionMaxW = { base: '305px', md: '670px' }
+const callToActionMaxW = { base: '305px', sm: '400px', md: '670px' }
 const secondaryHeaderMb = { base: '20px', md: '80px' }
 const FeaturesMb = { base: '50px', md: '120px' }
-const titleMinH = { base: '135px', sm: 'none' }
+const titleMinH = { base: '110px', md: 'none' }
+const bookRowDir: any = { base: 'column-reverse', lg: 'row' }
+const bookRowM: any = { base: '50px 0 40px 0', md: '50px 0 40px 50px' }
+const coverImageL: any = { xl: '70px' }
 
 const personalFeatures = ['Lifetime Online Access', 'Community Membership', 'Interactive Visalizations', 'All Future Updates']
 const organizationFeatures = ['Everything in Personal', 'Better Price Per Account', 'Hassle Free Management', 'Easy Invitation']
@@ -248,6 +256,20 @@ export default function Index() {
           >
             Full Context Software Development
           </Heading>
+          <Heading
+            as='h5'
+            mt={earlyAccessMt}
+            textAlign='center'
+            letterSpacing='1px'
+            lineHeight={earlyAccessLh}
+            fontSize={earlyAccessFs}
+            fontWeight='700'
+            textDecoration='none'
+            color='#81d1e8'
+            {...(headingTextStyles)}
+          >
+            EARLY ACCESS
+          </Heading>
           <Flex h={spacerHeights} mt={spacerMts} justify='center' align='flex-start' zIndex='1'></Flex>
           <Box
             m='0 auto 20px auto'
@@ -334,7 +356,7 @@ export default function Index() {
                     </ColUpper>
                     <ColLower>
                       <ColLowerHeader>Master the business</ColLowerHeader>
-                      <ColLowerText>Understand all the different ways tech is connected to the financial performace of the created software.</ColLowerText>
+                      <ColLowerText>Understand all the different ways tech choices are connected to the financial performace of the created software.</ColLowerText>
                     </ColLower>
                   </ThirdCol>
                 </div>
@@ -471,9 +493,9 @@ export default function Index() {
           <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#212020' mb='60px'>
             <IO>
               <RevealBox>
-                <Flex w='100%' direction={['column-reverse', 'column', 'row']}>
-                  <Flex justify='center' align='center' m='50px 0 40px 0' direction='column' maxW='880px'>
-                    <Text textAlign={isMobile ? 'start' : 'start'} fontSize={onlineBookFs} color='white' fontWeight='700' lineHeight='1.2' mb={onlineBookMb} w='80%' minW='305px' maxW={callToActionMaxW} padding={onlineBookP}>
+                <Flex w='100%' direction={bookRowDir} align='center'>
+                  <Flex justify='center' align='center' m={bookRowM} direction='column' maxW='880px'>
+                    <Text textAlign={isMobile ? 'start' : 'start'} fontSize={onlineBookFs} color='white' fontWeight='700' lineHeight='1.2' mb={onlineBookMb} w='100%' minW='305px' maxW={callToActionMaxW} padding={onlineBookP}>
                       With the Full Context Sofware Development <Text as='span' color='blue.500'>online book</Text> you can level up your
                       technical decision making skills and much more
                     </Text>
@@ -508,20 +530,20 @@ export default function Index() {
                         fontWeight='500'
                         fontSize={checkToCFs}
                         boxShadow='0px 5px 15px 0px #000'
-                        w='200px'
+                        w='240px'
                         minW='200px'
                         _hover={AlternateCheckStyle}
                         _focus={AlternateCheckStyle}
                       >
-                        <Link href='/book' as={NextLink}>CHECK THE CONTENTS</Link>
+                        <Link href='/book' as={NextLink}>READ THE FREE CHAPTERS</Link>
                       </LinkButton>
                     </Flex>
-                    <Text textAlign='start' fontSize={onlineBookDescFs} color='#fff' lineHeight='28px' mb='30px' w='90%' minW='285px' p={onlineBookDescP} >
+                    <Text textAlign='start' fontSize={onlineBookDescFs} color='#fff' lineHeight='28px' mb='30px' w={onlineBookDescW} maxW={onlineBookDescMw} minW='285px' p={onlineBookDescP} >
                       The material will equip you with an invaluable mindset and practical tools to handle technical questions of any scale by teaching you:
                     </Text>
                   </Flex>
-                  <Flex my='25px' justify='center'>
-                    <Image width={445 * (isMobile ? 0.7 : 1)} height={583 * (isMobile ? 0.7 : 1)} src='/book.png' layout='intrinsic' />
+                  <Flex my='25px' justify='center' h='90%' position='relative' left={coverImageL}>
+                    <Image width={445 * (isMobile ? 0.6 : 1)} height={583 * (isMobile ? 0.6 : 1)} src='/book.png' layout='intrinsic' />
                   </Flex>
                 </Flex>
               </RevealBox>
@@ -631,7 +653,7 @@ export default function Index() {
                     Our gateways to influence the: Financial, User, Product, Organization and Developer aspects of the work.
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='30px' w='70%' minW='310px' >
-                    To give you the confidence that comes with knowing all relevant factors for making tech decisions of any size.
+                    So you will knowing all relevant factors in making tech decisions of any size.
                   </Text>
                 </Flex>
               </RevealBox>
@@ -787,7 +809,7 @@ export default function Index() {
                 of all the exciting technologies you can choose from for any given task. It was <Text as='span' fontFamily='Roboto' fontStyle='italic'>(and still is)</Text> my passion to find the best tools for the job.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' >
-                Later, when I first started to prepare for applying to a lead position,
+                When I first started to prepare for applying to a lead position,
                 I realized there's a huge lack of available guidance for new technical leaders on how to choose the right technologies for
                 given business expectations, so I decided to fill that gap.
                 While on the task I also realized there's no established system in our industry to match the technical properties to their full
@@ -798,8 +820,19 @@ export default function Index() {
                 from it.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' >
-                I'd also love to create a community of like-minded people to further develop and refine the material together.
-                I hope to see you join this effort and become part of improving the sofware development industry!
+                I despise dishonest marketing. So I decided to be upfront and tell you that, yes I'm not an industry veteran with decades of
+                leadership experience and tons of successful projects behind my back where I used the Full Context Development approach. Everything here
+                is fresh, a result of my work experience, previous exposure to this topic and more than 2 years of full time research (and work on the material).
+                I read countless academic papers on the included subjects, some of the best literature of the related domains and pretty much everything else DuckDuckGo
+                threw at me. I distilled all the knowledge through my lense of a developer for developers.
+              </Text>
+              <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' >
+                So you should know these ideas are not battle-tested yet.
+                However I'm confident enough about their relevance, value and practicality to put my name on it and bear the consequences. I created an online book
+                with the express goal to be able to refine, correct or even rethink the material rapidly. I'm committed to improve it until I reach the best
+                possible version of the book. Your feedback and experience could be invaluable in achieving that goal so please let me know what you think!
+                I believe this approach can bring real, impactful benefits on every project
+                so I hope to see you join this effort and become part of improving the sofware development industry together!
               </Text>
             </Flex>
           </Flex>

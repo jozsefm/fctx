@@ -1,4 +1,4 @@
-import { storeRating } from 'lib/server/faunaDb'
+import { storeRating } from 'lib/db/storeRating'
 import { validateRequestData, validateRating, validateChapter } from './general'
 
 export async function handleRatingFeedbackRequest(req, logger) : Promise<{ error? }> {
@@ -28,6 +28,6 @@ export async function handleRatingFeedbackRequest(req, logger) : Promise<{ error
     dbEntryParams['userId'] = userId
   }
 
-  const result = await storeRating(dbEntryParams, logger)
+  const result = await storeRating(dbEntryParams)
   return result
 }

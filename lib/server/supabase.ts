@@ -1,8 +1,95 @@
 import { createClient } from '@supabase/supabase-js'
 import { SignupParams } from 'lib/db/signup'
+import { RatingParams } from 'lib/db/storeRating'
 import { pushLog } from './logger'
 
 const supabase = createClient(process.env.SUPABASE_HOST, process.env.SUPABASE_KEY)
+
+export const storeRatingWithSupabase = async (params: RatingParams) => {
+  try {
+    const { error } = await supabase
+      .from('Feedback')
+      .insert([
+        params,
+      ])
+
+    if (error) {
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error})
+    }
+    return { error: Boolean(error) }
+  } catch (error) {
+    pushLog({ message: 'Failed to store the rating', db: 'supabase', error })
+    return { error: true }
+  }
+}
+
+export const newsletterSignupWithSupabase = async (params: { email: string, confirmToken: string, unsubToken: string, confirmed: boolean }) => {
+  try {
+    const { error } = await supabase
+      .from('Newsletter')
+      .insert([
+        params,
+      ])
+
+    if (error) {
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error})
+    }
+    return { error: Boolean(error) }
+  } catch (error) {
+    pushLog({ message: 'Failed to subscribe to the newsletter', db: 'supabase', error })
+    return { error: true }
+  }
+}
+
+export const deleteNewsletterSubscriptionWithSupabase = async ({ email, unsubToken }: { email?: string, unsubToken?: string }) => {
+  try {
+    if (email && !unsubToken) {
+      let { data, error } = await supabase
+        .from('Newsletter')
+        .delete()
+        .eq('email', email)
+  
+      if (error) {
+        pushLog({ message: 'Supabase SQL error - no match for email', db: 'supabase', error})
+      }
+      return { data, error: !data.length || Boolean(error) }
+    } else if (unsubToken) {
+      let { data, error } = await supabase
+        .from('Newsletter')
+        .delete()
+        .eq('unsubToken', unsubToken)
+  
+      if (error) {
+        pushLog({ message: 'Supabase SQL error - no match for unsubToken', db: 'supabase', error})
+      }
+      return { data, error: !data.length || Boolean(error) }
+    }
+  } catch (error) {
+    pushLog({ message: 'Failed to remove from the newsletter', db: 'supabase', error })
+    return { error: true }
+  }
+}
+
+export const confirmNewsletterSubscriptionWithSupabase = async ({ confirmToken }) => {
+  try {
+    let { data, error } = await supabase
+      .from('Newsletter')
+      .update({
+        confirmToken: null,
+        confirmed: true,
+      })
+      .eq('confirmToken', confirmToken)
+    
+    if (error) {
+      pushLog({ message: 'Supabase SQL error - no match for confirmToken', db: 'supabase', error})
+    }
+    return { data, error: Boolean(error) }
+    
+  } catch (error) {
+    pushLog({ message: 'Failed to confirm the newsletter subscription', db: 'supabase', error })
+    return { error: true }
+  }
+}
 
 export const signupUserWithSupabase = async (params: SignupParams) => {
   try {

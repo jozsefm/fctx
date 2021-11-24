@@ -109,8 +109,7 @@ export default function PrivacyPolicy() {
                 When you create your own username and password, we ask you for a valid email address.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
-                In case of Organization accounts we also ask for an organization name and a team name, but we don't
-                require them to be 'real' names.
+                In case of Team accounts we also ask for a team name, but we don't require them to be 'real' name.
               </Text>
             </ListItem>
             <ListItem>
@@ -322,7 +321,7 @@ export default function PrivacyPolicy() {
                 <ListItem textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
                   We rely on your consent to use your User Personal Information under the following circumstances:
                   when you fill out the information in your <CustomLink to='/account' >user profile</CustomLink>;
-                  when you fill out the information in your organization or team;
+                  when you fill out the information in your team;
                   when you decide to participate in a Full Context Development survey; and for marketing purposes, where applicable.
                   All of this User Personal Information is entirely optional, and you have the ability to access, modify, and delete it at any time.
                   You may withdraw your consent at any time.
@@ -364,8 +363,8 @@ export default function PrivacyPolicy() {
           <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='30px'>
             We share your User Personal Information, if you consent, after letting you know what information will be shared,
             with whom, and why. You may direct us through your actions on Full Context Development to share your User Personal Information.
-            For example, if you join an Team or Organization, you indicate your willingness to provide the owner of the Team and Organization
-            with the ability to view your data through the Team and Organization management functionalities. Another example might be
+            For example, if you join an Team, you indicate your willingness to provide the owner of the Team
+            with the ability to view your data through the Team management functionalities. Another example might be
             contributing to the Content, implying you want to share your data publicly as contributor information.
           </Text>
           <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px' fontWeight='bold'>
@@ -383,10 +382,10 @@ export default function PrivacyPolicy() {
             For security purposes
           </Text>
           <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='30px'>
-            If you are a member of a Team and/or an Organization, Full Context Development may share your
-            username, <CustomLink to='/legal/privacy#usage-info' >Usage Information</CustomLink> and <CustomLink to='/legal/privacy#device-info' >Device Information</CustomLink> associated
-            with that Team and/or Organization with an owner and/or administrator of the Team and/or Organization, to the extent that such
-            information is provided only to investigate or respond to a security incident that affects or compromises the security of that particular Team and/or Organization.
+            If you are a member of a Team, Full Context Development may share
+            your <CustomLink to='/legal/privacy#usage-info' >Usage Information</CustomLink> and <CustomLink to='/legal/privacy#device-info' >Device Information</CustomLink> associated
+            with that Team with an owner and/or administrator of the Team, to the extent that such
+            information is provided only to investigate or respond to a security incident that affects or compromises the security of that particular Team.
           </Text>
           <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px' fontWeight='bold'>
             For legal disclosure
@@ -448,22 +447,22 @@ export default function PrivacyPolicy() {
           </Text>
           
           <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px' fontWeight='bold'>
-            Organizations and Teams
+            Teams
           </Text>
           <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
             You may indicate, through your actions on Full Context Development, that you are willing to share your User Personal Information.
-            If you a member of an Organization or Team, then its Account owners may receive your User Personal Information.
-            When you accept an invitation to an Organization or Team, you will be notified of the types of information owners may be able to see.
+            If you are a member of a Team, then its Account owners may receive your User Personal Information.
+            When you accept an invitation to a Team, you will be notified of the types of information owners may be able to see.
           </Text>
           <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
             Please note, Full Context Development may share your
             username, <CustomLink to='/legal/privacy#usage-info' >Usage Information</CustomLink> and <CustomLink to='/legal/privacy#device-info' >Device Information</CustomLink> with
-            the owner(s) of the Organization and/or Team you are a member of, to the extent that your User Personal Information is provided
-            only to investigate or respond to a security incident that affects or compromises the security of that particular Organization and/or Team.
+            the owner(s) of the Team you are a member of, to the extent that your User Personal Information is provided
+            only to investigate or respond to a security incident that affects or compromises the security of that particular Team.
           </Text>
           <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='50px'>
             Please contact the Account owners for more information about how they might process your User Personal Information
-            in their Organization and/or Team and the ways for you to access, update, alter, or delete the User Personal Information stored in the Account.
+            in their Team and the ways for you to access, update, alter, or delete the User Personal Information stored in the Account.
           </Text>
 
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
@@ -493,12 +492,12 @@ export default function PrivacyPolicy() {
           </Text>
           <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
             Please note, Full Context Development may share your username, Usage Information, and Device Information with the owner(s)
-            of the Organization and/or Team you are a member of, to the extent that your User Personal Information is provided
-            only to investigate or respond to a security incident that affects or compromises the security of that particular Organization and/or Team.
+            of the Team you are a member of, to the extent that your User Personal Information is provided
+            only to investigate or respond to a security incident that affects or compromises the security of that particular Team.
           </Text>
           <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='30px'>
             Please contact the Account owners for more information about how they might process your User Personal Information
-            in their Organization and/or Team and the ways for you to access, update, alter, or delete the User Personal Information stored in the Account.
+            in their Team and the ways for you to access, update, alter, or delete the User Personal Information stored in the Account.
           </Text>
 
           <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px' fontWeight='bold'>
@@ -676,7 +675,7 @@ export default function PrivacyPolicy() {
           </Text>
           <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
             Depending on your email settings, Full Context Development may occasionally send notification emails
-            about changes in your Team and/or Organization, new features, requests for feedback, important policy changes, or to offer customer support.
+            about changes in your Team, new features, requests for feedback, important policy changes, or to offer customer support.
             We also send marketing emails, based on your choices and in accordance with applicable laws and regulations.
             There's an “unsubscribe” link located at the bottom of each of the marketing emails we send you.
             Please note that you cannot opt out of receiving important communications from us, such as emails from our Support team or system emails,
@@ -695,7 +694,7 @@ export default function PrivacyPolicy() {
 
           <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='30px'>
             If you have concerns about the way Full Context Development is handling your User Personal Information,
-            please let us know immediately. We want to help. You may contact us directly at privacy@fullcontextdevelopment.com with the subject line "Privacy Concerns."
+            please let us know immediately. We want to help. You may contact us directly at support@fullcontextdevelopment.com with the subject line "Privacy Concerns."
             We will respond promptly — within 45 days at the latest.
           </Text>
           <Text textAlign='start' fontSize={secondaryHeaderFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px' fontWeight='bold'>
