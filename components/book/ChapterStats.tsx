@@ -38,9 +38,9 @@ export const ChapterStats = ({time, date, version, progress, enjoy, theop}) => {
           <Text as='span' color='#525252' fontSize='0.8rem' fontWeight='bold'>PROGRESS:</Text>
           <Flex direction='column' color='#888' mt='6px' w='100%'>
             <Text fontSize='0.8rem' lineHeight='1.3rem' mr='10px'>Version: {version}</Text>
-            <Text fontSize='0.8rem' lineHeight='1.3rem' mr='10px'>
+            <Text fontSize='0.8rem' lineHeight='1.3rem'>
               Done:
-              <Progress bg='#cdcdcd' w='50%' display='inline-block' value={progress} size="xs" colorScheme={lookupColor(progress)} mx='10px' pos='relative' top='-1px' />
+              <Progress bg='#cdcdcd' w='49%' display='inline-block' value={progress} size="xs" colorScheme={lookupColor(progress)} mx='5px' pos='relative' top='-1px' />
               {progress}%
             </Text>
           </Flex>

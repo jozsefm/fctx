@@ -45,13 +45,11 @@ const ArticleList = ({ encodedSvgs }) => {
         attribution={<>
           Photo by <a target='_blank' href="https://unsplash.com/@ikukevk?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Kevin Ku</a> on <a target='_blank' href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
         </>}
-        title='What is Full Context Development and why do we need it?'
+        title='What is Full Context Development and why do you need it?'
         description="
-          Have you ever wondered how to choose a tech stack that matches with some project requirement?
-          Did you feel lost when told to focus on delivering value for the users or to care more about the success of the company?
-          Have you asked yourself: What does value even mean? How can I help a company or users?
-          You might think there's no (easy) way for a developer to find the answers to these questions.
-          It's time to change that!"
+          It's a new term for a (not really) new perspective on software development. Many of us have used it already,
+          but nobody named and defined it yet. It's also an ambitious attempt to improve the way software engineers work
+          across the industry. And much more! Read about the details and how it can benefit you in the article"
         link='/blog/what-is-full-context-development'
         tags={POST_TAGS.why}
         imageSrc={IMG_DATA.why.src}

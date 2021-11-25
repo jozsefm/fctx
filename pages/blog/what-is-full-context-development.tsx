@@ -1,4 +1,3 @@
-import { Text, Code } from '@chakra-ui/react'
 import { IMG_DATA, POST_DATES, POST_TAGS } from 'constants/blogPosts'
 import { CustomLink } from 'components/CustomLink'
 import { PostLayout } from 'components/blog/PostLayout'
@@ -9,7 +8,7 @@ import { getBase64Svg } from 'lib/server/getBase64Svg'
 export default function Post({ svg }) {
   return (
     <PostLayout
-      title='What is Full Context Development and why do we need it?'
+      title='What is Full Context Development and why do you need it?'
       tags={POST_TAGS.why}
       svg={svg}
       imgAlt={IMG_DATA.why.alt}
@@ -19,58 +18,77 @@ export default function Post({ svg }) {
     >
       <>
         <PostHeading>
-          Everything is ready
+          It's a mentality and a way of working
         </PostHeading>
         <Paragraph>
-          Today is the day when I'm releasing the results of more than 1.5 years of work. It's the real start of my
-          mission: helping all developers to make better tech decisions every day. I'm full of excitement, hope and anxiety.
-          This is my first online product as well as the first piece of professional content I ever published.
-          In this post you can learn about how I created all this, how far I got and where I will take the things from now on.
-          You will get to know me a little bit better as I'm also sharing some of my personal experiences.
-          I'm sure, you don't need an introduction to what the Full Context Development book is about but in case you do,
-          just check the <CustomLink to='/'>homepage</CustomLink> or the <CustomLink to='/book'>free sections</CustomLink> of the book.
-          Let's get started!
+          Here's the short version: Full Context Development is a set of principles about the role of software developers that the best of us
+          have always lived by, but we never gave it a name and definition before. It's also a set of practices that translate the principles
+          into everyday application.
         </Paragraph>
         <PostHeading>
-          Right now
+          It's an attempt to improve the industry
         </PostHeading>
         <Paragraph>
-          The site is launching in early access. The released features are working, and you can access the full content of the book.
-          But the design of the UI is not final, and there are some rough edges in the functionality. It's also my first time running a service on my own,
-          so I don't dare to call the initial status a complete product.
+          I will generalize here, so I acknowledge there are (many) exceptions, that might include you. That's fine. My goal is to paint the big picture,
+          and I believe the following points apply in general. (If you disagree, let me know in the comments.)
+          Most developers go to their first job with either computer science focused studies behind their back or with typical bootcamp/self-taught
+          knowledge that's purely about how to build things. Of course, by that time, many of us have developed side projects or even full sized applications.
+          What we didn't do is (obviously) fine-tuning software products to achieve better financial results. Nor did we try to improve large-scale organizational
+          processes for better efficiency and effectiveness. (eg.: software development) We also didn't care a bit about how to do these.
+          Full Context Development in an acknowledgement of the reality that nonetheless
+          our ultimate task will be to write software that sells and to do it in a way that optimizes the operation of the company as much as possible
+          all the while taking care of our own needs and fulfillment. I guess you haven't been taught how to do that right?
         </Paragraph>
         <PostHeading>
-          I owe you a confession
+          It's technical and developer focused
         </PostHeading>
         <Paragraph>
-          Speaking about running a service on my own. Through the whole site the communication is done as <Code>"we"</Code>, but in all honesty <Code>"me"</Code> would be the correct term.
-          I wrote the book alone, and I built this site myself. Then why the plural? Multiple reasons. First, it's in respect to
-          all the people who supported me, my wife, family and friends and also my accountant. You wouldn't be able to read this without their efforts.
-          Second is, if the initial reactions are positive I plan to hire help and I wanted to avoid reviewing all the texts once the site
-          is operated by a team. Please forgive my lazyness! 🙇‍♂️
+          The practices of Full Context Development are all about making tech decisions because choosing the tools to use and the way to use them
+          are the most impactful decisions software developers can make. Its goal is to show the connections between our actions and
+          their effects on the customer's experience, the performance of the organization and through these the financial performance of the product.
+          It's core belief is that by connecting developers to the final results of their work, they get more motivated, empowered and invested in
+          creating great products, not simply great code.
         </Paragraph>
         <PostHeading>
-          Deadline
+          It's already widely used
         </PostHeading>
         <Paragraph>
-          I made this September the deadline to release this book. On a side note, I'm already 2 times over my initial estimation about the time this project would take,
-          but the most crucial factor is that we expect our second children this November.
-          I wanted to ensure when I will need to help my wife, I will be able to leave the book and the site in a state that meets everyones high expectations.
-          I guess it's gona be a rough ride. Releasing a product is no smaller task than the arrival of a new baby and I want to give my best to every reader
-          and also the little girl that's coming.
+          Not by the developers, but by the people we work for. On the highest level, software is an exploration of ways to create value for
+          the users and the businesses. In that sense nobody is paying for the code we write, they pay for the outcomes it produces. That's
+          what matters for the 'business people' and they are desperately trying to discover the connections Full Context Development describes.
+          The only issue is that they are not equipped with the technical knowledge necessary to find them. The results? At best, missed opportunities.
+          At worst, failing projects and lost investments. None of them are good.
         </Paragraph>
         <PostHeading>
-          What's missing
+          It's a bridge
         </PostHeading>
         <Paragraph>
-          There are a lot of things I plan to release, and some I planned to have in the intial version, but couldn't make it. It
-          hurts my perfectionist feelings to leave them like this, but I know better.
-          The biggest missing one is the contribution functionality. I hope I will have the time to finish that before the the idea gains traction.
-          The contribution channels are open in the meantime and I will keep my promise about only using the submissions there once I
-          can give the credit to the authors. Many smaller features didn't make it that has visible signes in the app, like deleting user accounts
-          and teams, or creating new teams under and organization. Tags are purely decorational for the blog right now, I couldn't add comments yet,
-          and there's not a lot of content on the social media platforms <Text as='span' fontFamily='Roboto' fontStyle='italic'>(not zero though)</Text>.
-          These are top priority on my todo list for the first month, but your feedback can change anything so let me know what you would like to have!
+          It fills the gap between tech and business. It might also fill the one between a senior and a lead position. It benefits everyone.
+          The company gets software which sells better. The users get software that solves their problems more effectively.
+          The developers get confidence in their decisions and recognition for the success of the product. At least that's the idea.
+          Life is never that simple, but the Full Context Development system has the potential to deliver these, if used properly.
+          It helps to get our real tasks done.
+        </Paragraph>
+        <PostHeading>
+          How does it work?
+        </PostHeading>
+        <Paragraph>
+          The backbone of this system is twofold: First is a way to identify every aspect of the: business model, user-base, organization and project
+          that should influence tech decisions. The second is a method to identify the impact of any technology related change over the 4 main areas that drive business value.
+          Namely: Customer Experience, Productivity, Utilization and Business Opportunities. Their potential financial effects are defined in the system
+          so you can use these to evaluate the outcomes of any tech choice.
+          The only real task is to find the affected quality attributes of 3 things: code, software and processes. Their influence over the other
+          elements of the Full Context are documented an can be traced back all the way to the final measures: R.I.P. CAR. Which is an acronym for:
+          Revenue - Increase, Protect. Costs - Avoid, Reduce. The Full Context definition of business value.
+        </Paragraph>
+        <PostHeading>
+          Are you interested in learning more?
+        </PostHeading>
+        <Paragraph>
+          For more in-depth introduction check out the <CustomLink to='/'>landing page</CustomLink> or the <CustomLink to='/book/intro'>Intro chapter</CustomLink>.
+          The book <CustomLink to='/book'>overview</CustomLink> describes the entire system,
+          just as the first 2 <CustomLink to='/book/chapter-1'>free chapters</CustomLink>. For the complete experience, you can already <CustomLink to='/signup'>sign up</CustomLink>.
+          And there's an interactive <CustomLink to='/explorer'>graph</CustomLink> that shows some of the basic elements and connections of the Full Context.
         </Paragraph>
       </>
     </PostLayout>

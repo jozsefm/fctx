@@ -18,7 +18,7 @@ const metaJustify = { base: 'center', md: 'flex-end' }
 
 const sidePostsD = { base: 'none', '2xl': 'flex'}
 const commentW = { base: '90%', md: '80%'}
-const titleP = { base: '5%', md: '2%'}
+const titleP = { base: '2%', md: '2%'}
 
 const LayoutFixer = () => <Flex
   display={sidePostsD}
