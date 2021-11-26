@@ -30,9 +30,9 @@ const ArticleList = ({ encodedSvgs }) => {
           Photo by <a target='_blank' href="https://unsplash.com/@spacex?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">SpaceX</a> on <a target='_blank' href="https://unsplash.com/s/photos/rocket?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
         </>}
         title='Solo launching an online product as a Frontend developer - Part 1'
-        description="Now nearly 2 years in the making, the Full Context Development Online Book is available in early access!
+        description="After nearly 2 years in the making, the Full Context Development Online Book is available in early access!
         I share my experience about creating an online product from scratch by myself.
-        It's packed with the lessons learned I wish I had known before starting."
+        The series will be packed with the lessons learned I wish I had known before starting."
         link='/blog/solo-launching-online-product'
         tags={POST_TAGS.launch}
         imageSrc={IMG_DATA.launch.src}
@@ -49,7 +49,7 @@ const ArticleList = ({ encodedSvgs }) => {
         description="
           It's a new term for a (not really) new perspective on software development. Many of us have used it already,
           but nobody named and defined it yet. It's also an ambitious attempt to improve the way software engineers work
-          across the industry. And much more! Read about the details and how it can benefit you in the article"
+          across the industry. And much more! Read about the details and how it can benefit you in the article."
         link='/blog/what-is-full-context-development'
         tags={POST_TAGS.why}
         imageSrc={IMG_DATA.why.src}

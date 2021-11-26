@@ -108,7 +108,7 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
 
       const question = qa[number]
 
-      if (question && question[3] === answer) {
+      if (question && question[3].includes(answer)) {
         logger.send({ message: `Correct answer ` })
 
         if (action === 'RESET') {

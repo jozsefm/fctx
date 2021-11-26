@@ -1,3 +1,4 @@
+import { Container, OrderedList, ListItem } from '@chakra-ui/react'
 import { IMG_DATA, POST_DATES, POST_TAGS } from 'constants/blogPosts'
 import { CustomLink } from 'components/CustomLink'
 import { PostLayout } from 'components/blog/PostLayout'
@@ -21,9 +22,22 @@ export default function Post({ svg }) {
           It's a mentality and a way of working
         </PostHeading>
         <Paragraph>
-          Here's the short version: Full Context Development is a set of principles about the role of software developers that the best of us
+          Full Context Development is a set of principles about the role of software developers that the best of us
           have always lived by, but we never gave it a name and definition before. It's also a set of practices that translate the principles
-          into everyday application.
+          into everyday application. It has 3 "axioms" at its heart:
+          <Container>
+            <OrderedList pl='10px' ml='10px' mt='10px' spacing={2}>
+              <ListItem>
+                Software is a solution to human problems. A developer's task is to solve those problems through code.
+              </ListItem>
+              <ListItem>
+                Developers should have ownership of the full impact of their work.
+              </ListItem>
+              <ListItem>
+                Software and Code are different views of the same thing, with distinct concerns and interests. It's our job to care about both.
+              </ListItem>
+            </OrderedList>
+          </Container>
         </Paragraph>
         <PostHeading>
           It's an attempt to improve the industry
@@ -73,10 +87,10 @@ export default function Post({ svg }) {
           How does it work?
         </PostHeading>
         <Paragraph>
-          The backbone of this system is twofold: First is a way to identify every aspect of the: business model, user-base, organization and project
-          that should influence tech decisions. The second is a method to identify the impact of any technology related change over the 4 main areas that drive business value.
+          The backbone of this system is twofold: First is a way to identify every aspect of the: business model, user base, organization and project
+          that should influence tech decisions. The second is a method to evaluate the impact of any technology related change over the 4 main areas that drive business value.
           Namely: Customer Experience, Productivity, Utilization and Business Opportunities. Their potential financial effects are defined in the system
-          so you can use these to evaluate the outcomes of any tech choice.
+          so you can use these to reach the outcomes of any tech choice.
           The only real task is to find the affected quality attributes of 3 things: code, software and processes. Their influence over the other
           elements of the Full Context are documented an can be traced back all the way to the final measures: R.I.P. CAR. Which is an acronym for:
           Revenue - Increase, Protect. Costs - Avoid, Reduce. The Full Context definition of business value.

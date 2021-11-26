@@ -85,8 +85,7 @@ export function CaptchaModalContent({ isOpen, handleClose, getCaptchaData, succe
       <ModalBody mt='-15px'>
         {answerState.result !== resultMap.CORRECT && !captchaError && (
           <Text fontSize='0.75rem'>
-            I'm sorry for putting you through this, I know it's annoying. Please read my detailed explanation and further apologies
-            <Text color='#052b9dbf' textDecoration='underline' as='span' ml='5px' _hover={{ cursor: 'pointer' }}>here</Text>.
+            I'm sorry for putting you through this, I know it's annoying, but you are saving me from the bots right now, you are a hero!
           </Text>
         )}
         {captchaError && (
@@ -116,7 +115,7 @@ export function CaptchaModalContent({ isOpen, handleClose, getCaptchaData, succe
                   <Heading as="h4" size="sm" mt='30px' mr="5px" display="inline-block">
                     Hint:
                   </Heading>
-                  <Text as="span">Follow the link to find the answer. {questionState.tip}.</Text>
+                  <Text as="span">Follow the link to find the answer. {questionState.tip}</Text>
                   <br />
                   <Heading as="span" size="sm" mt='10px' mr="5px" display="inline-block">
                     Source: 

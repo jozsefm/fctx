@@ -52,7 +52,7 @@ export function NewsletterSubscribe() {
         fontSize={{ base: 'xl', sm: '2xl' }}
         textAlign={'center'}
         mb={5}>
-        Subscribe to our Newsletter
+        Subscribe to the Newsletter
       </Heading>
       <Stack
         direction={{ base: 'column', md: 'row' }}
