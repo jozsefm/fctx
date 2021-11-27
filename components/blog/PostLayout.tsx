@@ -1,0 +1,190 @@
+import { Flex, Text, Heading, Image, Box, useDisclosure, Collapse, Button } from '@chakra-ui/react'
+import Head from 'components/Head'
+import { useCallback, useContext, useEffect, useState } from 'react'
+import styled from '@emotion/styled'
+import { BackgroundContext } from 'contexts/BackgroundProvider'
+import { BlogTags } from 'components/blog/BlogTags'
+import { LatestPosts } from 'components/blog/LatestPosts'
+import { NewsletterSubscribe } from 'components/NewsletterSubscribe'
+import commentBox from 'commentbox.io'
+import { MobileContext } from 'contexts/MobileProvider'
+import { ChatIcon } from '@chakra-ui/icons'
+
+const contentMt = { base: '0', md: '-30vh' }
+const contentP = { base: 0, md: 12 }
+const contentPt = { base: '40px', md: 12 }
+const contentW = { base: '100%', md: '80%' }
+const metaJustify = { base: 'center', md: 'flex-end' }
+
+const sidePostsD = { base: 'none', '2xl': 'flex'}
+const commentW = { base: '90%', md: '80%'}
+const titleP = { base: '2%', md: '2%'}
+
+const LayoutFixer = () => <Flex
+  display={sidePostsD}
+  visibility='hidden'
+  maxW='18%'
+  m='3'
+  p='3'
+  w='100%'
+/>
+
+const CommentWrapper = styled.section`
+  width: 100%;
+
+  .comment-collapse {
+    width: 100%
+  }
+`
+
+const headerH = { base: 'calc(100vh - 165px)', md: '100vh'}
+const imageT = { base: '64px', md: '0'}
+
+export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, children, emphasis = false }) {
+  const { setBgView } = useContext(BackgroundContext)
+  const imgDataUri = `data:image/svg+xml;base64,${svg}`
+  const [imgLoaded, setImgLoaded] = useState(false)
+  const { isMobile } = useContext(MobileContext)
+  const { isOpen, onToggle } = useDisclosure()
+
+  const onImgLoaded = useCallback(() => {
+    setTimeout(() => setImgLoaded(true), 200)
+  }, [])
+
+  useEffect(() => {
+    setBgView('blogPost')
+    let removeComments = () => { }
+    
+    try {
+      removeComments = commentBox(process.env.NEXT_PUBLIC_COMMENT_BOX_KEY)
+    } catch (error) { // worng projectId throws an app crushing runtime exception, how nice of them...
+      console.error(error)
+    }
+
+    return () => {
+      setBgView('generic')
+      removeComments()
+    }
+  }, []) 
+
+  return (
+    <>
+      <Head title={`${title} • Blog • Full Context Development`} />
+      <Flex
+        h='auto'
+        w='100%'
+        direction='column'
+        align='center'
+        fontFamily='Inter,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+        bg='#efefef75'
+      >
+        <Flex
+          w='100%'
+          h={headerH}
+          direction='column'
+          align='center'
+          justify='flex-start'
+          bg='transparent'
+          color='white'
+          zIndex='2'
+        >
+          <Heading maxW='1240px' as='h1' size={isMobile ? '2xl' : '4xl'} lineHeight={isMobile ? '2xl' : '4xl'} mt='25vh' textAlign='center' textShadow='0 0 5px black' px={titleP} >{title}</Heading>
+          <Flex maxW='1240px' w='80%' justify='center' align='center' mt='25px' ><BlogTags tags={tags} justify='center' alt emphasis={emphasis}/></Flex>
+        </Flex>
+        <Flex
+          pos='absolute'
+          top={imageT}
+          w='100%'
+          h={headerH}
+          overflow='hidden'
+          zIndex='1'
+        >
+          <Image
+            w='100%'
+            fit='cover'
+            filter={imgLoaded ? null : 'blur(12px)'}
+            transform={imgLoaded ? null : 'scale(1.03)'}
+            transition={imgLoaded ? 'transform 200ms ease-in-out' : null}
+            onLoad={onImgLoaded}
+            src={imgSrc}
+            fallbackSrc={imgDataUri}
+            alt={imgAlt}
+
+          />
+        </Flex>
+
+        <Flex position='relative' w='100%' align='flex-start' justify='space-evenly' direction='row' zIndex='1'>
+          <LayoutFixer />
+          <Flex
+            maxW='940px'
+            w={contentW}
+            direction='column'
+            align='center'
+            mb='70px'
+            mt={contentMt}
+            bg='white'
+            p={contentP}
+            pt={contentPt}
+            borderTopLeftRadius='12px'
+            borderTopRightRadius='12px'
+            boxShadow='xl'
+          >
+            <Flex
+              maxW='720px'
+              w='100%'
+              justify={metaJustify}
+              color='gray'
+              align='center'
+              mb='50px'
+              fontSize='.9rem'
+            >
+              <Text mr='5px'>Published on</Text>
+              <Text mr='10px'>{publishDate.toLocaleDateString()}</Text>
+              <Text mr='5px'>by:</Text>
+              <Image
+                borderRadius='full'
+                boxSize='40px'
+                src='/joe2.jpg'
+                alt={`Avatar of Joe`}
+                mr='5px'
+              />
+              <Text>Joe</Text>
+            </Flex>
+            <Flex maxW='720' direction='column' align='center'>
+              {children}
+            </Flex>
+          </Flex>
+          <LatestPosts
+            display={sidePostsD}
+            position='sticky'
+            justify='center'
+            maxW='18%'
+            w='100%'
+            m='3'
+            mt='6'
+            p='6'
+            right='0'
+            top='80px'
+            bg='white'
+            borderRadius='md'
+            border='1px solid #e0e0e0'
+          />
+        </Flex>
+        <Flex mb='50px' maxW='90%' w='600px' direction='column' align='center'>
+          <Text fontFamily='Gerogia, serif' fontStyle='italic' mb='60px' fontSize='1.4rem' textAlign='center'>If you want to get notified when similar content is coming out</Text>
+          <NewsletterSubscribe />
+          <Button onClick={onToggle} mt='50px' leftIcon={<ChatIcon />}>Show Comments</Button>
+        </Flex>
+        <CommentWrapper>
+          <Collapse in={isOpen} animateOpacity className='comment-collapse'>
+            <Box
+              minW='100%'
+            >
+              <Box className="commentbox" maxW='900px' w={commentW} m='0 auto 100px auto'/>
+            </Box>
+          </Collapse>
+        </CommentWrapper>
+      </Flex>
+    </>
+  )
+}

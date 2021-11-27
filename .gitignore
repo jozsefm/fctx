@@ -1,5 +1,8 @@
-node_modules
+node_modules/*
 .next
-.vscode
+.env*
 .vercel
-.env.*
+.vscode
+/email/temp.html
+tsconfig.tsbuildinfo
+>>>>>>> preview

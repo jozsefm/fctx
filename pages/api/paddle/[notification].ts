@@ -1,23 +1,21 @@
 import { NextApiRequest, NextApiResponse } from 'next'
 import crypto from 'crypto'
 import { serialize } from 'php-serialize'
-import { getLogger } from 'lib/logger'
-import { query as q } from 'faunadb'
-import { serverClient } from 'lib/faunaDb'
+import { getLogger } from 'lib/server/logger'
 import { CONFIRMED } from 'constants/registrationStatus'
 
-const notificationTypes = ['purchase', 'alert']
+const notificationTypes = ['purchase']
 const allowedIps = process.env.PADDLE_DEV ? ['34.194.127.46', '54.234.237.108', '3.208.120.145'] : ['34.232.58.13', '34.195.105.136', '34.237.3.244']
-const retries = [1000, 1500, 2000, 3000, 10000]
+const retries = [500, 1000, 1500, 2000, 1000]
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
   const logger = getLogger({ worker: 'PADDLE' })
   const clientIp = req.headers['cf-connecting-ip'] as string
 
-  logger.config({ clientIp })
+  logger.config({ clientIp, action: 'PURCHASE' })
 
   if (!allowedIps.includes(clientIp)) {
-    await logger.send({ message: 'Non Paddle IP origin for webhook API call', severity: 'ATTACK' })
+    logger.send({ message: 'Non Paddle IP origin for webhook API call', severity: 'ATTACK' })
     return res.end()
   }
 
@@ -25,66 +23,64 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   const notification = req.query.notification as string // It can be a string[] as well per official type declaration
 
   if (!validSource) {
-    await logger.send({ message: 'Non Paddle initiated webhook API call', severity: 'ATTACK' })
+    logger.send({ message: 'Non Paddle initiated webhook API call', severity: 'ATTACK' })
     return res.end()
   }
 
   if (!notificationTypes.includes(notification)) {
-    await logger.send({ message: 'Paddle initiated wrong webhook API call', severity: 'ATTACK' })
+    logger.send({ message: 'Paddle initiated wrong webhook API call', severity: 'ATTACK' })
   }
 
-  const confirmToken = req.body.checkoutHash
-    
-  logger.config({
-    action: notification,
-    checkoutId: confirmToken,
-    transactionId: req.body.transactionId
-  })
-
   if (notification === 'purchase') {
-    for await (let attempt of confirmAttempts(retries)) {
-      let user: any, retry
-      try {
-        user = await serverClient.query(q.Get(q.Match(q.Index('user_by_confirmToken'), confirmToken)))
-      } catch (error) {
-        if (error && error.name === 'NotFound') {
-          await logger.send({ message: `Attempt to confirm an account using a non-existent checkoutId`, severity: 'WARNING', attempt })
-        } else {
-          await logger.send({ message: `Error while querying the user`, error, db: 'fauna', attempt })
-        }
-        retry = true
-      }
-  
-      if (!retry) {
-        logger.config({
-          userId: user.data.email
-        })
+    const confirmToken = req.body.checkoutHash
     
-        try {
-          await serverClient.query(
-            q.Update(
-              user.ref,
-              {
-                data: {
-                  status: CONFIRMED,
-                  confirmToken: null
-                }
-              }
-            )
-          )
-        } catch (error) {
-          await logger.send({ message: `Error while updating user status to confirmed`, error, db: 'fauna' })
-          return res.send(200) // we need to signal we managed to process the call so they won't try to resend it
-        }
+    logger.config({
+      action: notification,
+      checkoutId: confirmToken,
+      transactionId: req.body.transactionId
+    })
+    
+    // for await (let attempt of getRetries(retries)) {
+    //   let user: any, retry
+    //   try {
+    //     user = await serverClient.query(q.Get(q.Match(q.Index('user_by_confirmToken'), confirmToken)))
+    //   } catch (error) {
+    //     if (error && error.name === 'NotFound') {
+    //       logger.send({ message: `Attempt to confirm an account using a non-existent checkoutId`, severity: 'WARNING', attempt })
+    //     } else {
+    //       logger.send({ message: `Error while querying the user`, error, db: 'fauna', attempt })
+    //     }
+    //     retry = true
+    //   }
   
-        await logger.send({ message: `Confirmed user` })
-        return res.send(200) // we need to signal we managed to process the call so they won't try to resend it
-      }
-    }
+    //   if (!retry) {
+    //     logger.config({
+    //       userId: user.data.email
+    //     })
+    
+    //     try {
+    //       await serverClient.query(
+    //         q.Update(
+    //           user.ref,
+    //           {
+    //             data: {
+    //               status: CONFIRMED,
+    //               confirmToken: null
+    //             }
+    //           }
+    //         )
+    //       )
+    //     } catch (error) {
+    //       logger.send({ message: `Error while updating user status to confirmed`, error, db: 'fauna' })
+    //       return res.send(200) // we need to signal we managed to process the call so they won't try to resend it
+    //     }
+  
+    //     logger.send({ message: `Confirmed user` })
+    //     return res.send(200) // we need to signal we managed to process the call so they won't try to resend it
+    //   }
+    // }
 
-    await logger.send({ message: `Failed to confirm user` })
-  } else if (notification === 'alert') {
-    await logger.send({ message: `Alert call`, ...req.body })
+    logger.send({ message: `Purchase confirmed` })
   }
 
   return res.send(200) // we need to signal we managed to process the call so they won't try to resend it
@@ -153,7 +149,7 @@ function validateWebhook(jsonObj, logger) {
   }
 }
 
-async function* confirmAttempts(retries) {
+async function* getRetries(retries) {
   for (let i = 0; i < retries.length; i++) {
     await new Promise(resolve => setTimeout(resolve, retries[i]))
     yield i + 1
