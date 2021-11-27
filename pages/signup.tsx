@@ -819,6 +819,7 @@ export default function Signup() {
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Membership in our private community</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Access to the Explorer app*</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />All future updates</ListItem>
+                        <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />30 days money back guarantee</ListItem>
                         <ListItem><ListIcon as={CgSun} color='yellow.500' fontSize='1.3rem' />Early Access: <CustomLink to='/features#early-access' fontSize='1rem'>Read the details</CustomLink></ListItem>
                       </List>
                       {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>Under development, see the <CustomLink to='/features#explorer'>Features</CustomLink> page for the details</Text>}
@@ -850,6 +851,7 @@ export default function Signup() {
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />A discounted per member price</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Easy team management</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Access on 2 devices per member</ListItem>
+                        <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />30 days money back guarantee</ListItem>
                         <ListItem><ListIcon as={CgSun} color='yellow.500' fontSize='1.3rem' />Early Access: <CustomLink to='/features#early-access' fontSize='1rem'>Read the details</CustomLink></ListItem>
                       </List>
                       {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>See the <CustomLink to='/features#teams'>Features</CustomLink> page for an in depth explanation of how Teams work</Text>}

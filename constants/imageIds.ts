@@ -12,5 +12,11 @@ export const imgIds = {
     'you_after.png': '/book/ch2/you_after.png',
     'problem.png': '/book/ch2/problem.png',
     'solution.png': '/book/ch2/solution.png'
-  }
+  },
+  '078b9347b1304012b2bd5a8f9198303c': {
+    'unsplash.com': '/book/ch3/header.jpg'
+  },
+  'd35f4876dd914f4088c3d92334486b53': {
+    'unsplash.com': '/book/ch4/header.jpg'
+  },
 }

@@ -23,6 +23,7 @@ import { NewsletterCard } from 'components/NewsletterCard'
 import { HiBookOpen, HiOutlineUserGroup } from 'react-icons/hi'
 import { News } from 'components/News'
 import { Fade } from 'react-awesome-reveal'
+import { NextSeo } from 'next-seo'
 
 const fontSizes = ['2.7rem', '2.9rem', '65px', '80px']
 const insideFontSizes = ['2.7rem', '2.9rem', '60px', '70px']
@@ -217,6 +218,32 @@ const ColLowerText = styled.p`
   margin: 0px;
 `
 
+const indexSEO = {
+  title: "Full Context Development",
+  description: "The homepage of Full Context Software Development",
+  openGraph: {
+    url: 'https://fullcontextdevelopment.com',
+    title: 'Full Context Development',
+    description: 'Where you can learn the art of tech decisions',
+    images: [
+      {
+        url: 'https://fullcontextdevelopment.com/book.png',
+        width: 776,
+        height: 1083,
+        alt: 'The cover design for the Full Context Software Development book.',
+        type: 'image/png',
+      },
+    ],
+    site_name: 'Full Context Development',
+    type: 'website'
+  },
+  twitter: {
+    handle: '@fullctxdev',
+    site: '@fullctxdev',
+    cardType: 'summary_large_image',
+  }
+}
+
 export default function Index() {
   const { user } = useContext(UserContext)
   const { setBgView } = useContext(BackgroundContext)
@@ -229,6 +256,7 @@ export default function Index() {
   return (
     <>
       <Head />
+      <NextSeo {...indexSEO} />
       {!user.loggedIn && (
         <Flex
           h='auto'
@@ -755,7 +783,7 @@ export default function Index() {
                     📖
                   </Text>
                   <Text textAlign='center' fontSize='1.75rem' color='black' fontWeight='700' lineHeight='1.1' mb='25px' w='85%'>
-                    In 250+ pages <br/> and 14 chapters
+                    In 150+ pages <br/> and 18 chapters
                   </Text>
                   <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='30px' w='70%' minW='310px' >
                     Exploring these topics <Text as='span' fontStyle='italic'>(and more)</Text> in detail using a developer focused approach. Building up the Full Context Development system as we go,

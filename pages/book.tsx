@@ -1,15 +1,29 @@
 import { useContext, useMemo } from 'react'
-import { Flex, Heading, Text, LinkBox, LinkOverlay, Tag, Icon } from '@chakra-ui/react'
-import { TimeIcon, ExternalLinkIcon } from '@chakra-ui/icons'
+import { Flex, Heading, Text } from '@chakra-ui/react'
 import Head from 'components/Head'
 import { MobileContext } from 'contexts/MobileProvider'
 import { UserContext } from 'contexts/UserProvider'
 import { FlexGrid } from 'components/FlexGrid'
-import { VscUnlock } from 'react-icons/vsc'
 import { navConfig } from 'constants/pageIds'
-import { ChapterStats } from 'components/book/ChapterStats'
-import { ChapterSub } from 'components/book/ChapterSub'
 import { ChapterOverview } from 'components/book/ChapterOverview'
+import { NextSeo } from 'next-seo'
+
+const bookSEO = {
+  title: "The Full Context Software Development Online Book",
+  description: "Read a short description of the content of each chapter of the book.",
+  openGraph: {
+    url: 'https://fullcontextdevelopment.com/book',
+    title: 'The Overview of The Full Context Software Development Online Book',
+    description: 'Read a short description of the content of each chapter of the book.',
+    site_name: 'Full Context Development',
+    type: 'website'
+  },
+  twitter: {
+    handle: '@fullctxdev',
+    site: '@fullctxdev',
+    cardType: 'summary_large_image',
+  }
+}
 
 export default function BookOverview() {
   const { isMobile } = useContext(MobileContext)
@@ -19,7 +33,8 @@ export default function BookOverview() {
   }, [user])
 
   return <>
-    <Head title='Book Overview • Full Context Development'/>
+    <Head title='Book Overview • Full Context Development' />
+    <NextSeo {...bookSEO} />
     <Flex
       direction='column'
       justify='flex-start'
@@ -60,7 +75,7 @@ export default function BookOverview() {
           restricted={restricted}
           description={`The introduction explains what are the industy wide problems the book aims to tackle, why are they worth solving
           and how can all this benefit You. Of course there's some personal introduction and you will read about how the author came up with this whole idea.`}
-          time='4 min'
+          time={`${Math.ceil( 1039 / 300)} min`}
           date='Nov. 11, 2021'
           version='1st revision'
           progress='100'
@@ -74,7 +89,7 @@ export default function BookOverview() {
           restricted={restricted}
           description={`The book starts off with asking then answering some of the most fundamental questions about our work. Questions we usually don't even think about,
           concerning the very nature of software and development itself. Why? Because the answers will define the core philosophy of Full Context Development.`}
-          time='20 min'
+          time={`${Math.ceil( 3958 / 300)} min`}
           date='Nov. 11, 2021'
           version='1st revision'
           progress='100'
@@ -88,7 +103,7 @@ export default function BookOverview() {
           description={`This chapter defines the conceptual, high-level framework we will use to evaluate technology choices.
           It starts with business value and arrives at all the tools we have to influence it.
           It finishes with a structural overview of the main ideas of Full Context Development.`}
-          time='17 min'
+          time={`${Math.ceil( 4229 / 300)} min`}
           date='Nov. 11, 2021'
           version='1st revision'
           progress='100'
@@ -100,7 +115,7 @@ export default function BookOverview() {
           description={`Here we discuss the exact business mechanics how the User API delivers the 4 business value types.
           This ensures our system and decisions are grounded in real facts.
           Then we summarize the actions developers can take to influence each value category.`}
-          time='14 min'
+          time={`${Math.ceil( 4248 / 300)} min`}
           date='Nov. 11, 2021'
           version='Initial Draft'
           progress='95'
@@ -111,7 +126,7 @@ export default function BookOverview() {
           config={navConfig[5]}
           description={`This chapter teaches what's relevant for a software engineer about the components of customer experience 
           so we can later discuss our influence over this area and evaluate our technical decisions from the perspective of our users.`}
-          time='9 min'
+          time={`${Math.ceil( 2962 / 300)} min`}
           date='Nov. 11, 2021'
           version='Initial Draft'
           progress='100'
@@ -123,7 +138,7 @@ export default function BookOverview() {
           description={`Here you will learn not only about the ways we have to create positive experiences for the users
           but all the technical details how we actually implement that (even unknowingly) with the everyday work wo do.
           Rest assured it's relevant to all engineers regardless of specialization.`}
-          time='23 min'
+          time={`${Math.ceil( 7332 / 300)} min`}
           date='Nov. 11, 2021'
           version='Initial Draft'
           progress='75'
@@ -135,7 +150,7 @@ export default function BookOverview() {
           description={`This chapter introduces how to view the software you create as a product, what defines it's quality
           in this regard and summarizes all the ways the different technical attributes affect it. It also connects everything discussed
           in the previous 2 chapters with this topic to offer a systemic overview of our influence over the users.`}
-          time='28 min'
+          time={`${Math.ceil( 4541 / 300)} min`}
           date='Nov. 11, 2021'
           version='Initial Draft'
           progress='40'
@@ -147,7 +162,7 @@ export default function BookOverview() {
           description={`Here we set the stage for the next couple of chapters about the organizational aspect of our work.
           It explains how much of the Full Context reaches us in a typical software company
           and how can we uniquely utilize that knowledge. This defines the baseline the book teaches you how to exceed.`}
-          time='5 min'
+          time={`${Math.ceil( 2288 / 300)} min`}
           date='Nov. 11, 2021'
           version='Initial Draft'
           progress='70'
@@ -159,7 +174,7 @@ export default function BookOverview() {
           description={`Our technical choices can deeply affect the efficiency of organizations.
           This chapter explains the elementary knowledge about organizational structure and performance
           to help you understand all the relevant factors while discussing our influence over this area.`}
-          time='11 min'
+          time={`${Math.ceil( 1942 / 300)} min`}
           date='Nov. 11, 2021'
           version='Initial Draft'
           progress='100'
@@ -171,7 +186,7 @@ export default function BookOverview() {
           description={`The main topics discussed here are the 2 major process optimization methodologies,
           specifically adopted by the author to the software development workflow. This is a hands down take
           on the subject that's easily applicable in technical decision making.`}
-          time='31 min'
+          time={`${Math.ceil( 6898 / 300)} min`}
           date='Nov. 11, 2021'
           version='Initial Draft'
           progress='90'
@@ -183,7 +198,7 @@ export default function BookOverview() {
           description={`You will learn a method how to approach evaluating the consequences of technology choices
           over the performance of an organization. It also describes the final API of the material the Developer API,
           describing how technology affects our lives and feelings.`}
-          time='29 min'
+          time={`${Math.ceil( 4277 / 300)} min`}
           date='Nov. 11, 2021'
           version='Initial Draft'
           progress='80'
@@ -195,7 +210,7 @@ export default function BookOverview() {
           description={`In this chapter we laser-focus on code. The goal is to identify both the general and the
             specific attributes of any codebase that has a relationship with the other elements of the Full Context.
             You will learn the universal optimization targets of code.`}
-          time='12 min'
+            time={`${Math.ceil( 1403 / 300)} min`}
           date='Nov. 11, 2021'
           version='Initial Draft'
           progress='55'
@@ -207,7 +222,7 @@ export default function BookOverview() {
           description={`The cherry on top of the cake, the best part of the material, you will learn how the timeless and universal
           properties of any software technology ripple through the Full Context and finally deliver business value. This a practical overview
           that can be used as a checklist at evaluation.`}
-          time='41 min'
+          time={`${Math.ceil( 9520 / 300)} min`}
           date='Nov. 11, 2021'
           version='Initial Draft'
           progress='75'
@@ -218,10 +233,10 @@ export default function BookOverview() {
           config={navConfig[14]}
           description={`In the final chapter we build up a complementary work methodology that helps to identify and track the real values of any software project
             and show how to constantly align our decisions with them.`}
-          time='15 min'
+          time={`${Math.ceil( 985 / 300)} min`}
           date='Nov. 11, 2021'
           version='Initial Draft'
-          progress='60'
+          progress='35'
           enjoy='85'
           theop='90'
         />
@@ -230,7 +245,7 @@ export default function BookOverview() {
           config={navConfig[16]}
           description={`These guides offer exact processes to follow when identifying the value-defining elements of the Full Context.
           Here you will learn how to analyze the purely business related factors that should influence your decision-making process.`}
-          time='11 min'
+          time={`${Math.ceil( 1418 / 300)} min`}
           date='Nov. 11, 2021'
           version='Initial Draft'
           progress='55'
@@ -242,10 +257,10 @@ export default function BookOverview() {
           config={navConfig[17]}
           description={`The user context includes the real problems the application is trying to solve and discusses the ways to find the desired software properties
           that can fulfill them.`}
-          time='11 min'
+          time={`${Math.ceil( 1482 / 300)} min`}
           date='Nov. 11, 2021'
           version='Initial Draft'
-          progress='50'
+          progress='40'
           enjoy='60'
           theop='55'
         />
@@ -254,7 +269,7 @@ export default function BookOverview() {
           config={navConfig[18]}
           description={`Here you will learn to identify the strengths and weaknesses of any development process and a way to make
           technology choices that further the strengths and counter the weaknesses.`}
-          time='11 min'
+          time={`${Math.ceil( 596 / 300)} min`}
           date='Nov. 11, 2021'
           version='Initial Draft'
           progress='20'
@@ -266,7 +281,7 @@ export default function BookOverview() {
           config={navConfig[19]}
           description={`What are the relevant properties of a project that should drive technical decisions? This is another
           timeless topic that will help you to better align your choices with the real goals regardless of the technolgies in use.`}
-          time='15 min'
+          time={`${Math.ceil( 145 / 300)} min`}
           date='Nov. 11, 2021'
           version='Initial Draft'
           progress='5'

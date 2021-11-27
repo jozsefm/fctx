@@ -55,13 +55,13 @@ export function News() {
                 Regarding the current situation:
                 <br />
                 <br />
-                The content in total is around 70% ready, all the concepts are there, but many details need to be filled in.
+                The content in total is around 70% ready, nearly all the concepts are there, but many details need to be filled in.
                 The chapters with an 'Initial Draft' version might substantially change during the first revision, but their message
                 should stay the same or only get extended or clarified.
                 On the site pretty much everything is under active development, but what's there works well even if it looks basic.
                 Most of my effort went into the Book view so far to give you a nice reading experience. Make sure to head over
-                there with the huge button above once you are done with the news. The only important information I can offer right now
-                is the fact that I'm very busily working on finishing the material, improving the site, building visibility and the community.
+                there with the huge button above once you are done with the news.
+                I'm very busily working on finishing the material, improving the site, building visibility and the community.
                 Please let me know if I can help you with anything! Questions, bugs, corrections, you name it. Thanks again for joining
                 Full Context Development, enjoy your stay!
               </Text>

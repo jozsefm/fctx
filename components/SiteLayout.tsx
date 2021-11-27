@@ -46,7 +46,7 @@ const defaultHeaderBackground = {
   background: 'black'
 }
 
-const mobileBackgroundHeight = { index: '290px', signup: '435px', accountType: '500px', account: '320px', finishSignup: '375px' }
+const mobileBackgroundHeight = { index: '290px', signup: '435px', accountType: '530px', account: '320px', finishSignup: '375px' }
 const backgroundHeights = { index: '377px', signup: '425px', accountType: '425px', account: '425px', finishSignup: '425px' }
 const signupSiteMarginTops = ['74px !important', '74px !important', '100px !important', '91px !important']
 const generictSiteMarginTops = ['64px !important', '64px !important', '100px !important', '91px !important']

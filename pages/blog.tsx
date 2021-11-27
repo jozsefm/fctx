@@ -10,9 +10,27 @@ import { useContext, useEffect } from 'react'
 import fs from 'fs'
 import { join } from 'path'
 import { getBase64Svg } from 'lib/server/getBase64Svg'
+import { NextSeo } from 'next-seo'
 
 const mainP = { base: 6, md: 12}
-const titleMb = { base: '25px', md: '40px'}
+const titleMb = { base: '25px', md: '40px' }
+
+const blogSEO = {
+  title: "Full Context Development Blog",
+  description: "The best source of ideas about software development with a full context perspective",
+  openGraph: {
+    url: 'https://fullcontextdevelopment.com/blog',
+    title: 'The Original Source of Software Development Ideas With a Full Context Perspective - Full Context Development Blog',
+    description: 'The blog of the author of Full Context Software Development',
+    site_name: 'Full Context Development Blog',
+    type: 'website'
+  },
+  twitter: {
+    handle: '@fullctxdev',
+    site: '@fullctxdev',
+    cardType: 'summary_large_image',
+  }
+}
 
 const ArticleList = ({ encodedSvgs }) => {
   const { setBgView } = useContext(BackgroundContext)
@@ -24,6 +42,7 @@ const ArticleList = ({ encodedSvgs }) => {
   return (
     <Container maxW={'7xl'} p={mainP}>
       <Head title='Blog • Full Context Development' />
+      <NextSeo {...blogSEO} />
       <Heading as='h1' mb={titleMb}>Full Context Development Blog</Heading>
       <BlogPost
         attribution={<>

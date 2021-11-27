@@ -3,8 +3,26 @@ import { IMG_DATA, POST_DATES, POST_TAGS } from 'constants/blogPosts'
 import { CustomLink } from 'components/CustomLink'
 import { PostLayout } from 'components/blog/PostLayout'
 import { Paragraph, PostHeading } from 'components/blog/PostElements'
+import { NextSeo } from 'next-seo'
 
 import { getBase64Svg } from 'lib/server/getBase64Svg'
+
+const postSEO = {
+  title: "Solo launching an online product as a fronted developer - Part 1 - Full Context Development Blog",
+  description: "The beginning of the story about my journey creating an online product for the first time.",
+  openGraph: {
+    url: 'https://fullcontextdevelopment.com/blog/solo-launching-online-product',
+    title: 'Solo launching an online product as a fronted developer - Part 1',
+    description: 'The beginning of the story about my journey creating an online product for the first time.',
+    site_name: 'Full Context Development Blog',
+    type: 'article'
+  },
+  twitter: {
+    handle: '@fullctxdev',
+    site: '@fullctxdev',
+    cardType: 'summary_large_image',
+  }
+}
 
 export default function Post({ svg }) {
   return (
@@ -16,6 +34,7 @@ export default function Post({ svg }) {
       imgSrc={IMG_DATA.launch.src}
       publishDate={POST_DATES.launch.published}
     >
+      <NextSeo {...postSEO} />
       <>
         <PostHeading>
           It was a wild ride
