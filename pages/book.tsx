@@ -1,6 +1,5 @@
 import { useContext, useMemo } from 'react'
 import { Flex, Heading, Text } from '@chakra-ui/react'
-import Head from 'components/Head'
 import { MobileContext } from 'contexts/MobileProvider'
 import { UserContext } from 'contexts/UserProvider'
 import { FlexGrid } from 'components/FlexGrid'
@@ -12,10 +11,10 @@ export const getServerSideProps = async function () {
   return {
     props: {
       bookSEO: {
-        title: "The Full Context Software Development Online Book",
+        title: "Book Overview • Full Context Development",
         description: "Read a short description of the content of each chapter of the book.",
         openGraph: {
-          url: 'https://fullcontextdevelopment.com/book',
+          url: 'https://www.fullcontextdevelopment.com/book',
           title: 'The Overview of The Full Context Software Development Online Book',
           description: 'Read a short description of the content of each chapter of the book.',
           site_name: 'Full Context Development',
@@ -40,7 +39,6 @@ export default function BookOverview({ bookSEO }) {
 
   return <>
     <NextSeo {...bookSEO} />
-    <Head title='Book Overview • Full Context Development' />
     <Flex
       direction='column'
       justify='flex-start'

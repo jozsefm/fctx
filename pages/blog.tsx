@@ -3,7 +3,6 @@ import {
   Container,
 } from '@chakra-ui/react'
 import { BlogPost } from 'components/blog/BlogPost'
-import Head from 'components/Head'
 import { POST_DATES, POST_TAGS, IMG_DATA } from 'constants/blogPosts'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { useContext, useEffect } from 'react'
@@ -16,10 +15,10 @@ const mainP = { base: 6, md: 12}
 const titleMb = { base: '25px', md: '40px' }
 
 const blogSEO = {
-  title: "Full Context Development Blog",
+  title: "Blog • Full Context Development",
   description: "The best source of ideas about software development with a full context perspective",
   openGraph: {
-    url: 'https://fullcontextdevelopment.com/blog',
+    url: 'https://www.fullcontextdevelopment.com/blog',
     title: 'The Original Source of Software Development Ideas With a Full Context Perspective - Full Context Development Blog',
     description: 'The blog of the author of Full Context Software Development',
     site_name: 'Full Context Development Blog',
@@ -41,7 +40,6 @@ const ArticleList = ({ encodedSvgs }) => {
 
   return (
     <Container maxW={'7xl'} p={mainP}>
-      <Head title='Blog • Full Context Development' />
       <NextSeo {...blogSEO} />
       <Heading as='h1' mb={titleMb}>Full Context Development Blog</Heading>
       <BlogPost

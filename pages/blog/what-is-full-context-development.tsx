@@ -8,7 +8,7 @@ import { NextSeo } from 'next-seo'
 import { getBase64Svg } from 'lib/server/getBase64Svg'
 
 const postSEO = {
-  title: "What is Full Context Development and why do you need it? - Full Context Development Blog",
+  title: "What is Full Context Development and why do you need it? • Blog • Full Context Development",
   description: "A short summary of the main ideas that define the Full Context Development method alongside all the benefits it provides.",
   openGraph: {
     url: 'https://fullcontextdevelopment.com/blog/what-is-full-context-development',

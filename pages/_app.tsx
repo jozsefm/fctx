@@ -11,11 +11,11 @@ import { NavigationProvider } from 'contexts/NavigationProvider'
 import { HeaderProvider } from 'contexts/HeaderProvider'
 import LocalSession from 'components/LocalSession'
 import Head from 'next/head'
-import { DefaultSeo } from 'next-seo';
+// import { DefaultSeo } from 'next-seo'
+// import { getSEOMeta } from 'lib/SEOMeta'
 import 'styles/global.css'
 import 'styles/notion.css'
 import 'react-notion-x/src/styles.css'
-import { getSEOMeta } from 'lib/SEOMeta';
 
 function FullContextDevelopment({ Component, pageProps }) {
   const router = useRouter()
@@ -28,7 +28,6 @@ function FullContextDevelopment({ Component, pageProps }) {
         <meta name="viewport" content="viewport-fit=cover, initial-scale=1.0, width=device-width" />
         <script defer data-domain="fullcontextdevelopment.com" data-api="/scripts/api/event" src="/scripts/js/ps.js"></script>
       </Head>
-      <DefaultSeo {...getSEOMeta(router.pathname)}/>
       <ChakraProvider theme={theme}>
         <UserProvider>
           <CaptchaProvider>
