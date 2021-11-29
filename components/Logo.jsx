@@ -9,6 +9,10 @@ const logoMarginT = ['5px', '5px', null]
 const logoTextDisplay = ['initial', 'initial', 'none', 'initial']
 const logoImgPos = ['absolute', 'absolute', 'static', 'absolute']
 const logoImgMarginRs = ['0', '0', '10px', '0']
+const imageStyle = {'#logo': {
+  position: 'absolute',
+  top: '0'
+}}
 
 export default function Logo(props) {
   const { logoSize = '45px', showMenu, bookView, ...restProps } = props
@@ -31,8 +35,8 @@ export default function Logo(props) {
         alignItems='center'
         justifyContent='flex-start'
       >
-        <Box w={logoSize} pos={logoImgPos} left='0' mr={logoImgMarginRs}>
-          <Image priority src={bookView ? '/fullctx-round-transparent.svg' : '/fullctx-round.svg'} width={45} height={45} alt='The logo of full context development. A frame that represents the context sorrounding development.'/>
+        <Box w={logoSize} pos={logoImgPos} left='0' mr={logoImgMarginRs} sx={imageStyle}>
+          <Image id='logo' priority src={bookView ? '/fullctx-round-transparent.svg' : '/fullctx-round.svg'} width={45} height={45} alt='The logo of full context development. A frame that represents the context sorrounding development.'/>
           {/* <Svg /> */}
         </Box>
         <Text

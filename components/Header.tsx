@@ -393,6 +393,14 @@ const Header = (props) => {
       transition={getTransition(isNavigating, isMobile)}
       backdropFilter={bgView === 'blogPost' ? 'blur(6px)' : null}
       boxShadow={bookView ? null : '0 5px 10px rgba(0,0,0,0.12)'}
+      _before={{
+        content: '""',
+        display: 'none'
+      }}
+      _after={{
+        content: '""',
+        display: 'none'
+      }}
     >
       <Flex align='center' justify='space-between' w={isMobile ? '100%' : null}>
         <Logo
@@ -412,7 +420,7 @@ const Header = (props) => {
           top='2px'
         >
           <NextLink href='/signup' passHref>
-            <Link>
+            <Link display='flex'>
               <Icon as={RiShoppingCartLine} color='white' fontSize='1.1rem' />
             </Link>
           </NextLink>

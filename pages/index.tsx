@@ -570,7 +570,7 @@ export default function Index() {
                     </Text>
                   </Flex>
                   <Flex my='25px' justify='center' h='90%' position='relative' left={coverImageL}>
-                    <Image width={445 * (isMobile ? 0.6 : 1)} height={583 * (isMobile ? 0.6 : 1)} src='/book.png' layout='intrinsic' />
+                    <Image width={445 * (isMobile ? 0.6 : 1)} height={583 * (isMobile ? 0.6 : 1)} src='/book.png' layout='intrinsic' alt='The slick, futuristic looking cover design of the book' />
                   </Flex>
                 </Flex>
               </RevealBox>
