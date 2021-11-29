@@ -6,29 +6,25 @@ import { FlexGrid } from 'components/FlexGrid'
 import { navConfig } from 'constants/pageIds'
 import { ChapterOverview } from 'components/book/ChapterOverview'
 import { NextSeo } from 'next-seo'
-
-export const getServerSideProps = async function () {
-  return {
-    props: {
-      bookSEO: {
-        title: "Book Overview • Full Context Development",
-        description: "Read a short description of the content of each chapter of the book.",
-        openGraph: {
-          url: 'https://www.fullcontextdevelopment.com/book',
-          title: 'The Overview of The Full Context Software Development Online Book',
-          description: 'Read a short description of the content of each chapter of the book.',
-          site_name: 'Full Context Development',
-          type: 'website'
-        },
-        twitter: {
-          handle: '@fullctxdev',
-          site: '@fullctxdev',
-          cardType: 'summary_large_image',
-        }
-      }
-    }
+      
+const bookSEO = {
+  title: "Book Overview • Full Context Development",
+  description: "Read a short description of the content of each chapter of the book.",
+  canonical: 'https://www.fullcontextdevelopment.com/book',
+  openGraph: {
+    url: 'https://www.fullcontextdevelopment.com/book',
+    title: 'The Overview of The Full Context Software Development Online Book',
+    description: 'Read a short description of the content of each chapter of the book.',
+    site_name: 'Full Context Development',
+    type: 'website'
+  },
+  twitter: {
+    handle: '@fullctxdev',
+    site: '@fullctxdev',
+    cardType: 'summary_large_image',
   }
 }
+
 
 export default function BookOverview({ bookSEO }) {
   const { isMobile } = useContext(MobileContext)

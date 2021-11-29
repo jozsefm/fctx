@@ -10,6 +10,7 @@ import { getBase64Svg } from 'lib/server/getBase64Svg'
 const postSEO = {
   title: "Solo launching an online product as a fronted developer - Part 1 • Blog • Full Context Development",
   description: "The beginning of the story about my journey creating an online product for the first time.",
+  canonical: 'https://www.fullcontextdevelopment.com/blog/solo-launching-online-product',
   openGraph: {
     url: 'https://fullcontextdevelopment.com/blog/solo-launching-online-product',
     title: 'Solo launching an online product as a fronted developer - Part 1',

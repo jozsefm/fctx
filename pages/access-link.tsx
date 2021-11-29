@@ -83,14 +83,20 @@ export default function AccessLink() {
 }
 
 const getQueryParams = () => {
-  const url = new URL(window.location.href)
-  const query: {
-    state?: string,
-    hash?: string
-  } = {}
-  for (let entry of url.searchParams.entries()) {
-    query[entry[0]] = entry[1]
+  if (process.browser) {
+    const url = new URL(window.location.href)
+    const query: {
+      state?: string,
+      hash?: string
+    } = {}
+    for (let entry of url.searchParams.entries()) {
+      query[entry[0]] = entry[1]
+    }
+  
+    return query
   }
-
-  return query
+  return {
+    state: '',
+    hash: ''
+  }
 }

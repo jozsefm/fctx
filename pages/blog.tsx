@@ -17,6 +17,7 @@ const titleMb = { base: '25px', md: '40px' }
 const blogSEO = {
   title: "Blog • Full Context Development",
   description: "The best source of ideas about software development with a full context perspective",
+  canonical: 'https://www.fullcontextdevelopment.com/blog',
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com/blog',
     title: 'The Original Source of Software Development Ideas With a Full Context Perspective - Full Context Development Blog',

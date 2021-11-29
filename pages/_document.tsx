@@ -1,17 +1,10 @@
 import React from 'react'
 import Document, { Html, Head, Main, NextScript } from 'next/document'
-import { isCanonical, setCanonical } from 'lib/client/canonicalEnv'
 
 const bodyCss = {
   overflow: 'var(--body-overflow, auto)'
 }
 export default class MyDocument extends Document {
-  static async getInitialProps(ctx) { // Document's getInitialProps function is not called during client-side transitions, nor when a page is statically optimized.
-    const initialProps = await Document.getInitialProps(ctx)
-    setCanonical(process.env.VERCEL_ENV !== 'production')
-    return { ...initialProps }
-  }
-
   render() {
     return (
       <Html lang='en'>
@@ -31,7 +24,6 @@ export default class MyDocument extends Document {
           <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
           <link rel="manifest" href="/manifest.webmanifest" />
           <meta name="theme-color" content="#ffffff" />
-          {isCanonical() && <meta name="robots" content="noindex" />}
         </Head>
         <body style={bodyCss}>
           <script src='/noflash.js' />

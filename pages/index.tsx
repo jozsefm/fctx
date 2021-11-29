@@ -220,6 +220,7 @@ const ColLowerText = styled.p`
 const indexSEO = {
   title: "Full Context Development",
   description: "The homepage of Full Context Software Development",
+  canonical: 'https://www.fullcontextdevelopment.com',
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com',
     title: 'Full Context Development',
