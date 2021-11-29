@@ -218,39 +218,7 @@ const ColLowerText = styled.p`
   margin: 0px;
 `
 
-export const getServerSideProps = async function () {
-  return {
-    props: {
-      indexSEO: {
-        title: "Full Context Development",
-        description: "The homepage of Full Context Software Development",
-        openGraph: {
-          url: 'https://fullcontextdevelopment.com',
-          title: 'Full Context Development',
-          description: 'Where you can learn the art of tech decisions',
-          images: [
-            {
-              url: 'https://fullcontextdevelopment.com/book.png',
-              width: 776,
-              height: 1083,
-              alt: 'The cover design for the Full Context Software Development book.',
-              type: 'image/png',
-            },
-          ],
-          site_name: 'Full Context Development',
-          type: 'website'
-        },
-        twitter: {
-          handle: '@fullctxdev',
-          site: '@fullctxdev',
-          cardType: 'summary_large_image',
-        }
-      }
-    }
-  }
-}
-
-export default function Index({ indexSEO }) {
+export default function Index() {
   const { user } = useContext(UserContext)
   const { setBgView } = useContext(BackgroundContext)
   const { isMobile } = useContext(MobileContext)
@@ -261,25 +229,7 @@ export default function Index({ indexSEO }) {
 
   return (
     <>
-      <NextSeo {...indexSEO} />
-      <Head>
-        <meta name="robots" content="index,follow" />
-        <meta name="googlebot" content="index,follow" />
-        <meta name="description" content="The homepage of Full Context Software Development" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:site" content="@fullctxdev" />
-        <meta name="twitter:creator" content="@fullctxdev" />
-        <meta property="og:title" content="Full Context Development" />
-        <meta property="og:description" content="Where you can learn the art of tech decisions" />
-        <meta property="og:url" content="https://www.fullcontextdevelopment.com" />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://www.fullcontextdevelopment.com/book.png" />
-        <meta property="og:image:alt" content="The cover design for the Full Context Software Development book." />
-        <meta property="og:image:type" content="image/png" />
-        <meta property="og:image:width" content="776" />
-        <meta property="og:image:height" content="1083" />
-        <meta property="og:site_name" content="Full Context Development" />
-      </Head>
+      <Head />
       {!user.loggedIn && (
         <Flex
           h='auto'
