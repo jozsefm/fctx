@@ -68,7 +68,7 @@ export default function Post({ svg }) {
           knowledge that's purely about how to build things. Of course, by that time, many of us have developed side projects or even full sized applications.
           What we didn't do is (obviously) fine-tuning software products to achieve better financial results. Nor did we try to improve large-scale organizational
           processes for better efficiency and effectiveness. (eg.: software development) We also didn't care a bit about how to do these.
-          Full Context Development in an acknowledgement of the reality that nonetheless
+          Full Context Development is an acknowledgement of the reality that nonetheless
           our ultimate task will be to write software that sells and to do it in a way that optimizes the operation of the company as much as possible
           all the while taking care of our own needs and fulfillment. I guess you haven't been taught how to do that right?
         </Paragraph>

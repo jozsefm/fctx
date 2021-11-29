@@ -218,33 +218,39 @@ const ColLowerText = styled.p`
   margin: 0px;
 `
 
-const indexSEO = {
-  title: "Full Context Development",
-  description: "The homepage of Full Context Software Development",
-  openGraph: {
-    url: 'https://fullcontextdevelopment.com',
-    title: 'Full Context Development',
-    description: 'Where you can learn the art of tech decisions',
-    images: [
-      {
-        url: 'https://fullcontextdevelopment.com/book.png',
-        width: 776,
-        height: 1083,
-        alt: 'The cover design for the Full Context Software Development book.',
-        type: 'image/png',
-      },
-    ],
-    site_name: 'Full Context Development',
-    type: 'website'
-  },
-  twitter: {
-    handle: '@fullctxdev',
-    site: '@fullctxdev',
-    cardType: 'summary_large_image',
+export const getServerSideProps = async function () {
+  return {
+    props: {
+      indexSEO: {
+        title: "Full Context Development",
+        description: "The homepage of Full Context Software Development",
+        openGraph: {
+          url: 'https://fullcontextdevelopment.com',
+          title: 'Full Context Development',
+          description: 'Where you can learn the art of tech decisions',
+          images: [
+            {
+              url: 'https://fullcontextdevelopment.com/book.png',
+              width: 776,
+              height: 1083,
+              alt: 'The cover design for the Full Context Software Development book.',
+              type: 'image/png',
+            },
+          ],
+          site_name: 'Full Context Development',
+          type: 'website'
+        },
+        twitter: {
+          handle: '@fullctxdev',
+          site: '@fullctxdev',
+          cardType: 'summary_large_image',
+        }
+      }
+    }
   }
 }
 
-export default function Index() {
+export default function Index({ indexSEO }) {
   const { user } = useContext(UserContext)
   const { setBgView } = useContext(BackgroundContext)
   const { isMobile } = useContext(MobileContext)
@@ -255,8 +261,8 @@ export default function Index() {
 
   return (
     <>
-      <Head />
       <NextSeo {...indexSEO} />
+      <Head />
       {!user.loggedIn && (
         <Flex
           h='auto'

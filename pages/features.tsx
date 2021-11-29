@@ -98,8 +98,8 @@ export default function Features() {
             Detailed pricing information
           </Text>
           <Text textAlign='center' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' w={textW80} p={textP20} >
-            The early access sale is only applicable till November 2021.
-            In the unbelivable circumstance that you want to purchase more than 100 accounts get in touch through the support email address for custom pricing.
+            The early access sale is applicable until the book gets finished.
+            In the unbelivable circumstance that you want to have more than 100 members get in touch through the support email address for custom pricing.
           </Text>
         </Flex>
 

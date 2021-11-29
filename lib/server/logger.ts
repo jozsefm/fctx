@@ -52,8 +52,8 @@ export function getLogger(config) {
   let _config = { ...config }
 
   const logger = {
-    send: params => {
-      return sendLog({
+    send: async params => {
+      return await sendLog({
         ..._config,
         ...params
       }).catch((e) => console.log('Logging failed: ', e))

@@ -8,24 +8,30 @@ import { navConfig } from 'constants/pageIds'
 import { ChapterOverview } from 'components/book/ChapterOverview'
 import { NextSeo } from 'next-seo'
 
-const bookSEO = {
-  title: "The Full Context Software Development Online Book",
-  description: "Read a short description of the content of each chapter of the book.",
-  openGraph: {
-    url: 'https://fullcontextdevelopment.com/book',
-    title: 'The Overview of The Full Context Software Development Online Book',
-    description: 'Read a short description of the content of each chapter of the book.',
-    site_name: 'Full Context Development',
-    type: 'website'
-  },
-  twitter: {
-    handle: '@fullctxdev',
-    site: '@fullctxdev',
-    cardType: 'summary_large_image',
+export const getServerSideProps = async function () {
+  return {
+    props: {
+      bookSEO: {
+        title: "The Full Context Software Development Online Book",
+        description: "Read a short description of the content of each chapter of the book.",
+        openGraph: {
+          url: 'https://fullcontextdevelopment.com/book',
+          title: 'The Overview of The Full Context Software Development Online Book',
+          description: 'Read a short description of the content of each chapter of the book.',
+          site_name: 'Full Context Development',
+          type: 'website'
+        },
+        twitter: {
+          handle: '@fullctxdev',
+          site: '@fullctxdev',
+          cardType: 'summary_large_image',
+        }
+      }
+    }
   }
 }
 
-export default function BookOverview() {
+export default function BookOverview({ bookSEO }) {
   const { isMobile } = useContext(MobileContext)
   const { user } = useContext(UserContext)
   const restricted = useMemo(() => {
@@ -33,8 +39,8 @@ export default function BookOverview() {
   }, [user])
 
   return <>
-    <Head title='Book Overview • Full Context Development' />
     <NextSeo {...bookSEO} />
+    <Head title='Book Overview • Full Context Development' />
     <Flex
       direction='column'
       justify='flex-start'

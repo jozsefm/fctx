@@ -81,6 +81,7 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, chil
         <Flex
           w='100%'
           h={headerH}
+          minH='290px'
           direction='column'
           align='center'
           justify='flex-start'
@@ -96,6 +97,7 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, chil
           top={imageT}
           w='100%'
           h={headerH}
+          minH='290px'
           overflow='hidden'
           zIndex='1'
         >

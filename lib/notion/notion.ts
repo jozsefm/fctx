@@ -103,7 +103,7 @@ export async function getPage(pageId: string): Promise<ExtendedRecordMap> {
 
   let recordMap = await notion.getPage(pageId)
 
-  logger.send({ message: 'Success', severity: 'FATAL' })
+  logger.send({ message: 'Loaded directly from Notion', pageId, severity: 'FATAL' })
 
   // fs.writeFileSync(`${pageId}.json`, JSON.stringify(recordMap))
 

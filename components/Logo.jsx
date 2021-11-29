@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { Flex, Text, Icon, Box } from '@chakra-ui/react'
+import { Flex, Text, Icon, Box, LinkBox, LinkOverlay } from '@chakra-ui/react'
 import { useContext } from 'react'
 import { MobileContext } from 'contexts/MobileProvider'
 // import Svg from 'public/fullctx-round.svg'
@@ -16,10 +16,7 @@ export default function Logo(props) {
 
   const textFontSize = props.fontSize || '1rem'
   return (
-    <Flex
-      direction='row'
-      align='center'
-      justify='flex-start'
+    <LinkBox
       maxW={logoWidths}
       m={!isMobile ? '0 auto' : null}
       mt={logoMarginT}
@@ -27,20 +24,28 @@ export default function Logo(props) {
       h={bookView && isMedium ? '29px' : null}
       {...restProps}
     >
-      <Box w={logoSize} pos={logoImgPos} left='0' mr={logoImgMarginRs}>
-        <Image priority src={bookView ? '/fullctx-round-transparent.svg' : '/fullctx-round.svg'} width={45} height={45} alt='The logo of full context development. A frame that represents the context sorrounding development.'/>
-        {/* <Svg /> */}
-      </Box>
-      <Text
-        display={logoTextDisplay}
-        ml='50px'
-        fontSize={textFontSize}
-        fontWeight='400'
-        fontFamily='Rubik, Helvetica Neue, Helvetica, Arial, sans-serif;'
-        letterSpacing='-.015em'
-        pos='relative'
-        top='-3px'
-      >Full Context Development</Text>
-    </Flex>
+      <LinkOverlay
+        href={`/`}
+        display='flex'
+        flexDirection='row'
+        alignItems='center'
+        justifyContent='flex-start'
+      >
+        <Box w={logoSize} pos={logoImgPos} left='0' mr={logoImgMarginRs}>
+          <Image priority src={bookView ? '/fullctx-round-transparent.svg' : '/fullctx-round.svg'} width={45} height={45} alt='The logo of full context development. A frame that represents the context sorrounding development.'/>
+          {/* <Svg /> */}
+        </Box>
+        <Text
+          display={logoTextDisplay}
+          ml='50px'
+          fontSize={textFontSize}
+          fontWeight='400'
+          fontFamily='Rubik, Helvetica Neue, Helvetica, Arial, sans-serif;'
+          letterSpacing='-.015em'
+          pos='relative'
+          top='-3px'
+        >Full Context Development</Text>
+      </LinkOverlay>
+    </LinkBox>
   )
 }

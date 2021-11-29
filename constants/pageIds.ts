@@ -33,7 +33,7 @@ export const navConfig = [
   { type: 'element', path: 'chapter-7', title: 'Chapter 7', emoji: '⌨️', sub: 'The Way of The Developer', alt: 'Our Role in The Organization' },
   { type: 'element', path: 'chapter-8', title: 'Chapter 8', emoji: '📊', sub: 'Organization Theory', alt: 'Defining Organization Value' },
   { type: 'element', path: 'chapter-9', title: 'Chapter 9', emoji: '⚡', sub: 'Maximizing Performance', alt: 'Organization & Development' },
-  { type: 'element', path: 'chapter-10', title: 'Chapter 1ö', emoji: '🌀', sub: 'WARP Drive', alt: 'Influencing Organization Value' },
+  { type: 'element', path: 'chapter-10', title: 'Chapter 10', emoji: '🌀', sub: 'WARP Drive', alt: 'Influencing Organization Value' },
   { type: 'element', path: 'chapter-11', title: 'Chapter 11', emoji: '🛡️', sub: 'The Final Quest of Programming', alt: 'Defining Development Value' },
   { type: 'element', path: 'chapter-12', title: 'Chapter 12', emoji: '⚖️', sub: 'Tech Evaluation', alt: 'Defining Technology Value' },
   { type: 'element', path: 'chapter-13', title: 'Chapter 13', emoji: '👩‍🏭', sub: 'Work Methodology', alt: 'Full Context Development' },

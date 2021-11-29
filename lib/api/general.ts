@@ -185,11 +185,11 @@ export const validateAction = (req, allowedActions, logger) => {
   return { OK: true, action }
 }
 
-export const validateRequest = ({ req, allowedMethods, worker, skipAuthorization = false }) => {
+export const validateRequest = ({ req, allowedMethods, worker, action = 'validating request', skipAuthorization = false }) => {
   const sessionId = req.cookies['fcd-session-id']  // the second option is for signup which is called from the client and doesn't follow the structure of the internal calls from the Captcha API
   const deviceId = req.cookies['fcd-device-id']
   // TODO check userType and sessionId are valid befor setting them
-  const logger = getLogger({ worker, sessionId, deviceId })
+  const logger = getLogger({ worker, action, sessionId, deviceId })
 
   if (!allowedMethods.includes(req.method)) {
     logger.send({ message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })

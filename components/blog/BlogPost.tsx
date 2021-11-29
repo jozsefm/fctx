@@ -39,7 +39,7 @@ export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, t
           marginTop='5%'
           overflow='hidden'
         >
-          <Link textDecoration='none' _hover={{ textDecoration: 'none' }} _focus={ { outline: 'none' }} href={link} overflow='hidden'>
+          <Link textDecoration='none' _hover={{ textDecoration: 'none' }} _focus={{ outline: 'none' }} href={link} overflow='hidden'>
             <Image
               filter={imgLoaded ? null : 'blur(12px)'}
               transform={imgLoaded ? null : 'scale(1.05)'}

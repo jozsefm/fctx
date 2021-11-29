@@ -126,7 +126,7 @@ export default function Explorer({ loggedIn, error }) {
                 </Text>
                 <Text textAlign='start' fontSize='sm' color='rgb(55, 65, 81)' lineHeight='28px' p={textP20} >
                   Hover over or click/tap the different elements to see their connections highlighted and their details explained.
-                  Hovering does this temporarily but clicking/taping selects an element permanently untill it's deselected or another element is choosen.
+                  Hovering does this temporarily but clicking/taping selects an element permanently until it's deselected or another element is choosen.
                   The circles with a border represent a category of subitems, they can be opened/closed by clicking them.
                   The size of nodes represents the level of influence we developers have over them.
                   The width of the edges show the relative impact of the source element over the target element.

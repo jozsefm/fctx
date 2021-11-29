@@ -3,7 +3,6 @@ import { useRouter } from 'next/router'
 import { ChakraProvider, theme } from '@chakra-ui/react'
 import SiteLayout from 'components/SiteLayout'
 import BookLayout from 'components/BookLayout'
-import setCookies from 'lib/client/cookies'
 import { CaptchaProvider } from 'contexts/CaptchaProvider'
 import { UserProvider } from 'contexts/UserProvider'
 import { MobileProvider } from 'contexts/MobileProvider'
@@ -20,10 +19,6 @@ function FullContextDevelopment({ Component, pageProps }) {
   const router = useRouter()
   const isBook = router.pathname.startsWith('/book')
   const Layout = useMemo(() => isBook ? BookLayout : SiteLayout, [isBook])
-
-  useEffect(() => {
-    setCookies()
-  }, [])
 
   return (
     <>
