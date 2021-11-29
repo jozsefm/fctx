@@ -6,9 +6,8 @@ import withSession from 'lib/server/withSession'
 const allowedMethods = ['POST']
 
 export default withSession(async (req, res) => {
-  let vr //validation results
-  
-  const { end, id, logger } = validateRequest({ req, allowedMethods, worker: 'HEARTBEAT'})
+  // we skip logging because every bot crawls would gneerate a log otherwise, they don't have the required cookies.
+  const { end, id, logger } = validateRequest({ req, allowedMethods, worker: 'HEARTBEAT', skipLog: true})
   
   if (end) {
     return res.end()

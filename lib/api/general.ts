@@ -185,29 +185,29 @@ export const validateAction = (req, allowedActions, logger) => {
   return { OK: true, action }
 }
 
-export const validateRequest = ({ req, allowedMethods, worker, action = 'validating request', skipAuthorization = false }) => {
+export const validateRequest = ({ req, allowedMethods, worker, action = 'validating request', skipAuthorization = false, skipLog = false }) => {
   const sessionId = req.cookies['fcd-session-id']  // the second option is for signup which is called from the client and doesn't follow the structure of the internal calls from the Captcha API
   const deviceId = req.cookies['fcd-device-id']
   // TODO check userType and sessionId are valid befor setting them
   const logger = getLogger({ worker, action, sessionId, deviceId })
 
   if (!allowedMethods.includes(req.method)) {
-    logger.send({ message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
+    !skipLog && logger.send({ message: `Wrong method access attempt: ${req.method}`, severity: 'WARNING' })
     return { end: true }
   }
 
   if (!skipAuthorization && !isAuthorized(req)) {
-    logger.send({ message: `Unauthorized access attempt`, severity: 'ATTACK' })
+    !skipLog && logger.send({ message: `Unauthorized access attempt`, severity: 'ATTACK' })
     return { end: true }
   }
 
   if (!sessionId) {
-    logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
+    !skipLog && logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
     return { end: true }
   }
 
   if (!deviceId) {
-    logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
+    !skipLog && logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
     return { end: true }
   }
 

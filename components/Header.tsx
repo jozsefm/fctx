@@ -265,6 +265,30 @@ const menuFlexContainerDirections = ['column', 'column', 'row', 'row']
 const menuFlexContainerPaddingTs = [4, 4, 0, 0]
 const menuFlexContainerAlign = { base: 'flex-start', md: 'center' }
 
+const beforeNavMobileBgCover = {
+  content: '""',
+  display: 'block',
+  width: '100%',
+  height: '100px',
+  position: 'absolute',
+  left: 0,
+  top: '-90px',
+  backgroundColor: 'black !important',
+  zIndex: 9999
+}
+
+const afterNavMobileBgCover = {
+  content: '""',
+  display: 'block',
+  width: '100%',
+  height: '100px',
+  position: 'absolute',
+  left: 0,
+  bottom: '-90px',
+  backgroundColor: 'black !important',
+  zIndex: 9999
+}
+
 const Header = (props) => {
   const { background, padding, fontStyles, bookView, atTop } = props
   const { user, setLoggedOut } = useContext(UserContext)
@@ -393,14 +417,8 @@ const Header = (props) => {
       transition={getTransition(isNavigating, isMobile)}
       backdropFilter={bgView === 'blogPost' ? 'blur(6px)' : null}
       boxShadow={bookView ? null : '0 5px 10px rgba(0,0,0,0.12)'}
-      _before={{
-        content: '""',
-        display: 'none'
-      }}
-      _after={{
-        content: '""',
-        display: 'none'
-      }}
+      _before={isMobile && showMenu ? beforeNavMobileBgCover : null}
+      _after={isMobile && showMenu ? afterNavMobileBgCover : null}
     >
       <Flex align='center' justify='space-between' w={isMobile ? '100%' : null}>
         <Logo
