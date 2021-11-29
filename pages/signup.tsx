@@ -573,7 +573,9 @@ export default function Signup() {
   
   return (
     <Box w='100%' mb={!isMobile ? '120px' : null} minH={mobileStep === 0 ? '525px' : mobileStep === 3 ? '770px' : '570px'} mt={isMobile && currentPage !== 3 ? '75px' : null}>
-      <Head title='Signup • Full Context Development' loadPaddle={true} />
+      <Head title='Signup • Full Context Development'>
+        <script src="https://cdn.paddle.com/paddle/paddle.js" async />
+      </Head>
       {isMobile && currentPage !== 3 && <Flex w='100%' h={!cartOpen ? '60px' : accountType === 'team' ? '260px' : '220px'} align='flex-start' justify='space-between' pos='fixed' top={marginTopsNotAtTop} transition='top 0.5s ease-in-out, height 0.2s ease-out' zIndex='2' bg='#215dcce6' p='18px 20px 0 20px' backdropFilter='blur(3px)' wrap='wrap'>
         <Flex w={mobileStep === 3 ? '60%' : '90%'} align='center'>
           <Text color='white'>Sign up</Text>
@@ -792,14 +794,12 @@ export default function Signup() {
                 >
                   {accountType === 'personal'
                     ? <>
-                      {!isMobile && <Heading as="h2" size='xl' textAlign='center' fontSize={accTypeFs}>
+                      {!isMobile && <Heading as="h2" size='xl' textAlign='center' fontSize={accTypeFs} display='flex' justifyContent='center'>
                         <Icon
                           as={IoPersonOutline}
                           w={descIconSize}
                           h={descIconSize}
                           mr='11px'
-                          pos='relative'
-                          top='-3px'
                         />The Personal Account
                       </Heading>}
 
@@ -825,14 +825,12 @@ export default function Signup() {
                       {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>Under development, see the <CustomLink to='/features#explorer'>Features</CustomLink> page for the details</Text>}
                     </>
                     : <>
-                      {!isMobile && <Heading as="h2" size='xl' textAlign='center'  fontSize={accTypeFs}>
+                      {!isMobile && <Heading as="h2" size='xl' textAlign='center'  fontSize={accTypeFs}  display='flex' justifyContent='center'>
                         <Icon
                           as={VscOrganization}
                           w={descIconSize}
                           h={descIconSize}
                           mr='11px'
-                          pos='relative'
-                          top='-3px'
                         />The Team Account
                       </Heading>}
 

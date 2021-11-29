@@ -262,7 +262,24 @@ export default function Index({ indexSEO }) {
   return (
     <>
       <NextSeo {...indexSEO} />
-      <Head />
+      <Head>
+        <meta name="robots" content="index,follow" />
+        <meta name="googlebot" content="index,follow" />
+        <meta name="description" content="The homepage of Full Context Software Development" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@fullctxdev" />
+        <meta name="twitter:creator" content="@fullctxdev" />
+        <meta property="og:title" content="Full Context Development" />
+        <meta property="og:description" content="Where you can learn the art of tech decisions" />
+        <meta property="og:url" content="https://www.fullcontextdevelopment.com" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="https://www.fullcontextdevelopment.com/book.png" />
+        <meta property="og:image:alt" content="The cover design for the Full Context Software Development book." />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="776" />
+        <meta property="og:image:height" content="1083" />
+        <meta property="og:site_name" content="Full Context Development" />
+      </Head>
       {!user.loggedIn && (
         <Flex
           h='auto'
