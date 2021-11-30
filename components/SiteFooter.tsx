@@ -19,6 +19,7 @@ const midMb = ['10px', '10px', '0']
 const linksP = ['0 20px', '0']
 const thirdColAlign = ['center', 'center', 'flex-start']
 const zIndex = { base: 1, md: -1 }
+const footerSx = {'a': { display: 'flex' } }
 
 export const SiteFooter = () => {
   const { isMobile } = useContext(MobileContext)
@@ -73,7 +74,7 @@ export const SiteFooter = () => {
         </FlexGrid>
       </Flex>
       <Flex w={footerSectionWidth3} h={footerSectionsHeight} direction='column' justify='center' align='center'>
-        <Flex w='auto' direction='column' justify='center' align={thirdColAlign} color='#515151' lineHeight='1.75rem'>
+        <Flex w='auto' direction='column' justify='center' align={thirdColAlign} color='#515151' lineHeight='1.75rem' sx={footerSx}>
           <Flex mb='10px'>
             <Link href={'/faq'} as={NextLink} passHref mb='10px'><Text as='a' fontSize='1rem'><Icon as={RiQuestionAnswerLine} fontSize='1.75rem' mr='5px' />FAQ</Text></Link>
           </Flex>
