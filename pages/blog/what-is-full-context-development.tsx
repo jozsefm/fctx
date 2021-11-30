@@ -12,7 +12,7 @@ const postSEO = {
   description: "A short summary of the main ideas that define the Full Context Development method alongside all the benefits it provides.",
   canonical: 'https://www.fullcontextdevelopment.com/blog/what-is-full-context-development',
   openGraph: {
-    url: 'https://fullcontextdevelopment.com/blog/what-is-full-context-development',
+    url: 'https://www.fullcontextdevelopment.com/blog/what-is-full-context-development',
     title: 'What is Full Context Development and why do you need it?',
     description: 'A short summary of the main ideas that define the Full Context Development method alongside all the benefits it provides.',
     site_name: 'Full Context Development Blog',

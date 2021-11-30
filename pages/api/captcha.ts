@@ -14,7 +14,7 @@ const actionTypes = ['RESET']
 
 export default async function (req: NextApiRequest & { session?: Session }, res: NextApiResponse) {
   const sessionId = req.cookies['fcd-session-id']
-  const deviceId = req.cookies['fcd-device-id']
+  const deviceId = req.cookies['fcd-device-id'] || ''
   const logger = getLogger({ worker: 'CAPTCHA', sessionId })
   const rateLimitConfig = {
     shortTermLimit: 30,

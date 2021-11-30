@@ -41,7 +41,7 @@ export const getHashResetHTML = ({ name, resetLink }) => {
                         <td style="word-break: break-word; padding: 35px; font-size: 15px; color:#51545E;">
                           <h1 style="font-size: 22px; margin: 0 auto 15px auto; line-height: 1.6; color: #333333;">Hi${name ? ' ' + name : ''}! 👋</h1>
                           <p style="line-height: 1.8;">Somebody just requested a new access link for this account.
-                            If it wasn't you, no need to worry, most likely one of our users made a typo in their address.
+                            If it wasn't you, no need to worry, most likely one of the users made a typo in their address.
                             Nothing happens until you hit the link down below. <b>It's only valid for 1 hour.</b>
                           </p>
                           <h1 style="font-size: 22px; margin: 35px auto 15px auto; line-height: 1.6; color: #333333;">
@@ -65,7 +65,7 @@ export const getHashResetHTML = ({ name, resetLink }) => {
                           </table>
                           <p style="margin-top: 35px; line-height: 1.8;">
                             If you face any problems with the process 
-                            please <a href="https://fullcontextdevelopment.com/support" target="_blank" style="color: #808080;">contact support</a>. 
+                            please <a href="https://www.fullcontextdevelopment.com/support" target="_blank" style="color: #808080;">contact support</a>. 
                           </p>
                           <p style="line-height: 1.5; font-style: italic; margin-top: 30px; margin-bottom: 0;">Best Regards,
                             <br>Joe
@@ -81,7 +81,7 @@ export const getHashResetHTML = ({ name, resetLink }) => {
                       <tr>
                         <td align="start" style="font-size: 12px; color: gray; line-height: 1.5; word-break: break-word; padding: 0 35px; text-align: start;">
                           <p style="padding-top: 35px; border-top: 1px solid #cacaca; margin-top:0;">
-                            You received this message, because you are signed up to Full Context Software Development and used our services. 
+                            You received this message, because you are signed up to Full Context Software Development and used the services. 
                             We don't deliver email that's not transactional, so there's <u>nothing to unsubscribe</u> from.
                           </p>
                         </td>

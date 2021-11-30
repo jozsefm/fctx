@@ -42,7 +42,7 @@ export const SiteFooter = () => {
       </Flex>
       <Flex w={footerSectionWidth2} h={footerSectionsHeight} flexDir='column' justifyContent='space-evenly' color='#515151'>
         <Flex w='100%' flexDir='column' justifyContent='center' alignItems='center' fontSize='0.8rem'>
-          <Text fontSize='1.25rem'>Find us on</Text>
+          <Text fontSize='1.25rem'>Find me on</Text>
           <Flex w='100%' flexDir='row' justifyContent='center' mt={midMT} mb={midMb} fontSize='0.8rem'>
             {/* <Link href='https://www.youtube.com/channel/UCjcvSZktdzlQPvSk-gIPiMw' as={NextLink} passHref mb='10px'>
               <Text as='a' fontSize='1rem' display='flex' alignItems='center' target='_blank'>

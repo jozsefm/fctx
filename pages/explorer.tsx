@@ -103,7 +103,7 @@ export default function Explorer({ loggedIn, error }) {
             <Icon as={MdTravelExplore} />
           </Text>
           <Text maxW='700px' textAlign='start' fontSize={textFontSize} color='black' mb='15px' w={textW90} p={textP20}>
-            We will offer powerful, interactive visualizations to help you navigate the complex relationships of technology
+            I will offer powerful, interactive visualizations to help you navigate the complex relationships of technology
             and financial results in the Full Context of your project. 
           </Text>
           <Accordion allowToggle  maxW='740px'>
@@ -136,9 +136,9 @@ export default function Explorer({ loggedIn, error }) {
                 </Text>
                 <Text textAlign='start' fontSize='sm' color='rgb(55, 65, 81)' lineHeight='28px' p={textP20} >
                   Right now it's a very early version with limited information and functionality.
-                  The main goal is to show how you will be able effectively use all the information discussed in the book.
+                  The main goal is to showcase how you will be able to effectively use all the information discussed in the book.
                   The final product will have every technical property included and connected to the relevant aspects of the full context.
-                  Once the data is there we will also add search capability to the graph so you could look up relationships or elements based on their name or description.
+                  Once the data is there I will also add search capability to the graph so you could look up relationships or elements based on their name or description.
                 </Text>
               </AccordionPanel>
             </AccordionItem>

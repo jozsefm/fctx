@@ -63,8 +63,8 @@ export const getSubscribedHTML = ({ confirmLink, unsubLink }) => {
                           </table>
                           <p style="margin-top: 40px; line-height: 1.8;">
                             If there are problems with the process 
-                            please <a href="https://fullcontextdevelopment.com/support" target="_blank" style="color: #808080;">contact support</a>. In
-                            case you got this email uninvited you don't need to do anything. Without using the link above you won't receive other messages from us.
+                            please <a href="https://www.fullcontextdevelopment.com/support" target="_blank" style="color: #808080;">contact support</a>. In
+                            case you got this email uninvited you don't need to do anything. Without using the link above you won't receive other messages from me.
                           </p>
                           <p style="line-height: 1.5; font-style: italic; margin-top: 30px; margin-bottom: 0;">Best Regards,
                             <br>Joe

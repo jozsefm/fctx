@@ -12,7 +12,7 @@ import { newsletterAction } from 'lib/services/newsletterClientService'
 import { CustomLink } from 'components/CustomLink'
 
 const errorMessage = {
-  title: 'An unexpected issue happened on our side.',
+  title: 'An unexpected issue happened in the system.',
   desc: 'Please try to use the link again in a few minutes and if the problem persists'
 }
 
@@ -77,14 +77,14 @@ export default function Unsubscribe() {
         <Text>👾 Erasing the existence of subscription is in progress</Text>
       </>}
       {(!error && done && !loading) && <>
-        <Heading as="h2" size="md" color='black' mt='-20px' mb='10px' maxW='600px' textAlign='center' px='2%'>We are sorry to see you go.</Heading>
+        <Heading as="h2" size="md" color='black' mt='-20px' mb='10px' maxW='600px' textAlign='center' px='2%'>I'm sorry to see you go.</Heading>
         <Text mb='40px' maxW='600px' textAlign='center' px='2%'>
           Have a great time even without the newsletter!
         </Text>
       </>}
       <ContentFooter m='80px 10px'>
         <Flex maxW='600px' flexDir='column' alignItems='center'>
-          <Text fontSize='0.8rem' textAlign='center'>You are always welcome to join our newsletter again. Just go to <CustomLink to='/#newsletter'>the homepage</CustomLink> and hit Subscribe.</Text>
+          <Text fontSize='0.8rem' textAlign='center'>You are always welcome to join the newsletter again. Just go to <CustomLink to='/#newsletter'>the homepage</CustomLink> and hit Subscribe.</Text>
         </Flex>
       </ContentFooter>
     </>

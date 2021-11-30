@@ -21,12 +21,12 @@ export const ContinueReading = () => {
   return (
     <Flex direction='column' justify='flex-start' align='center' color={useExternalColorModeValue('#2f3437', '#f9f9f9')}>
       <Text textAlign='center' p='0 20px 0 45px' maxW='680px' fontSize='1.6rem' lineHeight='2.1rem'>
-        We are really happy that you are interested in learning more about Full Context Software Development!
+        I'm really happy that you'r interested in learning more about Full Context Software Development!
       </Text>
       <Text textAlign='center' m='20px 0' maxW='680px' fontSize='2rem' >🔏</Text>
       <Text textAlign='start' p='0 30px 0 45px' maxW='680px'>
         This part of the book however is not available for free. Consider buying an account to access it or if
-        you want to enjoy similar content check out the blog or the Youtube channel. We hope to see you around in our communities!
+        you want to enjoy similar content check out the blog or the (upcoming) Youtube channel. I hope to see you around in our communities!
       </Text>
       <LinkButton
         lh='38px'

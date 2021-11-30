@@ -55,9 +55,9 @@ export function News() {
                 Regarding the current situation:
                 <br />
                 <br />
-                The content in total is around 70% ready, nearly all the concepts are there, but many details need to be filled in.
+                The content in total is around 60~70% ready, nearly all the concepts are there, but many details need to be filled in.
                 The chapters with an 'Initial Draft' version might substantially change during the first revision, but their message
-                should stay the same or only get extended or clarified.
+                should stay the same or only get extended / clarified.
                 On the site pretty much everything is under active development, but what's there works well even if it looks basic.
                 Most of my effort went into the Book view so far to give you a nice reading experience. Make sure to head over
                 there with the huge button above once you are done with the news.
@@ -77,8 +77,8 @@ export function News() {
             onReadMore={setupAndOpenModal}
             modalBody={<>
               <Text lineHeight='2rem'>
-                My vision for our community is to define and spearhead a new transformation
-                in the perspective of software developers world-wide about what's our role and responibility in creating software products
+                My vision for our community is to define and spearhead a transformation in the perspective of software developers
+                world-wide about what's our role and responibility in creating software products
                 by focusing on the real-life benefits that our work provides to all involved parties.
                 This is a deep transformation that takes times and effor but has the potential to create far reaching effects across the whole industry.
                 <br />
@@ -86,13 +86,14 @@ export function News() {
                 Does it sound impossible? Unrealistic? Way too big of a dream?
                 You bet I feel like that. Writing such a grandiose statement is well beyond my comfort zone. It far exceeds my capabilities and influence
                 and I'm not 100% sure about it's validity. With the early access some components for it are still missing.
-                However, if you think that we can really create more value with our work than we generally do, if you too see the potential of improving
-                the products we work on by getting it's creators to care more about the software's real world impact and if you agree that
+                However, if you think that we can create better software than we generally do, if you too see the potential of improving
+                the products we work on by getting its creators to care more about the real world impact they generate and if you agree that
                 a Full Context view of our role can help in achieving that, then together we can make a difference. And don't get me wrong,
                 I will be happy even if only a single person benefits from this approach. What I described is a vision, maybe an unobtainable one, maybe
-                not the right one, but this is what motivates me and that's enough. I'm moving towards this goal. I'm glad for the journey even if I fail or
-                turn out to be wrong. But I want to be available for anyone who feels like this is a worthy goal. I want to get likeminded people together to
-                blaze the trail that others can follow and to create the best community to get help in appyling the Full Context approach.
+                not the right one, but this is what motivates. I'm moving towards this goal. I'm glad for the journey even if I fail or
+                turn out to be wrong. On the way, I want to get together those who feels like this is a worthy goal.
+                I hope to create the best community to get help in understanding and appyling the Full Context approach and
+                refine or even rethink these ideas together.
                 So please get in touch, join, chat, DM, post or whatever you fancy, I'm here for everyone, can't wait to see you on:
               </Text>
               <UnorderedList pl='10px' ml='10px' mt='10px' spacing={2}>
@@ -127,13 +128,13 @@ export function News() {
                   Site stability
                 </ListItem>
                 <ListItem>
+                  Finishing the existing chapters
+                </ListItem>
+                <ListItem>
                   More feedback options
                 </ListItem>
                 <ListItem>
                   Marketing and community building
-                </ListItem>
-                <ListItem>
-                  Finishing the existing chapters
                 </ListItem>
                 <ListItem>
                   Filling up the Explorer with content
@@ -156,7 +157,7 @@ export function News() {
                   Usability improvements
                 </ListItem>
                 <ListItem>
-                  YouTube content
+                  YouTube series
                 </ListItem>
               </UnorderedList>
             </>}
@@ -170,7 +171,7 @@ export function News() {
             onReadMore={setupAndOpenModal}
             modalBody={<>
               <Text lineHeight='2rem'>
-                The Blog is not really emphasized in the current design, so I wanted to raise some attention because I have
+                The Blog is not really emphasized in the current design, so I wanted to raise some attention there. I have
                 great plans for that part as well. Check it out from time-to-time.
               </Text>
             </>}

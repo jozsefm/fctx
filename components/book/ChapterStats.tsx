@@ -20,7 +20,8 @@ const lookupRangeColor = number => {
   return 'green'
 }
 
-const scaleMx = {base: '5px', sm: '8px', md: '10px'}
+const scaleMx = { base: '5px', sm: '8px', md: '10px' }
+const thumbDisabled = { bg: 'transparent' }
 
 export const ChapterStats = ({time, date, version, progress, enjoy, theop}) => {
   return (
@@ -59,14 +60,14 @@ export const ChapterStats = ({time, date, version, progress, enjoy, theop}) => {
             <Text fontSize='0.8rem' lineHeight='1.3rem'>
               ☠️
               {/* <Progress bg='#cdcdcd' w='65%' display='inline-block' value={enjoy} size="xs" colorScheme={lookupColor(enjoy)} mx={scaleMx} pos='relative' top='-1px' /> */}
-              <RangeSlider aria-label={["min", "max"]} defaultValue={[enjoy < 50 ? enjoy : 50, enjoy >= 50 ? enjoy: 50]} w='65%' mx={scaleMx} colorScheme={lookupRangeColor(enjoy)} >
+              <RangeSlider isDisabled={true} aria-label={["min", "max"]} defaultValue={[enjoy < 50 ? enjoy : 50, enjoy >= 50 ? enjoy: 50]} w='65%' mx={scaleMx} colorScheme={lookupRangeColor(enjoy)} >
                 <RangeSliderTrack bg='#cdcdcd'>
                   <RangeSliderFilledTrack />
                 </RangeSliderTrack>
-                <RangeSliderThumb index={enjoy < 50 ? 1 : 0} bg='transparent' boxShadow='none'>
+                <RangeSliderThumb index={enjoy < 50 ? 1 : 0} bg='transparent' boxShadow='none' _disabled={thumbDisabled}>
                   <Box bg="#f3f3f3" w='3px' h='4px' />
                 </RangeSliderThumb>
-                <RangeSliderThumb index={enjoy >= 50 ? 0 : 1} bg='transparent' boxShadow='none'>
+                <RangeSliderThumb index={enjoy >= 50 ? 0 : 1} bg='transparent' boxShadow='none' _disabled={thumbDisabled}>
                   <Box bg="#f3f3f3" w='3px' h='4px' />
                 </RangeSliderThumb>
               </RangeSlider>
@@ -75,14 +76,14 @@ export const ChapterStats = ({time, date, version, progress, enjoy, theop}) => {
             <Text fontSize='0.8rem' lineHeight='1.3rem'>
               🎓
               {/* <Progress bg='#cdcdcd' w='65%' display='inline-block' value={theop} size="xs" colorScheme={lookupColor(theop)} mx={scaleMx} pos='relative' top='-1px' /> */}
-              <RangeSlider aria-label={["min", "max"]} defaultValue={[theop < 50 ? theop : 50, theop >= 50 ? theop: 50]} w='65%' mx={scaleMx} colorScheme={lookupRangeColor(theop)} >
+              <RangeSlider isDisabled={true} aria-label={["min", "max"]} defaultValue={[theop < 50 ? theop : 50, theop >= 50 ? theop: 50]} w='65%' mx={scaleMx} colorScheme={lookupRangeColor(theop)} >
                 <RangeSliderTrack bg='#cdcdcd'>
                   <RangeSliderFilledTrack />
                 </RangeSliderTrack>
-                <RangeSliderThumb index={theop < 50 ? 1 : 0} bg='transparent' boxShadow='none'>
+                <RangeSliderThumb index={theop < 50 ? 1 : 0} bg='transparent' boxShadow='none' _disabled={thumbDisabled}>
                   <Box bg="#f3f3f3" w='3px' h='4px' />
                 </RangeSliderThumb>
-                <RangeSliderThumb index={theop >= 50 ? 0 : 1} bg='transparent' boxShadow='none'>
+                <RangeSliderThumb index={theop >= 50 ? 0 : 1} bg='transparent' boxShadow='none' _disabled={thumbDisabled}>
                   <Box bg="#f3f3f3" w='3px' h='4px' />
                 </RangeSliderThumb>
               </RangeSlider>

@@ -62,8 +62,8 @@ export const getUpdateEmailHTML = ({ link, name }) => {
                           </table>
                           
                           <p style="margin-top: 40px; line-height: 1.8;">
-                            If you got this email by mistake don't worry, most likely one of our users made a typo in their own address. 
-                            In case of trouble with the process or if you keep receiving unwanted emails please <a href="https://fullcontextdevelopment.com/support" target="_blank" style="color: #666975;">contact support</a>.
+                            If you got this email by mistake don't worry, most likely one of the users made a typo in their own address. 
+                            In case of trouble with the process or if you keep receiving unwanted emails please <a href="https://www.fullcontextdevelopment.com/support" target="_blank" style="color: #666975;">contact support</a>.
                           </p>
                           <p style="line-height: 1.5; font-style: italic; margin-top: 30px; margin-bottom: 0;">Best Regards,
                             <br>Joe
@@ -79,7 +79,7 @@ export const getUpdateEmailHTML = ({ link, name }) => {
                       <tr>
                         <td align="start" style="font-size: 12px; color: gray; line-height: 1.5; word-break: break-word; padding: 0 35px; text-align: start;">
                           <p style="padding-top: 35px; border-top: 1px solid #cacaca; margin-top:0;">
-                            You received this message, because a user of Full Context Software Development tries to change their email address. 
+                            You received this message, because a user of Full Context Software Development tried to change their email address. 
                             We don't deliver email that's not transactional, so there's <u>nothing to unsubscribe</u> from.
                           </p>
                         </td>

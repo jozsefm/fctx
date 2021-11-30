@@ -109,12 +109,12 @@ export default function TeamAuth() {
               : null
             }
             {current === progress.REQUESTED || current === progress.SUMBITTING
-              ? `We have sent you the code. Please copy&paste it down below. It's only valid for 5 minutes.`
+              ? `The system has sent you the code. Please copy&paste it down below. It's only valid for 5 minutes.`
               : null
             }
             {current === progress.ERROR
               ? <>
-                  <Text as='span'>We are really sorry, but the process failed. Please try again later and if the problem persits </Text>
+                  <Text as='span'>I'm really sorry, but the process failed. Please try again later and if the problem persits </Text>
                   <CustomLink to='/support'>contact support</CustomLink>.
                 </>
               : null

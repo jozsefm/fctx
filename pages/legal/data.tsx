@@ -333,7 +333,7 @@ export default function DataProtectionAgreement() {
                 5.2 Full Context Development Privacy Policy.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
-                The Full Context Development Privacy Policy, publicly available at <CustomLink to='/legal/privacy'>https://fullcontextdevelopment.com/legal/privacy</CustomLink>,
+                The Full Context Development Privacy Policy, publicly available at <CustomLink to='/legal/privacy'>https://www.fullcontextdevelopment.com/legal/privacy</CustomLink>,
                 provides detailed notice of Full Context Development's privacy and data use practices, including its use of cookies,
                 its dispute resolution process, and further details about Full Context Development's GDPR compliance.
               </Text>
@@ -387,7 +387,7 @@ export default function DataProtectionAgreement() {
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
                 Full Context Development maintains a list of onward subprocessors it has engaged to process Customer Personal Data
-                at <CustomLink to='/legal/subprocessors'>https://fullcontextdevelopment.com/legal/subprocessors</CustomLink>, including
+                at <CustomLink to='/legal/subprocessors'>https://www.fullcontextdevelopment.com/legal/subprocessors</CustomLink>, including
                 the categories of Customer Personal Data processed, a description of the type of processing the subprocessor performs,
                 and the location of its processing. Full Context Development will, upon Customer's written request,
                 provide Customer with this list of subprocessors and the terms under which they process the Customer Personal Data.
@@ -403,7 +403,7 @@ export default function DataProtectionAgreement() {
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
                 Full Context Development will provide thirty (30) days' prior written notice of the addition or removal of any subprocessor,
                 including the categories listed in Section 6.4, by announcing changes on
-                its <CustomLink to='/legal'>https://fullcontextdevelopment.com/legal</CustomLink> site.
+                its <CustomLink to='/legal'>https://www.fullcontextdevelopment.com/legal</CustomLink> site.
                 If Customer has a reasonable objection to Full Context Development's engagement of a new subprocessor,
                 Customer must notify Full Context Development promptly in writing.
                 Where possible, Full Context Development will use commercially reasonable efforts to provide an alternative solution to the affected

@@ -44,8 +44,8 @@ export default function Legal() {
             <Icon as={ImDrawer} />
           </Text>
           <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' w={textW90} p={textP20} >
-            We are fully committed to keep our legal practices transparent and to protect your data according to the applicable laws.
-            Here you can find all our governing policies that applies to you while using Full Context Development.
+            I'm fully committed to keep my legal practices transparent and to protect your data according to the applicable laws.
+            Here you can find all the governing policies that applies to you while using Full Context Development.
           </Text>
         </Flex>
 
@@ -72,8 +72,8 @@ export default function Legal() {
             </Text>
           </Link>
           <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
-            To comply with GDPR and other data protection regulations we discolse our data handling practices and the measures
-            we take to protect your information and provide you the rigths ensured by these laws.
+            To comply with GDPR and other data protection regulations I discolse my data handling practices and the measures
+            I take to protect your information and provide you the rigths ensured by these laws.
           </Text>
           <Link href='/legal/subprocessors' passHref as={NextLink}>
             <Text as='a' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='10px' w={textW80} minW='265px' pos='relative'>
@@ -81,8 +81,8 @@ export default function Legal() {
             </Text>
           </Link>
           <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
-            We disclose the 3rd party companies we use during providing the service to you and the reasons of sharing your data with them.
-            We also describe our use of cookies.
+            I disclose the 3rd party companies I use during providing the service to you and the reasons of sharing your data with them.
+            I also describe our use of cookies.
           </Text>
           <Link href='/legal/ccpa' passHref as={NextLink}>
             <Text as='a' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='10px' w={textW80} minW='265px' pos='relative'>

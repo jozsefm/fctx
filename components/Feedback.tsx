@@ -64,7 +64,7 @@ export const Feedback = ({ chapter, loggedIn = false, footer = false }) => {
       {sendFeedbackText && <SlideFade in={sendFeedbackText} delay={0.18}>
         {loggedIn && false && <>
           <Text textAlign='center' maxW='350px' mb='10px' mt='30px'>
-            <Text as='span' fontWeight='bold' fontSize='0.8rem'>[OPTIONAL]</Text> Do you have something on your mind? We are really interested, let us know.
+            <Text as='span' fontWeight='bold' fontSize='0.8rem'>[OPTIONAL]</Text> Do you have something on your mind? I'm really interested, let me know.
           </Text>
           <Textarea
             maxW='370px'
@@ -76,7 +76,7 @@ export const Feedback = ({ chapter, loggedIn = false, footer = false }) => {
         </>}
         {!footer && <Flex direction='column' align='center' justifý='center' maxW='390px' mt='25px'>
           <Text mb='10px'>Thank you so much!</Text>
-          <Text textAlign='center' mb='15px'>You can talk with us at other places too:</Text>
+          <Text textAlign='center' mb='15px'>You can talk with me at other places too:</Text>
           <Flex>
             {loggedIn && <Link
               href='https://discord.com/channels/720263958262710332'

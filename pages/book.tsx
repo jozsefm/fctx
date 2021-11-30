@@ -196,7 +196,7 @@ export default function BookOverview({ bookSEO }) {
         <ChapterOverview
           config={navConfig[11]}
           description={`You will learn a method how to approach evaluating the consequences of technology choices
-          over the performance of an organization. It also describes the final API of the material the Developer API,
+          over the performance of an organization. It also includes the final API of the material the Developer API,
           describing how technology affects our lives and feelings.`}
           time={`${Math.ceil( 4277 / 300)} min`}
           date='Nov. 11, 2021'

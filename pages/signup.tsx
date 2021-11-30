@@ -521,7 +521,7 @@ export default function Signup() {
     } else if (result.status === statusMap.ERROR) {
       toast({
         title: 'Failed to log in',
-        description: 'We are extremly sorry to fail you at the first time! Please try again later and if the problem persists contact support.',
+        description: "I'm extremly sorry to fail you at the first time! Please try again later and if the problem persists contact support.",
         status: 'error',
         duration: 9000,
         isClosable: true,
@@ -673,7 +673,7 @@ export default function Signup() {
                           {isNameValidated && isNameValid && <InputRightElement children={<CheckIcon color={isMobile ? '#20ab61' : '#31FF91'} />} />}
                         </InputGroup>
                         <FormErrorMessage>The name is missing or invalid</FormErrorMessage>
-                        <FormHelperText color={isMobile ? '#292929' : '#cacaca'}>This is how we will call you</FormHelperText>
+                        <FormHelperText color={isMobile ? '#292929' : '#cacaca'}>To know how to call you</FormHelperText>
                       </FormControl>
                     : <FormControl id="teamName" isRequired isInvalid={!isTeamNameValid}>
                         <FormLabel fontWeight='600' color={isMobile ? 'black' : 'white'}>Team name</FormLabel>
@@ -722,7 +722,7 @@ export default function Signup() {
                         {isEmailValidated && isEmailValid && <InputRightElement children={<CheckIcon color={isMobile ? '#20ab61' : '#31FF91'} />} />}
                       </InputGroup>
                       <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
-                      <FormHelperText color={isMobile ? '#292929' : '#cacaca'}>We won't share it with anyone</FormHelperText>
+                      <FormHelperText color={isMobile ? '#292929' : '#cacaca'}>I won't share it with anyone</FormHelperText>
                     </FormControl>
                   </Stack>
                   <Stack
@@ -778,7 +778,7 @@ export default function Signup() {
                 }</Heading>
                 <Heading as="h2" size='2xl' fontSize={sloganFontSizes} mt={subTextMarginTs} color={isMobile ? 'rgb(105, 113, 132)' : 'rgb(53, 61, 77)'} textAlign='center' fontStyle='italic' pl={sloganPl} w={sloganW}>Learn the art of tech decisions</Heading>
                 {isMobile && <Flex direction='column' pos='absolute' bottom='50px'>
-                  <Text textAlign='center' p='0 20px' fontSize='1.1rem'>We are launching in <Text as='span' textDecor='underline'>early access</Text>, click the link to learn what does it mean. TLDR: Cheap prices and some expected issues.</Text>
+                  <Text textAlign='center' p='0 20px' fontSize='1.1rem'>The site is launching in <CustomLink to='/features#early-access' fontSize='1rem'>early access</CustomLink>, click the link to learn what does it mean. TLDR: Cheap prices and some expected issues.</Text>
                   <MobileStepper currentPage={mobileStep} goForward={forwardMobileStep} goBack={backwardMobileStep} />
                 </Flex>}
               </motion.div>
@@ -954,13 +954,13 @@ export default function Signup() {
                 {generationError === 5
                   ? <Text color='#64acff' mt='20px' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>The process seems to take more time than usual but it's still normal, please wait a bit more, for maximum a half minute.</Text>
                   : generationError === 30
-                  ? <Text color='red.500' mt='20px' fontSize='1.1rem' lineHeight='1.5rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>It's so emberassing but our system likely run into a major technical issue. Don't worry, your payment is recorded. Check out if you received the email with the access link and try using that, if that does not work out please contact support and we will get your account ready ASAP.</Text>  
+                  ? <Text color='red.500' mt='20px' fontSize='1.1rem' lineHeight='1.5rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>It's so emberassing but the system likely run into a major technical issue. Don't worry, your payment is recorded. Check out if you received the email with the access link and try using that, if that does not work out please contact support and I will get your account ready ASAP.</Text>  
                   : null
                 }
                 {!isGenerating &&
-                  <Text color='#585e75' mt='10px' fontSize='0.95rem' maxW='700px' w='90%' textAlign='center' fontStyle='italic'>We sent your personal access link and receipt to the email address.</Text>
+                  <Text color='#585e75' mt='10px' fontSize='0.95rem' maxW='700px' w='90%' textAlign='center' fontStyle='italic'>Your personal access link and receipt are sent to the provided email address.</Text>
                 }
-                <Button m='50px' variant="solid" size='md' onClick={onLogin} colorScheme='green' isLoading={isGenerating || loginProgress} loadingText={isGenerating ? 'We are working' : 'Logging in'} leftIcon={<Icon as={IoMdLogIn} fontSize='1.5rem' m='0 -3px'/>}>
+                <Button m='50px' variant="solid" size='md' onClick={onLogin} colorScheme='green' isLoading={isGenerating || loginProgress} loadingText={isGenerating ? 'The cogs are turning' : 'Logging in'} leftIcon={<Icon as={IoMdLogIn} fontSize='1.5rem' m='0 -3px'/>}>
                   <Text fontWeight='bold'>Get Started</Text>
                 </Button>  
               </Flex>

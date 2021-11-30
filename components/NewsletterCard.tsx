@@ -66,7 +66,7 @@ export function NewsletterCard(props) {
             Newsletter
           </Heading>
           <Text fontSize={'lg'} color={'gray.500'}>
-            Sign up to our newsletter & stay up to date!
+            Sign up to the newsletter & stay up to date!
           </Text>
         </Stack>
         <Stack as={'form'} spacing={4} direction={{ base: 'column', md: 'row' }} w={'full'} onSubmit={onSubmit}>

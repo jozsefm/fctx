@@ -187,7 +187,7 @@ export const validateAction = (req, allowedActions, logger) => {
 
 export const validateRequest = ({ req, allowedMethods, worker, action = 'validating request', skipAuthorization = false, skipLog = false }) => {
   const sessionId = req.cookies['fcd-session-id']  // the second option is for signup which is called from the client and doesn't follow the structure of the internal calls from the Captcha API
-  const deviceId = req.cookies['fcd-device-id']
+  const deviceId = req.cookies['fcd-device-id'] || ''
   // TODO check userType and sessionId are valid befor setting them
   const logger = getLogger({ worker, action, sessionId, deviceId })
 

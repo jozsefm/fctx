@@ -42,15 +42,15 @@ export const getSignupHTML = ({ name, hashLink }) => {
                           </h1>
                           <p style="line-height: 1.8;">I'm absolutely thrilled that you joined us and
                             sincerely hope you will enjoy the book and take away a lot of useful ideas and practices.
-                            I'd love to hear about your experience, feel free to hit me up through any of our channels!
-                            You might missed that but, all of our users have the option to contribute to the material. 
-                            Find out more <a href="https://fullcontextdevelopment.com/features#contribution" target="_blank" style="color: #808080;">here</a>.
+                            I'd love to hear about your experience, feel free to hit me up through any of the channels!
+                            You have not seen it yet, but once you are logged in you will land on a different home page 
+                            where I display news important to the users, check it out.
                           </p>
                           <h1 style="font-size: 22px; margin: 35px auto 15px auto; line-height: 1.6; color: #333333;">
                             Here's how your access works:
                           </h1>
                           <p style="line-height: 1.8; margin-bottom: 35px;">
-                            We use the simplest yet still highly secure system to control our user's access to the material.
+                            I use the simplest yet still highly secure system to control the user's access to the material.
                             You got your <i><b>very secret</b></i> login URL below. Use it to get instantly authenticated on the site.
                             That will keep you logged in for 14 days in that browser.
                             You can be logged in stimulatniously from 4 different devices.
@@ -73,7 +73,7 @@ export const getSignupHTML = ({ name, hashLink }) => {
                             If you log in using that button on the site we can store the unique access code in the browser so if your session expires you can get back simply with the click of a button.
                           </p><p style="margin-top: 35px; line-height: 1.8;">
                             If you face any problems with the process 
-                            please <a href="https://fullcontextdevelopment.com/support" target="_blank" style="color: #808080;">contact support</a>. 
+                            please <a href="https://www.fullcontextdevelopment.com/support" target="_blank" style="color: #808080;">contact support</a>. 
                           </p>
                           <p style="line-height: 1.5; font-style: italic; margin-top: 30px; margin-bottom: 0;">Best Regards,
                             <br>Joe
@@ -89,7 +89,7 @@ export const getSignupHTML = ({ name, hashLink }) => {
                       <tr>
                         <td align="start" style="font-size: 12px; color: gray; line-height: 1.5; word-break: break-word; padding: 0 35px; text-align: start;">
                           <p style="padding-top: 35px; border-top: 1px solid #cacaca; margin-top:0;">
-                            You received this message, because you are signed up to Full Context Software Development and used our services. 
+                            You received this message, because you are signed up to Full Context Software Development and used the services. 
                             We don't deliver email that's not transactional, so there's <u>nothing to unsubscribe</u> from.
                           </p>
                         </td>

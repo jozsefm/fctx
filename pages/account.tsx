@@ -160,7 +160,7 @@ export default function MyAccount({ data, error }) {
         isLoading={deletingUser}
       >Delete Account</Button>
       {profile.type === 'team' && <Text fontSize='0.85rem' pl='15px'>
-        You can transferring your account to another person instead of deleting it by
+        You can transfer your account to another person instead of deleting it by
         changing the email address to theirs. After confirming the address they can request
         a new access link through the Login menu -&gt; Need a new access link? functionality.
       </Text>}
@@ -390,7 +390,7 @@ export default function MyAccount({ data, error }) {
     <Flex minW={pageMinW} maxW={pageMaxW} px={pagePaddingX} justifyContent='center' align='center' flexDir='column'>
       {error
         ? <Heading as='h1' size='md' color='black' textAlign={errorTA} mt='50px' maxW='600px' px='10px'>
-            <Text>We encontered an error while fetching your profile data. Please try again and if the problem persists <CustomLink b={6} h={26} to='/support'>contact support</CustomLink>.</Text>
+            <Text>The system encontered an error while fetching your profile data. Please try again and if the problem persists <CustomLink b={6} h={26} to='/support'>contact support</CustomLink>.</Text>
           </Heading>
         : <>
           <Heading as='h1' size='lg' color='black' textAlign='center' mt='20px'>
@@ -432,22 +432,22 @@ export default function MyAccount({ data, error }) {
                 <Flex w='100%' justifyContent='flex-start' alignItems='center' pl={contentPl}>{
                   editingName
                     ? <>
-                      <FormControl id='name' isRequired isInvalid={!isNameValid}>
-                        <InputGroup>
-                          <Input
-                            type='text'
-                            placeholder='Enter your name'
-                            color='black'
-                            required
-                            ref={nameRef}
-                            onChange={setNameValidity}
-                            pr={savingName ? '40px' : null}
-                          />
-                        </InputGroup>
-                        {savingName ? <InputRightElement padding='8px 10px 0 0' children={<Spinner color='blue.600' size='md' />} /> : null }
-                        <FormErrorMessage>The name is missing or invalid</FormErrorMessage>
-                      </FormControl>
-                    </>
+                        <FormControl id='name' isRequired isInvalid={!isNameValid}>
+                          <InputGroup>
+                            <Input
+                              type='text'
+                              placeholder='Enter your name'
+                              color='black'
+                              required
+                              ref={nameRef}
+                              onChange={setNameValidity}
+                              pr={savingName ? '40px' : null}
+                            />
+                          </InputGroup>
+                          {savingName ? <InputRightElement padding='8px 10px 0 0' children={<Spinner color='blue.600' size='md' />} /> : null }
+                          <FormErrorMessage>The name is missing or invalid</FormErrorMessage>
+                        </FormControl>
+                      </>
                     : <Flex h='40px' alignItems='center'>{profile.name}</Flex>
                 }</Flex>
                 <Flex
@@ -493,7 +493,7 @@ export default function MyAccount({ data, error }) {
                         <Explanation
                           explanation="Changing you display name only affects what you will see in
                             correspondence and on the website, it won't make a difference anywhere else.
-                            By the way, we don't require your real name, use whatever you want."
+                            By the way, it doesn't have to be your real name, use whatever you want."
                         >
                           {ExplainRenderFn}
                         </Explanation>
@@ -591,7 +591,7 @@ export default function MyAccount({ data, error }) {
                         }
                       <Explanation
                         explanation='Changing your email address is a multi step process.
-                          You start by setting the new one here. We will send a confirmation email to that address.
+                          You start by setting the new one here. The system will send a confirmation email to that address.
                           Once you validate the change by using the link in the message, you will be able to
                           log in to your account with the new email.
                           If the process fails you can try again by changing the address here.
@@ -627,7 +627,7 @@ export default function MyAccount({ data, error }) {
                 >
                   <Explanation
                     explanation={`
-                      This is a ${profile.type === 'team' ? 'multipe use' : 'singe use'} invite link to join our community Discord server. ${profile.type === 'team' ? 'Share it with your team, it can be used as many times as the team capacity. ' : ' '}
+                      This is a ${profile.type === 'team' ? 'multipe use' : 'singe use'} invite link to join the community Discord server. ${profile.type === 'team' ? 'Share it with your team, it can be used as many times as the team capacity. ' : ' '}
                       You are more than welcome to hop in and discuss all your ideas!
                       The link won't expire ever so you can't miss the opportunity. For now, it will also stay here on the profile page after you used it.
                     `}

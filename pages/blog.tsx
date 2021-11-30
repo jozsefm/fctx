@@ -45,22 +45,6 @@ const ArticleList = ({ encodedSvgs }) => {
       <Heading as='h1' mb={titleMb}>Full Context Development Blog</Heading>
       <BlogPost
         attribution={<>
-          Photo by <a target='_blank' href="https://unsplash.com/@spacex?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">SpaceX</a> on <a target='_blank' href="https://unsplash.com/s/photos/rocket?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
-        </>}
-        title='Solo launching an online product as a Frontend developer - Part 1'
-        description="After nearly 2 years in the making, the Full Context Development Online Book is available in early access!
-        I share my experience about creating an online product from scratch by myself.
-        The series will be packed with the lessons learned I wish I had known before starting."
-        link='/blog/solo-launching-online-product'
-        tags={POST_TAGS.launch}
-        imageSrc={IMG_DATA.launch.src}
-        imageAlt={IMG_DATA.launch.alt}
-        svg={encodedSvgs.launching}
-        authorSvg={encodedSvgs.author}
-        date={POST_DATES.launch.published}
-      />
-      <BlogPost
-        attribution={<>
           Photo by <a target='_blank' href="https://unsplash.com/@ikukevk?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Kevin Ku</a> on <a target='_blank' href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
         </>}
         title='What is Full Context Development and why do you need it?'
@@ -75,6 +59,22 @@ const ArticleList = ({ encodedSvgs }) => {
         svg={encodedSvgs.why}
         authorSvg={encodedSvgs.author}
         date={POST_DATES.why.published}
+      />
+      <BlogPost
+        attribution={<>
+          Photo by <a target='_blank' href="https://unsplash.com/@spacex?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">SpaceX</a> on <a target='_blank' href="https://unsplash.com/s/photos/rocket?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+        </>}
+        title='Solo launching an online product as a Frontend developer - Part 1'
+        description="After nearly 2 years in the making, the Full Context Development Online Book is available in early access!
+        I share my experience about creating an online product from scratch by myself.
+        The series will be packed with the lessons learned I wish I had known before starting."
+        link='/blog/solo-launching-online-product'
+        tags={POST_TAGS.launch}
+        imageSrc={IMG_DATA.launch.src}
+        imageAlt={IMG_DATA.launch.alt}
+        svg={encodedSvgs.launching}
+        authorSvg={encodedSvgs.author}
+        date={POST_DATES.launch.published}
       />
     </Container>
   )

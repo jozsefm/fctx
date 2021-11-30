@@ -9,7 +9,7 @@ const allowedMethods = ['POST']
 
 export default withSession(async (req, res) => {
   const sessionId = req.cookies['fcd-session-id']
-  const deviceId = req.cookies['fcd-device-id']
+  const deviceId = req.cookies['fcd-device-id'] || ''
   const dbSession = req.session?.get('session')
   const userType = dbSession ? 'registered' : 'anonim'
   const serverFingerPrint = getServerFingerprint(req.headers)

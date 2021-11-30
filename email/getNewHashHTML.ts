@@ -58,7 +58,7 @@ export const getNewHashHTML = ({ name, hashLink }) => {
                           </table>
                           <p style="margin-top: 35px; line-height: 1.8;">
                             Hope you will have a great time continuing with the book! If you face any problems with the process 
-                            please <a href="https://fullcontextdevelopment.com/support" target="_blank" style="color: #808080;">contact support</a>. 
+                            please <a href="https://www.fullcontextdevelopment.com/support" target="_blank" style="color: #808080;">contact support</a>. 
                           </p>
                           <p style="line-height: 1.5; font-style: italic; margin-top: 30px; margin-bottom: 0;">Best Regards,
                             <br>Joe
@@ -74,7 +74,7 @@ export const getNewHashHTML = ({ name, hashLink }) => {
                       <tr>
                         <td align="start" style="font-size: 12px; color: gray; line-height: 1.5; word-break: break-word; padding: 0 35px; text-align: start;">
                           <p style="padding-top: 35px; border-top: 1px solid #cacaca; margin-top:0;">
-                            You received this message, because you are signed up to Full Context Software Development and used our services. 
+                            You received this message, because you are signed up to Full Context Software Development and used the services. 
                             We don't deliver email that's not transactional, so there's <u>nothing to unsubscribe</u> from.
                           </p>
                         </td>

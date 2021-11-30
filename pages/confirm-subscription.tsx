@@ -18,11 +18,11 @@ const errorMessages = {
   },
   2: {
     title: 'This confirmation link was not recognized by our system.',
-    desc: "You might be a victim of spam or a phising attack. It's a good idea to review where that link came from. We only use info@fullcontextdevelopment.com to send our messages. However if you think this is a fault on our side, please"
+    desc: "You might be a victim of spam or a phising attack. It's a good idea to review where that link came from. We only use info@fullcontextdevelopment.com to send out messages. However if you think this is a fault on our side, please"
   },
   3: {
     title: 'This confirmation token is invalid.',
-    desc: 'It might be already used or expired! However if you think this is an issue on our side, please'
+    desc: 'It might be already used or expired! However if you think this is an issue on my side, please'
   }
 }
 

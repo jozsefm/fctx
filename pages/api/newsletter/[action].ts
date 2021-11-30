@@ -12,7 +12,7 @@ const allowedMethods = ['POST']
 export default async (req, res) => {
   const action = req.query?.action as string // It can be a string[] as well per official type declaration
   const sessionId = req.cookies['fcd-session-id']
-  const deviceId = req.cookies['fcd-device-id']
+  const deviceId = req.cookies['fcd-device-id'] || ''
   const logger = getLogger({ worker: 'NEWSLETTER', sessionId })
   const rateLimitConfig = {
     shortTermLimit: 4,

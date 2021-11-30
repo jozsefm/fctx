@@ -12,7 +12,7 @@ const postSEO = {
   description: "The beginning of the story about my journey creating an online product for the first time.",
   canonical: 'https://www.fullcontextdevelopment.com/blog/solo-launching-online-product',
   openGraph: {
-    url: 'https://fullcontextdevelopment.com/blog/solo-launching-online-product',
+    url: 'https://www.fullcontextdevelopment.com/blog/solo-launching-online-product',
     title: 'Solo launching an online product as a fronted developer - Part 1',
     description: 'The beginning of the story about my journey creating an online product for the first time.',
     site_name: 'Full Context Development Blog',

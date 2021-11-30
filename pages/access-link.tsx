@@ -63,17 +63,17 @@ export default function AccessLink() {
           {state !== 'success' ?
             state === 'expired'
             ? <Text textAlign='center' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' w={textW90} p={textP20} >
-                The reset links we send out are only good for an hour. Please requeset a new one.
+                The reset links are only good for an hour. Please requeset a new one.
               </Text>
             : <Text textAlign='center' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' w={textW90} p={textP20} >
-                It seems we have run into some issues processing your request. Please try again, maybe even from the start
+                It seems the system has run into some issues processing your request. Please try again, maybe even from the start
                 and if the problem doesn't go away <CustomLink to='/support'>contact support</CustomLink>.
               </Text>
             : <>
               <Text textAlign='center' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' w={textW90} p={textP20} >
-                You can use it to log in right now. We also sent it to your email.
+                You can use it to log in right now. It's also sent to your email.
               </Text>
-              <Code p='20px' mt='20px'><NextLink href={`/api/auth/${hash}`}>{`https://fullcontextdevelopment.com/api/auth/${hash}`}</NextLink></Code>
+              <Code p='20px' mt='20px'><NextLink href={`/api/auth/${hash}`}>{`https://www.fullcontextdevelopment.com/api/auth/${hash}`}</NextLink></Code>
             </>
           }
         </Flex>

@@ -224,24 +224,8 @@ const indexSEO = {
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com',
     title: 'Full Context Development',
-    description: 'Where you can learn the art of tech decisions',
-    images: [
-      {
-        url: 'https://www.fullcontextdevelopment.com/book.png',
-        width: 776,
-        height: 1083,
-        alt: 'The cover design for the Full Context Software Development book.',
-        type: 'image/png',
-      },
-    ],
-    site_name: 'Full Context Development',
-    type: 'website'
+    description: 'Where software engingeers can learn the art of tech decisions',
   },
-  twitter: {
-    handle: '@fullctxdev',
-    site: '@fullctxdev',
-    cardType: 'summary_large_image',
-  }
 }
 
 export default function Index() {
@@ -872,8 +856,8 @@ export default function Index() {
           <Flex w='100%' bg='#212020' justify='center'>
             <Flex direction='column' justify='center' align='center' p='30px 0 15px 0' mt='10px' mb='100px' pos='relative' color='#fff' maxW='696px'>
               <Text textAlign='start' fontSize={introTextFs} lineHeight='28px' mb='30px' w='80%' minW='292px' >
-                This site with all it's content is released in early access right now. It means the things are just heading towards the first stage of our plan.
-                There might be some rough edges here and there, despite our best effort. Please let us know if you encounter problems.
+                This site with all its content is released in early access right now. It means the things are just heading towards the first stage of my plan.
+                There might be some rough edges here and there, despite my best efforts. Please let me know if you encounter problems.
               </Text>
               <Text
                 textAlign='center'
@@ -884,7 +868,7 @@ export default function Index() {
                 
                 fontWeight='bold'
               >
-                Once the current situation is stable we will work on features like
+                Once the current situation is stable I will work on features like
               </Text>
               <List
                 spacing={2.5}
@@ -899,10 +883,10 @@ export default function Index() {
                 <ListItem><ListIcon as={GiTechnoHeart} color='red.500' />A more interactive learning experience</ListItem>
               </List>
               <Text textAlign='start' fontSize={introTextFs} lineHeight='28px' w='80%' minW='292px' >
-                We would like to tune this list based on the needs of the community.
-                Feel free to give suggestions, constructive criticism or simply tell us your opinion. We are listening!
+                I would love to tune this list based on the needs of the community.
+                Feel free to give suggestions, constructive criticism or simply tell me your opinion. I'm listening!
                 Most of the currenty planned updates will be released free of charge for the existing users.
-                There's a lot more going on behind the scenes, so stay in the loop though our communities, the site and the newsletter.
+                There's a lot more going on behind the scenes, so stay in the loop though the communities, the site and the newsletter.
               </Text>
             </Flex>
           </Flex>

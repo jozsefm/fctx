@@ -108,7 +108,7 @@ export default function PrivacyPolicy() {
           <Divider mb='30px' borderColor='gray'/>
           <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
             The CCPA provides California residents with certain rights related to their personal information.
-            To submit a request based on these rights, please contact us via <CustomLink to='/support'>Support</CustomLink>.
+            To submit a request based on these rights, please contact us in email via <CustomLink to='/support'>Support</CustomLink>.
           </Text>
 
           <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='20px'>

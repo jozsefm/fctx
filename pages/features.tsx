@@ -51,7 +51,7 @@ export default function Features() {
             Overview of the account types
           </Text>
           <Text textAlign='center' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' w={textW90} p={textP20} >
-            You can read the detailed description of each function below the table. The feature names act as links to their details.
+            You can read the detailed description of each item below the table. The feature names act as links to their details.
           </Text>
         </Flex>
 
@@ -99,7 +99,7 @@ export default function Features() {
           </Text>
           <Text textAlign='center' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' w={textW80} p={textP20} >
             The early access sale is applicable until the book gets finished.
-            In the unbelivable circumstance that you want to have more than 100 members get in touch through the support email address for custom pricing.
+            In the unbelivable circumstance that you want to have more than a 100 members get in touch through the <CustomLink to='/support'>support</CustomLink> email address for custom pricing.
           </Text>
         </Flex>
 
@@ -107,7 +107,7 @@ export default function Features() {
           <TableCaption>Full Context Development Pricing List</TableCaption>
           <Thead>
             <Tr>
-              <Th>Account number</Th>
+              <Th>Number of Users</Th>
               <Th textAlign='center'>Price</Th>
             </Tr>
           </Thead>
@@ -157,7 +157,7 @@ export default function Features() {
             Lifetime access
           </Text>
           <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
-            After the purchase you will have perpetual access to all the services offered for your user type.
+            After the purchase you will have perpetual access to all the services offered for your account type.
             See Terms of Service for all the nitty-gritty details.
           </Text>
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
@@ -165,15 +165,15 @@ export default function Features() {
             Discounted price
           </Text>
           <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
-            We offer a varying discount between 15% and 30% to teams base on the number of accounts. Check the pricing table above for details.
+            Teams get a discount between 15% and 30% based on the number of members. Check the pricing table above for details.
           </Text>
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='community' pos='absolute' top='-80px'/>
             Community membership
           </Text>
           <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
-            You will be invited to join our closed Discord community. Your invitation link will be available under your personal profile.
-            We hope to build a place any person can learn the full context mindset and development practices
+            You will be invited to join our closed Discord community. Your personal link will be available under the profile page.
+            I hope to build a place where anyone can learn the full context mindset and development practices, get help in applying it
             and where we work together to improve this system.
           </Text>
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
@@ -195,8 +195,8 @@ export default function Features() {
             An interactive graph that's built from all the 150+ elements of the material and represents all the 2200+ connections between them.
             It should make it easy to visualize connections and elements that are relevant for a specific concern of interest, to help you see
             the impact of any tech decision instantaneously together with the mechanisms that produce that effect. It will offer filtering and searching
-            to help narrow down the starting situation if you have something specific in mind. Theme specific (Backend, Data Science, ...) grouping will
-            be added to further help specifing the relevant properties.
+            to help narrow down the starting situation when you have something specific in mind. Theme specific (Backend, Data Science, ...) grouping will
+            be added to further help filtering out the irrelevant properties.
             <br />
             <br />
             This feature will take a while to finish. A prototype is currently available which I will fill with more content as I work on the material.
@@ -207,7 +207,7 @@ export default function Features() {
               How teams work?
           </Text>
           <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
-            We use a simple method to grant teams access to the site. The link/code generated for the owner of the team account enables
+            I use a simple method to grant teams access to the site. The link/code generated for the owner of the team account enables
             2 simultaneous login sessions per member. This is not counted individually, only on the team level. Simply share the link with the
             members and they will be able to read the book.
             < br/>
@@ -217,8 +217,8 @@ export default function Features() {
             That will invalidate all current sessions, and only you will have access to the new code.
             < br/>
             < br/>
-            To disallow simple members from accessing the few management option we currently provide, the Profile menu of team accounts
-            requires a passcode that we will send in email to the registered address if requested.
+            To disallow simple members from accessing the few management options the site currently provides, the Profile menu of team accounts
+            requires a passcode that will be sent in an email to the registered address if requested.
             < br/>
             < br/>
             The current max size of a team is 100 members.
