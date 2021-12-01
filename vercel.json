@@ -49,10 +49,43 @@
     { "source": "/scripts/api/event", "destination": "https://plausible.io/api/event" }
   ],
   "functions": {
-		"pages/api/**/*.js": {
+		"pages/api/account/*.js": {
 			"memory": 256
 		},
-		"pages/book/**/*.js": {
+		"pages/api/auth/*.js": {
+			"memory": 256
+		},
+		"pages/api/newsletter/*.js": {
+			"memory": 256
+		},
+		"pages/api/paddle/*.js": {
+			"memory": 256
+		},
+		"pages/api/profile/*.js": {
+			"memory": 256
+		},
+		"pages/api/reset/*.js": {
+			"memory": 256
+		},
+		"pages/api/update-email/*.js": {
+			"memory": 256
+		},
+		"pages/api/captcha.js": {
+			"memory": 256
+		},
+		"pages/api/feedback.js": {
+			"memory": 256
+		},
+		"pages/api/heartbeat.js": {
+			"memory": 256
+		},
+		"pages/api/logout.js": {
+			"memory": 256
+		},
+		"pages/api/team.js": {
+			"memory": 256
+		},
+		"pages/book/*.js": {
 			"memory": 256
 		}
 	}
