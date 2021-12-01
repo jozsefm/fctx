@@ -51,7 +51,7 @@ export default function Features() {
             <Icon as={BiSupport} />
           </Text>
           <Text textAlign='center' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
-            How to contact us?
+            How to get in touch?
           </Text>
           {/* <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' w={textW90} p={contactP} >
             First of all please visit the <CustomLink to='/faq'>FAQ</CustomLink> if you haven't done that already. We might have the answer to your question there.
@@ -60,9 +60,9 @@ export default function Features() {
         </Flex>
 
         <Flex maxW='550px' direction='column' align={contactTypesAlign} mb='20px' id='pricing'>
-          <Text textAlign='start' fontSize={contactTypeIconFs} color='black' mb='5px'>
+          <Text textAlign='start' fontSize={contactTypeIconFs} color='black' mb='5px' display='flex'>
             <Icon as={BiMailSend}  mr='5px'/>
-            <Text as='span' textAlign='start' fontSize={contactTypesFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
+            <Text as='span' textAlign='start' fontSize={contactTypesFs} color='black' fontWeight='700' lineHeight='32px' mb='15px' w={textW80} minW='265px' >
               Email:
             </Text>
           </Text>
@@ -74,9 +74,9 @@ export default function Features() {
         </Flex>
 
         <Flex maxW='550px' direction='column' align={contactTypesAlign} mb='20px' id='pricing'>
-          <Text textAlign='start' fontSize={contactTypeIconFs} color='black' mb='5px'>
+          <Text textAlign='start' fontSize={contactTypeIconFs} color='black' mb='5px' display='flex'>
             <Icon as={IoLogoTwitter} mr='5px'/>
-            <Text as='span' textAlign='start' fontSize={contactTypesFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
+            <Text as='span' textAlign='start' fontSize={contactTypesFs} color='black' fontWeight='700' lineHeight='32px' mb='15px' w={textW80} minW='265px' >
               Twitter:
             </Text>
           </Text>
@@ -86,9 +86,9 @@ export default function Features() {
         </Flex>
 
         <Flex maxW='550px' direction='column' align={contactTypesAlign} mb='50px' id='pricing'>
-          <Text textAlign='start' fontSize={contactTypeIconFs} color='black' mb='5px'>
+          <Text textAlign='start' fontSize={contactTypeIconFs} color='black' mb='5px' display='flex'>
             <Icon as={FaReddit}  mr='5px'/>
-            <Text as='span' textAlign='start' fontSize={contactTypesFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
+            <Text as='span' textAlign='start' fontSize={contactTypesFs} color='black' fontWeight='700' lineHeight='32px' mb='15px' w={textW80} minW='265px' >
               Reddit:
             </Text>
           </Text>

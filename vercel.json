@@ -49,43 +49,43 @@
     { "source": "/scripts/api/event", "destination": "https://plausible.io/api/event" }
   ],
   "functions": {
-		"pages/api/account/*.js": {
+		"pages/api/account/*.ts": {
 			"memory": 256
 		},
-		"pages/api/auth/*.js": {
+		"pages/api/auth/*.ts": {
 			"memory": 256
 		},
-		"pages/api/newsletter/*.js": {
+		"pages/api/newsletter/*.ts": {
 			"memory": 256
 		},
-		"pages/api/paddle/*.js": {
+		"pages/api/paddle/*.ts": {
 			"memory": 256
 		},
-		"pages/api/profile/*.js": {
+		"pages/api/profile/*.ts": {
 			"memory": 256
 		},
-		"pages/api/reset/*.js": {
+		"pages/api/reset/*.ts": {
 			"memory": 256
 		},
-		"pages/api/update-email/*.js": {
+		"pages/api/update-email/*.ts": {
 			"memory": 256
 		},
-		"pages/api/captcha.js": {
+		"pages/api/captcha.ts": {
 			"memory": 256
 		},
-		"pages/api/feedback.js": {
+		"pages/api/feedback.ts": {
 			"memory": 256
 		},
-		"pages/api/heartbeat.js": {
+		"pages/api/heartbeat.ts": {
 			"memory": 256
 		},
-		"pages/api/logout.js": {
+		"pages/api/logout.ts": {
 			"memory": 256
 		},
-		"pages/api/team.js": {
+		"pages/api/team.ts": {
 			"memory": 256
 		},
-		"pages/book/*.js": {
+		"pages/book/*.ts": {
 			"memory": 256
 		}
 	}
