@@ -5,10 +5,6 @@ import { PostLayout } from 'components/blog/PostLayout'
 import { Paragraph, PostHeading } from 'components/blog/PostElements'
 import { NextSeo } from 'next-seo'
 
-export const getServerSideProps = async function () {
-  return { props: {} }
-}
-
 const postSEO = {
   title: "What is Full Context Development and why do you need it? • Blog • Full Context Development",
   description: "The main ideas that define the Full Context Development method and all the benefits it provides.",
