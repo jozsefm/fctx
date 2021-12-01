@@ -26,12 +26,16 @@ export const handleNewsletterUnsubscribeRequest = async (req, logger) => {
 
   const { subscription, error } = await deleteNewsletterSubscription({ unsubToken })
 
+  logger.config({
+    subscription
+  })
+
   if (error) {
     console.log(subscription)
-    logger.send({ message: `Failed to unsubscribe from the newsletter`, error, db: 'supabase' })
+    await logger.send({ message: `Failed to unsubscribe from the newsletter`, error, db: 'supabase' })
     return !subscription ? { status: 400, message: '087 -- Error' }: { status: 500, message: '085 -- Database error' } // 1st: invalid token, 2nd: DB error
   }
   
-  logger.send({ message: `Success` })
+  await logger.send({ message: `Success` })
   return { status: 200, message: 'OK' }
 }

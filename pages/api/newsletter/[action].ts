@@ -23,22 +23,22 @@ export default async (req, res) => {
   }
 
   if (!isAuthorized(req)) {
-    logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
+    await logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
     return res.end()
   }
 
   if (!allowedMethods.includes(req.method)) {
-    logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'ATTACK' })
+    await logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'ATTACK' })
     return res.end()
   }
 
   if (!action) {
-    logger.send({message: `Access attempt without action`, severity: 'ATTACK' })
+    await logger.send({message: `Access attempt without action`, severity: 'ATTACK' })
     return res.end()
   }
 
   if (!actionTypes.includes(action)) {
-    logger.send({ message: `Bad request - wrong action: ${action.slice(0, 30)}`, severity: 'ATTACK' })
+    await logger.send({ message: `Bad request - wrong action: ${action.slice(0, 30)}`, severity: 'ATTACK' })
     return res.status(400).json({message: 'Wrong action'})
   }
 
@@ -47,12 +47,12 @@ export default async (req, res) => {
   const serverFingerPrint = getServerFingerprint(req.headers)
 
   if (!sessionId) {
-    logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
+    await logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
     return res.end()
   }
 
   if (!deviceId) {
-    logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
+    await logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
     return res.end()
   }
 

@@ -18,7 +18,7 @@ export const handleCheckCode = async (req, hash, logger): Promise<any> => {
   const { owner } = result
 
   if (owner !== hash) {
-    logger.send({ message: 'Submitted auth code with a session not belonging to that code.', severity: 'ATTACK' })
+    await logger.send({ message: 'Submitted auth code with a session not belonging to that code.', severity: 'ATTACK' })
     return { status: 500, message: '099 -- Failed' }
   }
 
@@ -31,6 +31,6 @@ export const handleCheckCode = async (req, hash, logger): Promise<any> => {
     return { status: 500, message: '101 -- Failed' }
   }
 
-  logger.send({ message: `Success` })
+  await logger.send({ message: `Success` })
   return { status: 200, message: 'OK' }
 }

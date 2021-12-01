@@ -21,7 +21,7 @@ export default withSession(async (req, res) => {
   const logger = getLogger({ worker: 'EMAIL_UPDATE', action: 'set-new-email', serverFingerPrint })
 
   if (!allowedMethods.includes(method)) {
-    logger.send({ message: `Wrong method access attempt: ${method}`, severity: 'ATTACK' })
+    await logger.send({ message: `Wrong method access attempt: ${method}`, severity: 'ATTACK' })
     return res.end()
   }
 
@@ -53,7 +53,7 @@ export default withSession(async (req, res) => {
   }
 
   if (emailToken !== process.env.EMAIL_TOKEN) {
-    logger.send({ message: `Confirm email update attempt with wrong emailToken`, severity: 'ATTACK'})
+    await logger.send({ message: `Confirm email update attempt with wrong emailToken`, severity: 'ATTACK'})
     return res.redirect('../../error/update-emai')
   }
 
@@ -64,7 +64,7 @@ export default withSession(async (req, res) => {
   }
   
   if (!result.update) {
-    logger.send({ message: 'The used token is not found', severity: 'ATTACK' })
+    await logger.send({ message: 'The used token is not found', severity: 'ATTACK' })
     return res.redirect('../../error/token-not-found-or-already-used')
   }
 
@@ -86,7 +86,7 @@ export default withSession(async (req, res) => {
       return res.redirect(`../../error/update-email-expired`)
     }
   } else {
-    logger.send({ message: 'No created_at date stored', severity: 'ERROR' })
+    await logger.send({ message: 'No created_at date stored', severity: 'ERROR' })
     return res.redirect('../../error/update-emai')
   }
 
@@ -99,7 +99,7 @@ export default withSession(async (req, res) => {
   // At this point it doesn't make sense to fail the process even if we couldn't delete the reset token so no try-catch
   await deleteUpdateToken({ token: updateToken })
 
-  logger.send({ message: `Success` })
+  await logger.send({ message: `Success` })
   
   return res.redirect(`../../account?action=updated-email`) //TODO give some feedback
 

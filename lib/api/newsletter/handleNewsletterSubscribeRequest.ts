@@ -23,7 +23,7 @@ export const handleNewsletterSubscribeRequest = async (req, logger) => {
   console.log(error)
 
   if (error) {
-    logger.send({ message: `Tried to sign up with a registered address`, })
+    await logger.send({ message: `Tried to sign up with a registered address`, })
     return { status: 200, message: 'OK' } // To not enable them to know if an email is alread signed up or not
   }
 
@@ -33,14 +33,16 @@ export const handleNewsletterSubscribeRequest = async (req, logger) => {
     await sendNewsletterSignupConfirmation(email, clink, ulink)
   } catch (error) {
     const { error: dbError } = await deleteNewsletterSubscription({ email })
+
     if (dbError) {
-      logger.send({ message: `Failed to roll back newsletter subscriber from DB after failed confirm deliver`, error: dbError, db: 'supabase', severity: 'FATAL' })
+      await logger.send({ message: `Failed to roll back newsletter subscriber from DB after failed confirm deliver`, error: dbError, db: 'supabase', severity: 'FATAL' })
       return { status: 500, message: '085 -- Failed email delivery' }
     }
-    logger.send({ message: `Failed confirm email delivery`, error })
+
+    await logger.send({ message: `Failed confirm email delivery`, error })
     return { status: 500, message: '085 -- Failed email delivery' }
   }
   
-  logger.send({ message: `Success` })
+  await logger.send({ message: `Success` })
   return { status: 200, message: 'OK' }  
 }

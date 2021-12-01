@@ -49,7 +49,7 @@
     { "source": "/scripts/api/event", "destination": "https://plausible.io/api/event" }
   ],
   "functions": {
-		"api/*.js": {
+		"api/*.ts": {
 			"memory": 256
 		}
 	}

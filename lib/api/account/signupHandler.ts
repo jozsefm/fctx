@@ -36,11 +36,11 @@ export const signupHandler = async (id, data, logger) => {
   
   if (type === USER_TYPES.PERSONAL) {
     if (team) {
-      logger.send({ message: `Bad request - team data sent with personal account type`, severity: 'ATTACK' })
+      await logger.send({ message: `Bad request - team data sent with personal account type`, severity: 'ATTACK' })
       return { status: 400, message: '034 -- Stop right there criminal scum!' }
     }
     if (!name || !name.length || name.length > 100) {
-      logger.send({ message: `Bad request - Name is missing or out of bounds. Length: ${name?.length}. First 30 chars: ${name?.slice(0, 30)}`, severity: 'ATTACK' })
+      await logger.send({ message: `Bad request - Name is missing or out of bounds. Length: ${name?.length}. First 30 chars: ${name?.slice(0, 30)}`, severity: 'ATTACK' })
       return { status: 400, message: '021 -- Stop right there criminal scum!' }
     }
     logger.config({
@@ -50,16 +50,16 @@ export const signupHandler = async (id, data, logger) => {
 
   if (type === USER_TYPES.TEAM) {
     if (name) {
-      logger.send({ message: `Bad request - personal account data sent with team user type`, severity: 'ATTACK' })
+      await logger.send({ message: `Bad request - personal account data sent with team user type`, severity: 'ATTACK' })
       return { status: 400, message: '034 -- Stop right there criminal scum!' }
     }
     if (!size || typeof size !== 'number' || size < 3 || size > 100) {
-      logger.send({ message: `Bad request - invalid team size`, severity: 'ATTACK' })
+      await logger.send({ message: `Bad request - invalid team size`, severity: 'ATTACK' })
       return { status: 400, message: '036 -- Stop right there criminal scum!' }
     }
 
     if (!team || typeof team !== 'string' || team.length > 100) {
-      logger.send({ message: `Bad request - invalid team name`, severity: 'ATTACK' })
+      await logger.send({ message: `Bad request - invalid team name`, severity: 'ATTACK' })
       return { status: 400, message: '037 -- Stop right there criminal scum!' }
     }
   }
@@ -80,7 +80,7 @@ export const signupHandler = async (id, data, logger) => {
       return { status: 500, message: '014 -- Database error at signup.' }
     }
     if (user) {
-      logger.send({ message: `Tried to re-register an email address` })
+      await logger.send({ message: `Tried to re-register an email address` })
       return { status: 422, message: `${isTeam ? '038' : '011'} -- The email address is already in use` }
     }
   }
@@ -89,7 +89,7 @@ export const signupHandler = async (id, data, logger) => {
   try {
     discordInvite = await createDiscordInvite(size)
   } catch (error) {
-    logger.send({ message: `Error while generating Discord invite for new user`, db: 'fauna', error })
+    await logger.send({ message: `Error while generating Discord invite for new user`, db: 'fauna', error })
     return { status: 500, message: '061 -- Failed to generate invites' }
   }
 
@@ -107,11 +107,11 @@ export const signupHandler = async (id, data, logger) => {
       try {
         await sendHashLink(email, user.hash, userName, isTeam)
       } catch (error) {
-        logger.send({ message: `Failed to deliver the access code email`, error, severity: 'FATAL' })
+        await logger.send({ message: `Failed to deliver the access code email`, error, severity: 'FATAL' })
         return { status: 500, message: '014 -- Database error at signup.' }
       }
 
-      logger.send({ message: `Success creating the new account` })
+      await logger.send({ message: `Success creating the new account` })
       return { status: 200, message: 'SUCCESS', hash: user.hash }
     }
   }

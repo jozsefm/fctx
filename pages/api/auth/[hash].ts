@@ -15,7 +15,7 @@ export default withSession(async (req, res) => {
   const logger = getLogger({ worker: 'AUTH', action: 'login', serverFingerPrint })
 
   if (!allowedMethods.includes(method)) {
-    logger.send({ message: `Wrong method access attempt: ${method}`, severity: 'ATTACK' })
+    await logger.send({ message: `Wrong method access attempt: ${method}`, severity: 'ATTACK' })
     return res.end()
   }
 
@@ -27,12 +27,12 @@ export default withSession(async (req, res) => {
     const sessionId = req.cookies['fcd-session-id']
     const deviceId = req.cookies['fcd-device-id']
     if (!sessionId) {
-      logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
+      await logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
       return res.end()
     }
   
     if (!deviceId) {
-      logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
+      await logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
       return res.end()
     }
 
@@ -80,7 +80,7 @@ export default withSession(async (req, res) => {
     } catch (error) {
       return res.status(500).json({ message: '100 -- Failed to log in' })
     }
-    logger.send({ message: 'Success'})
+    await logger.send({ message: 'Success'})
     if (method === 'GET') {
       return res.redirect('../../')
     }

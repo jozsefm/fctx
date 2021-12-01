@@ -21,7 +21,7 @@ export default withSession(async (req, res) => {
   logger.config({ serverFingerPrint })
 
   if (!allowedMethods.includes(method)) {
-    logger.send({ message: `Wrong method access attempt: ${method}`, serverFingerPrint, severity: 'ATTACK' })
+    await logger.send({ message: `Wrong method access attempt: ${method}`, serverFingerPrint, severity: 'ATTACK' })
     return res.end()
   }
 
@@ -43,7 +43,7 @@ export default withSession(async (req, res) => {
   const emailToken = req.query?.token
 
   if (emailToken !== process.env.EMAIL_TOKEN) {
-    logger.send({ message: 'Invalid email-token used, first 36 chars recorded.', token: emailToken?.slice?.(0, 36), severity: 'ATTACK' })
+    await logger.send({ message: 'Invalid email-token used, first 36 chars recorded.', token: emailToken?.slice?.(0, 36), severity: 'ATTACK' })
     return res.redirect('../../access-link?state=error')
   }
 
@@ -61,7 +61,7 @@ export default withSession(async (req, res) => {
   }
 
   if (!update) {
-    logger.send({ message: 'The used token is not found', severity: 'ATTACK' })
+    await logger.send({ message: 'The used token is not found', severity: 'ATTACK' })
     return res.redirect('../../access-link?state=error')
   }
 
@@ -79,7 +79,7 @@ export default withSession(async (req, res) => {
       return res.redirect('../../access-link?state=expired')
     }
   } else {
-    logger.send({ message: 'No created_at date stored', severity: 'ERROR' })
+    await logger.send({ message: 'No created_at date stored', severity: 'ERROR' })
     return res.redirect('../../access-link?state=error')
   }
 
@@ -108,7 +108,7 @@ export default withSession(async (req, res) => {
     await sendNewHash(email, newHash, name)
 
   } catch (error) {
-    logger.send({ message: 'Failed to deliver reset email', error })
+    await logger.send({ message: 'Failed to deliver reset email', error })
     return res.redirect('../../access-link?state=error')
   }
 

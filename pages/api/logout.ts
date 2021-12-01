@@ -30,7 +30,7 @@ export default withSession(async (req, res) => {
   const sessionId = req.session?.get('session')
     
   if (!sessionId) {
-    logger.send({ message: `Attempt to log out without session data`, severity: 'WARNING' })
+    await logger.send({ message: `Attempt to log out without session data`, severity: 'WARNING' })
     return res.status(200).json({ message: 'logout' })
   }
     
@@ -38,10 +38,10 @@ export default withSession(async (req, res) => {
   try {
     req.session.destroy()
   } catch (error) {
-    logger.send({ message: `Failed to destroy iron-session`, severity: 'FATAL', error })
+    await logger.send({ message: `Failed to destroy iron-session`, severity: 'FATAL', error })
     return res.status(500).json({ message: 'NOK' })
   }
-  logger.send({ message: 'Success' })
+  await logger.send({ message: 'Success' })
   return res.status(200).json({ message: 'logout' })
 
 })

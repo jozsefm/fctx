@@ -27,6 +27,6 @@ export const handleUpdateUserNameRequest = async (req, logger): Promise<any> => 
     return { status: 500, message: '079 -- Database error' }
   } 
 
-  logger.send({ message: `Success` })
+  await logger.send({ message: `Success` })
   return { status: 200, message: 'OK'}
 }

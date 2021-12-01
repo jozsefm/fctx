@@ -7,14 +7,14 @@ export const authHandler = async (hash, logger) => {
   res = await getUser({ hash })
 
   if (res.error) {
-    logger.send({ message: 'Problem getting the user', db: 'supabase', error: res.error})
+    await logger.send({ message: 'Problem getting the user', db: 'supabase', error: res.error})
     return { status: 500, message: '014 -- Database error while authenticating.' }
   }
 
   const { user } = res
 
   if (!user) {
-    logger.send({ message: 'Login attempt for non-existent user', severity: 'WARNING'})
+    await logger.send({ message: 'Login attempt for non-existent user', severity: 'WARNING'})
     return { status: 500, message: '001 -- Auth error' }
   }
 
@@ -30,7 +30,7 @@ export const authHandler = async (hash, logger) => {
   res = await getSessionCount({ hash })
 
   if (res.error) {
-    logger.send({ message: 'Problem counting the sessions', db: 'supabase', error: res.error})
+    await logger.send({ message: 'Problem counting the sessions', db: 'supabase', error: res.error})
     return { status: 500, message: '014 -- Database error while authenticating.' }
   }
 
@@ -38,7 +38,7 @@ export const authHandler = async (hash, logger) => {
   if (sessions < sessionLimit) {
     const { session, error } = await createSession({ hash })
     if (error) {
-      logger.send({ message: 'Problem creating new session', db: 'supabase', error: res.error})
+      await logger.send({ message: 'Problem creating new session', db: 'supabase', error: res.error})
       return { status: 500, message: '014 -- Database error while authenticating.' }
     }
     if (session) {

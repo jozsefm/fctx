@@ -15,7 +15,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   logger.config({ clientIp, action: 'PURCHASE' })
 
   if (!allowedIps.includes(clientIp)) {
-    logger.send({ message: 'Non Paddle IP origin for webhook API call', severity: 'ATTACK' })
+    await logger.send({ message: 'Non Paddle IP origin for webhook API call', severity: 'ATTACK' })
     return res.end()
   }
 
@@ -23,7 +23,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   const notification = req.query.notification as string // It can be a string[] as well per official type declaration
 
   if (!validSource) {
-    logger.send({ message: 'Non Paddle initiated webhook API call', severity: 'ATTACK' })
+    await logger.send({ message: 'Non Paddle initiated webhook API call', severity: 'ATTACK' })
     return res.end()
   }
 
@@ -80,7 +80,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     //   }
     // }
 
-    logger.send({ message: `Purchase confirmed` })
+    await logger.send({ message: `Purchase confirmed` })
   }
 
   return res.send(200) // we need to signal we managed to process the call so they won't try to resend it

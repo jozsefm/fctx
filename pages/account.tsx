@@ -41,7 +41,7 @@ export const getServerSideProps = withSession(async function (props) {
   const { hash, error } = await getSession({ sessionId })
 
   if (error) {
-    logger.send({ message: 'Failed to render Profile', severity: 'ERROR' })
+    await logger.send({ message: 'Failed to render Profile', severity: 'ERROR' })
     return {
       props: {
         error: true
@@ -67,7 +67,7 @@ export const getServerSideProps = withSession(async function (props) {
       const { update, error } = await getUpdate({ token: user.updateToken })
 
       if (error) {
-        logger.send({ message: 'Failed to render Profile', error })
+        await logger.send({ message: 'Failed to render Profile', error })
         return {
           props: {
             data: {},
@@ -77,7 +77,7 @@ export const getServerSideProps = withSession(async function (props) {
       }
 
       if (!update) { // it is an inconsistent state that should not happen.
-        logger.send({ message: 'No update found for update-token in User record', token: user.updateToken, severity: 'ERROR' })
+        await logger.send({ message: 'No update found for update-token in User record', token: user.updateToken, severity: 'ERROR' })
         newEmail = null
       } else {
         const { new: address } = update

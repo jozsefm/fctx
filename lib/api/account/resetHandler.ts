@@ -55,10 +55,10 @@ export const resetHandler = async (id, data, logger) => {
   try {
     await sendResetHash(email, name, link)
   } catch (error) {
-    logger.send({ message: 'Failed to deliver reset notification email', error })
+    await logger.send({ message: 'Failed to deliver reset notification email', error })
     return { status: 500, message: '095 -- Message error at reset.' }
   }
 
-  logger.send({ message: 'Success - delivered access link reset', token, email })
+  await logger.send({ message: 'Success - delivered access link reset', token, email })
   return { status: 200, message: 'OK' }
 }

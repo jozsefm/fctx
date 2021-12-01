@@ -33,7 +33,7 @@ export default withSession(async (req, res) => {
 
   const { hash, error } = await getSession({ sessionId })
   if (error) {
-    logger.send({ message: 'Problem querying new session', db: 'supabase', error})
+    await logger.send({ message: 'Problem querying new session', db: 'supabase', error})
     return res.status(500).json({ message: '014 -- Database error while heartbeat.' })
   }
 
@@ -41,7 +41,7 @@ export default withSession(async (req, res) => {
     try {
       req.session.destroy()
     } catch (error) {
-      logger.send({ message: `Failed to destroy iron-session`, severity: 'FATAL', error })
+      await logger.send({ message: `Failed to destroy iron-session`, severity: 'FATAL', error })
     }
   }
   

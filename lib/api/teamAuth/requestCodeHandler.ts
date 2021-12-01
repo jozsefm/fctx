@@ -27,11 +27,11 @@ export const handleRequestCode = async (hash, logger): Promise<any> => {
   } catch (error) {
     const res = await deleteAuthCode({ code: authCode.token })
     if (res.error) {
-      logger.send({ message: `Failed to roll back auth code that couldn't be delivered`, severity: 'FATAL'})
+      await logger.send({ message: `Failed to roll back auth code that couldn't be delivered`, severity: 'FATAL'})
     }
     return { status: 500, message: '097 -- Failed' }
   }
 
-  logger.send({ message: `Success` })
+  await logger.send({ message: `Success` })
   return { status: 200, message: 'OK' }
 }

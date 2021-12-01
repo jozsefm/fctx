@@ -70,17 +70,17 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     }
 
     if (!email) {
-      logger.send({ message: `Bad request - missing email`, severity: 'ATTACK' })
+      await logger.send({ message: `Bad request - missing email`, severity: 'ATTACK' })
       return res.status(403).json({message: '015 -- Stop right there criminal scum!'})
     }
     
     if (!email.length || email.length > 100) {
-      logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars attached.`, email: `${email.slice(0, 30)}`, severity: 'ATTACK' })
+      await logger.send({ message: `Bad request - out of bounds email length. Length: ${email.length}. First 30 chars attached.`, email: `${email.slice(0, 30)}`, severity: 'ATTACK' })
       return res.status(403).json({message: '015 -- Stop right there criminal scum!'})
     }
     
     if (!isValidByProEmailValidator(email)) {
-      logger.send({ message: `Invalid email address was used to check sign up data`, email, severity: 'ATTACK' })
+      await logger.send({ message: `Invalid email address was used to check sign up data`, email, severity: 'ATTACK' })
       return res.status(403).json({message: '015 -- Stop right there criminal scum!'})
     }
     

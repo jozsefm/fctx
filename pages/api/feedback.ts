@@ -25,22 +25,22 @@ export default withSession(async (req, res) => {
   }
 
   if (!isAuthorized(req)) {
-    logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
+    await logger.send({ message: `Unauthorized access attempt`, severity: 'WARNING' })
     return res.end()
   }
 
   if (!allowedMethods.includes(req.method)) {
-    logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'ATTACK' })
+    await logger.send({message: `Wrong method access attempt: ${req.method}`, severity: 'ATTACK' })
     return res.end()
   }
   
   if (!sessionId) {
-    logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
+    await logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
     return res.end()
   }
 
   if (!deviceId) {
-    logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
+    await logger.send({ message: `Access attempt without deviceId`, severity: 'ATTACK' })
     return res.end()
   }
 

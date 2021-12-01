@@ -23,7 +23,7 @@ export default withSession(async (req, res) => {
   })
 
   if (!allowedMethods.includes(method)) {
-    logger.send({ message: `Wrong method access attempt`, severity: 'ATTACK' })
+    await logger.send({ message: `Wrong method access attempt`, severity: 'ATTACK' })
     return res.end()
   }
 
