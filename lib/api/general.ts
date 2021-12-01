@@ -19,42 +19,6 @@ export const validateSession = async (sessionId) => {
   return { OK: true, hash }
 }
 
-export const checkSessionUser = ({ sessionUser, logger, checkTeam, noAttack } : CheckSessionUserParams) => {
-  if (!sessionUser) {
-    logger.send({ message: `Attempt without a logged in user`, severity: noAttack ? 'WARNING' : 'ATTACK' })
-    return { sessionError: `032 -- Invalid session data` }
-  }
-
-  const { secret, accountId, orgData, teamData, userEmail, type, ref } = sessionUser
-
-  if (!secret) {
-    logger.send({ message: `Attempt with a logged in user without a secret`, severity: 'ATTACK' })
-    return { sessionError: `032 -- Invalid session data` }
-  }
-
-  if (!accountId) {
-    logger.send({ message: `Attempt without an accountId`, severity: 'ATTACK' })
-    return { sessionError: `032 -- Invalid session data` }
-  }
-
-  if (type === 'team' && !orgData) {
-    logger.send({ message: `Attempt without organization data`, severity: 'ATTACK' })
-    return { sessionError: `032 -- Invalid session data` }
-  }
-
-  if (checkTeam && type === 'team' && !teamData) {
-    logger.send({ message: `Attempt without team data`, severity: 'ATTACK' })
-    return { sessionError: `032 -- Invalid session data` }
-  }
-
-  if (userEmail && (typeof userEmail !== 'string' || !userEmail.length || userEmail.length > 100) || !isValidByProEmailValidator(userEmail)) {
-    logger.send({ message: 'Bad request - invalid user email', severity: 'ATTACK' })
-    return { sessionError: `032 -- Invalid session data` }
-  }
-
-  return { accountId, orgData, teamData, userEmail, ref }
-}
-
 export const validateHash = (req, logger) => {
   let hash
   if (req.method === 'GET') {

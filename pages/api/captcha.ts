@@ -128,11 +128,11 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
               options.headers['x-dev-authorized'] = process.env.NEXT_PUBLIC_DEV_API_KEY
             }
         
-            const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${process.env.VERCEL_URL}/api/account/reset`, options)
+            const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}www.${process.env.VERCEL_URL}/api/account/reset`, options)
             const { message } = await result.json()
             return res.status(result.status).json({ result: 'CORRECT', message })
           } catch (error) {
-            logger.send({ message: `Error calling the Account API.`, error })
+            await logger.send({ message: `Error calling the Account API.`, error })
             return res.status(500).json({ result: 'CORRECT', message: `008 -- ${error.message}` })
           }
         } else {

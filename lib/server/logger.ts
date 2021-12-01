@@ -5,7 +5,7 @@ export function sendLog({ worker, message, action, error, severity, ...rest }: a
   }
 
   let log: any = {
-    message: `${message} - ${action} - ${worker} API`,
+    message,
     service: worker,
     timestamp: Date.now(),
     hostname: process.env.VERCEL_URL,
@@ -52,8 +52,8 @@ export function getLogger(config) {
   let _config = { ...config }
 
   const logger = {
-    send: async params => {
-      return await sendLog({
+    send: params => {
+      return sendLog({
         ..._config,
         ...params
       }).catch((e) => console.log('Logging failed: ', e))
