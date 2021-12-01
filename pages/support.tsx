@@ -15,9 +15,9 @@ const introIconFs = {base: '2rem', md: '3rem'}
 const contactTypeIconFs = {base: '1.5rem', md: '2rem'}
 const introHeaderFs = {base: '1.5rem', md: '1.8rem'}
 const contactTypesFs = {base: '1.1rem', md: '1.2rem'}
-const introTextFs = {base: '1.1rem', md: '16px'}
 const contactTextFs = { base: '0.9rem', md: '0.9rem' }
 const contactTypesAlign = {base: 'center', md: 'flex-start'}
+const contactLineHeight = {base: '24px', md: '32px'}
 
 export default function Features() {
   return (
@@ -62,7 +62,7 @@ export default function Features() {
         <Flex maxW='550px' direction='column' align={contactTypesAlign} mb='20px' id='pricing'>
           <Text textAlign='start' fontSize={contactTypeIconFs} color='black' mb='5px' display='flex'>
             <Icon as={BiMailSend}  mr='5px'/>
-            <Text as='span' textAlign='start' fontSize={contactTypesFs} color='black' fontWeight='700' lineHeight='32px' mb='15px' w={textW80} minW='265px' >
+            <Text as='span' textAlign='start' fontSize={contactTypesFs} color='black' fontWeight='700' lineHeight={contactLineHeight} mb='15px' w={textW80} minW='265px' >
               Email:
             </Text>
           </Text>
@@ -76,7 +76,7 @@ export default function Features() {
         <Flex maxW='550px' direction='column' align={contactTypesAlign} mb='20px' id='pricing'>
           <Text textAlign='start' fontSize={contactTypeIconFs} color='black' mb='5px' display='flex'>
             <Icon as={IoLogoTwitter} mr='5px'/>
-            <Text as='span' textAlign='start' fontSize={contactTypesFs} color='black' fontWeight='700' lineHeight='32px' mb='15px' w={textW80} minW='265px' >
+            <Text as='span' textAlign='start' fontSize={contactTypesFs} color='black' fontWeight='700' lineHeight={contactLineHeight} mb='15px' w={textW80} minW='265px' >
               Twitter:
             </Text>
           </Text>
@@ -88,7 +88,7 @@ export default function Features() {
         <Flex maxW='550px' direction='column' align={contactTypesAlign} mb='50px' id='pricing'>
           <Text textAlign='start' fontSize={contactTypeIconFs} color='black' mb='5px' display='flex'>
             <Icon as={FaReddit}  mr='5px'/>
-            <Text as='span' textAlign='start' fontSize={contactTypesFs} color='black' fontWeight='700' lineHeight='32px' mb='15px' w={textW80} minW='265px' >
+            <Text as='span' textAlign='start' fontSize={contactTypesFs} color='black' fontWeight='700' lineHeight={contactLineHeight} mb='15px' w={textW80} minW='265px' >
               Reddit:
             </Text>
           </Text>
