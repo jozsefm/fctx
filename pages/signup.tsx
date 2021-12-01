@@ -865,8 +865,8 @@ export default function Signup() {
         </>
           : currentPage === 2 ? <>
             <Flex flexDir='column' alignItems='center' w={firstColWidths} pl={firstColPaddingLs} zIndex='1'>
-              <Heading as="h1" size={isMobile ? 'md' : "lg"} color='white' mt={firstHeadingMarginTs} mb={isMobile ? '15px' : '33px'} textAlign={headingTextAligns} fontWeight='400'>
-                <Icon as={IoShieldCheckmarkOutline} fontSize={isMobile ? '1.8rem' : '2.5rem'} /> Pay securely using our partner
+              <Heading as="h1" display='flex' size={isMobile ? 'md' : "lg"} color='white' mt={firstHeadingMarginTs} mb={isMobile ? '15px' : '33px'} textAlign={headingTextAligns} fontWeight='400'>
+                <Icon as={IoShieldCheckmarkOutline} fontSize={isMobile ? '1.8rem' : '2.5rem'} mr='6px' /> Pay securely using our partner
                 </Heading>
               <Link href='https://paddle.com' target='_blank' mb={isMobile ? '5px' : '33px'} minH='45px'>
                 <Image src='/paddle.svg' width={isMobile ? '85px' : '120px'}/>

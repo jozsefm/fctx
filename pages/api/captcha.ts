@@ -128,7 +128,7 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
               options.headers['x-dev-authorized'] = process.env.NEXT_PUBLIC_DEV_API_KEY
             }
         
-            const result = await fetch(`${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}www.${process.env.VERCEL_URL}/api/account/reset`, options)
+            const result = await fetch(`http://www.${process.env.VERCEL_URL}/api/account/reset`, options)
             const { message } = await result.json()
             return res.status(result.status).json({ result: 'CORRECT', message })
           } catch (error) {
