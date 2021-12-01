@@ -9,19 +9,12 @@ import { NextSeo } from 'next-seo'
       
 const bookSEO = {
   title: "Book Overview • Full Context Development",
-  description: "Read a short description of the content of each chapter of the book.",
+  description: "Read a short description about each chapter of the book.",
   canonical: 'https://www.fullcontextdevelopment.com/book',
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com/book',
     title: 'The Overview of The Full Context Software Development Online Book',
-    description: 'Read a short description of the content of each chapter of the book.',
-    site_name: 'Full Context Development',
-    type: 'website'
-  },
-  twitter: {
-    handle: '@fullctxdev',
-    site: '@fullctxdev',
-    cardType: 'summary_large_image',
+    description: 'Read a short description about each chapter of the book.',
   }
 }
 

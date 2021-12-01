@@ -8,20 +8,15 @@ import { NextSeo } from 'next-seo'
 import { getBase64Svg } from 'lib/server/getBase64Svg'
 
 const postSEO = {
-  title: "Solo launching an online product as a fronted developer - Part 1 • Blog • Full Context Development",
-  description: "The beginning of the story about my journey creating an online product for the first time.",
+  title: "Solo launching an online product as a frontend developer - Part 1 • Blog • Full Context Development",
+  description: "The story of creating an online product by myself for the first time - Part 1",
   canonical: 'https://www.fullcontextdevelopment.com/blog/solo-launching-online-product',
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com/blog/solo-launching-online-product',
-    title: 'Solo launching an online product as a fronted developer - Part 1',
-    description: 'The beginning of the story about my journey creating an online product for the first time.',
+    title: 'Solo launching an online product as a frontend developer - Part 1',
+    description: 'The story of creating an online product by myself for the first time - Part 1',
     site_name: 'Full Context Development Blog',
     type: 'article'
-  },
-  twitter: {
-    handle: '@fullctxdev',
-    site: '@fullctxdev',
-    cardType: 'summary_large_image',
   }
 }
 
@@ -111,7 +106,7 @@ export default function Post({ svg }) {
             <ListItem id='email'>
               <b>Email</b>. I have never thought I would add email to a list like this but I choose AWS SES for the by far lowest price you can get and I have to say
               I appreciate every single bit of work that has been done to make creating emails easy because if you go low-lever its a real pain.
-              No, as a fronted developer', it's a nightmare. A travel back in time into a world where even &lt;div&gt; is an unsupported futuristic concept!
+              No, as a frontend developer', it's a nightmare. A travel back in time into a world where even &lt;div&gt; is an unsupported futuristic concept!
               I consider myself much more lucky now to have entered the field in 2014!
             </ListItem>
             <ListItem>

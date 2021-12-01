@@ -9,19 +9,14 @@ import { getBase64Svg } from 'lib/server/getBase64Svg'
 
 const postSEO = {
   title: "What is Full Context Development and why do you need it? • Blog • Full Context Development",
-  description: "A short summary of the main ideas that define the Full Context Development method alongside all the benefits it provides.",
+  description: "The main ideas that define the Full Context Development method and all the benefits it provides.",
   canonical: 'https://www.fullcontextdevelopment.com/blog/what-is-full-context-development',
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com/blog/what-is-full-context-development',
     title: 'What is Full Context Development and why do you need it?',
-    description: 'A short summary of the main ideas that define the Full Context Development method alongside all the benefits it provides.',
+    description: 'The main ideas that define the Full Context Development method and all the benefits it provides.',
     site_name: 'Full Context Development Blog',
     type: 'article'
-  },
-  twitter: {
-    handle: '@fullctxdev',
-    site: '@fullctxdev',
-    cardType: 'summary_large_image',
   }
 }
 

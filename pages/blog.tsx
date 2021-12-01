@@ -16,19 +16,13 @@ const titleMb = { base: '25px', md: '40px' }
 
 const blogSEO = {
   title: "Blog • Full Context Development",
-  description: "The best source of ideas about software development with a full context perspective",
+  description: "The best source of ideas about software development using a full context perspective",
   canonical: 'https://www.fullcontextdevelopment.com/blog',
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com/blog',
-    title: 'The Original Source of Software Development Ideas With a Full Context Perspective - Full Context Development Blog',
-    description: 'The blog of the author of Full Context Software Development',
-    site_name: 'Full Context Development Blog',
-    type: 'website'
-  },
-  twitter: {
-    handle: '@fullctxdev',
-    site: '@fullctxdev',
-    cardType: 'summary_large_image',
+    title: 'Full Context Development Blog',
+    description: 'The original source of Full Context Development ideas',
+    site_name: 'Full Context Development Blog'
   }
 }
 

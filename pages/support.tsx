@@ -51,7 +51,7 @@ export default function Features() {
             <Icon as={BiSupport} />
           </Text>
           <Text textAlign='center' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
-            How to get in touch?
+            How to contact us?
           </Text>
           {/* <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' w={textW90} p={contactP} >
             First of all please visit the <CustomLink to='/faq'>FAQ</CustomLink> if you haven't done that already. We might have the answer to your question there.
@@ -95,7 +95,7 @@ export default function Features() {
           
           <Text textAlign='start' fontSize={contactTextFs} color='rgb(55, 65, 81)' lineHeight='28px' w={textW80} p={textP20} >
             You can post a Question on our sub-reddit: <CustomLink to='https://reddit.com/r/fullcontextdev' target='_blank'><b>r/fullcontextdev</b></CustomLink>. Please start the title with "SUPPORT:" followed by a short description of your issue.
-            I really hope the commuinity will be kind & caring and offer help but I will regularly monitor the sub for issues.
+            I really hope the commuinity will be kind & caring and offer help as well but I will also monitor the sub for issues.
           </Text>
         </Flex>
         <Flex maxW='620px' direction='column' align='center' mb='30px'>
