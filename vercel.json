@@ -47,5 +47,10 @@
   "rewrites": [
     { "source": "/scripts/js/ps.js", "destination": "https://plausible.io/js/plausible.js" },
     { "source": "/scripts/api/event", "destination": "https://plausible.io/api/event" }
-  ]
+  ],
+  "functions": {
+		"api/*.js": {
+			"memory": 256
+		}
+	}
 }
