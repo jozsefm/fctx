@@ -228,6 +228,10 @@ const indexSEO = {
   },
 }
 
+export const getServerSideProps = async function () {
+  return { props: {} }
+}
+
 export default function Index() {
   const { user } = useContext(UserContext)
   const { setBgView } = useContext(BackgroundContext)

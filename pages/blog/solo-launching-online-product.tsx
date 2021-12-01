@@ -5,7 +5,9 @@ import { PostLayout } from 'components/blog/PostLayout'
 import { Paragraph, PostHeading } from 'components/blog/PostElements'
 import { NextSeo } from 'next-seo'
 
-import { getBase64Svg } from 'lib/server/getBase64Svg'
+export const getServerSideProps = async function () {
+  return { props: {} }
+}
 
 const postSEO = {
   title: "Solo launching an online product as a frontend developer - Part 1 • Blog • Full Context Development",
@@ -20,7 +22,7 @@ const postSEO = {
   }
 }
 
-export default function Post({ svg }) {
+export default function Post() {
   return (
     <PostLayout
       title='Solo launching an online product as a Frontend developer - Part 1'
@@ -155,12 +157,4 @@ export default function Post({ svg }) {
   )
 }
 
-export async function getStaticProps() {
-  const svg = getBase64Svg('/preview/blog/launching.svg')
-
-  return {
-    props: {
-      svg
-    },
-  }
-}
+const svg = "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMTk5Ij48ZGVmcy8+PHBhdGggZmlsbD0iIzM4M2Y1YSIgZD0iTTAgMGgzMDB2MTk5SDB6Ii8+PGcgZmlsbC1vcGFjaXR5PSIuNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLjYgLjYpIHNjYWxlKDEuMTcxODgpIj48Y2lyY2xlIHI9IjEiIGZpbGw9IiNmZmZmY2EiIHRyYW5zZm9ybT0ibWF0cml4KC0xMS44NjczIC0zLjUyMTg0IDEzLjY1ODU0IC00Ni4wMjQzMyA2NS4zIDE1My44KSIvPjxjaXJjbGUgcj0iMSIgZmlsbD0iIzAwMDAwMSIgdHJhbnNmb3JtPSJtYXRyaXgoLTI1NC4yMzY3NCAtMTkuNzE1IDUuNDI5ODMgLTcwLjAyMDkgMTI3LjEgMzUuOCkiLz48Y2lyY2xlIHI9IjEiIGZpbGw9IiNmZmE2NzkiIHRyYW5zZm9ybT0icm90YXRlKC0xNzcuOSA5NS41IDcyLjkpIHNjYWxlKDQxLjY4NTIzIDExLjc3NzQyKSIvPjxjaXJjbGUgcj0iMSIgZmlsbD0iI2UwYWY5MyIgdHJhbnNmb3JtPSJtYXRyaXgoLTM5LjAzOTkxIC4wMzY2MyAtLjAxMzI1IC0xNC4xMjA1NyA1My44IDE0OS4zKSIvPjxwYXRoIGZpbGw9IiNmOGU1YzMiIGQ9Ik04My4xIDc0LjNMNTkuNyAxODUgOTAuNiA3MC44bDI1LTU0LjV6Ii8+PGNpcmNsZSByPSIxIiBmaWxsPSIjZmZmIiB0cmFuc2Zvcm09Im1hdHJpeCgtNi4zODAxIDM3LjMwOTU4IC00LjgxMjE4IC0uODIyOSA2Ni4yIDE2NS4zKSIvPjxjaXJjbGUgY3g9IjE5NiIgY3k9IjYiIHI9IjY5IiBmaWxsPSIjMDAwOTFlIi8+PGNpcmNsZSByPSIxIiBmaWxsPSIjMDAwNTE1IiB0cmFuc2Zvcm09InJvdGF0ZSgxNjguOSAyNCAxMC44KSBzY2FsZSg2OC4xMzE0NSAzMy43NzI1OSkiLz48ZWxsaXBzZSBjeD0iMTk2IiBjeT0iMTY4IiBmaWxsPSIjMjQxNjAwIiByeD0iMTIzIiByeT0iNyIvPjxjaXJjbGUgcj0iMSIgZmlsbD0iIzc2NWQ2OSIgdHJhbnNmb3JtPSJtYXRyaXgoNDQuMDk1NzIgLTE1LjI0NDY2IDQuNDcyOTIgMTIuOTM4MDggMjUuNSAxNDEuMykiLz48cGF0aCBmaWxsPSIjZmViYTkwIiBkPSJNMTY2LjcgMTU4LjFsMjcuNS45aDM3LjdsLTM4LjItMTZ6Ii8+PGNpcmNsZSByPSIxIiBmaWxsPSIjMGUyMTNlIiB0cmFuc2Zvcm09InJvdGF0ZSgxNjIuMSAxMi41IDQxLjkpIHNjYWxlKDQ5Ljg0MzUxIDM1LjY0MzM2KSIvPjwvZz48L3N2Zz4="
