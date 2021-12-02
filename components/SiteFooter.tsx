@@ -1,7 +1,5 @@
 import { Flex, Icon, Text, Link } from '@chakra-ui/react'
 import { footerHeight, footerTop } from 'constants/footer'
-import { MobileContext } from 'contexts/MobileProvider'
-import { useContext } from 'react'
 import { BiSupport } from 'react-icons/bi'
 import { FaReddit } from 'react-icons/fa'
 import { IoLogoTwitter, IoLogoYoutube } from 'react-icons/io'
@@ -19,15 +17,14 @@ const midMb = ['10px', '10px', '0']
 const linksP = ['0 20px', '0']
 const thirdColAlign = ['center', 'center', 'flex-start']
 const zIndex = { base: 1, md: -1 }
-const footerSx = {'a': { display: 'flex' } }
+const footerSx = { 'a': { display: 'flex' } }
+const footerPos: any = { base: 'relative', md: 'fixed' }
 
 export const SiteFooter = () => {
-  const { isMobile } = useContext(MobileContext)
-
   return <Flex
     w='100vw'
     h={footerHeight}
-    position={isMobile ? 'relative' : 'fixed'}
+    position={footerPos}
     zIndex={zIndex}
     background='linear-gradient(0deg,#ffffff,#e6e6e6)'
     top={footerTop}
