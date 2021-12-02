@@ -117,7 +117,7 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, chil
           />
         </Flex>
 
-        <Flex position='relative' w='100%' align='flex-start' justify='space-evenly' direction='row' zIndex='1'>
+        <Flex position='relative' w='100%' minH='100vh' align='flex-start' justify='space-evenly' direction='row' zIndex='1'>
           <LayoutFixer />
           <Flex
             maxW='940px'
