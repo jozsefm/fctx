@@ -18,8 +18,7 @@ const bookSEO = {
   }
 }
 
-
-export default function BookOverview({ bookSEO }) {
+export default function BookOverview() {
   const { isMobile } = useContext(MobileContext)
   const { user } = useContext(UserContext)
   const restricted = useMemo(() => {
