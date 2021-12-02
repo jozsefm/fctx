@@ -186,6 +186,7 @@ const descriptionBg = ['transparent']
 const descIconSize = { base: '1.8rem', lg: '2.5rem'}
 const marginTopsNotAtTop = ['63px', '63px']
 const marginTops = ['74px !important', '74px !important', '100px !important', '91px !important']
+const mobileMarginTops = ['149px !important', '149px !important', '175px !important', '166px !important']
 const accountInfoInit = { email: '', type: '', quantity: '', name: '', teamName: '' }
 
 const eventCallback = (data) => {
@@ -576,7 +577,7 @@ export default function Signup() {
   }, [cartOpen])
   
   return (
-    <Box w='100%' mb={!isMobile ? '120px' : null} minH={mobileStep === 0 ? '525px' : mobileStep === 3 ? '770px' : '570px'} mt={isMobile && currentPage !== 3 ? '75px' : marginTops}>
+    <Box w='100%' mb={!isMobile ? '120px' : null} minH={mobileStep === 0 ? '525px' : mobileStep === 3 ? '770px' : '570px'} mt={isMobile && currentPage !== 3 ? mobileMarginTops : marginTops}>
       <Head title='Signup • Full Context Development'>
         <script src="https://cdn.paddle.com/paddle/paddle.js" async />
       </Head>

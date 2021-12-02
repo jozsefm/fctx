@@ -5,8 +5,12 @@ import { useRouter } from 'next/router'
 import { SiteFooter } from './SiteFooter'
 import { footerHeight } from 'constants/footer'
 import { UserContext } from 'contexts/UserProvider'
+import styled from '@emotion/styled'
 
-const siteMinH = { minHeight: ['1080px', '100vh'] }
+const StyledFlex = styled(Flex)`
+  min-height: 1080px;
+  min-height: 100vh;
+`
 
 export default function SiteLayout(props) {
   const router = useRouter()
@@ -43,14 +47,12 @@ export default function SiteLayout(props) {
   }, [props.children, atTop])
 
   return (<>
-    <Flex
+    <StyledFlex
       id='root'
       direction='column'
       align='center'
       w='100%'
       h='100%'
-      minH='100vh'
-      css={siteMinH}
       mb={isMobile ? null : footerHeight}
       background={router.pathname === '/' && user.loggedIn ? 'black' : 'white'}
       pos='relative'
@@ -69,7 +71,7 @@ export default function SiteLayout(props) {
       >
         {propsChildren}
       </Flex>
-    </Flex>
+    </StyledFlex>
     <SiteFooter />
   </>
   )
