@@ -1,9 +1,8 @@
 import { cloneElement, useContext, useEffect, useMemo, useState } from 'react'
-import { Flex, useBreakpointValue } from '@chakra-ui/react'
+import { Flex } from '@chakra-ui/react'
 import Header from './Header'
 import { useRouter } from 'next/router'
 import { SiteFooter } from './SiteFooter'
-import { footerHeight } from 'constants/footer'
 import { UserContext } from 'contexts/UserProvider'
 import styled from '@emotion/styled'
 
@@ -12,17 +11,17 @@ const StyledFlex = styled(Flex)`
   min-height: 100vh;
 `
 
+const mb = { base: 'none', md: '250px', lg: '200px' }
+const boxShdw = { base: 'none', md: '0 0 30px #2b2b2bb9' }
+const pageMaxWidth = { xl: '100%' }
+
 export default function SiteLayout(props) {
   const router = useRouter()
-  const isMobile: boolean = useBreakpointValue({ base: true, sm: true, md: false })
   const [ atTop, setAtTop] = useState(true)
   const { user } = useContext(UserContext)
 
-  const { pageMaxWidth, onBookView } = useMemo(() => {
-    return {
-      pageMaxWidth: { xl: '100%' },
-      onBookView: router.pathname === '/continue'
-    }
+  const onBookView = useMemo(() => {
+    return router.pathname === '/continue'
   }, [router.pathname, user])
 
   useEffect(() => {
@@ -53,11 +52,11 @@ export default function SiteLayout(props) {
       align='center'
       w='100%'
       h='100%'
-      mb={isMobile ? null : footerHeight}
+      mb={mb}
       background={router.pathname === '/' && user.loggedIn ? 'black' : 'white'}
       pos='relative'
       zIndex='var(--root-z)'
-      boxShadow={isMobile ? null : '0 0 30px #2b2b2bb9'}
+      boxShadow={boxShdw}
     >
       <Header atTop={atTop} bookView={onBookView} background={onBookView ? 'rgb(36, 41, 46)' : 'black'} padding={onBookView ? '14px' : null}/>
       <Flex
