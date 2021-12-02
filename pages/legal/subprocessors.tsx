@@ -21,7 +21,9 @@ const StyledId = styled.div`
   top: -80px;
 `
 
-export default function TOS() {
+const marginTops = ['74px !important', '74px !important', '100px !important', '91px !important']
+
+export default function Subprocessors() {
   return (
     <>
       <Head  title='Subprocessors • Full Context Development'/>
@@ -31,6 +33,7 @@ export default function TOS() {
         direction='column'
         align='center'
         fontFamily='Inter,"Trebuchet MS",Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+        mt={marginTops}
       >
         <Text
           textAlign='center'
@@ -67,7 +70,7 @@ export default function TOS() {
             fontStyle='italic'
             fontFamily='sans-serif'
           >
-            Effective date: September 1, 2021
+            Effective date: December 1, 2021
           </Text>
         </Flex>
 

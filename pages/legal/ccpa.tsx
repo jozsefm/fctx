@@ -34,7 +34,9 @@ const ItalicText = styled.p`
   }
 `
 
-export default function PrivacyPolicy() {
+const marginTops = ['74px !important', '74px !important', '100px !important', '91px !important']
+
+export default function CCPA() {
   return (
     <>
       <Head  title='Privacy Policy • Full Context Development'/>
@@ -44,6 +46,7 @@ export default function PrivacyPolicy() {
         direction='column'
         align='center'
         fontFamily='Inter,"Trebuchet MS",Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+        mt={marginTops}
       >
         <Text
           textAlign='center'
@@ -65,7 +68,7 @@ export default function PrivacyPolicy() {
             <Icon as={RiChatPrivateLine} />
           </Text>
           <ItalicText>
-            Effective date: September 1, 2021
+            Effective date: December 1, 2021
           </ItalicText>
         </Flex>
 

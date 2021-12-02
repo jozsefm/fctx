@@ -28,6 +28,8 @@ export default function AccessLink() {
     return { state, hash: decodedHash }
   }, [])
 
+  const marginTops = ['74px !important', '74px !important', '100px !important', '91px !important']
+
   return (
     <>
       <Head title='New Access Link • Full Context Development'/>
@@ -37,6 +39,7 @@ export default function AccessLink() {
         direction='column'
         align='center'
         fontFamily='Inter,"Trebuchet MS",Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+        mt={marginTops}
       >
         <Text
           textAlign='center'

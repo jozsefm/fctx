@@ -15,7 +15,9 @@ const textP20 = {base: '0 20px', md: '0'}
 const introIconFs = {base: '2rem', md: '3rem'}
 const introHeaderFs = {base: '1.5rem', md: '1.8rem'}
 const sidenoterFs = {base: '0.9rem', md: '1rem'}
-const introTextFs = {base: '1.1rem', md: '16px'}
+const introTextFs = { base: '1.1rem', md: '16px' }
+
+const marginTops = ['74px !important', '74px !important', '100px !important', '91px !important']
 
 export default function Features() {
   return (
@@ -27,6 +29,7 @@ export default function Features() {
         direction='column'
         align='center'
         fontFamily='Inter,"Trebuchet MS",Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+        mt={marginTops}
       >
         <Text
           textAlign='center'

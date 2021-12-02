@@ -13,6 +13,8 @@ const introHeaderFs = { base: '1.5rem', md: '1.8rem' }
 const introTextFs = { base: '1rem', md: '16px' }
 const listFs = { base: '0.95rem', md: '16px' }
 
+const marginTops = ['74px !important', '74px !important', '100px !important', '91px !important']
+
 export default function TOS() {
   return (
     <>
@@ -23,6 +25,7 @@ export default function TOS() {
         direction='column'
         align='center'
         fontFamily='Inter,sans-serif'
+        mt={marginTops}
       >
         <Text
           textAlign='center'
@@ -60,7 +63,7 @@ export default function TOS() {
             fontStyle='italic'
             fontFamily='sans-serif'
           >
-            Effective date: September 1, 2021
+            Effective date: December 1, 2021
           </Text>
         </Flex>
 

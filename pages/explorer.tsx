@@ -33,7 +33,7 @@ export const getServerSideProps = withSession(async function (props) {
   }
 } as SSRHandlerWithSession)
 
-const titleM = { base: '60px auto 25px auto', md: '25px auto 0 auto' }
+const titleM = { base: '50px auto 25px auto', md: '25px auto 0 auto' }
 const sloganFontSize = { base: '1.2rem', md: '1.5rem' }
 const textFontSize = { base: '.9rem', md: '1.1rem' }
 const textW90 = { base: '90%', md: '100%' }
@@ -43,7 +43,9 @@ const layoutDir: any = {base: 'column-reverse', md: 'row'}
 const layoutPadding = {base: '15px', md: '60px'}
 const graphTitleFs = {base: 'md', md: 'xl'}
 const descBoxMr = {base: '0', md: '40px'}
-const descBoxW = {base: '100%', md: '60%'}
+const descBoxW = { base: '100%', md: '60%' }
+
+const marginTops = ['74px !important', '74px !important', '100px !important', '91px !important']
 
 export default function Explorer({ loggedIn, error }) {
   const [contextItem, setCtxItem] = useState(null)
@@ -81,6 +83,7 @@ export default function Explorer({ loggedIn, error }) {
         align='center'
         fontFamily='Inter,"Trebuchet MS",Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
         mb='100px'
+        mt={marginTops}
       >
         <Text
           textAlign='center'

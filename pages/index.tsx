@@ -23,24 +23,14 @@ import { HiBookOpen, HiOutlineUserGroup } from 'react-icons/hi'
 import { News } from 'components/News'
 import { Fade } from 'react-awesome-reveal'
 import { NextSeo } from 'next-seo'
+import TopBackground from 'components/TopBackground'
 
 const fontSizes = ['2.7rem', '2.9rem', '65px', '80px']
 const insideFontSizes = ['2.7rem', '2.9rem', '60px', '70px']
 const headingLh = ['2.8rem', '3.1rem', '68px', '83px']
-const headingTextStyles = {
-  ['-webkit-background-clip']: 'text',
-  ['background-clip']: 'text',
-  ['-webkit-box-decoration-break']: 'clone',
-  ['box-decoration-break']: 'clone',
-  ['-webkit-text-fill-color']: 'transparent',
-}
 const earlyAccessFs = { base: '16px' }
 const earlyAccessLh = { base: '18px' }
 const earlyAccessMt = { base: '20px', lg: '25px' }
-const featuresWrapper = {
-  ['-webkit-box-pack']: 'justify',
-  ['-webkit-font-smoothing']: 'antialiased',
-}
 const headingMts = {base: null, lg: '25px'}
 const sloganFontSize = { base: '1.7rem', md: '36px' }
 const textW80 = {base: '80%', md: '100%'}
@@ -164,6 +154,9 @@ const Quote = styled.div`
   }
 `
 const FeaturesWrapper = styled(Flex)`
+  -webkit-box-pack: justify;
+  -webkit-font-smoothing: antialiased;
+
   .animation-content {
     width: 100%;
     margin: 15px 0px 30px;
@@ -216,6 +209,12 @@ const ColLowerText = styled.p`
   padding: 0px 10px;
   margin: 0px;
 `
+const PageWrapper = styled(Flex)`
+  .heading-text {
+    box-decoration-break: clone;
+    -webkit-text-fill-color: transparent;
+  }
+`
 
 const indexSEO = {
   title: "Full Context Development",
@@ -227,6 +226,8 @@ const indexSEO = {
     description: 'Where software engingeers can learn the art of tech decisions',
   },
 }
+
+const marginTop = ['87px !important', '87px !important', '100px !important', '91px !important']
 
 export default function Index() {
   const { user } = useContext(UserContext)
@@ -241,14 +242,16 @@ export default function Index() {
     <>
       <NextSeo {...indexSEO} />
       {!user.loggedIn && (
-        <Flex
+        <PageWrapper
           h='auto'
           w='100%'
+          mt={marginTop}
           bg='transparent'
           direction='column'
           align='center'
           fontFamily='Inter,"Trebuchet MS",Roboto,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
         >
+          <TopBackground isMobile={isMobile}/>
           <Heading
             maxW='1200px'
             minH={titleMinH}
@@ -263,7 +266,8 @@ export default function Index() {
             textDecoration='none'
             bg='linear-gradient(-70deg,#a2facf,#64acff)'
             bgClip='text'
-            {...(headingTextStyles)}
+            className='heading-text'
+            zIndex='1'
           >
             Full Context Software Development
           </Heading>
@@ -277,7 +281,7 @@ export default function Index() {
             fontWeight='700'
             textDecoration='none'
             color='#81d1e8'
-            {...(headingTextStyles)}
+            zIndex='1'
           >
             EARLY ACCESS
           </Heading>
@@ -325,7 +329,6 @@ export default function Index() {
               margin='0 auto'
               textShadow='rgb(0 0 0 / 0%) 1px 1px 1px'
               fontFamily='Roboto, sans-serif'
-              {...(featuresWrapper)}
             >
               <Fade className='animation-content' direction={isMobile? 'left': 'up'} triggerOnce duration={400} delay={1700}>
                 <div>
@@ -893,13 +896,14 @@ export default function Index() {
           <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff' id='newsletter'>
             <NewsletterCard />
           </Flex>
-        </Flex>
+        </PageWrapper>
       )}
       {user.loggedIn && (
-        <Flex
+        <PageWrapper
           h='auto'
           w='100%'
           mb='100px'
+          mt={marginTop}
           bg='transparent'
           direction='column'
           align='center'
@@ -917,7 +921,8 @@ export default function Index() {
             textDecoration='none'
             bg='linear-gradient(-70deg,#a2facf,#64acff)'
             bgClip='text'
-            {...(headingTextStyles)}
+            className='heading-text'
+            zIndex='1'
           >
             Welcome inside
           </Heading>
@@ -938,7 +943,7 @@ export default function Index() {
             </Flex>
           </Flex>
 
-        </Flex>
+        </PageWrapper>
       )}
     </>
   )

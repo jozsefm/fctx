@@ -120,6 +120,8 @@ const pagePaddingX = { base: '2', md: '0' }
 const contentPl = { base: '10px', md: '20px' }
 const buttonsMinW = { base: '70px', md: '80px' }
 
+const marginTops = ['74px !important', '74px !important', '100px !important', '91px !important']
+
 export default function MyAccount({ data, error }) {
   const [ profile, setProfile ]: [any, any] = useState(error ? {} : {
     name: data.name,
@@ -387,7 +389,7 @@ export default function MyAccount({ data, error }) {
 
   return <>
     <Head title='My Account • Full Context Development' />
-    <Flex minW={pageMinW} maxW={pageMaxW} px={pagePaddingX} justifyContent='center' align='center' flexDir='column'>
+    <Flex minW={pageMinW} maxW={pageMaxW} px={pagePaddingX} justifyContent='center' align='center' flexDir='column' mt={marginTops}>
       {error
         ? <Heading as='h1' size='md' color='black' textAlign={errorTA} mt='50px' maxW='600px' px='10px'>
             <Text>The system encontered an error while fetching your profile data. Please try again and if the problem persists <CustomLink b={6} h={26} to='/support'>contact support</CustomLink>.</Text>

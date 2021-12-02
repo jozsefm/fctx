@@ -62,6 +62,7 @@ import { useRouter } from 'next/router'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { CustomLink } from 'components/CustomLink'
 import { CgSun } from 'react-icons/cg'
+import TopBackground from 'components/TopBackground'
 
 const SignupButton = styled(Button)`
   min-width: 100px;
@@ -184,6 +185,7 @@ const thanksPadding = { base: '0', lg: null }
 const descriptionBg = ['transparent']
 const descIconSize = { base: '1.8rem', lg: '2.5rem'}
 const marginTopsNotAtTop = ['63px', '63px']
+const marginTops = ['74px !important', '74px !important', '100px !important', '91px !important']
 const accountInfoInit = { email: '', type: '', quantity: '', name: '', teamName: '' }
 
 const eventCallback = (data) => {
@@ -201,6 +203,8 @@ const eventCallback = (data) => {
   win.FCD.setTax(tax)
   win.FCD.setTotal(total)
 }
+
+const mobileBackgroundHeight = { accountType: '530px', account: '320px', finishSignup: '375px' }
 
 export default function Signup() {
   const membersRef: Ref<HTMLInputElement> = useRef()
@@ -237,7 +241,7 @@ export default function Signup() {
   const [signupIssues, setSignupIssues] = useState(null)
   const [showIssues, setShowIssues] = useState(true)
   const [mobileStep, setMobileStep] = useState(1)
-  const { setBgView } = useContext(BackgroundContext)
+  const { bgView, setBgView } = useContext(BackgroundContext)
   const [cartOpen, setCartOpen] = useState(false)
   const [ loginHash, setLoginHash ] = useState(null)
 
@@ -572,10 +576,11 @@ export default function Signup() {
   }, [cartOpen])
   
   return (
-    <Box w='100%' mb={!isMobile ? '120px' : null} minH={mobileStep === 0 ? '525px' : mobileStep === 3 ? '770px' : '570px'} mt={isMobile && currentPage !== 3 ? '75px' : null}>
+    <Box w='100%' mb={!isMobile ? '120px' : null} minH={mobileStep === 0 ? '525px' : mobileStep === 3 ? '770px' : '570px'} mt={isMobile && currentPage !== 3 ? '75px' : marginTops}>
       <Head title='Signup • Full Context Development'>
         <script src="https://cdn.paddle.com/paddle/paddle.js" async />
       </Head>
+      <TopBackground isMobile={isMobile} top='266px' height='425px' mHeight={mobileBackgroundHeight[bgView]}/>
       {isMobile && currentPage !== 3 && <Flex w='100%' h={!cartOpen ? '60px' : accountType === 'team' ? '260px' : '220px'} align='flex-start' justify='space-between' pos='fixed' top={marginTopsNotAtTop} transition='top 0.5s ease-in-out, height 0.2s ease-out' zIndex='2' bg='#215dcce6' p='18px 20px 0 20px' backdropFilter='blur(3px)' wrap='wrap'>
         <Flex w={mobileStep === 3 ? '60%' : '90%'} align='center'>
           <Text color='white'>Sign up</Text>

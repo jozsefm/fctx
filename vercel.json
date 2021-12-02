@@ -85,7 +85,7 @@
 		"pages/api/team.ts": {
 			"memory": 256
 		},
-		"pages/book/[page].ts": {
+		"pages/book/*.tsx": {
 			"memory": 256
 		}
 	}

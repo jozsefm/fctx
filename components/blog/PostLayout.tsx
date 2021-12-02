@@ -72,6 +72,8 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, chil
       <Head title={`${title} • Blog • Full Context Development`} />
       <Flex
         h='auto'
+        minH='100vh'
+        mt='0'
         w='100%'
         direction='column'
         align='center'

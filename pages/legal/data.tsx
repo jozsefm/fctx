@@ -33,6 +33,8 @@ const Italic = styled.p`
   }
 `
 
+const marginTops = ['74px !important', '74px !important', '100px !important', '91px !important']
+
 export default function DataProtectionAgreement() {
   return (
     <>
@@ -43,6 +45,7 @@ export default function DataProtectionAgreement() {
         direction='column'
         align='center'
         fontFamily='Inter,"Trebuchet MS",Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+        mt={marginTops}
       >
         <Text
           textAlign='center'
@@ -68,7 +71,7 @@ export default function DataProtectionAgreement() {
             in <CustomLink to='#definitions'>Section 1.</CustomLink> of this document, unless otherwise noted here.
           </Text>
           <Italic>
-            These terms apply to all our Users.
+            These terms apply to all our Users. Effective date: December 1, 2021
           </Italic>
         </Flex>
 

@@ -20,6 +20,8 @@ const ContentFooter = styled(Flex)`
   color: gray;
 `
 
+const marginTops = ['114px !important', '134px !important', '160px !important', '151px !important']
+
 export default function Unsubscribe() {
   const [error, setErrorState] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -57,7 +59,7 @@ export default function Unsubscribe() {
   return (
     <>
       <Head title={`Confirm Subscription • Full Context Development`} />
-      <Heading as="h1" size="lg" color='black' mb={['40px', '60px']} mt={['40px', '60px']}>
+      <Heading as="h1" size="lg" color='black' mb={['40px', '60px']} mt={marginTops}>
         {error ? 'UNSUBSCRIBING FAILED 😓' : !done || loading ? 'CANCEL SUBSCRIPTION' : 'SUBSCRIPTION CANCELLED 📪'}
       </Heading>
       {error && <>

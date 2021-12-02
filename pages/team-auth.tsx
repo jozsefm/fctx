@@ -23,6 +23,8 @@ const progress = {
   SUCCESS: 'SUCCESS'
 }
 
+const marginTops = ['74px !important', '74px !important', '100px !important', '91px !important']
+
 export default function TeamAuth() {
   const [code, setCode] = useState(false)
   const [current, setCurrent] = useState(progress.INITIAL)
@@ -82,6 +84,7 @@ export default function TeamAuth() {
         direction='column'
         align='center'
         fontFamily='Inter,"Trebuchet MS",Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+        mt={marginTops}
       >
         <Text
           textAlign='center'

@@ -17,7 +17,9 @@ const introHeaderFs = {base: '1.5rem', md: '1.8rem'}
 const contactTypesFs = {base: '1.1rem', md: '1.2rem'}
 const contactTextFs = { base: '0.9rem', md: '0.9rem' }
 const contactTypesAlign = {base: 'center', md: 'flex-start'}
-const contactLineHeight = {base: '24px', md: '32px'}
+const contactLineHeight = { base: '24px', md: '32px' }
+
+const marginTops = ['74px !important', '74px !important', '100px !important', '91px !important']
 
 export default function Features() {
   return (
@@ -30,6 +32,7 @@ export default function Features() {
         align='center'
         fontFamily='Inter,"Trebuchet MS",Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
         mb='100px'
+        mt={marginTops}
       >
         <Text
           textAlign='center'

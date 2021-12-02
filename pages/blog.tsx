@@ -26,6 +26,8 @@ const blogSEO = {
   }
 }
 
+const marginTops = ['64px !important', '64px !important', '100px !important', '91px !important']
+
 const ArticleList = ({ encodedSvgs }) => {
   const { setBgView } = useContext(BackgroundContext)
 
@@ -34,7 +36,7 @@ const ArticleList = ({ encodedSvgs }) => {
   }, [])
 
   return (
-    <Container maxW={'7xl'} p={mainP}>
+    <Container maxW={'7xl'} p={mainP} minH='100vh' mt={marginTops}>
       <NextSeo {...blogSEO} />
       <Heading as='h1' mb={titleMb}>Full Context Development Blog</Heading>
       <BlogPost
