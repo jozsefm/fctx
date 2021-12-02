@@ -49,6 +49,7 @@ export default function SiteLayout(props) {
       align='center'
       w='100%'
       h='100%'
+      minH='100vh'
       css={siteMinH}
       mb={isMobile ? null : footerHeight}
       background={router.pathname === '/' && user.loggedIn ? 'black' : 'white'}
