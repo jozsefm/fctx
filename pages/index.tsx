@@ -251,7 +251,7 @@ export default function Index() {
           align='center'
           fontFamily='Inter,"Trebuchet MS",Roboto,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
         >
-          <TopBackground isMobile={isMobile}/>
+          <TopBackground />
           <Heading
             maxW='1200px'
             minH={titleMinH}

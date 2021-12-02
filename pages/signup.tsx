@@ -580,7 +580,7 @@ export default function Signup() {
       <Head title='Signup • Full Context Development'>
         <script src="https://cdn.paddle.com/paddle/paddle.js" async />
       </Head>
-      <TopBackground isMobile={isMobile} top='266px' height='425px' mHeight={mobileBackgroundHeight[bgView]}/>
+      <TopBackground top='266px' height='425px' mHeight={mobileBackgroundHeight[bgView]}/>
       {isMobile && currentPage !== 3 && <Flex w='100%' h={!cartOpen ? '60px' : accountType === 'team' ? '260px' : '220px'} align='flex-start' justify='space-between' pos='fixed' top={marginTopsNotAtTop} transition='top 0.5s ease-in-out, height 0.2s ease-out' zIndex='2' bg='#215dcce6' p='18px 20px 0 20px' backdropFilter='blur(3px)' wrap='wrap'>
         <Flex w={mobileStep === 3 ? '60%' : '90%'} align='center'>
           <Text color='white'>Sign up</Text>
