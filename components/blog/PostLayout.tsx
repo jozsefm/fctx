@@ -72,7 +72,6 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, chil
       <Head title={`${title} • Blog • Full Context Development`} />
       <Flex
         h='auto'
-        minH='100vh'
         mt='0'
         w='100%'
         direction='column'
@@ -84,6 +83,7 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, chil
           w='100%'
           h={headerH}
           minH='290px'
+          maxH='90vh'
           direction='column'
           align='center'
           justify='flex-start'
@@ -117,11 +117,12 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, chil
           />
         </Flex>
 
-        <Flex position='relative' w='100%' minH='100vh' align='flex-start' justify='space-evenly' direction='row' zIndex='1'>
+        <Flex position='relative' w='100%' align='flex-start' justify='space-evenly' direction='row' zIndex='1'>
           <LayoutFixer />
           <Flex
             maxW='940px'
             w={contentW}
+            minH='100vh'
             direction='column'
             align='center'
             mb='70px'

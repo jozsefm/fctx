@@ -244,6 +244,7 @@ export default function Index() {
       {!user.loggedIn && (
         <PageWrapper
           h='auto'
+          minH='100vh'
           w='100%'
           mt={marginTop}
           bg='transparent'
@@ -902,6 +903,7 @@ export default function Index() {
         <PageWrapper
           h='auto'
           w='100%'
+          minH='100vh'
           mb='100px'
           mt={marginTop}
           bg='transparent'
