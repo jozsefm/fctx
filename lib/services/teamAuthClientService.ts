@@ -7,7 +7,7 @@ export const initCode = async () => {
       method: 'GET',
     }
 
-    if (process.env.NEXT_PUBLIC_DEV) {
+    if (process.env.NEXT_PUBLIC_DEV !== 'false') {
       options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
     }
 
@@ -38,7 +38,7 @@ export const submitCode = async ({ code }) => {
       })
     }
 
-    if (process.env.NEXT_PUBLIC_DEV) {
+    if (process.env.NEXT_PUBLIC_DEV !== 'false') {
       options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
     }
 

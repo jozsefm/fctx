@@ -19,7 +19,7 @@ export const clientSignup = async (data): Promise<{ error?: string; message?: st
       }) 
     }
 
-    if (process.env.NEXT_PUBLIC_DEV) {
+    if (process.env.NEXT_PUBLIC_DEV !== 'false') {
       options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
     }
 
@@ -47,7 +47,7 @@ export const checkAccountData = async (data): Promise<{ error?: string; message?
       }) 
     }
 
-    if (process.env.NEXT_PUBLIC_DEV) {
+    if (process.env.NEXT_PUBLIC_DEV !== 'false') {
       options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
     }
 

@@ -25,7 +25,7 @@ export const newsletterAction = async (action, data, token?): Promise<{ error?: 
       }) 
     }
 
-    if (process.env.NEXT_PUBLIC_DEV) {
+    if (process.env.NEXT_PUBLIC_DEV !== 'false') {
       options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
     }
 

@@ -378,18 +378,18 @@ export default function Signup() {
     const waitForPaddleAndSetup = () => {
       const Paddle = (window as any).Paddle
       if (Paddle) {
-        // if (process.env.NEXT_PUBLIC_DEV) {
-        //   Paddle.Environment.set('sandbox')
-        //   Paddle.Setup({
-        //     vendor: 2447,
-        //     eventCallback
-        //   })
-        // } else {
-        //   Paddle.Setup({
-        //     vendor: 117982,
-        //     eventCallback
-        //   })
-        // }
+        if (process.env.NEXT_PUBLIC_DEV !== 'false') {
+          Paddle.Environment.set('sandbox')
+          Paddle.Setup({
+            vendor: 2447,
+            eventCallback
+          })
+        } else {
+          Paddle.Setup({
+            vendor: 117982,
+            eventCallback
+          })
+        }
         Paddle.Setup({
           vendor: 117982,
           eventCallback
@@ -486,7 +486,7 @@ export default function Signup() {
         method: 'inline',
         email,
         title: `Full Context Software Development Book - ${type === 'team' ? 'Team' : 'Personal'} Access`,
-        product: getProductId(type, quantity /*, process.env.NEXT_PUBLIC_DEV */) ,
+        product: getProductId(type, quantity, process.env.NEXT_PUBLIC_DEV !== 'false'),
         allowQuantity: type === 'team',
         quantity: type === 'team' ? quantity : 1,
         disableLogout: true,
@@ -498,6 +498,7 @@ export default function Signup() {
 
       setInitCheckout(false)
     }
+    console.log(process?.env?.NEXT_PUBLIC_DEV, process.env.NEXT_PUBLIC_DEV === 'false')
   }, [initCheckout, accountData])
 
   const onPrevStepClick = useCallback(() => {
@@ -1035,7 +1036,7 @@ const getMemberPrice = (memberCount) => {
   return 23
 }
 
-const getProductId = (type, quantiy, isDev = false) => {
+const getProductId = (type, quantiy, isDev) => {
   if (type === 'personal') {
     return isDev ? 12736 : 744850
   } else {

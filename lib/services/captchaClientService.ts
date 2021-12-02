@@ -7,7 +7,7 @@ export const getQuestion = async () => {
       method: 'GET',
     }
 
-    if (process.env.NEXT_PUBLIC_DEV) {
+    if (process.env.NEXT_PUBLIC_DEV !== 'false') {
       options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
     }
 
@@ -31,7 +31,7 @@ export const sendAnswer = async (number, answer, action, data) => {
       }) 
     }
 
-    if (process.env.NEXT_PUBLIC_DEV) {
+    if (process.env.NEXT_PUBLIC_DEV !== 'false') {
       options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
     }
 

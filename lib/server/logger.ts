@@ -1,6 +1,6 @@
 const type = 'event'
 export function sendLog({ worker, message, action, error, severity, ...rest }: any) {
-  if (process.env.NEXT_PUBLIC_DEV) {
+  if (process.env.NEXT_PUBLIC_DEV !== 'false') {
     console.log(`log: ${message} - in: ${worker} API${action ? ', action: ' + action : ''}${error ? '. Error: ' + (JSON.stringify(Boolean(error.stack) ? error.stack : error)) : ''}`)
   }
 

@@ -19,7 +19,7 @@ export const getProfile = async (force?: boolean): Promise<{ error?: string; ema
         method: 'POST', 
       }
   
-      if (process.env.NEXT_PUBLIC_DEV) {
+      if (process.env.NEXT_PUBLIC_DEV !== 'false') {
         options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
       }
   
@@ -57,7 +57,7 @@ export const updateUserName = async (name): Promise<{ error?: string; }> => {
       }) 
     }
 
-    if (process.env.NEXT_PUBLIC_DEV) {
+    if (process.env.NEXT_PUBLIC_DEV !== 'false') {
       options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
     }
 
@@ -83,7 +83,7 @@ export const updateEmailAddress = async (email): Promise<any> => {
       }) 
     }
 
-    if (process.env.NEXT_PUBLIC_DEV) {
+    if (process.env.NEXT_PUBLIC_DEV !== 'false') {
       options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
     }
 
@@ -107,7 +107,7 @@ export const cancelEmailChange = async (): Promise<any> => {
       method: 'POST'
     }
 
-    if (process.env.NEXT_PUBLIC_DEV) {
+    if (process.env.NEXT_PUBLIC_DEV !== 'false') {
       options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
     }
 
@@ -131,7 +131,7 @@ export const deleteAccount = async (): Promise<any> => {
       method: 'POST'
     }
 
-    if (process.env.NEXT_PUBLIC_DEV) {
+    if (process.env.NEXT_PUBLIC_DEV !== 'false') {
       options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
     }
 

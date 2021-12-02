@@ -124,11 +124,11 @@ export default async function (req: NextApiRequest & { session?: Session }, res:
               credentials: 'include'
             }
         
-            if (process.env.NEXT_PUBLIC_DEV) {
+            if (process.env.NEXT_PUBLIC_DEV !== 'false') {
               options.headers['x-dev-authorized'] = process.env.NEXT_PUBLIC_DEV_API_KEY
             }
         
-            const result = await fetch(`https://www.fullcontextdevelopment.com/api/account/reset`, options)
+            const result = await fetch(`https://www.fullcontextdevelopment.com/api/account/reset`, options) // TODO refactor to simply use as a function here instead of API call
             const { message } = await result.json()
             return res.status(result.status).json({ result: 'CORRECT', message })
           } catch (error) {
