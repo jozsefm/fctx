@@ -12,7 +12,7 @@ export const mapNotionImageUrl = (url: string, block: Block, pageId: string) => 
   if (pageImages) {
     const originalImageNames = Object.keys(pageImages)
     const originalImage = originalImageNames.filter((name) => url.includes(name))
-    console.log(pageImages[originalImage])
+    // console.log(pageImages[originalImage])
     return pageImages[originalImage]
   }
 

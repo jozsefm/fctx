@@ -289,6 +289,8 @@ const afterNavMobileBgCover = {
   zIndex: 9999
 }
 
+const innerW = { base: '100%', md: 'auto'}
+
 const Header = (props) => {
   const { background, padding, fontStyles, bookView, atTop } = props
   const { user, setLoggedOut } = useContext(UserContext)
@@ -420,7 +422,7 @@ const Header = (props) => {
       _before={isMobile && showMenu ? beforeNavMobileBgCover : null}
       _after={isMobile && showMenu ? afterNavMobileBgCover : null}
     >
-      <Flex align='center' justify='space-between' w={isMobile ? '100%' : null}>
+      <Flex align='center' justify='space-between' w={innerW}>
         <Logo
           fontSize={isMobile ? '1.1rem' : null}
           logoSize={menuState.ls}

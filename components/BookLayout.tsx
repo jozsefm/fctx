@@ -18,6 +18,7 @@ import {
   AlertDialogOverlay,
   useDisclosure,
   AlertDialogCloseButton,
+  Textarea,
 } from '@chakra-ui/react'
 import { IoSunnyOutline, IoMoonSharp } from 'react-icons/io5'
 import { FaBook, FaBookReader } from 'react-icons/fa'
@@ -423,6 +424,7 @@ export default function BookLayout({children}) {
   const TOC = useRef([])
   const contentRef: any = useRef()
   const customNotionTopBarRef: any = useRef()
+  const textAreaRef: any = useRef()
   const notionHeaderRef: any = useRef()
   const router = useRouter()
   const darkMode = useDarkMode(false)
@@ -439,6 +441,17 @@ export default function BookLayout({children}) {
   const feedbackRef = useRef()
   const cancelRef = useRef()
   const [chapter, setChapter] = useState(null)
+  const [showTextArea, setShowTextArea] = useState(false)
+
+  useEffect(() => {
+    if (chapter === 'chapter-1') {
+      setShowTextArea(true)
+      const inputTarget = document.querySelector('a[href="https://fullcontextdevelopment.com/links/1"]')
+      if (inputTarget) {
+        inputTarget.parentNode.replaceChild(textAreaRef.current, inputTarget)
+      }
+    }
+  }, [chapter]) 
 
   const lockedContent = useMemo(() => {
     let page = (router.asPath as string).replace('/book/', '')
@@ -710,6 +723,7 @@ export default function BookLayout({children}) {
             }
           </Button>
         </Box>
+        <Textarea placeholder='I would be extra happy if you could use this field and by doing so allowing me to use your answer anonimously.' ref={textAreaRef} display={showTextArea ? 'block' : 'none'} maxlength='1500'/>
       </Flex>
 
       <AlertDialog
