@@ -498,7 +498,6 @@ export default function Signup() {
 
       setInitCheckout(false)
     }
-    console.log(process?.env?.NEXT_PUBLIC_DEV, process.env.NEXT_PUBLIC_DEV === 'false')
   }, [initCheckout, accountData])
 
   const onPrevStepClick = useCallback(() => {

@@ -114,7 +114,7 @@ export default function Post() {
         <Paragraph>
           For more in-depth introduction check out the <CustomLink to='/'>landing page</CustomLink> or the <CustomLink to='/book/intro'>Intro chapter</CustomLink>.
           The book <CustomLink to='/book'>overview</CustomLink> describes the entire system,
-          just as the first 2 <CustomLink to='/book/chapter-1'>free chapters</CustomLink>. For the complete experience, you can already <CustomLink to='/signup'>sign up</CustomLink>.
+          just as the first <CustomLink to='/book/chapter-1'>3 free chapters</CustomLink>. For the complete experience, you can already <CustomLink to='/signup'>sign up</CustomLink>.
           And there's an interactive <CustomLink to='/explorer'>graph</CustomLink> that shows some of the basic elements and connections of the Full Context.
         </Paragraph>
       </>

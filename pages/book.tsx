@@ -127,18 +127,6 @@ export default function BookOverview() {
         />
         <ChapterOverview
           config={navConfig[6]}
-          description={`Here you will learn not only about the ways we have to create positive experiences for the users
-          but all the technical details how we actually implement that (even unknowingly) with the everyday work wo do.
-          Rest assured it's relevant to all engineers regardless of specialization.`}
-          time={`${Math.ceil( 7332 / 300)} min`}
-          date='Nov. 11, 2021'
-          version='Initial Draft'
-          progress='75'
-          enjoy='80'
-          theop='70'
-        />
-        <ChapterOverview
-          config={navConfig[7]}
           description={`This chapter introduces how to view the software you create as a product, what defines it's quality
           in this regard and summarizes all the ways the different technical attributes affect it. It also connects everything discussed
           in the previous 2 chapters with this topic to offer a systemic overview of our influence over the users.`}
@@ -148,6 +136,18 @@ export default function BookOverview() {
           progress='40'
           enjoy='85'
           theop='75'
+        />
+        <ChapterOverview
+          config={navConfig[7]}
+          description={`Here you will learn not only about the ways we have to create positive experiences for the users
+          but all the technical details how we actually implement that (even unknowingly) with the everyday work wo do.
+          Rest assured it's relevant to all engineers regardless of specialization.`}
+          time={`${Math.ceil( 7332 / 300)} min`}
+          date='Nov. 11, 2021'
+          version='Initial Draft'
+          progress='75'
+          enjoy='80'
+          theop='70'
         />
         <ChapterOverview
           config={navConfig[8]}

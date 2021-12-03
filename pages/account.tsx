@@ -191,8 +191,9 @@ export default function MyAccount({ data, error }) {
       onMouseLeave={closeTooltip}
       onClick={onSaveName}
       disabled={!isNameValid || !isNameValidated}
+      isLoading={savingName}
     />
-  }, [isNameValidated, isNameValid])
+  }, [isNameValidated, isNameValid, savingName])
   
   const CancelNameChangesRenderFn = useCallback((openTooltip, closeTooltip) => {
     return <ActionButton
@@ -228,8 +229,9 @@ export default function MyAccount({ data, error }) {
       onMouseLeave={closeTooltip}
       onClick={onSaveEmail}
       disabled={!isEmailValid || !isEmailValidated}
+      isLoading={savingEmail}
     />
-  }, [isEmailValidated, isEmailValid])
+  }, [isEmailValidated, isEmailValid, savingEmail])
   
   const CancelEmailChangesRenderFn = useCallback((openTooltip, closeTooltip) => {
     return <ActionButton
@@ -446,7 +448,6 @@ export default function MyAccount({ data, error }) {
                               pr={savingName ? '40px' : null}
                             />
                           </InputGroup>
-                          {savingName ? <InputRightElement padding='8px 10px 0 0' children={<Spinner color='blue.600' size='md' />} /> : null }
                           <FormErrorMessage>The name is missing or invalid</FormErrorMessage>
                         </FormControl>
                       </>
@@ -460,7 +461,7 @@ export default function MyAccount({ data, error }) {
                   justify='flex-end'
                 >{
                   editingName
-                    ? !savingName ? <>
+                    ? <>
                         {!isNameValid || !isNameValidated ? SaveNameChangesRenderFn(null, null)
                         : <ControlledTooltip
                             label='Save Changes'
@@ -481,7 +482,7 @@ export default function MyAccount({ data, error }) {
                         >
                           {CancelNameChangesRenderFn}
                         </ControlledTooltip>
-                      </> : null
+                      </>
                     : <>
                         <ControlledTooltip
                           label='Edit Name'
@@ -531,7 +532,6 @@ export default function MyAccount({ data, error }) {
                             pr={savingEmail ? '40px' : null}
                           />
                         </InputGroup>
-                        {savingEmail ? <InputRightElement padding='8px 10px 0 0' children={<Spinner color='blue.600' size='md' />} /> : null }
                         <FormErrorMessage>The email address is missing or invalid</FormErrorMessage>
                       </FormControl>
                     </>
@@ -548,7 +548,7 @@ export default function MyAccount({ data, error }) {
                   justify='flex-end'
                 >{
                   editingEmail
-                  ? !savingEmail ? <>
+                ?   <>
                       {!isEmailValid || !isEmailValidated ? SaveEmailChangesRenderFn(null, null)
                       : <ControlledTooltip
                           label='Save Changes'
@@ -569,7 +569,7 @@ export default function MyAccount({ data, error }) {
                       >
                         {CancelEmailChangesRenderFn}
                       </ControlledTooltip>
-                    </> : null
+                    </>
                   : <>
                         {profile.newEmail
                           ? <ControlledTooltip

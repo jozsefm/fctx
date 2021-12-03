@@ -1,12 +1,17 @@
-import { Flex, Text, LinkBox, LinkOverlay, Tag, Icon } from '@chakra-ui/react'
+import { Flex, Text, LinkBox, LinkOverlay, Tag, Icon, Spinner, Box } from '@chakra-ui/react'
 import { VscUnlock } from 'react-icons/vsc'
 import { ExternalLinkIcon } from '@chakra-ui/icons'
 import { ChapterStats } from 'components/book/ChapterStats'
 import { ChapterSub } from 'components/book/ChapterSub'
+import { useCallback, useState } from 'react'
 
 type ChapterOverviewProps = { config, swap?, noAlt?, description, textMinH?, isFree?, restricted?, time, date, version, progress, enjoy, theop }
 
 export const ChapterOverview = ({ config, swap, noAlt, description, textMinH, isFree, restricted, time, date, version, progress, enjoy, theop }: ChapterOverviewProps) => {
+  const [loading, setLoading] = useState(false)
+  const handleClick = useCallback(() => setLoading(true), [])
+
+
   const statProps = { time, date, version, progress, enjoy, theop }
   return (
     <LinkBox
@@ -20,7 +25,11 @@ export const ChapterOverview = ({ config, swap, noAlt, description, textMinH, is
       minH='150px'
       p='20px'
       justifyContent='space-between'
+      onClick={handleClick}
+      pos='relative'
     >
+      {loading ? <Spinner pos='absolute' top='44%' left='44%' size='xl' zIndex='2' color='blue.500' thickness='3px' /> : null}
+      {loading ? <Box pos='absolute' top='0' bottom='0' left='0' right='0' bg='#00000049' zIndex='1' borderRadius='10px' /> : null}
       <Flex direction='column' w='100%'>
         <Flex direction='row' justify='space-between' mt='-8px'>
           <Flex>
