@@ -34,10 +34,4 @@ export const deleteHash = () => {
   return window.localStorage.removeItem('ruaD')
 }
 
-export const storeAnnouncementDismissal = (version) => {
-  window.localStorage.setItem('dismissed', version)
-}
-
-export const getAnnouncementDismissalVersion = () => {
-  return window.localStorage.getItem('dismissed')
-}
+export const getLocalDarkMode = () => window.localStorage.getItem('darkMode')

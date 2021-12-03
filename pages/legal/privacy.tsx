@@ -412,7 +412,7 @@ export default function PrivacyPolicy() {
             Aggregate, non-personally identifying information
           </Text>
           <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
-            At the moment we do not share certain aggregated, non-personally identifying information with others
+            At the moment we <b>do not</b> share certain aggregated, non-personally identifying information with others
             about how our users, collectively, use Full Context Development, or how our users respond to our other offerings.
             We reserve the right to change this with or without notice, at any time.
           </Text>
@@ -534,7 +534,8 @@ export default function PrivacyPolicy() {
             We use cookies solely to provide, secure, and improve our service.
             For example, we use them to keep you logged in, remember your preferences, identify your device for security purposes,
             analyze your use of our service, compile statistical reports, and provide information for future development of Full Context Development.
-            We use our own cookies for analytics purposes, but do not use any third-party analytics service providers.
+            We use <CustomLink to='https://plausible.io/data-policy' target='_blank'>Plausible Analytics</CustomLink> for analytics purposes,
+            which is a GDPR, CCPA and PECR compliant service that doesn't collect any Personal Information.
           </Text>
           <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' w={textW90} p={textP20} mb='10px'>
             By using our service, you agree that we can place these types of cookies on your computer or device.

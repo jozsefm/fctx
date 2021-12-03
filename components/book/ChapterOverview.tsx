@@ -52,7 +52,7 @@ export const ChapterOverview = ({ config, swap, noAlt, description, textMinH, is
 
       <ChapterStats {...statProps} />
       
-      {isFree && restricted && <Tag pos='absolute' bottom='-14px' right='14px' colorScheme='green' boxShadow='md'><Icon as={VscUnlock} mr='5px'/> Free Access</Tag>}
+      {isFree && restricted && <Tag pos='absolute' bottom='-14px' right='14px' colorScheme='green' boxShadow='md' zIndex='2'><Icon as={VscUnlock} mr='5px'/> Free Access</Tag>}
     </LinkBox>
   )
 }

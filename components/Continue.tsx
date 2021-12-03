@@ -2,10 +2,9 @@ import { Flex, Text, Icon, Link } from '@chakra-ui/react'
 import NextLink from 'next/link'
 import { VscUnlock } from 'react-icons/vsc'
 import { LinkButton } from 'elements/Button'
-import useExternalColorModeValue from 'hooks/useExternalColorModeValue'
-import { useContext } from 'react'
-import { UserContext } from 'contexts/UserProvider'
-import { SiMinutemailer } from 'react-icons/si'
+import { useEffect, useMemo, useState } from 'react'
+import { getLocalDarkMode } from 'lib/client/localStorage'
+import useDarkMode from 'use-dark-mode'
 
 const lightAlt = {
   backgroundColor: '#ccc',
@@ -16,12 +15,25 @@ const darkAlt = {
 }
 
 export const ContinueReading = () => {
-  const { user } = useContext(UserContext)
+  const [repaint, triggerRepaint] = useState(false)
+  const isDark = useMemo(() => {
+    const systemSetting = process.browser ? window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)').matches : false : false
+    const userSetting = process.browser ? getLocalDarkMode() : null // local storage also returns null if the value is not found
+    return userSetting !== null ? userSetting === 'true' : systemSetting
+  }, [])
+
+  const darkMode = useDarkMode(isDark)
+
+  useEffect(() => {
+    // this is a hack to force a redrawing of the page with the correct darkMode value
+    // because that doesn't happen for some reason
+    triggerRepaint(true)
+  }, [])
 
   return (
-    <Flex direction='column' justify='flex-start' align='center' color={useExternalColorModeValue('#2f3437', '#f9f9f9')}>
-      <Text textAlign='center' p='0 20px 0 45px' maxW='680px' fontSize='1.6rem' lineHeight='2.1rem'>
-        I'm really happy that you'r interested in learning more about Full Context Software Development!
+    <Flex direction='column' justify='flex-start' align='center' color={darkMode.value ? '#f9f9f9' : '#2f3437'} textOverflow={repaint ? 'unset' : 'initial'}>
+      <Text textAlign='center' p='0 25px 0 25px' maxW='680px' fontSize='1.6rem' lineHeight='2.1rem'>
+        I'm really happy that you're interested in learning more about Full Context Software Development!
       </Text>
       <Text textAlign='center' m='20px 0' maxW='680px' fontSize='2rem' >🔏</Text>
       <Text textAlign='start' p='0 30px 0 45px' maxW='680px'>
@@ -33,16 +45,16 @@ export const ContinueReading = () => {
         pl='30px'
         variant='outline'
         textAlign='center'
-        color={useExternalColorModeValue('#777', '#d6d6d6')}
+        color={darkMode.value ? '#d6d6d6' : '#777'}
         fontWeight='500'
         fontSize='1rem'
         mt='50px'
         shadow='xl'
-        bg={useExternalColorModeValue('#f5f5f5', '#171717')}
-        borderColor={useExternalColorModeValue('#e0e0e0', '#171717')}
+        bg={darkMode.value ? '#171717' : '#f5f5f5'}
+        borderColor={darkMode.value ? '#171717' : '#e0e0e0'}
         minW='280px'
-        _hover={useExternalColorModeValue(lightAlt, darkAlt)}
-        _focus={useExternalColorModeValue(lightAlt, darkAlt)}
+        _hover={darkMode.value ? darkAlt : lightAlt}
+        _focus={darkMode.value ? darkAlt : lightAlt}
       >
         <Icon
           as={VscUnlock}
