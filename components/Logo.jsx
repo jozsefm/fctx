@@ -12,7 +12,9 @@ const logoImgMarginRs = ['0', '0', '10px', '0']
 const logoM = {base: 'none', md: '0 auto'}
 const imageStyle = {'#logo': {
   position: 'absolute',
-  top: '0'
+  top: '0',
+  fontSize: '0',
+  color: 'transparent'
 }}
 
 export default function Logo(props) {
@@ -38,7 +40,6 @@ export default function Logo(props) {
       >
         <Box w={logoSize} pos={logoImgPos} left='0' mr={logoImgMarginRs} sx={imageStyle}>
           <Image id='logo' priority src={bookView ? '/fullctx-round-transparent.svg' : '/fullctx-round.svg'} width={45} height={45} alt='The logo of full context development. A frame that represents the context sorrounding development.'/>
-          {/* <Svg /> */}
         </Box>
         <Text
           display={logoTextDisplay}

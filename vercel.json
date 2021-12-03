@@ -86,7 +86,7 @@
 			"memory": 256
 		},
 		"pages/book/*.tsx": {
-			"memory": 256
+			"memory": 512
 		}
 	}
 }
