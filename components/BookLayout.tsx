@@ -666,6 +666,7 @@ export default function BookLayout({children}) {
       // now it meets the reality so no need to toggle first the first time.
       setShowTOCOnClient(true)
       setFirstToggle(false)
+      setReadMode(false)
     } else {
       setReadMode(!readMode)
     }

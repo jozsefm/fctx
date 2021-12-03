@@ -9,6 +9,7 @@ const logoMarginT = ['5px', '5px', null]
 const logoTextDisplay = ['initial', 'initial', 'none', 'initial']
 const logoImgPos = ['absolute', 'absolute', 'static', 'absolute']
 const logoImgMarginRs = ['0', '0', '10px', '0']
+const logoM = {base: 'none', md: '0 auto'}
 const imageStyle = {'#logo': {
   position: 'absolute',
   top: '0'
@@ -16,13 +17,13 @@ const imageStyle = {'#logo': {
 
 export default function Logo(props) {
   const { logoSize = '45px', showMenu, bookView, ...restProps } = props
-  const { isMobile, isMedium } = useContext(MobileContext)
+  const { isMedium } = useContext(MobileContext)
 
   const textFontSize = props.fontSize || '1rem'
   return (
     <LinkBox
       maxW={logoWidths}
-      m={!isMobile ? '0 auto' : null}
+      m={logoM}
       mt={logoMarginT}
       pos='relative'
       h={bookView && isMedium ? '29px' : null}
