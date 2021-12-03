@@ -34,8 +34,8 @@ export default withSession(async (req, res) => {
   })
 
   const rateLimitConfig = {
-    shortTermLimit: 10,
-    longTermLimit: 20,
+    shortTermLimit: 5,
+    longTermLimit: 10,
     shortTermTTL: 60,
     longTermTTL: 24 * 60 * 60,
     type: 'team-auth',

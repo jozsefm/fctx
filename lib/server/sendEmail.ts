@@ -118,9 +118,8 @@ export const sendResetHash = async (to, name, link) => {
 }
 
 export function getEmailActionData(action, token = null) {
-  const appEnvironment = process.env.VERCEL_URL
   const id = token || uuidv4()
-  const baseUrl = `${process.env.NODE_ENV === 'development' ? 'http://' : 'https://'}${appEnvironment}`
+  const baseUrl = `${process.env.NODE_ENV === 'development' ? 'http://localhost:3000' : 'https://www.fullcontextdevelopment.com'}`
   let link
   if (action === 'confirmSubscribe') {
     link = `${baseUrl}/confirm-subscription?confirmToken=${id}&token=${process.env.EMAIL_TOKEN}`
@@ -138,5 +137,5 @@ export function getEmailActionData(action, token = null) {
     link = `${baseUrl}/api/update-email/${id}?token=${process.env.EMAIL_TOKEN}`
   }
     
-  return { appEnvironment, id, link }
+  return { id, link }
 }
