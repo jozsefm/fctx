@@ -390,10 +390,6 @@ export default function Signup() {
             eventCallback
           })
         }
-        Paddle.Setup({
-          vendor: 117982,
-          eventCallback
-        })
       } else if ( i <= 100 ) {
         setTimeout(waitForPaddleAndSetup, 100)
         i++
@@ -412,7 +408,7 @@ export default function Signup() {
         name: nameRef.current?.value,
         email: emailRef.current?.value,
         teamName: teamNameRef.current?.value,
-        quantity: membersRef.current?.value || '1' // 1 determines if it's a personal account, important!
+        quantity: accountType === 'personal' ? '1' : membersRef.current?.value
       }
       setSignupIssues(null)
       setCheckingAccountData(true)
@@ -485,7 +481,6 @@ export default function Signup() {
       Paddle.Checkout.open({
         method: 'inline',
         email,
-        title: `Full Context Software Development Book - ${type === 'team' ? 'Team' : 'Personal'} Access`,
         product: getProductId(type, quantity, process.env.NEXT_PUBLIC_DEV !== 'false'),
         allowQuantity: type === 'team',
         quantity: type === 'team' ? quantity : 1,
