@@ -230,7 +230,6 @@ export default function Signup() {
   const [subTotal, setSubTotal] = useState(0)
   const [tax, setTax] = useState(0)
   const [total, setTotal] = useState(0)
-  const [initCheckout, setInitCheckout] = useState(false)
   const [isGenerating, setIsGenerating] = useState(true)
   const [revealWelcome, setRevealWelcome] = useState(false)
   const [generationError, setGenerationError] = useState(0)
@@ -260,6 +259,11 @@ export default function Signup() {
     if (at) {
       setAccountType(at === 't' ? 'team' : 'personal')
     }
+
+    const paddleScript = document.createElement('script')
+    paddleScript.src = 'https://cdn.paddle.com/paddle/paddle.js'
+    paddleScript.async = true
+    document.head.appendChild(paddleScript)
 
     return () => {
       win.FCD = null
@@ -366,40 +370,6 @@ export default function Signup() {
       setIsMembersValidated(false)
     }
   }, [signupIssues])
-   
-  const paddleSuccessHandler = useCallback((data) => {
-    setCurrentPage(3)
-
-    finishSignup(data.checkout.id)
-  }, [])
-
-  useEffect(() => {
-    let i = 1
-    const waitForPaddleAndSetup = () => {
-      const Paddle = (window as any).Paddle
-      if (Paddle) {
-        if (process.env.NEXT_PUBLIC_DEV !== 'false') {
-          Paddle.Environment.set('sandbox')
-          Paddle.Setup({
-            vendor: 2447,
-            eventCallback
-          })
-        } else {
-          Paddle.Setup({
-            vendor: 117982,
-            eventCallback
-          })
-        }
-      } else if ( i <= 100 ) {
-        setTimeout(waitForPaddleAndSetup, 100)
-        i++
-      }
-    }
-
-    if (process.browser) {
-      waitForPaddleAndSetup()
-    }
-  }, [])
 
   const toPayClickHandler = useCallback(() => {
     const next = async () => {
@@ -408,7 +378,7 @@ export default function Signup() {
         name: nameRef.current?.value,
         email: emailRef.current?.value,
         teamName: teamNameRef.current?.value,
-        quantity: accountType === 'personal' ? '1' : membersRef.current?.value
+        quantity: membersRef.current?.value || '1'
       }
       setSignupIssues(null)
       setCheckingAccountData(true)
@@ -416,7 +386,6 @@ export default function Signup() {
         email: accountData.email
       })
       setCheckingAccountData(false)
-      console.log(issues)
       if (message) {
         toast({
           title: 'Error',
@@ -436,7 +405,7 @@ export default function Signup() {
         }
       } else {
         const win = window as any
-        win.FCD.accountData = accountData
+        win.FCD.accountData = { ...accountData }
 
         setBgView('accountType')
         setMobileStep(3)
@@ -445,7 +414,41 @@ export default function Signup() {
         setPerMemberPrice(getMemberPrice(accountData.quantity))
         setCurrentPage(2)
         setPaddleLoading(true)
-        setInitCheckout(true)
+
+        const Paddle = win.Paddle
+        if (process.env.NEXT_PUBLIC_DEV !== 'false') {
+          Paddle.Environment.set('sandbox')
+          Paddle.Setup({
+            vendor: 2447,
+            eventCallback
+          })
+        } else {
+          Paddle.Setup({
+            vendor: 117982,
+            eventCallback
+          })
+        }
+        const { email, type, quantity } = accountData
+
+        const checkout = {
+          method: 'inline',
+          email,
+          product: getProductId(type, quantity, process.env.NEXT_PUBLIC_DEV !== 'false'),
+          allowQuantity: false,
+          quantity: type === 'team' ? quantity : 1,
+          disableLogout: true,
+          frameTarget: 'paddle-checkout',
+          frameInitialHeight: 600,
+          frameStyle: 'width:100%; min-width:312px; background-color: white; border: none;',
+          successCallback: (data) => {
+            setCurrentPage(3)
+            finishSignup(data.checkout.id)
+          }, // TODO mmultiple signup requests go out, maybe somehow these listeners doesn't go away...
+        }
+
+        setTimeout(() => {
+          Paddle.Checkout.open(checkout) 
+        }, 1000)
       }
     }
 
@@ -472,28 +475,6 @@ export default function Signup() {
       }
     }
   }, [isTeamNameValid, isMembersValid, isNameValid, isEmailValid, accountType])
-
-  useEffect(() => {
-    if (initCheckout) { // to only run it when the page has rendered the paddle container
-      const Paddle = (window as any).Paddle
-      const { email, type, quantity } = accountData 
-
-      Paddle.Checkout.open({
-        method: 'inline',
-        email,
-        product: getProductId(type, quantity, process.env.NEXT_PUBLIC_DEV !== 'false'),
-        allowQuantity: type === 'team',
-        quantity: type === 'team' ? quantity : 1,
-        disableLogout: true,
-        frameTarget: 'paddle-checkout',
-        frameInitialHeight: 600,
-        frameStyle: 'width:100%; min-width:312px; background-color: white; border: none;',
-        successCallback: paddleSuccessHandler, // TODO mmultiple signup requests go out, maybe somehow these listeners doesn't go away...
-      })
-
-      setInitCheckout(false)
-    }
-  }, [initCheckout, accountData])
 
   const onPrevStepClick = useCallback(() => {
     setCurrentPage(1)
@@ -531,7 +512,7 @@ export default function Signup() {
         isClosable: true,
       })
     }
-  }, [router, accountData, loginHash])
+  }, [router, loginHash])
 
   const forwardMobileStep = useCallback(() => {
     const nextStep = mobileStep + 1
@@ -577,9 +558,7 @@ export default function Signup() {
   
   return (
     <Box w='100%' mb={!isMobile ? '120px' : null} minH={mobileStep === 0 ? '525px' : mobileStep === 3 ? '770px' : '570px'} mt={isMobile && currentPage !== 3 ? mobileMarginTops : marginTops}>
-      <Head title='Signup • Full Context Development'>
-        <script src="https://cdn.paddle.com/paddle/paddle.js" async />
-      </Head>
+      <Head title='Signup • Full Context Development'></Head>
       <TopBackground top='266px' height='425px' mHeight={mobileBackgroundHeight[bgView]}/>
       {isMobile && currentPage !== 3 && <Flex w='100%' h={!cartOpen ? '60px' : accountType === 'team' ? '260px' : '220px'} align='flex-start' justify='space-between' pos='fixed' top={marginTopsNotAtTop} transition='top 0.5s ease-in-out, height 0.2s ease-out' zIndex='2' bg='#215dcce6' p='18px 20px 0 20px' backdropFilter='blur(3px)' wrap='wrap'>
         <Flex w={mobileStep === 3 ? '60%' : '90%'} align='center'>
@@ -947,7 +926,7 @@ export default function Signup() {
             </Flex>}
         </>
         : <>
-          <Flex direction='column' align='center' w='100%' minH='86vh'>
+          <Flex direction='column' align='center' w='100%' minH='86vh' zIndex='1'>
             <Icon as={IoMdCheckmarkCircleOutline} fontSize='4rem' color='#44ff41' mt={isMobile ? null : '20px'}/>
             <Heading size='2xl' fontSize={thankYouFs} color='white' mt='30px' textAlign={isMobile ? 'center' : null}>Thank you for your purchase</Heading>
             <Text color='white' mt='30px' fontSize='1.2rem'>The payment was successful</Text>
