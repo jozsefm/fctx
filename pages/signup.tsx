@@ -191,18 +191,20 @@ const accountInfoInit = { email: '', type: '', quantity: '', name: '', teamName:
 
 const eventCallback = (data) => {
   const win = window as any
-  console.log(data)
+  console.log('event', data)
   if (data.event === 'Checkout.Loaded') {
     win.FCD.setPaddleLoading(false)
   }
 
-  const tax = data.eventData.checkout.prices.customer.total_tax
-  const total = data.eventData.checkout.prices.customer.total
-  const sub = total - tax
+  if (data?.eventData) {
+    const tax = data.eventData.checkout.prices.customer.total_tax
+    const total = data.eventData.checkout.prices.customer.total
+    const sub = total - tax
 
-  win.FCD.setSubTotal(sub)
-  win.FCD.setTax(tax)
-  win.FCD.setTotal(total)
+    win.FCD.setSubTotal(sub)
+    win.FCD.setTax(tax)
+    win.FCD.setTotal(total)
+  }
 }
 
 const mobileBackgroundHeight = { accountType: '530px', account: '320px', finishSignup: '375px' }
@@ -416,7 +418,6 @@ export default function Signup() {
         setPaddleLoading(true)
 
         const Paddle = win.Paddle
-        console.log('Paddle', Paddle)
         if (process.env.NEXT_PUBLIC_DEV !== 'false') {
           Paddle.Environment.set('sandbox')
           Paddle.Setup({
@@ -447,9 +448,11 @@ export default function Signup() {
           }, // TODO mmultiple signup requests go out, maybe somehow these listeners doesn't go away...
         }
 
-        setTimeout(() => {
+        try {
           Paddle.Checkout.open(checkout) 
-        }, 1000)
+        } catch (error) {
+          console.log('Paddle init error', error)
+        }
       }
     }
 
