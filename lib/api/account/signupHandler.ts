@@ -22,6 +22,9 @@ export const signupHandler = async (id, data, logger) => {
   const { allow } = await checkRateLimit(rateLimitConfig)
   if (!allow) return { status: 400, message: '027 -- Ratelimit exceeded' }
   
+  // TODO remove once going live
+  return { status: 200, message: 'SUCCESS', hash: '' }
+
   const { email, name, type, team, size, checkoutId } = data
 
   vr = validateAccountType(type, logger)
