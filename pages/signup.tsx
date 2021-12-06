@@ -188,6 +188,8 @@ const marginTopsNotAtTop = ['63px', '63px']
 const marginTops = ['74px !important', '74px !important', '100px !important', '91px !important']
 const mobileMarginTops = ['149px !important', '149px !important', '175px !important', '166px !important']
 const accountInfoInit = { email: '', type: '', quantity: '', name: '', teamName: '' }
+const paddleLoaderAnimate = { scale: [0.8, 1.2], opacity: [0.3, 1] }
+const paddleLoaderTransition: any = { repeat: Infinity, repeatType: "reverse", duration: 0.6 }
 
 const eventCallback = (data) => {
   const win = window as any
@@ -265,10 +267,26 @@ export default function Signup() {
     const paddleScript = document.createElement('script')
     paddleScript.src = 'https://cdn.paddle.com/paddle/paddle.js'
     paddleScript.async = true
+    const onScriptLoad = () => {
+      const Paddle = (window as any).Paddle
+      if (process.env.NEXT_PUBLIC_DEV !== 'false') {
+        Paddle.Environment.set('sandbox')
+        Paddle.Setup({
+          vendor: 2447,
+          eventCallback
+        })
+      } else {
+        Paddle.Setup({
+          vendor: 117982,
+          eventCallback
+        })
+      }
+    }
+    paddleScript.addEventListener('load', onScriptLoad)
     document.head.appendChild(paddleScript)
 
     return () => {
-      win.FCD = null
+      paddleScript.removeEventListener('load', onScriptLoad)
       delete win.FCD
       setBgView('generic') // to make sure it's cleaned up on back navigation 
     }
@@ -418,20 +436,6 @@ export default function Signup() {
         setPaddleLoading(true)
 
         const Paddle = win.Paddle
-        if (process.env.NEXT_PUBLIC_DEV !== 'false') {
-          Paddle.Environment.set('sandbox')
-          Paddle.Setup({
-            vendor: 2447,
-            eventCallback,
-            debug: true
-          })
-        } else {
-          Paddle.Setup({
-            vendor: 117982,
-            eventCallback,
-            debug: true
-          })
-        }
         const { email, type, quantity } = accountData
 
         const checkout = {
@@ -450,11 +454,7 @@ export default function Signup() {
           }, // TODO mmultiple signup requests go out, maybe somehow these listeners doesn't go away...
         }
 
-        try {
-          Paddle.Checkout.open(checkout) 
-        } catch (error) {
-          console.log('Paddle init error', error)
-        }
+        Paddle.Checkout.open(checkout) 
       }
     }
 
@@ -876,8 +876,8 @@ export default function Signup() {
                   borderRadius='8px'
                 >
                   <motion.div
-                    animate={{ scale: [0.8, 1.2], opacity: [0.3, 1] }}
-                    transition={{ repeat: Infinity, repeatType: "reverse", duration: 0.6 }}
+                    animate={paddleLoaderAnimate}
+                    transition={paddleLoaderTransition}
                   >
                     <Icon as={GoCreditCard} fontSize='4rem' color='rgb(53, 61, 77)'/>
                   </motion.div>
