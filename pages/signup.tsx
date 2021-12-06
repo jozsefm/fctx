@@ -422,12 +422,14 @@ export default function Signup() {
           Paddle.Environment.set('sandbox')
           Paddle.Setup({
             vendor: 2447,
-            eventCallback
+            eventCallback,
+            debug: true
           })
         } else {
           Paddle.Setup({
             vendor: 117982,
-            eventCallback
+            eventCallback,
+            debug: true
           })
         }
         const { email, type, quantity } = accountData
