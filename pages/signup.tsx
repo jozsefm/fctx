@@ -191,7 +191,7 @@ const accountInfoInit = { email: '', type: '', quantity: '', name: '', teamName:
 
 const eventCallback = (data) => {
   const win = window as any
-
+  console.log(data)
   if (data.event === 'Checkout.Loaded') {
     win.FCD.setPaddleLoading(false)
   }
@@ -416,6 +416,7 @@ export default function Signup() {
         setPaddleLoading(true)
 
         const Paddle = win.Paddle
+        console.log('Paddle', Paddle)
         if (process.env.NEXT_PUBLIC_DEV !== 'false') {
           Paddle.Environment.set('sandbox')
           Paddle.Setup({
