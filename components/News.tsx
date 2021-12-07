@@ -84,17 +84,17 @@ export function News() {
                 <br />
                 <br />
                 Does it sound impossible? Unrealistic? Way too big of a dream?
-                You bet I feel like that. Writing such a grandiose statement is well beyond my comfort zone. It far exceeds my capabilities and influence
+                You bet I feel like that. Writing such an ambitious statement is well beyond my comfort zone. It far exceeds my capabilities, my influence
                 and I'm not 100% sure about it's validity. With the early access some components for it are still missing.
                 However, if you think that we can create better software than we generally do, if you too see the potential of improving
-                the products we work on by getting its creators to care more about the real world impact they generate and if you agree that
+                the products we work on by getting their creators to care more about the real world impact they generate and if you agree that
                 a Full Context view of our role can help in achieving that, then together we can make a difference. And don't get me wrong,
                 I will be happy even if only a single person benefits from this approach. What I described is a vision, maybe an unobtainable one, maybe
-                not the right one, but this is what motivates. I'm moving towards this goal. I'm glad for the journey even if I fail or
-                turn out to be wrong. On the way, I want to get together those who feels like this is a worthy goal.
-                I hope to create the best community to get help in understanding and appyling the Full Context approach and
-                refine or even rethink these ideas together.
-                So please get in touch, join, chat, DM, post or whatever you fancy, I'm here for everyone, can't wait to see you on:
+                not the right one, but this is what motivates me. I'm moving towards this goal. I'm glad for the journey even if I fail or
+                turn out to be wrong. On the way, I want to get together those who feels like this is a meaningful goal.
+                I hope to create the best community to find help in understanding and appyling the Full Context approach and
+                refine or even rethink these ideas together with awesome professionals like you.
+                So please get in touch, join, chat, DM, post or whatever you fancy, I can't wait to see you on:
               </Text>
               <UnorderedList pl='10px' ml='10px' mt='10px' spacing={2}>
                 <ListItem>

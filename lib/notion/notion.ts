@@ -6,8 +6,8 @@ import CH1 from 'constants/chapters/5f70e858fa7e490d885279012987ab8c.json'
 import CH2 from 'constants/chapters/2585cd41d3ea4ce8a6a78ac63d77ffe4.json'
 import CH3 from 'constants/chapters/078b9347b1304012b2bd5a8f9198303c.json'
 import CH4 from 'constants/chapters/d35f4876dd914f4088c3d92334486b53.json'
-import CH5 from 'constants/chapters/f1e5a67f96dd4f089b49f689caa8012a.json'
-import CH6 from 'constants/chapters/33104890dead4798bf3f78f1c31e3032.json'
+import CH5 from 'constants/chapters/33104890dead4798bf3f78f1c31e3032.json'
+import CH6 from 'constants/chapters/f1e5a67f96dd4f089b49f689caa8012a.json'
 import CH7 from 'constants/chapters/44cf4641cfc346d0ae97270454bffc44.json'
 import CH8 from 'constants/chapters/db1b8aff4e9942f2911768220d3ade2c.json'
 import CH9 from 'constants/chapters/7eb325a04f8d4817b2ca03ab38e969d3.json'
@@ -19,6 +19,7 @@ import GD1 from 'constants/chapters/b971436bb0bb453f969a48eff20b2e76.json'
 import GD2 from 'constants/chapters/972d1bbf471e4e0fb6d9fa823b46fe44.json'
 import GD3 from 'constants/chapters/6d0b2bc40c6e45d09c13a20e1ef62914.json'
 import GD4 from 'constants/chapters/2e4b059bdee54a8bbf84c4d4df3c93ed.json'
+import { cxTable } from 'constants/notionCollectionViewData/CX'
 // import fs from 'fs'
 
 export const notion = new NotionAPI({
@@ -46,11 +47,13 @@ export async function getPage(pageId: string): Promise<ExtendedRecordMap> {
     // @ts-ignore
     return CH4
   }
-  if (pageId === 'f1e5a67f96dd4f089b49f689caa8012a') {
+  if (pageId === '33104890dead4798bf3f78f1c31e3032') {
     // @ts-ignore
     return CH5
   }
-  if (pageId === '33104890dead4798bf3f78f1c31e3032') {
+  if (pageId === 'f1e5a67f96dd4f089b49f689caa8012a') {
+    // recordMap.collection_view[collectionViewId]
+    CH6.collection_view['9424399c-212f-4a0f-9a8e-6ff13a611b58'] = cxTable
     // @ts-ignore
     return CH6
   }
