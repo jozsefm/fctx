@@ -125,7 +125,7 @@ export const createMainGraph = (set, loggedIn, isMobile) => {
         if (edgeId === selectedEdge) {
           blurPaths(network, nodeSet, highlightedEdges)
           selectedEdge = highlightedEdges = null
-          set(network.getBaseEdges(selectedEdge))
+          set(network.getBaseEdges(selectedEdge), selectedEdge)
           return
         } else if (selectedEdge || selectedNode) { // remove existing highlight befor applying new
           blurPaths(network, nodeSet, highlightedEdges)
@@ -133,7 +133,7 @@ export const createMainGraph = (set, loggedIn, isMobile) => {
       }
       highlightedEdges = highlightSingePath(network, edgeId, nodeSet)
       selectedEdge = edgeId
-      set(network.getBaseEdges(selectedEdge))
+      set(network.getBaseEdges(selectedEdge), selectedEdge)
      }
     } else {
       const { edges, node } = handleNodeClick(event, network, nodeSet, highlightedEdges, selectedNode)
