@@ -42,7 +42,7 @@ export default withSession(async (req, res) => {
   }
 
   const { allow } = await checkRateLimit(rateLimitConfig)
-  if (!allow) res.end()
+  if (!allow) return res.end()
 
   if (action === 'update-name') {
     const { status, message } = await handleUpdateUserNameRequest(req, logger)

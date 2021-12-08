@@ -65,7 +65,7 @@ export default withSession(async (req, res) => {
   }
 
   const { allow } = await checkRateLimit(rateLimitConfig)
-  if (!allow) res.end()
+  if (!allow) return res.end()
 
   const { OK, id, status, message } = await authHandler(hash, logger)
   if (!OK) {

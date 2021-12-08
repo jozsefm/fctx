@@ -6,10 +6,6 @@ import { pageIds } from 'constants/pageIds'
 import { getServerFingerprint } from 'lib/server/serverFingerprint'
 import { getSession } from 'lib/db/getSession'
 
-type CheckSessionUserParams = {
-  sessionUser, logger, checkTeam?, noAttack?
-}
-
 export const validateSession = async (sessionId) => {
   const { hash } = await getSession({ sessionId })
   if (!hash) {
