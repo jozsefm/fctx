@@ -11,11 +11,7 @@ const allowedMethods = ['POST']
 
 export default withSession(async (req, res) => {
   let vr // validation result
-  vr = validateRequest({
-    req,
-    allowedMethods,
-    worker: 'PROFILE'
-  })
+  vr = validateRequest({ req, allowedMethods, worker: 'PROFILE' })
 
   if (vr.end) {
     return res.end()

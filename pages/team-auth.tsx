@@ -7,6 +7,7 @@ import { GrUserAdmin } from 'react-icons/gr'
 import { initCode, submitCode } from 'lib/services/teamAuthClientService'
 import { statusMap } from 'lib/services/teamAuthResponseHelper'
 import { useRouter } from 'next/router'
+import { errorMap } from 'lib/services/commonResponseHelper'
 
 const titleM = { base: '60px auto 25px auto' }
 const sloganFontSize = { base: '1.2rem', md: '1.5rem' }
@@ -36,9 +37,11 @@ export default function TeamAuth() {
     setCurrent(progress.PROCESSING)
     const { status, message } = await initCode()
     if (status === statusMap.ERROR) {
-      setCurrent(progress.ERROR)
-    } else if (message === progress.LIMITED) {
-      setCurrent(progress.LIMITED)
+      if (message === errorMap['027']) {
+        setCurrent(progress.LIMITED)
+      } else {
+        setCurrent(progress.ERROR)
+      }
     } else {
       setCurrent(progress.REQUESTED)
     }

@@ -44,14 +44,14 @@ export default withSession(async (req, res) => {
   }
 
   const { allow } = await checkRateLimit(rateLimitConfig)
-  if (!allow) return res.status(200).json({ message: 'LIMITED' })
+  if (!allow) return res.status(400).json({ message: '027 -- Ratelimit exceeded' })
 
   const sessionId = req.session?.get('session')
   vr = await validateSession(sessionId)
   if (!vr.OK) return res.status(vr.status).json({ message: vr.message})
 
   const { hash } = vr
-  
+
   logger.config({
     hash
   })

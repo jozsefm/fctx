@@ -10,7 +10,7 @@ import {
 import NextLink from 'next/link'
 import { FaReddit } from 'react-icons/fa'
 import { IoLogoTwitter } from 'react-icons/io'
-import { sendRating } from 'lib/services/ratingClientService'
+import { sendRating } from 'lib/services/feedbackClientService'
 
 const onFaceHover = {
   filter: 'grayscale(0)',

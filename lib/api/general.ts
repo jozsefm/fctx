@@ -96,6 +96,34 @@ export const validateToken = (token, logger) => {
   return { OK: true }
 }
 
+export const validateQuestion = (question, logger) => {
+  if (typeof question !== 'number') {
+    logger.send({ message: `Wrong type of question param: ${typeof question}`, severity: 'ATTACK' })
+    return {}
+  }
+
+  if (question !== 1) {
+    logger.send({ message: `Attempt with invalid question number.`, severity: 'ATTACK'})
+    return {}
+  }
+
+  return { OK: true }
+}
+
+export const validateAnswer = (answer, logger) => {
+  if (typeof answer !== 'string') {
+    logger.send({ message: `Wrong type of answer param: ${typeof answer}`, severity: 'ATTACK' })
+    return {}
+  }
+
+  if (!answer.length || answer.length < 3 || answer.length > 1500) {
+    logger.send({ message: `Attempt with invalid answer. First 20 characters: ${answer?.slice(0, 20)}`, severity: 'ATTACK'})
+    return {}
+  }
+
+  return { OK: true }
+}
+
 export const validateRating = (rating, logger) => {
   if (typeof rating !== 'number') {
     logger.send({ message: `Wrong type of rating param: ${typeof rating}`, severity: 'ATTACK' })

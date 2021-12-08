@@ -1,4 +1,5 @@
 import { useMemo, useRef, memo, useEffect, useState, cloneElement, useCallback, useContext } from 'react'
+import debounce from 'lodash-es/debounce'
 import {
   Flex,
   Button,
@@ -38,6 +39,7 @@ import useClickOutside from 'hooks/useClickOutside'
 import { UserContext } from 'contexts/UserProvider'
 import { ErrorBoundary } from 'components/ErrorBoundary'
 import { Feedback } from './Feedback'
+import { sendAnswer } from 'lib/services/feedbackClientService'
 
 let lastScroll = Date.now()
 let manualContentNavigation = false
@@ -59,6 +61,10 @@ const scrollerSize = {
 const readModeScrollerSize = {
   width: '0',
   height: '100vh'
+}
+
+const inputPlaceholderStyles = {
+  fontSize: '.95 rem',
 }
 
 const headingFontStyles = `
@@ -443,6 +449,10 @@ export default function BookLayout({children}) {
   const [chapter, setChapter] = useState(null)
   const [showTextArea, setShowTextArea] = useState(false)
 
+  const onWhatIsSoftwareChange = useCallback(debounce(async ({ target }) => {
+    await sendAnswer({ question: 1, answer: target.value })
+  }, 30000), [])
+
   useEffect(() => {
     if (chapter === 'chapter-1') {
       setShowTextArea(true)
@@ -724,7 +734,13 @@ export default function BookLayout({children}) {
             }
           </Button>
         </Box>
-        <Textarea placeholder='I would be extra happy if you could use this field and by doing so allowing me to use your answer anonimously.' ref={textAreaRef} display={showTextArea ? 'block' : 'none'} maxlength='1500'/>
+        <Textarea
+          placeholder='I would be extra happy if you could use this field and by doing so allowing me to use your answer anonimously. (max 1500 characters are allowed)'
+          _placeholder={inputPlaceholderStyles}
+          ref={textAreaRef}
+          display={showTextArea ? 'block' : 'none'}
+          maxLength={1500}
+          onChange={onWhatIsSoftwareChange}/>
       </Flex>
 
       <AlertDialog
