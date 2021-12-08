@@ -476,7 +476,7 @@ export default function Index() {
               To make the best decisions possible we need to understand the context of our projects.
               What are the factors that influence its financial success? What are the exact problems of our users we are trying to solve?
               What makes them satisfied? What affects the productivity of the developers?
-              And most importantly how do we translate these to technical requirements?
+              And most importantly how do we translate these to technical requirements and software products that deliver them?
             </Text>
             <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w={textW90} p={textP20} >
               Through this book you will learn how to systematically analyze the needs of a project and how to identify

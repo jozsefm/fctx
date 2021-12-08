@@ -263,30 +263,36 @@ export default function Signup() {
     if (at) {
       setAccountType(at === 't' ? 'team' : 'personal')
     }
-
-    const paddleScript = document.createElement('script')
-    paddleScript.src = 'https://cdn.paddle.com/paddle/paddle.js'
-    paddleScript.async = true
-    const onScriptLoad = () => {
-      const Paddle = (window as any).Paddle
-      if (process.env.NEXT_PUBLIC_DEV !== 'false') {
-        Paddle.Environment.set('sandbox')
-        Paddle.Setup({
-          vendor: 2447,
-          eventCallback
-        })
-      } else {
-        Paddle.Setup({
-          vendor: 117982,
-          eventCallback
-        })
+    let paddleUnload
+    if (!win.paddleLoaded) {
+      const paddleScript = document.createElement('script')
+      paddleScript.src = 'https://cdn.paddle.com/paddle/paddle.js'
+      paddleScript.async = true
+      const onScriptLoad = () => {
+        const Paddle = (window as any).Paddle
+        if (process.env.NEXT_PUBLIC_DEV !== 'false') {
+          Paddle.Environment.set('sandbox')
+          Paddle.Setup({
+            vendor: 2447,
+            eventCallback
+          })
+        } else {
+          Paddle.Setup({
+            vendor: 117982,
+            eventCallback
+          })
+        }
       }
+      paddleScript.addEventListener('load', onScriptLoad)
+      paddleUnload = () => {
+        paddleScript.removeEventListener('load', onScriptLoad)
+      }
+      document.head.appendChild(paddleScript)
+      win.paddleLoaded = true
     }
-    paddleScript.addEventListener('load', onScriptLoad)
-    document.head.appendChild(paddleScript)
 
     return () => {
-      paddleScript.removeEventListener('load', onScriptLoad)
+      paddleUnload?.()
       delete win.FCD
       setBgView('generic') // to make sure it's cleaned up on back navigation 
     }
@@ -451,7 +457,7 @@ export default function Signup() {
           successCallback: (data) => {
             setCurrentPage(3)
             finishSignup(data.checkout.id)
-          }, // TODO mmultiple signup requests go out, maybe somehow these listeners doesn't go away...
+          }
         }
 
         Paddle.Checkout.open(checkout) 
@@ -1071,21 +1077,21 @@ const AccountChooser = ({ headingMb, headingMt, headingTa, onRadio, radioValue, 
 }
 
 function cleanupPaddle() {
-  const win = window as any
-  // otherwise Paddle didn't load if I abandoned a payment by navigating away and then coming back and starting over
-  win.Paddle = null
-  delete win.Paddle
+  // const win = window as any
+  // // otherwise Paddle didn't load if I abandoned a payment by navigating away and then coming back and starting over
+  // win.Paddle = null
+  // delete win.Paddle
 
-  // otherwise Paddle fired multiple signup events after finishig if it was reloaded multiple times.
-  if (win._activeCheckout) {
-    win._activeCheckout.successCallback = null
-    delete win._activeCheckout.successCallback
-    win._activeCheckout = { frameTarget: '' } // to prevent issues inside paddle.js, just to keep the console clean of errors, works correctly even without this
-  }
-  win.paddleSuccessCallback = null
-  delete win.paddleSuccessCallback
-  win.PaddleFrame = null
-  delete win.PaddleFrame 
+  // // otherwise Paddle fired multiple signup events after finishig if it was reloaded multiple times.
+  // if (win._activeCheckout) {
+  //   win._activeCheckout.successCallback = null
+  //   delete win._activeCheckout.successCallback
+  //   win._activeCheckout = { frameTarget: '' } // to prevent issues inside paddle.js, just to keep the console clean of errors, works correctly even without this
+  // }
+  // win.paddleSuccessCallback = null
+  // delete win.paddleSuccessCallback
+  // win.PaddleFrame = null
+  // delete win.PaddleFrame 
 }
 
 const getAccountType = () => {

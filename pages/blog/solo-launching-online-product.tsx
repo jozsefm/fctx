@@ -103,8 +103,8 @@ export default function Post() {
             </ListItem>
             <ListItem id='email'>
               <b>Email</b>. I have never thought I would add email to a list like this but I choose AWS SES for the by far lowest price you can get and I have to say
-              I appreciate every single bit of work that has been done to make creating emails easy because if you go low-lever its a real pain.
-              No, as a frontend developer', it's a nightmare. A travel back in time into a world where even &lt;div&gt; is an unsupported futuristic concept!
+              I appreciate every single bit of work that has been done to make creating emails easy because if you go low-lever it's a real pain.
+              No, as a frontend developer, it's a nightmare. A travel back in time into a world where even &lt;div&gt; is an unsupported futuristic concept!
               I consider myself much more lucky now to have entered the field in 2014!
             </ListItem>
             <ListItem>
@@ -126,7 +126,7 @@ export default function Post() {
               Or you can use a similar solution to what I found.
             </ListItem>
             <ListItem>
-              <b>Design</b>. I have to say, I'm not satisfied with the design of the site. I also have to admit it's much better than anything that I ever made myself before.
+              <b>Design</b>. I have to say, I'm not satisfied with the design of the site. I also have to admit it's much better than anything that I have ever made before.
               It will be refined later. Because building a proper web app, while writing a (hopefully) ground-braking book and also marketing it is
               a tremendous amount of work, I had to settle with a good-enough approach about all but the most essential aspects of the entire project.
               It kills me every day, but that's how it goes if I ever want to deliver it. Back to the point, I have no design skills or knowledge, yet I had to
@@ -134,9 +134,9 @@ export default function Post() {
               Including some very dumb lessons, like using design software is way more effective than building out the design... Even if that design software is Paint.net.
             </ListItem>
             <ListItem>
-              <b>Marketing</b>. On a website, everything is marketing. Yes, everything. I had to acquire a new perspective about UI but that's far from all.
+              <b>Marketing</b>. On a website, everything is marketing. Yes, everything. I had to acquire a new perspective about UI but that's far from it.
               I had to learn effective writing. Which honestly, I didn't manage to do. I'm bad with words and not a native English speaker, nor have I ever lived among native speakers.
-              Even though I improved a lot and I hope it's most visible on the landing page text. But again, marketing doesn't stop there and
+              Nonetheless, I improved a lot and I hope it's most visible on the landing page text. But again, marketing doesn't stop there and
               most of what remains is still ahead of me.
             </ListItem>
           </UnorderedList>

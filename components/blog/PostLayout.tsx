@@ -7,10 +7,9 @@ import { BlogTags } from 'components/blog/BlogTags'
 import { LatestPosts } from 'components/blog/LatestPosts'
 import { NewsletterSubscribe } from 'components/NewsletterSubscribe'
 import commentBox from 'commentbox.io'
-import { MobileContext } from 'contexts/MobileProvider'
 import { ChatIcon } from '@chakra-ui/icons'
 
-const contentMt = { base: '0', md: '-30vh' }
+const contentMt = { base: '0', md: '-20vh', lg: '-30vh' }
 const contentP = { base: 0, md: 12 }
 const contentPt = { base: '40px', md: 12 }
 const contentW = { base: '100%', md: '80%' }
@@ -38,13 +37,15 @@ const CommentWrapper = styled.section`
 `
 
 const headerH = { base: 'calc(100vh - 165px)', md: '100vh'}
+const headerMaxH = { md: '90vh', lg: '100vh'}
 const imageT = { base: '64px', md: '0'}
+const headingSize: any = { base: '3xl', md: '4xl', lg: '5xl', xl: '7xl'}
+const headingLH = { base: 'var(--chakra-fontSizes-4xl)', md: 'var(--chakra-fontSizes-5xl)', lg: 'var(--chakra-fontSizes-6xl)', xl: 'var(--chakra-fontSizes-8xl)'}
 
 export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, children, emphasis = false }) {
   const { setBgView } = useContext(BackgroundContext)
   const imgDataUri = `data:image/svg+xml;base64,${svg}`
   const [imgLoaded, setImgLoaded] = useState(false)
-  const { isMobile } = useContext(MobileContext)
   const { isOpen, onToggle } = useDisclosure()
 
   const onImgLoaded = useCallback(() => {
@@ -83,7 +84,7 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, chil
           w='100%'
           h={headerH}
           minH='290px'
-          maxH='90vh'
+          maxH={headerMaxH}
           direction='column'
           align='center'
           justify='flex-start'
@@ -91,7 +92,7 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, chil
           color='white'
           zIndex='2'
         >
-          <Heading maxW='1240px' as='h1' size={isMobile ? '2xl' : '4xl'} lineHeight={isMobile ? '2xl' : '4xl'} mt='25vh' textAlign='center' textShadow='0 0 5px black' px={titleP} >{title}</Heading>
+          <Heading maxW='1240px' as='h1' fontSize={headingSize} lineHeight={headingLH} mt='25vh' textAlign='center' textShadow='0 0 5px black' px={titleP} >{title}</Heading>
           <Flex maxW='1240px' w='80%' justify='center' align='center' mt='25px' ><BlogTags tags={tags} justify='center' alt emphasis={emphasis}/></Flex>
         </Flex>
         <Flex
