@@ -20,7 +20,8 @@ const progress = {
   ERROR: 'ERROR',
   REQUESTED: 'REQUESTED',
   SUMBITTING: 'SUBMITTING',
-  SUCCESS: 'SUCCESS'
+  SUCCESS: 'SUCCESS',
+  LIMITED: 'LIMITED'
 }
 
 const marginTops = ['74px !important', '74px !important', '100px !important', '91px !important']
@@ -33,12 +34,15 @@ export default function TeamAuth() {
 
   const onRequestCode = useCallback(async () => {
     setCurrent(progress.PROCESSING)
-    const { status } = await initCode()
+    const { status, message } = await initCode()
     if (status === statusMap.ERROR) {
       setCurrent(progress.ERROR)
+    } else if (message === progress.LIMITED) {
+      setCurrent(progress.LIMITED)
     } else {
       setCurrent(progress.REQUESTED)
     }
+    
   }, [])
 
   const onSendCode = useCallback(async () => {
@@ -113,6 +117,13 @@ export default function TeamAuth() {
             }
             {current === progress.REQUESTED || current === progress.SUMBITTING
               ? `The system has sent you the code. Please copy&paste it down below. It's only valid for 5 minutes.`
+              : null
+            }
+            {current === progress.LIMITED
+              ? <>
+                  <Text as='span'>You have exceeded the allowed number of attempts for a while. If you think this is not the case please </Text>
+                  <CustomLink to='/support'>contact support</CustomLink>.
+                </>
               : null
             }
             {current === progress.ERROR

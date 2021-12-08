@@ -44,7 +44,7 @@ export default withSession(async (req, res) => {
   }
 
   const { allow } = await checkRateLimit(rateLimitConfig)
-  if (!allow) return res.end()
+  if (!allow) return res.status(200).json({ message: 'LIMITED' })
 
   const sessionId = req.session?.get('session')
   vr = await validateSession(sessionId)
