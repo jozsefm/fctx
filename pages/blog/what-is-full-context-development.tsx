@@ -64,7 +64,7 @@ export default function Post() {
           and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
           How can I tell the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
           technical properties bring to the table from the business point of view. How am I supposed to tell if React or Vue will offer a better user experience for our target audience?
-          Or how will each affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
+          Or how would they affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
           Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
         </Paragraph>
         <PostHeading>
