@@ -128,6 +128,26 @@ export const confirmNewsletterSubscriptionWithSupabase = async ({ confirmToken }
   }
 }
 
+export const confirmNewUserWithSupabase = async ({ confirmToken }) => {
+  try {
+    let { data, error } = await supabase
+      .from('Users')
+      .update({
+        confirmed: true,
+      })
+      .eq('checkoutId', confirmToken)
+    
+    if (error) {
+      pushLog({ message: 'Supabase SQL error - no match for confirmToken', db: 'supabase', error})
+    }
+    return { data, error: Boolean(error) }
+    
+  } catch (error) {
+    pushLog({ message: 'Failed to confirm the new user', db: 'supabase', error })
+    return { error: true }
+  }
+}
+
 export const signupUserWithSupabase = async (params: SignupParams) => {
   try {
     const { data, error } = await supabase

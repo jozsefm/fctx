@@ -2,10 +2,10 @@ import { NextApiRequest, NextApiResponse } from 'next'
 import crypto from 'crypto'
 import { serialize } from 'php-serialize'
 import { getLogger } from 'lib/server/logger'
-import { CONFIRMED } from 'constants/registrationStatus'
+import { confirmNewUser } from 'lib/db/confirmNewUser'
 
-const notificationTypes = ['purchase']
-const allowedIps = process.env.PADDLE_DEV ? ['34.194.127.46', '54.234.237.108', '3.208.120.145'] : ['34.232.58.13', '34.195.105.136', '34.237.3.244']
+const notificationTypes = ['purchase', 'alert']
+const allowedIps = process.env.PADDLE_DEV === 'true' ? ['34.194.127.46', '54.234.237.108', '3.208.120.145'] : ['34.232.58.13', '34.195.105.136', '34.237.3.244']
 const retries = [500, 1000, 1500, 2000, 1000]
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
@@ -29,9 +29,12 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
   if (!notificationTypes.includes(notification)) {
     logger.send({ message: 'Paddle initiated wrong webhook API call', severity: 'ATTACK' })
+    return res.send(200)
   }
 
   if (notification === 'purchase') {
+    res.send(200)
+
     const confirmToken = req.body.checkoutHash
     
     logger.config({
@@ -40,53 +43,24 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
       transactionId: req.body.transactionId
     })
     
-    // for await (let attempt of getRetries(retries)) {
-    //   let user: any, retry
-    //   try {
-    //     user = await serverClient.query(q.Get(q.Match(q.Index('user_by_confirmToken'), confirmToken)))
-    //   } catch (error) {
-    //     if (error && error.name === 'NotFound') {
-    //       logger.send({ message: `Attempt to confirm an account using a non-existent checkoutId`, severity: 'WARNING', attempt })
-    //     } else {
-    //       logger.send({ message: `Error while querying the user`, error, db: 'fauna', attempt })
-    //     }
-    //     retry = true
-    //   }
-  
-    //   if (!retry) {
-    //     logger.config({
-    //       userId: user.data.email
-    //     })
-    
-    //     try {
-    //       await serverClient.query(
-    //         q.Update(
-    //           user.ref,
-    //           {
-    //             data: {
-    //               status: CONFIRMED,
-    //               confirmToken: null
-    //             }
-    //           }
-    //         )
-    //       )
-    //     } catch (error) {
-    //       logger.send({ message: `Error while updating user status to confirmed`, error, db: 'fauna' })
-    //       return res.send(200) // we need to signal we managed to process the call so they won't try to resend it
-    //     }
-  
-    //     logger.send({ message: `Confirmed user` })
-    //     return res.send(200) // we need to signal we managed to process the call so they won't try to resend it
-    //   }
-    // }
-
-    await logger.send({ message: `Purchase confirmed` })
+    for await (let attempt of getRetries(retries)) {
+      const { error } = await confirmNewUser({ confirmToken })
+      if (!error) {
+        return await logger.send({ message: `Confirmed user` }) // we want to quit the iterator in this case, else continue
+      } else {
+        await logger.send({ message: `checkoutId not found in DB`, attempt })
+      }
+    }
   }
 
-  return res.send(200) // we need to signal we managed to process the call so they won't try to resend it
+  if (notification === 'alert') {
+    res.send(200)
+
+    await logger.send({ message: `Paddle alert`, alert: req.body })
+  }
 }
 
-const publicKey = process.env.PADDLE_DEV ? `-----BEGIN PUBLIC KEY-----
+const publicKey = process.env.PADDLE_DEV === 'true' ? `-----BEGIN PUBLIC KEY-----
 MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEArn3a7SYk/7XuAtMJij8/
 bPSFe+sHXqMnEx4z3tHR+Wl50Mg4ioIb23y3lSL2Vk0Mk9w6y6unNtzNPmHt1CbB
 lRyUPUDQPDR75NQxxskj1nCvd3kCP3/UZgjAgAbL5jo9gnf8KYk1zl9DxEBXZSTm
