@@ -35,7 +35,7 @@ export default function Post() {
           The top 10 tech comparisons that miss the point
         </PostHeading>
         <Paragraph>
-          If you worked on the field of professional development for a while, I'm sure you already read a 1000 comparison articles (or watched videos) about
+          If you worked in the field of professional development for a while, I'm sure you already read a 1000 comparison articles (or watched videos) about
           the different technologies that aim to solve the same problems. Java vs C#, React vs Angular, MongoDB vs MySQL, AWS vs Firebase,
           Terraform vs CloudFormation and the list goes on to infinity. I don't know about you, but I have often felt let down by these reviews.
           They usually talk about learning curve, productivity, level of support, community size, differences in approach and implementation, performance,
