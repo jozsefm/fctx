@@ -1,4 +1,4 @@
-import { Ref, useCallback, useMemo, useRef, useState } from 'react'
+import { Ref, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Flex,
   Icon,
@@ -13,6 +13,8 @@ import { FaReddit } from 'react-icons/fa'
 import { IoLogoTwitter } from 'react-icons/io'
 import { sendMessage, sendRating } from 'lib/services/feedbackClientService'
 import { RiMailSendFill } from 'react-icons/ri'
+import { getLocalDarkMode } from 'lib/client/localStorage'
+import useDarkMode from 'use-dark-mode'
 
 const onFaceHover = {
   filter: 'grayscale(0)',
@@ -29,6 +31,10 @@ const feedbackTextMaxW = {
   md: '405px',
 }
 
+const inputPlaceholderStyles = {
+  color: 'var(--color)'
+}
+
 let timeoutStart
 
 export const Feedback = ({ chapter, loggedIn = false, footer = false }) => {
@@ -37,6 +43,20 @@ export const Feedback = ({ chapter, loggedIn = false, footer = false }) => {
   const [sending, setSending] = useState(false)
   const [enabled, setEnabled] = useState(false)
   const messageRef: Ref<HTMLTextAreaElement> = useRef()
+  const [repaint, triggerRepaint] = useState(false)
+  const isDark = useMemo(() => {
+    const systemSetting = process.browser ? window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)').matches : false : false
+    const userSetting = process.browser ? getLocalDarkMode() : null // local storage also returns null if the value is not found
+    return userSetting !== null ? userSetting === 'true' : systemSetting
+  }, [])
+
+  const darkMode = useDarkMode(isDark)
+
+  useEffect(() => {
+    // this is a hack to force a redrawing of the page with the correct darkMode value
+    // because that doesn't happen automatically for some reason
+    triggerRepaint(true)
+  }, [])
 
   const onMessageChange = useCallback(({ target }) => {
     if (target?.value?.length < 10) {
@@ -73,7 +93,7 @@ export const Feedback = ({ chapter, loggedIn = false, footer = false }) => {
   }, [chapter])
 
   return (
-    <Flex direction='column' w={footer ? '90%' : '100%'} align='center' mb={footer? '30px' : null} justify='center'>
+    <Flex direction='column' w={footer ? '90%' : '100%'} align='center' mb={footer? '30px' : null} justify='center' zIndex={repaint ? 1 : 2}>
       <Text textAlign='center' mb='30px'>
         How did you like this chapter{!footer ? ' so far' : ''}?
       </Text>
@@ -103,10 +123,11 @@ export const Feedback = ({ chapter, loggedIn = false, footer = false }) => {
             maxLength={500}
             minHeight='90px'
             borderRadius='md'
-            bg={footer ? '#f5f5f5a1' : 'white'}
+            bg={footer ? (darkMode.value ? '#0000002e' : '#f5f5f5a1') : 'white'}
             mt='30px'
             ref={messageRef}
             onChange={onMessageChange}
+            _placeholder={inputPlaceholderStyles}
           />
           {(footer && enabled) || !footer ?
             <Button variant={footer? 'outline' : 'ghost'} colorScheme={footer? 'blue' : 'green'} size='sm' mt='20px' bg='white' onClick={onSendMessage} leftIcon={<Icon fontSize='1rem' as={RiMailSendFill}/>} isLoading={sending} disabled={!enabled}>

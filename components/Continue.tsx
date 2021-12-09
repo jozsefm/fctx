@@ -26,7 +26,7 @@ export const ContinueReading = () => {
 
   useEffect(() => {
     // this is a hack to force a redrawing of the page with the correct darkMode value
-    // because that doesn't happen for some reason
+    // because that doesn't happen automatically for some reason
     triggerRepaint(true)
   }, [])
 
