@@ -1,3 +1,4 @@
+import { confirmNewUser } from 'lib/db/confirmNewUser'
 import { createSession } from 'lib/db/createSession'
 import { getSessionCount } from 'lib/db/getSessionCount'
 import { getUser } from 'lib/db/getUser'
@@ -24,7 +25,36 @@ export const authHandler = async (hash, logger) => {
   }
 
   if (!confirmed) {
-    // TODO confirm user otherwise block access.
+    const { checkoutId, email } = user
+    let result
+    try {
+      result = await fetch(`https://${process.env.PADDLE_DEV === 'true' ? 'sandbox-' : ''}checkout.paddle.com/api/1.0/order?checkout_id=${checkoutId}`, {
+        method: 'GET'
+      })
+    } catch (error) {
+      await logger.send({ message: `Failed to fetch checkout data from Paddle`, error })
+      return res.status(500).json({ message: `022 -- Database error while logging in` })
+    }
+
+    let response
+    try {
+      response = await result.json()
+    } catch (error) {
+      await logger.send({ message: `Failed to parse checkout data from Paddle`, error })
+      return res.status(500).json({ message: `022 -- Database error while logging in` })
+    }
+
+    if (response?.order?.customer?.email === email) {
+      const { error } = await confirmNewUser({ confirmToken: checkoutId })
+      if (!error) {
+        await logger.send({ message: `Confirmed user at login` })
+      } else {
+        await logger.send({ message: `checkoutId not found in DB`, severity: 'ERROR' })
+        return res.status(500).json({ message: `022 -- Database error while logging in` })
+      }
+    } else {
+      return res.status(400).json({ message: `023 -- Failed to log in` })
+    }
   }
 
   res = await getSessionCount({ hash })

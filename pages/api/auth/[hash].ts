@@ -55,8 +55,8 @@ export default withSession(async (req, res) => {
   })
   
   const rateLimitConfig = {
-    shortTermLimit: 50,
-    longTermLimit: 300,
+    shortTermLimit: 30,
+    longTermLimit: 100,
     shortTermTTL: 60,
     longTermTTL: 24 * 60 * 60,
     type: 'auth',
