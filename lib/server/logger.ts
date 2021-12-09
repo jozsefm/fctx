@@ -1,4 +1,4 @@
-export function sendLog({ worker, message, action, error, severity, ...rest }: any) {
+export async function sendLog({ worker, message, action, error, severity, ...rest }: any) {
   if (process.env.NEXT_PUBLIC_DEV !== 'false') {
     console.log(`log: ${message} - in: ${worker} API${action ? ', action: ' + action : ''}${error ? '. Error: ' + (JSON.stringify(Boolean(error.stack) ? error.stack : error)) : ''}`)
   }
@@ -55,7 +55,7 @@ export function getLogger(config) {
       return sendLog({
         ..._config,
         ...params
-      }).catch((e) => console.log('Logging failed: ', e))
+      })
     },
     config: newConfig => {
       _config = {

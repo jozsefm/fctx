@@ -28,7 +28,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   }
 
   if (!notificationTypes.includes(notification)) {
-    logger.send({ message: 'Paddle initiated wrong webhook API call', severity: 'ATTACK' })
+    await logger.send({ message: 'Paddle initiated wrong webhook API call', severity: 'ATTACK' })
     return res.send(200)
   }
 
@@ -54,9 +54,8 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   }
 
   if (notification === 'alert') {
-    res.send(200)
-
     await logger.send({ message: `Paddle alert`, alert: req.body })
+    return res.send(200)
   }
 }
 
