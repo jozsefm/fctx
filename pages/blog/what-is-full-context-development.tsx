@@ -84,22 +84,23 @@ export default function Post() {
           We don't even know
         </PostHeading>
         <Paragraph>
-          But heck, can you even tell me how to make such a comparison? What kind of technical properties does React have over Angular or MongoDB over Cassandra that
-          makes a difference in this sense, and more importantly, <b>exactly how much difference</b>?
+          But heck, can you even tell me how to make such a comparison? What kind of technical properties does for example React have over Angular or MongoDB over Cassandra that
+          makes a difference in the business sense, and more importantly, <b>exactly how much difference</b>?
           To me, that would be the point of comparing different tools that aim to solve the same problems.
-          The issue is, in general, we don't really know the business relevance of technical properties nor how to connect them with financial outcomes.
+          The issue is, in general, that we don't really know the business relevance of technical properties nor how to connect them with financial outcomes.
           I see vdom diffing vs direct dom manipulation, terse vs bloated code, hooks vs classes, smaller bundle sizes, incremental rebuilds, hot reloading.
-          OK, I need answers to questions like: How much does it help to reduce the price/cost of the software?
-          How much will it help to hit a revenue target in the next quarter? How many more users will we be able to serve?
+          OK, but I need answers to questions like: How much does it help to reduce the price/cost of the software?
+          How much will it help to hit a revenue target in the next quarter? How many more users will we be able to serve? Or how will it affect the conversion rate?
         </Paragraph>
         <PostHeading>
           Enter Full Context Development
         </PostHeading>
         <Paragraph>
           I decided enough is enough. It's time that someone gets to the bottom of this. It shouldn't be that hard to identify the relationship
-          between technical properties of programming technologies and the kinds of business effects they can make.
-          We need to get it done only once, then we all can use this as a map to find any relevant consequence of having or missing some technical attributes.
-          This is the goal of Full Context Development. However, it turned out to be 'that hard' and even harder.
+          between the technical properties of programming technologies and the kinds of business effects they can create.
+          I figured, we only need to get it done once, then we all can use the static connections as a map to find any relevant consequence
+          of having or missing some technical attributes. This is the goal of Full Context Development.
+          However, it turned out to be 'that hard' and even harder.
           During my work on identifying these relationships, I found that it requires a transformation of our mindset
           to really get what this is all about. So the results became much more than a simple map.
         </Paragraph>
