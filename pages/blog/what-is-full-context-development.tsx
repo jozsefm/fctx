@@ -32,6 +32,78 @@ export default function Post() {
       <NextSeo {...postSEO} />
       <>
         <PostHeading>
+          The top 10 tech comparisons that miss the point
+        </PostHeading>
+        <Paragraph>
+          If you worked on the field of professional development for a while, I'm sure you already read a 1000 comparison articles (or watched videos) about
+          the different technologies that aim to solve the same problems. Java vs C#, React vs Angular, MongoDB vs MySQL, AWS vs Firebase,
+          Terraform vs CloudFormation and the list goes on to infinity. I don't know about you, but I have often felt let down by these reviews.
+          They usually talk about learning curve, productivity, level of support, community size, differences in approach and implementation, performance,
+          and probably some picking on style and other personal preferences. It's all well and good for a while and let's be honest with yourself and each other,
+          it will stay between software engineers. Aren't you making choices based on what you "like" the most? I sure do. What seems more interesting, what brings
+          new and exciting ideas to the table, and probably where all the hype is, the tools evangelized by our favourite developer celebs.
+        </Paragraph>
+        <PostHeading>
+          The developers' soul & the companies in pursuit
+        </PostHeading>
+        <Paragraph>
+          We all get enthusiastic and pick what seems 'the best'. Then we get emotionally attached to our choice and try to defend it if its position as 'best' is contested.
+          It's understandable. We invest major effort into learning these tools and bet our current and future employability on them. Nobody wants to admit
+          they choose a mediocre or worse, poor technology that might go out of fashion and lose the potential of making big money.
+          I think this is a major part of how our psychology works and this gets reflected in the comparisons.
+          Even if they seem objective. Their whole perspective is about things we developers care when making investment choices about our skills.
+          They want to win us over, because in a sense we are the kingmakers. If you can capture the heart of software engineers, the tool will most likely become adapted
+          and a financial success. That's why you will see developer experience emphasized and emotional language used like 'awesome' and 'cool' in many comparisons.
+        </Paragraph>
+        <PostHeading>
+          Why is this a problem?
+        </PostHeading>
+        <Paragraph>
+          Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
+          that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
+          and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
+          How can I tell the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
+          technical properties bring to the table from the business point of view. How am I supposed to tell if React or Vue will offer a better user experience for our target audience?
+          Or how will each affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
+          Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
+        </Paragraph>
+        <PostHeading>
+          Then it's your problem
+        </PostHeading>
+        <Paragraph>
+          You might think that's fine. There should be other
+          resources for IT leaders. Let me tell you, there aren't. Or you might say, well, it's a leader’s job to tell how those properties translate to
+          the business world. True enough, but why aren't we helping the leaders with such resources? Well, I guess the answer is because even if you become a leader;
+          we are still not really interested in the business. <b>Business doesn't sell to developers.</b> However, the sad reality is that the ultimate goal of *every* developer is to
+          ship those business values. That's why we have a job. Nobody reads our code like poetry. Our users - but from this perspective it's better to call them our customers -
+          only see the software we create and only care about how it solves their problems. I felt let down again and again, because there's no focus in our comparison of tools
+          on how do they affect customer experience and consequently business results. This is what should really matter when we decide what to use.
+          I would love to read some top 10 programming languages articles that tell me what kind of projects would benefit from adopting a certain language and exactly how.
+        </Paragraph>
+        <PostHeading>
+          We don't even know
+        </PostHeading>
+        <Paragraph>
+          But heck, can you even tell me how to make such a comparison? What kind of technical properties does React have over Angular or MongoDB over Cassandra that
+          makes a difference in this sense, and more importantly, <b>exactly how much difference</b>?
+          To me, that would be the point of comparing different tools that aim to solve the same problems.
+          The issue is, in general, we don't really know the business relevance of technical properties nor how to connect them with financial outcomes.
+          I see vdom diffing vs direct dom manipulation, terse vs bloated code, hooks vs classes, smaller bundle sizes, incremental rebuilds, hot reloading.
+          OK, I need answers to questions like: How much does it help to reduce the price/cost of the software?
+          How much will it help to hit a revenue target in the next quarter? How many more users will we be able to serve?
+        </Paragraph>
+        <PostHeading>
+          Enter Full Context Development
+        </PostHeading>
+        <Paragraph>
+          I decided enough is enough. It's time that someone gets to the bottom of this. It shouldn't be that hard to identify the relationship
+          between technical properties of programming technologies and the kinds of business effects they can make.
+          We need to get it done only once, then we all can use this as a map to find any relevant consequence of having or missing some technical attributes.
+          This is the goal of Full Context Development. However, it turned out to be 'that hard' and even harder.
+          During my work on identifying these relationships, I found that it requires a transformation of our mindset
+          to really get what this is all about. So the results became much more than a simple map.
+        </Paragraph>
+        <PostHeading>
           It's a mentality and a way of working
         </PostHeading>
         <Paragraph>
@@ -44,7 +116,7 @@ export default function Post() {
                 Software is a solution to human problems. A developer's task is to solve those problems through code.
               </ListItem>
               <ListItem>
-                Developers should have ownership of the full impact of their work.
+                Developers should have some ownership of the full impact of their work.
               </ListItem>
               <ListItem>
                 Software and Code are different views of the same thing, with distinct concerns and interests. It's our job to care about both.
@@ -94,7 +166,7 @@ export default function Post() {
           The company gets software which sells better. The users get software that solves their problems more effectively.
           The developers get confidence in their decisions and recognition for the success of the product. At least that's the idea.
           Life is never that simple, but the Full Context Development system has the potential to deliver these, if used properly.
-          It helps to get our real tasks done.
+          It helps to get our real tasks done. (Once it's finished, as of December 2021 it's in early access.)
         </Paragraph>
         <PostHeading>
           How does it work?
@@ -114,7 +186,7 @@ export default function Post() {
         <Paragraph>
           For more in-depth introduction check out the <CustomLink to='/'>landing page</CustomLink> or the <CustomLink to='/book/intro'>Intro chapter</CustomLink>.
           The book <CustomLink to='/book'>overview</CustomLink> describes the entire system,
-          just as the first <CustomLink to='/book/chapter-1'>3 free chapters</CustomLink>. For the complete experience, you can already <CustomLink to='/signup'>sign up</CustomLink>.
+          just as the first <CustomLink to='/book/intro'>3 free chapters</CustomLink>. For the complete experience, you can already <CustomLink to='/signup'>sign up</CustomLink>.
           And there's an interactive <CustomLink to='/explorer'>graph</CustomLink> that shows some of the basic elements and connections of the Full Context.
         </Paragraph>
       </>
