@@ -1,32 +1,63 @@
-import { useMemo, useState } from 'react'
+import { Ref, useCallback, useMemo, useRef, useState } from 'react'
 import {
   Flex,
   Icon,
   Text,
   Textarea,
   Link,
-  SlideFade
+  SlideFade,
+  Button
 } from '@chakra-ui/react'
 import NextLink from 'next/link'
 import { FaReddit } from 'react-icons/fa'
 import { IoLogoTwitter } from 'react-icons/io'
-import { sendRating } from 'lib/services/feedbackClientService'
+import { sendMessage, sendRating } from 'lib/services/feedbackClientService'
+import { RiMailSendFill } from 'react-icons/ri'
 
 const onFaceHover = {
   filter: 'grayscale(0)',
   transform: 'scale(1.1)'
 }
 
+const feedbackWrapperMinW = {
+  base: '330px',
+  md: '450px'
+}
+
+const feedbackTextMaxW = {
+  base: '360px',
+  md: '405px',
+}
+
 let timeoutStart
 
 export const Feedback = ({ chapter, loggedIn = false, footer = false }) => {
   const [selected, setSelected] = useState(null)
-  const [sendFeedbackText, setSendFeedbackText] = useState(false)
+  const [hideText, setHideText] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [enabled, setEnabled] = useState(false)
+  const messageRef: Ref<HTMLTextAreaElement> = useRef()
+
+  const onMessageChange = useCallback(({ target }) => {
+    if (target?.value?.length < 10) {
+      setEnabled(false)
+    } else {
+      setEnabled(true)
+    }
+  }, [])
+
+  const onSendMessage = useCallback(() => {
+    setSending(true)
+    setTimeout(() => {
+      setHideText(true)
+      setSending(false)
+    }, 1000)
+    sendMessage({ chapter, message: messageRef.current.value })
+  }, [chapter])
 
   const reactionHandlers = useMemo(() => {
     return [1, 2, 3, 4].reduce((handlers, rating) => {
       handlers[rating] = () => {
-        setSendFeedbackText(true)
         setSelected(rating)
         timeoutStart = Date.now()
         let ownId = setTimeout(() => {
@@ -39,10 +70,10 @@ export const Feedback = ({ chapter, loggedIn = false, footer = false }) => {
       }
       return handlers
     }, {})
-  }, [footer, chapter])
+  }, [chapter])
 
   return (
-    <Flex direction='column' w={footer ? '90%' : '100%'} align='center' mb={footer? '30px' : null}>
+    <Flex direction='column' w={footer ? '90%' : '100%'} align='center' mb={footer? '30px' : null} justify='center'>
       <Text textAlign='center' mb='30px'>
         How did you like this chapter{!footer ? ' so far' : ''}?
       </Text>
@@ -61,49 +92,63 @@ export const Feedback = ({ chapter, loggedIn = false, footer = false }) => {
         </Text>
       </Flex>
       
-      {sendFeedbackText && <SlideFade in={sendFeedbackText} delay={0.18}>
-        {loggedIn && false && <>
-          <Text textAlign='center' maxW='350px' mb='10px' mt='30px'>
-            <Text as='span' fontWeight='bold' fontSize='0.8rem'>[OPTIONAL]</Text> Do you have something on your mind? I'm really interested, let me know.
-          </Text>
+      {loggedIn && !hideText && <SlideFade in={!hideText} delay={0.18}>
+        <Flex direction='column' minW={feedbackWrapperMinW} align='center'>
           <Textarea
-            maxW='370px'
-            placeholder="You can say whatever you want, there's only one rule. It has to fit in 500 characters."
+            maxW={feedbackTextMaxW}
+            w='100%'
+            placeholder="Would you like to share your thoughts? Let me know! There's only one rule. It has to be between 10 and 500 characters."
             size="sm"
             resize='none'
-            mb='30px'
+            maxLength={500}
+            minHeight='90px'
+            borderRadius='md'
+            bg={footer ? '#f5f5f5a1' : 'white'}
+            mt='30px'
+            ref={messageRef}
+            onChange={onMessageChange}
           />
-        </>}
-        {!footer && <Flex direction='column' align='center' justifý='center' maxW='390px' mt='25px'>
-          <Text mb='10px'>Thank you so much!</Text>
-          <Text textAlign='center' mb='15px'>You can talk with me at other places too:</Text>
-          <Flex>
-            {loggedIn && <Link
-              href='https://discord.com/channels/720263958262710332'
-              target='_blank'
-              bg={`url(/discord-dark.svg) 50% no-repeat`}
-              w='99px'
-              h='27px'
-              backgroundSize='88px 27px'
-              display='inline-block'
-              mr='10px'
-            ></Link>}
-            <Link href='https://twitter.com/fullctxdev' as={NextLink} passHref mb='10px'>
-              <Text as='a' fontSize='1rem' display='flex' alignItems='center' target='_blank' minW='99px'>
-                <Icon as={IoLogoTwitter} color='rgb(29, 161, 242)' fontSize='1.5rem' mr='5px' ml='5px' filter='saturate(70%)' />
-                <Text fontSize='1rem' mr='10px'>Twitter</Text>
-              </Text>
-            </Link>
-            <Link href='https://www.reddit.com/r/fullcontextdev' as={NextLink} passHref mb='10px'>
-              <Text as='a' fontSize='1rem' display='flex' alignItems='center' target='_blank' minW='99px'>
-                <Icon as={FaReddit} color='#FF4500' fontSize='1.5rem' mr='5px' ml='5px' filter='saturate(70%)' />
-                <Text fontSize='1rem' mr='10px'>Reddit</Text>
-              </Text>
-            </Link>
-          </Flex>
-        </Flex>}
+          {(footer && enabled) || !footer ?
+            <Button variant={footer? 'outline' : 'ghost'} colorScheme={footer? 'blue' : 'green'} size='sm' mt='20px' bg='white' onClick={onSendMessage} leftIcon={<Icon fontSize='1rem' as={RiMailSendFill}/>} isLoading={sending} disabled={!enabled}>
+              Send message
+            </Button>
+          : null}
+        </Flex>
       </SlideFade>}
-      {footer && selected && <SlideFade  in={footer && selected} delay={0.1}><Text mt='10px'>Thanks for your feedback!</Text></SlideFade>}
+      {loggedIn && hideText && <SlideFade in={hideText} delay={0.18}>
+        <Flex direction='column' minW={feedbackWrapperMinW} align='center'>
+          <Text textAlign='center' maxW='350px' mb='20px' mt='30px' fontWeight='bold'>
+            Thank you for your feedback! <br /> It means a lot to me!
+          </Text>
+        </Flex>
+      </SlideFade>}
+      {!footer && <Flex direction='column' align='center' justifý='center' maxW='390px' m='20px auto 0 auto'>
+        <Text textAlign='center' mb='15px'>We can talk at other places too:</Text>
+        <Flex pos='relative' left='8px'>
+          {loggedIn && <Link
+            href='https://discord.com/channels/720263958262710332'
+            target='_blank'
+            bg={`url(/discord-dark.svg) 50% no-repeat`}
+            w='99px'
+            h='27px'
+            backgroundSize='88px 27px'
+            display='inline-block'
+            mr='10px'
+          ></Link>}
+          <Link href='https://twitter.com/fullctxdev' as={NextLink} passHref mb='10px'>
+            <Text as='a' fontSize='1rem' display='flex' alignItems='center' target='_blank' minW='99px'>
+              <Icon as={IoLogoTwitter} color='rgb(29, 161, 242)' fontSize='1.5rem' mr='5px' ml='5px' filter='saturate(70%)' />
+              <Text fontSize='1rem' mr='10px'>Twitter</Text>
+            </Text>
+          </Link>
+          <Link href='https://www.reddit.com/r/fullcontextdev' as={NextLink} passHref mb='10px'>
+            <Text as='a' fontSize='1rem' display='flex' alignItems='center' target='_blank' minW='99px'>
+              <Icon as={FaReddit} color='#FF4500' fontSize='1.5rem' mr='5px' ml='5px' filter='saturate(70%)' />
+              <Text fontSize='1rem' mr='10px'>Reddit</Text>
+            </Text>
+          </Link>
+        </Flex>
+      </Flex>}
     </Flex>
   )
 }

@@ -12,7 +12,6 @@ import * as types from 'lib/notion/types'
 import * as config from 'lib/notion/config'
 
 // components
-import { Loading } from './Loading'
 import { ContinueReading } from 'components/Continue'
 import { Footer } from './Footer'
 import Head from 'components/Head'
@@ -39,7 +38,8 @@ export const NotionPage: React.FC<types.PageProps> = ({
   pageId,
   footerData,
   darkMode,
-  locked
+  locked,
+  loggedIn
 }) => {
   if (locked) {
     return <ContinueReading />
@@ -123,6 +123,7 @@ export const NotionPage: React.FC<types.PageProps> = ({
         footer={
           <Footer
             navigation={footerData}
+            loggedIn={loggedIn}
           />
         }
       />

@@ -64,12 +64,13 @@ const onNavigation = (event) => {
 }
 
 export const Footer: React.FC<{
-  navigation: PageProps["footerData"]
-}> = ({ navigation }) => {
+  navigation: PageProps["footerData"],
+  loggedIn: PageProps["loggedIn"]
+}> = ({ navigation, loggedIn }) => {
   const { isMobile } = useContext(MobileContext)
   return (
     <Flex as='footer' direction='column' align='center' justify='center'>
-      <Feedback chapter={navigation.current} footer />
+      <Feedback chapter={navigation.current} footer loggedIn={loggedIn} />
       <StyledFooter>
       {navigation?.prev && <NextLink passHref href={navigation.prev.link}>
         <NavigationBox pd={isMobile ? '10px 35px 10px 0' : '10px 20px 10px 10px'} onClick={onNavigation} onKeyPress={onNavigation}>

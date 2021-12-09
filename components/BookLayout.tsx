@@ -753,7 +753,7 @@ export default function BookLayout({children}) {
         size='lg'
       >
         <AlertDialogOverlay />
-        <AlertDialogContent m='0 15px'>
+        <AlertDialogContent m='0 15px' bg='whitesmoke'>
           <AlertDialogHeader>FEEDBACK</AlertDialogHeader>
           <AlertDialogCloseButton />
           <AlertDialogBody>

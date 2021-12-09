@@ -1,11 +1,29 @@
 import { createClient } from '@supabase/supabase-js'
 import { SignupParams } from 'lib/db/signup'
 import { AnswerParams } from 'lib/db/storeAnswer'
+import { MessageParams } from 'lib/db/storeMessage'
 import { RatingParams } from 'lib/db/storeRating'
 import { pushLog } from './logger'
 
 const supabase = createClient(process.env.SUPABASE_HOST, process.env.SUPABASE_KEY)
 
+export const storeMessageWithSupabase = async (params: MessageParams) => {
+  try {
+    const { error } = await supabase
+      .from('Feedback')
+      .insert([
+        params,
+      ])
+
+    if (error) {
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error})
+    }
+    return { error: Boolean(error) }
+  } catch (error) {
+    pushLog({ message: 'Failed to store the message', db: 'supabase', error })
+    return { error: true }
+  }
+}
 export const storeAnswerWithSupabase = async (params: AnswerParams) => {
   try {
     const { error } = await supabase

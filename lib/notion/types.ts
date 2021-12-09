@@ -30,6 +30,7 @@ export interface PageProps {
   },
   darkMode?: any
   locked?: boolean
+  loggedIn?: boolean
 }
 
 export interface Model {

@@ -6,6 +6,7 @@ import { getSession } from 'lib/db/getSession'
 
 export const getServerSideProps = withSession(async function (props) {
   const { req, res } = props
+  let loggedIn = true
   try {
     let page = (req.url as string).replace('/book/', '')
     // See: https://www.joshwcomeau.com/nextjs/refreshing-server-side-props/
@@ -24,6 +25,8 @@ export const getServerSideProps = withSession(async function (props) {
       if (!hash) {
         return { props: { locked: true } }
       }
+    } else {
+      loggedIn = false
     }
   
     const footerData = footerConfig[page]
@@ -38,21 +41,22 @@ export const getServerSideProps = withSession(async function (props) {
         const clientProps = await resolveNotionPage(notionPageId)
         return {
           props: {
+            loggedIn,
             ...clientProps,
             footerData: footerData || null
           }
         }
       } catch (error) {
         // TODO implement handling this on the client
-        console.error('Failed to fetch from Notion: ', error)
+        console.error('Failed to fetch from Notion page data: ', error)
         res.statusCode = 500
-        return { props: { error: 'cms'} }
+        return { props: { loggedIn, error: 'page data'} }
       }
     }
   } catch (error) {
     console.error('Global book rendering issue: ', error)
     res.statusCode = 500
-    return { props: { error: 'cms'} }
+    return { props: { loggedIn, error: 'rendering'} }
   }
   
 } as SSRHandlerWithSession)

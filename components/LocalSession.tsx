@@ -7,14 +7,20 @@ export default function LocalSession({ children }) {
   const { setLoggedIn, setLoggedOut } = useContext(UserContext)
   
   useEffect(() => {
-    setCookies()
-
-    heartbeat()
-      .then(({ loggedIn }) => {
-        if (loggedIn !== 'keep') {
-          loggedIn === true ? setLoggedIn(true) : setLoggedOut(false, false)
-        }
-      })
+    const pulse = window.sessionStorage.getItem('pulse') === 'true'
+    if (!pulse) {
+      setCookies()
+  
+      heartbeat()
+        .then(({ loggedIn }) => {
+          if (loggedIn !== 'keep') {
+            loggedIn === true ? setLoggedIn(true) : setLoggedOut(false, false)
+          }
+        })
+        .finally(() => {
+          window.sessionStorage.setItem('pulse', 'true')
+        })
+    }
   }, [])
 
   return children

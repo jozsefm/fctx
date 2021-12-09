@@ -1,6 +1,7 @@
 import { storeAnswer } from 'lib/db/storeAnswer'
+import { storeMessage } from 'lib/db/storeMessage'
 import { storeRating } from 'lib/db/storeRating'
-import { validateRequestData, validateRating, validateChapter, validateQuestion, validateAnswer } from './general'
+import { validateRequestData, validateRating, validateChapter, validateQuestion, validateAnswer, validateMessage } from './general'
 
 export async function handleRatingFeedbackRequest(req, logger) : Promise<{ error? }> {
   let vr //validation result
@@ -17,22 +18,11 @@ export async function handleRatingFeedbackRequest(req, logger) : Promise<{ error
   vr = validateChapter(chapter, logger)
   if (!vr.OK) return { error: true }
 
-  const userId = req.session?.get('user')?.accountId
   const sessionId = req.cookies['fcd-session-id']
-  const dbEntryParams = {
-    chapter,
-    rating,
-    sessionId
-  }
 
-  if (userId) {
-    dbEntryParams['userId'] = userId
-  }
-
-  const result = await storeRating(dbEntryParams)
+  const result = await storeRating({ chapter, rating, sessionId })
   return result
 }
-
 
 export async function handleAnswerFeedbackRequest(req, logger) : Promise<{ error? }> {
   let vr //validation result
@@ -49,11 +39,31 @@ export async function handleAnswerFeedbackRequest(req, logger) : Promise<{ error
   vr = validateAnswer(answer, logger)
   if (!vr.OK) return { error: true }
 
-  const dbEntryParams = {
-    question,
-    answer
-  }
+  const sessionId = req.cookies['fcd-session-id']
 
-  const result = await storeAnswer(dbEntryParams)
+  const result = await storeAnswer({ question, answer, sessionId })
+
+  return result
+}
+
+
+export async function handleMessageFeedbackRequest(req, logger) : Promise<{ error? }> {
+  let vr //validation result
+
+  vr = validateRequestData(req, logger)
+  if (!vr.OK) return { error: true }
+
+  const { data } = vr
+  const { chapter, message } = data
+
+  vr = validateChapter(chapter, logger)
+  if (!vr.OK) return { error: true }
+
+  vr = validateMessage(message, logger)
+  if (!vr.OK) return { error: true }
+
+  const sessionId = req.cookies['fcd-session-id']
+
+  const result = await storeMessage({ chapter, message, sessionId })
   return result
 }

@@ -62,7 +62,7 @@ function FullContextDevelopment({ Component, pageProps }) {
                       <Layout>
                         <Component {...pageProps} />
                       </Layout>
-                      </LocalSession>
+                    </LocalSession>
                   </HeaderProvider>
                 </NavigationProvider>
               </BackgroundProvider>

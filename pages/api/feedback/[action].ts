@@ -1,5 +1,5 @@
 import { checkRateLimit } from 'lib/server/rateLimiter'
-import { handleAnswerFeedbackRequest, handleRatingFeedbackRequest } from 'lib/api/feedback'
+import { handleAnswerFeedbackRequest, handleMessageFeedbackRequest, handleRatingFeedbackRequest } from 'lib/api/feedback'
 import withSession from 'lib/server/withSession'
 import { validateAction, validateRequest } from 'lib/api/general'
 
@@ -53,6 +53,11 @@ export default withSession(async (req, res) => {
 
   if (action === 'answer') {
     const { error } = await handleAnswerFeedbackRequest(req, logger)
+    return res.status(error ? 500 : 200).end()
+  }
+
+  if (action === 'message') {
+    const { error } = await handleMessageFeedbackRequest(req, logger)
     return res.status(error ? 500 : 200).end()
   }
 

@@ -110,6 +110,20 @@ export const validateQuestion = (question, logger) => {
   return { OK: true }
 }
 
+export const validateMessage = (message, logger) => {
+  if (typeof message !== 'string') {
+    logger.send({ message: `Wrong type of message param: ${typeof message}`, severity: 'ATTACK' })
+    return {}
+  }
+
+  if (!message.length || message.length < 10 || message.length > 500) {
+    logger.send({ message: `Attempt with invalid message. First 20 characters: ${message?.slice(0, 20)}`, severity: 'ATTACK'})
+    return {}
+  }
+
+  return { OK: true }
+}
+
 export const validateAnswer = (answer, logger) => {
   if (typeof answer !== 'string') {
     logger.send({ message: `Wrong type of answer param: ${typeof answer}`, severity: 'ATTACK' })

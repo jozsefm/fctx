@@ -39,3 +39,26 @@ export const sendAnswer = async ({ question, answer }): Promise<any> => {
     }
   }
 }
+
+export const sendMessage = async ({ chapter, message }): Promise<any> => {
+  if (message?.length && message.length >= 10 && message.length <= 500) {
+    try {
+      const options = {
+        method: 'POST',
+        body: JSON.stringify({
+          chapter,
+          message
+        }) 
+      }
+  
+      if (process.env.NEXT_PUBLIC_DEV !== 'false') {
+        options['headers'] = { 'x-dev-authorized': process.env.NEXT_PUBLIC_DEV_API_KEY }
+      }
+  
+      fetch(`/api/feedback/message`, options)
+  
+    } catch (error) {
+      console.error(error)
+    }
+  }
+}
