@@ -51,9 +51,10 @@ export default function Post() {
           It's understandable. We invest major effort into learning these tools and bet our current and future employability on them. Nobody wants to admit
           they choose a mediocre or worse, poor technology that might go out of fashion and lose the potential of making big money.
           I think this is a major part of how our psychology works and this gets reflected in the comparisons.
-          Even if they seem objective. Their whole perspective is about things we developers care when making investment choices about our skills.
-          They want to win us over, because in a sense we are the kingmakers. If you can capture the heart of software engineers, the tool will most likely become adapted
-          and a financial success. That's why you will see developer experience emphasized so much and emotional language used like 'awesome' and 'cool' in many comparisons.
+          Even if they seem objective. Their whole perspective is about things we developers consider when making investment choices about our skills.
+          The creators and advocates of the tools want to win us over, because in a sense we are the kingmakers. If you can capture the heart of software engineers,
+          the technology will most likely become adapted
+          and a financial success. That's why you see developer experience emphasized so much and emotional language used like 'awesome' and 'cool' in many comparisons.
         </Paragraph>
         <PostHeading>
           Why is this a problem?
@@ -62,9 +63,10 @@ export default function Post() {
           Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
           that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
           and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
-          How can I tell the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
+          How can I explain to the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
           technical properties bring to the table from the business point of view. How am I supposed to tell if React or Vue will offer a better user experience for our target audience?
           Or how would they affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
+          And how much would that improve our overall customer satisfaction?
           Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
         </Paragraph>
         <PostHeading>
@@ -72,16 +74,16 @@ export default function Post() {
         </PostHeading>
         <Paragraph>
           You might think that's fine. There should be other resources for IT leaders.
-          Let me tell you, there aren't. Or you might say, well, it's a leader's job to tell how those properties translate to
-          the business world. Fair enough, but why aren't we helping the leaders with such resources? Well, I guess the answer is because even if you become a leader;
+          Let me tell you, there aren't many - especially for free -. Or you might say, well, it's a leader's job to tell how those properties translate to
+          the business world. Fair enough, but why aren't we helping the leaders with such resources? Well, I guess the answer is because regardless our position;
           we are still not really interested in the business. <b>Business doesn't sell to developers.</b> However, the sad reality is that the ultimate goal of *every* developer is to
-          ship those business values. That's why we have a job. Nobody reads our code like poetry. Our users - but from this perspective it's better to call them our customers -
+          ship business value. That's why we have a job. Nobody reads our code like poetry. Our users - but from this perspective it's better to call them our customers -
           only see the software we create and only care about how it solves their problems.
           If you progress far enough in your career it's inevitable to face this reality and start making decisions with others in mind.
-          Or if you work at a competent software company caring about the impact of your work must be part of the promotion criteria list.
-          I felt let down again and again, because there's no focus in our comparison of tools
-          on how do they affect customer experience, organizational efficiency and consequently business results.
-          This is what should really matter when we decide what to use.
+          Or if you work at a competent software company, caring about the impact of your work is a part of the promotion criteria list.
+          I felt let down again and again, because there's no focus in most of our comparisons
+          on customer experience or organizational efficiency and consequently business results.
+          This is what (should) really matters when we decide what to use.
           I would love to read some top 10 programming languages articles that tell me what kind of projects would benefit from adopting a certain language and exactly how.
         </Paragraph>
         <PostHeading>
@@ -93,10 +95,10 @@ export default function Post() {
           makes a difference in the business sense, and more importantly, <b>exactly how much difference</b>?
           To me, that would be the point of comparing different tools that aim at solving the same problems.
           The issue is, in general, that we don't really know the business relevance of technical properties nor how to connect them with financial outcomes.
-          I see vdom diffing vs direct dom manipulation, terse vs bloated code, hooks vs classes, smaller bundle sizes, incremental rebuilds, hot reloading.
-          OK, but I need answers to questions like: How much does it help to reduce the price/cost of the software?
+          I see vdom diffing vs direct dom manipulation, terse vs bloated code, hooks vs classes, eventual vs strong consistency, smaller bundle sizes,
+          incremental rebuilds, hot reloading. OK, but I need answers to questions like: How much does it help to reduce the price/cost of the software?
           How much will it help to hit a revenue target in the next quarter? How many more users will we be able to serve?
-          Or how will it affect the app's conversion rate?
+          Or how will it affect the site's conversion rate?
         </Paragraph>
         <PostHeading>
           Enter Full Context Development
