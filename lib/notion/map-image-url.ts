@@ -2,7 +2,7 @@ import { imgIds } from 'constants/imageIds'
 import { Block } from 'notion-types'
 
 export const mapNotionImageUrl = (url: string, block: Block, pageId: string) => {
-  console.log(pageId, url)
+  // console.log(pageId, url)
   
   if (!url) {
     return null

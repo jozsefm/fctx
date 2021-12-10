@@ -123,6 +123,7 @@ export const Feedback = ({ chapter, loggedIn = false, footer = false }) => {
             maxLength={500}
             minHeight='90px'
             borderRadius='md'
+            zIndex={repaint ? 1 : 2}
             bg={footer ? (darkMode.value ? '#0000002e' : '#f5f5f5a1') : 'white'}
             mt='30px'
             ref={messageRef}
