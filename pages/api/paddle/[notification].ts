@@ -117,12 +117,9 @@ function ksort(obj){
 
 function validateWebhook(jsonObj, logger) {
   try {
-    console.log('original jsonObj', JSON.stringify(jsonObj))
     const paddleSignature = Buffer.from(jsonObj.p_signature, 'base64')
-    console.log('paddleSignature', paddleSignature)
     delete jsonObj.p_signature
     jsonObj = ksort(jsonObj) // it's a side effect that replaces the orignial req.body
-    console.log('jsonObj', JSON.stringify(jsonObj))
     for (let property in jsonObj) {
       if (jsonObj.hasOwnProperty(property) && (typeof jsonObj[property]) !== 'string') {
         if (Array.isArray(jsonObj[property])) {
@@ -132,14 +129,11 @@ function validateWebhook(jsonObj, logger) {
         }
       }
     }
-    console.log('jsonObj 2', JSON.stringify(jsonObj))
     const serialized = serialize(jsonObj)
-    console.log('serialized', JSON.stringify(serialized))
     const verifier = crypto.createVerify('sha1')
     verifier.update(serialized)
     verifier.end()
     const verification = verifier.verify(publicKey, paddleSignature)
-    console.log('verification', verification)
     return verification
   } catch (error) {
     logger.send({ message: 'Verifying Paddle Webhook thrown an error', error})
