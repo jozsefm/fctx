@@ -8,7 +8,7 @@ import { deleteUser } from 'lib/db/deleteUser'
 
 const notificationTypes = ['purchase', 'alert']
 const allowedIps = process.env.PADDLE_DEV === 'true' ? ['34.194.127.46', '54.234.237.108', '3.208.120.145'] : ['34.232.58.13', '34.195.105.136', '34.237.3.244']
-const retries = [500, 1000, 1500, 2000, 1000]
+const retries = [0, 500, 1500, 2000, 3000]
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
   const logger = getLogger({ worker: 'PADDLE' })
@@ -35,8 +35,6 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   }
 
   if (notification === 'purchase') {
-    res.send(200)
-
     const confirmToken = req.body.checkoutHash
     
     logger.config({
@@ -53,6 +51,8 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
         await logger.send({ message: `checkoutId not found in DB`, attempt })
       }
     }
+
+    return res.send(200)
   }
 
   if (notification === 'alert') {
