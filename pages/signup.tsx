@@ -193,7 +193,6 @@ const paddleLoaderTransition: any = { repeat: Infinity, repeatType: "reverse", d
 
 const eventCallback = (data) => {
   const win = window as any
-  console.log('event', data)
   if (data.event === 'Checkout.Loaded') {
     win.FCD.setPaddleLoading(false)
   }

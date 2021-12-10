@@ -17,10 +17,8 @@ export function useScrollTracking() {
 
   useEffect(() => {
     window.addEventListener('scroll', trackScrollEnd, { passive: true })
-    console.log('scroll listener added')
     return () => {
       window.removeEventListener('scroll', trackScrollEnd)
-      console.log('scroll listener removed')
     }
   }, [trackScrollEnd])
 

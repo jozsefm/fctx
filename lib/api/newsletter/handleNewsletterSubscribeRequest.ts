@@ -20,7 +20,6 @@ export const handleNewsletterSubscribeRequest = async (req, logger) => {
   })
 
   const { error, confirmToken, unsubToken } = await newsletterSignup({email})
-  console.log(error)
 
   if (error) {
     await logger.send({ message: `Tried to sign up with a registered address`, })
