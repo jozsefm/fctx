@@ -166,7 +166,7 @@ export const signupUserWithSupabase = async (params: SignupParams) => {
   }
 }
 
-export const getUserWithSupabase = async ({ email, hash, query }) => {
+export const getUserWithSupabase = async ({ email, hash, query, checkoutId }) => {
   try {
     if (email) {
       let { data, error } = await supabase
@@ -185,6 +185,17 @@ export const getUserWithSupabase = async ({ email, hash, query }) => {
         .from('Users')
         .select(query)
         .eq('hash', hash)
+      
+      if (error) {
+        pushLog({ message: 'Supabase SQL error', db: 'supabase', error})
+      }
+      return { data, error: Boolean(error) }
+    }
+    if (checkoutId) {
+      let { data, error } = await supabase
+        .from('Users')
+        .select(query)
+        .eq('checkoutId', checkoutId)
       
       if (error) {
         pushLog({ message: 'Supabase SQL error', db: 'supabase', error})
@@ -438,13 +449,29 @@ export const deleteSessionsWithSupabase = async ({ hash, optional = true }) => {
 }
 
 export const deleteUserWithSupabase = async ({ hash }) => {
+  let failed = false
+
+  try {
+    let { error } = await supabase
+      .from('Sessions')
+      .delete()
+      .eq('hash', hash)
+
+    if (error) {
+      failed = true
+      pushLog({ message: 'Supabase SQL error', db: 'supabase', error })
+    }
+
+  } catch (error) {
+    pushLog({ message: 'Failed to delete sessions', db: 'supabase', error })
+    return { error: true }
+  }
+
   try {
     let { data, error } = await supabase
       .from('Users')
       .delete()
       .eq('hash', hash)
-    
-    let failed = false
 
     if (error) {
       failed = true
@@ -455,11 +482,12 @@ export const deleteUserWithSupabase = async ({ hash }) => {
       failed = true
       pushLog({ message: 'The data to delete was not found in the DB' })
     }
-    return { error: failed }
   } catch (error) {
     pushLog({ message: 'Failed to delete user', db: 'supabase', error })
     return { error: true }
   }
+
+  return { error: failed }
 }
 
 export const updateHashWithSupabase = async ({ hash, newHash }) => {

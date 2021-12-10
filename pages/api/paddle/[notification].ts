@@ -3,6 +3,8 @@ import crypto from 'crypto'
 import { serialize } from 'php-serialize'
 import { getLogger } from 'lib/server/logger'
 import { confirmNewUser } from 'lib/db/confirmNewUser'
+import { getUser } from 'lib/db/getUser'
+import { deleteUser } from 'lib/db/deleteUser'
 
 const notificationTypes = ['purchase', 'alert']
 const allowedIps = process.env.PADDLE_DEV === 'true' ? ['34.194.127.46', '54.234.237.108', '3.208.120.145'] : ['34.232.58.13', '34.195.105.136', '34.237.3.244']
@@ -54,7 +56,24 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   }
 
   if (notification === 'alert') {
-    await logger.send({ message: `Paddle alert`, alert: req.body })
+    const { alertName, checkout_id } = req.body
+    if (alertName === 'payment_refunded') {
+      logger.config({
+        checkoutId: checkout_id,
+        action: 'REFUND'
+      })
+      const { user, error } = await getUser({ checkoutId: checkout_id })
+      if (error) {
+        await logger.send({ message: `Failed to delete user`, severity: 'ERROR' })
+      } else {
+        const { error } = await deleteUser({ hash: user.hash })
+        if (error) {
+          await logger.send({ message: `Failed to delete user`, severity: 'ERROR' })
+        } else {
+          await logger.send({ message: `Deleted user` })
+        }
+      }
+    }
     return res.send(200)
   }
 }
