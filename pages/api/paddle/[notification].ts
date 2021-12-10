@@ -36,7 +36,8 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
 
   if (notification === 'purchase') {
     const { checkout_id, product_id, email, coupon } = req.body
-    
+    console.log(checkout_id, product_id, email, coupon, req.body)
+
     logger.config({
       action: notification,
       checkoutId: checkout_id,
