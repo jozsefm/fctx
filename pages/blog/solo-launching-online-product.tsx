@@ -34,7 +34,7 @@ export default function Post() {
           It was a wild ride
         </PostHeading>
         <Paragraph>
-          Today I'm releasing the Full Context Software Development online book in early access, after 460 commits nearly 2 years in the making.
+          Today I'm releasing the Full Context Software Development online book in early access, after 460 commits and nearly 2 years in the making.
           This is the introductory post of the series about the journey that led me here.
           I will focus on the technical parts but also share some personal aspects.
           It was a trip with many ups and many downs, bringing both personal and professional growth through sweat and tears. 
