@@ -35,19 +35,19 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   }
 
   if (notification === 'purchase') {
-    const { checkout_id, product_id, email, coupon } = req.body
-    console.log(checkout_id, product_id, email, coupon, req.body)
+    const { checkoutHash, email, p_product_id, p_coupon, quantity } = req.body
 
     logger.config({
       action: notification,
-      checkoutId: checkout_id,
-      coupon: coupon || 'none',
-      productId: product_id,
+      checkoutId: checkoutHash,
+      coupon: p_coupon || 'none',
+      productId: p_product_id,
+      quantity,
       email
     })
     
     for await (let attempt of getRetries(retries)) {
-      const { error } = await confirmNewUser({ confirmToken: checkout_id })
+      const { error } = await confirmNewUser({ confirmToken: checkoutHash })
       if (!error) {
         return await logger.send({ message: `Confirmed user` }) // we want to quit the iterator in this case, else continue
       } else {
