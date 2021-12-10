@@ -56,8 +56,8 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
   }
 
   if (notification === 'alert') {
-    const { alertName, checkout_id } = req.body
-    if (alertName === 'payment_refunded') {
+    const { alert_name, checkout_id } = req.body
+    if (alert_name === 'payment_refunded') {
       logger.config({
         checkoutId: checkout_id,
         action: 'REFUND'
