@@ -80,7 +80,7 @@ export function News() {
                 My vision for our community is to define and spearhead a transformation in the perspective of software developers
                 world-wide about what's our role and responibility in creating software products
                 by focusing on the real-life benefits that our work provides to all involved parties.
-                This is a deep transformation that takes times and effor but has the potential to create far reaching effects across the whole industry.
+                This is a deep transformation that takes times and effort but has the potential to create far reaching effects across the whole industry.
                 <br />
                 <br />
                 Does it sound impossible? Unrealistic? Way too big of a dream?
@@ -91,7 +91,7 @@ export function News() {
                 a Full Context view of our role can help in achieving that, then together we can make a difference. And don't get me wrong,
                 I will be happy even if only a single person benefits from this approach. What I described is a vision, maybe an unobtainable one, maybe
                 not the right one, but this is what motivates me. I'm moving towards this goal. I'm glad for the journey even if I fail or
-                turn out to be wrong. On the way, I want to get together those who feels like this is a meaningful goal.
+                turn out to be wrong. On the way, I want to get together those who feel like this is a meaningful goal.
                 I hope to create the best community to find help in understanding and appyling the Full Context approach and
                 refine or even rethink these ideas together with awesome professionals like you.
                 So please get in touch, join, chat, DM, post or whatever you fancy, I can't wait to see you on:
@@ -131,9 +131,6 @@ export function News() {
                   Finishing the existing chapters
                 </ListItem>
                 <ListItem>
-                  More feedback options
-                </ListItem>
-                <ListItem>
                   Marketing and community building
                 </ListItem>
                 <ListItem>
@@ -144,6 +141,9 @@ export function News() {
                 And this is what I plan to do next
               </Text>
               <UnorderedList pl='10px' ml='10px' mt='10px' spacing={2}>
+                <ListItem>
+                  Rethinking the way the book presents the material.
+                </ListItem>
                 <ListItem>
                   Maybe a video course purely about the practical application?
                 </ListItem>

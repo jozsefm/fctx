@@ -130,7 +130,7 @@ export const Feedback = ({ chapter, loggedIn = false, footer = false }) => {
             _placeholder={inputPlaceholderStyles}
           />
           {(footer && enabled) || !footer ?
-            <Button variant={footer? 'outline' : 'ghost'} colorScheme={footer? 'blue' : 'green'} size='sm' mt='20px' bg='white' onClick={onSendMessage} leftIcon={<Icon fontSize='1rem' as={RiMailSendFill}/>} isLoading={sending} disabled={!enabled}>
+            <Button variant={footer? 'outline' : 'ghost'} colorScheme={footer? 'blue' : 'green'} size='sm' mt='20px' bg={footer? 'transparent' : 'white'} onClick={onSendMessage} leftIcon={<Icon fontSize='1rem' as={RiMailSendFill}/>} isLoading={sending} disabled={!enabled}>
               Send message
             </Button>
           : null}
