@@ -117,7 +117,7 @@ function ksort(obj){
 
 function validateWebhook(jsonObj, logger) {
   try {
-    console.log('original jsonObj', jsonObj)
+    console.log('original jsonObj', JSON.stringify(jsonObj))
     const paddleSignature = Buffer.from(jsonObj.p_signature, 'base64')
     console.log('paddleSignature', paddleSignature)
     delete jsonObj.p_signature

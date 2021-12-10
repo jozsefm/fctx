@@ -943,7 +943,7 @@ export default function Signup() {
             <Text color='white' mt='30px' fontSize='1.2rem'>The payment was successful</Text>
             <ScaleFade in={revealWelcome} initialScale={0.7}>
               <Flex direction='column' align='center' mt={isMobile ? '120px' : null}>
-                {!isMobile && <Text color='#585e75' mt={welcomeMt} mb='50px' fontSize={welcomeFs} fontWeight='600' maxW='1000px' textAlign='center' lineHeight='3rem' p='0 20px'>Welcome in the <Text as='span' whiteSpace='nowrap'>Full Context Development</Text> community!</Text>}
+                {!isMobile && <Text color='#585e75' mt={welcomeMt} mb='50px' fontSize={welcomeFs} fontWeight='600' maxW='1000px' textAlign='center' lineHeight='3rem' p='0 20px'>Welcome to the <Text as='span' whiteSpace='nowrap'>Full Context Development</Text> community!</Text>}
                 {isGenerating && <Text color='#585e75' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>Your account is being generated.</Text>}
                 <Text color='#585e75' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>{isGenerating ? 'Once done ' : null}You can log in automatically using the button below.</Text>
                 {generationError === 5
