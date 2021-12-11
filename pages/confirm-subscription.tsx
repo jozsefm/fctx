@@ -65,7 +65,7 @@ export default function ConfirmSubscription() {
   return (
     <>
       <Head title={`Confirm Subscription • Full Context Development`} />
-      <Heading as="h1" size="lg" color='black' mb={['40px', '60px']} mt={marginTops}>
+      <Heading as="h1" size="lg" color='black' mb={['40px', '60px']} mt={marginTops} textAlign='center'>
         {loading ? 'CONFIRMING NEWSLETTER SUBSCRIPTION' : error ? 'CONFIRMING FAILED 😓' : 'SUBSCRIPTION CONFIRMED ✔️'}
       </Heading>
       {error
@@ -83,7 +83,7 @@ export default function ConfirmSubscription() {
               <Heading as="h2" size="md" color='black' mb='40px' mt='-20px' maxW='600px' textAlign='center'>Thanks for your care!</Heading>
               <Text mb='40px' maxW='600px' px='2%'>
                 I'm really thankful to you for taking the extra time and effort to confirm your address.
-                This allowes me to better protect my system from spam subscriptions!
+                This allows me to better protect my system from spam subscriptions!
                 That was an awesome act of kindness! I can't wait to see you around in our communities or to hear from you through any channel!
               </Text>
               <Text mb='40px' maxW='600px' fontStyle='italic'>

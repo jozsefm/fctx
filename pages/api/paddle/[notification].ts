@@ -49,7 +49,8 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     for await (let attempt of getRetries(retries)) {
       const { error } = await confirmNewUser({ confirmToken: checkoutHash })
       if (!error) {
-        return await logger.send({ message: `Confirmed user` }) // we want to quit the iterator in this case, else continue
+        await logger.send({ message: `Confirmed user` })
+        return res.send(200)  // we want to quit the iterator in this case, else continue
       } else {
         await logger.send({ message: `checkoutId not found in DB`, attempt })
       }
@@ -73,7 +74,7 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
         if (error) {
           await logger.send({ message: `Failed to delete user`, severity: 'ERROR' })
         } else {
-          await logger.send({ message: `Deleted user` })
+          await logger.send({ message: `Deleted user`, userHash: user.hash })
         }
       }
     }
