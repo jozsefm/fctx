@@ -95,12 +95,13 @@ export default function BelowFold1() {
         m='0 auto 75px auto'
         w='80%'
         minW='270px'
-        maxW='630px'
+        maxW='570px'
       >
-        
-          <Text textAlign='center' fontFamily='Roboto, sans-serif' fontSize='22px' color='#737a86'>
-            Mastering technical deicision making becomes essential as we progress in our careers because from the perspective of the businesses and the users ...
-          </Text>
+        <Text textAlign='center' fontFamily='Roboto, sans-serif' fontSize='22px' color='#737a86'>
+          For us, the key to gain control over financial performance is to <Text as='span' fontWeight='bold'>
+            master technical deicision making
+          </Text> because from the businesses perspective
+        </Text>
         
       </Box>
       <Flex maxW='1120px' direction='column' mb='75px'>

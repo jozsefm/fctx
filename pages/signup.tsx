@@ -154,7 +154,7 @@ const firstColWidths = ['100%', '100%', '45%', '40%']
 const secondColWidths = ['100%', '100%', '55%', '60%']
 const brandMt = [ '0', '0', '0', '0', '20px']
 const brandFs = ['45px', '45px', '50px', '60px', '65px', '70px']
-const sloganFontSizes = ['0', '0', '24px', '28px', '36px', '48px']
+const sloganFontSizes = ['0', '0', '20px', '24px', '30px', '42px']
 const accTypeFs = { base: '24px', xl: '36px'}
 const featuresFs = { base: '1rem', md: '1.1rem', xl: '1.4rem'}
 const featureListFs = { base: '1rem', md: '1.1rem', xl: '1.3rem'}
@@ -771,7 +771,7 @@ export default function Signup() {
                     </>
                     : 'Full Context Development'
                 }</Heading>
-                <Heading as="h2" size='2xl' fontSize={sloganFontSizes} mt={subTextMarginTs} color={isMobile ? 'rgb(105, 113, 132)' : 'rgb(53, 61, 77)'} textAlign='center' fontStyle='italic' pl={sloganPl} w={sloganW}>Learn the art of tech decisions</Heading>
+                <Heading as="h2" size='2xl' fontSize={sloganFontSizes} mt={subTextMarginTs} color={isMobile ? 'rgb(105, 113, 132)' : 'rgb(53, 61, 77)'} textAlign='center' fontStyle='italic' pl={sloganPl} w={sloganW}>Master the road from code to money</Heading>
                 {isMobile && <Flex direction='column' pos='absolute' bottom='50px'>
                   <Text textAlign='center' p='0 20px' fontSize='1.1rem'>The site is launching in <CustomLink to='/features#early-access' fontSize='1rem'>early access</CustomLink>, click the link to learn what does it mean. TLDR: Cheap prices and some expected issues.</Text>
                   <MobileStepper currentPage={mobileStep} goForward={forwardMobileStep} goBack={backwardMobileStep} />
@@ -897,7 +897,7 @@ export default function Signup() {
                 <Heading as="h1" size="lg" mt={brandMt} color='rgb(53, 61, 77)' fontSize={brandFs} textAlign={headingTextAligns}>
                   Full Context Development
                 </Heading>
-                <Heading as="h2" size='2xl' fontSize={sloganFontSizes} mt={subTextMarginTs} color={isMobile ? 'rgb(105, 113, 132)' : 'rgb(53, 61, 77)'} textAlign='center' fontStyle='italic' pl={sloganPl} w={sloganW}>Learn the art of tech decisions</Heading>
+                <Heading as="h2" size='2xl' fontSize={sloganFontSizes} mt={subTextMarginTs} color={isMobile ? 'rgb(105, 113, 132)' : 'rgb(53, 61, 77)'} textAlign='center' fontStyle='italic' pl={sloganPl} w={sloganW}>Master the road from code to money</Heading>
                 </Box>
               <Box
                 w={descriptionWidths}

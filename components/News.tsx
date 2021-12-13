@@ -40,6 +40,36 @@ export function News() {
       <Container maxW={'5xl'} py={12}>
         <SimpleGrid columns={{ base: 1, md: 2 }} spacing={12}>
           <NewsEntry
+            type='update'
+            heading='To every awesome person who joined early'
+            summary="A heartfelt thank you and a quick summary of feedback"
+            date={newsEntriesData.early.date}
+            onReadMore={setupAndOpenModal}
+            modalBody={<>
+              <Text lineHeight='2rem'>
+                I'm thrilled that you joined the Full Context Development Community so soon.
+                Your participation is a huge encouragement for me!
+                Showing interest in my ideas means a lot after 2 years of dedicated work.
+                I would love to talk to you on Discord about your expectations and experience.
+                (You can get your invite through the Profile page)
+              </Text>
+              <Text lineHeight='2rem'>
+                Here are some of the early findings I gathered from the feedback so far.
+                People are confused. I think rightly so. I'm not apt at copywriting yet.
+                The message I try to convey is not focused enough on the benefits. So I will
+                try to take a new approach to presenting the material, starting on the landing page
+                with this update. If successful, this will find its way to the book very soon too.
+                I really want to find how to make my message cristal cear and engaging.
+                It might take a lot of work and learning, but I will get there eventually.
+              </Text>
+              <Text lineHeight='2rem'>
+                On a sidenote I made some technical improvements to the initial loading of the landing page
+                which included changes in how authenticated users get to the logged-in home page. If
+                you notice some differences in behavior after opening the app, this is the likely reason.
+              </Text>
+            </>}
+          />
+          <NewsEntry
             type='message'
             heading='For the new Full Context Development members'
             summary="Read this message if it's your first time using the site."
@@ -67,7 +97,6 @@ export function News() {
               </Text>
             </>}
           />
-
           <NewsEntry
             type='important'
             heading='My vision for the community'

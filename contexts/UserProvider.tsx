@@ -9,6 +9,7 @@ const init = {
 export const UserContext = createContext(init as any)
 export const UserProvider = ({ children }) => {
   const [user, setUser] = useState(init)
+  const [inProgress, setInProgress] = useState(false)
   const router = useRouter()
 
   const setLoggedIn = useCallback((status, skip) => {
@@ -30,6 +31,10 @@ export const UserProvider = ({ children }) => {
     window.dispatchEvent(new CustomEvent('logout'))
   }, [router])
 
+  const setLoginInProgress = useCallback((inProgress) => {
+    setInProgress(inProgress)
+  }, [])
+
   useEffect(() => {
     if (process.browser) {
       const loggedin = getStoredLoginStatus()
@@ -46,7 +51,7 @@ export const UserProvider = ({ children }) => {
   }, [])
 
   return (
-    <UserContext.Provider value={{ user, setLoggedIn, setLoggedOut }}>
+    <UserContext.Provider value={{ user, setLoggedIn, setLoggedOut, inProgress, setLoginInProgress }}>
       {children}
     </UserContext.Provider>
   )
