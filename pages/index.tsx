@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from 'react'
-import { Flex, Heading, Text, Box, Spinner } from '@chakra-ui/react'
+import { Flex, Heading, Text, Box, Spinner, SkeletonText } from '@chakra-ui/react'
 import styled from '@emotion/styled'
 import { UserContext } from 'contexts/UserProvider'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
@@ -118,7 +118,7 @@ export default function Index() {
       const Component1 = dynamic(
         () => import('../components/indexParts/BelowFold1'),
         { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
-        <Spinner size='xl' />
+        <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
       </Flex> }
       )
 
@@ -127,7 +127,7 @@ export default function Index() {
       const Component2 = dynamic(
         () => import('../components/indexParts/BelowFold2'),
         { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
-        <Spinner size='xl' />
+        <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
       </Flex> }
       )
 
@@ -136,7 +136,7 @@ export default function Index() {
       const Component3 = dynamic(
         () => import('../components/indexParts/BelowFold3'),
         { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
-        <Spinner size='xl' />
+        <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
       </Flex> }
       )
 
@@ -145,7 +145,7 @@ export default function Index() {
       const Component4 = dynamic(
         () => import('../components/indexParts/BelowFold4'),
         { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
-        <Spinner size='xl' />
+          <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
       </Flex> }
       )
 

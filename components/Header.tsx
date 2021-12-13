@@ -202,7 +202,7 @@ const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, bookView, i
       </Flex>
       <Divider mb='4' borderColor='#adb7bb' opacity='1'/>
     </>)}
-    <HeaderMenuItem to='/'><Text as='a'>{isMobile && <ChevronRightIcon />}Home</Text></HeaderMenuItem>
+    <HeaderMenuItem to='/home'><Text as='a'>{isMobile && <ChevronRightIcon />}Home</Text></HeaderMenuItem>
     <HeaderMenuItem to='/book'><Text as='a'>{isMobile && <ChevronRightIcon />}Book</Text></HeaderMenuItem>
     <HeaderMenuItem to='/explorer'><Text as='a'>{isMobile && <ChevronRightIcon />}Explorer</Text></HeaderMenuItem>
     <HeaderMenuItem to='/blog'><Text as='a'>{isMobile && <ChevronRightIcon />}Blog</Text></HeaderMenuItem>
@@ -307,7 +307,7 @@ const Header = (props) => {
   const menuContainerDispalys = useMemo(() => ({ base: showMenu ? 'block' : 'none', md: 'block' }), [showMenu])
   
   const isOnStickyPage = useMemo(() => {
-    return router.pathname === '/'
+    return router.pathname === '/' || router.pathname === '/home'
   }, [router.pathname])
   
   const toggleMenu = useCallback(() => {

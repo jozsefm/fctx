@@ -82,7 +82,7 @@ export default withSession(async (req, res) => {
     }
     await logger.send({ message: 'Success'})
     if (method === 'GET') {
-      return res.redirect('../../')
+      return res.redirect('../../home?action=validate')
     }
     return res.status(200).json({ message: 'OK' })
   }

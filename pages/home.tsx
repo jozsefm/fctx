@@ -5,6 +5,9 @@ import { getSession } from 'lib/db/getSession'
 import { HiBookOpen } from 'react-icons/hi'
 import { News } from 'components/News'
 import { NextSeo } from 'next-seo'
+import { useContext, useEffect } from 'react'
+import { heartbeat } from 'lib/services/sessionClientService'
+import { UserContext } from 'contexts/UserProvider'
 
 export const getServerSideProps = withSession(async function (props) {
   const { req, res } = props
@@ -30,7 +33,8 @@ export const getServerSideProps = withSession(async function (props) {
         }
       }
     }
-    return { props: {} }
+    const validate = req.url.split('action=')[1] === 'validate'
+    return { props: { validate } }
   } catch (error) {
     console.error('Home rendering issue: ', error)
     res.statusCode = 500
@@ -60,7 +64,23 @@ const homeSEO = {
   },
 }
 
-export default function Homepage({ error }) {
+export default function Homepage({ validate, error }) {
+  const { setLoggedIn, setLoggedOut } = useContext(UserContext)
+
+  useEffect(() => {
+    if (validate) {
+      heartbeat()
+        .then(({ loggedIn }) => {
+          if (loggedIn !== 'keep') {
+            loggedIn === true ? setLoggedIn(true) : setLoggedOut(false, false)
+          }
+        })
+        .finally(() => {
+          window.sessionStorage.setItem('pulse', 'true')
+        })
+    }
+  }, [])
+
   return (
     <PageWrapper
       h='auto'
@@ -68,7 +88,7 @@ export default function Homepage({ error }) {
       minH='100vh'
       mb='100px'
       mt={marginTop}
-      bg='transparent'
+      bg='black'
       direction='column'
       align='center'
       fontFamily='Inter,"Trebuchet MS",Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'

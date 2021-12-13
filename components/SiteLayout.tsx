@@ -53,7 +53,7 @@ export default function SiteLayout(props) {
       w='100%'
       h='100%'
       mb={mb}
-      background={router.pathname === '/' && user.loggedIn ? 'black' : 'white'}
+      background={router.pathname === '/home' && user.loggedIn ? 'black' : 'white'}
       pos='relative'
       zIndex='var(--root-z)'
       boxShadow={boxShdw}
