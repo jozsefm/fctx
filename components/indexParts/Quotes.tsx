@@ -97,14 +97,14 @@ export default function BelowFold1() {
         minW='270px'
         maxW='630px'
       >
-        <Fade direction={isMobile ? 'up' : 'left'} triggerOnce delay={500}>
+        
           <Text textAlign='center' fontFamily='Roboto, sans-serif' fontSize='22px' color='#737a86'>
             Mastering technical deicision making becomes essential as we progress in our careers because from the perspective of the businesses and the users ...
           </Text>
-        </Fade>
+        
       </Box>
       <Flex maxW='1120px' direction='column' mb='75px'>
-        <Fade direction={isMobile? 'left': 'up'} triggerOnce delay={900}>
+        
           <Flex my='10' direction='column'>
             <Quote>
               <div className="blockquote-wrapper">
@@ -118,7 +118,7 @@ export default function BelowFold1() {
               </div>
             </Quote>
           </Flex>
-        </Fade>
+        
       </Flex>
     </>
   )

@@ -56,7 +56,7 @@ export default function Features() {
           <Text textAlign='center' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
             How to get in touch?
           </Text>
-          {/* <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' w={textW90} p={contactP} >
+          {/* <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='20px' w={textW90} p={contactP} >
             First of all please visit the <CustomLink to='/faq'>FAQ</CustomLink> if you haven't done that already. We might have the answer to your question there.
             If not, then you can reach us through any of the following ways:
           </Text> */}
@@ -69,7 +69,7 @@ export default function Features() {
               Email:
             </Text>
           </Text>
-          <Text textAlign='start' fontSize={contactTextFs} color='rgb(55, 65, 81)' lineHeight='28px' w={textW80} p={textP20} >
+          <Text textAlign='start' fontSize={contactTextFs} color='rgb(55, 65, 81)' lineHeight='20px' w={textW80} p={textP20} >
             The main way to contact support is thorugh the dedicated email address: <b>support@fullcontextdevelopment.com</b>. Please
             start the subject line with "SUPPORT" followed by a short description of your issue. If you find it more
             convenient try any of the following options as well.
@@ -83,7 +83,7 @@ export default function Features() {
               Twitter:
             </Text>
           </Text>
-          <Text textAlign='start' fontSize={contactTextFs} color='rgb(55, 65, 81)' lineHeight='28px' w={textW80} p={textP20} >
+          <Text textAlign='start' fontSize={contactTextFs} color='rgb(55, 65, 81)' lineHeight='20px' w={textW80} p={textP20} >
             You can DM my user with the problems you experience: <b>@fullctxdev</b> or use the tag <b>#fullctxdevsupport</b> if you think the issue is of public nature.
           </Text>
         </Flex>
@@ -96,7 +96,7 @@ export default function Features() {
             </Text>
           </Text>
           
-          <Text textAlign='start' fontSize={contactTextFs} color='rgb(55, 65, 81)' lineHeight='28px' w={textW80} p={textP20} >
+          <Text textAlign='start' fontSize={contactTextFs} color='rgb(55, 65, 81)' lineHeight='20px' w={textW80} p={textP20} >
             You can post a Question on our sub-reddit: <CustomLink to='https://reddit.com/r/fullcontextdev' target='_blank'><b>r/fullcontextdev</b></CustomLink>. Please start the title with "SUPPORT:" followed by a short description of your issue.
             I really hope the commuinity will be kind & caring and offer help as well but I will also monitor the sub for issues.
           </Text>
@@ -108,7 +108,7 @@ export default function Features() {
           <Text textAlign='center' fontSize={contactTypesFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
             Support quality
           </Text>
-          <Text textAlign='start' fontSize={contactTextFs} color='rgb(55, 65, 81)' lineHeight='28px' w={textW90} p={contactP} >
+          <Text textAlign='start' fontSize={contactTextFs} color='rgb(55, 65, 81)' lineHeight='20px' w={textW90} p={contactP} >
             I would like to be transparent and let you know, support is provided only by myself for now, which means I probably won't respond
             quickly and because I don't know what to expect about the volume of request I cant't make any guarantees about solving issues.
             I'm dedicated to do my best to help any of my users who face issues or inconviniences but operating this kind of project is a

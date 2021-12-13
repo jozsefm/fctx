@@ -76,7 +76,7 @@ const ColLowerHeader = styled.h3`
 const ColLowerText = styled.p`
   color: rgba(52, 61, 72, 0.8);
   font-size: 15px;
-  line-height: 26px;
+  line-height: 22px;
   padding: 0px 10px;
   margin: 0px;
 `
@@ -86,6 +86,8 @@ const PageWrapper = styled(Flex)`
     -webkit-text-fill-color: transparent;
   }
 `
+
+const bluText = {color: '#2850e0'}
 
 const indexSEO = {
   title: "Full Context Development",
@@ -116,7 +118,7 @@ export default function Index() {
       router.push('/home')
     } else {
       const Component1 = dynamic(
-        () => import('../components/indexParts/BelowFold1'),
+        () => import('../components/indexParts/Quotes'),
         { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
         <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
       </Flex> }
@@ -125,7 +127,7 @@ export default function Index() {
       setBelowFold1(() => <Component1 />)
 
       const Component2 = dynamic(
-        () => import('../components/indexParts/BelowFold2'),
+        () => import('../components/indexParts/WallOfText'),
         { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
         <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
       </Flex> }
@@ -134,7 +136,7 @@ export default function Index() {
       setBelowFold2(() => <Component2 />)
 
       const Component3 = dynamic(
-        () => import('../components/indexParts/BelowFold3'),
+        () => import('../components/indexParts/BookCallToAction'),
         { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
         <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
       </Flex> }
@@ -143,7 +145,7 @@ export default function Index() {
       setBelowFold3(() => <Component3 />)
 
       const Component4 = dynamic(
-        () => import('../components/indexParts/BelowFold4'),
+        () => import('../components/indexParts/PageBottom'),
         { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
           <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
       </Flex> }
@@ -216,7 +218,7 @@ export default function Index() {
               lineHeight='1.2'
               letterSpacing='-1px'
               >
-              <span>Learn the <span style={{color: '#2850e0'}}>art</span> of tech decisions</span>
+              <span>Learn to <span style={bluText}>code</span> with <span style={bluText}>business</span> results in mind</span>
             </Text>
           </Fade>
         </Box>

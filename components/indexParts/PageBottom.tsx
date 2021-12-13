@@ -51,7 +51,7 @@ export default function BelowFold4() {
                 💳 + <Text as='span' fontSize='1.3rem' >👨‍💻</Text>
               </Text>
               <Text textAlign='center' fontSize='1.75rem' color='black' fontWeight='700' lineHeight='1.1' mb='25px' w='90%' maxW='330px'>
-                What is business value for a software engineer
+                What business value is for a software engineer
               </Text>
               <Text textAlign='start' fontSize='16px' color='rgb(55, 65, 81)' lineHeight='1.4' mb='15px' w='70%' minW='310px' >
                 How to define it for your project and what are the specific things only you can do to deliver it.
@@ -278,7 +278,7 @@ export default function BelowFold4() {
             <Image width='190px' height='180px' priority src='/joe.jpg' alt='A Picture of Joe the author - he looks handsome and radiates of development expertiese, xD - nope'/>
           </Box>
           <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' >
-            Hi! I'm Joe, full name József Miskolczy, a former Lead Frontend Developer.
+            Hi! I'm Joe, full name József Miskolczy, Lead Frontend Developer turned author.
           </Text>
           <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='15px' w='90%' minW='292px' p='0 20px' >
             Since 2014, I have been delivering web based projects with various technolgies, in different roles. I loved frontend because

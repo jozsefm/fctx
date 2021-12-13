@@ -43,8 +43,8 @@ export default function BelowFold3() {
             <Flex w='100%' direction={bookRowDir} align='center'>
               <Flex justify='center' align='center' m={bookRowM} direction='column' maxW='880px'>
                 <Text textAlign={isMobile ? 'start' : 'start'} fontSize={onlineBookFs} color='white' fontWeight='700' lineHeight='1.2' mb={onlineBookMb} w='100%' minW='305px' maxW={callToActionMaxW} padding={onlineBookP}>
-                  With the Full Context Sofware Development <Text as='span' color='blue.500'>online book</Text> you can level up your
-                  technical decision making skills and much more
+                  With the Full Context Sofware Development online book you can <Text as='span' color='blue.500'>level up your
+                  technical decision making skills</Text> and much more
                 </Text>
                 <Flex mb={checkToCMb} direction={startButtonsDir} w='100%' maxW={callToActionMaxW} justify='flex-start' align='center'>
                   <LinkButton
