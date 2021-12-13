@@ -90,6 +90,9 @@
 		},
 		"pages/explorer.tsx": {
 			"memory": 256
+		},
+		"pages/home.tsx": {
+			"memory": 256
 		}
 	}
 }
