@@ -1,8 +1,5 @@
-import { Ref, useCallback, useContext, useEffect, useRef, useState } from 'react'
-import { Flex, List, ListIcon, ListItem, Text, useColorModeValue, Box, Center, Stack, Link } from '@chakra-ui/react'
-import { CheckIcon } from '@chakra-ui/icons'
-import styled from '@emotion/styled'
-import { motion, useMotionValue } from 'framer-motion'
+import { useContext } from 'react'
+import { Flex, Text, Link } from '@chakra-ui/react'
 import Image from 'next/image'
 import NextLink from 'next/link'
 import { RevealBox } from 'components/RevealBox'
@@ -12,7 +9,7 @@ import { LinkButton } from 'elements/Button'
 
 const onlineBookFs = {base: '1.6rem', md: '2.7rem'}
 const onlineBookP = {base: '0 0 0 15px', md: '0'}
-const onlineBookDescFs = {base: '1.1rem', md: '1.4rem'}
+const onlineBookDescFs = {base: '0.8rem', md: '1rem'}
 const onlineBookDescP = {base: '0 15px', md: '0 55px', lg: '0'}
 const onlineBookDescMw = {base: 'unset', lg: '670px'}
 const onlineBookDescW = {base: '80%', md: '100%'}
@@ -42,7 +39,7 @@ export default function BelowFold3() {
           <RevealBox>
             <Flex w='100%' direction={bookRowDir} align='center'>
               <Flex justify='center' align='center' m={bookRowM} direction='column' maxW='880px'>
-                <Text textAlign={isMobile ? 'start' : 'start'} fontSize={onlineBookFs} color='white' fontWeight='700' lineHeight='1.2' mb={onlineBookMb} w='100%' minW='305px' maxW={callToActionMaxW} padding={onlineBookP}>
+                <Text textAlign='start' fontSize={onlineBookFs} color='white' fontWeight='700' lineHeight='1.2' mb={onlineBookMb} w='100%' minW='305px' maxW={callToActionMaxW} padding={onlineBookP}>
                   With the Full Context Sofware Development online book you can <Text as='span' color='blue.500'>level up your
                   technical decision making skills</Text> and much more
                 </Text>
@@ -86,7 +83,7 @@ export default function BelowFold3() {
                   </LinkButton>
                 </Flex>
                 <Text textAlign='start' fontSize={onlineBookDescFs} color='#fff' lineHeight='28px' mb='30px' w={onlineBookDescW} maxW={onlineBookDescMw} minW='285px' p={onlineBookDescP} >
-                  The material will equip you with an invaluable mindset and practical tools to handle technical questions of any scale by teaching you:
+                  The material is currently available in early access, around 60% completion. You can learn about the exact progress on the Book page. 
                 </Text>
               </Flex>
               <Flex my='25px' justify='center' h='90%' position='relative' left={coverImageL}>

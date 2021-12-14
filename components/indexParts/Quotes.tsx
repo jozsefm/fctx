@@ -1,125 +1,135 @@
-import { useContext  } from 'react'
-import { Flex, Text, Box } from '@chakra-ui/react'
-import styled from '@emotion/styled'
-import { MobileContext } from 'contexts/MobileProvider'
-import { Fade } from 'react-awesome-reveal'
+import { Flex, Text, Box, List, ListItem } from '@chakra-ui/react'
+import { bluText, sloganFontSize } from 'constants/styleObjects/indexStyleObject'
 
-const Quote = styled.div`
-  .blockquote-wrapper {
-    display: flex;
-    padding: 0 20px;
-  }
+const bookRowDir: any = { base: 'column', md: 'row' }
+const bookRowM: any = { base: '50px 0 0 0', md: '0' }
+const coverImageL: any = { xl: '70px' }
+const listW: any = { base: '100%', md: 'initial' }
+const secondaryHeaderFs = { base: '17px', md: '18px' }
 
-  /* Blockquote main style */
-  .blockquote {
-    position: relative;
-    max-width: 620px;
-    align-self: center;
-  }
-
-  /* Blockquote header */
-  .blockquote h1 {
-    position: relative; /* for pseudos */
-    color: #2850e0;
-    font-size: 32px;
-    font-weight: bold;
-    line-height: 1;
-    margin: 0;
-    border: 2px solid #fff;
-    border: solid 2px;
-    border-radius:20px;
-    padding: 25px;
-    line-height: 1.2;
-    letter-spacing: -1px;
-  }
-
-  /* Blockquote right double quotes */
-  .blockquote h1:after {
-      content:"";
-      position: absolute;
-      border: 2px solid #2850e0;
-      border-radius: 0 50px 0 0;
-      width: 60px;
-      height: 60px;
-      bottom: -60px;
-      left: 50px;
-      border-bottom: none;
-      border-left: none;
-      z-index: 3; 
-  }
-
-  .blockquote h1:before {
-      content:"";
-      position: absolute;
-      width: 80px;
-      border: 6px solid #ffffff;
-      bottom: -3px;
-      left: 50px;
-      z-index: 2;
-  }
-
-  /* increase header size after 600px */
-  @media all and (min-width: 600px) {
-    .blockquote h1 {
-      font-size: 32px;
-      line-height: 1.2;
-    }
-
-  }
-
-  /* Blockquote subheader */
-  .blockquote h4 {
-    position: relative;
-    color: #000;
-    font-size: 1rem;
-    font-weight: 400;
-    line-height: 1.2;
-    margin: 0;
-    padding-top: 15px;
-    z-index: 1;
-    margin-left:150px;
-    padding-left:12px;
-  }
-  
-  .blockquote h4:first-letter {
-    margin-left:-12px;
-  }
-`
+const listItemFs = { base: '17px', md: '18px' }
+const unlikeStyle = { ...bluText, textShadow: `0 0 3px ${bluText.color}` }
+const wrapperMb = {base: '90px', md: '120px'}
 
 export default function BelowFold1() {
-  const { isMobile } = useContext(MobileContext)
-
   return (
     <>
-      <Box
-        m='0 auto 75px auto'
-        w='80%'
-        minW='270px'
-        maxW='570px'
-      >
-        <Text textAlign='center' fontFamily='Roboto, sans-serif' fontSize='22px' color='#737a86'>
-          For us, the key to gain control over financial performance is to <Text as='span' fontWeight='bold'>
-            master technical deicision making
-          </Text> because from the businesses perspective
-        </Text>
-        
-      </Box>
-      <Flex maxW='1120px' direction='column' mb='75px'>
-        
-          <Flex my='10' direction='column'>
-            <Quote>
-              <div className="blockquote-wrapper">
-                <div className="blockquote">
-                  <h1>
-                    <span style={{ color: 'rgb(15, 33, 55)' }}></span>Choosing the tools<span style={{ color: 'rgb(15, 33, 55)' }}> to
-                      use and the way to use them are </span> the most impactful decisions <span style={{color:'rgb(15, 33, 55)' }}>software developers can make.</span>
-                  </h1>
-                  <h4>&mdash; Joe<br />The Author <Text as='em' fontFamily='Roboto, sans-serif' fontStyle='italic'>(is it even a quote if I said it myself?)</Text></h4>
-                </div>
-              </div>
-            </Quote>
+      <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='50px 0' bg='#212020' mb={wrapperMb}>
+        <Flex w='100%' direction={bookRowDir} align='center' justify='center'  minH='400px'>
+          <Flex justify='center' align='center' m={bookRowM} direction='column' maxW='780px'>
+            <Box
+              m='0 auto 20px auto'
+              w='80%'
+              minW='270px'
+              maxW='730px'
+            >
+              <Text
+                as='h3'
+                mb='35px'
+                textAlign='start'
+                fontSize={sloganFontSize}
+                fontWeight='700'
+                color='white'
+                lineHeight='1.2'
+                letterSpacing='-1px'
+                textShadow='0 0 3px white'
+                >
+                This is <span style={unlikeStyle}>unlike</span> any other programming training out there
+              </Text>
+              {/* <Text
+                maxW='450px'
+                fontSize={secondaryHeaderFs}
+                fontWeight='600'
+                lineHeight='24px'
+                mb='15px'
+                color='white'
+                textAlign='start'
+                as='p'
+              >
+                You won't be learning about using frameworks, libraries or languages.
+                I will teach you the timeless and technology independent tools that software engineers have
+                to tell which one of these will make your project more profitable:
+              </Text> */}
+              <Text
+                maxW='450px'
+                fontSize={secondaryHeaderFs}
+                fontWeight='600'
+                lineHeight='24px'
+                mb='15px'
+                color='white'
+                textAlign='start'
+                as='p'
+              >
+                You won't be learning how to use frameworks, libraries or languages.
+                For the first time in history you can master timeless and technology independent tools
+                to tell which one of these will make your project more successful:
+              </Text>
+            </Box>
           </Flex>
-        
+          <Flex my='25px' justify='center' h='90%' position='relative' left={coverImageL} w={listW}>
+            <Box
+              m='0 auto 20px auto'
+              w='80%'
+              minW='270px'
+              maxW='530px'
+            >
+              <List
+                fontSize={listItemFs}
+                fontWeight='800'
+                lineHeight='36px'
+                color='#81d1e8'
+                textAlign='start'
+                width='max-content'
+              >
+                <ListItem>
+                  <Text>
+                    React or Angular
+                  </Text>
+                </ListItem>
+                <ListItem>
+                  <Text>
+                    C++ or Rust
+                  </Text>
+                </ListItem>
+                <ListItem>
+                  <Text>
+                    MongoDB or MySQL
+                  </Text>
+                </ListItem>
+                <ListItem>
+                  <Text>
+                    AWS or Azure
+                  </Text>
+                </ListItem>
+                <ListItem>
+                  <Text>
+                    Microservice or Monolith
+                  </Text>
+                </ListItem>
+                <ListItem>
+                  <Text>
+                    Cross platform or Native
+                  </Text>
+                </ListItem>
+                <ListItem>
+                  <Text>
+                    Object Oriented or Functional
+                  </Text>
+                </ListItem>
+                <ListItem>
+                  <Text>
+                    Tabs or Spaces
+                  </Text>
+                </ListItem>
+                <ListItem>
+                  <Text>
+                    And the list goes on ...
+                  </Text>
+                </ListItem>
+              </List>
+            </Box>
+          </Flex>
+        </Flex>
       </Flex>
     </>
   )

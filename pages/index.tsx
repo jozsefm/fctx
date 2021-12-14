@@ -9,6 +9,7 @@ import { NextSeo } from 'next-seo'
 import TopBackground from 'components/TopBackground'
 import { useRouter } from 'next/router'
 import dynamic from 'next/dynamic'
+import { bluText, secondaryHeaderFs, secondaryHeaderMb, sloganFontSize } from 'constants/styleObjects/indexStyleObject'
 
 const fontSizes = ['2.7rem', '2.9rem', '65px', '80px']
 const headingLh = ['2.8rem', '3.1rem', '68px', '83px']
@@ -16,12 +17,9 @@ const earlyAccessFs = { base: '16px' }
 const earlyAccessLh = { base: '18px' }
 const earlyAccessMt = { base: '20px', lg: '25px' }
 const headingMts = {base: null, lg: '25px'}
-const sloganFontSize = { base: '1.7rem', md: '36px' }
 const spacerHeights = ['80px', '125px', '160px']
 const spacerMts = ['0', '30px', '0']
 const featuresMaxW = { base: '100%', lg: '906px' }
-const secondaryHeaderFs = { base: '16px', md: '18px' }
-const secondaryHeaderMb = { base: '20px', md: '70px' }
 const FeaturesMb = { base: '50px', md: '120px' }
 const titleMinH = { base: '110px', md: 'none' }
 
@@ -87,8 +85,6 @@ const PageWrapper = styled(Flex)`
     -webkit-text-fill-color: transparent;
   }
 `
-
-const bluText = {color: '#2850e0'}
 
 const indexSEO = {
   title: "Full Context Development",
@@ -210,20 +206,6 @@ export default function Index() {
           w='80%'
           minW='270px'
         >
-          {/* <Fade direction={isMobile? 'up': 'left'} delay={100} triggerOnce>
-            <Text
-              as='h2'
-              mb='5px'
-              textAlign='center'
-              fontSize={sloganFontSize}
-              fontWeight='700'
-              color='rgb(15, 33, 55)'
-              lineHeight='1.2'
-              letterSpacing='-1px'
-              >
-              Learn to <span style={bluText}>code</span> with <span style={bluText}>business</span> results in mind
-            </Text>
-          </Fade> */}
           <Fade direction={isMobile? 'up': 'left'} delay={100} triggerOnce>
             <Text
               as='h2'
@@ -245,7 +227,6 @@ export default function Index() {
             fontWeight='700'
             lineHeight='24px'
             mb={secondaryHeaderMb}
-            letterSpacing='1px'
             color='#000'
             textTransform='uppercase'
             textAlign='center'
@@ -306,7 +287,7 @@ export default function Index() {
                   </ColUpper>
                   <ColLower>
                     <ColLowerHeader>Boost your career</ColLowerHeader>
-                    <ColLowerText>There's no better way to get promoted than increasing revenue and reducing development costs with your work</ColLowerText>
+                    <ColLowerText>There's no better way to get promoted than increasing sales and reducing development costs with your work</ColLowerText>
                   </ColLower>
                 </ThirdCol>
               </div>
