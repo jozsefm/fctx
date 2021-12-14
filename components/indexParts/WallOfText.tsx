@@ -307,7 +307,7 @@ export default function BelowFold2() {
           letterSpacing='-1px'
           maxW='700px' 
           >
-          It's a long way that leads from sourcecode to a bank account
+          It's a long way that leads from source code to a bank account
         </Text>
         <Text
           fontSize={secondaryHeaderFs}
