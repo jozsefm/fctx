@@ -7,7 +7,7 @@ import {
 import NextLink from 'next/link'
 import { useCallback, useState } from 'react'
 
-export const CustomLink = ({ children, to, target = null, b = null, h = null, highlight = 'blue.500', ...rest }) => {
+export const CustomLink = ({ children, to, target = null, b = null, h = null, highlight = 'blue.500', color = null, ...rest }) => {
   const [hovering, setHovering] = useState(false)
   const onEnter = useCallback(() => setHovering(true), [])
   const onLeave = useCallback(() => setHovering(false), [])
@@ -26,7 +26,7 @@ export const CustomLink = ({ children, to, target = null, b = null, h = null, hi
           opacity='0.4'
           transition='height 150ms ease-in-out'
         />
-        <Text>{children}</Text>
+        <Text color={color}>{children}</Text>
       </Flex>
     </Link>
   )

@@ -34,7 +34,8 @@ export default function BelowFold3() {
 
   return (
     <>
-      <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#212020' mb='60px'>
+      <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#212020' mb='60px' pos='relative'>
+      <Flex pos='absolute' top='0' w='0' h='0' borderLeft='12px solid transparent' borderRight='12px solid transparent' borderTop='12px solid white' />
         <IO>
           <RevealBox>
             <Flex w='100%' direction={bookRowDir} align='center'>

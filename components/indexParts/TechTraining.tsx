@@ -1,31 +1,33 @@
 import { Flex, Text, Box, List, ListItem } from '@chakra-ui/react'
-import { bluText, sloganFontSize } from 'constants/styleObjects/indexStyleObject'
+import { bluText } from 'constants/styleObjects/indexStyleObject'
 
 const bookRowDir: any = { base: 'column', md: 'row' }
 const bookRowM: any = { base: '50px 0 0 0', md: '0' }
 const coverImageL: any = { xl: '70px' }
 const listW: any = { base: '100%', md: 'initial' }
-const secondaryHeaderFs = { base: '17px', md: '18px' }
+const secondaryHeaderFs = { base: '17px', md: '20px' }
+const sloganFontSize = { base: '1.7rem', md: '42px' }
 
-const listItemFs = { base: '17px', md: '18px' }
+const listItemFs = { base: '17px', md: '26px' }
 const unlikeStyle = { ...bluText, textShadow: `0 0 3px ${bluText.color}` }
-const wrapperMb = {base: '90px', md: '120px'}
+const successStyle: any = { fontWeight: '800' }
+const wrapperMb = {base: '90px', md: '240px'}
 
 export default function BelowFold1() {
   return (
     <>
       <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='50px 0' bg='#212020' mb={wrapperMb}>
-        <Flex w='100%' direction={bookRowDir} align='center' justify='center'  minH='400px'>
+        <Flex w='100%' direction={bookRowDir} align='center' justify='center'  minH='600px'>
           <Flex justify='center' align='center' m={bookRowM} direction='column' maxW='780px'>
             <Box
               m='0 auto 20px auto'
               w='80%'
               minW='270px'
-              maxW='730px'
+              maxW='620px'
             >
               <Text
                 as='h3'
-                mb='35px'
+                mb='60px'
                 textAlign='start'
                 fontSize={sloganFontSize}
                 fontWeight='700'
@@ -34,35 +36,34 @@ export default function BelowFold1() {
                 letterSpacing='-1px'
                 textShadow='0 0 3px white'
                 >
-                This is <span style={unlikeStyle}>unlike</span> any other programming training out there
+                This is <span style={unlikeStyle}>unlike</span> any other programming training you ever had
               </Text>
-              {/* <Text
-                maxW='450px'
-                fontSize={secondaryHeaderFs}
-                fontWeight='600'
-                lineHeight='24px'
-                mb='15px'
-                color='white'
-                textAlign='start'
-                as='p'
-              >
-                You won't be learning about using frameworks, libraries or languages.
-                I will teach you the timeless and technology independent tools that software engineers have
-                to tell which one of these will make your project more profitable:
-              </Text> */}
               <Text
-                maxW='450px'
+                maxW='480px'
                 fontSize={secondaryHeaderFs}
-                fontWeight='600'
-                lineHeight='24px'
+                fontWeight='500'
+                lineHeight='28px'
+                letterSpacing='-0.6px'
                 mb='15px'
                 color='white'
                 textAlign='start'
                 as='p'
               >
-                You won't be learning how to use frameworks, libraries or languages.
-                For the first time in history you can master timeless and technology independent tools
-                to tell which one of these will make your project more successful:
+                It's not teaching how to use any framework, library or language.
+                What you will master is the ability to tell -with confidence- which one of these will make your project more <span style={successStyle}>successful</span>:
+              </Text>
+              <Text
+                maxW='480px'
+                fontSize={secondaryHeaderFs}
+                fontWeight='500'
+                lineHeight='28px'
+                letterSpacing='-0.6px'
+                mb='15px'
+                color='white'
+                textAlign='start'
+                as='p'
+              >
+                Bonus skill: the ability to convince your manager about it
               </Text>
             </Box>
           </Flex>
@@ -76,7 +77,7 @@ export default function BelowFold1() {
               <List
                 fontSize={listItemFs}
                 fontWeight='800'
-                lineHeight='36px'
+                lineHeight='44px'
                 color='#81d1e8'
                 textAlign='start'
                 width='max-content'
@@ -113,12 +114,12 @@ export default function BelowFold1() {
                 </ListItem>
                 <ListItem>
                   <Text>
-                    Object Oriented or Functional
+                    Object oriented or Functional
                   </Text>
                 </ListItem>
                 <ListItem>
                   <Text>
-                    Tabs or Spaces
+                    Tabs or Spaces ☺
                   </Text>
                 </ListItem>
                 <ListItem>

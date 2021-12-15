@@ -88,7 +88,7 @@ const PageWrapper = styled(Flex)`
 
 const indexSEO = {
   title: "Full Context Development",
-  description: "Learn how sofware developers create money with code",
+  description: "Learn to optimize how you create money with code",
   canonical: 'https://www.fullcontextdevelopment.com',
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com',
@@ -115,19 +115,23 @@ export default function Index() {
       router.push('/home')
     } else {
       const Component1 = dynamic(
-        () => import('../components/indexParts/Quotes'),
+        () => import('../components/indexParts/TechTraining'),
         { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
-        <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
-      </Flex> }
+            <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+          </Flex>,
+          ssr: false
+        },
       )
 
       setBelowFold1(() => <Component1 />)
 
       const Component2 = dynamic(
-        () => import('../components/indexParts/WallOfText'),
+        () => import('../components/indexParts/Benefits'),
         { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
-        <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
-      </Flex> }
+            <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+          </Flex>,
+          ssr: false
+        },
       )
 
       setBelowFold2(() => <Component2 />)
@@ -135,8 +139,10 @@ export default function Index() {
       const Component3 = dynamic(
         () => import('../components/indexParts/BookCallToAction'),
         { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
-        <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
-      </Flex> }
+            <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+          </Flex>,
+          ssr: false
+        },
       )
 
       setBelowFold3(() => <Component3 />)
@@ -144,8 +150,10 @@ export default function Index() {
       const Component4 = dynamic(
         () => import('../components/indexParts/PageBottom'),
         { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
-          <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
-      </Flex> }
+            <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+          </Flex>,
+          ssr: false
+        },
       )
 
       setBelowFold4(() => <Component4 />)
