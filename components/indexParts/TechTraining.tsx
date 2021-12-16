@@ -1,5 +1,4 @@
 import { Flex, Text, Box, List, ListItem } from '@chakra-ui/react'
-import { bluText } from 'constants/styleObjects/indexStyleObject'
 
 const bookRowDir: any = { base: 'column', md: 'row' }
 const bookRowM: any = { base: '50px 0 0 0', md: '0' }
@@ -9,6 +8,7 @@ const secondaryHeaderFs = { base: '17px', md: '20px' }
 const sloganFontSize = { base: '1.7rem', md: '42px' }
 
 const listItemFs = { base: '17px', md: '26px' }
+const bluText = { color: '#5686ff' }
 const unlikeStyle = { ...bluText, textShadow: `0 0 3px ${bluText.color}` }
 const successStyle: any = { fontWeight: '800' }
 const wrapperMb = {base: '90px', md: '240px'}
@@ -23,7 +23,7 @@ export default function BelowFold1() {
               m='0 auto 20px auto'
               w='80%'
               minW='270px'
-              maxW='620px'
+              maxW='660px'
             >
               <Text
                 as='h3'
@@ -39,21 +39,22 @@ export default function BelowFold1() {
                 This is <span style={unlikeStyle}>unlike</span> any other programming training you ever had
               </Text>
               <Text
-                maxW='480px'
+                maxW='530px'
                 fontSize={secondaryHeaderFs}
                 fontWeight='500'
                 lineHeight='28px'
                 letterSpacing='-0.6px'
-                mb='15px'
+                mb='30px'
                 color='white'
                 textAlign='start'
                 as='p'
               >
-                It's not teaching how to use any framework, library or language.
-                What you will master is the ability to tell -with confidence- which one of these will make your project more <span style={successStyle}>successful</span>:
+                It's not teaching how to use languages, frameworks, or techniques
+                but you will finally learn how to decide which one of these will make your project <span style={successStyle}>more successful</span>:
+                
               </Text>
               <Text
-                maxW='480px'
+                maxW='510px'
                 fontSize={secondaryHeaderFs}
                 fontWeight='500'
                 lineHeight='28px'
@@ -63,7 +64,7 @@ export default function BelowFold1() {
                 textAlign='start'
                 as='p'
               >
-                Bonus skill: the ability to convince your manager about it
+                <Text as='span' fontWeight='bold' >Bonus skill</Text>: the ability to convince your manager about it
               </Text>
             </Box>
           </Flex>
@@ -78,7 +79,7 @@ export default function BelowFold1() {
                 fontSize={listItemFs}
                 fontWeight='800'
                 lineHeight='44px'
-                color='#81d1e8'
+                color='#5686ff'
                 textAlign='start'
                 width='max-content'
               >

@@ -225,7 +225,7 @@ export default function Index() {
               lineHeight='1.2'
               letterSpacing='-1px'
               >
-              Learn how your <span style={bluText}>code</span> translates to <span style={bluText}>money</span>
+              Learn how your <span style={bluText}>code</span> turns into <span style={bluText}>money</span>
             </Text>
           </Fade>
         </Box>
@@ -234,14 +234,16 @@ export default function Index() {
             fontSize={secondaryHeaderFs}
             fontWeight='700'
             lineHeight='24px'
+            letterSpacing='-0.5px'
             mb={secondaryHeaderMb}
             color='#000'
             textTransform='uppercase'
             textAlign='center'
-            px='15px'
+            maxW='500px'
+            px='18px'
             as='h2'
           >
-            Optimize the road from git push to revenue
+            And get practical tips to optimize the road from git push to revenue
           </Text>
         </Fade>
 
