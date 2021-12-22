@@ -1,58 +1,16 @@
-import { Ref, useCallback, useContext, useEffect, useRef, useState } from 'react'
-import { Flex, List, ListIcon, ListItem, Text, Icon, useColorModeValue, Box, Center, Stack, Divider, Link } from '@chakra-ui/react'
-import { CheckIcon } from '@chakra-ui/icons'
-import styled from '@emotion/styled'
-import { motion, useMotionValue } from 'framer-motion'
+import { Flex, List, ListIcon, ListItem, Text, Icon, Box } from '@chakra-ui/react'
 import Image from 'next/image'
-import NextLink from 'next/link'
-import { RevealBox } from 'components/RevealBox'
-import { IntersectionObserver as IO } from 'contexts/IntersectionProvider'
 import { VscCalendar } from 'react-icons/vsc'
-import { MobileContext } from 'contexts/MobileProvider'
-import { FlexGrid } from 'components/FlexGrid'
-import { LinkButton } from 'elements/Button'
 import { GiTechnoHeart } from 'react-icons/gi'
 import { NewsletterCard } from 'components/NewsletterCard'
 
 const introTextFs = {base: '1rem', md: '16px'}
-const featuresW = ['100%', '100%', '370px']
-const dividerW = ['86%', '86%', '370px']
 
-const personalFeatures = ['Lifetime Online Access', 'Community Membership', 'Interactive Visalizations', 'All Future Updates']
-const organizationFeatures = ['Everything in Personal', 'Better Price Per Account', 'Hassle Free Management', 'Easy Invitation']
+
 
 export default function BelowFold4() {
-  const { isMobile } = useContext(MobileContext)
-
   return (
     <>
-      <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#212020' pos='relative' mt='50px'>
-        <Flex pos='absolute' top='0' w='0' h='0' borderLeft='12px solid transparent' borderRight='12px solid transparent' borderTop='12px solid white' />
-        <Flex justify='center' align='center' m='50px 0 40px 0' direction='column'>
-          <Text textAlign='center' fontSize='1rem' color='#fff' fontWeight='700' lineHeight='1.1' mb='15px'>
-            Get the book
-          </Text>
-          <Text textAlign='center' fontSize='2rem' color='#fff' fontWeight='700' lineHeight='1.1' mb='15px'>
-            Pricing
-          </Text>
-          <Text textAlign='center' fontSize='1.5rem' color='blue.500' fontWeight='700' lineHeight='1.1' mb='25px' w='82%' fontStyle='italic' >
-            ~50% Early Access Discount until everything is ready
-          </Text>
-          <DragSlider>
-            <Card
-              key='personal'
-              title='Personal'
-              features={personalFeatures}
-              first
-            />
-            <Card
-              key='team'
-              title='Team'
-              features={organizationFeatures}
-            />
-          </DragSlider>
-        </Flex>
-      </Flex>
       <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff' maxW='670px'>
         <Flex justify='center' align='center' mb='40px' direction='column'>
           <Text textAlign='center' fontSize='1.75rem' color='rgb(55, 65, 81)' fontWeight='700' lineHeight='1.1' mb='30px' w='90%' minW='260px' mt='30px'>
@@ -144,156 +102,4 @@ export default function BelowFold4() {
       </Flex>
     </>
   )
-}
-
-const AlternateStyle = {
-  bg: 'blue.500',
-}
-
-const Card = ({ first = false, title, features }) => {
-  return (
-    <Center py={6} pl={first ? '30px' : null} pr='30px'>
-      <Box
-        minW='290px'
-        w='full'
-        bg={useColorModeValue('white', 'gray.800')}
-        boxShadow='2xl'
-        rounded='md'
-        overflow='hidden'>
-        <Stack
-          textAlign={'center'}
-          p={6}
-          color={useColorModeValue('gray.800', 'white')}
-          align='center'>
-          <Text
-            fontSize='md'
-            fontWeight={500}
-            bg={useColorModeValue('blue.50', 'blue.900')}
-            p={2}
-            px={3}
-            color='blue.500'
-            rounded='full'>
-            {title}
-          </Text>
-          {first
-            ? <Stack direction='row' align='center' justify='center'>
-                <Text fontSize='3xl'>$</Text>
-                <Text fontSize='6xl' fontWeight='800'>
-                  33
-                </Text>
-                <Text color='gray.500' decoration='line-through'>$65</Text>
-              </Stack>
-            : <Flex direction='column' align='center' justify='center'>
-                <Text fontSize='4xl' fontWeight='bold' mt='5px'>15% - 30%</Text>
-                <Text fontSize='lg' mb='5px'>off of the personal plan</Text>
-              </Flex>
-          }
-        </Stack>
-
-        <Box bg={useColorModeValue('gray.100', 'gray.900')} px={5} py={10}>
-          <List spacing={3} pl={first ? null : 6}>
-            {features.map((feature, i) => {
-              return (
-                <ListItem key={i}>
-                  <ListIcon as={CheckIcon} color="blue.400" />
-                  {feature}
-                </ListItem>
-              )
-            })}
-          </List>
-
-          <LinkButton
-            lh='40px'
-            mt={10}
-            w='full'
-            bg='blue.400'
-            color='white'
-            rounded='xl'
-            boxShadow='0 5px 20px 0px rgb(72 129 187 / 43%)'
-            _hover={AlternateStyle}
-            _focus={AlternateStyle}>
-            <Link href={first ? '/signup?at=p' : '/signup?at=t'} as={NextLink}>{first ? 'Start Learning' : 'Create Your Team'}</Link>
-          </LinkButton>
-          <Text fontSize='sm' textAlign='center' color='#696969' mt='20px'>see <Text as='span' decoration='underline'><Link href='/features' as={NextLink}>Features</Link></Text> for details</Text>
-        </Box>
-      </Box>
-    </Center>
-  )
-}
-
-const Slider = styled(motion.div)`
-  cursor: grab;
-  display: flex;
-`
-
-const SliderWrapper = styled.div`
-  overflow-x: hidden;
-  pointer-events: auto;
-  max-width: 100vw;
-`
-
-const DragSlider = ({
-  children
-}) => {
-  const ref: Ref<HTMLDivElement> = useRef(null)
-  const x = useMotionValue(0)
-
-  const [sliderWidth, setSliderWidth] = useState(0)
-  const [sliderChildrenWidth, setSliderChildrenWidth] = useState(0)
-  const [sliderConstraints, setSliderConstraints] = useState(0)
-
-  useEffect(() => {
-    const calcSliderChildrenWidth = () => {
-      setSliderChildrenWidth(
-        Array.from(ref.current.childNodes).reduce(
-          (acc: number, node: HTMLElement) => acc + node.clientWidth,
-          0
-        )
-      )
-    }
-
-    const calcSliderWidth = () => {
-      setSliderWidth(ref.current.clientWidth)
-    }
-    
-    const calcSliderConstraints = () => {
-      setSliderConstraints(sliderChildrenWidth - sliderWidth)
-    }
-
-    calcSliderChildrenWidth()
-    calcSliderWidth()
-    calcSliderConstraints()
-
-    window.addEventListener('resize', calcSliderChildrenWidth)
-    window.addEventListener('resize', calcSliderWidth)
-    window.addEventListener('resize', calcSliderConstraints)
-
-    return () => {
-      window.removeEventListener('resize', calcSliderChildrenWidth)
-      window.removeEventListener('resize', calcSliderWidth)
-      window.removeEventListener('resize', calcSliderConstraints)
-    }
-  }, [ref, sliderChildrenWidth, sliderWidth])
-
-  const SliderWrap = useCallback(({ children }) => {
-    return (
-      <SliderWrapper>
-        <Slider
-          ref={ref}
-          drag='x'
-          initial={{ x: 0 }}
-          style={{ x }}
-          dragConstraints={{
-            left: -sliderConstraints,
-            right: 0
-          }}
-          dragTransition={{ bounceStiffness: 200, bounceDamping: 20, power: 1 }}
-        >
-          {children}
-        </Slider>
-      </SliderWrapper>
-    )
-  }, [children, sliderConstraints])
-
-  return <SliderWrap>{children}</SliderWrap>
 }

@@ -1,14 +1,15 @@
-import { Flex, Text, List, ListItem, ListIcon, Image } from '@chakra-ui/react'
+import { Flex, Text, List, ListItem, ListIcon, Image, Link } from '@chakra-ui/react'
 import { CustomLink } from 'components/CustomLink'
 import { sloganFontSize } from 'constants/styleObjects/indexStyleObject'
 import { motion, animate, AnimationOptions, MotionStyle, MotionValue, useMotionValue } from 'framer-motion'
 import { FunctionComponent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import NextLink from 'next/link'
 import styled from '@emotion/styled'
 import { MdCheckCircle } from 'react-icons/md'
 import { IoMdArrowDropleft, IoMdArrowDropright } from 'react-icons/io'
 import { IntersectionObserver as IO } from 'contexts/IntersectionProvider'
 import { RevealPath } from 'components/RevealPath'
-
+import { LinkButton } from 'elements/Button'
 
 const carouselControlHoverStyles = {
   backgroundColor: 'var(--chakra-colors-blackAlpha-500)',
@@ -29,7 +30,7 @@ const devLevelFs = { base: '4rem' }
 const devDescFs = { base: '1.5rem' }
 const devTextFs = { base: '1.15rem' }
 
-const maxCarousel = 3
+const maxCarousel = 4
 const carouselMinH = ['80vh']
 
 export default function BelowFold2() {
@@ -44,7 +45,11 @@ export default function BelowFold2() {
   }, [activeCarousel])
 
   useEffect(() => {
-    setActiveCarousel(0)
+    setActiveCarousel(2)
+  }, [])
+
+  const levelHandlers = useMemo(() => {
+    return [0,1,2,3,4].map((carousel) => () => setActiveCarousel(carousel))
   }, [])
 
   const CarouselOne = useMemo(() => {
@@ -66,9 +71,9 @@ export default function BelowFold2() {
           </Text>
         </Flex>
         <Flex pos='absolute' w='100%' h='100%' bg='linear-gradient(90deg, transparent 0%, #212020 60%, #212020 100%)' justify='flex-end'>
-          <Flex width='40%' justify='flex-start' px='4%' direction='column' aligb='flex-end'>
+          <Flex width='40%' justify='flex-start' px='4%' direction='column' align='flex-end'>
             <Text
-              mt='160px'
+              mt='120px'
               as='h3'
               textAlign='end'
               fontSize={devDescFs}
@@ -96,7 +101,7 @@ export default function BelowFold2() {
               I want to help you get a competitive edge and prepare for that reality early by teaching you how to:
             </Text>
             <Flex w='100%' justify='flex-end' mt='50px'>
-              <List color='white' lineHeight='1.4' maxW='78%'>
+              <List color='white' lineHeight='1.4' maxW='75%'>
                 <ListItem display='flex'>
                   <ListIcon as={MdCheckCircle} color='#59d543' pos='relative' top='2px' fontSize='1.2rem'/>
                   <Text fontWeight='700'>
@@ -123,6 +128,7 @@ export default function BelowFold2() {
                 </ListItem>
               </List>
             </Flex>
+            <CallToAction mt='50px' justify='flex-end' w='100%' pos='relative' right='20px'/>
           </Flex>
         </Flex>
       </Flex>
@@ -134,7 +140,7 @@ export default function BelowFold2() {
       <Flex pos='absolute' w='100%' h='100%' bg='linear-gradient(90deg, #212020 0%, #212020 40%, transparent 100%)'>
         <Flex width='40%' justify='flex-start' px='4%' direction='column' align='flex-start'>
           <Text
-            mt='160px'
+            mt='120px'
             as='h3'
             textAlign='start'
             fontSize={devDescFs}
@@ -188,6 +194,7 @@ export default function BelowFold2() {
               </ListItem>
             </List>
           </Flex>
+          <CallToAction mt='50px' justify='flex-start' w='100%'/>
         </Flex>
       </Flex>
       <Flex width='60%' backgroundImage='url(dev-level/junior.jpg)' backgroundPosition='50% 70%' backgroundRepeat='no-repeat' minH='inherit' align='flex-start' justify='center'>
@@ -229,7 +236,7 @@ export default function BelowFold2() {
       <Flex pos='absolute' w='100%' h='100%' bg='linear-gradient(90deg, transparent 0%, #212020 60%, #212020 100%)' justify='flex-end'>
         <Flex width='40%' justify='flex-start' px='4%' direction='column' align='flex-end'>
           <Text
-            mt='160px'
+            mt='120px'
             as='h3'
             textAlign='end'
             fontSize={devDescFs}
@@ -286,6 +293,7 @@ export default function BelowFold2() {
               </ListItem>
             </List>
           </Flex>
+          <CallToAction mt='50px' justify='flex-end' w='100%' pos='relative' right='40px'/>  
         </Flex>
       </Flex>
     </Flex>
@@ -297,7 +305,7 @@ export default function BelowFold2() {
       <Flex pos='absolute' w='100%' h='100%' bg='linear-gradient(90deg, #212020 0%, #212020 40%, transparent 100%)'>
         <Flex width='40%' justify='flex-start' px='4%' direction='column' align='flex-start'>
           <Text
-            mt='160px'
+            mt='100px'
             as='h3'
             textAlign='start'
             fontSize={devDescFs}
@@ -348,11 +356,12 @@ export default function BelowFold2() {
               <ListItem display='flex' mt='15px'>
                 <ListIcon as={MdCheckCircle} color='#59d543' pos='relative' top='2px' fontSize='1.2rem'/>
                 <Text  fontWeight='700'>
-                  Every connection of our work with the concerns of other professions so you all can speak the same language 
+                  Highlighting every connection of our work with the concerns of other professions so you can collaborate effectively
                 </Text>
               </ListItem>
             </List>
           </Flex>
+          <CallToAction mt='50px' justify='flex-start' w='100%' pos='relative' left='20px'/>
         </Flex>
       </Flex>
       <Flex width='60%' backgroundImage='url(dev-level/lead.jpg)' backgroundPosition='80% 60%' backgroundRepeat='no-repeat' minH='inherit' align='flex-start' justify='center'>
@@ -369,6 +378,92 @@ export default function BelowFold2() {
         >
           Lead Developers
         </Text>
+      </Flex>
+    </Flex>
+  }, [])
+
+  const CarouselFive = useMemo(() => {
+    return () => 
+    <Flex direction={{ base: 'column', md: 'row' }} maxW='100%' minH='80vh' w='100%' justify='space-between' align='center' pos='relative' key='c3'>
+      <Flex width='60%' backgroundImage='url(dev-level/busown.jpg)' backgroundPosition='90% 0%' backgroundRepeat='no-repeat' minH='inherit' align='flex-start' justify='center'>
+        <Text
+          mt='150px'
+          as='h3'
+          textAlign='center'
+          fontSize={devLevelFs}
+          fontWeight='700'
+          color='white'
+          lineHeight='1.2'
+          letterSpacing='-1px'
+          zIndex='1'
+        >
+          Business Owners
+        </Text>
+      </Flex>
+      <Flex pos='absolute' w='100%' h='100%' bg='linear-gradient(90deg, transparent 0%, #212020 60%, #212020 100%)' justify='flex-end'>
+        <Flex width='40%' justify='flex-start' px='4%' direction='column' align='flex-end'>
+          <Text
+            mt='50px'
+            as='h3'
+            textAlign='end'
+            fontSize={devDescFs}
+            fontWeight='700'
+            color='white'
+            lineHeight='1.5'
+            letterSpacing='-1px'
+            maxW='80%'
+          >
+            You invest your money into software and expect to get back more
+          </Text>
+          <Text
+            mt='50px'
+            as='h3'
+            textAlign='end'
+            fontSize={devTextFs}
+            fontWeight='400'
+            color='white'
+            lineHeight='1.5'
+            letterSpacing='-1px'
+            maxW='94%'
+          >
+            From your perspective, software is a product. It has to appeal to an audience,
+            solve their problems, exceed their expectations and offer you a sustainable competitive
+            advantage and high ROI. Your managers understand these as well, yet the revenue targets are often
+            missed, projects accumulate lots of hidden expenses like the cost of quality and the cost of delay.
+            While this material is not written directly to you it offers deep insights into where things can go wrong
+            and how to communicate your concerns to the technical people. You can learn:
+          </Text>
+          <Flex w='100%' justify='flex-end' mt='50px'>
+            <List color='white' lineHeight='1.4' maxW='80%'>
+              <ListItem display='flex'>
+                <ListIcon as={MdCheckCircle} color='#59d543' pos='relative' top='2px' fontSize='1.2rem'/>
+                <Text fontWeight='700'>
+                  How customer experience, productivity and utilization is connected to the
+                  development choices   
+                </Text>
+              </ListItem>
+              <ListItem display='flex' mt='15px'>
+                <ListIcon as={MdCheckCircle} color='#59d543' pos='relative' top='2px' fontSize='1.2rem'/>
+                <Text fontWeight='700'>
+                  Consequently how those choices influence the bottom line
+                </Text>
+              </ListItem>
+              <ListItem display='flex' mt='15px'>
+                <ListIcon as={MdCheckCircle} color='#59d543' pos='relative' top='2px' fontSize='1.2rem'/>
+                <Text fontWeight='700'>
+                  What makes developers want to stay at your company from a technical perspective
+                </Text>
+              </ListItem>
+              <ListItem display='flex' mt='15px'>
+                <ListIcon as={MdCheckCircle} color='#59d543' pos='relative' top='2px' fontSize='1.2rem'/>
+                <Text fontWeight='700'>
+                  You can also hand this out the people who need to align tech with business expectations
+                </Text>
+              </ListItem>
+            </List>
+          </Flex>
+          <CallToAction mt='50px' justify='flex-end' w='100%' pos='relative' right='20px'/>  
+        </Flex>
       </Flex>
     </Flex>
   }, [])
@@ -398,13 +493,13 @@ export default function BelowFold2() {
             letterSpacing='-0.5px'
             mb='120px'
             maxW={exploreMaxW}
-            color='rgb(15, 33, 55)'
+            color='rgb(55, 65, 81)'
             textAlign='center'
             px='15px'
           >
-            And there are many stages only you as a developer can prepare the product to pass successfully. Yes, even beyond the CI/CD pipeline. Let's explore it together!
-            <br /><br /> Here's why <CustomLink color='blue.500' to='#beginner'>beginner</CustomLink>, <CustomLink color='blue.500' to='#junior'>junior</CustomLink>, <CustomLink color='blue.500' to='#senior'>senior</CustomLink> and <CustomLink color='blue.500' to='#lead'>lead</CustomLink> developers
-            or <CustomLink color='blue.500' to='#owner'>business owners</CustomLink> might want to do that.
+            And there are many stages only you, as a developer, can prepare the product to pass successfully. Yes, even beyond the CI/CD pipeline. Let's explore it together!
+            <br /><br /> Don't forget that we are all contributing to get there. Here's why <CustomLink color='blue.500' button onClick={levelHandlers[0]}>beginner</CustomLink>, <CustomLink color='blue.500' button onClick={levelHandlers[1]}>junior</CustomLink>, <CustomLink color='blue.500' button onClick={levelHandlers[2]}>senior</CustomLink> and <CustomLink color='blue.500' button onClick={levelHandlers[3]}>lead</CustomLink> developers
+            or <CustomLink color='blue.500' button onClick={levelHandlers[4]}>business owners</CustomLink> might want to do know the details.
           </Text>
         </Flex>
         <Flex direction={{ base: 'column', md: 'row' }} w='100%' pos='absolute' zIndex='-1' justify='space-between' px={{ base: '20px', md: '150px' }} maxW='1920px'>
@@ -420,7 +515,6 @@ export default function BelowFold2() {
 
         <CarouselSection
           direction='column'
-          mb='150px'
           position='relative'
           minH='700px'
           maxH='810px'
@@ -474,14 +568,16 @@ export default function BelowFold2() {
                 if (index === 1) return <CarouselTwo />
                 if (index === 2) return <CarouselThree />
                 if (index === 3) return <CarouselFour />
+                if (index === 4) return <CarouselFive />
               }}
             </VirtualizedPage>
           </Flex>
           <Flex w='100%' h='20px' align='center' justify='center' pos='absolute' bottom='20px'>
-            <Flex as='button' w='25px' h='10px' borderRadius='5px' bg={activeCarousel === 0 ? '#ffffff89' : '#e6e6e622'} mr='10px'/>
-            <Flex as='button' w='25px' h='10px' borderRadius='5px' bg={activeCarousel === 1 ? '#ffffff89' : '#e6e6e622'} mr='10px'/>
-            <Flex as='button' w='25px' h='10px' borderRadius='5px' bg={activeCarousel === 2 ? '#ffffff89' : '#e6e6e622'} mr='10px'/>
-            <Flex as='button' w='25px' h='10px' borderRadius='5px' bg={activeCarousel === 3 ? '#ffffff89' : '#e6e6e622'}/>
+            <Flex as='button' w='25px' h='10px' borderRadius='5px' bg={activeCarousel === 0 ? '#ffffff89' : '#e6e6e622'} mr='10px' onClick={levelHandlers[0]}/>
+            <Flex as='button' w='25px' h='10px' borderRadius='5px' bg={activeCarousel === 1 ? '#ffffff89' : '#e6e6e622'} mr='10px' onClick={levelHandlers[1]}/>
+            <Flex as='button' w='25px' h='10px' borderRadius='5px' bg={activeCarousel === 2 ? '#ffffff89' : '#e6e6e622'} mr='10px' onClick={levelHandlers[2]}/>
+            <Flex as='button' w='25px' h='10px' borderRadius='5px' bg={activeCarousel === 3 ? '#ffffff89' : '#e6e6e622'} mr='10px' onClick={levelHandlers[3]}/>
+            <Flex as='button' w='25px' h='10px' borderRadius='5px' bg={activeCarousel === 4 ? '#ffffff89' : '#e6e6e622'} onClick={levelHandlers[4]}/>
           </Flex>
         </CarouselSection>
       </Flex>
@@ -576,5 +672,61 @@ const VirtualizedPage = ({ children, index }) => {
         )
       })}
     </motion.div>
-  );
-};
+  )
+}
+
+const AlternateStartStyle = {
+  bg: 'green.500',
+}
+
+const AlternateCheckStyle = {
+  bg: '#404040',
+}
+
+const checkToCFs = {base: '0.8rem', md: '0.9rem'}
+
+const CallToAction = ({...props}) => {
+  return ( <Flex {...props}>
+    <LinkButton
+      lh='32px'
+      size='sm'
+      height='1.9rem'
+      variant='outline'
+      colorScheme='green'
+      textAlign='center'
+      color='#fff'
+      fontWeight='500'
+      fontSize='0.9rem'
+      boxShadow='0px 5px 15px 0px #000'
+      bg='#3ec348'
+      border='none'
+      w='160px'
+      minW='160px'
+      _hover={AlternateStartStyle}
+      _focus={AlternateStartStyle}
+    >
+      <Link href='/signup' as={NextLink}>START RIGHT NOW</Link>
+    </LinkButton>
+    <Text textAlign='center' fontSize='1.1rem' color='#fff' lineHeight='32px' w='100%' maxW='68px'>
+      or
+    </Text>
+    <LinkButton
+      lh='32px'
+      size='sm'
+      height='1.9rem'
+      variant='outline'
+      colorScheme='blue'
+      textAlign='center'
+      color='#fff'
+      fontWeight='500'
+      fontSize={checkToCFs}
+      boxShadow='0px 5px 15px 0px #000'
+      w='190px'
+      minW='190px'
+      _hover={AlternateCheckStyle}
+      _focus={AlternateCheckStyle}
+    >
+      <Link href='/book' as={NextLink}>CHECK THE CONTENTS</Link>
+    </LinkButton>
+  </Flex>)
+}
