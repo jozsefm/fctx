@@ -9,7 +9,7 @@ import NextLink from 'next/link'
 const personalFeatures = ['Lifetime Online Access', 'Community Membership', 'Interactive Visalizations', 'All Future Updates']
 const organizationFeatures = ['Everything in Personal', 'Better Price Per Account', 'Hassle Free Management', 'Easy Invitation']
 
-export default function BelowFold3() {
+export default function BelowFold4() {
   return (
     <>
       <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='15px 0 15px 0' pos='relative' mb='29'>

@@ -111,9 +111,10 @@ const desktopDisplay = { base: 'none', md: 'flex' }
 
 export default function Index() {
   const [ Training, setBelowFold1 ] = useState(null)
-  const [ Benefits, setBelowFold2 ] = useState(null)
-  const [ Pricing, setBelowFold3 ] = useState(null)
-  const [ belowFold4, setBelowFold4 ] = useState(null)
+  const [ Logos, setBelowFold2 ] = useState(null)
+  const [ Benefits, setBelowFold3 ] = useState(null)
+  const [ Pricing, setBelowFold4 ] = useState(null)
+  const [ belowFold5, setBelowFold5 ] = useState(null)
   const { user } = useContext(UserContext)
   const { setBgView } = useContext(BackgroundContext)
   const router = useRouter()
@@ -135,7 +136,7 @@ export default function Index() {
       setBelowFold1(() => <Component1 />)
 
       const Component2 = dynamic(
-        () => import('../components/indexParts/Benefits'),
+        () => import('../components/indexParts/LogoScroller'),
         { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
             <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
           </Flex>,
@@ -146,7 +147,7 @@ export default function Index() {
       setBelowFold2(() => <Component2 />)
 
       const Component3 = dynamic(
-        () => import('../components/indexParts/Pricing'),
+        () => import('../components/indexParts/Benefits'),
         { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
             <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
           </Flex>,
@@ -157,7 +158,7 @@ export default function Index() {
       setBelowFold3(() => <Component3 />)
 
       const Component4 = dynamic(
-        () => import('../components/indexParts/PageBottom'),
+        () => import('../components/indexParts/Pricing'),
         { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
             <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
           </Flex>,
@@ -166,6 +167,17 @@ export default function Index() {
       )
 
       setBelowFold4(() => <Component4 />)
+
+      const Component5 = dynamic(
+        () => import('../components/indexParts/PageBottom'),
+        { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
+            <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+          </Flex>,
+          ssr: false
+        },
+      )
+
+      setBelowFold5(() => <Component5 />)
     }
 
   }, [user])
@@ -311,7 +323,7 @@ export default function Index() {
                 <div>
                   <FirstCol>
                     <ColUpper>
-                      <Box bg='#e4ffee' borderRadius='40px' boxShadow='0px 0px 40px #40975f' border='3px solid #40975f'>
+                      <Box bg='#e4ffee' borderRadius='40px'>
                         <IconImage alt="A software developer behind a laptop" src={developerSvg} />
                       </Box>
                     </ColUpper>
@@ -328,7 +340,7 @@ export default function Index() {
                 <div>
                   <FirstCol>
                     <ColUpper>
-                      <Box bg='#e4ffee' borderRadius='40px' boxShadow='0px 0px 40px #40975f' border='3px solid #40975f'>
+                      <Box bg='#e4ffee' borderRadius='40px'>
                         <IconImage alt="A software developer behind a laptop" src={developerSvg}/>
                       </Box>
                     </ColUpper>
@@ -346,13 +358,13 @@ export default function Index() {
                 <div>
                   <SecondCol>
                     <ColUpper>
-                      <Box bg='#ffecef' borderRadius='40px' boxShadow='0px 0px 40px #ff4361' border='3px solid #ff4361'>
+                      <Box bg='#ffecef' borderRadius='40px'>
                         <IconImage alt="A clenched raised fist" src={powerFistSvg}/>
                       </Box>
                     </ColUpper>
                     <ColLower>
                       <ColLowerHeader>Know your powers</ColLowerHeader>
-                      <ColLowerText>Master how the technical properties of your code influence the project's financial performance</ColLowerText>
+                      <ColLowerText>Master how the technical properties of your code base influence the project's financial performance</ColLowerText>
                     </ColLower>
                   </SecondCol>
                 </div>
@@ -363,13 +375,13 @@ export default function Index() {
                 <div>
                   <SecondCol>
                     <ColUpper>
-                      <Box bg='#ffecef' borderRadius='40px' boxShadow='0px 0px 40px #ff4361' border='3px solid #ff4361'>
+                      <Box bg='#ffecef' borderRadius='40px'>
                         <IconImage alt="A clenched raised fist" src={powerFistSvg}/>
                       </Box>
                     </ColUpper>
                     <ColLower>
                       <ColLowerHeader>Know your powers</ColLowerHeader>
-                      <ColLowerText>Master how the technical properties of your code influence the project's financial performance</ColLowerText>
+                      <ColLowerText>Master how the technical properties of your code base influence the project's financial performance</ColLowerText>
                     </ColLower>
                   </SecondCol>
                 </div>
@@ -381,7 +393,7 @@ export default function Index() {
                 <div>
                   <ThirdCol>
                     <ColUpper>
-                      <Box bg='#ecf2ff' borderRadius='40px' boxShadow='0px 0px 40px #5686ff' border='3px solid #2563ff'>
+                      <Box bg='#ecf2ff' borderRadius='40px'>
                         <IconImage alt="Man walking ascending steps towards a flag" src={careerLadderSvg}/>
                       </Box>
                     </ColUpper>
@@ -398,7 +410,7 @@ export default function Index() {
                 <div>
                   <ThirdCol>
                     <ColUpper>
-                      <Box bg='#ecf2ff' borderRadius='40px' boxShadow='0px 0px 40px #5686ff' border='3px solid #2563ff'>
+                      <Box bg='#ecf2ff' borderRadius='40px'>
                         <IconImage alt="Man walking ascending steps towards a flag" src={careerLadderSvg}/>
                       </Box>
                     </ColUpper>
@@ -413,9 +425,10 @@ export default function Index() {
           </FeaturesWrapper>
         </Flex>
         {Training}
+        {Logos}
         {Benefits}
         {Pricing}
-        {belowFold4}
+        {belowFold5}
       </PageWrapper>
     </>
   )

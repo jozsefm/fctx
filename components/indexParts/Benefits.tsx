@@ -33,7 +33,7 @@ const devTextFs = { base: '1.15rem' }
 const maxCarousel = 4
 const carouselMinH = ['80vh']
 
-export default function BelowFold2() {
+export default function BelowFold3() {
   const [ activeCarousel, setActiveCarousel ] = useState(0)
 
   const nextCarousel = useCallback(() => {
@@ -82,7 +82,7 @@ export default function BelowFold2() {
               lineHeight='1.5'
               letterSpacing='-1px'
             >
-              Your time is precious. Nobody can learn every mainstream programming language a the same time
+              Your time is precious. Nobody can learn every mainstream programming language at the same time
             </Text>
             <Text
               mt='50px'
