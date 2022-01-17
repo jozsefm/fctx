@@ -43,13 +43,11 @@ export default function Logo(props) {
         </Box>
         <Text
           display={logoTextDisplay}
-          ml='50px'
+          ml='60px'
           fontSize={textFontSize}
           fontWeight='400'
           fontFamily='Rubik, Helvetica Neue, Helvetica, Arial, sans-serif;'
           letterSpacing='-.015em'
-          pos='relative'
-          top='-3px'
         >Full Context Development</Text>
       </LinkOverlay>
     </LinkBox>

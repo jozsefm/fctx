@@ -6,7 +6,7 @@ import { NewsletterCard } from 'components/NewsletterCard'
 
 const introTextFs = {base: '1rem', md: '16px'}
 
-export default function BelowFold5() {
+export default function BelowFold6() {
   return (
     <>
       <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff' maxW='670px'>

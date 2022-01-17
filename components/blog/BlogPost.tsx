@@ -41,6 +41,8 @@ export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, t
         >
           <Link textDecoration='none' _hover={{ textDecoration: 'none' }} _focus={{ outline: 'none' }} href={link} overflow='hidden'>
             <Image
+              w='100%'
+              maxH='335px'
               filter={imgLoaded ? null : 'blur(12px)'}
               transform={imgLoaded ? null : 'scale(1.05)'}
               transition='filter 400ms ease-in-out, transform 400ms ease-in-out'
@@ -49,7 +51,7 @@ export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, t
               src={imageSrc}
               fallbackSrc={imgDataUri}
               alt={imageAlt}
-              objectFit='contain'
+              objectFit='cover'
             />
             <Text color='gray.400' mt='5px' fontSize='0.9rem' textAlign='center'>
               {attribution}

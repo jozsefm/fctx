@@ -8,10 +8,12 @@ import { NextSeo } from 'next-seo'
 import TopBackground from 'components/TopBackground'
 import { useRouter } from 'next/router'
 import dynamic from 'next/dynamic'
-import { bluText, secondaryHeaderFs, secondaryHeaderMb, sloganFontSize } from 'constants/styleObjects/indexStyleObject'
+import { bluText, secondaryHeaderMb, sloganFontSize } from 'constants/styles/indexStyles'
 import { careerLadderSvg, developerSvg, powerFistSvg } from 'constants/icons'
+import { darkTextColor } from 'constants/styles/commonStyles'
 
 const fontSizes = ['2.7rem', '2.9rem', '65px', '80px']
+const secondaryHeaderFs = { base: '16px', md: '19px' }
 const headingLh = ['2.8rem', '3.1rem', '68px', '83px']
 const earlyAccessFs = { base: '16px' }
 const earlyAccessLh = { base: '18px' }
@@ -95,12 +97,12 @@ const iconSX = {
 
 const indexSEO = {
   title: "Full Context Development",
-  description: "Learn to optimize how you create money with code",
+  description: "Learn to build the road from git push to maximal revenue",
   canonical: 'https://www.fullcontextdevelopment.com',
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com',
     title: 'Full Context Development',
-    description: 'Master the road from code to money',
+    description: 'Master the road that leads from code to money',
   },
 }
 
@@ -109,12 +111,18 @@ const marginTop = ['87px !important', '87px !important', '100px !important', '91
 const mobileDisplay = { base: 'flex', md: 'none' }
 const desktopDisplay = { base: 'none', md: 'flex' }
 
+const subHeadText = `The lead software developer's guide to building the road from git push to maximal revenue`
+const iconOneText = `Optimize the tech stack`
+const iconTwoText = `Unlock your product sense`
+const iconThreeText = `Represent engineering`
+
 export default function Index() {
-  const [ Training, setBelowFold1 ] = useState(null)
-  const [ Logos, setBelowFold2 ] = useState(null)
-  const [ Benefits, setBelowFold3 ] = useState(null)
-  const [ Pricing, setBelowFold4 ] = useState(null)
-  const [ belowFold5, setBelowFold5 ] = useState(null)
+  const [ RoadMap, setBelowFold1 ] = useState(null)
+  const [ Training, setBelowFold2 ] = useState(null)
+  const [ Logos, setBelowFold3 ] = useState(null)
+  const [ Benefits, setBelowFold4 ] = useState(null)
+  const [ Pricing, setBelowFold5 ] = useState(null)
+  const [ belowFold5, setBelowFold6 ] = useState(null)
   const { user } = useContext(UserContext)
   const { setBgView } = useContext(BackgroundContext)
   const router = useRouter()
@@ -125,7 +133,7 @@ export default function Index() {
       router.push('/home')
     } else {
       const Component1 = dynamic(
-        () => import('../components/indexParts/TechTraining'),
+        () => import('../components/indexParts/RoadMap'),
         { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
             <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
           </Flex>,
@@ -136,7 +144,7 @@ export default function Index() {
       setBelowFold1(() => <Component1 />)
 
       const Component2 = dynamic(
-        () => import('../components/indexParts/LogoScroller'),
+        () => import('../components/indexParts/TechTraining'),
         { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
             <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
           </Flex>,
@@ -147,7 +155,7 @@ export default function Index() {
       setBelowFold2(() => <Component2 />)
 
       const Component3 = dynamic(
-        () => import('../components/indexParts/Benefits'),
+        () => import('../components/indexParts/LogoScroller'),
         { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
             <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
           </Flex>,
@@ -158,7 +166,7 @@ export default function Index() {
       setBelowFold3(() => <Component3 />)
 
       const Component4 = dynamic(
-        () => import('../components/indexParts/Pricing'),
+        () => import('../components/indexParts/Benefits'),
         { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
             <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
           </Flex>,
@@ -169,7 +177,7 @@ export default function Index() {
       setBelowFold4(() => <Component4 />)
 
       const Component5 = dynamic(
-        () => import('../components/indexParts/PageBottom'),
+        () => import('../components/indexParts/Pricing'),
         { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
             <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
           </Flex>,
@@ -178,6 +186,17 @@ export default function Index() {
       )
 
       setBelowFold5(() => <Component5 />)
+
+      const Component6 = dynamic(
+        () => import('../components/indexParts/PageBottom'),
+        { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
+            <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+          </Flex>,
+          ssr: false
+        },
+      )
+
+      setBelowFold6(() => <Component6 />)
     }
 
   }, [user])
@@ -239,11 +258,11 @@ export default function Index() {
             <Fade direction='left' delay={100} triggerOnce>
               <Text
                 as='h2'
-                mb='5px'
+                mb='25px'
                 textAlign='center'
                 fontSize={sloganFontSize}
                 fontWeight='700'
-                color='rgb(15, 33, 55)'
+                color={darkTextColor}
                 lineHeight='1.2'
                 letterSpacing='-1px'
                 >
@@ -255,11 +274,11 @@ export default function Index() {
             <Fade direction='up' delay={100} triggerOnce>
               <Text
                 as='h2'
-                mb='5px'
+                mb='25px'
                 textAlign='center'
                 fontSize={sloganFontSize}
                 fontWeight='700'
-                color='rgb(15, 33, 55)'
+                color={darkTextColor}
                 lineHeight='1.2'
                 letterSpacing='-1px'
                 >
@@ -274,16 +293,15 @@ export default function Index() {
               fontSize={secondaryHeaderFs}
               fontWeight='700'
               lineHeight='24px'
-              letterSpacing='-0.5px'
               mb={secondaryHeaderMb}
-              color='#000'
+              color={darkTextColor}
               textTransform='uppercase'
               textAlign='center'
-              maxW='500px'
+              maxW='600px'
               px='18px'
               as='h2'
             >
-              And get practical tips to optimize the road from git push to revenue
+              {subHeadText}
             </Text>
           </Fade>
         </Flex>
@@ -293,16 +311,16 @@ export default function Index() {
               fontSize={secondaryHeaderFs}
               fontWeight='700'
               lineHeight='24px'
-              letterSpacing='-0.5px'
+              letterSpacing='-0.2px'
               mb={secondaryHeaderMb}
-              color='#000'
+              color={darkTextColor}
               textTransform='uppercase'
               textAlign='center'
               maxW='500px'
               px='18px'
               as='h2'
             >
-              And get practical tips to optimize the road from git push to revenue
+              {subHeadText}
             </Text>
           </Fade>
         </Flex>
@@ -324,12 +342,12 @@ export default function Index() {
                   <FirstCol>
                     <ColUpper>
                       <Box bg='#e4ffee' borderRadius='40px'>
-                        <IconImage alt="A software developer behind a laptop" src={developerSvg} />
+                        <IconImage alt="The outline of a stylized stack" src={'/stack.svg'} />
                       </Box>
                     </ColUpper>
                     <ColLower>
-                      <ColLowerHeader>Supercharging developers</ColLowerHeader>
-                      <ColLowerText>Unleash your unique programmer skillset to improve business results like no other profession</ColLowerText>
+                      <ColLowerHeader>{iconOneText}</ColLowerHeader>
+                      <ColLowerText>Learn to identify the tools and techniques that will generate the highest profit on your project</ColLowerText>
                     </ColLower>
                   </FirstCol>
                 </div>
@@ -341,12 +359,12 @@ export default function Index() {
                   <FirstCol>
                     <ColUpper>
                       <Box bg='#e4ffee' borderRadius='40px'>
-                        <IconImage alt="A software developer behind a laptop" src={developerSvg}/>
+                        <IconImage alt="The outline of a stylized stack" src={'/stack.svg'} />
                       </Box>
                     </ColUpper>
                     <ColLower>
-                      <ColLowerHeader>Supercharging developers</ColLowerHeader>
-                      <ColLowerText>Unleash your unique programmer skillset to improve business results like no other profession</ColLowerText>
+                      <ColLowerHeader>{iconOneText}</ColLowerHeader>
+                      <ColLowerText>Learn to identify the tools and techniques that will generate the highest profit on your project</ColLowerText>
                     </ColLower>
                   </FirstCol>
                 </div>
@@ -354,17 +372,17 @@ export default function Index() {
             </Flex>
 
             <Flex className='animation-content' display={desktopDisplay}>
-              <Fade  direction='up' triggerOnce duration={400} delay={1700}>
+              <Fade direction='up' triggerOnce duration={400} delay={1700}>
                 <div>
                   <SecondCol>
                     <ColUpper>
                       <Box bg='#ffecef' borderRadius='40px'>
-                        <IconImage alt="A clenched raised fist" src={powerFistSvg}/>
+                        <IconImage alt="A standard package box with a badge on it" src={'/product.svg'}/>
                       </Box>
                     </ColUpper>
                     <ColLower>
-                      <ColLowerHeader>Know your powers</ColLowerHeader>
-                      <ColLowerText>Master how the technical properties of your code base influence the project's financial performance</ColLowerText>
+                      <ColLowerHeader>{iconTwoText}</ColLowerHeader>
+                      <ColLowerText>Master how to choose the technical properties of code and software to optimize customer satisfaction</ColLowerText>
                     </ColLower>
                   </SecondCol>
                 </div>
@@ -376,12 +394,12 @@ export default function Index() {
                   <SecondCol>
                     <ColUpper>
                       <Box bg='#ffecef' borderRadius='40px'>
-                        <IconImage alt="A clenched raised fist" src={powerFistSvg}/>
+                        <IconImage alt="A standard package box with a badge on it" src={'/product.svg'}/>
                       </Box>
                     </ColUpper>
                     <ColLower>
-                      <ColLowerHeader>Know your powers</ColLowerHeader>
-                      <ColLowerText>Master how the technical properties of your code base influence the project's financial performance</ColLowerText>
+                      <ColLowerHeader>{iconTwoText}</ColLowerHeader>
+                      <ColLowerText>Master how to choose the technical properties of code and software to optimize customer satisfaction</ColLowerText>
                     </ColLower>
                   </SecondCol>
                 </div>
@@ -394,12 +412,12 @@ export default function Index() {
                   <ThirdCol>
                     <ColUpper>
                       <Box bg='#ecf2ff' borderRadius='40px'>
-                        <IconImage alt="Man walking ascending steps towards a flag" src={careerLadderSvg}/>
+                        <IconImage alt="A group of technical people and a handshake" src={'/represent.svg'}/>
                       </Box>
                     </ColUpper>
                     <ColLower>
-                      <ColLowerHeader>Boost your career</ColLowerHeader>
-                      <ColLowerText>There's no better way to get promoted than showing how you increased sales and reduced development costs</ColLowerText>
+                      <ColLowerHeader>{iconThreeText}</ColLowerHeader>
+                      <ColLowerText>Learn to speak the language of the business so you can pave the way for the ideal technical changes</ColLowerText>
                     </ColLower>
                   </ThirdCol>
                 </div>
@@ -411,12 +429,12 @@ export default function Index() {
                   <ThirdCol>
                     <ColUpper>
                       <Box bg='#ecf2ff' borderRadius='40px'>
-                        <IconImage alt="Man walking ascending steps towards a flag" src={careerLadderSvg}/>
+                        <IconImage alt="A group of technical people and a handshake" src={'/represent.svg'}/>
                       </Box>
                     </ColUpper>
                     <ColLower>
-                      <ColLowerHeader>Boost your career</ColLowerHeader>
-                      <ColLowerText>There's no better way to get promoted than showing how you increased sales and reduced development costs</ColLowerText>
+                      <ColLowerHeader>{iconThreeText}</ColLowerHeader>
+                      <ColLowerText>Learn to speak the language of the business so you can pave the way for the ideal technical changes</ColLowerText>
                     </ColLower>
                   </ThirdCol>
                 </div>
@@ -425,7 +443,6 @@ export default function Index() {
           </FeaturesWrapper>
         </Flex>
         {Training}
-        {Logos}
         {Benefits}
         {Pricing}
         {belowFold5}

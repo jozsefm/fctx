@@ -1,0 +1,1 @@
+export const darkTextColor = 'rgb(15, 33, 55)'

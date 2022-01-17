@@ -17,20 +17,6 @@ const { resolve } = require('path')
         'svgo'
       ]
     })
-    await sqip({
-      input: resolve(__dirname, '../public/joe2.jpg'),
-      output: resolve(__dirname, '../preview/joe2.svg'),
-      plugins: [
-        {
-          name: 'sqip-plugin-primitive',
-          options: {
-            numberOfPrimitives: 12,
-            mode: 0,
-          },
-        },
-        'svgo'
-      ]
-    })
     console.log('SQIP Success --- done generating preview images')
   } catch (err) {
     console.log('Something went wrong generating the SQIP previews')

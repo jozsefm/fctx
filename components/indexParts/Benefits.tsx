@@ -1,6 +1,6 @@
 import { Flex, Text, List, ListItem, ListIcon, Image, Link } from '@chakra-ui/react'
 import { CustomLink } from 'components/CustomLink'
-import { sloganFontSize } from 'constants/styleObjects/indexStyleObject'
+import { sloganFontSize } from 'constants/styles/indexStyles'
 import { motion, animate, AnimationOptions, MotionStyle, MotionValue, useMotionValue } from 'framer-motion'
 import { FunctionComponent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import NextLink from 'next/link'
@@ -10,6 +10,7 @@ import { IoMdArrowDropleft, IoMdArrowDropright } from 'react-icons/io'
 import { IntersectionObserver as IO } from 'contexts/IntersectionProvider'
 import { RevealPath } from 'components/RevealPath'
 import { LinkButton } from 'elements/Button'
+import { darkTextColor } from 'constants/styles/commonStyles'
 
 const carouselControlHoverStyles = {
   backgroundColor: 'var(--chakra-colors-blackAlpha-500)',
@@ -33,7 +34,7 @@ const devTextFs = { base: '1.15rem' }
 const maxCarousel = 4
 const carouselMinH = ['80vh']
 
-export default function BelowFold3() {
+export default function BelowFold4() {
   const [ activeCarousel, setActiveCarousel ] = useState(0)
 
   const nextCarousel = useCallback(() => {
@@ -470,7 +471,7 @@ export default function BelowFold3() {
 
   return (
     <>
-      <Flex direction='column' align='center' minH='1000px' w='100%' maxW='1920px'>
+      <Flex direction='column' align='center' minH='1000px' w='100%' maxW='1920px' mt='250px' pos='relative' pt='120px'>
         <Text
           as='h3'
           mt='20px'
@@ -478,12 +479,12 @@ export default function BelowFold3() {
           textAlign='center'
           fontSize={sloganFontSize}
           fontWeight='700'
-          color='rgb(15, 33, 55)'
+          color={darkTextColor}
           lineHeight='1.2'
           letterSpacing='-1px'
           maxW='700px' 
           >
-          It's a long way that leads from source code to a bank account
+          It's a long way that leads from your keyboard to a finished transaction
         </Text>
         <Flex direction='column'>
           <Text
@@ -497,20 +498,21 @@ export default function BelowFold3() {
             textAlign='center'
             px='15px'
           >
-            And there are many stages only you, as a developer, can prepare the product to pass successfully. Yes, even beyond the CI/CD pipeline. Let's explore it together!
+            And only you, as a developer, can prepare the product to pass many of its stages successfully. Even beyond the CI/CD pipeline. Let's explore it together!
             <br /><br /> Don't forget that we are all contributing to get there. Here's why <CustomLink color='blue.500' button onClick={levelHandlers[0]}>beginner</CustomLink>, <CustomLink color='blue.500' button onClick={levelHandlers[1]}>junior</CustomLink>, <CustomLink color='blue.500' button onClick={levelHandlers[2]}>senior</CustomLink> and <CustomLink color='blue.500' button onClick={levelHandlers[3]}>lead</CustomLink> developers
             or <CustomLink color='blue.500' button onClick={levelHandlers[4]}>business owners</CustomLink> might want to do know the details.
           </Text>
         </Flex>
-        <Flex direction={{ base: 'column', md: 'row' }} w='100%' pos='absolute' zIndex='-1' justify='space-between' px={{ base: '20px', md: '150px' }} maxW='1920px'>
-          <Image src='/code.svg' maxW='120px' />
+        <Flex direction={{ base: 'column', md: 'row' }} w='100%' pos='absolute' zIndex='-1' justify='space-between' px={{ base: '20px', md: '150px' }} maxW='1920px' top='-130px'>
+          <Image src='/roadmap/steps-desktop.png' />
+        </Flex>
+        <Flex direction={{ base: 'column', md: 'row' }} w='100%' pos='absolute' zIndex='-4' justify='space-between' px={{ base: '20px', md: '150px' }} maxW='1920px' top='-130px'>
           <IO w='100%' position='relative' align='flex-end'>
-            <RevealPath>
-              <Flex w='100%' h='300px' bg='white' zIndex='1' />
+            <RevealPath duration={4} delay={0.5}>
+              <Flex minW='100%' h='100%' bg='white' zIndex='1' />
             </RevealPath>
-            <Image src='/path8.svg' w='100%' pos='absolute' top='-125%' zIndex='-1' />
+            <Image src='/roadmap/path-desktop.png' />
           </IO>
-           <Image src='/money.svg' maxW='120px' />
         </Flex>
 
         <CarouselSection

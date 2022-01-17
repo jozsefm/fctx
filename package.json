@@ -57,6 +57,7 @@
     "react-notion-x": "^4.11.3",
     "react-scroll-parallax": "3.0.0-alpha.13",
     "react-use": "^17.2.4",
+    "react-vertical-timeline-component": "^3.5.2",
     "sqip": "^1.0.0-alpha.32",
     "sqip-plugin-blur": "^1.0.0-alpha.0",
     "sqip-plugin-data-uri": "^1.0.0-alpha.33",

@@ -1,11 +1,13 @@
 export const POST_TAGS = {
   launch: ['#personal', '#technical', '#product development'],
-  why: ['#full context development', '#software engineering', '#introduction']
+  why: ['#full context development', '#software engineering', '#introduction'],
+  notCode: ['#full context development', '#technical', '#coding'],
 }
 
 export const POST_DATES = {
   launch: { published: new Date('2021-12-09T00:01:01Z'), lastUpdated: null},
-  why: { published: new Date('2021-12-09T00:01:01Z'), lastUpdated: null}
+  why: { published: new Date('2021-12-09T00:01:01Z'), lastUpdated: null},
+  notCode: { published: new Date('2022-01-18T00:01:01Z'), lastUpdated: null},
 }
 
 export const IMG_DATA = {
@@ -15,6 +17,10 @@ export const IMG_DATA = {
   },
   why: {
     src: '/blog/why.jpg',
-    alt: 'The image of 3 monitors displaying code, captured through eyeglasses laying on a desk in front of them.'
+    alt: '3 monitors displaying code, captured through eyeglasses laying on a desk in front of them.'
+  },
+  notCode: {
+    src: '/blog/notCode.jpg',
+    alt: 'A hand balancing a laptop on its corner, that displays code, there is a monitor in the backround also displaying code.'
   }
 }

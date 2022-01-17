@@ -5,13 +5,12 @@ const bluText = { color: '#5686ff' }
 const unlikeStyle = { ...bluText, textShadow: `0 0 3px ${bluText.color}` }
 const fontSizes = ['2.7rem', '2.9rem', '65px', '65px']
 const headingLh = ['2.8rem', '3.1rem', '68px', '68px']
-const titleMinH = { base: '110px', md: 'none' }
 
 const sectionBg: any = {
   background: [['#212020', '-webkit-radial-gradient(farthest-side at 50% 50%, #111e2e, #212020)', '-moz-radial-gradient(farthest-side at 50% 50%, #111e2e, #212020)', 'radial-gradient(farthest-side at 50% 50%, #122031, #212020)']]
 }
 
-export default function BelowFold1() {
+export default function BelowFold2() {
 
   return (
     <>
@@ -19,10 +18,9 @@ export default function BelowFold1() {
         <Flex w='100%' maxW='1200px' direction='column' justify='center' align='center'>
           <Heading
             maxW='1200px'
-            minH={titleMinH}
             as='h3'
             mt='150px'
-            mb='10px'
+            mb='70px'
             color='white'
             textAlign='center'
             letterSpacing='-1px'
@@ -55,7 +53,7 @@ export default function BelowFold1() {
               <Text fontSize='8rem' lineHeight='5rem' color='#61dd8d14' fontWeight='bold' mr='30px' pos='relative' left='10px' top='10px'>#1</Text>
             </Flex>
             <Flex w='80px' pos='absolute' left='140px' bottom='10px'>
-              <Image src='/skills/icon/analyze.svg' w='80px'/>
+              <Image src='/skills/analyze.svg' w='80px'/>
             </Flex>
             <Flex w='auto'  ml='80px'>
               <Text fontSize='2.5rem' color='#61dd8d' fontWeight='bold' mr='30px' textShadow='0px 0px 7px #068734'>Analyze</Text>
@@ -71,7 +69,7 @@ export default function BelowFold1() {
               <Text fontSize='8rem' lineHeight='5rem' color='#ff436114' fontWeight='bold' mr='30px' pos='relative' left='10px' top='10px'>#2</Text>
             </Flex>
             <Flex w='80px' pos='absolute' left='140px' bottom='10px'>
-              <Image src='/skills/icon/eval.svg' w='80px'/>
+              <Image src='/skills/eval.svg' w='80px'/>
             </Flex>
             <Flex w='auto'  ml='80px'>
               <Text fontSize='2.5rem' color='#ff4361' fontWeight='bold' mr='30px' textShadow='0px 0px 7px #8f1629'>Evaluate</Text>
@@ -87,7 +85,7 @@ export default function BelowFold1() {
               <Text fontSize='8rem' lineHeight='5rem' color='#5686ff14' fontWeight='bold' mr='30px' pos='relative' left='10px' top='10px'>#3</Text>
             </Flex>
             <Flex w='80px' pos='absolute' left='140px' bottom='10px'>
-              <Image src='/skills/icon/align.svg'/>
+              <Image src='/skills/align.svg'/>
             </Flex>
             <Flex w='auto'  ml='80px'>
               <Text fontSize='2.5rem' color='#5686ff' fontWeight='bold' mr='30px' textShadow='0px 0px 7px #0d52ff'>Align</Text>

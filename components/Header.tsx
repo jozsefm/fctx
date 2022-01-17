@@ -140,8 +140,9 @@ const SignInButtonHoverStyles = {
 }
 
 const SignInButtonScrolledHoverStyles = {
-  bg: 'blue.300',
-  borderColor: 'blue.300',
+  bg: 'blue.500',
+  borderColor: 'blue.500',
+  color: 'white',
   transition: 'none'
 }
 
@@ -186,6 +187,7 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, bookView}) => (
           fontWeight='400'
           color='white'
           colorScheme='blue'
+          bg='rgb(86, 134, 255)'
         >
           Sign Up
         </Button>
@@ -515,7 +517,7 @@ const Header = (props) => {
                 <Icon as={HiOutlineLogin} w='1.2rem' h='1.2rem' mr='5px' /> Log in
               </Flex>
               <NextLink href='/signup' passHref>
-                <Link display='flex' justifyContent='flex-start' alignItems='center' onClick={toggleMenu} border='1px solid' borderColor='blue.500' bg='blue.500' borderRadius='4px' p='2px 10px' w='115px'>
+                <Link display='flex' justifyContent='flex-start' alignItems='center' onClick={toggleMenu} border='1px solid' borderColor='rgb(86, 134, 255)' bg='rgb(86, 134, 255)' borderRadius='4px' p='2px 10px' w='115px'>
                   <Icon as={FiUserPlus} w='1.2rem' h='1.2rem' mr='5px' /> Sign up
                 </Link>
               </NextLink>

@@ -41,6 +41,26 @@ const ArticleList = ({ encodedSvgs }) => {
       <Heading as='h1' mb={titleMb}>Full Context Development Blog</Heading>
       <BlogPost
         attribution={<>
+          Photo by <a target='_blank' href="https://unsplash.com/@pakata?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Pakata Goh</a> on <a target='_blank' href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+  
+        </>}
+        title='You are not paid to write code'
+        description="
+          What's the ultimate task of a software engineer? Our contracts are usually about programming and
+          shipping software, but is that really it? Code is not poetry. The end users don't pay to read it.
+          Software is more than a set of requirements. We can deliver everything that's asked and still ruin a project.
+          It begs the questions, are we really doing what we are supposed to do?
+          "
+        link='/blog/you-are-not-paid-to-write-code'
+        tags={POST_TAGS.notCode}
+        imageSrc={IMG_DATA.notCode.src}
+        imageAlt={IMG_DATA.notCode.alt}
+        svg={encodedSvgs.notCode}
+        authorSvg={encodedSvgs.author}
+        date={POST_DATES.notCode.published}
+      />
+      <BlogPost
+        attribution={<>
           Photo by <a target='_blank' href="https://unsplash.com/@ikukevk?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Kevin Ku</a> on <a target='_blank' href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
         </>}
         title='What is Full Context Development and why do you need it?'
