@@ -43,7 +43,7 @@ export default function BelowFold6() {
           <Text textAlign='start' fontSize='2rem' fontWeight='700' lineHeight='1.1' mb='30px' w='90%' minW='292px' p='0 20px'>
             About Early Access
           </Text>
-          <Text textAlign='start' fontSize={introTextFs} lineHeight='22px' mb='15px' w='90%' maxW='670px' minW='292px' p='0 20px' >
+          <Text textAlign='start' fontSize={introTextFs} lineHeight='22px' mb='15px' w='90%' maxW='660px' minW='292px' p='0 20px' >
             I'm not done yet. The material is roughly 60% ~ 70% ready and in the middle of reorganization around the code to money roadmap.
             The detailed progress is shown on the Book Overview page.
             Every major idea is included and the whole system of Full Context Development is built up in the version accessible today,

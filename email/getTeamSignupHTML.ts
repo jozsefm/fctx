@@ -44,7 +44,7 @@ export const getTeamSignupHTML = ({ name, hashLink }) => {
                             sincerely hope you all will enjoy the book and take away a lot of useful ideas and practices.
                             I'd love to hear about your experience, feel free to hit me up through any of the channels!
                             You might wonder how team management works on the site, if that's the case make sure to check out the detailed
-                            <a href="https://www.fullcontextdevelopment.com/features#teams" target="_blank" style="color: #808080;">description</a>.
+                            <a href="https://www.fullcontextdevelopment.com/pricing#teams" target="_blank" style="color: #808080;">description</a>.
                           </p>
                           <h1 style="font-size: 22px; margin: 35px auto 15px auto; line-height: 1.6; color: #333333;">
                             Here's how your team can access the book:

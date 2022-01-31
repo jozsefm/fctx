@@ -19,10 +19,10 @@ const introTextFs = { base: '1.1rem', md: '16px' }
 
 const marginTops = ['74px !important', '74px !important', '100px !important', '91px !important']
 
-export default function Features() {
+export default function Pricing() {
   return (
     <>
-      <Head title='Features • Full Context Development'/>
+      <Head title='Pricing • Full Context Development'/>
       <Flex
         h='auto'
         w='100%'
@@ -43,56 +43,8 @@ export default function Features() {
           letterSpacing='0.08rem'
           textShadow='0px 0px 6px #00000038'
         >
-          Features
+          Pricing
         </Text>
-
-        <Flex maxW='620px' direction='column' align='center' mb='50px' id='list'>
-          <Text textAlign='center' fontSize={introIconFs} color='black' mb='15px'>
-            <Icon as={BsCardChecklist} />
-          </Text>
-          <Text textAlign='center' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' >
-            Overview of the account types
-          </Text>
-          <Text textAlign='center' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' w={textW90} p={textP20} >
-            You can read the detailed description of each item below the table. The feature names act as links to their details.
-          </Text>
-        </Flex>
-
-        <Flex overflowX={tableOverflowX} w='100%' maxW='700px'>
-          <Table variant='simple' minW='100%' py='20px' mb='70px'>
-            <TableCaption>Full Context Development Feature List</TableCaption>
-            <Thead>
-              <Tr>
-                <Th>Feature / Account Type</Th>
-                <Th textAlign='center'>Personal</Th>
-                <Th textAlign='center'>Team</Th>
-              </Tr>
-            </Thead>
-            <Tbody>
-              <Tr>
-                <Td><Link href='#access'>Lifetime access</Link></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-              </Tr>
-              <Tr>
-                <Td><Link href='#discount'>Discounted price</Link></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='red.200' as={IoIosClose} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-              </Tr>
-              <Tr>
-                <Td><Link href='#community'>Community membership</Link></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-              </Tr>
-              <Tr>
-                <Td><Link href='#explorer'>Explorer app</Link></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-                <Td fontSize='2rem' textAlign='center'><Icon color='green.500' as={IoIosCheckmark} /></Td>
-              </Tr>
-            </Tbody>
-          </Table>
-        </Flex>
-
         <Flex maxW='620px' direction='column' align='center' mb='50px' id='pricing'>
           <Text textAlign='center' fontSize={introIconFs} color='black' mb='15px'>
             <Icon as={FaDollarSign} />

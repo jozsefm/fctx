@@ -773,7 +773,7 @@ export default function Signup() {
                 }</Heading>
                 <Heading as="h2" size='2xl' fontSize={sloganFontSizes} mt={subTextMarginTs} color={isMobile ? 'rgb(105, 113, 132)' : 'rgb(53, 61, 77)'} textAlign='center' fontStyle='italic' pl={sloganPl} w={sloganW}>Master the road from code to money</Heading>
                 {isMobile && <Flex direction='column' pos='absolute' bottom='50px'>
-                  <Text textAlign='center' p='0 20px' fontSize='1.1rem'>The site is launching in <CustomLink to='/features#early-access' fontSize='1rem'>early access</CustomLink>, click the link to learn what does it mean. TLDR: Cheap prices and some expected issues.</Text>
+                  <Text textAlign='center' p='0 20px' fontSize='1.1rem'>The site is launching in <CustomLink to='/pricing#early-access' fontSize='1rem'>early access</CustomLink>, click the link to learn what does it mean. TLDR: Cheap prices and some expected issues.</Text>
                   <MobileStepper currentPage={mobileStep} goForward={forwardMobileStep} goBack={backwardMobileStep} />
                 </Flex>}
               </motion.div>
@@ -806,7 +806,7 @@ export default function Signup() {
                         fontFamily='Inter,sans-serif'
                         m='15px auto 0 auto'
                         w={featureListW}
-                        spacing={2.5}
+                        spacing={1}
                         textAlign='start'
                       >
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Lifetime access to the online book</ListItem>
@@ -815,9 +815,9 @@ export default function Signup() {
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Access to the Explorer app*</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />All future updates</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />30 days money back guarantee</ListItem>
-                        <ListItem><ListIcon as={CgSun} color='yellow.500' fontSize='1.3rem' />Early Access: <CustomLink to='/features#early-access' fontSize='1rem'>Read the details</CustomLink></ListItem>
+                        <ListItem><ListIcon as={CgSun} color='yellow.500' fontSize='1.3rem' />Early Access: <CustomLink to='/pricing#early-access' fontSize='1rem'>Read the details</CustomLink></ListItem>
                       </List>
-                      {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>Under development, see the <CustomLink to='/features#explorer'>Features</CustomLink> page for the details</Text>}
+                      {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>Under development, see the <CustomLink to='/pricing#explorer'>Pricing</CustomLink> page for the details</Text>}
                     </>
                     : <>
                       {!isMobile && <Heading as="h2" size='xl' textAlign='center'  fontSize={accTypeFs}  display='flex' justifyContent='center'>
@@ -837,17 +837,17 @@ export default function Signup() {
                         fontFamily='Inter,sans-serif'
                         m='15px auto 0 auto'
                         w={featureListW}
-                        spacing={2.5}
+                        spacing={1}
                         textAlign='start'
                       >
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Everything in the Personal plan</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />A discounted per member price</ListItem>
-                        <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Easy team management</ListItem>
+                        <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Easy team management*</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Access on 2 devices per member</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />30 days money back guarantee</ListItem>
-                        <ListItem><ListIcon as={CgSun} color='yellow.500' fontSize='1.3rem' />Early Access: <CustomLink to='/features#early-access' fontSize='1rem'>Read the details</CustomLink></ListItem>
+                        <ListItem><ListIcon as={CgSun} color='yellow.500' fontSize='1.3rem' />Early Access: <CustomLink to='/pricing#early-access' fontSize='1rem'>Read the details</CustomLink></ListItem>
                       </List>
-                      {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>See the <CustomLink to='/features#teams'>Features</CustomLink> page for an in depth explanation of how Teams work</Text>}
+                      {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>See the <CustomLink to='/pricing#teams'>Pricing</CustomLink> page for an in depth explanation of how Teams work</Text>}
                     </>
                   }
                 </Box>

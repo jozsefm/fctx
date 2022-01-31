@@ -49,7 +49,7 @@ const ArticleList = ({ encodedSvgs }) => {
           What's the ultimate task of a software engineer? Our contracts are usually about programming and
           shipping software, but is that really it? Code is not poetry. The end users don't pay to read it.
           Software is more than a set of requirements. We can deliver everything that's asked and still ruin a project.
-          It begs the questions, are we really doing what we are supposed to do?
+          It begs the questions, how can we know we are really doing what we are supposed to do?
           "
         link='/blog/you-are-not-paid-to-write-code'
         tags={POST_TAGS.notCode}

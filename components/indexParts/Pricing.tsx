@@ -190,7 +190,7 @@ const Card = ({ first = false, title, features }) => {
             _focus={AlternateStyle}>
             <Link href={first ? '/signup?at=p' : '/signup?at=t'} as={NextLink}>{first ? 'Start Learning' : 'Create Your Team'}</Link>
           </LinkButton>
-          <Text fontSize='sm' textAlign='center' color='#696969' mt='20px'>see <Text as='span' decoration='underline'><Link href='/features' as={NextLink}>Features</Link></Text> for details</Text>
+          <Text fontSize='sm' textAlign='center' color='#696969' mt='20px'>see <Text as='span' decoration='underline'><Link href='/pricing' as={NextLink}>Pricing</Link></Text> for details</Text>
         </Box>
       </Box>
     </Center>

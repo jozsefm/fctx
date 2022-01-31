@@ -10,7 +10,8 @@ import { RevealPath } from 'components/RevealPath'
 import { LinkButton } from 'elements/Button'
 import { darkTextColor, darkTextColorAlpha } from 'constants/styles/commonStyles'
 import { HiOutlineBookOpen } from 'react-icons/hi'
-import { IoMapOutline } from 'react-icons/io5'
+import { IoBookOutline, IoMapOutline } from 'react-icons/io5'
+import { GoBook } from 'react-icons/go'
 
 export const closeExplanationActiveStyles = {
   boxShadow: 'var(--chakra-shadows-outline)'
@@ -77,9 +78,7 @@ export default function BelowFold4() {
             and developer happiness up. Navigating these connections used to be a mess and I wanted to change that!
             I will teach you how the unique skillset of a programmer enables you to create impact that no other
             profession could produce.
-            By getting a solid grip on these topics you will be able to:  
-    
-              
+            By getting a solid grip on these topics you will be able to:     
           </Text>
           <Flex w='100%' justify='flex-end' mt='50px'>
             <List color='white' lineHeight='1.7' maxW='100%'>
@@ -104,7 +103,7 @@ export default function BelowFold4() {
               <ListItem display='flex' mt='15px'>
                 <ListIcon as={MdCheckCircle} color='#59d543' pos='relative' top='2px' fontSize='1.7rem'/>
                 <Text fontWeight='700' fontSize='1.2rem'>
-                  Put real world impact or achievements on your CV
+                  Put real world impact and achievements on your CV
                 </Text>
               </ListItem>
             </List>
@@ -163,7 +162,7 @@ export default function BelowFold4() {
               minW='210px'
               _hover={AlternateStartStyle}
               _focus={AlternateStartStyle}
-              leftIcon={<Icon as={HiOutlineBookOpen} fontSize='1.8rem' />}
+              leftIcon={<Icon as={IoBookOutline} fontSize='1.8rem' />}
             >
               <Link href='/book' as={NextLink} passHref><Text as='a' h='100%' w='100%' pl='30px !important' fontSize='md'>Reading The Book</Text></Link>
             </LinkButton>

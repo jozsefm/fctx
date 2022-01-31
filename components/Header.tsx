@@ -158,7 +158,7 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, bookView}) => (
     </>)}
     <HeaderMenuItem to='/'><Text as='a'>{isMobile && <ChevronRightIcon />}Home</Text></HeaderMenuItem>
     <HeaderMenuItem to='/book'><Text as='a'>{isMobile && <ChevronRightIcon />}Book</Text></HeaderMenuItem>
-    <HeaderMenuItem to='/features'><Text as='a'>{isMobile && <ChevronRightIcon />}Features</Text></HeaderMenuItem>
+    <HeaderMenuItem to='/pricing'><Text as='a'>{isMobile && <ChevronRightIcon />}Pricing</Text></HeaderMenuItem>
     <HeaderMenuItem to='/explorer'><Text as='a'>{isMobile && <ChevronRightIcon />}Explorer</Text></HeaderMenuItem>
     <HeaderMenuItem to='/blog'><Text as='a'>{isMobile && <ChevronRightIcon />}Blog</Text></HeaderMenuItem>
     {!isMobile && (<>

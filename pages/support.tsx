@@ -21,7 +21,7 @@ const contactLineHeight = { base: '24px', md: '32px' }
 
 const marginTops = ['74px !important', '74px !important', '100px !important', '91px !important']
 
-export default function Features() {
+export default function Support() {
   return (
     <>
       <Head title='Support • Full Context Development'/>

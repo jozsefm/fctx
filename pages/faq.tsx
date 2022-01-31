@@ -14,7 +14,7 @@ const introTextFs = { base: '1rem', md: '16px' }
 
 const marginTops = ['74px !important', '74px !important', '100px !important', '91px !important']
 
-export default function Features() {
+export default function FAQ() {
   return (
     <>
       <Head title='Support • Full Context Development'/>

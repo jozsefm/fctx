@@ -697,7 +697,7 @@ export default function TOS() {
                 Pricing
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
-                Our pricing is available at <CustomLink to='/features#pricing'>fullcontextdevelopment.com/features</CustomLink>. We
+                Our pricing is available at <CustomLink to='/pricing#pricing'>fullcontextdevelopment.com/pricing</CustomLink>. We
                 retain the right, to change the prices at our sole discretion, any time, with or without further notice.
               </Text>
             </ListItem>
