@@ -96,13 +96,14 @@ const iconSX = {
 }
 
 const indexSEO = {
-  title: "Full Context Development",
-  description: "Learn to build the road from git push to maximal revenue",
+  title: "Full Context Development - The Next Level of Programming",
+  description: `Learn to write code that makes money. A practical guide to hack profits as a sofware engineer.
+  For those who want to lead successful projects or put real-world achievement on their CV.`,
   canonical: 'https://www.fullcontextdevelopment.com',
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com',
-    title: 'Full Context Development',
-    description: 'Master the road that leads from code to money',
+    title: 'Full Context Development - The Next Level of Programming',
+    description: 'Learn to write code that makes money - the guide to hack profits.',
   },
 }
 

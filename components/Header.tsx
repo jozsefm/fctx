@@ -189,7 +189,7 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, bookView}) => (
           colorScheme='blue'
           bg='rgb(86, 134, 255)'
         >
-          Sign Up
+          Buy the book
         </Button>
       </HeaderMenuItem>
     </>)}
@@ -518,7 +518,7 @@ const Header = (props) => {
               </Flex>
               <NextLink href='/signup' passHref>
                 <Link display='flex' justifyContent='flex-start' alignItems='center' onClick={toggleMenu} border='1px solid' borderColor='rgb(86, 134, 255)' bg='rgb(86, 134, 255)' borderRadius='4px' p='2px 10px' w='115px'>
-                  <Icon as={FiUserPlus} w='1.2rem' h='1.2rem' mr='5px' /> Sign up
+                  <Icon as={FiUserPlus} w='1.2rem' h='1.2rem' mr='5px' /> Buy the book
                 </Link>
               </NextLink>
             </Flex>
