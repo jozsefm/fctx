@@ -1,0 +1,189 @@
+import { Flex, Text, Image, Heading } from '@chakra-ui/react'
+
+const sloganFontSize = { base: '1.7rem', md: '34px' }
+const bluText = { color: '#5686ff' }
+const unlikeStyle = { ...bluText, textShadow: `0 0 3px ${bluText.color}` }
+const fontSizes = ['2.7rem', '2.9rem', '65px', '65px']
+const headingLh = ['2.8rem', '3.1rem', '68px', '68px']
+
+const sectionBg: any = {
+  background: [['#212020', '-webkit-radial-gradient(farthest-side at 50% 50%, #111e2e, #212020)', '-moz-radial-gradient(farthest-side at 50% 50%, #111e2e, #212020)', 'radial-gradient(farthest-side at 50% 50%, #122031, #212020)']]
+}
+const subHMx = {
+  base: '5%',
+  md: '140px'
+}
+const colDir: any = {
+  base: 'column',
+  md: 'row'
+}
+const skillRowW: any = {
+  base: '100%',
+  md: '35%'
+}
+const skillW: any = {
+  base: 'auto',
+  md: '180px'
+}
+const skillMW: any = {
+  base: 'auto',
+  md: '180px'
+}
+const skillFs: any = {
+  base: '12rem',
+  md: '8rem'
+}
+const skill1Left: any = {
+  base: 'calc(50% - 103px)',
+  md: '10px'
+}
+const skill2Left: any = {
+  base: 'calc(50% - 123px)',
+  md: '10px'
+}
+const skill3Left: any = {
+  base: 'calc(50% - 126px)',
+  md: '10px'
+}
+const imgLeft: any = {
+  base: 'calc(50% - 40px)',
+  md: '140px'
+}
+const imgTop: any = {
+  base: '0',
+  md: 'unset'
+}
+const imgBottom: any = {
+  base: 'unset',
+  md: '10px'
+}
+const descMl: any = {
+  base: '0',
+  md: '80px'
+}
+const descMr: any = {
+  base: '0',
+  md: '30px'
+}
+const descW: any = {
+  base: '100%',
+  md: 'auto'
+}
+const descTexA: any = {
+  base: 'center',
+  md: 'start'
+}
+const textW: any = {
+  base: '100%',
+  md: '65%'
+}
+const textMx: any = {
+  base: '5%',
+  md: '100px'
+}
+const textMt: any = {
+  base: '30px',
+  md: '0'
+}
+const textMb: any = {
+  base: '60px',
+  md: '0'
+}
+const textMbLast: any = {
+  base: '100px',
+  md: '0'
+}
+const textTextA: any = {
+  base: 'center',
+  md: 'start'
+}
+
+export default function BelowFold2() {
+
+  return (
+    <>
+      <Flex w='100%' minH='102vh' direction='column' align='center' justify='flex-start' sx={sectionBg}>
+        <Flex w='100%' maxW='1200px' direction='column' justify='center' align='center'>
+          <Heading
+            maxW='1200px'
+            as='h3'
+            mt='150px'
+            mb='70px'
+            color='white'
+            textAlign='center'
+            letterSpacing='-1px'
+            lineHeight={headingLh}
+            fontSize={fontSizes}
+            fontWeight='700'
+            pb='20px'
+          >
+            This is <span style={unlikeStyle}>not</span> your regular tutorial
+          </Heading>
+        </Flex>
+        <Flex w='100%' maxW='1200px' direction='column' justify='center' align='center'>
+          <Text
+            mb='130px'
+            as='h3'
+            mx={subHMx}
+            textAlign='center'
+            fontSize={sloganFontSize}
+            fontWeight='700'
+            color='white'
+            lineHeight='1.2'
+            letterSpacing='-1px'
+          >
+            While taking the roundtrip from code to money you will acquire <span style={unlikeStyle}>timeless</span> and <span style={unlikeStyle}>technology independent</span> skills
+          </Text>
+        </Flex>
+        <Flex w='100%' maxW='1200px' direction={colDir} justify='space-between' align='center' mb='60px'>
+          <Flex w={skillRowW} pos='relative' direction={colDir}>
+            <Flex w={skillW} minW={skillMW}>
+              <Text fontSize={skillFs} lineHeight='5rem' color='#61dd8d14' fontWeight='bold' mr='30px' pos='relative' left={skill1Left} top='10px'>#1</Text>
+            </Flex>
+            <Flex w='80px' pos='absolute' left={imgLeft} top={imgTop} bottom={imgBottom}>
+              <Image src='/skills/analyze.svg' w='80px'/>
+            </Flex>
+            <Flex w='auto' ml={descMl}>
+              <Text fontSize='2.5rem' color='#61dd8d' fontWeight='bold' mr={descMr} w={descW} textAlign={descTexA} textShadow='0px 0px 7px #068734'>Analyze</Text>
+            </Flex>
+          </Flex>
+          <Flex w={textW} mt={textMt} mb={textMb} textAlign={textTextA}>
+            <Text color={bluText.color} fontWeight='700' fontSize='1.2rem' mx={textMx}>How a language, framework, architectural style, coding convention or anything in between will influence the profit made by your project</Text>
+          </Flex>
+        </Flex>
+        <Flex w='100%' maxW='1200px' direction={colDir} justify='space-between' align='center' mb='60px'>
+          <Flex w={skillRowW} pos='relative' direction={colDir}>
+            <Flex w={skillW} minW={skillMW}>
+              <Text fontSize={skillFs} lineHeight='5rem' color='#ff436114' fontWeight='bold' mr='30px' pos='relative' left={skill2Left} top='10px'>#2</Text>
+            </Flex>
+            <Flex w='80px' pos='absolute' left={imgLeft} top={imgTop} bottom={imgBottom}>
+              <Image src='/skills/eval.svg' w='80px'/>
+            </Flex>
+            <Flex w='auto' ml={descMl}>
+              <Text fontSize='2.5rem' color='#ff4361' fontWeight='bold' mr={descMr} w={descW} textAlign={descTexA} textShadow='0px 0px 7px #8f1629'>Evaluate</Text>
+            </Flex>
+          </Flex>
+          <Flex w={textW} mt={textMt} mb={textMb} textAlign={textTextA}>
+            <Text color={bluText.color} fontWeight='700' fontSize='1.2rem' mx={textMx}>If changing the tech stack, optimizing application performance, refactoring the codebase or merging the latest pull request is the right thing to do from all perspectives</Text>
+          </Flex>
+        </Flex>
+        <Flex w='100%' maxW='1200px' direction={colDir} justify='space-between' align='center'>
+          <Flex w={skillRowW} pos='relative' direction={colDir}>
+            <Flex w={skillW} minW={skillMW}>
+              <Text fontSize={skillFs} lineHeight='5rem' color='#5686ff14' fontWeight='bold' mr='30px' pos='relative' left={skill3Left} top='10px'>#3</Text>
+            </Flex>
+            <Flex w='80px' pos='absolute' left={imgLeft} top={imgTop} bottom={imgBottom}>
+              <Image src='/skills/align.svg'/>
+            </Flex>
+            <Flex w='auto' ml={descMl}>
+              <Text fontSize='2.5rem' color='#5686ff' fontWeight='bold' mr={descMr} w={descW} textAlign={descTexA} textShadow='0px 0px 7px #0d52ff'>Align</Text>
+            </Flex>
+          </Flex>
+          <Flex w={textW} mt={textMt} mb={textMbLast} textAlign={textTextA}>
+          <Text color={bluText.color} fontWeight='700' fontSize='1.2rem' mx={textMx}>Both your everyday coding practices and major technical decisions with the business goals of the company over the full lifetime of a project</Text>
+          </Flex>
+        </Flex>
+      </Flex>
+    </>
+  )
+}

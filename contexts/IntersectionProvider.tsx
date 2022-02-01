@@ -12,7 +12,7 @@ export const IntersectionObserver = ({
   const [inView, setInView] = useState(false)
   const intersectionRef = useRef(null)
   const intersection = useIntersection(intersectionRef, {
-    threshold: 0.4
+    threshold: 0
   })
 
   useEffect(() => {

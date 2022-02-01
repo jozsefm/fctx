@@ -49,7 +49,7 @@ const ArticleList = ({ encodedSvgs }) => {
           What's the ultimate task of a software engineer? Our contracts are usually about programming and
           shipping software, but is that really it? Code is not poetry. The end users don't pay to read it.
           Software is more than a set of requirements. We can deliver everything that's asked and still ruin a project.
-          It begs the questions, how can we know we are really doing what we are supposed to do?
+          Then how can we know we are really doing what we are supposed to do?
           "
         link='/blog/you-are-not-paid-to-write-code'
         tags={POST_TAGS.notCode}
@@ -65,9 +65,11 @@ const ArticleList = ({ encodedSvgs }) => {
         </>}
         title='What is Full Context Development and why do you need it?'
         description="
-          It's a new term for a (not really) new perspective on software development. Many of us have used it already,
-          but nobody named and defined it yet. It's also an ambitious attempt to improve the way software engineers work
-          across the industry. And much more! Read about the details and how it can benefit you in the article."
+          Nowadays it's harder than ever to make optimal tech decisions. We are constantly bombarded with newer
+          and newer tools, be it programming languages, frameworks or libraries. Most of
+          them are pushed with hype so finding their real benefits in your situation is challenging.
+          That's why we need an easy to follow system to analyze the real impact of programming tools.
+          Enter Full Context Software Development."
         link='/blog/what-is-full-context-development'
         tags={POST_TAGS.why}
         imageSrc={IMG_DATA.why.src}

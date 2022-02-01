@@ -119,7 +119,7 @@ const iconThreeText = `Represent engineering`
 
 export default function Index() {
   const [ RoadMap, setBelowFold1 ] = useState(null)
-  const [ Training, setBelowFold2 ] = useState(null)
+  const [ Skills, setBelowFold2 ] = useState(null)
   const [ Logos, setBelowFold3 ] = useState(null)
   const [ Benefits, setBelowFold4 ] = useState(null)
   const [ Pricing, setBelowFold5 ] = useState(null)
@@ -145,7 +145,7 @@ export default function Index() {
       setBelowFold1(() => <Component1 />)
 
       const Component2 = dynamic(
-        () => import('../components/indexParts/TechTraining'),
+        () => import('../components/indexParts/Skills'),
         { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
             <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
           </Flex>,
@@ -154,17 +154,6 @@ export default function Index() {
       )
 
       setBelowFold2(() => <Component2 />)
-
-      const Component3 = dynamic(
-        () => import('../components/indexParts/LogoScroller'),
-        { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
-            <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
-          </Flex>,
-          ssr: false
-        },
-      )
-
-      setBelowFold3(() => <Component3 />)
 
       const Component4 = dynamic(
         () => import('../components/indexParts/Benefits'),
@@ -443,7 +432,7 @@ export default function Index() {
             </Flex>            
           </FeaturesWrapper>
         </Flex>
-        {Training}
+        {Skills}
         {Benefits}
         {Pricing}
         {belowFold5}
