@@ -118,12 +118,10 @@ const iconTwoText = `Unlock your product sense`
 const iconThreeText = `Represent engineering`
 
 export default function Index() {
-  const [ RoadMap, setBelowFold1 ] = useState(null)
   const [ Skills, setBelowFold2 ] = useState(null)
-  const [ Logos, setBelowFold3 ] = useState(null)
   const [ Benefits, setBelowFold4 ] = useState(null)
   const [ Pricing, setBelowFold5 ] = useState(null)
-  const [ belowFold5, setBelowFold6 ] = useState(null)
+  const [ About, setBelowFold6 ] = useState(null)
   const { user } = useContext(UserContext)
   const { setBgView } = useContext(BackgroundContext)
   const router = useRouter()
@@ -133,16 +131,6 @@ export default function Index() {
     if (user.loggedIn) {
       router.push('/home')
     } else {
-      const Component1 = dynamic(
-        () => import('../components/indexParts/RoadMap'),
-        { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
-            <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
-          </Flex>,
-          ssr: false
-        },
-      )
-
-      setBelowFold1(() => <Component1 />)
 
       const Component2 = dynamic(
         () => import('../components/indexParts/Skills'),
@@ -178,7 +166,7 @@ export default function Index() {
       setBelowFold5(() => <Component5 />)
 
       const Component6 = dynamic(
-        () => import('../components/indexParts/PageBottom'),
+        () => import('../components/indexParts/About'),
         { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
             <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
           </Flex>,
@@ -379,7 +367,7 @@ export default function Index() {
               </Fade>
             </Flex>
             <Flex className='animation-content' display={mobileDisplay} sx={iconSX}>
-              <Fade className='transition' direction='left' triggerOnce duration={400} delay={null}>
+              <Fade className='transition' direction='left' triggerOnce duration={400} delay={2100}>
                 <div>
                   <SecondCol>
                     <ColUpper>
@@ -435,7 +423,7 @@ export default function Index() {
         {Skills}
         {Benefits}
         {Pricing}
-        {belowFold5}
+        {About}
       </PageWrapper>
     </>
   )

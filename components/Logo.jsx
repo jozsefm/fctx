@@ -7,7 +7,12 @@ import { MobileContext } from 'contexts/MobileProvider'
 const logoWidths = { sm: '300px' }
 const logoMarginT = ['5px', '5px', null]
 const logoTextDisplay = ['initial', 'initial', 'none', 'initial']
-const logoImgPos = ['absolute', 'absolute', 'static', 'absolute']
+const logoImgPos = ['absolute', 'absolute', 'relative', 'absolute']
+const logoImgTop = {
+  base: '-10px',
+  md: '-9px',
+  lg: '-10px',
+}
 const logoImgMarginRs = ['0', '0', '10px', '0']
 const logoM = {base: 'none', md: '0 auto'}
 const imageStyle = {'#logo': {
@@ -38,7 +43,7 @@ export default function Logo(props) {
         alignItems='center'
         justifyContent='flex-start'
       >
-        <Box w={logoSize} pos={logoImgPos} left='0' mr={logoImgMarginRs} sx={imageStyle}>
+        <Box w={logoSize} pos={logoImgPos} top={bookView ? logoImgTop : null} left='0' mr={logoImgMarginRs} sx={imageStyle}>
           <Image id='logo' priority src={bookView ? '/fullctx-round-transparent.svg' : '/fullctx-round.svg'} width={45} height={45} alt='The logo of full context development. A frame that represents the context sorrounding development.'/>
         </Box>
         <Text

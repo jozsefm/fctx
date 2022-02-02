@@ -811,13 +811,12 @@ export default function Signup() {
                       >
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Lifetime access to the online book</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Simultanious login from up to 4 devices</ListItem>
-                        <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Membership in our private community</ListItem>
-                        <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Access to the Explorer app*</ListItem>
+                        <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />Membership in our private community*</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />All future updates</ListItem>
                         <ListItem><ListIcon as={GiCheckMark} color='teal.500' fontSize='1.3rem' />30 days money back guarantee</ListItem>
                         <ListItem><ListIcon as={CgSun} color='yellow.500' fontSize='1.3rem' />Early Access: <CustomLink to='/pricing#early-access' fontSize='1rem'>Read the details</CustomLink></ListItem>
                       </List>
-                      {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>Under development, see the <CustomLink to='/pricing#explorer'>Pricing</CustomLink> page for the details</Text>}
+                      {!isMobile && <Text textAlign='center' mt='20px' color='#888'><sup>*</sup>See the <CustomLink to='/pricing#community'>Pricing</CustomLink> page for the details</Text>}
                     </>
                     : <>
                       {!isMobile && <Heading as="h2" size='xl' textAlign='center'  fontSize={accTypeFs}  display='flex' justifyContent='center'>

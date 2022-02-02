@@ -163,7 +163,7 @@ export function News() {
                   Marketing and community building
                 </ListItem>
                 <ListItem>
-                  Filling up the Explorer with content
+                  Creating technology reviews
                 </ListItem>
               </UnorderedList>
               <Text lineHeight='2rem' mt='25px'>

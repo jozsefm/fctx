@@ -159,7 +159,7 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, bookView}) => (
     <HeaderMenuItem to='/'><Text as='a'>{isMobile && <ChevronRightIcon />}Home</Text></HeaderMenuItem>
     <HeaderMenuItem to='/book'><Text as='a'>{isMobile && <ChevronRightIcon />}Book</Text></HeaderMenuItem>
     <HeaderMenuItem to='/pricing'><Text as='a'>{isMobile && <ChevronRightIcon />}Pricing</Text></HeaderMenuItem>
-    <HeaderMenuItem to='/explorer'><Text as='a'>{isMobile && <ChevronRightIcon />}Explorer</Text></HeaderMenuItem>
+    <HeaderMenuItem to='/roadmap'><Text as='a'>{isMobile && <ChevronRightIcon />}Roadmap</Text></HeaderMenuItem>
     <HeaderMenuItem to='/blog'><Text as='a'>{isMobile && <ChevronRightIcon />}Blog</Text></HeaderMenuItem>
     {!isMobile && (<>
       <HeaderMenuItem noNav>
@@ -206,7 +206,7 @@ const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, bookView, i
     </>)}
     <HeaderMenuItem to='/home'><Text as='a'>{isMobile && <ChevronRightIcon />}Home</Text></HeaderMenuItem>
     <HeaderMenuItem to='/book'><Text as='a'>{isMobile && <ChevronRightIcon />}Book</Text></HeaderMenuItem>
-    <HeaderMenuItem to='/explorer'><Text as='a'>{isMobile && <ChevronRightIcon />}Explorer</Text></HeaderMenuItem>
+    <HeaderMenuItem to='/roadmap'><Text as='a'>{isMobile && <ChevronRightIcon />}Roadmap</Text></HeaderMenuItem>
     <HeaderMenuItem to='/blog'><Text as='a'>{isMobile && <ChevronRightIcon />}Blog</Text></HeaderMenuItem>
     <HeaderMenuItem to='https://discord.com/channels/720263958262710332' skipStyle>
       <Text pos='relative' as='a' target='_blank'>

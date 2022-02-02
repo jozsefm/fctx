@@ -7,7 +7,7 @@ const fontSizes = ['2.7rem', '2.9rem', '65px', '65px']
 const headingLh = ['2.8rem', '3.1rem', '68px', '68px']
 
 const sectionBg: any = {
-  background: [['#212020', '-webkit-radial-gradient(farthest-side at 50% 50%, #111e2e, #212020)', '-moz-radial-gradient(farthest-side at 50% 50%, #111e2e, #212020)', 'radial-gradient(farthest-side at 50% 50%, #122031, #212020)']]
+  background: [['#212020', '-webkit-radial-gradient(farthest-corner at 50% 50%, #111e2e, #212020)', '-moz-radial-gradient(farthest-corner at 50% 50%, #111e2e, #212020)', 'radial-gradient(farthest-corner at 50% 50%, #122031, #212020)']]
 }
 const subHMx = {
   base: '5%',
@@ -31,19 +31,27 @@ const skillMW: any = {
 }
 const skillFs: any = {
   base: '12rem',
-  md: '8rem'
+  md: '6rem',
+  lg: '7rem',
+  xl: '8rem'
 }
 const skill1Left: any = {
   base: 'calc(50% - 103px)',
-  md: '10px'
+  md: '50px',
+  lg: '30px',
+  xl: '10px'
 }
 const skill2Left: any = {
   base: 'calc(50% - 123px)',
-  md: '10px'
+  md: '50px',
+  lg: '30px',
+  xl: '10px'
 }
 const skill3Left: any = {
   base: 'calc(50% - 126px)',
-  md: '10px'
+  md: '50px',
+  lg: '30px',
+  xl: '10px'
 }
 const imgLeft: any = {
   base: 'calc(50% - 40px)',
@@ -59,7 +67,8 @@ const imgBottom: any = {
 }
 const descMl: any = {
   base: '0',
-  md: '80px'
+  md: '55px',
+  lg: '80px'
 }
 const descMr: any = {
   base: '0',
@@ -77,9 +86,15 @@ const textW: any = {
   base: '100%',
   md: '65%'
 }
-const textMx: any = {
+const textMl: any = {
   base: '5%',
-  md: '100px'
+  md: '130px',
+  lg: '100px'
+}
+const textMr: any = {
+  base: '5%',
+  md: '50px',
+  lg: '100px'
 }
 const textMt: any = {
   base: '30px',
@@ -97,12 +112,18 @@ const textTextA: any = {
   base: 'center',
   md: 'start'
 }
+const wrapperMinH: any = {
+  base: 'auto',
+  md: '1180px',
+  lg: '1050px',
+  xl: '1000px'
+}
 
 export default function BelowFold2() {
 
   return (
     <>
-      <Flex w='100%' minH='102vh' direction='column' align='center' justify='flex-start' sx={sectionBg}>
+      <Flex w='100%' minH={wrapperMinH} direction='column' align='center' justify='flex-start' sx={sectionBg}>
         <Flex w='100%' maxW='1200px' direction='column' justify='center' align='center'>
           <Heading
             maxW='1200px'
@@ -148,7 +169,7 @@ export default function BelowFold2() {
             </Flex>
           </Flex>
           <Flex w={textW} mt={textMt} mb={textMb} textAlign={textTextA}>
-            <Text color={bluText.color} fontWeight='700' fontSize='1.2rem' mx={textMx}>How a language, framework, architectural style, coding convention or anything in between will influence the profit made by your project</Text>
+            <Text color={bluText.color} fontWeight='700' fontSize='1.2rem' ml={textMl} mr={textMr}>How a language, framework, architectural style, coding convention or anything in between will influence the profit made by your project</Text>
           </Flex>
         </Flex>
         <Flex w='100%' maxW='1200px' direction={colDir} justify='space-between' align='center' mb='60px'>
@@ -164,7 +185,7 @@ export default function BelowFold2() {
             </Flex>
           </Flex>
           <Flex w={textW} mt={textMt} mb={textMb} textAlign={textTextA}>
-            <Text color={bluText.color} fontWeight='700' fontSize='1.2rem' mx={textMx}>If changing the tech stack, optimizing application performance, refactoring the codebase or merging the latest pull request is the right thing to do from all perspectives</Text>
+            <Text color={bluText.color} fontWeight='700' fontSize='1.2rem' ml={textMl} mr={textMr}>If changing the tech stack, optimizing application performance, refactoring the codebase or merging the latest pull request is the right thing to do from all perspectives</Text>
           </Flex>
         </Flex>
         <Flex w='100%' maxW='1200px' direction={colDir} justify='space-between' align='center'>
@@ -180,7 +201,7 @@ export default function BelowFold2() {
             </Flex>
           </Flex>
           <Flex w={textW} mt={textMt} mb={textMbLast} textAlign={textTextA}>
-          <Text color={bluText.color} fontWeight='700' fontSize='1.2rem' mx={textMx}>Both your everyday coding practices and major technical decisions with the business goals of the company over the full lifetime of a project</Text>
+          <Text color={bluText.color} fontWeight='700' fontSize='1.2rem' ml={textMl} mr={textMr}>Both your everyday coding practices and major technical decisions with the business goals of the company over the full lifetime of a project</Text>
           </Flex>
         </Flex>
       </Flex>

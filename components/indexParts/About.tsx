@@ -9,11 +9,12 @@ const colDir: any = {
 }
 const earlyWidth: any = {
   base: 'auto',
-  md: 'calc(100% - 300px)'
+  md: 'calc(100% - 170px)',
+  lg: 'calc(100% - 300px)'
 }
 const earlyMl: any = {
   base: 'auto',
-  md: '85px'
+  md: '65px'
 }
 const earlyMr: any = {
   base: 'auto',
@@ -25,11 +26,37 @@ const earlyW: any = {
 }
 const imgM: any = {
   base: '0 auto',
-  md: '0'
+  md: '0 0 0 50px',
+  lg: '0 0 0 80px',
+  xl: '0'
+}
+const imgW: any = {
+  base: '300px',
+  md: '210px',
+  lg: '260px',
+  xl: '300px',
+}
+const imgH: any = {
+  base: '290px',
+  md: '200',
+  lg: '255px',
+  xl: '290px',
+}
+const placeholderColMinW: any = {
+  base: 'auto',
+  md: '170px',
+  lg: '260px',
+  xl: '300px'
 }
 const introW: any = {
   base: 'auto',
-  md: 'calc(100% - 300px)'
+  md: 'calc(100% - 170px)',
+  lg: 'calc(100% - 300px)'
+}
+const imgColW: any = {
+  base: 'auto',
+  md: '170px',
+  lg: '300px'
 }
 const introDetailW: any = {
   base: '100%',
@@ -40,7 +67,7 @@ const aboutMt: any = {
   md: '0'
 }
 const aboutTextA: any = {
-  base: 'center',
+  base: 'center', 
   md: 'start'
 }
 const secondColMt: any = {
@@ -64,9 +91,9 @@ export default function BelowFold6() {
   return (
     <>
       <Flex direction={colDir} w='100%' align='flex-start' mt='30px' justify='center' p='15px 0 15px 0' bg='#fff' color='rgb(55, 65, 81)' maxW='1350px'>
-        <Flex direction='column' align='flex-start' w='300px' m={imgM}>
-          <Box w='100%' h='auto' mt='25px' >
-            <Image width='300px' height='290px' priority src='/joe.jpg' alt='A Picture of Joe the author - he looks handsome and radiates of development expertiese. Sadly that is a joke.'/>
+        <Flex direction='column' align='flex-start' w={imgColW} m={imgM}>
+          <Box width={imgW} height={imgH} mt='25px' pos='relative'>
+            <Image layout='fill' priority src='/joe.jpg' alt='A Picture of Joe the author - he looks handsome and radiates of development expertiese. Sadly that is a joke.'/>
           </Box>
         </Flex>
         <Flex direction='column' w={introW} ml={earlyMl} mt={aboutMt} mr={earlyMr}>
@@ -88,7 +115,7 @@ export default function BelowFold6() {
         </Flex>
       </Flex>
       <Flex direction={colDir} w='100%' align='flex-start' mt={secondColMt} justify='center' p='15px 0 15px 0' bg='#fff' color='rgb(55, 65, 81)' maxW='1350px'>
-        <Flex direction='column' align='flex-start' w='300px' h={secondColH}></Flex>
+        <Flex direction='column' align='flex-start' w={imgColW} minW={placeholderColMinW} m={imgM} h={secondColH}></Flex>
         <Flex direction='column' w={earlyWidth} ml={earlyMl} mr={earlyMr}>
           <Text textAlign={aboutTextA} fontSize='2rem' fontWeight='700' lineHeight='1.1' mb='30px' w={earlyW} minW='292px' p='0 20px'>
             About Early Access

@@ -132,32 +132,6 @@ export default function Pricing() {
             and where we work together to improve this system.
           </Text>
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='explorer' pos='absolute' top='-80px'/>
-            Explorer app
-            <Text
-              as='span'
-              fontWeight='400'
-              fontStyle='italic'
-              fontFamily='"Trebuchet MS", Tahoma, Verdana, Geneva, sans-serif;'
-              fontSize={sidenoterFs}
-              position='relative'
-              top='-2px'
-            > (under development)</Text>
-          </Text>
-          <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='28px' mb='35px' w={textW90} p={textP20} >
-            The concept of the Full Context Explorer:
-            <br />
-            An interactive graph that's built from all the 150+ elements of the material and represents all the 2200+ connections between them.
-            It should make it easy to visualize connections and elements that are relevant for a specific concern of interest, to help you see
-            the impact of any tech decision instantaneously together with the mechanisms that produce that effect. It will offer filtering and searching
-            to help narrow down the starting situation when you have something specific in mind. Theme specific (Backend, Data Science, ...) grouping will
-            be added to further help filtering out the irrelevant properties.
-            <br />
-            <br />
-            This feature will take a while to finish. A prototype is currently available which I will fill with more content as I work on the material.
-            I expect some performance issues to crop up, they will be dealt with once the content is there.
-          </Text>
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='teams' pos='absolute' top='-80px'/>
               How teams work?
           </Text>
@@ -190,8 +164,6 @@ export default function Pricing() {
             < br/>
             < br/>
             On the <CustomLink to='/book'>Book overview page</CustomLink> you can see the detailed brake down of the current progress.
-            The <CustomLink to='/book'>Explorer app</CustomLink> now is just a skeletion
-            of the vision I have for it. The site has rough edges, and a list of additional features to implement but everything is operational and hopefully stable.
             < br/>
             < br />
             I plan to finish the book somewhere between 3 months to a year based on my speed so far. I would love to incorporate your feedback into the upcoming versions.

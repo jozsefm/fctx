@@ -37,46 +37,68 @@ const mobileDisplay: any = {
 }
 const sectionMt: any = {
   base: '80px',
-  md: '300px'
+  md: '215px',
+  xl: '300px'
 }
 const sectionPt: any = {
   base: '0',
-  md: '120px'
+  xl: '120px'
 }
 const heroW: any = {
   base: '100%',
-  md: '60%'
+  lg: '60%'
 }
 const heroContentPos: any = {
   base: 'static',
-  md: 'absolute'
+  lg: 'absolute'
 }
 const heroContentW: any = {
   base: '100%',
-  md: '40%'
+  lg: '40%'
 }
 const heroContentMb: any = {
   base: '100px',
-  md: '0'
+  lg: '0'
 }
 const heroContentLh: any = {
   base: '1.5',
-  md: '1.5'
+  lg: '1.5'
 }
 const heroListFs: any = {
   base: '1.05rem',
-  md: '1.2rem'
+  lg: '1rem',
+  xl: '1.2rem'
 }
 const heroListLh: any = {
   base: '1.5',
-  md: '1.7'
+  lg: '1.7'
 }
 const heroBg: any = {
-  base: 'linear-gradient(0deg, #fff 0%, #212020c7 15%, #212020e1 60%, #000 100%)',
-  md: 'linear-gradient(90deg, transparent 0%, #212020 60%, #212020 100%)'
+  base: 'linear-gradient(0deg, #fff 0%, #212020c7 25%, #212020e1 50%, #000 100%)',
+  lg: 'linear-gradient(90deg, transparent 0%, #212020 60%, #212020 100%)'
+}
+const heroColDir: any = {
+  base: 'column',
+  lg: 'row'
+}
+const heroListJst: any = {
+  base: 'center',
+  lg: 'flex-end'
+}
+const sloganMt: any = {
+  base: '100px',
+  md: '60px',
+  lg: '100px',
+  xl: '20px',
+  '2xl': '100px',
 }
 
-const carouselMinH = ['80vh']
+const carouselMinH = {
+  base: '80vh',
+  lg: '950px',
+  xl: '900px',
+  '2xl': '750px'
+}
 
 export default function BelowFold4() {
   return (
@@ -126,7 +148,7 @@ export default function BelowFold4() {
         <Text
           display={desktopDisplay}
           as='h3'
-          mt='100px'
+          mt={sloganMt}
           mb='50px'
           textAlign='center'
           fontSize={sloganFontSize}
@@ -207,8 +229,8 @@ export default function BelowFold4() {
           w='100%'
         >
           <Flex w='100%' minH={carouselMinH}>
-            <Flex direction={colDir} maxW='100%' minH='80vh' w='100%' justify='space-between' align='center' pos='relative'>
-              <Flex width={heroW} backgroundImage='url(dev-level/senior.jpg)' backgroundPosition='50% 80%' backgroundRepeat='no-repeat' minH='inherit' align='flex-start' justify='center'>
+            <Flex direction={heroColDir} maxW='100%' minH={carouselMinH} w='100%' justify='space-between' align='center' pos='relative'>
+              <Flex width={heroW} backgroundImage='url(dev-level/senior.jpg)' backgroundPosition='50% 80%' backgroundRepeat='no-repeat' minH={carouselMinH} align='flex-start' justify='center'>
                 <Text
                   mt='150px'
                   as='h3'  
@@ -223,7 +245,7 @@ export default function BelowFold4() {
                   For Senior And <br /> Lead Developers
                 </Text>
               </Flex>
-              <Flex pos={heroContentPos} direction={colDir} w='100%' h='100%' bg={heroBg} justify='flex-end'>
+              <Flex pos={heroContentPos} direction={heroColDir} w='100%' h='100%' bg={heroBg} justify='flex-end'>
                 <Flex width={heroContentW} justify='flex-start' px='4%' direction='column' align='flex-end'  mb={heroContentMb}>
                   <Text
                     mt='120px'
@@ -255,7 +277,7 @@ export default function BelowFold4() {
                     profession could produce.
                     By getting a solid grip on these topics you will be able to:     
                   </Text>
-                  <Flex w='100%' justify='flex-end' mt='50px'>
+                  <Flex w='100%' justify={heroListJst} mt='50px'>
                     <List color='white' lineHeight={heroListLh} maxW='100%'>
                       <ListItem display='flex'>
                         <ListIcon as={MdCheckCircle} color='#59d543' pos='relative' top='2px' fontSize='1.7rem'/>
