@@ -36,7 +36,7 @@ const CommentWrapper = styled.section`
   }
 `
 
-const headerH = { base: 'calc(100vh - 165px)', md: '100vh'}
+const headerH = { base: '60vh', md: '100vh'}
 const headerMaxH = { md: '90vh', lg: '100vh'}
 const imageT = { base: '64px', md: '0'}
 const headingSize: any = { base: '3xl', md: '4xl', lg: '5xl', xl: '7xl'}

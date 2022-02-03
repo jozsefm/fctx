@@ -1,20 +1,16 @@
-import { Flex, Text, Icon, Table, TableCaption, Thead, Tr, Td, Th, Tbody, Link } from '@chakra-ui/react'
+import { Flex, Text, Icon, Table, TableCaption, Thead, Tr, Td, Th, Tbody } from '@chakra-ui/react'
 import { CustomLink } from 'components/CustomLink'
 import Head from 'components/Head'
-import { BsCardChecklist } from 'react-icons/bs'
 import { FaDollarSign } from 'react-icons/fa'
-import { IoIosCheckmark, IoIosClose } from 'react-icons/io'
 
 const titleM = { base: '60px auto 25px auto' }
 const priceTableMinW = { base: '85%', md: '450px' }
-const tableOverflowX: any = { base: 'scroll', md: 'hidden' }
 const sloganFontSize = { base: '1.2rem', md: '1.5rem' }
 const textW80 = {base: '80%', md: '100%'}
 const textW90 = {base: '90%', md: '100%'}
 const textP20 = {base: '0 20px', md: '0'}
 const introIconFs = {base: '2rem', md: '3rem'}
 const introHeaderFs = {base: '1.5rem', md: '1.8rem'}
-const sidenoterFs = {base: '0.9rem', md: '1rem'}
 const introTextFs = { base: '1.1rem', md: '16px' }
 
 const marginTops = ['74px !important', '74px !important', '100px !important', '91px !important']

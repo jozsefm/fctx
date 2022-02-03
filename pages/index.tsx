@@ -9,7 +9,6 @@ import TopBackground from 'components/TopBackground'
 import { useRouter } from 'next/router'
 import dynamic from 'next/dynamic'
 import { bluText, secondaryHeaderMb, sloganFontSize } from 'constants/styles/indexStyles'
-import { careerLadderSvg, developerSvg, powerFistSvg } from 'constants/icons'
 import { darkTextColor } from 'constants/styles/commonStyles'
 
 const fontSizes = ['2.7rem', '2.9rem', '65px', '80px']
@@ -103,7 +102,7 @@ const indexSEO = {
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com',
     title: 'Full Context Development - The Next Level of Programming',
-    description: 'Learn to write code that makes money - the guide to hack profits.',
+    description: "Learn to write code that makes money - the software engineer's guide to hack profits.",
   },
 }
 

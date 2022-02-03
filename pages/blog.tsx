@@ -41,6 +41,25 @@ const ArticleList = ({ encodedSvgs }) => {
       <Heading as='h1' mb={titleMb}>Full Context Development Blog</Heading>
       <BlogPost
         attribution={<>
+          <a target='_blank' href="https://remix.run/">The Remix logo and all associated rights are owned by the folks at remix.run</a>
+        </>}
+        title='Remix - Full Context Review'
+        description="
+          In early 2022, Remix is the hot, new JavaScript/TypeScript frontend framework everyone seems to be excited about.
+          It's created by reputable developers, evangelized by famous open-source engineers and seems to be challenging
+          the established players on the field. The full context review will show you how Remix can affect your project's
+          financial performance through it's technical properties and help you to evaluate if adopting it is the right choice or not.
+          "
+        link='/blog/remix-full-context-review'
+        tags={POST_TAGS.remix}
+        imageSrc={IMG_DATA.remix.src}
+        imageAlt={IMG_DATA.remix.alt}
+        svg={encodedSvgs.remixReview}
+        authorSvg={encodedSvgs.author}
+        date={POST_DATES.remix.published}
+      />
+      <BlogPost
+        attribution={<>
           Photo by <a target='_blank' href="https://unsplash.com/@pakata?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Pakata Goh</a> on <a target='_blank' href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
         </>}

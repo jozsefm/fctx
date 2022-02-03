@@ -1,4 +1,4 @@
-import { Flex, Heading, Spinner, Text, Icon, useBreakpointValue, Button, FormControl, InputGroup, Input, FormErrorMessage, InputRightElement, useToast, Link } from '@chakra-ui/react'
+import { Flex, Heading, Text, Icon, useBreakpointValue, Button, FormControl, InputGroup, Input, FormErrorMessage, useToast, Link } from '@chakra-ui/react'
 import withSession, { SSRHandlerWithSession } from 'lib/server/withSession'
 import Head from 'components/Head'
 import { Ref, useCallback, useContext, useEffect, useRef, useState } from 'react'

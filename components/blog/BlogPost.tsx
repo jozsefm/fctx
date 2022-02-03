@@ -21,7 +21,7 @@ export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, t
 
   return (
     <Box
-      marginTop={{ base: '1', sm: '5' }}
+      marginTop={{ base: '5', sm: '8' }}
       display='flex'
       flexDirection={{ base: 'column', sm: 'row' }}
       justifyContent='space-between'
