@@ -5,7 +5,10 @@ import {
   Icon
 } from '@chakra-ui/react'
 import NextLink from 'next/link'
-import { BsFileRichtext } from 'react-icons/bs'
+import { BiMessage, BiMessageAltDots } from 'react-icons/bi'
+import { BsChatText, BsFileRichtext, BsFileText, BsPencilSquare } from 'react-icons/bs'
+import { HiDocumentText } from 'react-icons/hi'
+import { RiMessage3Line } from 'react-icons/ri'
 
 const posts = [
   { title: 'Solo Launching An Online Product', link: '/blog/solo-launching-online-product' },
@@ -35,7 +38,7 @@ export const LatestPosts = ({ ...props }) => {
       {posts.map(({ title, link }) => (
         <Flex mb='12px' key={link}>
           <Link href={link} as={NextLink} passHref>
-            <Text as='a' lineHeight='1.1rem' fontSize='0.9rem'><Flex align='flex-start'><Icon as={BsFileRichtext} fontSize='1.1rem' mr='5px' />{title}</Flex></Text>
+            <Text as='a' lineHeight='1.1rem' fontSize='0.9rem'><Flex align='flex-start'><Icon as={BsPencilSquare} fontSize='1.1rem' mr='5px' />{title}</Flex></Text>
           </Link>
         </Flex>
       ))}

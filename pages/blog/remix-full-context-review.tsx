@@ -1,33 +1,127 @@
-import { Container, OrderedList, ListItem } from '@chakra-ui/react'
+import { OrderedList, ListItem, Flex, Text, Box, Link } from '@chakra-ui/react'
 import { IMG_DATA, POST_DATES, POST_TAGS } from 'constants/blogPosts'
-import { CustomLink } from 'components/CustomLink'
 import { PostLayout } from 'components/blog/PostLayout'
 import { Paragraph, PostHeading } from 'components/blog/PostElements'
 import { NextSeo } from 'next-seo'
+import { useContext, useMemo, useRef } from 'react'
+import { createPortal } from 'react-dom'
+import NextLink from 'next/link'
+import { MobileContext } from 'contexts/MobileProvider'
+import Image from 'next/image'
 
 const postSEO = {
-  title: "You are not paid to write code • Blog • Full Context Development",
-  description: "As a software engineer the ultimate goal of your work is not to produce code but to create revenue. Do you know how to do that?",
-  canonical: 'https://www.fullcontextdevelopment.com/blog/you-are-not-paid-to-write-code',
+  title: "Remix - Full Context Review • Blog • Full Context Development",
+  description: "Find out what kinds of projects can the Remix react meta-framework benefit financially and by how much.",
+  canonical: 'https://www.fullcontextdevelopment.com/blog/remix-full-context-review',
   openGraph: {
-    url: 'https://www.fullcontextdevelopment.com/blog/you-are-not-paid-to-write-code',
-    title: 'You are not paid to write code',
-    description: 'The ultimate goal of a software engineer is not to produce code. Then what?',
+    url: 'https://www.fullcontextdevelopment.com/blog/remix-full-context-review',
+    title: 'Remix - Full Context Review',
+    description: "Are you curious how good Remix can be for your project? Let's find out together!",
     site_name: 'Full Context Development Blog',
     type: 'article',
     images: [
       {
-        url: 'https://www.fullcontextdevelopment.com/blog/social/not-paid-to-code.png',
+        url: 'https://www.fullcontextdevelopment.com/blog/social/remix-review.png',
         width: 1600,
         height: 900,
-        alt: 'You are not paid to code - Full Context Development Blog',
+        alt: 'Remix - Full Context Review',
         type: 'image/png',
       },
     ],
   }
 }
 
+const ToC = ({ children, target }) => {
+  return target ? createPortal(children, target) : null
+}
+
+const withToCSectionW: any = {
+  base: '90%',
+  md: '100%'
+}
+
+const tocW: any = {
+  base: '100%',
+  sm: '255px'
+}
+
+const tocM: any = {
+  base: '0',
+  sm: '0 20px 20px 20px',
+  md: '0 20px 20px 0'
+}
+
+const tocContainerDesktopDisplay: any = {
+  base: 'none',
+  md: 'inline-flex'
+}
+
+const tocContainerMobileDisplay: any = {
+  base: 'inline-flex',
+  md: 'none'
+}
+
+const linkHoverStyle = {
+  color: 'rgb(86, 134, 255)',
+  cursor: 'pointer',
+}
+
+const tocItemHoverStyle = {
+  color: 'rgb(86, 134, 255)',
+  fontWeight: '500'
+}
+
+const InternalLink = ({children, href, newTab = false}) => {
+  return <Link
+    href={href}
+    as={NextLink}
+    passHref
+  ><Text
+      as='a'
+      target={newTab ? '_blank' : null}
+      textDecor='underline'
+      fontWeight='bold'
+      _hover={linkHoverStyle}
+      transition={linkTransition}
+    >{children}
+    </Text>
+  </Link>
+}
+
+const ExternalLink = ({children, href}) => {
+  return <Link
+    href={href}
+    target='_blank'
+    textDecor='underline'
+    fontWeight='bold'
+    _hover={linkHoverStyle}
+    transition={linkTransition}
+  >{children}</Link>
+}
+
+const ToCItem = ({children, href}) => {
+  return <ListItem _hover={tocItemHoverStyle} ml='12px'><a href={href}>{children}</a></ListItem>
+}
+
+const linkTransition = 'color 0.2s ease-out'
+
+const ImageWrapper = ({ children, overlay = '#00000038' }) => (
+  <Flex w='100%' h='120px' pos='relative' mt='30px' borderRadius='xl' sx={{ span: { 'border-radius': '0.75rem' }, 'img:not(.svg)': { filter: 'blur(2px)' } }}>
+    {children}
+    <Flex pos='absolute' top='0' bottom='0' left='0' right='0' bg={overlay} zIndex='1' borderRadius='xl' />
+  </Flex>
+)
+const ImageContribution = ({ children }) => <Text w='100%' mb='20px' mt='8px' fontSize='0.7rem' textAlign='center' color='#565656'>{children}</Text>
+
 export default function Post() {
+  const { isMobile } = useContext(MobileContext)
+  const desktopToc = useRef()
+  const mobileToc = useRef()
+
+  const tocTarget = useMemo(() => {
+    return isMobile ? mobileToc.current : desktopToc.current
+  }, [isMobile, mobileToc.current, desktopToc.current])
+
   return (
     <PostLayout
       title='Remix - Full Context Review'
@@ -40,33 +134,73 @@ export default function Post() {
     >
       <NextSeo {...postSEO} />
       <>
-        <PostHeading>
-          The top 10 tech comparisons miss the point
+        <Box w={withToCSectionW}>
+          <Flex ref={desktopToc} display={tocContainerDesktopDisplay} w={tocW} h='330px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
+          <PostHeading id='remix' postStarter>
+            What is Remix?
+          </PostHeading>
+          <Paragraph display='inline' postStarter>
+            <ExternalLink href='https://remix.run'>Remix</ExternalLink> is a new React.js based metaframework. If you are unfamiliar with metaframeworks in the frontend world, simply put they are
+            technologies built on top of existing frameworks like React or Svelte that extend them with additonal functionality to improve developer productivity.
+            Common examples are steamlined routing and deployment.
+            In our case Remix joined the group of metaframeworks that expand the scope of React into the server side, the familiy of full-stack web
+            frameworks like Next.js, Gatsby, Redwood, Blitz.js and others. It's initially developed by two reputable programmers in the React space: <ExternalLink href='https://twitter.com/ryanflorence'>Ryan Florence</ExternalLink> and <ExternalLink href='https://twitter.com/mjackson'>Michael Jackson</ExternalLink> but
+            the team is expanding with other big names such as <ExternalLink href='https://twitter.com/kentcdodds'>Kent C. Dodds</ExternalLink>.
+            How is Remix different from the existing solutions? What are its biggest selling points?
+            Of course, it has many interesting technical properties that can help you work more productively and we will walk through each of them,
+            but the main focus of this article will be discovering how the design choices of this framework can influence your project's financial performance.
+            Because in the end that's how we all make decisions, right? :)
+            {/* From the technical perspective it's features like the composable
+            routing using the React Router approach vs the now de-facto file system based method, heavy focus on web fundamentals and embracing modern edge infrastructure
+            at the core design of the framework. I'm sure if you are interested in Remix you have already heard about these and more in detail. It's not the goal of this
+            post to recounwhat others have already said.  */}
+          </Paragraph>
+          <Flex ref={mobileToc} display={tocContainerMobileDisplay} w={tocW} h='330px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
+          <ToC target={tocTarget}>
+            <>
+              <Text w='100%' textAlign='center' fontSize='0.8rem' mt='3px' mb='10px'>TABLE OF CONTENTS</Text>
+              <OrderedList fontSize='0.8rem' pointerEvents='all'>
+                <ToCItem href='#remix'>What is Remix?</ToCItem>
+                <ToCItem href='#fullcontext'>What is a Full Context Review?</ToCItem>
+                <ToCItem href='#idea'>Stage 1: Business Idea</ToCItem>
+                <ToCItem href='#strategy'>Stage 2: Business Strategy</ToCItem>
+                <ToCItem href='#orgproc'>Stage 3: Organization & Processes</ToCItem>
+                <ToCItem href='#product'>Stage 4: Product Strategy</ToCItem>
+                <ToCItem href='#design'>Stage 5: Product Design</ToCItem>
+                <ToCItem href='#sofware'>Stage 6: Sofware Design</ToCItem>
+                <ToCItem href='#implementation'>Stage 7: Implementation</ToCItem>
+                <ToCItem href='#delivery'>Stage 8: Delivery</ToCItem>
+                <ToCItem href='#operation'>Stage 9: Operation</ToCItem>
+                <ToCItem href='#feedback'>Stage 10: Feedback</ToCItem>
+                <ToCItem href='#summary'>Summary</ToCItem>
+                <ToCItem href='#score'>Final Score</ToCItem>
+              </OrderedList>
+            </>
+          </ToC>
+        </Box>
+        <PostHeading id='fullcontext'>
+          What is a Full Context Review?
         </PostHeading>
         <Paragraph>
-          If you worked in the field of professional development for a while, I'm sure you already read a 1000 comparison articles (or watched videos) about
-          the different technologies that aim to solve the same problems. Java vs C#, React vs Angular, MongoDB vs MySQL, AWS vs GCP,
-          Terraform vs CloudFormation and the list goes on to infinity. I don't know about you, but I have often felt let down by these reviews.
-          They usually talk about learning curve, productivity, level of support, community size, differences in approach and implementation, performance,
-          and probably some picking on style and other personal preferences. It's all well and good for a while and let's be honest with yourself and each other,
-          it will stay between software engineers. Aren't you making choices based on what you "like" the most? I sure do. What seems more interesting, what brings
-          new and exciting ideas to the table, and probably where all the hype is, the tools evangelized by our favourite developer celebs.
+          From a sufficiently high level point of view, the developers' job is not to create code but to create value.
+          A Full Context Review helps you to evaluate programming tools and technologies in that light. It's written for
+          sofware engineers but structured around the factors of financial performance. However, it's concerned about more
+          than simply costs and revenue. It covers all aspects of the <InternalLink href='/blog/what-is-full-context-development#three-tasks' newTab>3 real tasks</InternalLink> of a developer.
+          By the end of the review you will have a clear picture of what types of projects can benefit from Remix and by how much.
+          We will use the <InternalLink href='/roadmap' newTab>Code to Money Roadmap</InternalLink> as our guide to explore the 
+          10 stages of the development lifecycle and how much value can Remix provide at each. Let's get started! <Text as='span' fontFamily='Roboto' fontStyle='italic'>
+            (I recommend checking out the roadmap after reading the article if you haven't already.)
+          </Text>
         </Paragraph>
-        <PostHeading>
-          The developers' soul & the companies in pursuit
-        </PostHeading>
-        <Paragraph>
-          We all get enthusiastic and pick what seems 'the best'. Then we get emotionally attached to our choice and try to defend it if its position as 'best' is contested.
-          It's understandable. We invest major effort into learning these tools and bet our current and future employability on them. Nobody wants to admit
-          they choose a mediocre or worse, poor technology that might go out of fashion and lose the potential of making big money.
-          I think this is a major part of how our psychology works and this gets reflected in the comparisons.
-          Even if they seem objective. Their whole perspective is about things we developers consider when making investment choices about our skills.
-          The creators and advocates of the tools want to win us over, because in a sense we are the kingmakers. If you can capture the heart of software engineers,
-          the technology will most likely become adapted
-          and a financial success. That's why you see developer experience emphasized so much and emotional language used like 'awesome' and 'cool' in many comparisons.
-        </Paragraph>
-        <PostHeading>
-          Why is this a problem?
+        <ImageWrapper>
+          <Image layout='fill' src='/blog/remix/idea2.jpg' objectFit='cover' objectPosition='0 -177px' />
+          <Flex pos='relative' zIndex='2' margin='0 auto'>
+            <Image className='svg' width='90px' height='90px' src='/blog/remix/idea.svg' />
+          </Flex>
+        </ImageWrapper>
+        <ImageContribution>Photo by <a href="https://unsplash.com/@flo_?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Floriane Vita</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
+        <PostHeading id='idea'>
+          Stage 1: Business Idea
         </PostHeading>
         <Paragraph>
           Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
@@ -78,133 +212,85 @@ export default function Post() {
           And how much would that improve our overall customer satisfaction?
           Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
         </Paragraph>
-        <PostHeading>
-          Then it's your problem
+        <ImageWrapper>
+          <Image layout='fill' src='/blog/remix/strategy1.jpg' objectFit='cover' objectPosition='0 -244px' />
+          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
+            <Image className='svg' width='90px' height='90px' src='/blog/remix/strategy.svg' />
+          </Flex>
+        </ImageWrapper>
+        <ImageContribution><a href='https://www.freepik.com/photos/people' target='_blank'>People photo created by tirachardz - www.freepik.com</a></ImageContribution>
+        <PostHeading id='strategy'>
+          Stage 2: Business Vision & Mission & Strategy
         </PostHeading>
         <Paragraph>
-          You might think that's fine. There should be other resources for IT leaders.
-          Let me tell you, there aren't many - especially for free -. Or you might say, well, it's a leader's job to tell how those properties translate to
-          the business world. Fair enough, but why aren't we helping the leaders with such resources? Well, I guess the answer is because regardless our position;
-          we are still not really interested in the business. <b>Business doesn't sell to developers.</b> However, the sad reality is that the ultimate goal of *every* developer is to
-          ship business value. That's why we have a job. Nobody reads our code like poetry. Our users - but from this perspective it's better to call them our customers -
-          only see the software we create and only care about how it solves their problems.
-          If you progress far enough in your career it's inevitable to face this reality and start making decisions with others in mind.
-          Or if you work at a competent software company, caring about the impact of your work is a part of the promotion criteria list.
-          I felt let down again and again, because there's no focus in most of our comparisons
-          on customer experience or organizational efficiency and consequently business results.
-          This is what (should) really matters when we decide what to use.
-          I would love to read some top 10 programming languages articles that tell me what kind of projects would benefit from adopting a certain language and exactly how.
+          Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
+          that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
+          and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
+          How can I explain to the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
+          technical properties bring to the table from the business point of view. How am I supposed to tell if React or Vue will offer a better user experience for our target audience?
+          Or how would they affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
+          And how much would that improve our overall customer satisfaction?
+          Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
         </Paragraph>
-        <PostHeading>
-          We don't even know
+        <ImageWrapper>
+          <Image layout='fill' src='/blog/remix/org1.jpg' objectFit='cover' objectPosition='0 -212px' />
+          <Flex pos='relative' zIndex='2' margin='0 auto'>
+            <Image className='svg' width='90px' height='90px' src='/blog/remix/org.svg' />
+          </Flex>
+        </ImageWrapper>
+        <ImageContribution>Photo by <a href="https://unsplash.com/@hugorrocha?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Hugo Rocha</a> on <a href="https://unsplash.com/s/photos/sticky?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
+        <PostHeading id='orgproc'>
+          Stage 3: Organization & Processes
         </PostHeading>
         <Paragraph>
-          But heck, can you even tell me the basic ingredients for such a comparison?
-          What kind of technical properties does for example React have over Angular or MongoDB over Cassandra that
-          makes a difference in the business sense, and more importantly, <b>exactly how much difference</b>?
-          To me, that would be the point of comparing different tools that aim at solving the same problems.
-          The issue is, in general, that we don't really know the business relevance of technical properties nor how to connect them with financial outcomes.
-          I see vdom diffing vs direct dom manipulation, terse vs bloated code, hooks vs classes, eventual vs strong consistency, smaller bundle sizes,
-          incremental rebuilds, hot reloading. OK, but I need answers to questions like: How much does it help to reduce the price/cost of the software?
-          How much will it help to hit a revenue target in the next quarter? How many more users will we be able to serve?
-          Or how will it affect the site's conversion rate?
+          Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
+          that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
+          and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
+          How can I explain to the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
+          technical properties bring to the table from the business point of view. How am I supposed to tell if React or Vue will offer a better user experience for our target audience?
+          Or how would they affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
+          And how much would that improve our overall customer satisfaction?
+          Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
         </Paragraph>
-        <PostHeading>
-          Enter Full Context Development
+        <ImageWrapper>
+          <Image layout='fill' src='/blog/remix/product4.jpg' objectFit='cover' objectPosition='0 -183px' />
+          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
+            <Image className='svg' width='90px' height='90px' src='/blog/remix/product.svg' />
+          </Flex>
+        </ImageWrapper>
+        <ImageContribution><a href='https://www.freepik.com/photos/flowers' target='_blank'>Flowers photo created by rawpixel.com - www.freepik.com</a></ImageContribution>
+        <PostHeading id='product'>
+          Stage 4: Product Strategy
         </PostHeading>
         <Paragraph>
-          I decided enough is enough. It's time that someone gets to the bottom of this. It shouldn't be that hard to identify the relationship
-          between the technical properties of programming technologies and the kinds of business effects they can create.
-          I figured, we only need to get it done once, then we all can use the static connections as a map to find any relevant consequence
-          of having or missing some technical attributes. This is one of the main goals of Full Context Development.
-          However, it turned out to be 'that hard' and even harder.
-          During my work on identifying these relationships, I found that it requires a transformation of our mindset
-          to really get what this is all about. So the results became much more than a simple map.
+          Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
+          that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
+          and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
+          How can I explain to the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
+          technical properties bring to the table from the business point of view. How am I supposed to tell if React or Vue will offer a better user experience for our target audience?
+          Or how would they affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
+          And how much would that improve our overall customer satisfaction?
+          Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
         </Paragraph>
-        <PostHeading>
-          It's a mentality and a way of working
+        <ImageWrapper overlay='#00000066'>
+          <Image layout='fill' src='/blog/remix/design2.jpg' objectFit='cover' objectPosition='0 0' />
+          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
+            <Image className='svg' width='90px' height='90px' src='/blog/remix/design.svg' />
+          </Flex>
+        </ImageWrapper>
+        <ImageContribution>Photo by <a href="https://unsplash.com/@themephotos?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Theme Photos</a> on <a href="https://unsplash.com/s/photos/design?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
+        <PostHeading id='design'>
+          Stage 5: Product Design
         </PostHeading>
         <Paragraph>
-          Full Context Development is a set of principles about the role of software developers that the best of us
-          have always lived by, but we never gave it a name and definition before. It's also a set of practices that translate the principles
-          into everyday application. It has 3 "axioms" at its heart:
-          <Container>
-            <OrderedList pl='10px' ml='10px' mt='10px' spacing={2}>
-              <ListItem>
-                Software is a solution to human problems. A developer's task is to solve those problems through code.
-              </ListItem>
-              <ListItem>
-                Developers should have some ownership of the full impact of their work.
-              </ListItem>
-              <ListItem>
-                Software and Code are different views of the same thing, with distinct concerns and interests. It's our job to care about both.
-              </ListItem>
-            </OrderedList>
-          </Container>
-        </Paragraph>
-        <PostHeading>
-          It's an attempt to improve the industry
-        </PostHeading>
-        <Paragraph>
-          I will generalize here, so I acknowledge there are (many) exceptions, that might include you. That's fine. My goal is to paint the big picture,
-          and I believe the following points apply in general. (If you disagree, let me know in the comments.)
-          Most developers go to their first job with either computer science focused studies behind their back or with typical bootcamp/self-taught
-          knowledge that's purely about how to build things. Of course, by that time, many of us have developed side projects or even full sized applications.
-          What we didn't do is (obviously) fine-tuning software products to achieve better financial results. Nor did we try to improve large-scale organizational
-          processes for better efficiency and effectiveness. (eg.: software development) We also didn't care a bit about how to do these.
-          Full Context Development is an acknowledgement of the reality that nonetheless
-          our ultimate task will be to write software that sells and to do it in a way that optimizes the operation of the company as much as possible
-          all the while taking care of our own needs and fulfillment. I guess you haven't been taught how to do that right?
-        </Paragraph>
-        <PostHeading>
-          It's technical and developer focused
-        </PostHeading>
-        <Paragraph>
-          The practices of Full Context Development are all about making tech decisions because choosing the tools to use and the way to use them
-          are the most impactful decisions software developers can make. Its goal is to show the connections between our actions and
-          their effects on the customer's experience, the performance of the organization and through these the financial performance of the product.
-          It's core belief is that by connecting developers to the final results of their work, they get more motivated, empowered and invested in
-          creating great products, not simply great code.
-        </Paragraph>
-        <PostHeading>
-          It's already widely used
-        </PostHeading>
-        <Paragraph>
-          Not by the developers, but by the people we work for. On the highest level, software is an exploration of ways to create value for
-          the users and the businesses. In that sense nobody is paying for the code we write, they pay for the outcomes it produces. That's
-          what matters for the 'business people' and they are desperately trying to discover the connections Full Context Development describes.
-          The only issue is that they are not equipped with the technical knowledge necessary to find them. The results? At best, missed opportunities.
-          At worst, failing projects and lost investments. None of them are good.
-        </Paragraph>
-        <PostHeading>
-          It's a bridge
-        </PostHeading>
-        <Paragraph>
-          It fills the gap between tech and business. It might also fill the one between a senior and a lead position. It benefits everyone.
-          The company gets software which sells better. The users get software that solves their problems more effectively.
-          The developers get confidence in their decisions and recognition for the success of the product. At least that's the idea.
-          Life is never that simple, but the Full Context Development system has the potential to deliver these, if used properly.
-          It helps to get our real tasks done. (Once it's finished, as of December 2021 it's in early access.)
-        </Paragraph>
-        <PostHeading>
-          How does it work?
-        </PostHeading>
-        <Paragraph>
-          The backbone of this system is twofold: First is a way to identify every aspect of the: business model, user base, organization and project
-          that should influence tech decisions. The second is a method to evaluate the impact of any technology related change over the 4 main areas that drive business value.
-          Namely: Customer Experience, Productivity, Utilization and Business Opportunities. Their potential financial effects are defined in the system
-          so you can use these to reach the outcomes of any tech choice.
-          The only real task is to find the affected quality attributes of 3 things: code, software and processes. Their influence over the other
-          elements of the Full Context are documented an can be traced back all the way to the final measures: R.I.P. CAR. Which is an acronym for:
-          Revenue - Increase, Protect. Costs - Avoid, Reduce. The Full Context definition of business value.
-        </Paragraph>
-        <PostHeading>
-          Are you interested in learning more?
-        </PostHeading>
-        <Paragraph>
-          For more in-depth introduction check out the <CustomLink to='/'>landing page</CustomLink> or the <CustomLink to='/book/intro'>Intro chapter</CustomLink>.
-          The book <CustomLink to='/book'>overview</CustomLink> describes the entire system,
-          just as the other <CustomLink to='/book/chapter-1'>2 free chapters</CustomLink>. For the complete experience, you can already <CustomLink to='/signup'>sign up</CustomLink>.
+          Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
+          that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
+          and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
+          How can I explain to the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
+          technical properties bring to the table from the business point of view. How am I supposed to tell if React or Vue will offer a better user experience for our target audience?
+          Or how would they affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
+          And how much would that improve our overall customer satisfaction?
+          Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
         </Paragraph>
       </>
     </PostLayout>

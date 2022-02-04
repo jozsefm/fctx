@@ -3,7 +3,6 @@ import { Flex, Text } from '@chakra-ui/react'
 import { NextSeo } from 'next-seo'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
-import { CustomLink } from 'components/CustomLink'
 
 const ReactViewer = dynamic(
   () => import('react-viewer'),
@@ -104,7 +103,7 @@ export default function Roadmap() {
         mt={marginTops}
         mb='100px'
       >
-        {/* <Image layout='fill' src='/road-2.svg'/> */}
+        {/* <Image layout='fill' src='/road-6.svg'/> */}
         <Flex maxW='520px' direction='column' align='center' m={layout1ColM}>
           <Text
             textAlign={textAlign}
@@ -177,7 +176,7 @@ export default function Roadmap() {
         <ReactViewer
           visible={viewer2Open}
           onClose={closeViewer2}
-          images={[{ src: '/roadmap/desktop/code-to-money-roadmap-v.0.0.1-lq.png', downloadUrl: '/roadmap/mobile/code-to-money-roadmap-v.0.0.1-lq.png' }]}
+          images={[{ src: '/roadmap/desktop/code-to-money-roadmap-v.0.0.1-lq.png', downloadUrl: '/roadmap/desktop/code-to-money-roadmap-v.0.0.1-lq.png' }]}
           noNavbar
           changeable={false}
           zoomSpeed={0.7}

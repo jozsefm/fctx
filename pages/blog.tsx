@@ -45,7 +45,7 @@ const ArticleList = ({ encodedSvgs }) => {
         </>}
         title='Remix - Full Context Review'
         description="
-          In early 2022, Remix is the hot, new JavaScript/TypeScript frontend framework everyone seems to be excited about.
+          In early 2022, Remix is the hot, new React meta-framework everyone seems to be excited about.
           It's created by reputable developers, evangelized by famous open-source engineers and seems to be challenging
           the established players on the field. The full context review will show you how Remix can affect your project's
           financial performance through it's technical properties and help you to evaluate if adopting it is the right choice or not.

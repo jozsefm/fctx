@@ -91,6 +91,7 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, chil
           bg='transparent'
           color='white'
           zIndex='2'
+          pointerEvents='none'
         >
           <Heading maxW='1240px' as='h1' fontSize={headingSize} lineHeight={headingLH} mt='25vh' textAlign='center' textShadow='0 0 5px black' px={titleP} >{title}</Heading>
           <Flex maxW='1240px' w='80%' justify='center' align='center' mt='25px' ><BlogTags tags={tags} justify='center' alt emphasis={emphasis}/></Flex>
