@@ -1,7 +1,7 @@
-import { OrderedList, ListItem, Flex, Text, Box, Link } from '@chakra-ui/react'
+import { OrderedList, ListItem, Flex, Text, Box, Link, Container, UnorderedList } from '@chakra-ui/react'
 import { IMG_DATA, POST_DATES, POST_TAGS } from 'constants/blogPosts'
 import { PostLayout } from 'components/blog/PostLayout'
-import { Paragraph, PostHeading } from 'components/blog/PostElements'
+import { Paragraph, PostHeading, Quote } from 'components/blog/PostElements'
 import { NextSeo } from 'next-seo'
 import { useContext, useMemo, useRef } from 'react'
 import { createPortal } from 'react-dom'
@@ -11,7 +11,7 @@ import Image from 'next/image'
 
 const postSEO = {
   title: "Remix - Full Context Review • Blog • Full Context Development",
-  description: "Find out what kinds of projects can the Remix react meta-framework benefit financially and by how much.",
+  description: "Find out how good Remix can be for your project financially and how does it stand out from other React metaframeworks.",
   canonical: 'https://www.fullcontextdevelopment.com/blog/remix-full-context-review',
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com/blog/remix-full-context-review',
@@ -48,7 +48,7 @@ const tocW: any = {
 const tocM: any = {
   base: '0',
   sm: '0 20px 20px 20px',
-  md: '0 20px 20px 0'
+  md: '0 20px 10px 0'
 }
 
 const tocContainerDesktopDisplay: any = {
@@ -105,10 +105,10 @@ const ToCItem = ({children, href}) => {
 
 const linkTransition = 'color 0.2s ease-out'
 
-const ImageWrapper = ({ children, overlay = '#00000038' }) => (
-  <Flex w='100%' h='120px' pos='relative' mt='30px' borderRadius='xl' sx={{ span: { 'border-radius': '0.75rem' }, 'img:not(.svg)': { filter: 'blur(2px)' } }}>
+const ImageWrapper = ({ children, overlay = '#00000038', lessBlur = false }) => (
+  <Flex w='100%' h='170px' pos='relative' mt='30px' borderRadius='md' sx={{ span: { 'borderRadius': '0.375rem' }, 'img:not(.svg)': { filter: lessBlur ? 'blur(1px)' : 'blur(2px)' } }}>
     {children}
-    <Flex pos='absolute' top='0' bottom='0' left='0' right='0' bg={overlay} zIndex='1' borderRadius='xl' />
+    <Flex pos='absolute' top='0' bottom='0' left='0' right='0' bg={overlay} zIndex='1' borderRadius='md' />
   </Flex>
 )
 const ImageContribution = ({ children }) => <Text w='100%' mb='20px' mt='8px' fontSize='0.7rem' textAlign='center' color='#565656'>{children}</Text>
@@ -135,33 +135,37 @@ export default function Post() {
       <NextSeo {...postSEO} />
       <>
         <Box w={withToCSectionW}>
-          <Flex ref={desktopToc} display={tocContainerDesktopDisplay} w={tocW} h='330px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
-          <PostHeading id='remix' postStarter>
-            What is Remix?
+          <Flex ref={desktopToc} display={tocContainerDesktopDisplay} w={tocW} h='365px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
+          <PostHeading id='fullcontext' postStarter>
+            What is a Full Context Review?
           </PostHeading>
           <Paragraph display='inline' postStarter>
-            <ExternalLink href='https://remix.run'>Remix</ExternalLink> is a new React.js based metaframework. If you are unfamiliar with metaframeworks in the frontend world, simply put they are
-            technologies built on top of existing frameworks like React or Svelte that extend them with additonal functionality to improve developer productivity.
-            Common examples are steamlined routing and deployment.
-            In our case Remix joined the group of metaframeworks that expand the scope of React into the server side, the familiy of full-stack web
-            frameworks like Next.js, Gatsby, Redwood, Blitz.js and others. It's initially developed by two reputable programmers in the React space: <ExternalLink href='https://twitter.com/ryanflorence'>Ryan Florence</ExternalLink> and <ExternalLink href='https://twitter.com/mjackson'>Michael Jackson</ExternalLink> but
-            the team is expanding with other big names such as <ExternalLink href='https://twitter.com/kentcdodds'>Kent C. Dodds</ExternalLink>.
-            How is Remix different from the existing solutions? What are its biggest selling points?
-            Of course, it has many interesting technical properties that can help you work more productively and we will walk through each of them,
-            but the main focus of this article will be discovering how the design choices of this framework can influence your project's financial performance.
-            Because in the end that's how we all make decisions, right? :)
-            {/* From the technical perspective it's features like the composable
-            routing using the React Router approach vs the now de-facto file system based method, heavy focus on web fundamentals and embracing modern edge infrastructure
-            at the core design of the framework. I'm sure if you are interested in Remix you have already heard about these and more in detail. It's not the goal of this
-            post to recounwhat others have already said.  */}
+            As this is the first Full Context Review™ out there and virtually nobody knows what does that mean,
+            let me start with some introduction.
+            It's not your regular tech review, this article is written using the Full Context method, which is a
+            well defined system for analyzing programming tools and technologies.
+            The unique strength of this approach comes from how it connects the technical concerns of software development to the whole range of effects they have
+            over a project, including financial performance, customer experience, developer happiness among other important factors.
+            This enables us to identify what kinds of projects can benefit from adopting Remix, on what ways and by how much.
+            After reading this review you will be equipped with the detailed business and technical information to make a case for- or against using it.
+            My goal is to help developers in convincing their managers about the real benefits Remix brings to the table
+            and doing than on a much deeper level than even the official docs and blog.
+            I also hope to throw the cold water on those who would refactor their whole tech-stack just because this is the hot new thing.
+            We will follow the <InternalLink href='/roadmap' newTab>Code to Money Roadmap</InternalLink> to walk through the 
+            10 stages of the product development lifecycle and explore how much value can Remix provide at each step.
+            Are you interested? Then let's get started! <Text as='span' fontFamily='Roboto' fontStyle='italic'>
+              (Aren't you familiar with the Roadmap? Don't worry, I will briefly explain every
+              relevant idea as we go.) </Text>
           </Paragraph>
-          <Flex ref={mobileToc} display={tocContainerMobileDisplay} w={tocW} h='330px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
+          <Flex ref={mobileToc} display={tocContainerMobileDisplay} w={tocW} h='365px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
           <ToC target={tocTarget}>
             <>
               <Text w='100%' textAlign='center' fontSize='0.8rem' mt='3px' mb='10px'>TABLE OF CONTENTS</Text>
               <OrderedList fontSize='0.8rem' pointerEvents='all'>
-                <ToCItem href='#remix'>What is Remix?</ToCItem>
                 <ToCItem href='#fullcontext'>What is a Full Context Review?</ToCItem>
+                <ToCItem href='#remix'>What is Remix?</ToCItem>
+                <ToCItem href='#framework'>The core framework design</ToCItem>
+                <ToCItem href='#review'>The review method</ToCItem>
                 <ToCItem href='#idea'>Stage 1: Business Idea</ToCItem>
                 <ToCItem href='#strategy'>Stage 2: Business Strategy</ToCItem>
                 <ToCItem href='#orgproc'>Stage 3: Organization & Processes</ToCItem>
@@ -178,22 +182,109 @@ export default function Post() {
             </>
           </ToC>
         </Box>
-        <PostHeading id='fullcontext'>
-          What is a Full Context Review?
+        <PostHeading id='remix'>
+          What is Remix?
         </PostHeading>
         <Paragraph>
-          From a sufficiently high level point of view, the developers' job is not to create code but to create value.
-          A Full Context Review helps you to evaluate programming tools and technologies in that light. It's written for
-          sofware engineers but structured around the factors of financial performance. However, it's concerned about more
-          than simply costs and revenue. It covers all aspects of the <InternalLink href='/blog/what-is-full-context-development#three-tasks' newTab>3 real tasks</InternalLink> of a developer.
-          By the end of the review you will have a clear picture of what types of projects can benefit from Remix and by how much.
-          We will use the <InternalLink href='/roadmap' newTab>Code to Money Roadmap</InternalLink> as our guide to explore the 
-          10 stages of the development lifecycle and how much value can Remix provide at each. Let's get started! <Text as='span' fontFamily='Roboto' fontStyle='italic'>
-            (I recommend checking out the roadmap after reading the article if you haven't already.)
-          </Text>
+          For those who need a little bit of background here, <ExternalLink href='https://remix.run'>Remix</ExternalLink> is a new React.js based metaframework. If you are unfamiliar with metaframeworks in the frontend world, simply put they are
+          technologies built on top of existing frameworks like React or Svelte, extending them with additonal functionality to improve developer productivity.
+          Common examples are steamlined routing, data handling and deployment.
+          In our case Remix joined the group of metaframeworks that expand the scope of React into the server side, the familiy of full-stack web
+          frameworks like Next.js, Gatsby, Redwood, Blitz.js and others. It's initially developed by two reputable programmers in the React space: <ExternalLink href='https://twitter.com/ryanflorence'>Ryan Florence</ExternalLink> and <ExternalLink href='https://twitter.com/mjackson'>Michael Jackson</ExternalLink> but
+          the team is expanding with other huge names such as <ExternalLink href='https://twitter.com/kentcdodds'>Kent C. Dodds</ExternalLink>.
+          How is Remix different from the existing solutions? What are its biggest selling points?
+          It has many novel technical properties that make it exciting to work with and we will walk through each of them,
+          but the main focus of this article will be discovering how the design choices of this framework can influence your project's financial performance.
+          Because in the end that's how we all make decisions, right? :)
+          <Quote>The main focus of this article will be discovering how the design choices of this framework can influence your project's financial performance.</Quote>
+        </Paragraph>
+        <PostHeading id='framework'>
+          The core framework design
+        </PostHeading>
+        <Paragraph>
+          Let's take a look at the technical side first. What are the defining characteristics of Remix?
+          It's important to know because those make the most significant business-impact-difference when compared
+          to alternative soltuions. Here's the list:
+          <Flex justify='flex-start'>
+            <UnorderedList pl='10px' mx='30px' my='15px' spacing={2} lineHeight={1.3}>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>URL based routing</Text> à la React Router
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>Embracing the web fundamentals</Text> a.k.a progressive enhancement and standard APIs
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>Built for the Edge</Text> (No, not the U2 guy. - I did my research.)
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>No support for SSG</Text> Static Site Generation
+              </ListItem>
+            </UnorderedList>
+          </Flex>
+          And now we will analyze how these (and more) can play out on a project, from all perspectives. This is where the real fun begins.
+        </Paragraph>
+        <PostHeading id='review'>
+          The review method
+        </PostHeading>
+        <Paragraph minorNext>
+          We are going to give a score to Remix. What would be the point of using an analysis framework if it couldn't measure and quantify the "goodness" of something?
+          It won't be some willy-nilly X/100 rating. <b>Objective</b> is the keyword around here. Following the Full Context method we will evalute the
+          effects of Remix over the "Financial API" or the "5 currencies" using a metric called "Impact Points". Let me briefly explain what are these weird things if you are not familiar with the system.
+          Hang in there! Soon it will be all about Remix I promise.
+        </Paragraph>
+        <Paragraph >
+          <b>Financial API</b>: The developers' gateway to influencing the financial results of a project.
+          It consists of 5 elements that define how well a product will do in terms of
+          profit and can be influenced by the tools we use. On the roadmap, I call them "currencies" as we can "exchange" these for
+          improved financial gains. One of the main goals of this review is to find out exactly how well can Remix deliver them.
+          <Quote>One of the main goals of this review is to find out exactly how well can Remix deliver these.</Quote>
+          <Flex justify='flex-start'>
+            <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
+              <ListItem>
+                <Text as='span' fontWeight='bold'>Business Opportunity</Text>: The ability to realize the envisioned
+                product/feature and getting it in front of the users.
+                {/* In other words, how well the technology supports your use-case. */}
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>Customer Experience</Text>: How much your (even just potential)
+                customers like the product and your company/brand.
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>Productivity</Text>: How efficiently can the developers work on your project.
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>Utilization</Text>: What portion of the available resources (developer capacity, hardware, software, budget, etc...)
+                is used.
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>Costs</Text>: Costs directly related to technologies/tools like any kind of service or licence fees.
+                There are cost factors in the other elements too, but those are handled separately.
+              </ListItem>
+            </UnorderedList>
+          </Flex>
+        </Paragraph>
+        <Paragraph minorNext>
+          It might not be obvious from this very basic explanation, but the nice thing about the Financial API is that it's all encompassing.
+          It covers every possible way how the technical aspects of software development influence business results. At the end of the
+          review I will summarize all the related metrics and factors that Remix can affect.
+          <Quote noMb>At the end of the review I will summarize every business metric and factor that Remix can influence.</Quote>
+        </Paragraph>
+        <Paragraph minorNext>
+          <b>Impact points</b>: An exponential scale of 1, 10, 100, 1000 that signifies the relative impact of some technical property over
+          the elements of the Financial API. I will define the baselines for every API component as we go. Even though it will help you
+          to understand the strengths and weaknesses of Remix in a given context, these scores are most beneficial when used for comparing alternative
+          solutions to your problems.
+        </Paragraph>
+        <Paragraph>
+          <b>Code to Money Roadmap</b>: It's simply a tour around the software development lifecycle that
+          highlights the connections between each stage and the elements of the Financial API. It also gives you
+          a practical checklist for every step about the related sofware engineering concerns. That's why
+          we can follow it to evaluate the impact of Remix over every aspect of software development and
+          give it an as close-to-objective as possible final score.
+          Thanks for sticking with me for all the introduction, now let's get started for real!
         </Paragraph>
         <ImageWrapper>
-          <Image layout='fill' src='/blog/remix/idea2.jpg' objectFit='cover' objectPosition='0 -177px' />
+          <Image layout='fill' src='/blog/remix/idea2.jpg' objectFit='cover' objectPosition='0 -177px'/>
           <Flex pos='relative' zIndex='2' margin='0 auto'>
             <Image className='svg' width='90px' height='90px' src='/blog/remix/idea.svg' />
           </Flex>
@@ -202,18 +293,20 @@ export default function Post() {
         <PostHeading id='idea'>
           Stage 1: Business Idea
         </PostHeading>
-        <Paragraph>
-          Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
-          that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
-          and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
-          How can I explain to the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
-          technical properties bring to the table from the business point of view. How am I supposed to tell if React or Vue will offer a better user experience for our target audience?
-          Or how would they affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
-          And how much would that improve our overall customer satisfaction?
-          Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
+        <Paragraph minorNext>
+          <b>Description</b>: The main delivery goal of the project. On the most fundamental level it's a product idea,
+          a solution to a real-world problem. In an established project it means new features and improvements.
+        </Paragraph>
+        <Paragraph minorNext>
+          <b>Remix</b>: This step is the most trivial to evalute. I don't need to tell anyone that Remix is a tool to deliver
+          full-stack (both FE and BE) web based sofware (apps or sites). You could definitely use it as "only" a server and there are some <ExternalLink href='https://remix.run/docs/en/v1/guides/resource-routes'>documented uses</ExternalLink> for
+          that, but it's not the point of the framework. The interesting part here is to find out which are the business cases Remix is most suited for.
+        </Paragraph>
+        <Paragraph >
+          Two of its defining characteristics comes into play here
         </Paragraph>
         <ImageWrapper>
-          <Image layout='fill' src='/blog/remix/strategy1.jpg' objectFit='cover' objectPosition='0 -244px' />
+          <Image layout='fill' src='/blog/remix/strategy1.jpg' objectFit='cover' objectPosition='0 -215px'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
             <Image className='svg' width='90px' height='90px' src='/blog/remix/strategy.svg' />
           </Flex>
@@ -222,18 +315,12 @@ export default function Post() {
         <PostHeading id='strategy'>
           Stage 2: Business Vision & Mission & Strategy
         </PostHeading>
-        <Paragraph>
-          Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
-          that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
-          and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
-          How can I explain to the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
-          technical properties bring to the table from the business point of view. How am I supposed to tell if React or Vue will offer a better user experience for our target audience?
-          Or how would they affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
-          And how much would that improve our overall customer satisfaction?
-          Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
+        <Paragraph minorNext>
+          <b>Summary</b>: The main delivery goal of the project. On the most fundamental level it's a product idea, but in an established
+          project it means new features.
         </Paragraph>
         <ImageWrapper>
-          <Image layout='fill' src='/blog/remix/org1.jpg' objectFit='cover' objectPosition='0 -212px' />
+          <Image layout='fill' src='/blog/remix/org1.jpg' objectFit='cover' objectPosition='0 -212px'/>
           <Flex pos='relative' zIndex='2' margin='0 auto'>
             <Image className='svg' width='90px' height='90px' src='/blog/remix/org.svg' />
           </Flex>
@@ -253,12 +340,12 @@ export default function Post() {
           Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
         </Paragraph>
         <ImageWrapper>
-          <Image layout='fill' src='/blog/remix/product4.jpg' objectFit='cover' objectPosition='0 -183px' />
+          <Image layout='fill' src='/blog/remix/product11.jpg' objectFit='cover' objectPosition='0 -153px'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
             <Image className='svg' width='90px' height='90px' src='/blog/remix/product.svg' />
           </Flex>
         </ImageWrapper>
-        <ImageContribution><a href='https://www.freepik.com/photos/flowers' target='_blank'>Flowers photo created by rawpixel.com - www.freepik.com</a></ImageContribution>
+        <ImageContribution><a href='https://www.freepik.com/vectors/infographic' target='_blank'>Infographic vector created by freepik - www.freepik.com</a></ImageContribution>
         <PostHeading id='product'>
           Stage 4: Product Strategy
         </PostHeading>
@@ -273,7 +360,7 @@ export default function Post() {
           Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
         </Paragraph>
         <ImageWrapper overlay='#00000066'>
-          <Image layout='fill' src='/blog/remix/design2.jpg' objectFit='cover' objectPosition='0 0' />
+          <Image layout='fill' src='/blog/remix/design2.jpg' objectFit='cover' objectPosition='0 0'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
             <Image className='svg' width='90px' height='90px' src='/blog/remix/design.svg' />
           </Flex>
@@ -292,9 +379,109 @@ export default function Post() {
           And how much would that improve our overall customer satisfaction?
           Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
         </Paragraph>
+        <ImageWrapper overlay='#00000087'>
+          <Image layout='fill' src='/blog/remix/software1.jpg' objectFit='cover' objectPosition='0 -164px'/>
+          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
+            <Image className='svg' width='90px' height='90px' src='/blog/remix/software.svg' />
+          </Flex>
+        </ImageWrapper>
+        <ImageContribution><a href='https://www.freepik.com/photos/methodology' target='_blank'>Methodology photo created by rawpixel.com - www.freepik.com</a></ImageContribution>
+        <PostHeading id='software'>
+          Stage 6: Sofware Design
+        </PostHeading>
+        <Paragraph>
+          Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
+          that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
+          and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
+          How can I explain to the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
+          technical properties bring to the table from the business point of view. How am I supposed to tell if React or Vue will offer a better user experience for our target audience?
+          Or how would they affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
+          And how much would that improve our overall customer satisfaction?
+          Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
+        </Paragraph>
+        <ImageWrapper >
+          <Image layout='fill' src='/blog/remix/impl2.jpg' objectFit='cover' objectPosition='0 -264px'/>
+          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
+            <Image className='svg' width='90px' height='90px' src='/blog/remix/implementation.svg' />
+          </Flex>
+        </ImageWrapper>
+        <ImageContribution>Photo by <a href="https://unsplash.com/@israelandrxde?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Israel Andrade</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
+        <PostHeading id='implementation'>
+          Stage 7: Implementation & QA
+        </PostHeading>
+        <Paragraph>
+          Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
+          that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
+          and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
+          How can I explain to the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
+          technical properties bring to the table from the business point of view. How am I supposed to tell if React or Vue will offer a better user experience for our target audience?
+          Or how would they affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
+          And how much would that improve our overall customer satisfaction?
+          Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
+        </Paragraph>
+        <ImageWrapper lessBlur>
+          <Image layout='fill' src='/blog/remix/dv18.jpg' objectFit='cover' objectPosition='0 -119px'/>
+          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
+            <Image className='svg' width='90px' height='90px' src='/blog/remix/delivery.svg' />
+          </Flex>
+        </ImageWrapper>
+        <ImageContribution><a href='https://pixabay.com/illustrations/monitor-binary-binary-system-1307227/' target='_blank'>Binary System image from pixabay.com</a></ImageContribution>
+        <PostHeading id='delivery'>
+          Stage 8: Delivery
+        </PostHeading>
+        <Paragraph>
+          Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
+          that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
+          and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
+          How can I explain to the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
+          technical properties bring to the table from the business point of view. How am I supposed to tell if React or Vue will offer a better user experience for our target audience?
+          Or how would they affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
+          And how much would that improve our overall customer satisfaction?
+          Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
+        </Paragraph>
+        <ImageWrapper >
+          <Image layout='fill' src='/blog/remix/operation2.jpg' objectFit='cover' objectPosition='0 -156px'/>
+          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
+            <Image className='svg' width='90px' height='90px' src='/blog/remix/operation.svg' />
+          </Flex>
+        </ImageWrapper>
+        <ImageContribution><a href='https://www.freepik.com/vectors/internet' target='_blank'>Internet vector created by macrovector - www.freepik.com</a></ImageContribution>
+        <PostHeading id='operation'>
+          Stage 9: Operation
+        </PostHeading>
+        <Paragraph>
+          Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
+          that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
+          and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
+          How can I explain to the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
+          technical properties bring to the table from the business point of view. How am I supposed to tell if React or Vue will offer a better user experience for our target audience?
+          Or how would they affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
+          And how much would that improve our overall customer satisfaction?
+          Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
+        </Paragraph>
+        <ImageWrapper >
+          <Image layout='fill' src='/blog/remix/feedback.jpg' objectFit='cover' objectPosition='0 -72px'/>
+          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
+            <Image className='svg' width='90px' height='90px' src='/blog/remix/feedback.svg' />
+          </Flex>
+        </ImageWrapper>
+        <ImageContribution><a href='https://www.freepik.com/vectors/label' target='_blank'>Label vector created by freepik - www.freepik.com</a></ImageContribution>
+        <PostHeading id='feedback'>
+          Stage 10: Feedback
+        </PostHeading>
+        <Paragraph>
+          Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
+          that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
+          and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
+          How can I explain to the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
+          technical properties bring to the table from the business point of view. How am I supposed to tell if React or Vue will offer a better user experience for our target audience?
+          Or how would they affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
+          And how much would that improve our overall customer satisfaction?
+          Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
+        </Paragraph>
       </>
     </PostLayout>
   )
 }
 
-const svg = "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMzAwIj48ZGVmcy8+PHBhdGggZmlsbD0iIzIyMmQ0MSIgZD0iTTAgMGgzMDB2MzAwSDB6Ii8+PGcgZmlsbC1vcGFjaXR5PSIuNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLjYgLjYpIHNjYWxlKDEuMTcxODgpIj48Y2lyY2xlIHI9IjEiIGZpbGw9IiNmZmYiIHRyYW5zZm9ybT0ibWF0cml4KC0yMzIuMTc4NzIgLS40MTYwNiAuMDY2MTMgLTM2LjkwNTE5IDEzNi4zIDMpIi8+PGNpcmNsZSBjeD0iMzQiIGN5PSIyNDUiIHI9IjY4IiBmaWxsPSIjZmZjY2EzIi8+PGVsbGlwc2UgY3g9IjI1MyIgY3k9IjkwIiBmaWxsPSIjZmZmIiByeD0iNiIgcnk9Ijg3Ii8+PHBhdGggZD0iTTE3OCAzOEwxMzUtNWwtMTAgNjF6Ii8+PGNpcmNsZSByPSIxIiBmaWxsPSIjODA2YzVjIiB0cmFuc2Zvcm09Im1hdHJpeCgxNjUuNTQ5MjIgLTQ3LjA2MjMyIDUuMjI4NSAxOC4zOTIxIDE0NC4xIDIzNC42KSIvPjxjaXJjbGUgcj0iMSIgZmlsbD0iIzczODY4YyIgdHJhbnNmb3JtPSJtYXRyaXgoOS44NjU0MiAxMTcuNDg0MTggLTMwLjA1NDcyIDIuNTIzNzcgMi42IDgwLjYpIi8+PGNpcmNsZSByPSIxIiBmaWxsPSIjMTMwMjAwIiB0cmFuc2Zvcm09Im1hdHJpeCgtMjMuODk4NSAzOS40NjExMyAtNzUuMDY5MzQgLTQ1LjQ2MzYxIDExNy4zIDE1MCkiLz48Y2lyY2xlIHI9IjEiIGZpbGw9IiNlZGM1YmUiIHRyYW5zZm9ybT0ibWF0cml4KC0yLjI4NTIgMTMuMjI5OTIgLTQzLjM4NDkyIC03LjQ5Mzg4IDYyLjQgMjIxLjQpIi8+PGNpcmNsZSByPSIxIiBmaWxsPSIjYzJjYmM5IiB0cmFuc2Zvcm09Im1hdHJpeCgtMTIuMzMxNTggMjguMDk5NDYgLTY1LjIyMjc3IC0yOC42MjMzMiAxOTQgMCkiLz48Y2lyY2xlIHI9IjEiIGZpbGw9IiM2MzFkMDAiIHRyYW5zZm9ybT0icm90YXRlKDIyLjEgLTU4NSAxMTQuNSkgc2NhbGUoNjIuMzg4NyA5LjM1MDU1KSIvPjxwYXRoIGZpbGw9IiMwOGJhZmYiIGQ9Ik0xMCAxNjNoNTJ2OEgxMHoiLz48Y2lyY2xlIHI9IjEiIGZpbGw9IiMzMTZhOTAiIHRyYW5zZm9ybT0icm90YXRlKDE2MS4yIDMwIDQ0KSBzY2FsZSgzMy42MDEzNiAxNi4yNzE5KSIvPjwvZz48L3N2Zz4="
+const svg = "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMTY4Ij48ZGVmcy8+PHBhdGggZmlsbD0iIzMzNGMzNiIgZD0iTTAgMGgzMDB2MTY4SDB6Ii8+PGcgZmlsbC1vcGFjaXR5PSIuNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLjYgLjYpIHNjYWxlKDEuMTcxODgpIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNNzIuNyA1NGwxMTcgMi0uNCAyNi0xMTctMnoiLz48ZWxsaXBzZSBjeD0iMTUxIiBjeT0iMTE4IiBmaWxsPSIjMTkwMDE0IiByeD0iMjU1IiByeT0iMzgiLz48ZWxsaXBzZSBjeD0iMTI2IiBjeT0iMzEiIGZpbGw9IiMxZDAyMTkiIHJ4PSIyNTUiIHJ5PSIyOSIvPjxwYXRoIGZpbGw9IiNlOGYxZGUiIGQ9Ik0xODkgNzhMNjUgNDVsMjUgMzV6Ii8+PGNpcmNsZSByPSIxIiBmaWxsPSIjMTYwYjE1IiB0cmFuc2Zvcm09Im1hdHJpeCgtMTguNjAzMDUgMzkuMTc3OTIgLTMzLjkxNzE4IC0xNi4xMDUwNiAzMi43IDU0LjMpIi8+PHBhdGggZmlsbD0iI2ZmY2RkYiIgZD0iTTE4MC4yIDY3LjFsLTE4LjktMTYuMy0yNSAxNC41IDUzIDE2LjR6Ii8+PGVsbGlwc2UgY3g9IjIzMCIgY3k9IjcwIiBmaWxsPSIjMWQwMjE2IiByeD0iNDciIHJ5PSIxNyIvPjxwYXRoIGZpbGw9IiM5YWMxZmEiIGQ9Ik05NS44IDgwLjlsLTI0IDEuMi0xLjYtMzEgMjQtMS4yeiIvPjxlbGxpcHNlIGN4PSI1OSIgY3k9IjYxIiBmaWxsPSIjMDAwMTE1IiByeD0iMzAiIHJ5PSI0Ii8+PHBhdGggZmlsbD0iIzFlMWYxZCIgZD0iTTk2IDU4TDc2LTE2bDg0IDc0eiIvPjxwYXRoIGZpbGw9IiM1YzAwMjkiIGQ9Ik0xNzEuNyA3MC45bC01LjItMjIuNS0xLjcgMzMuNSA4LTl6Ii8+PHBhdGggZmlsbD0iIzNiMjQwMCIgZD0iTTE0OC42IDg4LjhsLTYgLjMtMS4yLTIyIDYtLjJ6Ii8+PC9nPjwvc3ZnPg=="

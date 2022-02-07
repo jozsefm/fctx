@@ -1,5 +1,7 @@
-import { Text, Box} from '@chakra-ui/react'
+import { Text, Box, Flex } from '@chakra-ui/react'
+import { TextProps } from '@chakra-ui/layout'
 import styled from '@emotion/styled'
+import React from 'react'
 
 const textW80 = {base: '80%', md: '100%'}
 const starterTextW = {base: '80%', sm: '100%'}
@@ -18,10 +20,10 @@ const FixCssBug: any = styled.section`
   justify-content: center;
 `
 
-export const Paragraph = ({children, display = null, postStarter}: {children: any, display?: any, postStarter?: boolean}) => {
+export const Paragraph = ({children, display = null, postStarter, minorNext, ...rest}: {children: any, display?: any, postStarter?: boolean, minorNext?: boolean } & TextProps) => {
   return (
     <FixCssBug display={display}>
-      <Text textAlign='start' fontSize={paragraphFs} color='rgb(55, 65, 81)' lineHeight={paragraphLh} mb='35px' w={postStarter ? starterTextW : textW90} p={textP20}>{children}</Text>
+      <Text {...rest} textAlign='start' fontSize={paragraphFs} color='rgb(55, 65, 81)' lineHeight={paragraphLh} mb={minorNext ? '17.5px' : '35px'} w={postStarter ? starterTextW : textW90} p={textP20}>{children}</Text>
     </FixCssBug>
   )
 }
@@ -32,5 +34,16 @@ export const PostHeading = ({children, as = 'h2', display = null, id = null, pos
       {id ? <Box id={id} position='relative' top='-90px'/> : null}
       {children}
     </Text>
+  )
+}
+
+export const Quote = ({children, bg = 'white', borderColor = '#343434a6', noMb = false}: {children: React.ReactChild, borderColor?: string, bg?: string, noMb?: boolean}) => {
+  return (
+    <Flex justify='flex-start' bg={bg} m={noMb ? '20px 0 0 0' : '20px 0 20px 0'} ml='2.5%' pos='relative'>
+      <Flex w='10px' borderLeft='3px solid' borderColor={borderColor} mr='10px'></Flex>
+      <Flex w='calc(100% - 10px)' py='15px' pr='15px'>
+        <Text fontSize='1.2rem' lineHeight='1.2' fontFamily='ui-sans-serif' fontStyle='italic'>{children}</Text>
+      </Flex>
+    </Flex>
   )
 }

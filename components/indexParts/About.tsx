@@ -103,10 +103,10 @@ export default function BelowFold6() {
           <Text textAlign={aboutTextA} fontSize='3.75rem' fontWeight='700' lineHeight='1.1' mb='30px' w={introDetailW} minW='292px' p='0 20px'>
             Hi! I'm Joe
           </Text>
-          <Text textAlign='start' fontSize={introTextFs} lineHeight='22px'w={introDetailW} maxW={introTextMaxW} minW='292px' p='0 20px' >
+          <Text textAlign='start' fontSize={introTextFs} lineHeight='22px'w={introDetailW} maxW={earlyTextMaxW} minW='292px' p='0 20px' >
             Full name József Miskolczy. A Lead Frontend Developer from Debrecen, Hungary. 
           </Text>
-          <Text textAlign='start' fontSize={introTextFs} lineHeight='22px' mb='15px' w={introDetailW} maxW={introTextMaxW} minW='292px' p='0 20px' >
+          <Text textAlign='start' fontSize={introTextFs} lineHeight='22px' mb='15px' w={introDetailW} maxW={earlyTextMaxW} minW='292px' p='0 20px' >
             I have been diving deep into the undocumented relationship of code and money in the last two years to
             make it as painless as possible for software developers to handle the business side of our work. As a fresh lead
             I often felt clueless on how to align technical choices with business expectations and to my surprise I couldn't find
