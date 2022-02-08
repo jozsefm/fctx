@@ -1,4 +1,4 @@
-import { OrderedList, ListItem, Flex, Text, Box, Link, Container, UnorderedList } from '@chakra-ui/react'
+import { OrderedList, ListItem, Flex, Text, Box, Link, UnorderedList } from '@chakra-ui/react'
 import { IMG_DATA, POST_DATES, POST_TAGS } from 'constants/blogPosts'
 import { PostLayout } from 'components/blog/PostLayout'
 import { Paragraph, PostHeading, Quote } from 'components/blog/PostElements'
@@ -182,11 +182,16 @@ export default function Post() {
             </>
           </ToC>
         </Box>
+        <Link href="https://imgflip.com/i/64e1cm" mb='35px'>
+          <img src="https://i.imgflip.com/64e1cm.jpg" title="Brain before sleep meme adopted to Remix"
+            alt="My brain: Are you happy with the Next.js migration? Me trying to sleep: Yes, it took the team 13 months and it's AMAZING! My Brain: There's this new framework called Remix. Me: Eyes go suddenly wide open, unable to sleep anymore."
+          />
+        </Link>
         <PostHeading id='remix'>
           What is Remix?
         </PostHeading>
         <Paragraph>
-          For those who need a little bit of background here, <ExternalLink href='https://remix.run'>Remix</ExternalLink> is a new React.js based metaframework. If you are unfamiliar with metaframeworks in the frontend world, simply put they are
+          For those who need a little bit of background here, <ExternalLink href='https://remix.run'>Remix</ExternalLink> is a new React.js based meta-framework. If you are unfamiliar with metaframeworks in the frontend world, simply put they are
           technologies built on top of existing frameworks like React or Svelte, extending them with additonal functionality to improve developer productivity.
           Common examples are steamlined routing, data handling and deployment.
           In our case Remix joined the group of metaframeworks that expand the scope of React into the server side, the familiy of full-stack web
@@ -196,7 +201,7 @@ export default function Post() {
           It has many novel technical properties that make it exciting to work with and we will walk through each of them,
           but the main focus of this article will be discovering how the design choices of this framework can influence your project's financial performance.
           Because in the end that's how we all make decisions, right? :)
-          <Quote>The main focus of this article will be discovering how the design choices of this framework can influence your project's financial performance.</Quote>
+          <Quote>The main focus of this article will be discovering how the design choices of Remix can influence your project's financial performance.</Quote>
         </Paragraph>
         <PostHeading id='framework'>
           The core framework design
@@ -208,20 +213,69 @@ export default function Post() {
           <Flex justify='flex-start'>
             <UnorderedList pl='10px' mx='30px' my='15px' spacing={2} lineHeight={1.3}>
               <ListItem>
-                <Text as='span' fontWeight='bold'>URL based routing</Text> à la React Router
+                <Text as='span' fontWeight='bold'>URL based nested routing</Text> à la React Router v6.
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'>Embracing the web fundamentals</Text> a.k.a progressive enhancement and standard APIs
+                <Text as='span' fontWeight='bold'>Built on web standards</Text> both on the client and the server.
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'>Built for the Edge</Text> (No, not the U2 guy. - I did my research.)
+                <Text as='span' fontWeight='bold'>Backend is only a HTTP handler instead of a full server</Text> to support portability
+                around server side JS environments.
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'>No support for SSG</Text> Static Site Generation
+                <Text as='span' fontWeight='bold'>Embracing the client/server model</Text> instead of the SPA, JAMStack or the Island Architecture
+                paradigm, it renders on the server and hydrates in the browser.
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>UI based code colocation</Text> implement the loading, transforming and displaying
+                of data in the same file.
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>Automatic APIs</Text> the routes can handle their own data transport between client and
+                server without any developer effort.
               </ListItem>
             </UnorderedList>
           </Flex>
-          And now we will analyze how these (and more) can play out on a project, from all perspectives. This is where the real fun begins.
+          Here are the best benefits of these choices for the users and the developers:
+          <Flex justify='flex-start'>
+            <UnorderedList pl='10px' mx='30px' my='15px' spacing={2} lineHeight={1.3}>
+              <ListItem>
+                The server knows the full UI composition of a page before rendering. Based on that info it can parallelize data loading,
+                do resource prefetching and minimizing the network payload size.
+              </ListItem>
+              <ListItem>
+                Remix apps can offer meaningul but somewhat basic functionality without using any client side JavaScript. Users with JS
+                disabled can still interact with the site.
+              </ListItem>
+              <ListItem>
+                Remix can run at the Edge (no, not the U2 guy) in V8 and Node.js environments and there are plans to support even more.
+                This way it's distributed globally, close to the users and can utilize the modern web infrastructure to its fullest.
+              </ListItem>
+              <ListItem>
+                Developers don't need to learn new ways for doing standard tasks. Form handling, accessibility, HTTP responses
+                all work as coverd at <ExternalLink href='https://developer.mozilla.org/en-US/'>MDN</ExternalLink>.
+              </ListItem>
+              {/* <ListItem>
+                <Text as='span' fontWeight='bold'>No support for SSG</Text> or build time static site generation
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>Fetch, Then Render</Text> data loading strategy
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>FE, BE code colocation</Text> implement data loading and rendering in the same file
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>Non-divergent data handling</Text> the server/edge can handle the app state on its own
+                and keep it in sync with the UI
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>Minimizing network payload</Text> through the server/client model and various means
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>Portability</Text> across JS server solutions 
+              </ListItem> */}
+            </UnorderedList>
+          </Flex>
         </Paragraph>
         <PostHeading id='review'>
           The review method
@@ -303,7 +357,8 @@ export default function Post() {
           that, but it's not the point of the framework. The interesting part here is to find out which are the business cases Remix is most suited for.
         </Paragraph>
         <Paragraph >
-          Two of its defining characteristics comes into play here
+          Two of its defining characteristics comes into play here, that Remix is built for the Edge and it uses Fetch, Then Render data handling.
+          To a smaller extent it's embrace of web fundamentals will also play a role.
         </Paragraph>
         <ImageWrapper>
           <Image layout='fill' src='/blog/remix/strategy1.jpg' objectFit='cover' objectPosition='0 -215px'/>
@@ -479,6 +534,9 @@ export default function Post() {
           And how much would that improve our overall customer satisfaction?
           Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
         </Paragraph>
+        <Link href="https://imgflip.com/i/64e0m0" mb='35px'>
+          <img src="https://i.imgflip.com/64e0m0.jpg" title="Brace yourselves meme adopted to Remix"/>
+        </Link>
       </>
     </PostLayout>
   )
