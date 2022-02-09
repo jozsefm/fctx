@@ -171,7 +171,7 @@ export default function Post() {
                 <ToCItem href='#orgproc'>Stage 3: Organization & Processes</ToCItem>
                 <ToCItem href='#product'>Stage 4: Product Strategy</ToCItem>
                 <ToCItem href='#design'>Stage 5: Product Design</ToCItem>
-                <ToCItem href='#sofware'>Stage 6: Sofware Design</ToCItem>
+                <ToCItem href='#software'>Stage 6: Sofware Design</ToCItem>
                 <ToCItem href='#implementation'>Stage 7: Implementation</ToCItem>
                 <ToCItem href='#delivery'>Stage 8: Delivery</ToCItem>
                 <ToCItem href='#operation'>Stage 9: Operation</ToCItem>
@@ -182,9 +182,9 @@ export default function Post() {
             </>
           </ToC>
         </Box>
-        <Link href="https://imgflip.com/i/64e1cm" mb='35px'>
-          <img src="https://i.imgflip.com/64e1cm.jpg" title="Brain before sleep meme adopted to Remix"
-            alt="My brain: Are you happy with the Next.js migration? Me trying to sleep: Yes, it took the team 13 months and it's AMAZING! My Brain: There's this new framework called Remix. Me: Eyes go suddenly wide open, unable to sleep anymore."
+        <Link href="https://imgflip.com/i/64gzcy" mb='35px'>
+          <img src="https://i.imgflip.com/64gzcy.jpg" title="Brain before sleep meme adopted to Remix"
+            alt="My brain: Was it fun to rewrite the app in Next.js? Me trying to rest in a bed: Yes, but now I have JS fatigue so shut up! My Brain: I saw an article about this new framework called Remix. Me: Eyes go suddenly wide open, I have to check it out RIGHT NOW!"
           />
         </Link>
         <PostHeading id='remix'>
@@ -211,37 +211,45 @@ export default function Post() {
           It's important to know because those make the most significant business-impact-difference when compared
           to alternative soltuions. Here's the list:
           <Flex justify='flex-start'>
-            <UnorderedList pl='10px' mx='30px' my='15px' spacing={2} lineHeight={1.3}>
+            <UnorderedList pl='10px' mx='30px' my='15px' spacing={2} lineHeight={1.4}>
               <ListItem>
-                <Text as='span' fontWeight='bold'>URL based nested routing</Text> à la React Router v6.
+                <Text as='span' fontWeight='bold'>URL based nested routing</Text> à la React Router v6. (supports both
+                filesystem based and custom route defintions)
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'>Built on web standards</Text> both on the client and the server.
+                <Text as='span' fontWeight='bold'>Built using- and to encourage the use of web standards</Text> in the client and on the server as well.
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'>Backend is only a HTTP handler instead of a full server</Text> to support portability
-                around server side JS environments.
+                <Text as='span' fontWeight='bold'>Request handler backend architecture</Text> works as an HTTP
+                request handler instead of a full web server
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'>Embracing the client/server model</Text> instead of the SPA, JAMStack or the Island Architecture
-                paradigm, it renders on the server and hydrates in the browser.
+                <Text as='span' fontWeight='bold'>Embracing the client/server model</Text> it renders on the server and hydrates in the browser,
+                it's also capable of handling data writes/mutations with the native &lt;form /&gt; functionality of the browser and enhancing it
+                with JS for optimistic UI updates.
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'>UI based code colocation</Text> implement the loading, transforming and displaying
+                <Text as='span' fontWeight='bold'>UI based code colocation</Text> you can implement the loading, transforming, updating and displaying
                 of data in the same file.
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'>Automatic APIs</Text> the routes can handle their own data transport between client and
-                server without any developer effort.
+                <Text as='span' fontWeight='bold'>Automatic route APIs</Text> the routes can automatically handle their data transport between client and
+                server without any development effort. Special cases are handled out of the box like race conditions, request cancellation, overfetching
+                and errors.
               </ListItem>
             </UnorderedList>
           </Flex>
           Here are the best benefits of these choices for the users and the developers:
           <Flex justify='flex-start'>
-            <UnorderedList pl='10px' mx='30px' my='15px' spacing={2} lineHeight={1.3}>
+            <UnorderedList pl='10px' mx='30px' my='15px' spacing={2} lineHeight={1.4}>
               <ListItem>
-                The server knows the full UI composition of a page before rendering. Based on that info it can parallelize data loading,
-                do resource prefetching and minimizing the network payload size.
+                The server knows the full UI composition of a page before rendering. Based on that info it can load all the data of every nested
+                route in parallel. (Fetch, Then Render strategy) It can automatically prefetch resources and pages before user interaction,
+                and can selectively handle only the components that will differ after navigation. All this leads to drastically reduced network payload.
+              </ListItem>
+              <ListItem>
+                Remix can automatically keep all of the nested routes' data in sync after mutations by knowing about their dependencies and when to refetch
+                them.
               </ListItem>
               <ListItem>
                 Remix apps can offer meaningul but somewhat basic functionality without using any client side JavaScript. Users with JS
@@ -250,30 +258,12 @@ export default function Post() {
               <ListItem>
                 Remix can run at the Edge (no, not the U2 guy) in V8 and Node.js environments and there are plans to support even more.
                 This way it's distributed globally, close to the users and can utilize the modern web infrastructure to its fullest.
+                Also vendor-lockin is less of an issues until you start integrating platform specific features.
               </ListItem>
               <ListItem>
-                Developers don't need to learn new ways for doing standard tasks. Form handling, accessibility, HTTP responses
+                Developers don't need to learn new ways for doing standard tasks. Form handling, accessibility, HTTP requests and responses
                 all work as coverd at <ExternalLink href='https://developer.mozilla.org/en-US/'>MDN</ExternalLink>.
               </ListItem>
-              {/* <ListItem>
-                <Text as='span' fontWeight='bold'>No support for SSG</Text> or build time static site generation
-              </ListItem>
-              <ListItem>
-                <Text as='span' fontWeight='bold'>Fetch, Then Render</Text> data loading strategy
-              </ListItem>
-              <ListItem>
-                <Text as='span' fontWeight='bold'>FE, BE code colocation</Text> implement data loading and rendering in the same file
-              </ListItem>
-              <ListItem>
-                <Text as='span' fontWeight='bold'>Non-divergent data handling</Text> the server/edge can handle the app state on its own
-                and keep it in sync with the UI
-              </ListItem>
-              <ListItem>
-                <Text as='span' fontWeight='bold'>Minimizing network payload</Text> through the server/client model and various means
-              </ListItem>
-              <ListItem>
-                <Text as='span' fontWeight='bold'>Portability</Text> across JS server solutions 
-              </ListItem> */}
             </UnorderedList>
           </Flex>
         </Paragraph>
@@ -352,13 +342,26 @@ export default function Post() {
           a solution to a real-world problem. In an established project it means new features and improvements.
         </Paragraph>
         <Paragraph minorNext>
-          <b>Remix</b>: This step is the most trivial to evalute. I don't need to tell anyone that Remix is a tool to deliver
-          full-stack (both FE and BE) web based sofware (apps or sites). You could definitely use it as "only" a server and there are some <ExternalLink href='https://remix.run/docs/en/v1/guides/resource-routes'>documented uses</ExternalLink> for
-          that, but it's not the point of the framework. The interesting part here is to find out which are the business cases Remix is most suited for.
+          <b>Remix</b>: By now, you all know that Remix is a tool to deliver
+          full-stack web based sofware (apps or sites). You could definitely use it as "only" a server
+          and there are some <ExternalLink href='https://remix.run/docs/en/v1/guides/resource-routes'>documented uses</ExternalLink> for
+          that, but it's not the point of the framework. So stating the obvious, it's made to create online products.
+          The interesting part is to find out which are the business cases Remix is most suited for. We will identify them
+          as we walk down the road.
         </Paragraph>
-        <Paragraph >
-          Two of its defining characteristics comes into play here, that Remix is built for the Edge and it uses Fetch, Then Render data handling.
-          To a smaller extent it's embrace of web fundamentals will also play a role.
+        <Paragraph minorNext>
+          From the point of view of this stage, Remix is capable of providing the basic business opportunity for any web based project.
+          On a sidenote, this means it will be used for any kind of web based project, even those it's not the best match for.
+          This is not necessarily a bad thing, often this leads to innovation within an ecosystem.
+        </Paragraph>
+        <Paragraph minorNext>
+          Where Remix doesn't give you any specialized help are projects that focus on more than HTML content.
+          Think in-browser games, data visualization or heavy client-side applications like online image editors.
+          This is not a criticism of the framework, it's just defining its scope.
+        </Paragraph>
+        <Paragraph minorNext>
+          As a minor plus for business opportunities, its capability to work without JS can make it desirable in
+          nieche products focusing on online privacy.
         </Paragraph>
         <ImageWrapper>
           <Image layout='fill' src='/blog/remix/strategy1.jpg' objectFit='cover' objectPosition='0 -215px'/>
@@ -373,6 +376,33 @@ export default function Post() {
         <Paragraph minorNext>
           <b>Summary</b>: The main delivery goal of the project. On the most fundamental level it's a product idea, but in an established
           project it means new features.
+        </Paragraph>
+        <Paragraph minorNext>
+          <b>Remix</b>:The relevant characteristics of Remix in this regard are that it's built to leverage edge technology
+          and it's focus on providing as-fast-as-possible loading speeds. Why?
+          Because your business case should be able to benefit from these to realize the most significant benefits of using Remix. 
+        </Paragraph>
+        <Paragraph minorNext>
+          If your customer base is strictly located in a geographical region that one or two data centers can typically cover,
+          it doesn't make any sense to deploy your site around the world. This includes projects for any kind of local businesses and
+          organizations, or even national corporations and governments in smaller countries.
+        </Paragraph>
+        <Paragraph minorNext>
+          So Remix really shines on projects that serve a geographically large earea, the best if it's a global product.
+          Ideally your business should be able to financially benefit from the fast loading speed of your site.
+          While it's generally a good thing for any web product, there are businesses especially sensitive in this regard.
+          Good examples are global e-commerce sites, primarily engagement based products (offering valuable information to
+          the visitors with often an ad-based business model)
+          or really any world-class brand that can't afford to lose face with a poor user experience.
+        </Paragraph>
+        <Paragraph minorNext>
+          Thanks to being at the edge and operating as a server it's a powerful tool to serve
+          highly dynamic data to the users. This strength comes in handy for projects that do a lot of
+          location-based customization like A/B testing, serving different ads or simply Internationalization.
+          It's also ideal for apps mostly behind authenticaton.
+        </Paragraph>
+        <Paragraph minorNext>
+          But this approach also has the drawback of
         </Paragraph>
         <ImageWrapper>
           <Image layout='fill' src='/blog/remix/org1.jpg' objectFit='cover' objectPosition='0 -212px'/>
@@ -534,6 +564,18 @@ export default function Post() {
           And how much would that improve our overall customer satisfaction?
           Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
         </Paragraph>
+        Possible downsides
+          <Flex justify='flex-start'>
+            <UnorderedList pl='10px' mx='30px' my='15px' spacing={2} lineHeight={1.4}>
+              <ListItem>
+                Your data handling is now tightly coupled to your url structure if you want to take advantage of every
+                optimization Remix provides. This might have consequences we did not fully explore yet.
+              </ListItem>
+              <ListItem>
+                Costs: running at the edge and servig cached content from a DB creates execution costs. static resources served from a CDN doesn't.
+              </ListItem>
+            </UnorderedList>
+          </Flex>
         <Link href="https://imgflip.com/i/64e0m0" mb='35px'>
           <img src="https://i.imgflip.com/64e0m0.jpg" title="Brace yourselves meme adopted to Remix"/>
         </Link>
