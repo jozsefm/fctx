@@ -28,9 +28,9 @@ export const Paragraph = ({children, display = null, postStarter, minorNext, ...
   )
 }
 
-export const PostHeading = ({children, as = 'h2', display = null, id = null, postStarter}: {children: any, as?: any, display?: any, id?: any, postStarter?: boolean}) => {
+export const PostHeading = ({children, as = 'h2', display = null, id = null, postStarter, ...rest}: {children: any, as?: any, display?: any, id?: any, postStarter?: boolean} & TextProps) => {
   return (
-    <Text textAlign='start' fontSize={postHeadingFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={postStarter ? starterTextW : textW80} as={as} display={display}>
+    <Text {...rest} textAlign='start' fontSize={postHeadingFs} fontWeight='700' lineHeight='1.05' mb='15px' w={postStarter ? starterTextW : textW80} as={as} display={display}>
       {id ? <Box id={id} position='relative' top='-90px'/> : null}
       {children}
     </Text>

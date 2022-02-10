@@ -79,6 +79,7 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, chil
         align='center'
         fontFamily='Inter,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
         bg='#efefef75'
+        color='rgb(55, 65, 81)'
       >
         <Flex
           w='100%'

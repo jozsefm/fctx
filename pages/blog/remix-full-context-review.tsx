@@ -1,9 +1,9 @@
-import { OrderedList, ListItem, Flex, Text, Box, Link, UnorderedList } from '@chakra-ui/react'
+import { OrderedList, ListItem, Flex, Text, Box, Link, UnorderedList, Icon, Image as ChakraImage } from '@chakra-ui/react'
 import { IMG_DATA, POST_DATES, POST_TAGS } from 'constants/blogPosts'
 import { PostLayout } from 'components/blog/PostLayout'
 import { Paragraph, PostHeading, Quote } from 'components/blog/PostElements'
 import { NextSeo } from 'next-seo'
-import { useContext, useMemo, useRef } from 'react'
+import { useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import NextLink from 'next/link'
 import { MobileContext } from 'contexts/MobileProvider'
@@ -79,8 +79,8 @@ const InternalLink = ({children, href, newTab = false}) => {
   ><Text
       as='a'
       target={newTab ? '_blank' : null}
+      color='#000'
       textDecor='underline'
-      fontWeight='bold'
       _hover={linkHoverStyle}
       transition={linkTransition}
     >{children}
@@ -92,8 +92,8 @@ const ExternalLink = ({children, href}) => {
   return <Link
     href={href}
     target='_blank'
+    color='#000'
     textDecor='underline'
-    fontWeight='bold'
     _hover={linkHoverStyle}
     transition={linkTransition}
   >{children}</Link>
@@ -106,14 +106,48 @@ const ToCItem = ({children, href}) => {
 const linkTransition = 'color 0.2s ease-out'
 
 const ImageWrapper = ({ children, overlay = '#00000038', lessBlur = false }) => (
-  <Flex w='100%' h='170px' pos='relative' mt='30px' borderRadius='md' sx={{ span: { 'borderRadius': '0.375rem' }, 'img:not(.svg)': { filter: lessBlur ? 'blur(1px)' : 'blur(2px)' } }}>
+  <Flex w='100%' h='170px' pos='relative' mt='5px' borderRadius='md' sx={{ span: { 'borderRadius': '0.375rem' }, 'img:not(.svg)': { filter: lessBlur ? 'blur(1px)' : 'blur(2px)' } }}>
     {children}
     <Flex pos='absolute' top='0' bottom='0' left='0' right='0' bg={overlay} zIndex='1' borderRadius='md' />
   </Flex>
 )
-const ImageContribution = ({ children }) => <Text w='100%' mb='20px' mt='8px' fontSize='0.7rem' textAlign='center' color='#565656'>{children}</Text>
+
+const ImageContribution = ({ children }) => <Text w='100%' mb='5px' mt='8px' fontSize='0.7rem' textAlign='center' color='#565656'>{children}</Text>
+
+const SubScore = () => {
+  return (
+    <Flex direction='row' mb='100px' mt='10px' w='100%' p='55px 20px 20px 20px' pos='relative' fontSize='0.9rem' bg='#f8f8f8'>
+      <Flex mr='15px'>
+        <ChakraImage w='40px' h='40px' src='/blog/review/bo-currency.svg'/>
+      </Flex>
+      <Flex direction='column' w='100%'>
+        <Text as='h4' pos='absolute' pl='10px' top='0' left='0' right='0' fontWeight='400' fontSize='1.05rem' color='#2246c7' lineHeight='38px' bg='#cbdaff'><ChakraImage w='24px' h='24px' src='/blog/review/score.svg' display='inline-block' mr='10px' pos='relative' top='5px' />STAGE SCORES</Text>
+        <Flex direction='row' wrap='wrap'>
+          <Flex direction='column' w='57%' borderBottom='1px solid rgb(55, 65, 81)' pb='10px'>
+            <Flex mb='6px'>
+              <Text fontWeight='800'>BUSINESS OPPORTUNITY</Text>
+            </Flex>
+            <Flex mb='6px'>
+              <Text minW='100px'>+ 1000</Text>
+              <Text fontSize='0.8rem'>Supporting any kind of web project</Text>
+            </Flex>
+            <Flex>
+              <Text minW='100px'>+ 100</Text>
+              <Text fontSize='0.8rem'>Specific match for privacy focused sites</Text>
+            </Flex>
+          </Flex>
+        </Flex>
+        <Flex mt='6px' align='center'>
+          <Text fontWeight='bold'  minW='100px' >+ 1100</Text>
+          <Text fontWeight='bold' >BO - Impact Point</Text>
+        </Flex>
+      </Flex>
+    </Flex>
+  )
+}
 
 export default function Post() {
+  const [ rerender, forceRerender ] = useState(false)
   const { isMobile } = useContext(MobileContext)
   const desktopToc = useRef()
   const mobileToc = useRef()
@@ -121,6 +155,14 @@ export default function Post() {
   const tocTarget = useMemo(() => {
     return isMobile ? mobileToc.current : desktopToc.current
   }, [isMobile, mobileToc.current, desktopToc.current])
+
+  useEffect(() => { // on back-navigation the ToC doesn't render because reasons, we need to force a rerender to make it appear.
+    const desktopToC = desktopToc.current
+    const mobileToC = mobileToc.current
+    if (desktopToC || mobileToC) {
+      forceRerender(true)
+    }
+  }, [])
 
   return (
     <PostLayout
@@ -132,6 +174,7 @@ export default function Post() {
       publishDate={POST_DATES.remix.published}
       emphasis
     >
+      {rerender ? <Box pos='absolute' w='0' h='0' bg='transparent' top='-1px' left='-1px'></Box>: null}
       <NextSeo {...postSEO} />
       <>
         <Box w={withToCSectionW}>
@@ -154,7 +197,7 @@ export default function Post() {
             We will follow the <InternalLink href='/roadmap' newTab>Code to Money Roadmap</InternalLink> to walk through the 
             10 stages of the product development lifecycle and explore how much value can Remix provide at each step.
             Are you interested? Then let's get started! <Text as='span' fontFamily='Roboto' fontStyle='italic'>
-              (Aren't you familiar with the Roadmap? Don't worry, I will briefly explain every
+              (If you are not familiar with the Roadmap don't worry, I will briefly explain every
               relevant idea as we go.) </Text>
           </Paragraph>
           <Flex ref={mobileToc} display={tocContainerMobileDisplay} w={tocW} h='365px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
@@ -207,14 +250,14 @@ export default function Post() {
           The core framework design
         </PostHeading>
         <Paragraph>
-          Let's take a look at the technical side first. What are the defining characteristics of Remix?
+          Let's take a look at the fine grained technical detils first. What are the defining characteristics of Remix?
           It's important to know because those make the most significant business-impact-difference when compared
           to alternative soltuions. Here's the list:
           <Flex justify='flex-start'>
             <UnorderedList pl='10px' mx='30px' my='15px' spacing={2} lineHeight={1.4}>
               <ListItem>
-                <Text as='span' fontWeight='bold'>URL based nested routing</Text> à la React Router v6. (supports both
-                filesystem based and custom route defintions)
+                <Text as='span' fontWeight='bold'>URL & layout based nested routing</Text> à la React Router v6. (supports both
+                filesystem defined and custom routes)
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'>Built using- and to encourage the use of web standards</Text> in the client and on the server as well.
@@ -230,7 +273,7 @@ export default function Post() {
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'>UI based code colocation</Text> you can implement the loading, transforming, updating and displaying
-                of data in the same file.
+                of data in the same file. This seems to be a natural extension of the <ExternalLink href='https://adactio.com/journal/14103'>separation of concerns by functionality</ExternalLink> as we progress to the full-stack world.
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'>Automatic route APIs</Text> the routes can automatically handle their data transport between client and
@@ -239,7 +282,7 @@ export default function Post() {
               </ListItem>
             </UnorderedList>
           </Flex>
-          Here are the best benefits of these choices for the users and the developers:
+          Here are the most significant benefits of these choices for the users and the developers:
           <Flex justify='flex-start'>
             <UnorderedList pl='10px' mx='30px' my='15px' spacing={2} lineHeight={1.4}>
               <ListItem>
@@ -281,7 +324,7 @@ export default function Post() {
           It consists of 5 elements that define how well a product will do in terms of
           profit and can be influenced by the tools we use. On the roadmap, I call them "currencies" as we can "exchange" these for
           improved financial gains. One of the main goals of this review is to find out exactly how well can Remix deliver them.
-          <Quote>One of the main goals of this review is to find out exactly how well can Remix deliver these.</Quote>
+          <Quote>One of the main goals of this review is to identify the influence of Remix over the Financial API</Quote>
           <Flex justify='flex-start'>
             <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
               <ListItem>
@@ -327,6 +370,9 @@ export default function Post() {
           give it an as close-to-objective as possible final score.
           Thanks for sticking with me for all the introduction, now let's get started for real!
         </Paragraph>
+        <PostHeading id='idea' mt='15px'>
+          Stage 1: Business Idea
+        </PostHeading>
         <ImageWrapper>
           <Image layout='fill' src='/blog/remix/idea2.jpg' objectFit='cover' objectPosition='0 -177px'/>
           <Flex pos='relative' zIndex='2' margin='0 auto'>
@@ -334,12 +380,11 @@ export default function Post() {
           </Flex>
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@flo_?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Floriane Vita</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
-        <PostHeading id='idea'>
-          Stage 1: Business Idea
-        </PostHeading>
         <Paragraph minorNext>
           <b>Description</b>: The main delivery goal of the project. On the most fundamental level it's a product idea,
           a solution to a real-world problem. In an established project it means new features and improvements.
+          The most relevant technical question is: What are the software qualities our product should have to create
+          the best solution out there?
         </Paragraph>
         <Paragraph minorNext>
           <b>Remix</b>: By now, you all know that Remix is a tool to deliver
@@ -357,12 +402,17 @@ export default function Post() {
         <Paragraph minorNext>
           Where Remix doesn't give you any specialized help are projects that focus on more than HTML content.
           Think in-browser games, data visualization or heavy client-side applications like online image editors.
+          Another out of focus area is purely backend products. Good examples are API-as-a-service providers like Stripe, Cloudinary, etc... 
           This is not a criticism of the framework, it's just defining its scope.
         </Paragraph>
-        <Paragraph minorNext>
+        <Paragraph>
           As a minor plus for business opportunities, its capability to work without JS can make it desirable in
-          nieche products focusing on online privacy.
+          the narrow domain of online privacy centered products where your users are more likely to visit you with JS disabled.
         </Paragraph>
+        <SubScore />
+        <PostHeading id='strategy' mt='15px'>
+          Stage 2: Business Vision & Mission & Strategy
+        </PostHeading>
         <ImageWrapper>
           <Image layout='fill' src='/blog/remix/strategy1.jpg' objectFit='cover' objectPosition='0 -215px'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
@@ -370,9 +420,6 @@ export default function Post() {
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/photos/people' target='_blank'>People photo created by tirachardz - www.freepik.com</a></ImageContribution>
-        <PostHeading id='strategy'>
-          Stage 2: Business Vision & Mission & Strategy
-        </PostHeading>
         <Paragraph minorNext>
           <b>Summary</b>: The main delivery goal of the project. On the most fundamental level it's a product idea, but in an established
           project it means new features.
@@ -396,6 +443,10 @@ export default function Post() {
           or really any world-class brand that can't afford to lose face with a poor user experience.
         </Paragraph>
         <Paragraph minorNext>
+          If some of your user base will be located in 3rd world countires or in general somewhere with low quality internet access
+          the reduced network payload and reduced latency provided by Remix at the Edge will support your customers verry well.
+        </Paragraph>
+        <Paragraph minorNext>
           Thanks to being at the edge and operating as a server it's a powerful tool to serve
           highly dynamic data to the users. This strength comes in handy for projects that do a lot of
           location-based customization like A/B testing, serving different ads or simply Internationalization.
@@ -404,6 +455,9 @@ export default function Post() {
         <Paragraph minorNext>
           But this approach also has the drawback of
         </Paragraph>
+        <PostHeading id='orgproc'>
+          Stage 3: Organization & Processes
+        </PostHeading>
         <ImageWrapper>
           <Image layout='fill' src='/blog/remix/org1.jpg' objectFit='cover' objectPosition='0 -212px'/>
           <Flex pos='relative' zIndex='2' margin='0 auto'>
@@ -411,9 +465,6 @@ export default function Post() {
           </Flex>
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@hugorrocha?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Hugo Rocha</a> on <a href="https://unsplash.com/s/photos/sticky?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
-        <PostHeading id='orgproc'>
-          Stage 3: Organization & Processes
-        </PostHeading>
         <Paragraph>
           Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
           that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
@@ -424,6 +475,9 @@ export default function Post() {
           And how much would that improve our overall customer satisfaction?
           Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
         </Paragraph>
+        <PostHeading id='product'>
+          Stage 4: Product Strategy
+        </PostHeading>
         <ImageWrapper>
           <Image layout='fill' src='/blog/remix/product11.jpg' objectFit='cover' objectPosition='0 -153px'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
@@ -431,9 +485,6 @@ export default function Post() {
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/vectors/infographic' target='_blank'>Infographic vector created by freepik - www.freepik.com</a></ImageContribution>
-        <PostHeading id='product'>
-          Stage 4: Product Strategy
-        </PostHeading>
         <Paragraph>
           Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
           that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
@@ -444,6 +495,9 @@ export default function Post() {
           And how much would that improve our overall customer satisfaction?
           Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
         </Paragraph>
+        <PostHeading id='design'>
+          Stage 5: Product Design
+        </PostHeading>
         <ImageWrapper overlay='#00000066'>
           <Image layout='fill' src='/blog/remix/design2.jpg' objectFit='cover' objectPosition='0 0'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
@@ -451,9 +505,6 @@ export default function Post() {
           </Flex>
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@themephotos?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Theme Photos</a> on <a href="https://unsplash.com/s/photos/design?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
-        <PostHeading id='design'>
-          Stage 5: Product Design
-        </PostHeading>
         <Paragraph>
           Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
           that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
@@ -464,6 +515,9 @@ export default function Post() {
           And how much would that improve our overall customer satisfaction?
           Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
         </Paragraph>
+        <PostHeading id='software'>
+          Stage 6: Sofware Design
+        </PostHeading>
         <ImageWrapper overlay='#00000087'>
           <Image layout='fill' src='/blog/remix/software1.jpg' objectFit='cover' objectPosition='0 -164px'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
@@ -471,9 +525,6 @@ export default function Post() {
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/photos/methodology' target='_blank'>Methodology photo created by rawpixel.com - www.freepik.com</a></ImageContribution>
-        <PostHeading id='software'>
-          Stage 6: Sofware Design
-        </PostHeading>
         <Paragraph>
           Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
           that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
@@ -484,6 +535,9 @@ export default function Post() {
           And how much would that improve our overall customer satisfaction?
           Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
         </Paragraph>
+        <PostHeading id='implementation'>
+          Stage 7: Implementation & QA
+        </PostHeading>
         <ImageWrapper >
           <Image layout='fill' src='/blog/remix/impl2.jpg' objectFit='cover' objectPosition='0 -264px'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
@@ -491,9 +545,6 @@ export default function Post() {
           </Flex>
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@israelandrxde?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Israel Andrade</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
-        <PostHeading id='implementation'>
-          Stage 7: Implementation & QA
-        </PostHeading>
         <Paragraph>
           Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
           that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
@@ -504,6 +555,9 @@ export default function Post() {
           And how much would that improve our overall customer satisfaction?
           Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
         </Paragraph>
+        <PostHeading id='delivery'>
+          Stage 8: Delivery
+        </PostHeading>
         <ImageWrapper lessBlur>
           <Image layout='fill' src='/blog/remix/dv18.jpg' objectFit='cover' objectPosition='0 -119px'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
@@ -511,9 +565,6 @@ export default function Post() {
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://pixabay.com/illustrations/monitor-binary-binary-system-1307227/' target='_blank'>Binary System image from pixabay.com</a></ImageContribution>
-        <PostHeading id='delivery'>
-          Stage 8: Delivery
-        </PostHeading>
         <Paragraph>
           Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
           that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
@@ -524,6 +575,9 @@ export default function Post() {
           And how much would that improve our overall customer satisfaction?
           Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
         </Paragraph>
+        <PostHeading id='operation'>
+          Stage 9: Operation
+        </PostHeading>
         <ImageWrapper >
           <Image layout='fill' src='/blog/remix/operation2.jpg' objectFit='cover' objectPosition='0 -156px'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
@@ -531,9 +585,6 @@ export default function Post() {
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/vectors/internet' target='_blank'>Internet vector created by macrovector - www.freepik.com</a></ImageContribution>
-        <PostHeading id='operation'>
-          Stage 9: Operation
-        </PostHeading>
         <Paragraph>
           Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
           that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
@@ -544,6 +595,9 @@ export default function Post() {
           And how much would that improve our overall customer satisfaction?
           Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
         </Paragraph>
+        <PostHeading id='feedback'>
+          Stage 10: Feedback
+        </PostHeading>
         <ImageWrapper >
           <Image layout='fill' src='/blog/remix/feedback.jpg' objectFit='cover' objectPosition='0 -72px'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
@@ -551,9 +605,6 @@ export default function Post() {
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/vectors/label' target='_blank'>Label vector created by freepik - www.freepik.com</a></ImageContribution>
-        <PostHeading id='feedback'>
-          Stage 10: Feedback
-        </PostHeading>
         <Paragraph>
           Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
           that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
@@ -564,7 +615,8 @@ export default function Post() {
           And how much would that improve our overall customer satisfaction?
           Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
         </Paragraph>
-        Possible downsides
+        <Paragraph>
+          Possible downsides
           <Flex justify='flex-start'>
             <UnorderedList pl='10px' mx='30px' my='15px' spacing={2} lineHeight={1.4}>
               <ListItem>
@@ -576,6 +628,21 @@ export default function Post() {
               </ListItem>
             </UnorderedList>
           </Flex>
+        </Paragraph>
+        <Paragraph>
+          Important Metircs
+          <Flex justify='flex-start'>
+            <UnorderedList pl='10px' mx='30px' my='15px' spacing={2} lineHeight={1.4}>
+              <ListItem>
+                Click through and conversion rate
+              </ListItem>
+              <ListItem>
+                Usability
+              </ListItem>
+            </UnorderedList>
+          </Flex>
+        </Paragraph>
+        
         <Link href="https://imgflip.com/i/64e0m0" mb='35px'>
           <img src="https://i.imgflip.com/64e0m0.jpg" title="Brace yourselves meme adopted to Remix"/>
         </Link>
