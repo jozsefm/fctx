@@ -114,36 +114,129 @@ const ImageWrapper = ({ children, overlay = '#00000038', lessBlur = false }) => 
 
 const ImageContribution = ({ children }) => <Text w='100%' mb='5px' mt='8px' fontSize='0.7rem' textAlign='center' color='#565656'>{children}</Text>
 
-const SubScore = () => {
+const SubScore = ({ data }) => {
   return (
-    <Flex direction='row' mb='100px' mt='10px' w='100%' p='55px 20px 20px 20px' pos='relative' fontSize='0.9rem' bg='#f8f8f8'>
-      <Flex mr='15px'>
-        <ChakraImage w='40px' h='40px' src='/blog/review/bo-currency.svg'/>
-      </Flex>
-      <Flex direction='column' w='100%'>
-        <Text as='h4' pos='absolute' pl='10px' top='0' left='0' right='0' fontWeight='400' fontSize='1.05rem' color='#2246c7' lineHeight='38px' bg='#cbdaff'><ChakraImage w='24px' h='24px' src='/blog/review/score.svg' display='inline-block' mr='10px' pos='relative' top='5px' />STAGE SCORES</Text>
-        <Flex direction='row' wrap='wrap'>
-          <Flex direction='column' w='57%' borderBottom='1px solid rgb(55, 65, 81)' pb='10px'>
-            <Flex mb='6px'>
-              <Text fontWeight='800'>BUSINESS OPPORTUNITY</Text>
+    <Flex direction='row' mb='50px' mt='10px' w='100%' p='55px 20px 20px 20px' pos='relative' fontSize='0.9rem' bg='#f8f8f8'>
+      {data.results.map((result, i) => { // index is fine as this is a static list
+        return (
+          <Flex key={i} w={data.results.length === 1 ? '100%' : '50%'}>
+            <Flex mr='15px'>
+              <ChakraImage w='40px' h='40px' src={`/blog/review/${result.type.toLocaleLowerCase()}-currency.svg`}/>
             </Flex>
-            <Flex mb='6px'>
-              <Text minW='100px'>+ 1000</Text>
-              <Text fontSize='0.8rem'>Supporting any kind of web project</Text>
-            </Flex>
-            <Flex>
-              <Text minW='100px'>+ 100</Text>
-              <Text fontSize='0.8rem'>Specific match for privacy focused sites</Text>
+            <Flex direction='column' w='100%'>
+              <Text as='h4' pos='absolute' pl='10px' top='0' left='0' right='0' fontWeight='400' fontSize='1.05rem' color='#2246c7' lineHeight='38px' bg='#cbdaff'><ChakraImage w='24px' h='24px' src='/blog/review/score.svg' display='inline-block' mr='10px' pos='relative' top='5px' />{data.stage}. STAGE SCORES</Text>
+                <Flex direction='row' wrap='wrap'  h='100%'vb >
+                  <Flex direction='column' w='100%' borderBottom='1px solid rgb(55, 65, 81)' pb='10px'>
+                    <Flex mb='6px'>
+                      <Text fontWeight='800'>{stageNameMap[result.type]}</Text>
+                    </Flex>
+                    {result.scores.map((score, i) => {
+                      return (
+                        <Flex key={i} mb='6px'>
+                          <Text minW='13px'  fontWeight={score.value < 0 ? '800' : null }>
+                            {`${score.value >= 0 ? '+' : '-'}`}
+                          </Text>
+                          <Text minW='62px'>{`${Math.abs(score.value)}`}</Text>
+                          <Text fontSize='0.8rem'>{score.desc}</Text>
+                        </Flex>
+                      )
+                    })}
+                  </Flex>
+                </Flex>
+                <Flex mt='6px' align='center'>
+                  <Text minW='13px'>{result.total >= 0 ? '+' : '-'}</Text>
+                  <Text minW='62px'>{result.total}</Text>
+                  <Text fontWeight='bold'>{result.type} - Impact Point</Text>
+                </Flex>
             </Flex>
           </Flex>
-        </Flex>
-        <Flex mt='6px' align='center'>
-          <Text fontWeight='bold'  minW='100px' >+ 1100</Text>
-          <Text fontWeight='bold' >BO - Impact Point</Text>
-        </Flex>
-      </Flex>
+        )
+      })}
     </Flex>
   )
+}
+
+const stageNameMap = {
+  BO: 'BUSINESS OPPORTUNITY',
+  CX: 'CUSTOMER EXPERIENCE',
+}
+
+const stage1score = {
+  stage: 1,
+  results: [
+    {
+      type: 'BO',
+      scores: [
+        {
+          value: 1000,
+          desc: 'Supporting any kind of web project'
+        },
+        {
+          value: 100,
+          desc: 'Optimal for working with highly dynamic or frequently updated data'
+        },
+        {
+          value: -100,
+          desc: 'Not ideal for static sites or very infrequently updated data'
+        },
+        {
+          value: 100,
+          desc: 'Good match for behind-authentication apps'
+        },
+        {
+          value: 100,
+          desc: 'Specific match for privacy focused sites'
+        },
+      ],
+      total: 1300
+    }
+  ]
+}
+
+const stage2score = {
+  stage: 2,
+  results: [
+    {
+      type: 'BO',
+      scores: [
+        {
+          value: 500,
+          desc: 'Optimal for global or large scale operations'
+        },
+        {
+          value: -500,
+          desc: "Can't shine on internal tools and local / small nation projects"
+        },
+        {
+          value: 100,
+          desc: 'Optimal for loading speed sensitive products'
+        },
+        {
+          value: 100,
+          desc: 'Optimal in low connection quality areas'
+        },
+      ],
+      total: 200
+    },
+    {
+      type: 'CX',
+      scores: [
+        {
+          value: 200,
+          desc: 'Big plus for Usability on bad network connections'
+        },
+        {
+          value: 100,
+          desc: 'Big plus for Usability from loading speed'
+        },
+        {
+          value: 100,
+          desc: 'Better chances at the Awareness stage of the customer lifecycle'
+        },
+      ],
+      total: 400
+    }
+  ]
 }
 
 export default function Post() {
@@ -250,7 +343,7 @@ export default function Post() {
           The core framework design
         </PostHeading>
         <Paragraph>
-          Let's take a look at the fine grained technical detils first. What are the defining characteristics of Remix?
+          Let's take a look at the fine grained technical details first. What are the defining characteristics of Remix?
           It's important to know because those make the most significant business-impact-difference when compared
           to alternative soltuions. Here's the list:
           <Flex justify='flex-start'>
@@ -291,7 +384,7 @@ export default function Post() {
                 and can selectively handle only the components that will differ after navigation. All this leads to drastically reduced network payload.
               </ListItem>
               <ListItem>
-                Remix can automatically keep all of the nested routes' data in sync after mutations by knowing about their dependencies and when to refetch
+                Remix can automatically keep all of the nested routes' data in sync after mutations by knowing about their dependencies and when to revalidate
                 them.
               </ListItem>
               <ListItem>
@@ -384,7 +477,7 @@ export default function Post() {
           <b>Description</b>: The main delivery goal of the project. On the most fundamental level it's a product idea,
           a solution to a real-world problem. In an established project it means new features and improvements.
           The most relevant technical question is: What are the software qualities our product should have to create
-          the best solution out there?
+          the best solution out there? (Problem focus)
         </Paragraph>
         <Paragraph minorNext>
           <b>Remix</b>: By now, you all know that Remix is a tool to deliver
@@ -401,15 +494,30 @@ export default function Post() {
         </Paragraph>
         <Paragraph minorNext>
           Where Remix doesn't give you any specialized help are projects that focus on more than HTML content.
-          Think in-browser games, data visualization or heavy client-side applications like online image editors.
-          Another out of focus area is purely backend products. Good examples are API-as-a-service providers like Stripe, Cloudinary, etc... 
-          This is not a criticism of the framework, it's just defining its scope.
+          Think in-browser games, data visualization or applications with lots of client-side logic like spreadsheet or rich text editors.
+          Another out of focus area is purely backend products. Good examples are API-as-a-service businesses like Stripe, Cloudinary, etc... 
+          This is not a criticism of the framework, it's just defining its scope. Plus this is in-line with the standard
+          features of frameworks of this category.
+        </Paragraph>
+        <Paragraph minorNext>
+          Thanks to fully supporting edge infrastructure and operating as a server it's a powerful tool to serve
+          highly dynamic data to the users. This strength comes in handy for projects that do a lot of
+          location-based customization like A/B testing, serving personalized ads or simply Internationalization,
+          even if otherwise all the site is a landing page. It's archnitecture is also a good fit for apps mostly
+          behind authenticaton where you have to ensure each pageview is done by a logged in user.
+        </Paragraph>
+        <Paragraph minorNext>
+          But this approach makes Remix a not particularly good fit for public, mostly static and rarely updated content.
+          (Rare means, the the frequency of deployments doesn't lead to costs comparable to operating a Remix based project.)
+          It can serve these as well with no problem, and beacuse Remix is marketing for developers it will surely be used for these
+          kinds of projects, but it's strengths can't really shine there. Alternative solutions can offset some of the
+          downsides of Remix we will discover a few more stages further.
         </Paragraph>
         <Paragraph>
           As a minor plus for business opportunities, its capability to work without JS can make it desirable in
           the narrow domain of online privacy centered products where your users are more likely to visit you with JS disabled.
         </Paragraph>
-        <SubScore />
+        <SubScore data={stage1score}/>
         <PostHeading id='strategy' mt='15px'>
           Stage 2: Business Vision & Mission & Strategy
         </PostHeading>
@@ -421,40 +529,44 @@ export default function Post() {
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/photos/people' target='_blank'>People photo created by tirachardz - www.freepik.com</a></ImageContribution>
         <Paragraph minorNext>
-          <b>Summary</b>: The main delivery goal of the project. On the most fundamental level it's a product idea, but in an established
-          project it means new features.
+          <b>Description</b>: The long and middle-term goals of the company. Our interest is at the strategy level. The most important
+          factors we should gather here are: The specific user types/groups we are targeting right now and what makes each of them happy?
+          We should then further infer the necessary technical properties to reach and satisfy them. (Customer satisfaction focus)
+          The other, usual components of IT strategy are specific goal to increase revenue or decrease costs.
+          We should understand the high level technical factors that play into each.
         </Paragraph>
         <Paragraph minorNext>
           <b>Remix</b>:The relevant characteristics of Remix in this regard are that it's built to leverage edge technology
           and it's focus on providing as-fast-as-possible loading speeds. Why?
-          Because your business case should be able to benefit from these to realize the most significant benefits of using Remix. 
+          Because your business should be able to benefit from these to realize the most significant benefits of using Remix. 
         </Paragraph>
         <Paragraph minorNext>
           If your customer base is strictly located in a geographical region that one or two data centers can typically cover,
           it doesn't make any sense to deploy your site around the world. This includes projects for any kind of local businesses and
-          organizations, or even national corporations and governments in smaller countries.
+          organizations, or even national corporations and governments in smaller countries but also company internal tools.
         </Paragraph>
         <Paragraph minorNext>
-          So Remix really shines on projects that serve a geographically large earea, the best if it's a global product.
+          So Remix really shines on projects that serve a geographically large area, the best if it's a global product.
           Ideally your business should be able to financially benefit from the fast loading speed of your site.
           While it's generally a good thing for any web product, there are businesses especially sensitive in this regard.
           Good examples are global e-commerce sites, primarily engagement based products (offering valuable information to
-          the visitors with often an ad-based business model)
+          the visitors while operating from ad-based revenue: news, social-media, blogs, reviews, etc...)
           or really any world-class brand that can't afford to lose face with a poor user experience.
         </Paragraph>
         <Paragraph minorNext>
           If some of your user base will be located in 3rd world countires or in general somewhere with low quality internet access
-          the reduced network payload and reduced latency provided by Remix at the Edge will support your customers verry well.
+          the reduced network payload and reduced latency provided by Remix at the edge will support your customers very well.
         </Paragraph>
         <Paragraph minorNext>
-          Thanks to being at the edge and operating as a server it's a powerful tool to serve
-          highly dynamic data to the users. This strength comes in handy for projects that do a lot of
-          location-based customization like A/B testing, serving different ads or simply Internationalization.
-          It's also ideal for apps mostly behind authenticaton.
+          When the stategy involves improving customer experience, user engagement, of similar fine-grained metrics like conversion-rate,
+          products can usually benefit from the snappy loading or optimistic UI updates Remix can help you deliver. 
         </Paragraph>
         <Paragraph minorNext>
-          But this approach also has the drawback of
+          On the other hand when the strategic goals include optimizing production costs, Remix, simply because it's relatively
+          new is a risky choice. We have no examples how it works out at scale in large organizations. However by the end of the review
+          you will have a general sense about the likely outcomes.
         </Paragraph>
+        <SubScore data={stage2score}/>
         <PostHeading id='orgproc'>
           Stage 3: Organization & Processes
         </PostHeading>
@@ -586,6 +698,11 @@ export default function Post() {
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/vectors/internet' target='_blank'>Internet vector created by macrovector - www.freepik.com</a></ImageContribution>
         <Paragraph>
+          Remix can act as it's own CDN which means it's you who has to operate a CDN. Of course most of it is automated by the infrastructure providers
+          but nonetheless it's another consideration you have to handle.
+          
+          It's most powerful at serving high-traffic sites, as the benefits of the edge are diminishing if your user base is consistently small.
+
           Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
           that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
           and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
@@ -626,6 +743,19 @@ export default function Post() {
               <ListItem>
                 Costs: running at the edge and servig cached content from a DB creates execution costs. static resources served from a CDN doesn't.
               </ListItem>
+              <ListItem>
+                Fine grained client side logic: Using Redux is discouraged which is all right until most of your data
+                lives on the server (CRUD et al) so the build-in loader/action functions can take care of them.
+                I'm not sure how much you actually <ExternalLink href='https://remix.run/docs/en/v1/guides/data-loading#data-libraries'>lose out</ExternalLink> of
+                the optimization Remix provides if you still add Redux or similiar solutions into "the mix".
+                Because client-side logic heavy apps will need them, it's nice to organize even those state transitions around
+                state management for easy understandability.
+                Does this mean Remix is best suited for CRUD-like apps?
+              </ListItem>
+              <ListItem>
+                Scalability of form based data handling. Forms can and ofthen get very complex. How does the automatic handling
+                works out in that case?
+              </ListItem>
             </UnorderedList>
           </Flex>
         </Paragraph>
@@ -642,7 +772,12 @@ export default function Post() {
             </UnorderedList>
           </Flex>
         </Paragraph>
-        
+        <PostHeading id='summary'>
+          Summary
+        </PostHeading>
+        <Paragraph>
+          Best suited for global startups.
+        </Paragraph>
         <Link href="https://imgflip.com/i/64e0m0" mb='35px'>
           <img src="https://i.imgflip.com/64e0m0.jpg" title="Brace yourselves meme adopted to Remix"/>
         </Link>

@@ -4322,6 +4322,11 @@ cross-spawn@^7.0.0:
     shebang-command "^2.0.0"
     which "^2.0.1"
 
+crypto-aes-gcm@^1.1.0:
+  version "1.1.0"
+  resolved "https://registry.yarnpkg.com/crypto-aes-gcm/-/crypto-aes-gcm-1.1.0.tgz#097dc4c2815467fef5655c39c47630598e77f30c"
+  integrity sha512-M09pzV9SxUhy7YLx2AhZWD+wn8/mr5bzzqzMOK39yD0U/9qL6EQ5y3iFjVl2b2TPFicI+ioPxyv63ZjbYrTm4Q==
+
 crypto-browserify@3.12.0:
   version "3.12.0"
   resolved "https://registry.yarnpkg.com/crypto-browserify/-/crypto-browserify-3.12.0.tgz#396cf9f3137f03e4b8e532c58f698254e00f80ec"

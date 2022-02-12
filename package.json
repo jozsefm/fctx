@@ -27,6 +27,7 @@
     "burner-email-providers": "^1.0.38",
     "classnames": "^2.2.6",
     "commentbox.io": "^2.1.0",
+    "crypto-aes-gcm": "^1.1.0",
     "crypto-js": "^4.0.0",
     "discord-api-types": "^0.22.0",
     "email-validator-pro": "^1.0.1",
