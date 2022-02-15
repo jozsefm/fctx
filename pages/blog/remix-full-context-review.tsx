@@ -71,6 +71,12 @@ const tocItemHoverStyle = {
   fontWeight: '500'
 }
 
+const Code = ({children}) => {
+  return <Box display='inline-block' bg='#ebebeb' color='#e30000' px='0.3rem' borderRadius='md'>
+    <code>{children}</code>
+  </Box>
+}
+
 const InternalLink = ({children, href, newTab = false}) => {
   return <Link
     href={href}
@@ -116,19 +122,19 @@ const ImageContribution = ({ children }) => <Text w='100%' mb='5px' mt='8px' fon
 
 const SubScore = ({ data }) => {
   return (
-    <Flex direction='row' mb='50px' mt='10px' w='100%' p='55px 20px 20px 20px' pos='relative' fontSize='0.9rem' bg='#f8f8f8'>
+    <Flex direction='row' mb='50px' mt='10px' w='100%' p='35px 20px 0 20px' pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' >
       {data.results.map((result, i) => { // index is fine as this is a static list
         return (
-          <Flex key={i} w={data.results.length === 1 ? '100%' : '50%'}>
+          <Flex key={i} w={data.results.length === 1 ? '100%' : '50%'} mt='15px' mb='20px'>
             <Flex mr='15px'>
               <ChakraImage w='40px' h='40px' src={`/blog/review/${result.type.toLocaleLowerCase()}-currency.svg`}/>
             </Flex>
             <Flex direction='column' w='100%'>
-              <Text as='h4' pos='absolute' pl='10px' top='0' left='0' right='0' fontWeight='400' fontSize='1.05rem' color='#2246c7' lineHeight='38px' bg='#cbdaff'><ChakraImage w='24px' h='24px' src='/blog/review/score.svg' display='inline-block' mr='10px' pos='relative' top='5px' />{data.stage}. STAGE SCORES</Text>
-                <Flex direction='row' wrap='wrap'  h='100%'vb >
+              <Text as='h4' pos='absolute' pl='10px' top='0' left='0' right='0' fontWeight='400' fontSize='1.05rem' color='#2246c7' lineHeight='38px' bg='#cbdaff'><ChakraImage w='24px' h='24px' src='/blog/review/score.svg' display='inline-block' mr='10px' pos='relative' top='5px' />STAGE {data.stage}. SCORES</Text>
+                <Flex direction='row' h='100%'vb >
                   <Flex direction='column' w='100%' borderBottom='1px solid rgb(55, 65, 81)' pb='10px'>
                     <Flex mb='6px'>
-                      <Text fontWeight='800'>{stageNameMap[result.type]}</Text>
+                      <Text fontWeight='800' pt='10px'>{stageNameMap[result.type]}</Text>
                     </Flex>
                     {result.scores.map((score, i) => {
                       return (
@@ -145,7 +151,7 @@ const SubScore = ({ data }) => {
                 </Flex>
                 <Flex mt='6px' align='center'>
                   <Text minW='13px'>{result.total >= 0 ? '+' : '-'}</Text>
-                  <Text minW='62px'>{result.total}</Text>
+                  <Text minW='62px'>{Math.abs(result.total)}</Text>
                   <Text fontWeight='bold'>{result.type} - Impact Point</Text>
                 </Flex>
             </Flex>
@@ -159,6 +165,9 @@ const SubScore = ({ data }) => {
 const stageNameMap = {
   BO: 'BUSINESS OPPORTUNITY',
   CX: 'CUSTOMER EXPERIENCE',
+  CO: 'COSTS',
+  PR: 'PRODUCTIVITY',
+  UT: 'UTILIZATION',
 }
 
 const stage1score = {
@@ -172,12 +181,12 @@ const stage1score = {
           desc: 'Supporting any kind of web project'
         },
         {
-          value: 100,
-          desc: 'Optimal for working with highly dynamic or frequently updated data'
+          value: 500,
+          desc: 'Optimal for working with highly dynamic or frequently updated content'
         },
         {
-          value: -100,
-          desc: 'Not ideal for static sites or very infrequently updated data'
+          value: -500,
+          desc: 'Not ideal for static sites or infrequently updated content'
         },
         {
           value: 100,
@@ -188,7 +197,7 @@ const stage1score = {
           desc: 'Specific match for privacy focused sites'
         },
       ],
-      total: 1300
+      total: 1200
     }
   ]
 }
@@ -227,7 +236,7 @@ const stage2score = {
         },
         {
           value: 100,
-          desc: 'Big plus for Usability from loading speed'
+          desc: 'Improved Usability thanks to fast loading and update speeds'
         },
         {
           value: 100,
@@ -235,6 +244,70 @@ const stage2score = {
         },
       ],
       total: 400
+    },
+    {
+      type: 'CO',
+      scores: [
+        {
+          value: -200,
+          desc: 'Early adoption is risky for projects looking for long-term cost reductions'
+        },
+      ],
+      total: -200
+    }
+  ]
+}
+
+const stage3score = {
+  stage: 3,
+  results: [
+    {
+      type: 'PR',
+      scores: [
+        {
+          value: 500,
+          desc: 'The variety of deployment targets offers an optinon for most projects that fits into their processes'
+        },
+        {
+          value: 50,
+          desc: 'A fresh start levels the playing field and opens up opportunities to keep more employees happy'
+        },
+        {
+          value: -100,
+          desc: "If you struggle with process quality don't adpot a tool that has no battle tested best practices"
+        },
+      ],
+      total: 450
+    },
+    {
+      type: 'UT',
+      scores: [
+        {
+          value: 1000,
+          desc: 'A match made in heaven for efficient fullstack development => efficient processes'
+        },
+      ],
+      total: 1000
+    },
+  ]
+}
+
+const stage4score = {
+  stage: 4,
+  results: [
+    {
+      type: 'PR',
+      scores: [
+        {
+          value: 300,
+          desc: 'Offers efficient tools and convention to work with primarily backend/DB data'
+        },
+        {
+          value: -200,
+          desc: 'Troublesome to integrate with complex client-side data processing (libraries)'
+        },
+      ],
+      total: 100
     }
   ]
 }
@@ -445,15 +518,15 @@ export default function Post() {
         </Paragraph>
         <Paragraph minorNext>
           It might not be obvious from this very basic explanation, but the nice thing about the Financial API is that it's all encompassing.
-          It covers every possible way how the technical aspects of software development influence business results. At the end of the
+          It covers every possible way how the technical aspects of software development can influence business results. At the end of the
           review I will summarize all the related metrics and factors that Remix can affect.
           <Quote noMb>At the end of the review I will summarize every business metric and factor that Remix can influence.</Quote>
         </Paragraph>
         <Paragraph minorNext>
           <b>Impact points</b>: An exponential scale of 1, 10, 100, 1000 that signifies the relative impact of some technical property over
           the elements of the Financial API. I will define the baselines for every API component as we go. Even though it will help you
-          to understand the strengths and weaknesses of Remix in a given context, these scores are most beneficial when used for comparing alternative
-          solutions to your problems.
+          to understand the strengths and weaknesses of Remix in a general, the significance of the rated factors changes on a per project basis
+          so their score should be adjusted to your specific context if you are useing this review for adoption decisions.
         </Paragraph>
         <Paragraph>
           <b>Code to Money Roadmap</b>: It's simply a tour around the software development lifecycle that
@@ -474,7 +547,7 @@ export default function Post() {
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@flo_?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Floriane Vita</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
         <Paragraph minorNext>
-          <b>Description</b>: The main delivery goal of the project. On the most fundamental level it's a product idea,
+          <b>Short description</b>: The main delivery goal of the project. On the most fundamental level it's a product idea,
           a solution to a real-world problem. In an established project it means new features and improvements.
           The most relevant technical question is: What are the software qualities our product should have to create
           the best solution out there? (Problem focus)
@@ -497,11 +570,11 @@ export default function Post() {
           Think in-browser games, data visualization or applications with lots of client-side logic like spreadsheet or rich text editors.
           Another out of focus area is purely backend products. Good examples are API-as-a-service businesses like Stripe, Cloudinary, etc... 
           This is not a criticism of the framework, it's just defining its scope. Plus this is in-line with the standard
-          features of frameworks of this category.
+          feature set of frameworks of this category.
         </Paragraph>
         <Paragraph minorNext>
           Thanks to fully supporting edge infrastructure and operating as a server it's a powerful tool to serve
-          highly dynamic data to the users. This strength comes in handy for projects that do a lot of
+          highly dynamic content to the users. This strength comes in handy for projects that do a lot of
           location-based customization like A/B testing, serving personalized ads or simply Internationalization,
           even if otherwise all the site is a landing page. It's archnitecture is also a good fit for apps mostly
           behind authenticaton where you have to ensure each pageview is done by a logged in user.
@@ -509,7 +582,7 @@ export default function Post() {
         <Paragraph minorNext>
           But this approach makes Remix a not particularly good fit for public, mostly static and rarely updated content.
           (Rare means, the the frequency of deployments doesn't lead to costs comparable to operating a Remix based project.)
-          It can serve these as well with no problem, and beacuse Remix is marketing for developers it will surely be used for these
+          It can serve these as well with no problem, and beacuse Remix is marketed for developers it will surely be used for these
           kinds of projects, but it's strengths can't really shine there. Alternative solutions can offset some of the
           downsides of Remix we will discover a few more stages further.
         </Paragraph>
@@ -529,10 +602,10 @@ export default function Post() {
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/photos/people' target='_blank'>People photo created by tirachardz - www.freepik.com</a></ImageContribution>
         <Paragraph minorNext>
-          <b>Description</b>: The long and middle-term goals of the company. Our interest is at the strategy level. The most important
+          <b>Short description</b>: The long and middle-term goals of the company. Our interest is at the strategy level. The most important
           factors we should gather here are: The specific user types/groups we are targeting right now and what makes each of them happy?
           We should then further infer the necessary technical properties to reach and satisfy them. (Customer satisfaction focus)
-          The other, usual components of IT strategy are specific goal to increase revenue or decrease costs.
+          The other, usual components of IT strategy are the specific goals to increase revenue or decrease costs.
           We should understand the high level technical factors that play into each.
         </Paragraph>
         <Paragraph minorNext>
@@ -558,8 +631,8 @@ export default function Post() {
           the reduced network payload and reduced latency provided by Remix at the edge will support your customers very well.
         </Paragraph>
         <Paragraph minorNext>
-          When the stategy involves improving customer experience, user engagement, of similar fine-grained metrics like conversion-rate,
-          products can usually benefit from the snappy loading or optimistic UI updates Remix can help you deliver. 
+          When the stategy involves improving revenue through customer experience, user engagement, or similar fine-grained metrics like
+          conversion-rate, products can usually benefit from the snappy loading or optimistic UI updates Remix can help you deliver. 
         </Paragraph>
         <Paragraph minorNext>
           On the other hand when the strategic goals include optimizing production costs, Remix, simply because it's relatively
@@ -571,24 +644,45 @@ export default function Post() {
           Stage 3: Organization & Processes
         </PostHeading>
         <ImageWrapper>
-          <Image layout='fill' src='/blog/remix/org1.jpg' objectFit='cover' objectPosition='0 -212px'/>
+          <Image layout='fill' src='/blog/remix/org1.jpg' objectFit='cover' objectPosition='0 -212px'/>   
           <Flex pos='relative' zIndex='2' margin='0 auto'>
             <Image className='svg' width='90px' height='90px' src='/blog/remix/org.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@hugorrocha?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Hugo Rocha</a> on <a href="https://unsplash.com/s/photos/sticky?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
-        <Paragraph>
-          Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
-          that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
-          and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
-          How can I explain to the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
-          technical properties bring to the table from the business point of view. How am I supposed to tell if React or Vue will offer a better user experience for our target audience?
-          Or how would they affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
-          And how much would that improve our overall customer satisfaction?
-          Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
+        <Paragraph minorNext>
+          <b>Short description</b>: This stage is concerned with the setup of roles and responsibilities inside the
+          company/department/project and the breakdown and scheduling of tasks. Our technical interest is about
+          finding properties of the tools that influence the efficiency of these functions. (Process focus)
+          There are 2 main components of process performance, the achievable level of control and the amount of generated wastes.
+          All of this will turn into increased productivity and utilization and increased profits and reduced costs in the end.
         </Paragraph>
+        <Paragraph minorNext>
+          <b>Remix</b>: Many process related aspects of Remix are dependent on the deployment target, specifically the
+          integrations it provides. The real goal here is to choose the infrastructure and workflow that minizes process
+          wastes like overdelivering, waiting or inventory. Without going into the details here, these mean you should
+          not set up a complex system if the project needs don't justify it.
+        </Paragraph>
+        <Paragraph minorNext>
+          Remix with its data handling capabilities, <ExternalLink href='https://kentcdodds.com/blog/how-i-built-a-modern-website-in-2021#database-interaction-with-prisma'>paired</ExternalLink> with modern tools like <ExternalLink href='https://www.prisma.io/'>Prisma</ExternalLink>, is uniquely
+          positioned to support full stack development. That helps in eliminating process wastes like
+          underutilization, defects, motion and waiting. That means if your developers have the right skillset, you can
+          work more efficiently by removing the overhead generated by a split BE/FE setup. 
+        </Paragraph>
+        <Paragraph minorNext>
+          On the other hand, if you struggle to establish standards and conventions on a project it's not a wise choice
+          to adopt a tool where the best practices haven't surfaced yet. It's not a Remix specific concern, it's the same with
+          just about any new technology.
+        </Paragraph>
+        <Paragraph minorNext>
+          Aodpting a new technology however offers the opportunity to step up any competent programmer into a lead
+          position without offsetting colleagues with many years of experience with another alternative solution.
+          It might be just the right step from an organizational perspective to keep employees engaged and loyal
+          or to balance some power struggles.
+        </Paragraph>
+        <SubScore data={stage3score}/>
         <PostHeading id='product'>
-          Stage 4: Product Strategy
+          Stage 4: Product Strategy & Roadmap
         </PostHeading>
         <ImageWrapper>
           <Image layout='fill' src='/blog/remix/product11.jpg' objectFit='cover' objectPosition='0 -153px'/>
@@ -597,16 +691,33 @@ export default function Post() {
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/vectors/infographic' target='_blank'>Infographic vector created by freepik - www.freepik.com</a></ImageContribution>
-        <Paragraph>
-          Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
-          that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
-          and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
-          How can I explain to the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
-          technical properties bring to the table from the business point of view. How am I supposed to tell if React or Vue will offer a better user experience for our target audience?
-          Or how would they affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
-          And how much would that improve our overall customer satisfaction?
-          Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
+        <Paragraph minorNext>
+          <b>Short description</b>: Researching and defining the high level goals of the product development and the strategic/feature roadmap.
+          From the developer perspective we are interested in finding the technology properties that might constraint what kind of features
+          are efficient to implement, and on a project, make sure the roadmap takes these into account.
         </Paragraph>
+        <Paragraph minorNext>
+          <b>Remix</b>: Here we will dive deeper into the only limitation of the Remix architecture that
+          you should take into consideration when assessing the required development effort.
+        </Paragraph>
+        <Paragraph minorNext>
+          There's only a <ExternalLink href='https://remix.run/docs/en/v1.1.3/guides/data-loading#data-libraries'>slight hint</ExternalLink> in the docs
+          about this concern:
+          <Quote>If you're using global state management libraries like redux, primarily for interacting with data on the server, it's also unlikely you'll need those.</Quote>
+          This means that the Remix data conventions are best suited to handle data that lives on the server.
+          Most typical business applications fall into this category. However, when you need to manage complex, global data
+          on the client side you need to feed it "from Remix" and if you want to keep using the frameworkd creaeted toute APIs, you
+          have to manually hook up with them. This can possibly become burdensome because Remix can't offer a lot of it's built-in
+          optimizations in this case like doing server side rendering or automatically ensuring data on the UI is in sync with the data on the server,
+          among many others.
+        </Paragraph>
+        <Paragraph minorNext>
+          I have not tried to handle this kind of situation in practice but I think the most annoying part is that the only way to update data
+          without a <Code>form</Code> in Remix is the <Code>useFetcher</Code> hook and it's a hook. You can only use it inside React components
+          which might make it really awkward to use the framework provided loaders/actions from Redux actions for example or anything that lives
+          outside of the UI.
+        </Paragraph>
+        <SubScore data={stage4score}/>
         <PostHeading id='design'>
           Stage 5: Product Design
         </PostHeading>
@@ -677,15 +788,56 @@ export default function Post() {
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://pixabay.com/illustrations/monitor-binary-binary-system-1307227/' target='_blank'>Binary System image from pixabay.com</a></ImageContribution>
-        <Paragraph>
-          Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
-          that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
-          and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
-          How can I explain to the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
-          technical properties bring to the table from the business point of view. How am I supposed to tell if React or Vue will offer a better user experience for our target audience?
-          Or how would they affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
-          And how much would that improve our overall customer satisfaction?
-          Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
+        <Paragraph minorNext>
+          <b>Remix</b>: Because Remix is quite environment agnostic in nature it has high chances of fitting into
+          your established workflows and current employee know-how. For new projects, it opens up many possible
+          infrastructure providers to choose from, so you have high chances to find one that's aligned with your needs.
+        </Paragraph>
+        <Paragraph minorNext>
+          Based on the <ExternalLink href='https://remix.run/docs/en/v1/other-api/adapter'>docs</ExternalLink> Remix currently supports running in:
+          <Flex justify='flex-start' mt='10px'>
+            <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
+              <ListItem>
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://expressjs.com/'>Express</ExternalLink></Text>: The standard Node.js server.
+                Good for standalone servers, running in container services like Docker and any kind of host that supports it.
+                Offers the highest level of control over where and how you deploy it, but the least Edge-y solution. :) 
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://arc.codes/'>Architect</ExternalLink></Text>: A tool to deploy cloud-function based web apps to AWS.
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://vercel.com'>Vercel</ExternalLink></Text>: Integrated serverless infrastructure, CDN, build & deployment tool from the creators of Next.js
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://netlify.com'>Netlify</ExternalLink></Text>: The same type of Jamstack focused integrated service as Vercel
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://workers.cloudflare.com/'>Cloudflare Workers</ExternalLink></Text>: Lightweight, low-cost but powerful serverless infrastructure
+              </ListItem>
+            </UnorderedList>
+          </Flex>
+        </Paragraph>
+        <Paragraph minorNext>
+          Through community Discord there's support for deploying to:
+          <Flex justify='flex-start' mt='10px'>
+            <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
+              <ListItem>
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://expressjs.com/'>Express</ExternalLink></Text>: The standard Node.js server
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://arc.codes/'>Architect</ExternalLink></Text>: A tool to deploy cloud-function based web apps to AWS.
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://vercel.com'>Vercel</ExternalLink></Text>: Integrated serverless infrastructure, CDN, build & deployment tool from the creators of Next.js
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://netlify.com'>Netlify</ExternalLink></Text>: The same type of Jamstack focused integrated service as Vercel
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://workers.cloudflare.com/'>Cloudflare Workers</ExternalLink></Text>: Lightweight, low-cost but powerful serverless infrastructure
+              </ListItem>
+            </UnorderedList>
+          </Flex>
         </Paragraph>
         <PostHeading id='operation'>
           Stage 9: Operation
