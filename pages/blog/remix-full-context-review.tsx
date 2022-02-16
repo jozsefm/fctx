@@ -276,15 +276,19 @@ const stage3score = {
           value: -100,
           desc: "If you struggle with process quality don't adpot a tool that has no battle tested best practices"
         },
+        {
+          value: 100,
+          desc: "A match made in heaven for efficient fullstack development => improved developer productivity"
+        },
       ],
-      total: 450
+      total: 550
     },
     {
       type: 'UT',
       scores: [
         {
           value: 1000,
-          desc: 'A match made in heaven for efficient fullstack development => efficient processes'
+          desc: 'A match made in heaven for efficient fullstack development => high utilization of developers'
         },
       ],
       total: 1000
@@ -308,6 +312,54 @@ const stage4score = {
         },
       ],
       total: 100
+    }
+  ]
+}
+
+const stage5score = {
+  stage: 5,
+  results: [
+    {
+      type: 'PR',
+      scores: [
+        {
+          value: 800,
+          desc: 'Premade UI resources are available for most common project needs'
+        },
+        {
+          value: 200,
+          desc: 'Integration options with the dominant design tools'
+        },
+        {
+          value: 200,
+          desc: 'Dedicated tooling for fast UI deign & development'
+        },
+        {
+          value: 50,
+          desc: 'Remix 💗 Tailwind'
+        },
+      ],
+      total: 1250
+    },
+    {
+      type: 'UT',
+      scores: [
+        {
+          value: 500,
+          desc: 'With the right skills and processes some tools can enable your designers to contribute into development'
+        },
+      ],
+      total: 500
+    },
+    {
+      type: 'CO',
+      scores: [
+        {
+          value: 500,
+          desc: 'Premade UI resources are very competitive in pricing (many completely free)'
+        },
+      ],
+      total: 500
     }
   ]
 }
@@ -439,7 +491,7 @@ export default function Post() {
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'>UI based code colocation</Text> you can implement the loading, transforming, updating and displaying
-                of data in the same file. This seems to be a natural extension of the <ExternalLink href='https://adactio.com/journal/14103'>separation of concerns by functionality</ExternalLink> as we progress to the full-stack world.
+                of data in the same file. This seems to be a natural extension of the <ExternalLink href='https://adactio.com/journal/14103'>separation of concerns by functionality</ExternalLink> as we move into the full-stack world.
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'>Automatic route APIs</Text> the routes can automatically handle their data transport between client and
@@ -652,8 +704,9 @@ export default function Post() {
         <ImageContribution>Photo by <a href="https://unsplash.com/@hugorrocha?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Hugo Rocha</a> on <a href="https://unsplash.com/s/photos/sticky?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
         <Paragraph minorNext>
           <b>Short description</b>: This stage is concerned with the setup of roles and responsibilities inside the
-          company/department/project and the breakdown and scheduling of tasks. Our technical interest is about
-          finding properties of the tools that influence the efficiency of these functions. (Process focus)
+          company/department/project and the breakdown and scheduling of tasks.
+          It's also about the effectiveness and efficiency of the work processes.
+          Our technical interest is to find the properties of the tools that influence these functions. (Process focus)
           There are 2 main components of process performance, the achievable level of control and the amount of generated wastes.
           All of this will turn into increased productivity and utilization and increased profits and reduced costs in the end.
         </Paragraph>
@@ -664,7 +717,8 @@ export default function Post() {
           not set up a complex system if the project needs don't justify it.
         </Paragraph>
         <Paragraph minorNext>
-          Remix with its data handling capabilities, <ExternalLink href='https://kentcdodds.com/blog/how-i-built-a-modern-website-in-2021#database-interaction-with-prisma'>paired</ExternalLink> with modern tools like <ExternalLink href='https://www.prisma.io/'>Prisma</ExternalLink>, is uniquely
+          Remix with its data handling capabilities, <ExternalLink href='https://kentcdodds.com/blog/how-i-built-a-modern-website-in-2021#database-interaction-with-prisma'>paired</ExternalLink> with modern tools like <ExternalLink href='https://www.prisma.io/'>Prisma</ExternalLink>,
+          and utilizing a serverless deployment target is uniquely
           positioned to support full stack development. That helps in eliminating process wastes like
           underutilization, defects, motion and waiting. That means if your developers have the right skillset, you can
           work more efficiently by removing the overhead generated by a split BE/FE setup. 
@@ -703,10 +757,13 @@ export default function Post() {
         <Paragraph minorNext>
           There's only a <ExternalLink href='https://remix.run/docs/en/v1.1.3/guides/data-loading#data-libraries'>slight hint</ExternalLink> in the docs
           about this concern:
-          <Quote>If you're using global state management libraries like redux, primarily for interacting with data on the server, it's also unlikely you'll need those.</Quote>
+          <Quote>
+            If you're using global state management libraries like redux, primarily for interacting with data on the server,
+            it's also unlikely you'll need those.
+          </Quote>
           This means that the Remix data conventions are best suited to handle data that lives on the server.
-          Most typical business applications fall into this category. However, when you need to manage complex, global data
-          on the client side you need to feed it "from Remix" and if you want to keep using the frameworkd creaeted toute APIs, you
+          Most typical enterprise applications fall into this category. However, when you need to manage complex, global data
+          on the client side you need to feed it "from Remix" and if you want to keep using the frameworkd created route APIs, you
           have to manually hook up with them. This can possibly become burdensome because Remix can't offer a lot of it's built-in
           optimizations in this case like doing server side rendering or automatically ensuring data on the UI is in sync with the data on the server,
           among many others.
@@ -728,16 +785,36 @@ export default function Post() {
           </Flex>
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@themephotos?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Theme Photos</a> on <a href="https://unsplash.com/s/photos/design?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
-        <Paragraph>
-          Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
-          that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
-          and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
-          How can I explain to the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
-          technical properties bring to the table from the business point of view. How am I supposed to tell if React or Vue will offer a better user experience for our target audience?
-          Or how would they affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
-          And how much would that improve our overall customer satisfaction?
-          Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
+        <Paragraph minorNext>
+          <b>Short description</b>: It's about well, ... designing the look & feel of the product from every relevant aspect.
+          The output of this stage can include: UI / Visual design, Interaction design, Information architecture and more.
+          There really are just 2 related technical concerns of software development. First is tech stack integration with the design tools.
+          Second is options to buy vs. build.
         </Paragraph>
+        <Paragraph minorNext>
+          <b>Remix</b>: Remix is nothing special in this regard, however it has the whole React ecosystem at its fingertip.
+          That is an absolute beast from both the integrations and build vs buy options.
+          To enable rapidly iterating with designs there are <ExternalLink href='https://builderx.io/'>specialized</ExternalLink> <ExternalLink href='https://reactstudio.com/'>React</ExternalLink> <ExternalLink href='http://reactide.io/'>IDEs</ExternalLink> for
+          integrating UI design and code development, tools to export <ExternalLink href='https://www.figma.com/community/plugin/959795830541939498/Figma-to-React-Component'>Figma</ExternalLink> <ExternalLink href='https://www.figmachine.com/'>designs</ExternalLink> as
+          React components and <ExternalLink href='https://react-figma.dev/'>vice versa</ExternalLink>. Similar
+          tools exist for <ExternalLink href='https://sketch2react.io/'>Sketch</ExternalLink> and <ExternalLink href='https://www.animaapp.com/features/code'>Adobe XD</ExternalLink>.
+        </Paragraph>
+        <Paragraph minorNext>
+          There are also tools like <ExternalLink href='https://storybook.js.org/'>Storybook</ExternalLink> and <ExternalLink href='https://bit.dev/'>Bit</ExternalLink> that
+          support component driven development and possibly setting up your own design system.
+        </Paragraph>
+        <Paragraph minorNext>
+          The options to buy or simply use premade templates, themes and component frameworks are best in class too.
+          There are tons of top-notch <ExternalLink href='https://github.com/brillout/awesome-react-components#ui-frameworks'>UI libraries</ExternalLink> and <ExternalLink href='https://themeforest.net/search/react?sort=sales'>Site templates</ExternalLink> available
+          to choose from. (And of course you can use <ExternalLink href='https://tailwindui.com/'>Tailwind</ExternalLink> too, which is the community favorit
+          styling solution for Remix)
+        </Paragraph>
+        <Paragraph minorNext>
+          So a Remix project can benefit from a vast ecosystem of tools to help you improve the efficiency of designing and delivering web sites and application.
+          The only trouble you might face is with site templates that are set up to use other meta-frameworks such as Next.js and Gatsby or simply CRA
+          and tools that require <ExternalLink href='https://remix.run/docs/en/v1/guides/styling#css-ecosystem-and-performance'>bundler integration</ExternalLink>.
+        </Paragraph>
+        <SubScore data={stage5score}/>
         <PostHeading id='software'>
           Stage 6: Sofware Design
         </PostHeading>
@@ -748,15 +825,14 @@ export default function Post() {
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/photos/methodology' target='_blank'>Methodology photo created by rawpixel.com - www.freepik.com</a></ImageContribution>
-        <Paragraph>
-          Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
-          that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
-          and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
-          How can I explain to the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
-          technical properties bring to the table from the business point of view. How am I supposed to tell if React or Vue will offer a better user experience for our target audience?
-          Or how would they affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
-          And how much would that improve our overall customer satisfaction?
-          Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
+        <Paragraph minorNext>
+          <b>Short description</b>: Researching and defining the high level goals of the product development and the strategic/feature roadmap.
+          From the developer perspective we are interested in finding the technology properties that might constraint what kind of features
+          are efficient to implement, and on a project, make sure the roadmap takes these into account.
+        </Paragraph>
+        <Paragraph minorNext>
+          <b>Remix</b>: Here we will dive deeper into the only limitation of the Remix architecture that
+          you should take into consideration when assessing the required development effort.
         </Paragraph>
         <PostHeading id='implementation'>
           Stage 7: Implementation & QA
@@ -768,15 +844,14 @@ export default function Post() {
           </Flex>
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@israelandrxde?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Israel Andrade</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
-        <Paragraph>
-          Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
-          that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
-          and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
-          How can I explain to the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
-          technical properties bring to the table from the business point of view. How am I supposed to tell if React or Vue will offer a better user experience for our target audience?
-          Or how would they affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
-          And how much would that improve our overall customer satisfaction?
-          Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
+        <Paragraph minorNext>
+          <b>Short description</b>: Researching and defining the high level goals of the product development and the strategic/feature roadmap.
+          From the developer perspective we are interested in finding the technology properties that might constraint what kind of features
+          are efficient to implement, and on a project, make sure the roadmap takes these into account.
+        </Paragraph>
+        <Paragraph minorNext>
+          <b>Remix</b>: Here we will dive deeper into the only limitation of the Remix architecture that
+          you should take into consideration when assessing the required development effort.
         </Paragraph>
         <PostHeading id='delivery'>
           Stage 8: Delivery
@@ -788,6 +863,11 @@ export default function Post() {
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://pixabay.com/illustrations/monitor-binary-binary-system-1307227/' target='_blank'>Binary System image from pixabay.com</a></ImageContribution>
+        <Paragraph minorNext>
+          <b>Short description</b>: Researching and defining the high level goals of the product development and the strategic/feature roadmap.
+          From the developer perspective we are interested in finding the technology properties that might constraint what kind of features
+          are efficient to implement, and on a project, make sure the roadmap takes these into account.
+        </Paragraph>
         <Paragraph minorNext>
           <b>Remix</b>: Because Remix is quite environment agnostic in nature it has high chances of fitting into
           your established workflows and current employee know-how. For new projects, it opens up many possible
@@ -849,6 +929,15 @@ export default function Post() {
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/vectors/internet' target='_blank'>Internet vector created by macrovector - www.freepik.com</a></ImageContribution>
+        <Paragraph minorNext>
+          <b>Short description</b>: Researching and defining the high level goals of the product development and the strategic/feature roadmap.
+          From the developer perspective we are interested in finding the technology properties that might constraint what kind of features
+          are efficient to implement, and on a project, make sure the roadmap takes these into account.
+        </Paragraph>
+        <Paragraph minorNext>
+          <b>Remix</b>: Here we will dive deeper into the only limitation of the Remix architecture that
+          you should take into consideration when assessing the required development effort.
+        </Paragraph>
         <Paragraph>
           Remix can act as it's own CDN which means it's you who has to operate a CDN. Of course most of it is automated by the infrastructure providers
           but nonetheless it's another consideration you have to handle.
@@ -874,15 +963,14 @@ export default function Post() {
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/vectors/label' target='_blank'>Label vector created by freepik - www.freepik.com</a></ImageContribution>
-        <Paragraph>
-          Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
-          that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
-          and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
-          How can I explain to the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
-          technical properties bring to the table from the business point of view. How am I supposed to tell if React or Vue will offer a better user experience for our target audience?
-          Or how would they affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
-          And how much would that improve our overall customer satisfaction?
-          Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
+        <Paragraph minorNext>
+          <b>Short description</b>: Researching and defining the high level goals of the product development and the strategic/feature roadmap.
+          From the developer perspective we are interested in finding the technology properties that might constraint what kind of features
+          are efficient to implement, and on a project, make sure the roadmap takes these into account.
+        </Paragraph>
+        <Paragraph minorNext>
+          <b>Remix</b>: Here we will dive deeper into the only limitation of the Remix architecture that
+          you should take into consideration when assessing the required development effort.
         </Paragraph>
         <Paragraph>
           Possible downsides
