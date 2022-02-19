@@ -287,11 +287,11 @@ const stage3score = {
       type: 'UT',
       scores: [
         {
-          value: 1000,
+          value: 1500,
           desc: 'A match made in heaven for efficient fullstack development => high utilization of developers'
         },
       ],
-      total: 1000
+      total: 1500
     },
   ]
 }
@@ -361,6 +361,44 @@ const stage5score = {
       ],
       total: 500
     }
+  ]
+}
+
+const stage6score = {
+  stage: 6,
+  results: [
+    {
+      type: 'PR',
+      scores: [
+        {
+          value: 500,
+          desc: 'Remix can utilize the maturity of React + Serverless to follow scalable and maintainable architectural practices'
+        },
+        {
+          value: 100,
+          desc: 'The Remix abstractions simplify designing API endpoints and HTTP commuication for common use cases'
+        },
+        {
+          value: -50,
+          desc: 'Developers need to get used to handle API calls as form submissions with formData'
+        },
+        {
+          value: -50,
+          desc: "It's not yet clear how will the Remix route/loader convention scale up with UI complexity and traffic"
+        },
+      ],
+      total: 500
+    },
+    {
+      type: 'CO',
+      scores: [
+        {
+          value: -50,
+          desc: 'Interaction heavy apps should think carefully about route/loader composiion to keep operational costs down'
+        },
+      ],
+      total: -50
+    },
   ]
 }
 
@@ -755,7 +793,7 @@ export default function Post() {
           you should take into consideration when assessing the required development effort.
         </Paragraph>
         <Paragraph minorNext>
-          There's only a <ExternalLink href='https://remix.run/docs/en/v1.1.3/guides/data-loading#data-libraries'>slight hint</ExternalLink> in the docs
+          There's only a <ExternalLink href='https://remix.run/docs/en/v1/guides/data-loading#data-libraries'>slight hint</ExternalLink> in the docs
           about this concern:
           <Quote>
             If you're using global state management libraries like redux, primarily for interacting with data on the server,
@@ -770,9 +808,10 @@ export default function Post() {
         </Paragraph>
         <Paragraph minorNext>
           I have not tried to handle this kind of situation in practice but I think the most annoying part is that the only way to update data
-          without a <Code>form</Code> in Remix is the <Code>useFetcher</Code> hook and it's a hook. You can only use it inside React components
-          which might make it really awkward to use the framework provided loaders/actions from Redux actions for example or anything that lives
-          outside of the UI.
+          without a <Code>form</Code> in Remix is the <Code>useFetcher</Code> hook. This is also the only way to get data from a loader
+          without browser navigation. The real pain is that it's a hook. You can only use it inside React components
+          which might make it really awkward to use the framework provided loaders/actions from Redux action creators/middleware or anything that lives
+          outside of the component world.
         </Paragraph>
         <SubScore data={stage4score}/>
         <PostHeading id='design'>
@@ -800,13 +839,13 @@ export default function Post() {
           tools exist for <ExternalLink href='https://sketch2react.io/'>Sketch</ExternalLink> and <ExternalLink href='https://www.animaapp.com/features/code'>Adobe XD</ExternalLink>.
         </Paragraph>
         <Paragraph minorNext>
-          There are also tools like <ExternalLink href='https://storybook.js.org/'>Storybook</ExternalLink> and <ExternalLink href='https://bit.dev/'>Bit</ExternalLink> that
+          You have support for <ExternalLink href='https://react-proto.github.io/react-proto/'>quick prototyping</ExternalLink> and there are also tools like <ExternalLink href='https://storybook.js.org/'>Storybook</ExternalLink> and <ExternalLink href='https://bit.dev/'>Bit</ExternalLink> that
           support component driven development and possibly setting up your own design system.
         </Paragraph>
         <Paragraph minorNext>
           The options to buy or simply use premade templates, themes and component frameworks are best in class too.
           There are tons of top-notch <ExternalLink href='https://github.com/brillout/awesome-react-components#ui-frameworks'>UI libraries</ExternalLink> and <ExternalLink href='https://themeforest.net/search/react?sort=sales'>Site templates</ExternalLink> available
-          to choose from. (And of course you can use <ExternalLink href='https://tailwindui.com/'>Tailwind</ExternalLink> too, which is the community favorit
+          to choose from. (And of course you can use <ExternalLink href='https://tailwindui.com/'>Tailwind</ExternalLink> too, which is the community favorite
           styling solution for Remix)
         </Paragraph>
         <Paragraph minorNext>
@@ -824,16 +863,94 @@ export default function Post() {
             <Image className='svg' width='90px' height='90px' src='/blog/remix/software.svg' />
           </Flex>
         </ImageWrapper>
+        
         <ImageContribution><a href='https://www.freepik.com/photos/methodology' target='_blank'>Methodology photo created by rawpixel.com - www.freepik.com</a></ImageContribution>
         <Paragraph minorNext>
-          <b>Short description</b>: Researching and defining the high level goals of the product development and the strategic/feature roadmap.
-          From the developer perspective we are interested in finding the technology properties that might constraint what kind of features
-          are efficient to implement, and on a project, make sure the roadmap takes these into account.
+          <b>Short description</b>: This is where the software engineering concerns themselves are on the table. This stage is specifically about
+          planning the system design, software architecture, project structure, often including the the tools
+          used for testing, CI/CD and observability. Our main interest is to find how the different tools influence the efficiency of planning
+          and working with the code base long-term.
         </Paragraph>
         <Paragraph minorNext>
-          <b>Remix</b>: Here we will dive deeper into the only limitation of the Remix architecture that
-          you should take into consideration when assessing the required development effort.
+          <b>Remix</b>: Remix has made some innovative architectural decisions we already covered at the beginning.
+          We also identified the types of projects that can and those that can't benefit from them. What we didn't cover yet is
+          the long term effects Remix might have on a project, from a technical perspective. How do you ensure
+          project maintainability and scalability on the code base level? Where are the bottlenecks? Let's dive in.
         </Paragraph>
+        <Paragraph minorNext>
+          On the most fundamental level a Remix project is simply React + serverless event handlers. Their maintainability and scalability
+          is proven by world class companies. There are established <ExternalLink href='https://www.simform.com/blog/react-architecture-best-practices'>practices</ExternalLink> for setting up large-scale projects with them.
+          Remix itself shouldn't affect this too much. There are however some open questions:
+        </Paragraph>
+        <Paragraph minorNext>
+          <b>I.</b> How can the convention of route and URL based loader/action pattern scale for complex applications?
+          <Flex justify='flex-start' mt='10px' mb='20px'>
+            <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
+              <ListItem>
+                What's the optimal number and complexity of loaders on a single page to keep the backend responsive
+                and to keep data read costs low while serving heavy traffic?
+              </ListItem>
+              <ListItem>
+                How easy is it to handle <ExternalLink href='https://remix.run/docs/en/v1/api/conventions#unstable_shouldreload'>loader optimization</ExternalLink> while
+                keeping the server and client data in sync as an application grows in complexity?
+              </ListItem>
+            </UnorderedList>
+          </Flex>
+          <b>II.</b> What's the most fitting content caching strategy for a given usage/traffic pattern?
+          <Flex justify='flex-start' my='10px'>
+            <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
+              <ListItem>
+                Should you put the application behind a traditional CDN or do caching programmatically at the Edge?
+                This is covered by the Remix folks in detail on <ExternalLink href='https://www.youtube.com/watch?v=bfLFHp7Sbkg'>Youtube</ExternalLink> and <ExternalLink href='https://remix.run/blog/remix-vs-next#why-the-apps-are-fast'>their blog</ExternalLink>.
+              </ListItem>
+              <ListItem>
+                What's the optimal expiration duration for your content, assets and even URL based queries?
+              </ListItem>
+            </UnorderedList>
+          </Flex>
+        </Paragraph>
+        <Paragraph minorNext>
+          Most of the Remix specific planning will revolve around how to break down your
+          UI views into hierarchical (parent-child) components that can be matched up to URL segments so the framework can do its magic to
+          optimize data handling as navigation. Of course, your UI needs to have parts that change less frequently than others as you are
+          using it to pull this off.
+          The other even more imporant aspect is designing the number and "weight" of loaders (route APIs) present on a given view
+          based on how many BE interactions will happen on that screen. (User activity that results in an API call)
+          These matter as Remix, by default, executes all loaders on a page in 3 cases:
+          <Flex justify='flex-start' my='10px'>
+            <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
+              <ListItem>
+                After an action (forms, <Code>useSubmit</Code>, <Code>fetcher.submit</Code>)
+              </ListItem>
+              <ListItem>
+                When the url search params change (as any loader could use them)
+              </ListItem>
+              <ListItem>
+                The user clicks a link to the exact same URL they are already at
+              </ListItem>
+            </UnorderedList>
+          </Flex>
+          For example if your UI permanently displays the logged in user and some additional information like their balance, unseen notifications, etc...
+          you can put a heavy load on your backend to refetch them after some frequently executed action for each and every user.
+          These can be mitigated using the mentioned loader optimization, but this is specifially why this aspect might requires upfront planning. 
+        </Paragraph>
+        <Paragraph minorNext>
+          On the code level you have to decide how to structure your action handling. Each view will only ever invoke a single action handler by default.
+          That function should ideally delegate the task of handling the different actions. Alternatively you can set up different routes for different actions
+          and post to them specifically. It's best to decide which type to use and when as a project standard.
+        </Paragraph>
+        <Paragraph minorNext>
+          An unusal aspect of Remix that stems from its architectural decisions is that you have to model your actions (UI initiated API calls)
+          as <ExternalLink href='https://remix.run/docs/en/v1/pages/faq#how-do-i-handle-multiple-forms-in-one-route'>HTML forms</ExternalLink>. You will use hidden input fields to send data to the route action handler.
+          As you expect it will be sent in the formData format instead of JSON
+          so sending structured data includes some weird <ExternalLink href='https://remix.run/docs/en/v1/pages/faq#how-can-i-have-structured-data-in-a-form'>conventions</ExternalLink>.
+        </Paragraph>
+        <Paragraph minorNext>
+          Finally you will need to carefully consider your traffic pattern and content update frequency to choose the best caching
+          strategy either with a CDN or with edge side application code. The latter is a beter choice for highly dynamic or irregularly updated content
+          as done by the official <ExternalLink href='https://remix.run/docs/en/v1/guides/performance#this-website--flyio'>docs</ExternalLink> itself.
+        </Paragraph>
+        <SubScore data={stage6score}/>
         <PostHeading id='implementation'>
           Stage 7: Implementation & QA
         </PostHeading>
@@ -845,13 +962,32 @@ export default function Post() {
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@israelandrxde?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Israel Andrade</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
         <Paragraph minorNext>
-          <b>Short description</b>: Researching and defining the high level goals of the product development and the strategic/feature roadmap.
-          From the developer perspective we are interested in finding the technology properties that might constraint what kind of features
-          are efficient to implement, and on a project, make sure the roadmap takes these into account.
+          <b>Short description</b>: This stage is about writing and testing our solution. We are interested in the efficiency of working with a given tool.
         </Paragraph>
         <Paragraph minorNext>
-          <b>Remix</b>: Here we will dive deeper into the only limitation of the Remix architecture that
-          you should take into consideration when assessing the required development effort.
+          <b>Remix</b>: There are still parts of the framework we didn't cover and I have to mention how it benefits from the React ecosystem at this step too.
+        </Paragraph>
+        <Paragraph minorNext>
+          First things first, the <ExternalLink href='https://remix.run/docs/'>docs</ExternalLink> are nicely done. You get solid tutorials for starting out,
+          the API part covers every building block of the framework and there are feature specific guides for the common responsibilities of a meta-framework.
+          Everything is demonstrated with code examples. All in all, this is a nice foundation for working with Remix effectively.
+        </Paragraph>
+        <Paragraph minorNext>
+          Because the project is young the docs are missing less central topics like testing, SEO, AMP support, migration guides, internationalization, etc...
+          I'm sure these will be covered as the community develops best practices.
+        </Paragraph>
+        <Paragraph minorNext>
+          Speaking of the community, Remix started out well in this area too. Their <ExternalLink href='https://discord.com/invite/remix'>Discord</ExternalLink> is going strong,
+          and there's already a unofficial <ExternalLink href='https://remix.guide/'>news aggregator</ExternalLink>, <ExternalLink href='https://readmoulton.com/'>newsletter</ExternalLink> and
+          the mandatory <ExternalLink href='https://www.youtube.com/c/Remix-Run'>Ýoutube channel</ExternalLink>. These all can become valuble sources of help.
+        </Paragraph>
+        <Paragraph minorNext>
+          On the code side you get out-of-the-box support for <ExternalLink href='https://remix.run/docs/en/v1/api/remix#cookies'>cookie handling</ExternalLink>, <ExternalLink href='https://remix.run/docs/en/v1/api/remix#sessions'>session handling</ExternalLink>, <ExternalLink href='https://remix.run/docs/en/v1/api/remix#scrollrestoration'>scroll restoration</ExternalLink> and <ExternalLink href='https://remix.run/docs/en/v1/api/remix#link'>page preloading</ExternalLink> before
+          navigation. These all are common features that most web apps can benefit from using. Having them premade will speed up development.
+        </Paragraph>
+        <Paragraph minorNext>
+          As a member of the React family Remix gets a lot of development benefits for free. Such as the top notch React <ExternalLink href='https://github.com/facebook/react/tree/main/packages/react-devtools'>DevTools</ExternalLink>, excellent <ExternalLink href='https://reactjs.org/docs/test-utils.html'>unit testing</ExternalLink> support with Jest and React Testing Library, <ExternalLink href='https://reactjs.org/docs/optimizing-performance.html#profiling-components-with-the-devtools-profiler'>performance profiler</ExternalLink> and <ExternalLink href='https://www.reactsight.com/'>UI composition visualization</ExternalLink>.
+          The <ExternalLink href='https://reactcosmos.org/'>component driven development</ExternalLink> tools help boosting productivity at this stage as well.
         </Paragraph>
         <PostHeading id='delivery'>
           Stage 8: Delivery
@@ -995,6 +1131,9 @@ export default function Post() {
               <ListItem>
                 Scalability of form based data handling. Forms can and ofthen get very complex. How does the automatic handling
                 works out in that case?
+              </ListItem>
+              <ListItem>
+                Open question: how to handle rich, client side logic.
               </ListItem>
             </UnorderedList>
           </Flex>
