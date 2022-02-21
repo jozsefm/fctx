@@ -58,7 +58,7 @@ const ArticleList = ({ encodedSvgs }) => {
         authorSvg={encodedSvgs.author}
         date={POST_DATES.remix.published}
       />
-      <BlogPost
+      {/* <BlogPost
         attribution={<>
           Photo by <a target='_blank' href="https://unsplash.com/@pakata?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Pakata Goh</a> on <a target='_blank' href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
@@ -77,7 +77,7 @@ const ArticleList = ({ encodedSvgs }) => {
         svg={encodedSvgs.notCode}
         authorSvg={encodedSvgs.author}
         date={POST_DATES.notCode.published}
-      />
+      /> */}
       <BlogPost
         attribution={<>
           Photo by <a target='_blank' href="https://unsplash.com/@ikukevk?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Kevin Ku</a> on <a target='_blank' href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>

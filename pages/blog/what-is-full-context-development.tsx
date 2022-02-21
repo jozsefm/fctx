@@ -32,6 +32,16 @@ export default function Post() {
       <NextSeo {...postSEO} />
       <>
         <PostHeading>
+          Imagine a developer who wants to get promoted to a lead position.
+        </PostHeading>
+        <Paragraph>
+          And we are not simply talking about a team lead role, the goal is technical leadership, the higest level responsibility in tech decision making.
+          What do you think, what is the most essential skill to fill such a position? Programming excellence? Soft skills? People skills? All of them?
+          While I don't want to downplay their significance, if I can only choose one, I will choose: value-based decision making. This is something that
+          needs a bit of explanation. It means having deep understanding about the context of technical decisions and the relationship between
+          software engineering concerns and financial interests.  
+        </Paragraph>
+        <PostHeading>
           The top 10 tech comparisons miss the point
         </PostHeading>
         <Paragraph>
