@@ -422,7 +422,7 @@ const stage7score = {
         },
         {
           value: 300,
-          desc: "Great tool to deliver performant web application with minimal development effort"
+          desc: "The used architecture and conventions greatly reduce the required development effort to deliver performant web applications on typical enterprise projects"
         },
         {
           value: -50,
@@ -434,7 +434,7 @@ const stage7score = {
         },
         {
           value: -50,
-          desc: "Some tooling requires manual setup: TypeScript, CSS pre/post compilers, server hot-reload in a few cases"
+          desc: "Some tooling requires manual setup: TypeScript, CSS pre/post compilers even server hot-reload in a few cases"
         },
         {
           value: 2000,
@@ -456,6 +456,46 @@ const stage7score = {
         },
       ],
       total: 150
+    },
+    {
+      type: 'CX',
+      scores: [
+        {
+          value: 100,
+          desc: 'The built-in implementation of common webapp functionalities help new projects to lower time-to-market'
+        },
+        {
+          value: 200,
+          desc: "Similarly the efficient API creation and built-in data handling solution accelerates delivery"
+        },
+      ],
+      total: 300
+    },
+  ]
+}
+
+const stage8score = {
+  stage: 8,
+  results: [
+    {
+      type: 'PR',
+      scores: [
+        {
+          value: 500,
+          desc: 'Remix can utilize the maturity of React + Serverless to follow scalable and maintainable architectural practices'
+        },
+      ],
+      total: 500
+    },
+    {
+      type: 'CO',
+      scores: [
+        {
+          value: -50,
+          desc: 'Interaction heavy apps should think carefully about route/loader composiion to keep operational costs down'
+        },
+      ],
+      total: -50
     },
   ]
 }
@@ -724,7 +764,7 @@ export default function Post() {
           Thanks to fully supporting edge infrastructure and operating as a server it's a powerful tool to serve
           highly dynamic content to the users. This strength comes in handy for projects that do a lot of
           location-based customization like A/B testing, serving personalized ads or simply Internationalization,
-          even if otherwise all the site is a landing page. It's archnitecture is also a good fit for apps mostly
+          even if otherwise all the site is a landing page. It's architecture is also a good fit for apps mostly
           behind authenticaton where you have to ensure each pageview is done by a logged in user.
         </Paragraph>
         <Paragraph minorNext>
@@ -1058,7 +1098,7 @@ export default function Post() {
           <Flex justify='flex-start' my='10px'>
             <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
               <ListItem>
-                Stylesheets are cacheable in the browser and CDN and a style change doesn't break the cache of other resources.
+                Stylesheets are cacheable in the browser and CDN and a style change doesn't break the cache of other resources nor the other way around.
               </ListItem>
               <ListItem>
                 CSS can be downloaded in parallel with JS bundles and other assets.
@@ -1078,7 +1118,7 @@ export default function Post() {
           As Remix only supports native CSS in the framework, from a maintainability perspective, you are better off setting up a precompiler like Sass.
         </Paragraph>
         <Paragraph minorNext>
-          About local development: Remix itself provides an efficient feedback-loop with hot-reloading both the server and client bundles
+          About local development: Remix itself provides an efficient feedback loop with hot-reloading both the server and client bundles
           but it comes with a few <ExternalLink href='https://remix.run/docs/en/v1.2.1/other-api/serve'>inconveniences</ExternalLink>, specifically
           about module-side effects remaining in place after file changes. You might have to roll your own dev setup to restart the whole server
           when you need such side effects to rerun on code updates.
@@ -1116,61 +1156,121 @@ export default function Post() {
         </ImageWrapper>
         <ImageContribution><a href='https://pixabay.com/illustrations/monitor-binary-binary-system-1307227/' target='_blank'>Binary System image from pixabay.com</a></ImageContribution>
         <Paragraph minorNext>
-          <b>Short description</b>: Researching and defining the high level goals of the product development and the strategic/feature roadmap.
-          From the developer perspective we are interested in finding the technology properties that might constraint what kind of features
-          are efficient to implement, and on a project, make sure the roadmap takes these into account.
+          <b>Short description</b>: This is when the implemented code turns into a usable product, accessible to the end users.
+          The result can take many shapes, a new boxed software, updates on servers, a physical product (both hardware and software)
+          or digital product (accessible through app or web-stores). For evaluation we are interested in any technical property
+          that can influence the quality of the release process, meaning its speed, failure-rate and how easy it is to recover from a
+          failure.
         </Paragraph>
         <Paragraph minorNext>
-          <b>Remix</b>: Because Remix is quite environment agnostic in nature it has high chances of fitting into
-          your established workflows and current employee know-how. For new projects, it opens up many possible
-          infrastructure providers to choose from, so you have high chances to find one that's aligned with your needs.
+          <b>Remix</b>: The framework itself has no direct influence over this stage, however the deploment targets it supports have, a lot.
+          In the end Remix delivery is simply uploading the new backend and frontend code to the production environment. Let's take a <i>(somewhat shallow)</i> look
+          at the currently supported options:
         </Paragraph>
-        <Paragraph minorNext>
-          Based on the <ExternalLink href='https://remix.run/docs/en/v1/other-api/adapter'>docs</ExternalLink> Remix currently supports running in:
+        <Paragraph>
+          Based on the <ExternalLink href='https://remix.run/docs/en/v1/other-api/adapter'>docs</ExternalLink> Remix has official adapters for the following environments:
           <Flex justify='flex-start' mt='10px'>
             <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
               <ListItem>
-                <Text as='span' fontWeight='bold'><ExternalLink href='https://expressjs.com/'>Express</ExternalLink></Text>: The standard Node.js server.
-                Good for standalone servers, running in container services like Docker and any kind of host that supports it.
-                Offers the highest level of control over where and how you deploy it, but the least Edge-y solution. :) 
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://expressjs.com/'>Express</ExternalLink></Text>: The industry standard Node.js server.
+                Good for standalone deployments, running in container services like Docker and any kind of host that supports it.
+                Offers the highest level of control over where and how you deploy it, but the least Edge-y solution. 😆 
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'><ExternalLink href='https://arc.codes/'>Architect</ExternalLink></Text>: A tool to deploy cloud-function based web apps to AWS.
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://arc.codes/'>Architect</ExternalLink></Text>: An IaC <i>(infrastructure as code)</i> tool to deploy cloud-function based web apps to AWS.
+                A good choice if you are already on AWS or want to have the full power of CloudFormation at your fingertips but with a fast, simplified development and deployment workflow.
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'><ExternalLink href='https://vercel.com'>Vercel</ExternalLink></Text>: Integrated serverless infrastructure, CDN, build & deployment tool from the creators of Next.js
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://vercel.com'>Vercel</ExternalLink></Text>: Integrated serverless infrastructure, CDN, build & deployment tool from the creators of Next.js.
+                Generally a good service for most projects that are frontend heavy or can benefit from the globally distributed CDN, serverless and edge network that Vercel provides.
+                It's also very low maintenance and has a wide variety of integrations with 3rd party services.
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'><ExternalLink href='https://netlify.com'>Netlify</ExternalLink></Text>: The same type of Jamstack focused integrated service as Vercel
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://netlify.com'>Netlify</ExternalLink></Text>: The same type of Jamstack focused integrated service as Vercel.
+                From a benefits point of view Netlify and Vercel are <ExternalLink href='https://bejamas.io/compare/netlify-vs-vercel/'>roughly equal</ExternalLink>, with some minor feature differences
+                that might make one suit your project needs more than the other.
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'><ExternalLink href='https://workers.cloudflare.com/'>Cloudflare Workers</ExternalLink></Text>: Lightweight, low-cost but powerful serverless infrastructure
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://workers.cloudflare.com/'>Cloudflare Workers</ExternalLink></Text>: Lightweight, low-cost but powerful serverless infrastructure built on top of the V8 engine.
+                Paired with their other edge solutions it's exceptionally capable of serving static sites and enhance them with dynamic features while offering very high performance, availability, scalability and security.
+              </ListItem>
+            </UnorderedList>
+          </Flex>
+        </Paragraph>
+        <Paragraph>
+          In addition to these, the official <ExternalLink href='https://github.com/remix-run/remix/tree/main/packages/create-remix/templates'>CLI</ExternalLink> offers
+          starter templates for:
+          <Flex justify='flex-start' mt='10px'>
+            <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
+              <ListItem>
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://deno.com/deploy'>Deno</ExternalLink></Text>: Famous for it's native support for TypeScript
+                and http ES module imports, it's a fast V8 based global serverless deployment target. It's business value is a bit unclear
+                but the high performance it offers, currently for free and some of its technical capabilities can make it a lucrative offering for some projects.
+                <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://github.com/leon/blog-remix-deno'>1</ExternalLink>, <ExternalLink href='https://github.com/jacob-ebey/deno-remix'>2</ExternalLink></Text>
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://fly.io/'>Fly</ExternalLink></Text>: Global
+                server deployment for running full stack apps and databases close to the users.
+                Offers great customization but requires more manual setup than the serverless alternatives.
+                <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://fly.io/docs/getting-started/remix/'>1</ExternalLink>, <ExternalLink href='https://github.com/kentcdodds/kentcdodds.com'>2</ExternalLink></Text>
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://pages.cloudflare.com/'>Cloudflare Pages:</ExternalLink></Text>: A
+                more steamlined deployment experience for JAMStack projects. It integrates with standard Cloudflare Workers to enable usage of the same serverless powers.
+                If the Cloudflare ecosystem is your thing <i>(Why wouldn't it be? They are great!)</i> this option makes your life easier.
+                <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://developers.cloudflare.com/pages/framework-guides/remix'>1</ExternalLink></Text>
               </ListItem>
             </UnorderedList>
           </Flex>
         </Paragraph>
         <Paragraph minorNext>
-          Through community Discord there's support for deploying to:
+          Through the community Discord there's support for deploying to:
           <Flex justify='flex-start' mt='10px'>
             <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
               <ListItem>
-                <Text as='span' fontWeight='bold'><ExternalLink href='https://expressjs.com/'>Express</ExternalLink></Text>: The standard Node.js server
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://aws.amazon.com/'>AWS</ExternalLink></Text>: The whole toolset for cloud infrastructure offered by Amazon.
+                <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://github.com/leifdalan/starter-express/tree/cloudfront-lambda-edge-pulumi/infra'>1</ExternalLink>, <ExternalLink href='https://github.com/m14t/remix-run-apigateway'>2</ExternalLink>, <ExternalLink href='https://github.com/hsiaoa/remix-stackery-starter'>3</ExternalLink>, <ExternalLink href='https://github.com/florianwiech/remix-aws-cdk-example'>4</ExternalLink></Text>
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'><ExternalLink href='https://arc.codes/'>Architect</ExternalLink></Text>: A tool to deploy cloud-function based web apps to AWS.
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://azure.microsoft.com/en-us/'>Azure</ExternalLink></Text>: The whole toolset for cloud infrastructure offered by Microsoft.
+                <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://github.com/mcansh/remix-on-azure'>1</ExternalLink>, <ExternalLink href='https://github.com/garand/remix-azure-docker'>2</ExternalLink>, <ExternalLink href='https://github.com/danielgary/remix-azure-template'>3</ExternalLink></Text>
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'><ExternalLink href='https://vercel.com'>Vercel</ExternalLink></Text>: Integrated serverless infrastructure, CDN, build & deployment tool from the creators of Next.js
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://www.electronjs.org/'>Electron</ExternalLink></Text>: The web technology based, cross platform desktop application development framework.
+                <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://github.com/itsMapleLeaf/remix-electron'>1</ExternalLink></Text>
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'><ExternalLink href='https://netlify.com'>Netlify</ExternalLink></Text>: The same type of Jamstack focused integrated service as Vercel
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://www.fastly.com/'>Fastly</ExternalLink></Text>: The <i>(very fast)</i> edge computing platform.
+                <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://github.com/miekapage/remix-with-fastly'>1</ExternalLink>, <ExternalLink href='https://github.com/lorenries/remix-adapter-fastly/'>2</ExternalLink></Text>
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'><ExternalLink href='https://workers.cloudflare.com/'>Cloudflare Workers</ExternalLink></Text>: Lightweight, low-cost but powerful serverless infrastructure
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://www.fastify.io/'>Fastify</ExternalLink></Text>: High performance, low overhead Node.js server framework.
+                <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://github.com/kiliman/remix-fastify-app'>1</ExternalLink></Text>
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://firebase.google.com/'>Firebase</ExternalLink></Text>: Google's productivity focused app development and deliver platform.
+                <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://github.com/dbanisimov/remix-firebase-hosted-bundle'>1</ExternalLink>, <ExternalLink href='https://github.com/dbanisimov/remix-firebase-express'>2</ExternalLink>, <ExternalLink href='https://github.com/Matthew-Mallimo/remix-firebase-auth-provider-example'>3</ExternalLink>, <ExternalLink href='https://gist.github.com/TheRealFlyingCoder/80556cb29463ae3d2b424f61e8e5830d'>4</ExternalLink>, <ExternalLink href='https://youtu.be/Kwijy7beeJ0?t=2611'>5</ExternalLink>, <ExternalLink href='https://github.com/ruarfff/spodcast'>6</ExternalLink></Text>
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://cloud.google.com/'>GCP</ExternalLink></Text>: Google Cloud Platform - Your piece of Google's own infrastructure
+                that let's you build, deploy and scale applications, websites and more. If you want a mature solution, or you already invested in the platform it's a great choice.
+                <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://gist.github.com/TheRealFlyingCoder/773bf60f433ccbdbad8c296a99fb3738'>1</ExternalLink></Text>
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://render.com/'>Render</ExternalLink></Text>: A cloud provider similar to Vercel and Netlify but with support for
+                more runtimes and more services like Docker, background workers, cron jobs and databases. If you want a more integrated solution around your Remix project this can be
+                what you are looking for.
+                <br /> <Text fontSize='0.9rem'>No extra resources available</Text>
               </ListItem>
             </UnorderedList>
           </Flex>
         </Paragraph>
+        <Paragraph minorNext>
+          Just looking at the list proves it without a shadow of a doubt that any project can find its ideal deployment target and workflow
+          when using Remix. This is great for the framework as it boosts adoption, which is great for the developers as it leads to
+          better support and more innovation, which in turn is also great for the users as they will get a more mature and reliable product.
+        </Paragraph>
+        <SubScore data={stage8score}/>
         <PostHeading id='operation'>
           Stage 9: Operation
         </PostHeading>
