@@ -94,7 +94,7 @@ const InternalLink = ({children, href, newTab = false}) => {
   </Link>
 }
 
-const ExternalLink = ({children, href}) => {
+const ExternalLink = ({ children, href }) => {
   return <Link
     href={href}
     target='_blank'
@@ -125,7 +125,7 @@ const SubScore = ({ data }) => {
     <Flex direction='row' mb='50px' mt='10px' w='100%' p='35px 20px 0 20px' pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' >
       {data.results.map((result, i) => { // index is fine as this is a static list
         return (
-          <Flex key={i} w={data.results.length === 1 ? '100%' : '50%'} mt='15px' mb='20px'>
+          <Flex key={i} w={data.results.length === 1 || result.fullW ? '100%' : '50%'} mt='15px' mb='20px'>
             <Flex mr='15px'>
               <ChakraImage w='40px' h='40px' src={`/blog/review/${result.type.toLocaleLowerCase()}-currency.svg`}/>
             </Flex>
@@ -308,7 +308,7 @@ const stage4score = {
         },
         {
           value: -200,
-          desc: 'Troublesome to integrate with complex client-side data processing (libraries)'
+          desc: 'Troublesome to integrate with complex, client-side only data processing'
         },
       ],
       total: 100
@@ -407,7 +407,12 @@ const stage7score = {
   results: [
     {
       type: 'PR',
+      fullW: true,
       scores: [
+        {
+          value: 300,
+          desc: "The used architecture and conventions greatly reduce the required development effort to deliver performant web applications on typical enterprise projects"
+        },
         {
           value: 200,
           desc: 'High quality official docs to learn from'
@@ -421,8 +426,8 @@ const stage7score = {
           desc: 'Developing community around the project to get help and guidance from'
         },
         {
-          value: 300,
-          desc: "The used architecture and conventions greatly reduce the required development effort to deliver performant web applications on typical enterprise projects"
+          value: 50,
+          desc: "Easy exception handling with the provided error boundary functionality"
         },
         {
           value: -50,
@@ -441,7 +446,25 @@ const stage7score = {
           desc: "Can utilize the full ecosystem of React development and testing tools"
         },
       ],
-      total: 2650
+      total: 2700
+    },
+    {
+      type: 'CX',
+      scores: [
+        {
+          value: 100,
+          desc: 'The built-in implementation of common webapp functionalities help new projects to lower time-to-market'
+        },
+        {
+          value: 200,
+          desc: "Similarly the efficient API creation and built-in data handling solution accelerates delivery"
+        },
+        {
+          value: 50,
+          desc: "Gracefully handling errors on the UI leads to a better user experience"
+        },
+      ],
+      total: 350
     },
     {
       type: 'UT',
@@ -457,20 +480,6 @@ const stage7score = {
       ],
       total: 150
     },
-    {
-      type: 'CX',
-      scores: [
-        {
-          value: 100,
-          desc: 'The built-in implementation of common webapp functionalities help new projects to lower time-to-market'
-        },
-        {
-          value: 200,
-          desc: "Similarly the efficient API creation and built-in data handling solution accelerates delivery"
-        },
-      ],
-      total: 300
-    },
   ]
 }
 
@@ -482,20 +491,24 @@ const stage8score = {
       scores: [
         {
           value: 500,
-          desc: 'Remix can utilize the maturity of React + Serverless to follow scalable and maintainable architectural practices'
+          desc: 'Existing projects or developers heavily invested in certain cloud providers can most likely integrate Remix into their platform of choice without problems'
+        },
+        {
+          value: 500,
+          desc: 'New projects can choose from nearly the full range of modern deplyoment infrastucture to create their most effective setup'
         },
       ],
-      total: 500
+      total: 1000
     },
     {
       type: 'CO',
       scores: [
         {
-          value: -50,
-          desc: 'Interaction heavy apps should think carefully about route/loader composiion to keep operational costs down'
+          value: 100,
+          desc: 'Building and deploying a site or app is usually not free, with Remix you have many options to find a setup that works for you financially'
         },
       ],
-      total: -50
+      total: 100
     },
   ]
 }
@@ -633,6 +646,12 @@ export default function Post() {
                 <Text as='span' fontWeight='bold'>Automatic route APIs</Text> the routes can automatically handle their data transport between client and
                 server without any development effort. Special cases are handled out of the box like race conditions, request cancellation, overfetching
                 and errors.
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>Built in client side state management</Text> with the <Code>useLoaderData</Code>, <Code>useActionData</Code> and <Code>
+                  useFetcher
+                </Code> hooks. In this area Remix goes farther than any similar framework and handles the data model of your UI in the browser
+                to keep it in sync with the server state.
               </ListItem>
             </UnorderedList>
           </Flex>
@@ -899,15 +918,18 @@ export default function Post() {
           </Quote>
           This means that the Remix data conventions are best suited to handle data that lives on the server.
           Most typical enterprise applications fall into this category. However, when you need to manage complex, global data
-          on the client side you need to feed it "from Remix" and if you want to keep using the frameworkd created route APIs, you
+          on the client side you need to feed it "from Remix" and if you want to keep using the framework created route APIs, you
           have to manually hook up with them. This can possibly become burdensome because Remix can't offer a lot of it's built-in
-          optimizations in this case like doing server side rendering or automatically ensuring data on the UI is in sync with the data on the server,
-          among <ExternalLink href='https://remix.run/docs/en/v1/guides/data-loading#data-libraries'>many others</ExternalLink>.
+          optimizations when some of your UI models are not managed by the framework.
+          It can't do things like server side rendering or automatically ensuring that the UI is in sync with the data on the server,
+          among <ExternalLink href='https://remix.run/docs/en/v1/guides/data-loading#data-libraries'>many others</ExternalLink>. <i>
+            (An example: some of the data you display comes from a non-Remix API and only gets fetched/changed in the client then you
+            update the whole component tree through a Remix action - the 3rd party data will be gone after the server render.)</i>
         </Paragraph>
         <Paragraph minorNext>
-          I have not tried to handle this kind of situation in practice but I think the most annoying part is that the only way to update data
-          without a <Code>form</Code> in Remix is the <Code>useFetcher</Code> hook. This is also the only way to get data from a loader
-          without browser navigation. The real pain is that it's a hook. You can only use it inside React components
+          I have not tried to handle this kind of situation in practice but I think the most annoying part is that the only official way to
+          interact with your route APIs without a <Code>form</Code> in Remix is the <Code>useFetcher</Code> hook. This is also the only way
+          to get data from a loader without browser navigation. The real pain is that it's a hook. You can only use it inside React components
           which might make it really awkward to use the framework provided loaders/actions from Redux action creators/middleware or anything that lives
           outside of the component world.
         </Paragraph>
@@ -1118,8 +1140,19 @@ export default function Post() {
           As Remix only supports native CSS in the framework, from a maintainability perspective, you are better off setting up a precompiler like Sass.
         </Paragraph>
         <Paragraph minorNext>
+          The built in support for <ExternalLink href='https://remix.run/docs/en/v1/guides/errors'>error handling</ExternalLink> makes it
+          super easy to deal with both uncaught exceptions and expected errors.
+          Remix automatically catches runtime excetions for you on the server and in the browser and propagates them to the
+          closest <ExternalLink href='https://remix.run/docs/en/v1/api/conventions#errorboundary'>ErrorBoundary</ExternalLink>.
+          Whenever you throw a response the app will go down the expected error path using the
+          nearest <ExternalLink href='https://remix.run/docs/en/v1/api/conventions#catchboundary'>CatchBoundary</ExternalLink>.
+          Both work as standard React error boundaries and the nicest thing Remix does with this pattern is scoping down the unusable UI
+          to the closest component that exported a Boundary. This is a great implementation of graceful degradation and helps
+          offering a better user experience with low development effort.
+        </Paragraph>
+        <Paragraph minorNext>
           About local development: Remix itself provides an efficient feedback loop with hot-reloading both the server and client bundles
-          but it comes with a few <ExternalLink href='https://remix.run/docs/en/v1.2.1/other-api/serve'>inconveniences</ExternalLink>, specifically
+          but it comes with a few <ExternalLink href='https://remix.run/docs/en/v1/other-api/serve'>inconveniences</ExternalLink>, specifically
           about module-side effects remaining in place after file changes. You might have to roll your own dev setup to restart the whole server
           when you need such side effects to rerun on code updates.
           To have hot-reload with Sass, Less or any CSS precompiler you need to manually set up a change watcher and direct the output into the project.
@@ -1163,7 +1196,7 @@ export default function Post() {
           failure.
         </Paragraph>
         <Paragraph minorNext>
-          <b>Remix</b>: The framework itself has no direct influence over this stage, however the deploment targets it supports have, a lot.
+          <b>Remix</b>: The framework itself has no direct influence over this stage, however the deployment targets it supports have, a lot.
           In the end Remix delivery is simply uploading the new backend and frontend code to the production environment. Let's take a <i>(somewhat shallow)</i> look
           at the currently supported options:
         </Paragraph>
@@ -1211,7 +1244,7 @@ export default function Post() {
               <ListItem>
                 <Text as='span' fontWeight='bold'><ExternalLink href='https://fly.io/'>Fly</ExternalLink></Text>: Global
                 server deployment for running full stack apps and databases close to the users.
-                Offers great customization but requires more manual setup than the serverless alternatives.
+                Offers greater customization but requires more manual setup and has fewer datacenters than many serverless alternatives.
                 <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://fly.io/docs/getting-started/remix/'>1</ExternalLink>, <ExternalLink href='https://github.com/kentcdodds/kentcdodds.com'>2</ExternalLink></Text>
               </ListItem>
               <ListItem>
@@ -1229,26 +1262,36 @@ export default function Post() {
             <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
               <ListItem>
                 <Text as='span' fontWeight='bold'><ExternalLink href='https://aws.amazon.com/'>AWS</ExternalLink></Text>: The whole toolset for cloud infrastructure offered by Amazon.
+                As AWS is the de-facto king of IaaS/PaaS I don't have many things to say here. It's likely that this will be one of the most used
+                delivery options for big companies adopting Remix.
                 <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://github.com/leifdalan/starter-express/tree/cloudfront-lambda-edge-pulumi/infra'>1</ExternalLink>, <ExternalLink href='https://github.com/m14t/remix-run-apigateway'>2</ExternalLink>, <ExternalLink href='https://github.com/hsiaoa/remix-stackery-starter'>3</ExternalLink>, <ExternalLink href='https://github.com/florianwiech/remix-aws-cdk-example'>4</ExternalLink></Text>
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'><ExternalLink href='https://azure.microsoft.com/en-us/'>Azure</ExternalLink></Text>: The whole toolset for cloud infrastructure offered by Microsoft.
+                This is the second largest IaaS/PaaS provider after AWS with the main difference being AWS is more open source centric compared to Azure as it has more focus on supporting
+                integration with Microsoft product.
                 <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://github.com/mcansh/remix-on-azure'>1</ExternalLink>, <ExternalLink href='https://github.com/garand/remix-azure-docker'>2</ExternalLink>, <ExternalLink href='https://github.com/danielgary/remix-azure-template'>3</ExternalLink></Text>
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'><ExternalLink href='https://www.electronjs.org/'>Electron</ExternalLink></Text>: The web technology based, cross platform desktop application development framework.
+                If you want to, now you can colocate your Electron main process code with its browser counterpart thanks to the Remix architecture. 
                 <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://github.com/itsMapleLeaf/remix-electron'>1</ExternalLink></Text>
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'><ExternalLink href='https://www.fastly.com/'>Fastly</ExternalLink></Text>: The <i>(very fast)</i> edge computing platform.
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://www.fastly.com/'>Fastly</ExternalLink></Text>: The <i>(very fast)</i> edge computing and content delivery platform.
+                Fastly powers so many major websites it's impossible to cram all in here. If their performance, security and simple pricing model got them
+                adopted at Github, Shopify, Stripe, Wired and more then it might be interesting to most projects.
                 <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://github.com/miekapage/remix-with-fastly'>1</ExternalLink>, <ExternalLink href='https://github.com/lorenries/remix-adapter-fastly/'>2</ExternalLink></Text>
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'><ExternalLink href='https://www.fastify.io/'>Fastify</ExternalLink></Text>: High performance, low overhead Node.js server framework.
+                Well, it's so high performance that it's one of the fastest Node.js servers out there. If speed is your thing, and you need complete control over deployment and infrastructure
+                this is a good option.
                 <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://github.com/kiliman/remix-fastify-app'>1</ExternalLink></Text>
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'><ExternalLink href='https://firebase.google.com/'>Firebase</ExternalLink></Text>: Google's productivity focused app development and deliver platform.
+                If you want high development speed this Backend as a Service provider got you covered with its integrated solution. However as your business scales it can become costly and hard to migrate from.
                 <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://github.com/dbanisimov/remix-firebase-hosted-bundle'>1</ExternalLink>, <ExternalLink href='https://github.com/dbanisimov/remix-firebase-express'>2</ExternalLink>, <ExternalLink href='https://github.com/Matthew-Mallimo/remix-firebase-auth-provider-example'>3</ExternalLink>, <ExternalLink href='https://gist.github.com/TheRealFlyingCoder/80556cb29463ae3d2b424f61e8e5830d'>4</ExternalLink>, <ExternalLink href='https://youtu.be/Kwijy7beeJ0?t=2611'>5</ExternalLink>, <ExternalLink href='https://github.com/ruarfff/spodcast'>6</ExternalLink></Text>
               </ListItem>
               <ListItem>
@@ -1266,9 +1309,12 @@ export default function Post() {
           </Flex>
         </Paragraph>
         <Paragraph minorNext>
-          Just looking at the list proves it without a shadow of a doubt that any project can find its ideal deployment target and workflow
+          Just looking at the list proves it without a shadow of a doubt that any project can find its ideal deployment target and -workflow
           when using Remix. This is great for the framework as it boosts adoption, which is great for the developers as it leads to
           better support and more innovation, which in turn is also great for the users as they will get a more mature and reliable product.
+          A more in-depth look on the specific business implications of each platform is simply beyond the scope of this review. <i>
+            (However, if you are interseted in reading one about some of them let me know in the comments!)
+          </i> 
         </Paragraph>
         <SubScore data={stage8score}/>
         <PostHeading id='operation'>
@@ -1282,13 +1328,23 @@ export default function Post() {
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/vectors/internet' target='_blank'>Internet vector created by macrovector - www.freepik.com</a></ImageContribution>
         <Paragraph minorNext>
-          <b>Short description</b>: Researching and defining the high level goals of the product development and the strategic/feature roadmap.
-          From the developer perspective we are interested in finding the technology properties that might constraint what kind of features
-          are efficient to implement, and on a project, make sure the roadmap takes these into account.
+          <b>Short description</b>: This stage is about keeping the product functional for the end users, monitoring its characteristics, detecting and reacting
+          to issues, and offering customer support. We are interested in finding any technical property that influences how well you can perform these activites. 
         </Paragraph>
         <Paragraph minorNext>
-          <b>Remix</b>: Here we will dive deeper into the only limitation of the Remix architecture that
-          you should take into consideration when assessing the required development effort.
+          <b>Remix</b>: The framework itself has nothing to offer in this area and that's fine. This is usually a responsibility handled by separate tools.
+          The JS/React ecosystem paired with the wide variety of supported hosting providers spoils us in this regard.
+        </Paragraph>
+        <Paragraph minorNext>
+          Most likely you won't have a hard time finding the right observability tools for your needs with Remix.
+          The multifaceted industry leading solutions like <ExternalLink href='https://opentelemetry.io/'>OpenTelemetry</ExternalLink>, <ExternalLink href='https://newrelic.com/'>NewRelic</ExternalLink>, <ExternalLink href='https://www.datadoghq.com/'>DataDog</ExternalLink>, <ExternalLink href='https://sematext.com/'>SemaText</ExternalLink>, <ExternalLink href='https://www.dynatrace.com/'>Dynatrace</ExternalLink> or <ExternalLink href='https://sentry.io/'>Sentry</ExternalLink> are
+          all available in most cloud providers and through classic client and server-side libraries/SDKs.
+          There are good open source and self-hostable alternatives like: <ExternalLink href='https://posthog.com/'>PostHog</ExternalLink> and <ExternalLink href='https://signoz.io/'>SigNoz</ExternalLink>
+        </Paragraph>
+        <Paragraph minorNext>
+          Some offer React specific tools to help you even further.
+          <ExternalLink href='https://sentry.io/for/react/'>Sentry</ExternalLink>,
+          <ExternalLink href='https://docs.microsoft.com/en-us/azure/azure-monitor/app/javascript-react-plugin'>Azure AppInsights</ExternalLink>,
         </Paragraph>
         <Paragraph>
           Remix can act as it's own CDN which means it's you who has to operate a CDN. Of course most of it is automated by the infrastructure providers
