@@ -442,11 +442,19 @@ const stage7score = {
           desc: "Some tooling requires manual setup: TypeScript, CSS pre/post compilers even server hot-reload in a few cases"
         },
         {
+          value: 10,
+          desc: "Easier to navigate your codebase thanks to colocation across the client/server boundary"
+        },
+        {
+          value: 1000,
+          desc: "Using the right deployment targets can remove a lot of the otherwise necessary development work"
+        },
+        {
           value: 2000,
           desc: "Can utilize the full ecosystem of React development and testing tools"
         },
       ],
-      total: 2700
+      total: 3710
     },
     {
       type: 'CX',
@@ -545,34 +553,57 @@ export default function Post() {
       <NextSeo {...postSEO} />
       <>
         <Box w={withToCSectionW}>
-          <Flex ref={desktopToc} display={tocContainerDesktopDisplay} w={tocW} h='365px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
-          <PostHeading id='fullcontext' postStarter>
-            What is a Full Context Review?
+          <Flex ref={desktopToc} display={tocContainerDesktopDisplay} w={tocW} h='380px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
+          <PostHeading id='goal' postStarter>
+            What can you get from this?
           </PostHeading>
           <Paragraph display='inline' postStarter>
-            As this is the first Full Context Review™ out there and virtually nobody knows what does that mean,
-            let me start with some introduction.
-            It's not your regular tech review, this article is written using the Full Context method, which is a
-            well defined system for analyzing programming tools and technologies.
-            The unique strength of this approach comes from how it connects the technical concerns of software development to the whole range of effects they have
-            over a project, including financial performance, customer experience, developer happiness among other important factors.
-            This enables us to identify what kinds of projects can benefit from adopting Remix, on what ways and by how much.
-            After reading this review you will be equipped with the detailed business and technical information to make a case for- or against using it.
-            My goal is to help developers in convincing their managers about the real benefits Remix brings to the table
-            and doing than on a much deeper level than even the official docs and blog.
-            I also hope to throw the cold water on those who would refactor their whole tech-stack just because this is the hot new thing.
-            We will follow the <InternalLink href='/roadmap' newTab>Code to Money Roadmap</InternalLink> to walk through the 
-            10 stages of the product development lifecycle and explore how much value can Remix provide at each step.
-            Are you interested? Then let's get started! <Text as='span' fontFamily='Roboto' fontStyle='italic'>
+            This is an in-depth analysis, intended to help technical decision makers in evaluating how well Remix can
+            serve their project needs. It introduces the framework, then takes a deep dive into its technical capabilities and unique
+            architectural choices while walking through the <InternalLink href='/roadmap' newTab>Code to Money Roadmap</InternalLink> to
+            identify the business impact of Remix over every aspect of the software development process.  <Text as='span' fontFamily='Roboto' fontStyle='italic'>
               (If you are not familiar with the Roadmap don't worry, I will briefly explain every
-              relevant idea as we go.) </Text>
+              relevant idea as we go.)
+            </Text> By the time you finish reading the review, you will have all the information necessary to
+            make an objective decision about adoption and also you will be ready to convince any manager
+            that might stand in your way.
+            We will discover what kind of projects can benefit the most from using this framework and which types
+            can't utilize its strengths. You will learn about the real life influence of Remix over the user experience,
+            developer experience, organizational performance and consequently the expected financial results.
+            Does it sound good? Then... let's do some more introduction 😉
           </Paragraph>
-          <Flex ref={mobileToc} display={tocContainerMobileDisplay} w={tocW} h='365px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
+          <PostHeading id='fullcontext'>
+            What's this Full Context stuff?
+          </PostHeading>
+          <Paragraph minorNext>
+            As this is the first Full Context Review™ out there and virtually nobody knows what does that mean,
+            let me get it out of the way. It's not your regular tech review, this article is written using the Full Context method,
+            which is a well defined system for analyzing programming tools and technologies.
+            You won't be reading small code snippets showcasing how to do the simplest of stuff with Remix then concluding it's awesome.
+            What we do here is going though each and every technical factor that contributes into the financial performance of your
+            software product, be it framework architecture, the quality of produced application code, the efficiency of working with Remix,
+            how well it can integrate into your existing workflows and utilize existing skills among many many other considerations. The nice thing about
+            the Full Context approach is that, it provides structure and guidance for doing this without missing any important factor.
+          </Paragraph>
+          <Paragraph>
+            But to be honest with you, thanks to this the article became quite long. On more than a few ocasions it
+            goes beyond Remix, as it also covers project concerns that are influenced by but not directly related to the framework.
+            A few examples are: observability, product design and business strategy.
+            At times it contains exciting information you won't even find in the official docs. Other times, it will go on and on
+            about things not relevant or interesting to you.
+            In a sense it pains me, but the real goal of this review is not take you on an exciting journey but to help you
+            get real work done. If what you need are structured, objective insights, that you can take with yourself into any serious discussion
+            this is the material you are looking for.
+            Otherwise you can 20/80 the article by reading only the Stage Scores
+            and the Summary at the end. It will be worth it either way. Let's find out together if both you and Remix swiped right.
+          </Paragraph>
+          <Flex ref={mobileToc} display={tocContainerMobileDisplay} w={tocW} h='380px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
           <ToC target={tocTarget}>
             <>
               <Text w='100%' textAlign='center' fontSize='0.8rem' mt='3px' mb='10px'>TABLE OF CONTENTS</Text>
               <OrderedList fontSize='0.8rem' pointerEvents='all'>
-                <ToCItem href='#fullcontext'>What is a Full Context Review?</ToCItem>
+              <ToCItem href='#goal'>What can you get from this?</ToCItem>
+                <ToCItem href='#fullcontext'>What's this Full Context stuff?</ToCItem>
                 <ToCItem href='#remix'>What is Remix?</ToCItem>
                 <ToCItem href='#framework'>The core framework design</ToCItem>
                 <ToCItem href='#review'>The review method</ToCItem>
@@ -592,32 +623,34 @@ export default function Post() {
             </>
           </ToC>
         </Box>
-        <Link href="https://imgflip.com/i/64gzcy" mb='35px'>
-          <img src="https://i.imgflip.com/64gzcy.jpg" title="Brain before sleep meme adopted to Remix"
-            alt="My brain: Was it fun to rewrite the app in Next.js? Me trying to rest in a bed: Yes, but now I have JS fatigue so shut up! My Brain: I saw an article about this new framework called Remix. Me: Eyes go suddenly wide open, I have to check it out RIGHT NOW!"
-          />
+        <Link href="https://imgflip.com/i/64gzcy" mb='35px' textAlign='center'>
+          <figure>
+            <img src="https://i.imgflip.com/64gzcy.jpg" title="Brain before sleep meme adopted to Remix"
+              alt="My brain: Was it fun to rewrite the app in Next.js? Me trying to rest in a bed: Yes, but now I have JS fatigue so shut up! My Brain: I saw an article about this new framework called Remix. Me: Eyes go suddenly wide open, I have to check it out RIGHT NOW!"
+            />
+            <figcaption><Text fontSize='0.8rem' mt='3px'>The JS/Frontend community in 2021 Q4</Text></figcaption>  
+          </figure>
         </Link>
         <PostHeading id='remix'>
           What is Remix?
         </PostHeading>
         <Paragraph>
-          For those who need a little bit of background here, <ExternalLink href='https://remix.run'>Remix</ExternalLink> is a new React.js based meta-framework. If you are unfamiliar with metaframeworks in the frontend world, simply put they are
+          For those who need a little bit of background here, <ExternalLink href='https://remix.run'>Remix</ExternalLink> is the hot, new React.js based metaframework. If you are unfamiliar with metaframeworks in the frontend world, simply put they are
           technologies built on top of existing frameworks like React or Svelte, extending them with additonal functionality to improve developer productivity.
-          Common examples are steamlined routing, data handling and deployment.
-          In our case Remix joined the group of metaframeworks that expand the scope of React into the server side, the familiy of full-stack web
-          frameworks like Next.js, Gatsby, Redwood, Blitz.js and others. It's initially developed by two reputable programmers in the React space: <ExternalLink href='https://twitter.com/ryanflorence'>Ryan Florence</ExternalLink> and <ExternalLink href='https://twitter.com/mjackson'>Michael Jackson</ExternalLink> but
-          the team is expanding with other huge names such as <ExternalLink href='https://twitter.com/kentcdodds'>Kent C. Dodds</ExternalLink>.
-          How is Remix different from the existing solutions? What are its biggest selling points?
-          It has many novel technical properties that make it exciting to work with and we will walk through each of them,
-          but the main focus of this article will be discovering how the design choices of this framework can influence your project's financial performance.
-          Because in the end that's how we all make decisions, right? :)
+          Common examples are steamlined- routing, data handling and deployment.
+          In our case Remix joined the group of metaframeworks that expand the scope of React into the server side, the familiy of  Next.js, Gatsby, Redwood, Blitz.js among others.
+          It's initially developed by two reputable programmers in the React space: <ExternalLink href='https://twitter.com/ryanflorence'>Ryan Florence</ExternalLink> and <ExternalLink href='https://twitter.com/mjackson'>Michael Jackson</ExternalLink> but
+          the team since expanded with other huge names such as <ExternalLink href='https://twitter.com/kentcdodds'>Kent C. Dodds</ExternalLink>.
+          How is Remix different from the existing solutions? Why is it interesting to developers?
+          Which of its unique design decisions have the greatest financial influence?
+          Let's start digging!
           <Quote>The main focus of this article will be discovering how the design choices of Remix can influence your project's financial performance.</Quote>
         </Paragraph>
         <PostHeading id='framework'>
           The core framework design
         </PostHeading>
         <Paragraph>
-          Let's take a look at the fine grained technical details first. What are the defining characteristics of Remix?
+          We will take a look at the fine grained technical details first. What are the defining characteristics of Remix?
           It's important to know because those make the most significant business-impact-difference when compared
           to alternative soltuions. Here's the list:
           <Flex justify='flex-start'>
@@ -757,7 +790,7 @@ export default function Post() {
           <b>Short description</b>: The main delivery goal of the project. On the most fundamental level it's a product idea,
           a solution to a real-world problem. In an established project it means new features and improvements.
           The most relevant technical question is: What are the software qualities our product should have to create
-          the best solution out there? (Problem focus)
+          the best solution out there? (Problem focus) And how well can the tech we use deliver them?
         </Paragraph>
         <Paragraph minorNext>
           <b>Remix</b>: By now, you all know that Remix is a tool to deliver
@@ -770,14 +803,14 @@ export default function Post() {
         <Paragraph minorNext>
           From the point of view of this stage, Remix is capable of providing the basic business opportunity for any web based project.
           On a sidenote, this means it will be used for any kind of web based project, even those it's not the best match for.
-          This is not necessarily a bad thing, often this leads to innovation within an ecosystem.
+          This is not necessarily a bad thing, <i>(for the community)</i> often this leads to innovation within an ecosystem.
         </Paragraph>
         <Paragraph minorNext>
           Where Remix doesn't give you any specialized help are projects that focus on more than HTML content.
           Think in-browser games, data visualization or applications with lots of client-side logic like spreadsheet or rich text editors.
           Another out of focus area is purely backend products. Good examples are API-as-a-service businesses like Stripe, Cloudinary, etc... 
           This is not a criticism of the framework, it's just defining its scope. Plus this is in-line with the standard
-          feature set of frameworks of this category.
+          feature set of the frameworks in its category.
         </Paragraph>
         <Paragraph minorNext>
           Thanks to fully supporting edge infrastructure and operating as a server it's a powerful tool to serve
@@ -787,15 +820,15 @@ export default function Post() {
           behind authenticaton where you have to ensure each pageview is done by a logged in user.
         </Paragraph>
         <Paragraph minorNext>
-          But this approach makes Remix a not particularly good fit for public, mostly static and rarely updated content.
-          (Rare means, the the frequency of deployments doesn't lead to costs comparable to operating a Remix based project.)
-          It can serve these as well with no problem, and beacuse Remix is marketed for developers it will surely be used for these
+          But this approach makes Remix a not particularly good fit for public, mostly static and rarely updated content. <i>
+            (Rare means, the the frequency of deployments doesn't lead to costs comparable to operating a Remix based project.
+          </i> It can serve these as well with no problem, and beacuse Remix is marketed for developers it will surely be used for these
           kinds of projects, but it's strengths can't really shine there. Alternative solutions can offset some of the
           downsides of Remix we will discover a few more stages further.
         </Paragraph>
         <Paragraph>
           As a minor plus for business opportunities, its capability to work without JS can make it desirable in
-          the narrow domain of online privacy centered products where your users are more likely to visit you with JS disabled.
+          the narrow domain of online privacy centric products where your users are more likely to visit you with JS disabled.
         </Paragraph>
         <SubScore data={stage1score}/>
         <PostHeading id='strategy' mt='15px'>
@@ -843,7 +876,7 @@ export default function Post() {
         </Paragraph>
         <Paragraph minorNext>
           On the other hand when the strategic goals include optimizing production costs, Remix, simply because it's relatively
-          new is a risky choice. We have no examples of how it works out at scale in large organizations. However by the end of the review
+          new, is a risky choice. We have no examples of how it works out at scale in large organizations. However by the end of the review
           you will have a general sense about the likely outcomes.
         </Paragraph>
         <SubScore data={stage2score}/>
@@ -920,18 +953,26 @@ export default function Post() {
           Most typical enterprise applications fall into this category. However, when you need to manage complex, global data
           on the client side you need to feed it "from Remix" and if you want to keep using the framework created route APIs, you
           have to manually hook up with them. This can possibly become burdensome because Remix can't offer a lot of it's built-in
-          optimizations when some of your UI models are not managed by the framework.
+          optimizations when some of your UI state/models are not managed by the framework.
           It can't do things like server side rendering or automatically ensuring that the UI is in sync with the data on the server,
-          among <ExternalLink href='https://remix.run/docs/en/v1/guides/data-loading#data-libraries'>many others</ExternalLink>. <i>
-            (An example: some of the data you display comes from a non-Remix API and only gets fetched/changed in the client then you
-            update the whole component tree through a Remix action - the 3rd party data will be gone after the server render.)</i>
+          among <ExternalLink href='https://remix.run/docs/en/v1/guides/data-loading#data-libraries'>many others</ExternalLink>.
+        </Paragraph>
+        <Paragraph minorNext>
+          <i>
+            Explanation: any client side changes you make on a view/route of your app that is not "stored" in the Remix provided
+            state managment tools will be lost after a server render triggered by an action or url change, as long as it lives in
+            the same React component that gets updated. A typical example is any data you fetch on the client side from a 3rd party API.
+            Puting these into, for example, a Redux store won't help as it doesn't automatically send its data to the server so there's no way
+            Remix can correctly server rendered the app. Client side caching or storing stuff in the session might help you out
+            for smaller things but not on the scale required by complex applications.
+          </i>
         </Paragraph>
         <Paragraph minorNext>
           I have not tried to handle this kind of situation in practice but I think the most annoying part is that the only official way to
           interact with your route APIs without a <Code>form</Code> in Remix is the <Code>useFetcher</Code> hook. This is also the only way
           to get data from a loader without browser navigation. The real pain is that it's a hook. You can only use it inside React components
-          which might make it really awkward to use the framework provided loaders/actions from Redux action creators/middleware or anything that lives
-          outside of the component world.
+          which might make it really awkward or even impossible to use the framework provided loaders/actions from Redux action creators/middleware
+          or anything that lives outside of the component world.
         </Paragraph>
         <SubScore data={stage4score}/>
         <PostHeading id='design'>
@@ -1091,6 +1132,7 @@ export default function Post() {
           First things first, the <ExternalLink href='https://remix.run/docs/'>docs</ExternalLink> are nicely done. You get solid tutorials for starting out,
           the API part covers every building block of the framework and there are feature specific guides for the common responsibilities of a meta-framework.
           Everything is demonstrated with code examples. All in all, this is a nice foundation for working with Remix effectively.
+          There's also a very handy folder showing how to handle common tolling setups and tasks in their <ExternalLink href='https://github.com/remix-run/remix/tree/main/examples'>Github Repo</ExternalLink>
         </Paragraph>
         <Paragraph minorNext>
           Because the project is young the docs are missing less central topics like testing, SEO, AMP support, migration guides, internationalization, etc...
@@ -1104,11 +1146,16 @@ export default function Post() {
           all can become valuble sources of help.
         </Paragraph>
         <Paragraph minorNext>
-          On the code side you get out-of-the-box support for <ExternalLink href='https://remix.run/docs/en/v1/api/remix#cookies'>cookie handling</ExternalLink>, <ExternalLink href='https://remix.run/docs/en/v1/api/remix#sessions'>session handling</ExternalLink>, <ExternalLink href='https://remix.run/docs/en/v1/api/remix#scrollrestoration'>scroll restoration</ExternalLink> and <ExternalLink href='https://remix.run/docs/en/v1/api/remix#link'>page preloading</ExternalLink> before
+          Without picking on any given community project, if you search for '<code>remix starter kit</code>' or '<code>remix boilerplate</code>' you will find repos on Github
+          but many has broken demo sites or they are very basic or using a very specific tech stack. I can't recommend any for general use, but they might be nonetheless useful
+          examples of setting up some integrations. Maybe <ExternalLink href='https://github.com/one-aalam/remix-starter-kit'>this one</ExternalLink> is the most established.
+        </Paragraph>
+        <Paragraph minorNext>
+          On the framework side you get out-of-the-box support for <ExternalLink href='https://remix.run/docs/en/v1/api/remix#cookies'>cookie handling</ExternalLink>, <ExternalLink href='https://remix.run/docs/en/v1/api/remix#sessions'>session handling</ExternalLink>, <ExternalLink href='https://remix.run/docs/en/v1/api/remix#scrollrestoration'>scroll restoration</ExternalLink> and <ExternalLink href='https://remix.run/docs/en/v1/api/remix#link'>page preloading</ExternalLink> before
           navigation. These all are common features that most web apps can benefit from using. Having them premade will speed up development.
         </Paragraph>
         <Paragraph minorNext>
-          Implementing a fast user experience is supported by <ExternalLink href='https://remix.run/blog/react-server-components#obsessed-with-ux'>eliminating</ExternalLink> the
+          Implementing a fast user experience by default is supported by <ExternalLink href='https://remix.run/blog/react-server-components#obsessed-with-ux'>eliminating</ExternalLink> the
           render-fetch waterfalls that permeates other strategies used in the React ecosystem for loading and rendering data.
         </Paragraph>
         <Paragraph minorNext>
@@ -1146,7 +1193,7 @@ export default function Post() {
           closest <ExternalLink href='https://remix.run/docs/en/v1/api/conventions#errorboundary'>ErrorBoundary</ExternalLink>.
           Whenever you throw a response the app will go down the expected error path using the
           nearest <ExternalLink href='https://remix.run/docs/en/v1/api/conventions#catchboundary'>CatchBoundary</ExternalLink>.
-          Both work as standard React error boundaries and the nicest thing Remix does with this pattern is scoping down the unusable UI
+          Both work as standard React error boundaries and the nicest thing Remix does with this pattern is scoping down the broken UI
           to the closest component that exported a Boundary. This is a great implementation of graceful degradation and helps
           offering a better user experience with low development effort.
         </Paragraph>
@@ -1171,11 +1218,22 @@ export default function Post() {
           non-js software engineers as it's usage and support of web standards makes it a <i>(somewhat)</i> easier switch than other SPA metaframeworks.
         </Paragraph>
         <Paragraph minorNext>
-          As a member of the React family Remix gets a lot of development benefits for free. Such as the top notch React <ExternalLink href='https://github.com/facebook/react/tree/main/packages/react-devtools'>DevTools</ExternalLink>, excellent <ExternalLink href='https://reactjs.org/docs/test-utils.html'>unit testing</ExternalLink> support with Jest and React Testing Library, <ExternalLink href='https://reactjs.org/docs/optimizing-performance.html#profiling-components-with-the-devtools-profiler'>performance profiler</ExternalLink> and <ExternalLink href='https://www.reactsight.com/'>UI composition visualization</ExternalLink>.
-          The <ExternalLink href='https://reactcosmos.org/'>component driven development</ExternalLink> tools help boosting productivity at this stage as well.
+          As a member of the React family Remix gains a lot of productivity improvements for free.
+          JSX, the nice declarative programming model for UI development, the out of the box performance of React.js and a rich ecosystem of complementary technologies
+          such as the top notch <ExternalLink href='https://github.com/facebook/react/tree/main/packages/react-devtools'>DevTools</ExternalLink>, excellent <ExternalLink href='https://reactjs.org/docs/test-utils.html'>unit testing</ExternalLink> support with Jest and React Testing Library (and more), <ExternalLink href='https://reactjs.org/docs/optimizing-performance.html#profiling-components-with-the-devtools-profiler'>performance profiler</ExternalLink> and <ExternalLink href='https://www.reactsight.com/'>UI composition visualization</ExternalLink>.
+          The <ExternalLink href='https://reactcosmos.org/'>component driven development</ExternalLink> tools help boosting development efficiency at this stage as well.
           Any serious project benefits from documenting the codebase, React <ExternalLink href='https://www.docz.site/docs/introduction'>has</ExternalLink> <ExternalLink href='https://github.com/reactjs/react-docgen'>you</ExternalLink> <ExternalLink href='https://react-styleguidist.js.org/docs/documenting/'>covered</ExternalLink>.
           To enforce project standard you can use the well established <ExternalLink href='https://eslint.org/'>ESLint</ExternalLink> and <ExternalLink href='https://prettier.io/'>Prettier</ExternalLink> or
           any solution compatible with your tooling.
+        </Paragraph>
+        <Paragraph minorNext>
+          Depending on your choice of deployment infrastructure, the project can save a lot of development time utilizing the
+          platform capabilities, like serverless functions to simplify BE code, highly automated CI/CD to remove the need of manual plumbing
+          or automatic resource scaling according to traffic which is not cheap nor easy to implement, and the list goes on.
+        </Paragraph>
+        <Paragraph minorNext>
+          Finally from the code quality perspective Remix only has minor but positive influence over a project thanks to its handling of
+          code colocation across the client/server boundary. That makes it easier to see how the different parts of your app are connected and used.
         </Paragraph>
         <SubScore data={stage7score}/>
         <PostHeading id='delivery'>
@@ -1336,30 +1394,36 @@ export default function Post() {
           The JS/React ecosystem paired with the wide variety of supported hosting providers spoils us in this regard.
         </Paragraph>
         <Paragraph minorNext>
-          Most likely you won't have a hard time finding the right observability tools for your needs with Remix.
-          The multifaceted industry leading solutions like <ExternalLink href='https://opentelemetry.io/'>OpenTelemetry</ExternalLink>, <ExternalLink href='https://newrelic.com/'>NewRelic</ExternalLink>, <ExternalLink href='https://www.datadoghq.com/'>DataDog</ExternalLink>, <ExternalLink href='https://sematext.com/'>SemaText</ExternalLink>, <ExternalLink href='https://www.dynatrace.com/'>Dynatrace</ExternalLink> or <ExternalLink href='https://sentry.io/'>Sentry</ExternalLink> are
+          You won't have a hard time finding the right observability tools for your needs with Remix.
+          The multifaceted industry leading solutions like <ExternalLink href='https://opentelemetry.io/'>OpenTelemetry</ExternalLink>, <ExternalLink href='https://newrelic.com/'>NewRelic</ExternalLink>, <ExternalLink href='https://www.datadoghq.com/'>DataDog</ExternalLink>, <ExternalLink href='https://sematext.com/'>SemaText</ExternalLink>, <ExternalLink href='https://www.dynatrace.com/'>Dynatrace</ExternalLink>, <ExternalLink href='https://sentry.io/'>Sentry</ExternalLink> or <ExternalLink href='https://stackify.com/'>Stackify</ExternalLink> are
           all available in most cloud providers and through classic client and server-side libraries/SDKs.
-          There are good open source and self-hostable alternatives like: <ExternalLink href='https://posthog.com/'>PostHog</ExternalLink> and <ExternalLink href='https://signoz.io/'>SigNoz</ExternalLink>
+          There are also good open source and self-hostable alternatives like: <ExternalLink href='https://posthog.com/'>PostHog</ExternalLink> and <ExternalLink href='https://signoz.io/'>SigNoz</ExternalLink>.
         </Paragraph>
         <Paragraph minorNext>
-          Some offer React specific tools to help you even further.
-          <ExternalLink href='https://sentry.io/for/react/'>Sentry</ExternalLink>,
-          <ExternalLink href='https://docs.microsoft.com/en-us/azure/azure-monitor/app/javascript-react-plugin'>Azure AppInsights</ExternalLink>,
+          Most of the major cloud providers have their own full-fledged observability offering so AWS, Azure and GCP got you covered without
+          the need for using any 3rd party tools.
         </Paragraph>
-        <Paragraph>
-          Remix can act as it's own CDN which means it's you who has to operate a CDN. Of course most of it is automated by the infrastructure providers
-          but nonetheless it's another consideration you have to handle.
-          
+        <Paragraph minorNext>
+          Some platforms offer React specific integrations to help you even further like: <ExternalLink href='https://sentry.io/for/react/'>
+            Sentry
+          </ExternalLink>, <ExternalLink href='https://docs.microsoft.com/en-us/azure/azure-monitor/app/javascript-react-plugin'>
+            Azure
+          </ExternalLink> <ExternalLink href='https://www.aaron-powell.com/posts/2019-10-04-implementing-monitoring-in-react-using-appinsights/'>
+            AppInsights
+          </ExternalLink>, <ExternalLink href='https://www.atatus.com/monitor/react'>
+            Atatus
+          </ExternalLink> and <ExternalLink href='https://docs.logrocket.com/docs/react-plugin'>
+            LogRocket
+          </ExternalLink>.
+        </Paragraph>
+        <Paragraph minorNext>
+          From the maintenance point of view the situation is even more dependent on the choosen deployment target.
+          Remix can act as it's <ExternalLink href='https://remix.run/blog/remix-vs-next#why-the-apps-are-fast'>own CDN</ExternalLink> which
+          means it's you who has to operate a CDN. Of course most of it is automated by the infrastructure providers but nonetheless it's another
+          consideration you have to handle.
+
           It's most powerful at serving high-traffic sites, as the benefits of the edge are diminishing if your user base is consistently small.
 
-          Until I became a lead developer - maybe in part thanks to my inexperience - I really liked these articles. I lacked the self-reflection and wider perspective
-          that shines a different light on these reviews. They often end with the seemingly wise conclusions. "There's no best tool. They have different pros and cons
-          and you need to pick the right one for the job." When I finally had the responsibility to pick the right one for a job with major money on the line, I started to wonder.
-          How can I explain to the stakeholders which one is the right one <b>in our situation</b>? None of these articles hint at the <b>benefits</b> those
-          technical properties bring to the table from the business point of view. How am I supposed to tell if React or Vue will offer a better user experience for our target audience?
-          Or how would they affect our release performance? How much faster will we resolve production issues if we use AWS DynamoDB vs our own hosted PostgreSQL database?
-          And how much would that improve our overall customer satisfaction?
-          Nothing that interested the people I had to sell my ideas to was outlined directly in these articles.
         </Paragraph>
         <PostHeading id='feedback'>
           Stage 10: Feedback
