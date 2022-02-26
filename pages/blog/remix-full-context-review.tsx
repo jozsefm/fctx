@@ -1400,8 +1400,13 @@ export default function Post() {
           There are also good open source and self-hostable alternatives like: <ExternalLink href='https://posthog.com/'>PostHog</ExternalLink> and <ExternalLink href='https://signoz.io/'>SigNoz</ExternalLink>.
         </Paragraph>
         <Paragraph minorNext>
-          Most of the major cloud providers have their own full-fledged observability offering so AWS, Azure and GCP got you covered without
-          the need for using any 3rd party tools.
+          Most of the major cloud providers have their own full-fledged observability offering so <ExternalLink href='https://aws.amazon.com/products/management-and-governance/use-cases/monitoring-and-observability'>
+            AWS
+          </ExternalLink>, <ExternalLink href='https://docs.microsoft.com/en-us/azure/api-management/observability'>
+            Azure
+          </ExternalLink> and <ExternalLink href='https://cloud.google.com/products/operations'>
+            GCP
+          </ExternalLink> got you covered without the need for using any 3rd party tools.
         </Paragraph>
         <Paragraph minorNext>
           Some platforms offer React specific integrations to help you even further like: <ExternalLink href='https://sentry.io/for/react/'>
@@ -1417,13 +1422,45 @@ export default function Post() {
           </ExternalLink>.
         </Paragraph>
         <Paragraph minorNext>
-          From the maintenance point of view the situation is even more dependent on the choosen deployment target.
-          Remix can act as it's <ExternalLink href='https://remix.run/blog/remix-vs-next#why-the-apps-are-fast'>own CDN</ExternalLink> which
-          means it's you who has to operate a CDN. Of course most of it is automated by the infrastructure providers but nonetheless it's another
-          consideration you have to handle.
-
-          It's most powerful at serving high-traffic sites, as the benefits of the edge are diminishing if your user base is consistently small.
-
+          From the maintenance point of view the situation is even more dependant on the choosen deployment target.
+          Ranging from your own managed hosting of a Node.js backend through containerized deployments with Docker, to the
+          semi or fully-managed cloud and edge platforms the volume and price of the required maintenance effort varies greatly.
+          Let's briefly check the best the worst and the most popular ways of running a Remix project.
+        </Paragraph>
+        <Paragraph minorNext>
+          Kent personally and both the official blog and docs advocate for the use of Fly. The official <ExternalLink href='https://github.com/remix-run/remix/tree/main/packages/create-remix/templates/fly-stack'>
+            starter template
+          </ExternalLink> works through deploying a Node based Docker container
+          with your application code on top of it. They also pack in a PostgreSQL database for good measure.
+          This way Remix can act as its <ExternalLink href='https://remix.run/blog/remix-vs-next#why-the-apps-are-fast'>own CDN</ExternalLink> custom
+          tailored to your needs. If you go down this route, keep in mind that now it's you who has to operate a CDN. Of course, most of it is
+          automated by the infrastructure providers but nonetheless, it's your responsibility to plan and take care of this functionality.
+        </Paragraph>
+        <Paragraph minorNext>
+          Fly can help you <ExternalLink href='https://fly.io/docs/reference/scaling/#autoscaling'>
+            autoscale
+          </ExternalLink> and <ExternalLink href='https://fly.io/docs/reference/metrics/'>
+            monitor
+          </ExternalLink> your applications. Working with it is mainly a configuartion file and CLI based experience and
+          requires more effort than some of the other alternatives like Vercel or CloudFlare Pages but is way more efficient
+          than trying to manually achieve the same setup and offers greater customization and control over your stack.
+        </Paragraph>
+        <Paragraph minorNext>
+          These are the other two scenarios we are interested in, manual operations as the worst case and
+          using an end-to-end integrated solution like Netlify or Architect where you <Code>push</Code> to Git or type <Code>deploy --production</Code> to
+          a CLI and everything else is taken care of by the tools.
+        </Paragraph>
+        <Paragraph minorNext>
+          For the bare bones solution you are most likely to use a Docker image and deploy it somewhere like <ExternalLink href='https://www.heroku.com/'>
+            Heroku
+          </ExternalLink>, <ExternalLink href='https://www.digitalocean.com/'>
+            DigitalOcean
+          </ExternalLink> or your own VM / hardware. You will either use the host's observability and maintenance solutions or go down
+          the <ExternalLink href='https://geekflare.com/nodejs-monitoring-tools/'>
+            classic
+          </ExternalLink> <ExternalLink href='https://medium.com/iquii/good-practices-for-high-performance-and-scalable-node-js-applications-part-1-3-bb06b6204197'>
+            way
+          </ExternalLink> of DIY. This option has the highest upfront cost and highest risk but comes with the lowest monthly bill (when you get it right).
         </Paragraph>
         <PostHeading id='feedback'>
           Stage 10: Feedback
@@ -1470,6 +1507,13 @@ export default function Post() {
               </ListItem>
               <ListItem>
                 Open question: how to handle rich, client side logic.
+              </ListItem>
+              <ListItem>
+                Open question: how does the resource usage of the server scales with the concurrent users?
+                How much information does the Remix server has to keep around to handle the efficient rendering of new views.
+              </ListItem>
+              <ListItem>
+                It's most powerful at serving high-traffic sites, as the benefits of the edge are diminishing if your user base is consistently small.
               </ListItem>
             </UnorderedList>
           </Flex>
