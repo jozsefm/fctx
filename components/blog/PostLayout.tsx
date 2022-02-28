@@ -158,7 +158,7 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, chil
               />
               <Text>Joe</Text>
             </Flex>
-            <Flex maxW='720' direction='column' align='center'>
+            <Flex maxW='720' direction='column' align='flex-start'>
               {children}
             </Flex>
           </Flex>

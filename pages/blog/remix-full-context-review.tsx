@@ -71,6 +71,10 @@ const tocItemHoverStyle = {
   fontWeight: '500'
 }
 
+const colGap: any = {
+  columnGap: '10px'
+}
+
 const Code = ({children}) => {
   return <Box display='inline-block' bg='#ebebeb' color='#e30000' px='0.3rem' borderRadius='md'>
     <code>{children}</code>
@@ -122,10 +126,10 @@ const ImageContribution = ({ children }) => <Text w='100%' mb='5px' mt='8px' fon
 
 const SubScore = ({ data }) => {
   return (
-    <Flex direction='row' mb='50px' mt='10px' w='100%' p='35px 20px 0 20px' pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' >
+    <Flex direction='row' mb='50px' mt='10px' w='100%' p='35px 20px 0 20px' pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' sx={colGap}>
       {data.results.map((result, i) => { // index is fine as this is a static list
         return (
-          <Flex key={i} w={data.results.length === 1 || result.fullW ? '100%' : '50%'} mt='15px' mb='20px'>
+          <Flex key={i} w={data.results.length === 1 || result.fullW ? '100%' : 'calc(50% - 5px)'} mt='15px' mb='20px'>
             <Flex mr='15px'>
               <ChakraImage w='40px' h='40px' src={`/blog/review/${result.type.toLocaleLowerCase()}-currency.svg`}/>
             </Flex>
@@ -521,6 +525,46 @@ const stage8score = {
   ]
 }
 
+const stage9score = {
+  stage: 9,
+  results: [
+    {
+      type: 'PR',
+      scores: [
+        {
+          value: 2000,
+          desc: 'You can choose basically any setup or provider to operate and monitor your Remix project offering tremendous savings on the required dev/ops effort'
+        },
+        {
+          value: 500,
+          desc: 'Integration of the industry leading customer support services is possible through the standard ways'
+        },
+      ],
+      total: 2500
+    },
+    {
+      type: 'UT',
+      scores: [
+        {
+          value: 100,
+          desc: 'If you have hardware and infrastructure to use, you can choose a setup that utilizes it'
+        },
+      ],
+      total: 100
+    },
+    {
+      type: 'CO',
+      scores: [
+        {
+          value: 500,
+          desc: 'The wide range of supported ops, maintenance and customer support tools and providers enables you to hand pick a setup that fits your budget'
+        },
+      ],
+      total: 500
+    },
+  ]
+}
+
 export default function Post() {
   const [ rerender, forceRerender ] = useState(false)
   const { isMobile } = useContext(MobileContext)
@@ -623,7 +667,7 @@ export default function Post() {
             </>
           </ToC>
         </Box>
-        <Link href="https://imgflip.com/i/64gzcy" mb='35px' textAlign='center'>
+        <Link href="https://imgflip.com/i/64gzcy" mb='35px' textAlign='center' w='100%' display='flex' justifyContent='center'>
           <figure>
             <img src="https://i.imgflip.com/64gzcy.jpg" title="Brain before sleep meme adopted to Remix"
               alt="My brain: Was it fun to rewrite the app in Next.js? Me trying to rest in a bed: Yes, but now I have JS fatigue so shut up! My Brain: I saw an article about this new framework called Remix. Me: Eyes go suddenly wide open, I have to check it out RIGHT NOW!"
@@ -918,7 +962,7 @@ export default function Post() {
         </Paragraph>
         <Paragraph minorNext>
           Aodpting a new technology however offers the opportunity to step up any competent programmer into a lead
-          position without offsetting colleagues with many years of experience with another alternative solution.
+          position without upsetting colleagues with many years of experience with another alternative solution.
           It might be just the right step from an organizational perspective to keep employees engaged and loyal
           or to balance some power struggles.
         </Paragraph>
@@ -1129,7 +1173,7 @@ export default function Post() {
           <b>Remix</b>: There are still parts of the framework we didn't cover and I have to mention how it benefits from the React ecosystem at this step too.
         </Paragraph>
         <Paragraph minorNext>
-          First things first, the <ExternalLink href='https://remix.run/docs/'>docs</ExternalLink> are nicely done. You get solid tutorials for starting out,
+          <b>Documentation</b>: First things first, the <ExternalLink href='https://remix.run/docs/'>docs</ExternalLink> are nicely done. You get solid tutorials for starting out,
           the API part covers every building block of the framework and there are feature specific guides for the common responsibilities of a meta-framework.
           Everything is demonstrated with code examples. All in all, this is a nice foundation for working with Remix effectively.
           There's also a very handy folder showing how to handle common tolling setups and tasks in their <ExternalLink href='https://github.com/remix-run/remix/tree/main/examples'>Github Repo</ExternalLink>
@@ -1139,7 +1183,7 @@ export default function Post() {
           I'm sure these will be covered as the community develops best practices.
         </Paragraph>
         <Paragraph minorNext>
-          Speaking of the community, Remix started out well in this area too. Their <ExternalLink href='https://discord.com/invite/remix'>Discord</ExternalLink> is going strong,
+          <b>Community</b>: Speaking of the community, Remix started out well in this area too. Their <ExternalLink href='https://discord.com/invite/remix'>Discord</ExternalLink> is going strong,
           and there's already a unofficial <ExternalLink href='https://remix.guide/'>news aggregator</ExternalLink>, <ExternalLink href='https://readmoulton.com/'>newsletter</ExternalLink> and
           the mandatory <ExternalLink href='https://www.youtube.com/c/Remix-Run'>Ýoutube channel</ExternalLink>. On Stackoverflow the <ExternalLink href='https://stackoverflow.com/questions/tagged/remix.run'>[remix.run]</ExternalLink> tag
           seems to be the most relevant for the framework. <i>(Simple [remix] is already associated with an IDE for Ethereum contract development.)</i> These
@@ -1151,7 +1195,7 @@ export default function Post() {
           examples of setting up some integrations. Maybe <ExternalLink href='https://github.com/one-aalam/remix-starter-kit'>this one</ExternalLink> is the most established.
         </Paragraph>
         <Paragraph minorNext>
-          On the framework side you get out-of-the-box support for <ExternalLink href='https://remix.run/docs/en/v1/api/remix#cookies'>cookie handling</ExternalLink>, <ExternalLink href='https://remix.run/docs/en/v1/api/remix#sessions'>session handling</ExternalLink>, <ExternalLink href='https://remix.run/docs/en/v1/api/remix#scrollrestoration'>scroll restoration</ExternalLink> and <ExternalLink href='https://remix.run/docs/en/v1/api/remix#link'>page preloading</ExternalLink> before
+          <b>Framework features</b>: On the framework side you get out-of-the-box support for <ExternalLink href='https://remix.run/docs/en/v1/api/remix#cookies'>cookie handling</ExternalLink>, <ExternalLink href='https://remix.run/docs/en/v1/api/remix#sessions'>session handling</ExternalLink>, <ExternalLink href='https://remix.run/docs/en/v1/api/remix#scrollrestoration'>scroll restoration</ExternalLink> and <ExternalLink href='https://remix.run/docs/en/v1/api/remix#link'>page preloading</ExternalLink> before
           navigation. These all are common features that most web apps can benefit from using. Having them premade will speed up development.
         </Paragraph>
         <Paragraph minorNext>
@@ -1159,7 +1203,7 @@ export default function Post() {
           render-fetch waterfalls that permeates other strategies used in the React ecosystem for loading and rendering data.
         </Paragraph>
         <Paragraph minorNext>
-          About styling support: The recommended way of <ExternalLink href='https://remix.run/docs/en/v1/guides/styling#styling'>route based styling</ExternalLink> boils
+          <b>Styling</b>: About styling support: The recommended way of <ExternalLink href='https://remix.run/docs/en/v1/guides/styling#styling'>route based styling</ExternalLink> boils
           down to "managed" <Code>{'<link />'}</Code> tags generated by the route handler.
           This approach is a bit more tedious than the automatic css extracton and code-spliting some other frameworks provide
           but it still is a nice way to scope down your CSS to the minimum required for each view of your app. You also have greater control over the process.
@@ -1187,7 +1231,7 @@ export default function Post() {
           As Remix only supports native CSS in the framework, from a maintainability perspective, you are better off setting up a precompiler like Sass.
         </Paragraph>
         <Paragraph minorNext>
-          The built in support for <ExternalLink href='https://remix.run/docs/en/v1/guides/errors'>error handling</ExternalLink> makes it
+          <b>Error handling</b>: The built in support for <ExternalLink href='https://remix.run/docs/en/v1/guides/errors'>error handling</ExternalLink> makes it
           super easy to deal with both uncaught exceptions and expected errors.
           Remix automatically catches runtime excetions for you on the server and in the browser and propagates them to the
           closest <ExternalLink href='https://remix.run/docs/en/v1/api/conventions#errorboundary'>ErrorBoundary</ExternalLink>.
@@ -1198,7 +1242,7 @@ export default function Post() {
           offering a better user experience with low development effort.
         </Paragraph>
         <Paragraph minorNext>
-          About local development: Remix itself provides an efficient feedback loop with hot-reloading both the server and client bundles
+          <b>Local development</b>: Remix itself provides an efficient feedback loop with hot-reloading both the server and client bundles
           but it comes with a few <ExternalLink href='https://remix.run/docs/en/v1/other-api/serve'>inconveniences</ExternalLink>, specifically
           about module-side effects remaining in place after file changes. You might have to roll your own dev setup to restart the whole server
           when you need such side effects to rerun on code updates.
@@ -1209,11 +1253,11 @@ export default function Post() {
           the quality of the tools they provide.
         </Paragraph>
         <Paragraph minorNext>
-          The much loved productivity booster TypeScript is also supported but you need to <ExternalLink href='https://remix.run/docs/en/v1/guides/typescript'>manually</ExternalLink> add
+          <b>Productivity</b>: The much loved productivity booster TypeScript is also supported but you need to <ExternalLink href='https://remix.run/docs/en/v1/guides/typescript'>manually</ExternalLink> add
           and run a type check step in your build process.
         </Paragraph>
         <Paragraph minorNext>
-          Development productivity will be initially set back thanks to the inevitable learning curve of a new framework,
+          Developer productivity will be initially set back thanks to the inevitable learning curve of a new framework,
           but for experienced React developers it will be quite minimal. There's a unique appeal of Remix for the non-react or even to
           non-js software engineers as it's usage and support of web standards makes it a <i>(somewhat)</i> easier switch than other SPA metaframeworks.
         </Paragraph>
@@ -1232,7 +1276,7 @@ export default function Post() {
           or automatic resource scaling according to traffic which is not cheap nor easy to implement, and the list goes on.
         </Paragraph>
         <Paragraph minorNext>
-          Finally from the code quality perspective Remix only has minor but positive influence over a project thanks to its handling of
+          <b>Code quality</b>: Finally from the code quality perspective Remix only has minor but positive influence over a project thanks to its handling of
           code colocation across the client/server boundary. That makes it easier to see how the different parts of your app are connected and used.
         </Paragraph>
         <SubScore data={stage7score}/>
@@ -1394,7 +1438,7 @@ export default function Post() {
           The JS/React ecosystem paired with the wide variety of supported hosting providers spoils us in this regard.
         </Paragraph>
         <Paragraph minorNext>
-          You won't have a hard time finding the right observability tools for your needs with Remix.
+          <b>Observability</b>: You won't have a hard time finding the right observability tools for your needs with Remix.
           The multifaceted industry leading solutions like <ExternalLink href='https://opentelemetry.io/'>OpenTelemetry</ExternalLink>, <ExternalLink href='https://newrelic.com/'>NewRelic</ExternalLink>, <ExternalLink href='https://www.datadoghq.com/'>DataDog</ExternalLink>, <ExternalLink href='https://sematext.com/'>SemaText</ExternalLink>, <ExternalLink href='https://www.dynatrace.com/'>Dynatrace</ExternalLink>, <ExternalLink href='https://sentry.io/'>Sentry</ExternalLink> or <ExternalLink href='https://stackify.com/'>Stackify</ExternalLink> are
           all available in most cloud providers and through classic client and server-side libraries/SDKs.
           There are also good open source and self-hostable alternatives like: <ExternalLink href='https://posthog.com/'>PostHog</ExternalLink> and <ExternalLink href='https://signoz.io/'>SigNoz</ExternalLink>.
@@ -1422,7 +1466,7 @@ export default function Post() {
           </ExternalLink>.
         </Paragraph>
         <Paragraph minorNext>
-          From the maintenance point of view the situation is even more dependant on the choosen deployment target.
+          <b>Maintenance</b>: From the maintenance point of view the situation is even more dependant on the choosen deployment target.
           Ranging from your own managed hosting of a Node.js backend through containerized deployments with Docker, to the
           semi or fully-managed cloud and edge platforms the volume and price of the required maintenance effort varies greatly.
           Let's briefly check the best the worst and the most popular ways of running a Remix project.
@@ -1462,6 +1506,81 @@ export default function Post() {
             way
           </ExternalLink> of DIY. This option has the highest upfront cost and highest risk but comes with the lowest monthly bill (when you get it right).
         </Paragraph>
+        <Paragraph minorNext>
+          The high-end setup uses an integrated CI/CD, cloud hosting and compute platform with 0 maintenance needs, built in CDN and web security
+          solutions and a bunch of zero setup extras, hard to put into a full sentence:
+          <Flex justify='flex-start' my='10px'>
+            <UnorderedList pl='0px' mx='30px' spacing={2} lineHeight={1.3} >
+              <ListItem>
+                Immutable deployments
+              </ListItem>
+              <ListItem>
+                Analytics
+              </ListItem>
+              <ListItem>
+                Performance monitoring
+              </ListItem>
+              <ListItem>
+                Site speed enhancements
+              </ListItem>
+              <ListItem>
+                Globally distributed, high performance storage options (even encrytped)
+              </ListItem>
+              <ListItem>
+                A ton of 1 click integrations with popular 3rd party services
+              </ListItem>
+              <ListItem>
+                Team management and role base access management
+              </ListItem>
+              <ListItem>
+                API protection
+              </ListItem>
+              <ListItem>
+                Bot Management
+              </ListItem>
+              <ListItem>
+                Load balancing
+              </ListItem>
+              <ListItem>
+                and more...
+              </ListItem>
+            </UnorderedList>
+          </Flex>
+          CloudFlare delivers most of these, but Vercel and Netlify also has a lot of the points checked and
+          their immutable deployments help a lot when you need to roll back changes when eventually something goes wrong.
+          In summary the base stack of Remix allows it to meet all your operational preferences.
+        </Paragraph>
+        <Paragraph minorNext>
+          <b>Customer support</b>: React and JS comes into play here again as it has integration packages for many of the biggest customer support service
+          providers: <ExternalLink href='https://github.com/B3nnyL/react-zendesk'>
+            Zendesk
+          </ExternalLink>, <ExternalLink href='https://github.com/pozil/salesforce-react-integration'>
+            SalesForce
+          </ExternalLink>, <ExternalLink href='https://github.com/Personare/react-freshdesk-widget'>
+            FreshDesk
+          </ExternalLink>, <ExternalLink href='https://github.com/devrnt/react-use-intercom'>
+            Intercom
+          </ExternalLink>. But native web-sdks/clients of these service <i>(and many more)</i> are also available and often have more functionality.
+          I really like innovatine tools like: <ExternalLink href='https://www.revechat.com/live-chat-saas/'>
+            ReveChat
+          </ExternalLink> with co-browsing functionality and <ExternalLink href='https://marker.io/'>
+            Marker.io
+          </ExternalLink> with its in-app screen capture and annotation feature for bug reporting.
+        </Paragraph>
+        <Paragraph minorNext>
+          To help with resolving customer issues there are 3rd party services that collect error information across your stack: <ExternalLink href='https://www.bugsnag.com/'>
+            Bugsnag
+          </ExternalLink>, <ExternalLink href='https://rollbar.com/discover/'>
+            Rollbar
+          </ExternalLink>, <ExternalLink href='https://raygun.com/'>
+            Raygun
+          </ExternalLink>, <ExternalLink href='https://therootcause.io/'>
+            RootCause
+          </ExternalLink> or <ExternalLink href='https://catchjs.com/#jserr'>
+            CatchJs
+          </ExternalLink>. All these can help you to decrease issue resolution times, improve customer satisfaction and in the end increase revenue.
+        </Paragraph>
+        <SubScore data={stage9score}/>
         <PostHeading id='feedback'>
           Stage 10: Feedback
         </PostHeading>
@@ -1473,14 +1592,55 @@ export default function Post() {
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/vectors/label' target='_blank'>Label vector created by freepik - www.freepik.com</a></ImageContribution>
         <Paragraph minorNext>
-          <b>Short description</b>: Researching and defining the high level goals of the product development and the strategic/feature roadmap.
-          From the developer perspective we are interested in finding the technology properties that might constraint what kind of features
-          are efficient to implement, and on a project, make sure the roadmap takes these into account.
+          <b>Short description</b>: The final phase is about collecting technical and user feedback about the usage of the product.
+          The goal is to turn these into actionable insights, learning the best ways to extend or improve the solution.
+          The developer concerns are about how well can we collect and process these data.
         </Paragraph>
         <Paragraph minorNext>
-          <b>Remix</b>: Here we will dive deeper into the only limitation of the Remix architecture that
-          you should take into consideration when assessing the required development effort.
+          <b>Remix</b>: Strictly speaking the last stage is also outside of the responsibility of these types of frameworks. However
+          you can integrate everything that the native web platform offers, so let's take a quick look at the options.
         </Paragraph>
+        <Paragraph minorNext>
+          <b>User feedback</b>: One of the most valuable assets for any commercial product. It can be collected through
+          reviews, surveys, in-app messaging, emails even phone calls and sms. There's and endless number of 3rd party solutions
+          in this category but some of the major ones are: <ExternalLink href='https://feedier.com/platform'>
+            Feedier
+          </ExternalLink>, <ExternalLink href='https://userpilot.com/product/user-sentiment'>
+            Userpilot
+          </ExternalLink>, <ExternalLink href='https://www.apptentive.com/features/apptentive-for-web/'>
+            Apptentive
+          </ExternalLink>, <ExternalLink href='https://instabug.com/product/user-surveys'>
+            Instabug
+          </ExternalLink>, <ExternalLink href='https://www.appcues.com/use-case/nps-surveys'>
+            Appcues
+          </ExternalLink> or <ExternalLink href='https://www.appzi.com/'>
+            Appzi
+          </ExternalLink>. You can also use the already mentioned ReveChat and Marker.io for this purpose.
+        </Paragraph>
+        <Paragraph minorNext>
+          Ther are simpler tools with explicit React support like: <ExternalLink href='https://feedback.fish/help/react'>
+            Feedback Fish
+          </ExternalLink>, <ExternalLink href='https://github.com/rishipr/feeder-react-feedback'>
+            Feeder
+          </ExternalLink> or <ExternalLink href='https://github.com/markmur/react-slack-feedback'>
+            React Slack Feedback
+          </ExternalLink>.
+        </Paragraph>
+        <Paragraph minorNext>
+          <b>Analytics:</b> You might want to have fine grained insights into the  usage patterns of the application.
+          There are many options but the most well known is of course <ExternalLink href='analytics.google.com'>
+            Google Analytics
+          </ExternalLink> but you might want to be GDPR compliant and use <ExternalLink href='https://matomo.org/'>
+            Matomo
+          </ExternalLink> or go even more privacy focused with <ExternalLink href='https://plausible.io/'>
+            Plausible
+          </ExternalLink> and <ExternalLink href='https://usefathom.com/'>
+            Fathom Analytics
+          </ExternalLink> while staying GDPR complaint too.
+        </Paragraph>
+        <PostHeading id='summary'>
+          Summary: Pros &amp; Cons
+        </PostHeading>
         <Paragraph>
           Possible downsides
           <Flex justify='flex-start'>
