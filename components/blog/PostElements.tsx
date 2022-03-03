@@ -23,7 +23,7 @@ const FixCssBug: any = styled.section`
 export const Paragraph = ({children, display = null, postStarter, minorNext, ...rest}: {children: any, display?: any, postStarter?: boolean, minorNext?: boolean } & TextProps) => {
   return (
     <FixCssBug display={display}>
-      <Text {...rest} textAlign='start' fontSize={paragraphFs} color='rgb(55, 65, 81)' lineHeight={paragraphLh} mb={minorNext ? '17.5px' : '35px'} w={postStarter ? starterTextW : textW90} p={textP20}>{children}</Text>
+      <Text textAlign='start' fontSize={paragraphFs} color='rgb(55, 65, 81)' lineHeight={paragraphLh} mb={minorNext ? '17.5px' : '35px'} w={postStarter ? starterTextW : textW90} p={textP20}  {...rest}>{children}</Text>
     </FixCssBug>
   )
 }

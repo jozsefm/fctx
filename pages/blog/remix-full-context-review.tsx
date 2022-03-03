@@ -1,4 +1,4 @@
-import { OrderedList, ListItem, Flex, Text, Box, Link, UnorderedList, Icon, Image as ChakraImage } from '@chakra-ui/react'
+import { OrderedList, ListItem, Flex, Text, Box, Link, UnorderedList, Icon, Image as ChakraImage, Divider } from '@chakra-ui/react'
 import { IMG_DATA, POST_DATES, POST_TAGS } from 'constants/blogPosts'
 import { PostLayout } from 'components/blog/PostLayout'
 import { Paragraph, PostHeading, Quote } from 'components/blog/PostElements'
@@ -127,6 +127,7 @@ const ImageContribution = ({ children }) => <Text w='100%' mb='5px' mt='8px' fon
 const SubScore = ({ data }) => {
   return (
     <Flex direction='row' mb='50px' mt='10px' w='100%' p='35px 20px 0 20px' pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' sx={colGap}>
+      <Text as='h4' pos='absolute' pl='10px' top='0' left='0' right='0' fontWeight='400' fontSize='1.05rem' color='#2246c7' lineHeight='38px' bg='#cbdaff'><ChakraImage w='24px' h='24px' src='/blog/review/score.svg' display='inline-block' mr='10px' pos='relative' top='5px' />STAGE {data.stage}. SCORES</Text>
       {data.results.map((result, i) => { // index is fine as this is a static list
         return (
           <Flex key={i} w={data.results.length === 1 || result.fullW ? '100%' : 'calc(50% - 5px)'} mt='15px' mb='20px'>
@@ -134,7 +135,52 @@ const SubScore = ({ data }) => {
               <ChakraImage w='40px' h='40px' src={`/blog/review/${result.type.toLocaleLowerCase()}-currency.svg`}/>
             </Flex>
             <Flex direction='column' w='100%'>
-              <Text as='h4' pos='absolute' pl='10px' top='0' left='0' right='0' fontWeight='400' fontSize='1.05rem' color='#2246c7' lineHeight='38px' bg='#cbdaff'><ChakraImage w='24px' h='24px' src='/blog/review/score.svg' display='inline-block' mr='10px' pos='relative' top='5px' />STAGE {data.stage}. SCORES</Text>
+                <Flex direction='row' h='100%'vb >
+                  <Flex direction='column' w='100%' borderBottom='1px solid rgb(55, 65, 81)' pb='10px'>
+                    <Flex mb='6px'>
+                      <Text fontWeight='800' pt='10px'>{stageNameMap[result.type]}</Text>
+                    </Flex>
+                    {result.scores.map((score, i) => {
+                      return (
+                        <Flex key={i} mb='6px'>
+                          <Text minW='13px'  fontWeight={score.value < 0 ? '800' : null }>
+                            {`${score.value >= 0 ? '+' : '-'}`}
+                          </Text>
+                          <Text minW='62px'>{`${Math.abs(score.value)}`}</Text>
+                          <Text fontSize='0.8rem'>{score.desc}</Text>
+                        </Flex>
+                      )
+                    })}
+                  </Flex>
+                </Flex>
+                <Flex mt='6px' align='center'>
+                  <Text minW='13px'>{result.total >= 0 ? '+' : '-'}</Text>
+                  <Text minW='62px'>{Math.abs(result.total)}</Text>
+                  <Text fontWeight='bold'>{result.type} - Impact Point</Text>
+                </Flex>
+            </Flex>
+          </Flex>
+        )
+      })}
+    </Flex>
+  )
+}
+
+const FinalScore = ({ data }) => {
+  return (
+    <Flex direction='row' mb='50px' mt='10px' w='100%' p='55px 20px 0 20px' pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' sx={colGap}>
+      <Text as='h4' pos='absolute' pl='70px' top='0' left='0' right='0' fontWeight='600' fontSize='1.15rem' color='#c76e22' lineHeight='55px' bg='#fff4cb'>
+        <ChakraImage w='50px' h='50px' src='/blog/review/final.svg' display='inline-block' pos='absolute' left='10px' top='3px' />
+        THE FINAL SCORE OF:
+        <ChakraImage w='162px' h='91px' src='/blog/remix/remix-black.svg' display='inline-block' pos='absolute' left='calc(50% - 81px)' top='-18px' />
+      </Text>
+      {data.results.map((result, i) => { // index is fine as this is a static list
+        return (
+          <Flex key={i} w={result.fullW ? '100%' : 'calc(50% - 5px)'} mt='15px' mb='20px'>
+            <Flex mr='15px'>
+              <ChakraImage w='40px' h='40px' src={`/blog/review/${result.type.toLocaleLowerCase()}-currency.svg`}/>
+            </Flex>
+            <Flex direction='column' w='100%'>
                 <Flex direction='row' h='100%'vb >
                   <Flex direction='column' w='100%' borderBottom='1px solid rgb(55, 65, 81)' pb='10px'>
                     <Flex mb='6px'>
@@ -182,22 +228,27 @@ const stage1score = {
       scores: [
         {
           value: 1000,
+          own: true,
           desc: 'Supporting any kind of web project'
         },
         {
           value: 500,
+          own: true,
           desc: 'Optimal for working with highly dynamic or frequently updated content'
         },
         {
           value: -500,
+          own: true,
           desc: 'Not ideal for static sites or infrequently updated content'
         },
         {
           value: 100,
+          own: true,
           desc: 'Good match for behind-authentication apps'
         },
         {
           value: 100,
+          own: true,
           desc: 'Specific match for privacy focused sites'
         },
       ],
@@ -214,18 +265,22 @@ const stage2score = {
       scores: [
         {
           value: 500,
+          own: true,
           desc: 'Optimal for global or large scale operations'
         },
         {
           value: -500,
+          own: true,
           desc: "Can't shine on internal tools and local / small nation projects"
         },
         {
           value: 100,
+          own: true,
           desc: 'Optimal for loading speed sensitive products'
         },
         {
           value: 100,
+          own: true,
           desc: 'Optimal in low connection quality areas'
         },
       ],
@@ -236,14 +291,17 @@ const stage2score = {
       scores: [
         {
           value: 200,
+          own: true,
           desc: 'Big plus for Usability on bad network connections'
         },
         {
           value: 500,
+          own: true,
           desc: 'Improved Usability thanks to fast loading and update speeds'
         },
         {
           value: 100,
+          own: true,
           desc: 'Better chances at the Awareness stage of the customer lifecycle'
         },
       ],
@@ -254,6 +312,7 @@ const stage2score = {
       scores: [
         {
           value: -200,
+          own: true,
           desc: 'Early adoption is risky for projects looking for long-term cost reductions'
         },
       ],
@@ -270,28 +329,33 @@ const stage3score = {
       scores: [
         {
           value: 500,
-          desc: 'The variety of deployment targets offers an optinon for most projects that fits into their processes'
+          own: true,
+          desc: 'The variety of deployment targets offers an optinon for most projects that can fit into their processes'
         },
         {
           value: 50,
+          own: true,
           desc: 'A fresh start levels the playing field and opens up opportunities to keep more employees happy'
         },
         {
           value: -100,
+          own: true,
           desc: "If you struggle with process quality don't adpot a tool that has no battle tested best practices"
         },
         {
-          value: 100,
+          value: 500,
+          own: true,
           desc: "A match made in heaven for efficient fullstack development => improved developer productivity"
         },
       ],
-      total: 550
+      total: 950
     },
     {
       type: 'UT',
       scores: [
         {
           value: 1500,
+          own: true,
           desc: 'A match made in heaven for efficient fullstack development => high utilization of developers'
         },
       ],
@@ -308,10 +372,12 @@ const stage4score = {
       scores: [
         {
           value: 300,
+          own: true,
           desc: 'Offers efficient tools and convention to work with primarily backend/DB data'
         },
         {
           value: -200,
+          own: true,
           desc: 'Troublesome to integrate with complex, client-side only data processing'
         },
       ],
@@ -340,6 +406,7 @@ const stage5score = {
         },
         {
           value: 50,
+          own: true,
           desc: 'Remix 💗 Tailwind'
         },
       ],
@@ -380,14 +447,17 @@ const stage6score = {
         },
         {
           value: 100,
+          own: true,
           desc: 'The Remix abstractions simplify designing API endpoints and HTTP commuication for common use cases'
         },
         {
           value: -50,
-          desc: 'Developers need to get used to handle API calls as form submissions with formData'
+          own: true,
+          desc: 'Developers need to get used to handle API calls as form submissions with custom form field to encode data'
         },
         {
           value: -50,
+          own: true,
           desc: "It's not yet clear how will the Remix route/loader convention scale up with UI complexity and traffic"
         },
       ],
@@ -398,6 +468,7 @@ const stage6score = {
       scores: [
         {
           value: -50,
+          own: true,
           desc: 'Interaction heavy apps should think carefully about route/loader composiion to keep operational costs down'
         },
       ],
@@ -415,38 +486,47 @@ const stage7score = {
       scores: [
         {
           value: 300,
+          own: true,
           desc: "The used architecture and conventions greatly reduce the required development effort to deliver performant web applications on typical enterprise projects"
         },
         {
           value: 200,
+          own: true,
           desc: 'High quality official docs to learn from'
         },
         {
           value: -50,
+          own: true,
           desc: "Missing coverage of some usual but less-central topics"
         },
         {
           value: 200,
+          own: true,
           desc: 'Developing community around the project to get help and guidance from'
         },
         {
           value: 50,
+          own: true,
           desc: "Easy exception handling with the provided error boundary functionality"
         },
         {
           value: -50,
+          own: true,
           desc: "The best official way of handling CSS can result in lots of boilerplate code"
         },
         {
           value: 100,
+          own: true,
           desc: "Local development has a quick feeback loop in most cases out of the box"
         },
         {
           value: -50,
+          own: true,
           desc: "Some tooling requires manual setup: TypeScript, CSS pre/post compilers even server hot-reload in a few cases"
         },
         {
           value: 10,
+          own: true,
           desc: "Easier to navigate your codebase thanks to colocation across the client/server boundary"
         },
         {
@@ -454,25 +534,28 @@ const stage7score = {
           desc: "Using the right deployment targets can remove a lot of the otherwise necessary development work"
         },
         {
-          value: 2000,
+          value: 1000,
           desc: "Can utilize the full ecosystem of React development and testing tools"
         },
       ],
-      total: 3710
+      total: 2710
     },
     {
       type: 'CX',
       scores: [
         {
           value: 100,
+          own: true,
           desc: 'The built-in implementation of common webapp functionalities help new projects to lower time-to-market'
         },
         {
           value: 200,
+          own: true,
           desc: "Similarly the efficient API creation and built-in data handling solution accelerates delivery"
         },
         {
           value: 50,
+          own: true,
           desc: "Gracefully handling errors on the UI leads to a better user experience"
         },
       ],
@@ -483,10 +566,12 @@ const stage7score = {
       scores: [
         {
           value: 100,
+          own: true,
           desc: 'Experienced React developers will spend more time developing and less time learning as Remix is easy to pick up for them'
         },
         {
           value: 50,
+          own: true,
           desc: "The focus on web standards makes it an easier switch target for non-js backend developers than most SPA metaframeworks"
         },
       ],
@@ -503,10 +588,12 @@ const stage8score = {
       scores: [
         {
           value: 500,
+          own: true,
           desc: 'Existing projects or developers heavily invested in certain cloud providers can most likely integrate Remix into their platform of choice without problems'
         },
         {
           value: 500,
+          own: true,
           desc: 'New projects can choose from nearly the full range of modern deplyoment infrastucture to create their most effective setup'
         },
       ],
@@ -517,6 +604,7 @@ const stage8score = {
       scores: [
         {
           value: 100,
+          own: true,
           desc: 'Building and deploying a site or app is usually not free, with Remix you have many options to find a setup that works for you financially'
         },
       ],
@@ -533,11 +621,11 @@ const stage9score = {
       scores: [
         {
           value: 2000,
-          desc: 'You can choose basically any setup or provider to operate and monitor your Remix project offering tremendous savings on the required dev/ops effort'
+          desc: 'You can choose basically any setup or provider to operate and monitor your Remix project, some can offer tremendous savings on the required dev/ops effort'
         },
         {
           value: 500,
-          desc: 'Integration of the industry leading customer support services is possible through the standard ways'
+          desc: 'Integration of the industry leading customer support services is possible through the standard web tools'
         },
       ],
       total: 2500
@@ -565,7 +653,95 @@ const stage9score = {
   ]
 }
 
-export default function Post() {
+const stage10score = {
+  stage: 10,
+  results: [
+    {
+      type: 'BO',
+      scores: [
+        {
+          value: 1000,
+          desc: 'The web platform offers amazing tools for gaining insights into application usage and user needs, that in turn enables a lot of product improvements and new business opportunities.'
+        }
+      ],
+      total: 1000
+    },
+    {
+      type: 'CX',
+      scores: [
+        {
+          value: 200,
+          desc: "When your users *want* to give feedback, your can adopt the necessary tools to let them do it delightfully"
+        },
+      ],
+      total: 200
+    },
+    {
+      type: 'PR',
+      scores: [
+        {
+          value: 1000,
+          desc: 'Ready made, high-quality solutions for feedback and insight collection takes a lot of effort off the development teams'
+        },
+      ],
+      total: 1000
+    },
+    {
+      type: 'CO',
+      scores: [
+        {
+          value: 500,
+          desc: 'The wide range of available solutions (and the possibility to build your own) ensures you can find the tools that fit your budget'
+        },
+      ],
+      total: 500
+    },
+  ]
+}
+
+const baseStat = {
+  total: 0,
+  min: Number.POSITIVE_INFINITY,
+  max: Number.NEGATIVE_INFINITY,
+  average: 0,
+  ownTotal: 0,
+  ownMin: Number.POSITIVE_INFINITY,
+  ownMax: Number.NEGATIVE_INFINITY,
+  ownAverage: 0,
+}
+
+const finalStats = [stage1score, stage2score, stage3score, stage4score, stage5score, stage6score, stage7score, stage8score, stage9score, stage10score]
+  .reduce((totalStats, stageScores) => {
+
+    const combinedStats = stageScores.results
+      .reduce((currentStats, result) => {
+
+        currentStats[result.type] = result.scores
+          .reduce((combinedScore, score) => {
+
+            combinedScore.total += score.value
+
+            if (score.value < combinedScore.min) {
+              combinedScore.min = score.value
+            }
+            if (score.value > combinedScore.max) {
+              combinedScore.max = score.value
+            }
+
+            // TODO calculate running average
+
+            // TODO do the same filtered down for own stats
+
+            return combinedScore
+          }, { ...baseStat })
+        
+        return currentStats
+      }, {})
+    
+    return totalStats
+  }, { PR: { ...baseStat }, BO: { ...baseStat }, CX: { ...baseStat }, UT: { ...baseStat }, CO: { ...baseStat } })
+
+export default function RemixReview() {
   const [ rerender, forceRerender ] = useState(false)
   const { isMobile } = useContext(MobileContext)
   const desktopToc = useRef()
@@ -865,10 +1041,12 @@ export default function Post() {
         </Paragraph>
         <Paragraph minorNext>
           But this approach makes Remix a not particularly good fit for public, mostly static and rarely updated content. <i>
-            (Rare means, the the frequency of deployments doesn't lead to costs comparable to operating a Remix based project.
+            (Rare means, the the frequency of deployments doesn't lead to costs comparable to operating a Remix based project.)
           </i> It can serve these as well with no problem, and beacuse Remix is marketed for developers it will surely be used for these
-          kinds of projects, but it's strengths can't really shine there. Alternative solutions can offset some of the
-          downsides of Remix we will discover a few more stages further.
+          kinds of projects, but it's strengths can't really shine there. <i>
+            (More on that later.)
+          </i> I will suggest some alternative solutions that can offset the
+          downsides of Remix at the end.
         </Paragraph>
         <Paragraph>
           As a minor plus for business opportunities, its capability to work without JS can make it desirable in
@@ -1029,12 +1207,13 @@ export default function Post() {
           </Flex>
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@themephotos?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Theme Photos</a> on <a href="https://unsplash.com/s/photos/design?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
-        <Paragraph minorNext>
+        <Paragraph mb='0'>
           <b>Short description</b>: It's about well, ... designing the look & feel of the product from every relevant aspect.
           The output of this stage can include: UI / Visual design, Interaction design, Information architecture and more.
           There really are just 2 related technical concerns of software development. First is tech stack integration with the design tools.
           Second is options to buy vs. build.
         </Paragraph>
+        <Quote>Honest Disclaimer: I have no affiliate relationship with- or any other financial benefit from the products I'm going to mention in the review.</Quote>
         <Paragraph minorNext>
           <b>Remix</b>: Remix is nothing special in this regard, however it has the whole React ecosystem at its fingertip.
           That is an absolute beast from both the integrations and build vs buy options.
@@ -1068,7 +1247,6 @@ export default function Post() {
             <Image className='svg' width='90px' height='90px' src='/blog/remix/software.svg' />
           </Flex>
         </ImageWrapper>
-        
         <ImageContribution><a href='https://www.freepik.com/photos/methodology' target='_blank'>Methodology photo created by rawpixel.com - www.freepik.com</a></ImageContribution>
         <Paragraph minorNext>
           <b>Short description</b>: This is where the software engineering concerns themselves are on the table. This stage is specifically about
@@ -1176,7 +1354,7 @@ export default function Post() {
           <b>Documentation</b>: First things first, the <ExternalLink href='https://remix.run/docs/'>docs</ExternalLink> are nicely done. You get solid tutorials for starting out,
           the API part covers every building block of the framework and there are feature specific guides for the common responsibilities of a meta-framework.
           Everything is demonstrated with code examples. All in all, this is a nice foundation for working with Remix effectively.
-          There's also a very handy folder showing how to handle common tolling setups and tasks in their <ExternalLink href='https://github.com/remix-run/remix/tree/main/examples'>Github Repo</ExternalLink>
+          There's also a very handy folder showing how to handle common tooling setups and tasks in their <ExternalLink href='https://github.com/remix-run/remix/tree/main/examples'>Github Repo</ExternalLink>.
         </Paragraph>
         <Paragraph minorNext>
           Because the project is young the docs are missing less central topics like testing, SEO, AMP support, migration guides, internationalization, etc...
@@ -1203,7 +1381,7 @@ export default function Post() {
           render-fetch waterfalls that permeates other strategies used in the React ecosystem for loading and rendering data.
         </Paragraph>
         <Paragraph minorNext>
-          <b>Styling</b>: About styling support: The recommended way of <ExternalLink href='https://remix.run/docs/en/v1/guides/styling#styling'>route based styling</ExternalLink> boils
+          <b>Styling</b>: The recommended way of <ExternalLink href='https://remix.run/docs/en/v1/guides/styling#styling'>route based styling</ExternalLink> boils
           down to "managed" <Code>{'<link />'}</Code> tags generated by the route handler.
           This approach is a bit more tedious than the automatic css extracton and code-spliting some other frameworks provide
           but it still is a nice way to scope down your CSS to the minimum required for each view of your app. You also have greater control over the process.
@@ -1244,7 +1422,7 @@ export default function Post() {
         <Paragraph minorNext>
           <b>Local development</b>: Remix itself provides an efficient feedback loop with hot-reloading both the server and client bundles
           but it comes with a few <ExternalLink href='https://remix.run/docs/en/v1/other-api/serve'>inconveniences</ExternalLink>, specifically
-          about module-side effects remaining in place after file changes. You might have to roll your own dev setup to restart the whole server
+          about module-side effects remaining in place on the server after file changes. You might have to roll your own dev setup to restart the whole server
           when you need such side effects to rerun on code updates.
           To have hot-reload with Sass, Less or any CSS precompiler you need to manually set up a change watcher and direct the output into the project.
           Debugging the server code had some <ExternalLink href='https://gist.github.com/kiliman/a9d7c874af03369a1d105a92560d89e9'>quirks</ExternalLink> but
@@ -1466,7 +1644,7 @@ export default function Post() {
           </ExternalLink>.
         </Paragraph>
         <Paragraph minorNext>
-          <b>Maintenance</b>: From the maintenance point of view the situation is even more dependant on the choosen deployment target.
+          <b>Maintenance</b>: From the maintenance point of view the situation is even more dependent on the choosen deployment target.
           Ranging from your own managed hosting of a Node.js backend through containerized deployments with Docker, to the
           semi or fully-managed cloud and edge platforms the volume and price of the required maintenance effort varies greatly.
           Let's briefly check the best the worst and the most popular ways of running a Remix project.
@@ -1628,9 +1806,9 @@ export default function Post() {
         </Paragraph>
         <Paragraph minorNext>
           <b>Analytics:</b> You might want to have fine grained insights into the  usage patterns of the application.
-          There are many options but the most well known is of course <ExternalLink href='analytics.google.com'>
+          Who are your users? Where are they coming from? There are many options but the most well known is of course <ExternalLink href='analytics.google.com'>
             Google Analytics
-          </ExternalLink> but you might want to be GDPR compliant and use <ExternalLink href='https://matomo.org/'>
+          </ExternalLink>. You might want to be GDPR compliant and use <ExternalLink href='https://matomo.org/'>
             Matomo
           </ExternalLink> or go even more privacy focused with <ExternalLink href='https://plausible.io/'>
             Plausible
@@ -1638,19 +1816,175 @@ export default function Post() {
             Fathom Analytics
           </ExternalLink> while staying GDPR complaint too.
         </Paragraph>
+        <Paragraph minorNext>
+          <b>User insights:</b> Gaining rich insights into customer journeys, conversion and engagement statistics
+          are essential to many businesses and is supported by tools such as <ExternalLink href='https://www.hotjar.com/'>
+            Hotjar
+          </ExternalLink>, <ExternalLink href='https://www.plerdy.com/'>
+            Plerdy
+          </ExternalLink>, <ExternalLink href='https://mouseflow.com/'>
+            Mouseflow
+          </ExternalLink>, <ExternalLink href='https://www.freshworks.com/crm/features/event-tracking/'>
+            Freshmarketer
+          </ExternalLink> and the GDPR compliant <ExternalLink href='https://hockeystack.com/'>
+            HockeyStack
+          </ExternalLink>.
+        </Paragraph>
+        <Paragraph minorNext>
+          All in all the availability of the tools built for the web is an awesome, but very much expected, standard property
+          of these metaframeworks. It's only worth noting as your options could be more restricted if Remix was targeting a different platform. <i>
+            (eg. Linux desktop)
+          </i>
+        </Paragraph>
+        <SubScore data={stage10score}/>
         <PostHeading id='summary'>
           Summary: Pros &amp; Cons
         </PostHeading>
+        <Paragraph minorNext>
+          I hope that you found the insights you were looking for while following Remix along the Code To Money Road
+          or you got answers to your open questions.
+          Let's do a quick recap of the highest impact properties of the framework than can make or break the case for its adoption.
+        </Paragraph>
+        <Paragraph bg='#eef9f1' p='12px'>
+          <Text fontWeight='bold' fontSize='1.1rem' display='flex' alignItems='center' color='#008357'><ChakraImage src='/blog/review/pro1.svg' w='40px' mr='10px'/>PROS</Text>
+          <Flex justify='flex-start' >
+            <UnorderedList
+              pl='10px'
+              ml='57px'
+              mr='30px'
+              my='15px'
+              spacing={4}
+              lineHeight={1.45}
+              color='#008357'
+              fontWeight='bold'
+              letterSpacing='0.2px'
+            >
+              <ListItem>
+                The framework arhictecture maximizes site loading speed leading to better user experience.
+              </ListItem>
+              <Divider borderColor='#5e5e5e' />
+              <ListItem>
+                The framework arhictecture minimizes overall network payloads leading to better connectivity on low quaility interenet access. 
+              </ListItem>
+              <Divider borderColor='#5e5e5e' />
+              <ListItem>
+                The built in tools and conventions make it really easy to create APIs, speeding up development time and lowering maintenance needs.
+              </ListItem>
+              <Divider borderColor='#5e5e5e' />
+              <ListItem>
+                The built in tools and conventions make it really easy to automatically keep the UI state in sync with the data living on the backend.
+                Thanks to this implementing CRUD like functionality is a breeze.
+              </ListItem>
+              <Divider borderColor='#5e5e5e' />
+              <ListItem>
+                The built in tools and conventions also make it easy to create optimistic UI updates that automatically reconcile with the final results.
+              </ListItem>
+              <Divider borderColor='#5e5e5e' />
+              <ListItem>
+                The built in tools and conventions for error handling enable graceful UI degradation improving user experience, and requires low
+                development effort.
+              </ListItem>
+              <Divider borderColor='#5e5e5e' />
+              <ListItem>
+                Out of the box implementation for common web app functionalities like scroll restoration, cookie and session handling and
+                asset preloading further improves developer productivty and boosts the delivered user experience.
+              </ListItem>
+              <Divider borderColor='#5e5e5e' />
+              <ListItem>
+                Support for creating interactive sites without using JavaScript, this way products can be more appealing to privacy focused users groups.
+              </ListItem>
+              <Divider borderColor='#5e5e5e' />
+              <ListItem>
+                The use of web standards makes it easier to pick up the framework and teaches transferrable skills to developers
+                boosting their motivation.
+              </ListItem>
+              <Divider borderColor='#5e5e5e' />
+              <ListItem>
+                The framework arhictecture supports easy deployment to cutting-edge-platforms reducing the required dev&amp;ops effort by multitudes. 
+              </ListItem>
+              <Divider borderColor='#5e5e5e' />
+              <ListItem>
+                The support for edge &amp; serverless computing makes Remix an ideal match for highly dynamic sites in terms of authentication and customization.  
+              </ListItem>
+              <Divider borderColor='#5e5e5e' />
+              <ListItem>
+                All of these properties combined makes Remix a uniquely productive tool for full stack development.
+              </ListItem>
+              <Divider borderColor='#5e5e5e' />
+              <ListItem>
+                High quality official documentation.
+              </ListItem>
+              <Divider borderColor='#5e5e5e' />
+              <ListItem>
+                Helpful and growing community.
+              </ListItem>
+            </UnorderedList>
+          </Flex>
+        </Paragraph>
+        <Paragraph minorNext bg='#fdf2f2' p='12px'>
+        <Text fontWeight='bold' fontSize='1.1rem' display='flex' alignItems='center' color='#b12323'><ChakraImage src='/blog/review/con1.svg' w='35px' mr='15px'/>CONS</Text>
+          <Flex justify='flex-start'>
+            <UnorderedList
+              pl='10px'
+              ml='57px'
+              mr='30px'
+              my='15px'
+              spacing={6}
+              lineHeight={1.45}
+              fontWeight='bold'
+              letterSpacing='0.2px'
+              color='#b12323'
+            >
+              <ListItem>
+                If you want to take advantage of every optimization Remix provides your data handling will be tightly coupled to your URL structure.
+                This might have unforeseen consequences as your application grows and the format or displaying of data changes that will
+                require changing the existing URLs.
+              </ListItem>
+              <Divider borderColor='#5e5e5e' />
+              <ListItem>
+                You will need to carefully plan your loader/action and UI composition to prevent overloading
+                the backend with revalidation requiest for not changing data with frequently executed actions.
+              </ListItem>
+              <Divider borderColor='#5e5e5e' />
+              <ListItem>
+                You will also need to be very concious about your caching strategy, what is the optimal setup
+                for your content update, usage and traffic patterns? Do you want to go with a traditional CDN or a custom
+                solution? There are no easy to follow best practices that answer these questions yet.
+              </ListItem>
+              <Divider borderColor='#5e5e5e' />
+              <ListItem>
+                Serving cached content from a DB at the edge creates storage and execution costs.
+                Static resources served from a CDN don't.
+              </ListItem>
+              <Divider borderColor='#5e5e5e' />
+              <ListItem>
+                Client-side logic heavy apps can't easily take advantage of state management libraries
+                as Remix can only SSR your app based on data available on the backend. This leaves an unanswered
+                question for the community to figure out: How to integrate lots of client side only state?
+              </ListItem>
+              <Divider borderColor='#5e5e5e' />
+              <ListItem>
+                The scalability of form actions. Forms can get very complex with nested or dynamic fields, autosave functionality,
+                client side validation and more. It's not yet clear if there are the walls in complexity that might stop
+                the built in mechanism from properly working or simply becoming crumbersome to use.
+              </ListItem>
+              <Divider borderColor='#5e5e5e' />
+              <ListItem>
+                Remix is currently deployed as a single serverless function. How far can it scale as the number of concurrent users grow?
+                There are plans to support splitting an app to multiple functions based on routes but nothing official is out yet.
+              </ListItem>
+            </UnorderedList>
+          </Flex>
+        </Paragraph>
         <Paragraph>
-          Possible downsides
+          Important Metircs
           <Flex justify='flex-start'>
             <UnorderedList pl='10px' mx='30px' my='15px' spacing={2} lineHeight={1.4}>
               <ListItem>
-                Your data handling is now tightly coupled to your url structure if you want to take advantage of every
-                optimization Remix provides. This might have consequences we did not fully explore yet.
+                Click through and conversion rate
               </ListItem>
               <ListItem>
-                Costs: running at the edge and servig cached content from a DB creates execution costs. static resources served from a CDN doesn't.
+                Usability
               </ListItem>
               <ListItem>
                 Fine grained client side logic: Using Redux is discouraged which is all right until most of your data
@@ -1669,8 +2003,8 @@ export default function Post() {
                 Open question: how to handle rich, client side logic.
               </ListItem>
               <ListItem>
-                Open question: how does the resource usage of the server scales with the concurrent users?
-                How much information does the Remix server has to keep around to handle the efficient rendering of new views.
+                Open question: how does the resource usage of a Remix server scales with the number of concurrent users?
+                How much information does the Remix server has to keep around to handle the efficient rendering of new views?
               </ListItem>
               <ListItem>
                 It's most powerful at serving high-traffic sites, as the benefits of the edge are diminishing if your user base is consistently small.
@@ -1678,24 +2012,15 @@ export default function Post() {
             </UnorderedList>
           </Flex>
         </Paragraph>
-        <Paragraph>
-          Important Metircs
-          <Flex justify='flex-start'>
-            <UnorderedList pl='10px' mx='30px' my='15px' spacing={2} lineHeight={1.4}>
-              <ListItem>
-                Click through and conversion rate
-              </ListItem>
-              <ListItem>
-                Usability
-              </ListItem>
-            </UnorderedList>
-          </Flex>
-        </Paragraph>
-        <PostHeading id='summary'>
-          Summary
+        <PostHeading id='score'>
+          Final Score And Conclusions
         </PostHeading>
+        <FinalScore data={stage10score}/>
         <Paragraph>
           Best suited for global startups.
+          Perfect productivity and customer experience booster for applications targeting a global audience
+          where site loading speeds are business critical and the user interactions involve data directly
+          represented in a database or ephemeral in nature.
         </Paragraph>
         <Link href="https://imgflip.com/i/64e0m0" mb='35px'>
           <img src="https://i.imgflip.com/64e0m0.jpg" title="Brace yourselves meme adopted to Remix"/>

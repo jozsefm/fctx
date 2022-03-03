@@ -174,7 +174,7 @@ export default function BelowFold4() {
             px='15px'
             mb='80px'
           >
-            And only you, as a developer, can prepare the product to pass many of its stages successfully. Even beyond the CI/CD pipeline. Let's explore it together by:
+            And only you, as a developer, can prepare the product to pass many of its stages successfully. Even beyond the CI/CD pipeline. Let's explore it together through:
           </Text>
           <Flex align='center' justify='center' direction={colDir}>
             <LinkButton
@@ -191,12 +191,12 @@ export default function BelowFold4() {
               bg='#3ec348'
               border='none'
               w='auto'
-              minW='210px'
+              minW='160px'
               _hover={AlternateStartStyle}
               _focus={AlternateStartStyle}
               leftIcon={<Icon as={IoBookOutline} fontSize='1.8rem' />}
             >
-              <Link href='/book' as={NextLink} passHref><Text as='a' h='100%' w='100%' pl='30px !important' fontSize='md'>Reading The Book</Text></Link>
+              <Link href='/book' as={NextLink} passHref><Text as='a' h='100%' w='100%' pl='30px !important' fontSize='md'>The Book</Text></Link>
             </LinkButton>
             <Text textAlign='center' fontSize='1.1rem' color='#000000' lineHeight='32px' w='100%' maxW='68px'>
               or
@@ -213,13 +213,13 @@ export default function BelowFold4() {
               fontWeight='500'
               fontSize={checkToCFs}
               w='auto'
-              minW='250px'
+              minW='170px'
               _hover={AlternateCheckStyle}
               _focus={AlternateCheckStyle}
               _active={AlternateActiveStyle}
               leftIcon={<Icon as={IoMapOutline} fontSize='1.8rem' />}
             >
-              <Link href='/roadmap' as={NextLink} passHref><Text as='a' h='100%' w='100%' pl='30px !important' fontSize='md'>Checking The Roadmap</Text></Link>
+              <Link href='/roadmap' as={NextLink} passHref><Text as='a' h='100%' w='100%' pl='30px !important' fontSize='md'>The Roadmap</Text></Link>
             </LinkButton>
           </Flex>
         </Flex>

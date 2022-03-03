@@ -1,6 +1,5 @@
 import { CheckIcon, StarIcon } from '@chakra-ui/icons'
-import { Flex, Text, Image, Heading } from '@chakra-ui/react'
-import { darkTextColor } from 'constants/styles/commonStyles'
+import { Flex, Image, Heading } from '@chakra-ui/react'
 import { VerticalTimeline, VerticalTimelineElement }  from 'react-vertical-timeline-component'
 import 'react-vertical-timeline-component/style.min.css'
 

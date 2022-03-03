@@ -116,7 +116,6 @@ const wrapperMinH: any = {
   base: 'auto',
   md: '1180px',
   lg: '1050px',
-  xl: '1000px'
 }
 
 export default function BelowFold2() {

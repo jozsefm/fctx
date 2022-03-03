@@ -111,7 +111,7 @@ const marginTop = ['87px !important', '87px !important', '100px !important', '91
 const mobileDisplay = { base: 'flex', md: 'none' }
 const desktopDisplay = { base: 'none', md: 'flex' }
 
-const subHeadText = `The lead software developer's guide to building the road from git push to maximal revenue`
+const subHeadText = `The missing guide to writing code amd making programming decisions based on business impact`
 const iconOneText = `Optimize the tech stack`
 const iconTwoText = `Unlock your product sense`
 const iconThreeText = `Represent engineering`
