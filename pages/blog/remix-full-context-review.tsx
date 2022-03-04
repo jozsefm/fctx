@@ -166,48 +166,109 @@ const SubScore = ({ data }) => {
   )
 }
 
-const FinalScore = ({ data }) => {
+const ScoreLine = ({ children, value, border = false, gap = false }) => {
   return (
-    <Flex direction='row' mb='50px' mt='10px' w='100%' p='55px 20px 0 20px' pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' sx={colGap}>
-      <Text as='h4' pos='absolute' pl='70px' top='0' left='0' right='0' fontWeight='600' fontSize='1.15rem' color='#c76e22' lineHeight='55px' bg='#fff4cb'>
-        <ChakraImage w='50px' h='50px' src='/blog/review/final.svg' display='inline-block' pos='absolute' left='10px' top='3px' />
-        THE FINAL SCORE OF:
-        <ChakraImage w='162px' h='91px' src='/blog/remix/remix-black.svg' display='inline-block' pos='absolute' left='calc(50% - 81px)' top='-18px' />
+    <Flex
+      mb={border || gap ? '6px' : null}
+      w='95%'
+      justify='space-between'
+      borderBottom={border ? '1px solid #374151' : null}
+      fontWeight={border ? '600' : null}
+    >
+      <Text ml={border ? null : '15px'} fontStyle={border ? null : 'italic'}>
+        {children}:
       </Text>
-      {data.results.map((result, i) => { // index is fine as this is a static list
-        return (
-          <Flex key={i} w={result.fullW ? '100%' : 'calc(50% - 5px)'} mt='15px' mb='20px'>
-            <Flex mr='15px'>
-              <ChakraImage w='40px' h='40px' src={`/blog/review/${result.type.toLocaleLowerCase()}-currency.svg`}/>
+      <Text fontSize='0.8rem' lineHeight='1.45rem'>{Math.round(value)}</Text>
+    </Flex>
+  )
+}
+
+const ScoreSection = ({ data, type }) => {
+  return (
+    <Flex w='auto' minW='280px' mt='15px'>
+      <Flex mr='15px'>
+        <ChakraImage w='55px' h='55px' src={`/blog/review/${type.toLocaleLowerCase()}-currency.svg`}/>
+      </Flex>
+      <Flex direction='column' w='100%'>
+        <Flex direction='row' h='100%'>
+          <Flex direction='column' w='100%' pb='10px'>
+            <Flex mb='6px'>
+              <Text fontSize='1rem' fontWeight='800' pt='17px'>{stageNameMap[type]}</Text>
             </Flex>
-            <Flex direction='column' w='100%'>
-                <Flex direction='row' h='100%'vb >
-                  <Flex direction='column' w='100%' borderBottom='1px solid rgb(55, 65, 81)' pb='10px'>
-                    <Flex mb='6px'>
-                      <Text fontWeight='800' pt='10px'>{stageNameMap[result.type]}</Text>
-                    </Flex>
-                    {result.scores.map((score, i) => {
-                      return (
-                        <Flex key={i} mb='6px'>
-                          <Text minW='13px'  fontWeight={score.value < 0 ? '800' : null }>
-                            {`${score.value >= 0 ? '+' : '-'}`}
-                          </Text>
-                          <Text minW='62px'>{`${Math.abs(score.value)}`}</Text>
-                          <Text fontSize='0.8rem'>{score.desc}</Text>
-                        </Flex>
-                      )
-                    })}
-                  </Flex>
-                </Flex>
-                <Flex mt='6px' align='center'>
-                  <Text minW='13px'>{result.total >= 0 ? '+' : '-'}</Text>
-                  <Text minW='62px'>{Math.abs(result.total)}</Text>
-                  <Text fontWeight='bold'>{result.type} - Impact Point</Text>
-                </Flex>
+            <ScoreLine value={data.total} border>Total</ScoreLine>
+            <ScoreLine value={data.max}>Highest</ScoreLine>
+            <ScoreLine value={data.min}>Lowest</ScoreLine>
+            <ScoreLine value={data.average}>Average</ScoreLine>
+            <ScoreLine value={data.count} gap>Entries</ScoreLine>
+            <ScoreLine value={data.ownTotal} border>Own Total</ScoreLine>
+            <ScoreLine value={data.ownMax}>Own Highest</ScoreLine>
+            <ScoreLine value={data.ownMin}>Own Lowest</ScoreLine>
+            <ScoreLine value={data.ownAverage}>Own Average</ScoreLine>
+            <ScoreLine value={data.ownCount}>Own Entries</ScoreLine>
+          </Flex>
+        </Flex>
+      </Flex>
+    </Flex>
+  )
+}
+
+const Summary = () => {
+  return (
+    <Flex w='280px' mt='15px'>
+      <Flex mr='15px'>
+        <ChakraImage w='60px' h='60px' src={`/blog/remix/final/recommended3.svg`}/>
+      </Flex>
+      <Flex direction='column' w='100%'  wrap='wrap'>
+        <Flex direction='row' h='100%'>
+          <Flex direction='column' w='100%' pb='10px'>
+            <Flex mb='6px'>
+              <Text fontWeight='800' fontSize='1rem' pt='18px'>RECOMMENDED FOR:</Text>
+            </Flex>
+            <Flex W='100%' align='center' mt='15px' pos='relative'>
+              <ChakraImage w='40px' h='40px' src={`/blog/remix/final/global3.svg`} mr='10px'/>
+              <Text fontWeight='600' fontSize='.8rem'>GLOBAL USER BASE</Text>
+              <ChakraImage w='25px' h='25px' src={`/blog/remix/final/check.svg`} ml='15px' pos='absolute' right='8px'/>
+            </Flex>
+            <Flex W='100%' align='center' mt='15px' pos='relative'>
+              <ChakraImage w='40px' h='40px' src={`/blog/remix/final/server2.svg`} mr='10px'/>
+              <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>ALL DATA LIVES ON <br /> THE BACKEND</Text>
+              <ChakraImage w='25px' h='25px' src={`/blog/remix/final/check.svg`} ml='15px' pos='absolute' right='8px'/>
+            </Flex>
+            <Flex W='100%' align='center' mt='15px' pos='relative'>
+              <ChakraImage w='40px' h='40px' src={`/blog/remix/final/speed3.svg`} mr='10px'/>
+              <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>PERFORMANCE IS BUSINESS CRITICAL</Text>
+              <ChakraImage w='25px' h='25px' src={`/blog/remix/final/check.svg`} ml='15px' pos='absolute' right='8px'/>
+            </Flex>
+            <Flex W='100%' align='center' mt='15px' pos='relative'>
+              <ChakraImage w='40px' h='40px' src={`/blog/remix/final/targeted1.svg`} mr='10px'/>
+              <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>DYNAMIC / <br /> PERSONALIZED <br /> CONTENT</Text>
+              <ChakraImage w='25px' h='25px' src={`/blog/remix/final/check.svg`} ml='15px' pos='absolute' right='8px'/>
             </Flex>
           </Flex>
-        )
-      })}
+        </Flex>
+      </Flex>
+    </Flex>
+  )
+}
+
+const FinalScore = ({ data }) => {
+  return (
+    <Flex direction='row' mb='50px' mt='10px' w='100%' p='60px 40px 0 40px' pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' justify='space-between' sx={colGap}>
+      <Flex pos='absolute' pl='70px' top='0' left='0' right='0' bg='#fff4cb' justify='space-between'>
+        <Text as='h4' fontWeight='600' fontSize='1.15rem' color='#c76e22' lineHeight='55px'>
+          <ChakraImage w='50px' h='50px' src='/blog/review/final.svg' display='inline-block' pos='absolute' left='10px' top='3px' />
+          THE FINAL SCORE: {data.finalScore} IP
+        </Text>
+        <Text as='h4' fontWeight='500' fontSize='.9rem' color='#c76e22' lineHeight='55px' mr='25px'>
+          OWN SCORE: {data.ownFinalScore} IP
+        </Text>
+      </Flex>
+      <ScoreSection data={data.BO} type='BO'/>
+      <ScoreSection data={data.CX} type='CX'/>
+      <ScoreSection data={data.PR} type='PR'/>
+      <ScoreSection data={data.UT} type='UT'/>
+      <ScoreSection data={data.CO} type='CO' />
+      <Summary />
     </Flex>
   )
 }
@@ -704,33 +765,49 @@ const baseStat = {
   min: Number.POSITIVE_INFINITY,
   max: Number.NEGATIVE_INFINITY,
   average: 0,
+  count: 0,
   ownTotal: 0,
   ownMin: Number.POSITIVE_INFINITY,
   ownMax: Number.NEGATIVE_INFINITY,
   ownAverage: 0,
+  ownCount: 0,
 }
 
 const finalStats = [stage1score, stage2score, stage3score, stage4score, stage5score, stage6score, stage7score, stage8score, stage9score, stage10score]
   .reduce((totalStats, stageScores) => {
 
     const combinedStats = stageScores.results
-      .reduce((currentStats, result) => {
+      .reduce((currentStats, result, i) => {
 
         currentStats[result.type] = result.scores
           .reduce((combinedScore, score) => {
-
+            combinedScore.count++
             combinedScore.total += score.value
 
             if (score.value < combinedScore.min) {
               combinedScore.min = score.value
             }
+
             if (score.value > combinedScore.max) {
               combinedScore.max = score.value
             }
 
-            // TODO calculate running average
+            combinedScore.average = (combinedScore.average * i + score.value) / (i + 1)
 
-            // TODO do the same filtered down for own stats
+            if (score['own']) {
+              combinedScore.ownCount++
+              combinedScore.ownTotal += score.value
+
+              if (score.value < combinedScore.ownMin) {
+                combinedScore.ownMin = score.value
+              }
+              
+              if (score.value > combinedScore.ownMax) {
+                combinedScore.ownMax = score.value
+              }
+
+              combinedScore.ownAverage = (combinedScore.ownAverage * (combinedScore.ownCount - 1) + score.value) / combinedScore.ownCount
+            }
 
             return combinedScore
           }, { ...baseStat })
@@ -738,8 +815,53 @@ const finalStats = [stage1score, stage2score, stage3score, stage4score, stage5sc
         return currentStats
       }, {})
     
+    Object.keys(combinedStats).forEach((type) => {
+      const total = totalStats[type]
+      const combined = combinedStats[type]
+      
+      total.count += combined.count
+      total.total += combined.total
+
+      if (combined.min < total.min) {
+        total.min = combined.min
+      }
+
+      if (combined.max > total.max) {
+        total.max = combined.max
+      }
+
+      total.average = (total.average * (total.count - 1) + combined.average) / total.count
+
+      totalStats.finalScore += combined.total
+
+      if (combined.ownTotal) {
+        total.ownCount += combined.ownCount
+        total.ownTotal += combined.ownTotal
+
+        if (combined.ownMin < total.ownMin) {
+          total.ownMin = combined.ownMin
+        }
+  
+        if (combined.ownMax > total.ownMax) {
+          total.ownMax = combined.ownMax
+        }
+  
+        total.ownAverage = (total.ownAverage * (total.ownCount - 1) + combined.ownAverage) / total.ownCount
+
+        totalStats.ownFinalScore += combined.ownTotal
+      }
+    })
+    
     return totalStats
-  }, { PR: { ...baseStat }, BO: { ...baseStat }, CX: { ...baseStat }, UT: { ...baseStat }, CO: { ...baseStat } })
+  }, {
+    PR: { ...baseStat, count: 0 },
+    BO: { ...baseStat, count: 0 },
+    CX: { ...baseStat, count: 0 },
+    UT: { ...baseStat, count: 0 },
+    CO: { ...baseStat, count: 0 },
+    finalScore: 0,
+    ownFinalScore: 0
+  })
 
 export default function RemixReview() {
   const [ rerender, forceRerender ] = useState(false)
@@ -773,7 +895,7 @@ export default function RemixReview() {
       <NextSeo {...postSEO} />
       <>
         <Box w={withToCSectionW}>
-          <Flex ref={desktopToc} display={tocContainerDesktopDisplay} w={tocW} h='380px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
+          <Flex ref={desktopToc} display={tocContainerDesktopDisplay} w={tocW} h='420px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
           <PostHeading id='goal' postStarter>
             What can you get from this?
           </PostHeading>
@@ -817,7 +939,7 @@ export default function RemixReview() {
             Otherwise you can 20/80 the article by reading only the Stage Scores
             and the Summary at the end. It will be worth it either way. Let's find out together if both you and Remix swiped right.
           </Paragraph>
-          <Flex ref={mobileToc} display={tocContainerMobileDisplay} w={tocW} h='380px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
+          <Flex ref={mobileToc} display={tocContainerMobileDisplay} w={tocW} h='420px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
           <ToC target={tocTarget}>
             <>
               <Text w='100%' textAlign='center' fontSize='0.8rem' mt='3px' mb='10px'>TABLE OF CONTENTS</Text>
@@ -837,8 +959,10 @@ export default function RemixReview() {
                 <ToCItem href='#delivery'>Stage 8: Delivery</ToCItem>
                 <ToCItem href='#operation'>Stage 9: Operation</ToCItem>
                 <ToCItem href='#feedback'>Stage 10: Feedback</ToCItem>
-                <ToCItem href='#summary'>Summary</ToCItem>
+                <ToCItem href='#procon'>Pros &amp; Cons</ToCItem>
                 <ToCItem href='#score'>Final Score</ToCItem>
+                <ToCItem href='#impact'>Business Impact</ToCItem>
+                <ToCItem href='#conclusions'>Conclusions</ToCItem>
               </OrderedList>
             </>
           </ToC>
@@ -984,7 +1108,7 @@ export default function RemixReview() {
         </Paragraph>
         <Paragraph minorNext>
           <b>Impact points</b>: An exponential scale of 1, 10, 100, 1000 that signifies the relative impact of some technical property over
-          the elements of the Financial API. I will define the baselines for every API component as we go. Even though it will help you
+          the elements of the Financial API. To roughly define their Even though it will help you
           to understand the strengths and weaknesses of Remix in a general, the significance of the rated factors changes on a per project basis
           so their score should be adjusted to your specific context if you are using this review to support adoption decisions.
         </Paragraph>
@@ -1738,7 +1862,7 @@ export default function RemixReview() {
             FreshDesk
           </ExternalLink>, <ExternalLink href='https://github.com/devrnt/react-use-intercom'>
             Intercom
-          </ExternalLink>. But native web-sdks/clients of these service <i>(and many more)</i> are also available and often have more functionality.
+          </ExternalLink>. But the native web-sdks/clients of these service <i>(and many more)</i> are also available and often provides more functionality.
           I really like innovatine tools like: <ExternalLink href='https://www.revechat.com/live-chat-saas/'>
             ReveChat
           </ExternalLink> with co-browsing functionality and <ExternalLink href='https://marker.io/'>
@@ -1837,8 +1961,8 @@ export default function RemixReview() {
           </i>
         </Paragraph>
         <SubScore data={stage10score}/>
-        <PostHeading id='summary'>
-          Summary: Pros &amp; Cons
+        <PostHeading id='procon'>
+          Pros &amp; Cons
         </PostHeading>
         <Paragraph minorNext>
           I hope that you found the insights you were looking for while following Remix along the Code To Money Road
@@ -1864,7 +1988,7 @@ export default function RemixReview() {
               </ListItem>
               <Divider borderColor='#5e5e5e' />
               <ListItem>
-                The framework arhictecture minimizes overall network payloads leading to better connectivity on low quaility interenet access. 
+                The framework arhictecture minimizes overall network payloads leading to better connectivity on low quality interenet access. 
               </ListItem>
               <Divider borderColor='#5e5e5e' />
               <ListItem>
@@ -1921,8 +2045,8 @@ export default function RemixReview() {
             </UnorderedList>
           </Flex>
         </Paragraph>
-        <Paragraph minorNext bg='#fdf2f2' p='12px'>
-        <Text fontWeight='bold' fontSize='1.1rem' display='flex' alignItems='center' color='#b12323'><ChakraImage src='/blog/review/con1.svg' w='35px' mr='15px'/>CONS</Text>
+        <Paragraph bg='#fdf2f2' p='12px'>
+          <Text fontWeight='bold' fontSize='1.1rem' display='flex' alignItems='center' color='#b12323'><ChakraImage src='/blog/review/con1.svg' w='35px' mr='15px'/>CONS</Text>
           <Flex justify='flex-start'>
             <UnorderedList
               pl='10px'
@@ -1965,16 +2089,71 @@ export default function RemixReview() {
               <Divider borderColor='#5e5e5e' />
               <ListItem>
                 The scalability of form actions. Forms can get very complex with nested or dynamic fields, autosave functionality,
-                client side validation and more. It's not yet clear if there are the walls in complexity that might stop
-                the built in mechanism from properly working or simply becoming crumbersome to use.
+                client side validation and more. It's not yet clear if there are walls in complexity that might stop
+                the built in mechanism from properly working or simply makes them crumbersome to use.
               </ListItem>
               <Divider borderColor='#5e5e5e' />
               <ListItem>
                 Remix is currently deployed as a single serverless function. How far can it scale as the number of concurrent users grow?
                 There are plans to support splitting an app to multiple functions based on routes but nothing official is out yet.
               </ListItem>
+              <Divider borderColor='#5e5e5e' />
+              <ListItem>
+                Missing best practices and well known drawnbacks as it's a new tool, with no widespread adoption so far.
+              </ListItem>
             </UnorderedList>
           </Flex>
+        </Paragraph>
+        <PostHeading id='score'>
+          Final Score
+        </PostHeading>
+        <Paragraph>
+          <b>Description</b>: Here's a bit of additional info to help you better understand the results.
+          The 'Final Score' is the sum total of every impact point gathered on the road. The 'Own Score'
+          is the number of impact points generated by Remix itself, so ecosystem
+          and platform benefits are exluded from this value. There are some basic statistics
+          for every element of the Financial API to offer more context and clarify how Remix does in each area.
+        </Paragraph>
+        <FinalScore data={finalStats} />
+        <Paragraph minorNext>
+          <b>Interpretation</b>: So what's the meaning of all this? The higher total impact a tools has, the more business / financial
+          benefits it delivers. Separating the own score of a technology is useful for comparison between tools. The
+          total value is more meaningful for adoption decisions. Keep in mind that the total values are not a representation of
+          how well Remix does in each and every situation. Your specific business/project needs might match up with the lowest scores of
+          some areas. What the total value shows is the general potential of Remix, or how likely it is to match the typical needs of
+          web based products.
+        </Paragraph>
+        <Paragraph minorNext>
+          To make a well grounded decision about adoption, you first and foremost need to identify your own project needs and
+          check how Remix can deliver them. I belive I covered everything that one might be looking for, but if you miss something
+          let me know and I will try to update the review! And by the way, if you are unsure how to find the relevant
+          properties of Remix for your business case, here comes the business impact summary. If you need more insights
+          then the Full Context Development book goes much deeper into matching technologies with business needs. Check it out!
+        </Paragraph>
+        <PostHeading id='impact'>
+          Business Impact
+        </PostHeading>
+        <Paragraph>
+          <b>Description</b>: Here's a bit of additional info before the results to help you better understand them.
+          The 'Final Score' is the sum total of every impact point gathered on the road. The 'Own Score'
+          is the sum of every impact point that's generated by Remix itself, so ecosystem
+          and platform benefits are exluded from this value. There are some basic statistics
+          for every element of the Financial API. I hope they offer more context to clarify how Remix does in each area.
+        </Paragraph>
+        <PostHeading id='conclusions'>
+          Conclusions
+        </PostHeading>
+        <Paragraph>
+          Best suited for global startups.
+          Perfect productivity and customer experience booster for applications targeting a global audience
+          where site loading speeds are business critical and the user interactions involve data directly
+          represented in a database or ephemeral in nature.
+        </Paragraph>
+        <Paragraph>
+          Suggestion: Address handling complex client-side only logic handling in the docs and guidelines about which caching strategy to use and when.
+        </Paragraph>
+        <Paragraph>
+          Final Thoughts: That's it. That's the first full context review. How was it? Let me know if you liked it or not
         </Paragraph>
         <Paragraph>
           Important Metircs
@@ -2012,19 +2191,6 @@ export default function RemixReview() {
             </UnorderedList>
           </Flex>
         </Paragraph>
-        <PostHeading id='score'>
-          Final Score And Conclusions
-        </PostHeading>
-        <FinalScore data={stage10score}/>
-        <Paragraph>
-          Best suited for global startups.
-          Perfect productivity and customer experience booster for applications targeting a global audience
-          where site loading speeds are business critical and the user interactions involve data directly
-          represented in a database or ephemeral in nature.
-        </Paragraph>
-        <Link href="https://imgflip.com/i/64e0m0" mb='35px'>
-          <img src="https://i.imgflip.com/64e0m0.jpg" title="Brace yourselves meme adopted to Remix"/>
-        </Link>
       </>
     </PostLayout>
   )
