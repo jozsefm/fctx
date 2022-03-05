@@ -1,4 +1,4 @@
-import { OrderedList, ListItem, Flex, Text, Box, Link, UnorderedList, Icon, Image as ChakraImage, Divider } from '@chakra-ui/react'
+import { OrderedList, ListItem, Flex, Text, Box, Link, UnorderedList, Image as ChakraImage, Divider } from '@chakra-ui/react'
 import { IMG_DATA, POST_DATES, POST_TAGS } from 'constants/blogPosts'
 import { PostLayout } from 'components/blog/PostLayout'
 import { Paragraph, PostHeading, Quote } from 'components/blog/PostElements'

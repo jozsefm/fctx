@@ -1,8 +1,9 @@
 import { useCallback, useState } from 'react'
-import { Flex, Text } from '@chakra-ui/react'
+import { Flex, Text, ButtonGroup, Button, IconButton } from '@chakra-ui/react'
 import { NextSeo } from 'next-seo'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
+import { AddIcon, DownloadIcon, EmailIcon } from '@chakra-ui/icons'
 
 const ReactViewer = dynamic(
   () => import('react-viewer'),
@@ -103,7 +104,6 @@ export default function Roadmap() {
         mt={marginTops}
         mb='100px'
       >
-        {/* <Image layout='fill' src='/road-6.svg'/> */}
         <Flex maxW='520px' direction='column' align='center' m={layout1ColM}>
           <Text
             textAlign={textAlign}
@@ -132,47 +132,24 @@ export default function Roadmap() {
             Because of the huge file sizes it can be slow to handle them in the browsers, consider downloading in that case.
             (Available after opening the images in the viewer)
           </Text>
+          <Flex direction={imgGridDir} minW='350px' wrap='wrap' m={layout2ColM}>
+            <Flex direction={imgGridDir} w='100%' justify='space-between' mb='80px'>
+
+              <ButtonGroup size='md' isAttached variant='outline'>
+                <Button onClick={openViewer2} leftIcon={<EmailIcon />} variant='outline' mr='-px'>Desktop</Button>
+                <IconButton variant='outline' aria-label='Add to friends' icon={<DownloadIcon />} />
+              </ButtonGroup>
+
+              <ButtonGroup size='md' isAttached variant='outline'>
+                <Button onClick={openViewer4} leftIcon={<EmailIcon />} variant='outline' mr='-px'>Mobile</Button>
+                <IconButton  variant='outline' aria-label='Add to friends' icon={<DownloadIcon />} />
+              </ButtonGroup>
+            </Flex>  
+          </Flex>
         </Flex>
-        <Flex direction={imgGridDir} maxW='1200px' wrap='wrap' m={layout2ColM}>
-          <Flex direction={imgGridDir} w='100%' justify='center' mb='80px'> 
-            <Flex as='button' onClick={openViewer1} direction='column' align='center'>
-              <Text><Text as='span' fontWeight='bold'>Desktop Layout</Text> - high quality</Text>
-              <Text fontSize='0.9rem' mb='15px'>File size: 10.6M</Text>
-              <Image width='250px' height='245px' src='/roadmap/desktop/preview.png'/>
-            </Flex>
-            <Flex as='button' onClick={openViewer2} ml={secondImgMl} direction='column' align='center'>
-              <Text><Text as='span' fontWeight='bold'>Desktop Layout</Text> - lower quality</Text>
-              <Text fontSize='0.9rem' mb='15px'>File size: 3.45M</Text>
-              <Image width='250px' height='245px' src='/roadmap/desktop/preview.png'/>
-            </Flex>
-          </Flex>  
-          <Flex direction={imgGridDir} w='100%' justify='center'> 
-            <Flex minW='250px' justify='center' as='button' onClick={openViewer3} direction='column' align='center'>
-              <Text><Text as='span' fontWeight='bold'>Mobile Layout</Text> - high quality</Text>
-              <Text fontSize='0.9rem' mb='15px'>File size: 12.1M</Text>
-              <Image width='125px' height='250px' src='/roadmap/mobile/preview.png'/>
-            </Flex>
-            <Flex minW='250px' justify='center' as='button' onClick={openViewer4} ml={secondImgMl} direction='column' align='center'>
-              <Text><Text as='span' fontWeight='bold'>Mobile Layout</Text> - lower quality</Text>
-              <Text fontSize='0.9rem' mb='15px'>File size: 2.78M</Text>
-              <Image width='125px' height='250px' src='/roadmap/mobile/preview.png'/>
-            </Flex>
-          </Flex>  
+        <Flex minH='calc(80vh)' w='800px' pos='absolute' zIndex='-1' left='45%' top='14.5%'>
+          <Image layout='fill' src='/code-to-money-road.svg' />
         </Flex>
-        <ReactViewer
-          visible={viewer1Open}
-          onClose={closeViewer1}
-          images={[{ src: '/roadmap/desktop/code-to-money-roadmap-v.0.0.1.png', downloadUrl: '/roadmap/desktop/code-to-money-roadmap-v.0.0.1.png' }]}
-          noNavbar
-          changeable={false}
-          zoomSpeed={0.7}
-          defaultScale={1.25}
-          loop={false}
-          showTotal={false}
-          downloadable
-          rotatable={false}
-          scalable={false}
-        />
         <ReactViewer
           visible={viewer2Open}
           onClose={closeViewer2}
@@ -188,23 +165,9 @@ export default function Roadmap() {
           scalable={false}
         />
         <ReactViewer
-          visible={viewer3Open}
-          onClose={closeViewer3}
-          images={[{ src: '/roadmap/mobile/code-to-money-roadmap-v.0.0.1-mobile.png', downloadUrl: '/roadmap/mobile/code-to-money-roadmap-v.0.0.1-mobile.png' }]}
-          noNavbar
-          changeable={false}
-          zoomSpeed={0.7}
-          defaultScale={1.25}
-          loop={false}
-          showTotal={false}
-          downloadable
-          rotatable={false}
-          scalable={false}
-        />
-        <ReactViewer
           visible={viewer4Open}
           onClose={closeViewer4}
-          images={[{ src: '/roadmap/mobile/code-to-money-roadmap-v.0.0.1-mobile-lq.png', downloadUrl: '/roadmap/desktop/code-to-money-roadmap-v.0.0.1-mobile-lq.png' }]}
+          images={[{ src: '/roadmap/mobile/code-to-money-roadmap-v.0.0.1-mobile-lq.png', downloadUrl: '/roadmap/mobile/code-to-money-roadmap-v.0.0.1-mobile-lq.png' }]}
           noNavbar
           changeable={false}
           zoomSpeed={0.7}
