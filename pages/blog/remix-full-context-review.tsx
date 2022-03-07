@@ -231,7 +231,7 @@ const Summary = () => {
             </Flex>
             <Flex W='100%' align='center' mt='15px' pos='relative'>
               <ChakraImage w='40px' h='40px' src={`/blog/remix/final/server2.svg`} mr='10px'/>
-              <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>ALL DATA LIVES ON <br /> THE BACKEND</Text>
+              <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>DISPLAYED DATA <br /> LIVES ON THE <br /> BACKEND</Text>
               <ChakraImage w='25px' h='25px' src={`/blog/remix/final/check.svg`} ml='15px' pos='absolute' right='8px'/>
             </Flex>
             <Flex W='100%' align='center' mt='15px' pos='relative'>
@@ -1992,7 +1992,7 @@ export default function RemixReview() {
               </ListItem>
               <Divider borderColor='#5e5e5e' />
               <ListItem>
-                The built in tools and conventions make it really easy to create APIs, speeding up development time and lowering maintenance needs.
+                The built in tools and conventions make it really easy to create HTTP APIs, speeding up development time and lowering maintenance needs.
               </ListItem>
               <Divider borderColor='#5e5e5e' />
               <ListItem>
