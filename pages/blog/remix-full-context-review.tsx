@@ -2260,7 +2260,7 @@ export default function RemixReview() {
           some areas. What the total value shows is the general potential of Remix, or how likely it is to match the typical needs of
           web based products.
         </Paragraph>
-        <Paragraph minorNext>
+        <Paragraph>
           To make a well grounded decision about adoption, you first and foremost need to identify your own project needs and
           check how Remix can deliver them. I belive I covered everything that one might be looking for, but if you miss something
           let me know and I will try to update the review! And by the way, if you are unsure how to find the relevant
