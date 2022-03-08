@@ -6,8 +6,13 @@ import { NextSeo } from 'next-seo'
 import { useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import NextLink from 'next/link'
+import Head from 'next/head'
 import { MobileContext } from 'contexts/MobileProvider'
 import Image from 'next/image'
+// import * as am4core from "@amcharts/amcharts4/core";
+// import * as am4charts from "@amcharts/amcharts4/charts";
+// import am4themes_animated from "@amcharts/amcharts4/themes/animated";
+// import am4themes_dark from "@amcharts/amcharts4/themes/dark";
 
 const postSEO = {
   title: "Remix - Full Context Review • Blog • Full Context Development",
@@ -271,6 +276,138 @@ const FinalScore = ({ data }) => {
       <Summary />
     </Flex>
   )
+}
+
+const BusinessImpact = () => {
+  useEffect(() => {
+    if (process.browser) {
+      const am4core = window['am4core']
+      const am4charts = window['am4charts']
+      const am4themes_animated = window['am4themes_animated']
+      const am4themes_dark = window['am4themes_dark']
+      am4core.useTheme(am4themes_animated)
+      am4core.useTheme(am4themes_dark)
+
+      let chart = am4core.create('impact-diagram', am4charts.SankeyDiagram)
+  
+      chart.data = [
+        { from: 'Improved User Experience', to: 'Higher Conversion Rate', value: 1 },
+        { from: 'Higher Conversion Rate', to: 'Increased Sales', value: 1 },
+        { from: 'Increased Sales', to: 'Increased Revenue', value: 1 },
+
+        { from: 'Improved User Experience', to: 'Higher Customer Engagement', value: 1 },
+        { from: 'Higher Customer Engagement', to: 'Increased Customer Loyalty', value: 1 },
+        { from: 'Increased Customer Loyalty', to: 'Increased Customer Lifetime Value', value: 1 },
+        { from: 'Increased Customer Lifetime Value', to: 'Increased Revenue', value: 1 },
+
+        { from: 'Improved User Experience', to: 'Improved Customer Retention', value: 1 },
+        { from: 'Improved Customer Retention', to: 'Protecting Revenue', value: 1 },
+
+        { from: 'Improved User Experience', to: 'More Organic Recommendations', value: 1 },
+        { from: 'More Organic Recommendations', to: 'Lower Cost of Customer Acquisition', value: 1 },
+        { from: 'Lower Cost of Customer Acquisition', to: 'Reduced Costs', value: 1 },
+
+        { from: 'Higher Customer Engagement', to: 'Lower Cost of Delay', value: 1 },
+        { from: 'Lower Cost of Delay', to: 'Reduced Costs', value: 1 },
+
+        { from: 'Higher Customer Engagement', to: 'Lower Cost of Quality', value: 1 },
+        { from: 'Lower Cost of Quality', to: 'Reduced Costs', value: 1 },
+
+        { from: 'Increased Productivity', to: 'Higher Delivery Performance', value: 1 },
+        { from: 'Higher Delivery Performance', to: 'Increased Profitability', value: 1 },
+        { from: 'Increased Profitability', to: 'Increased Revenue', value: 1 },
+
+        { from: 'Higher Delivery Performance', to: 'Better Customer Retention', value: 1 },
+        { from: 'Better Customer Retention', to: 'Protecting Revenue', value: 1 },
+
+        { from: 'Higher Delivery Performance', to: 'On Time And Budget Product Delivery', value: 1 },
+        { from: 'On Time And Budget Product Delivery', to: 'Avoiding Costs', value: 1 },
+
+        { from: 'Increased Productivity', to: 'Faster Adoption To Market Change', value: 1 },
+        { from: 'Faster Adoption To Market Change', to: 'Higher Competitive Advantage', value: 1 },
+        { from: 'Higher Competitive Advantage', to: 'Protecting Revenue', value: 1 },
+        { from: 'Higher Competitive Advantage', to: 'Increased Revenue', value: 1 },
+
+        { from: 'Increased Productivity', to: 'Improved Product Quality', value: 1 },
+        { from: 'Improved Product Quality', to: 'Increased Sales', value: 1 },
+
+        { from: 'Increased Productivity', to: 'Option To Cutting Costs', value: 1 },
+        { from: 'Option To Cutting Costs', to: 'Reduced Costs', value: 1 },
+
+        { from: 'Increased Productivity', to: 'Lower Cost of Delay', value: 1 },
+
+        { from: 'Increased Productivity', to: 'Higher Employee Engagement', value: 1 },
+        { from: 'Higher Employee Engagement', to: 'Increased Reputation', value: 1 },
+        { from: 'Increased Reputation', to: 'Lower Costs Of Hiring', value: 1 },
+        { from: 'Lower Costs Of Hiring', to: 'Reduced Costs', value: 1 },
+
+        { from: 'Higher Employee Engagement', to: 'Increased Employee Retention', value: 1 },
+        { from: 'Increased Employee Retention', to: 'Avoiding Costs', value: 1 },
+
+        { from: 'Better Utilization', to: 'Increased Operational Rfficiency', value: 1 },
+        { from: 'Increased Operational Rfficiency', to: 'Reduced Costs', value: 1 },
+
+        { from: 'Better Utilization', to: 'Reuse Of Existing Assets', value: 1 },
+        { from: 'Reuse Of Existing Assets', to: 'Avoiding Costs', value: 1 },
+
+        { from: 'Lower Services Fees', to: 'Reduced Costs', value: 1 },
+
+        { from: 'Enabling Business Opportunities', to: 'Increasing Product/Market Fit', value: 1 },
+        { from: 'Increasing Product/Market Fit', to: 'Increased Sales', value: 1 },
+
+        { from: 'Enabling Business Opportunities', to: 'Creating New Products', value: 1 },
+        { from: 'Creating New Products', to: 'Increased Revenue', value: 1 },
+
+        { from: 'Enabling Business Opportunities', to: 'Accessing New Markets', value: 1 },
+        { from: 'Accessing New Markets', to: 'Increased Revenue', value: 1 },
+
+        { from: 'Enabling Business Opportunities', to: 'Improved Employer Branding', value: 1 },
+        { from: 'Improved Employer Branding', to: 'Lower Costs Of Hiring', value: 1 },
+      ]
+      
+      chart.dataFields.fromName = "from";
+      chart.dataFields.toName = "to";
+      chart.dataFields.value = "value";
+
+      chart.nodes.template.nameLabel.label.width = 200;
+      chart.nodes.template.nameLabel.label.truncate = false;
+      chart.nodes.template.nameLabel.label.wrap = true;
+      chart.nodes.template.nameLabel.label.fontSize = 12;
+
+      chart.nodes._template.adapter.add('level', (a, b) => {
+        console.log(a, b)
+        if (b.properties.name === 'Increased Revenue') {
+          return 4
+        }
+        if (b.properties.name === 'Protecting Revenue') {
+          return 4
+        }
+        if (b.properties.name === 'Avoiding Costs') {
+          return 4
+        }
+        return b.properties.level
+      })
+
+      chart.links.template.colorMode = "gradient"
+      const hoverState = chart.links.template.states.create("hover");
+      hoverState.properties.fillOpacity = 1;
+
+      chart.titles.template.fontSize = 18;
+      chart.titles.template.paddingBottom = 10;
+      chart.titles.create().text = "Remix: Business Impact Analysis";
+
+      chart.nodes.template.cursorOverStyle = am4core.MouseCursorStyle.pointer;
+      chart.nodes.template.readerTitle = "Click to show/hide or drag to rearrange";
+      chart.nodes.template.showSystemTooltip = true;
+
+      chart.padding(0, 120, 0, 50)
+
+      return () => chart.dispose()
+    }
+  }, [])
+
+  return (<Flex bg='#242424' pos='relative' left='-50%' w='200%' h='750px' p='20px' borderRadius='md' id='impact-diagram' mb='30px' boxShadow='2xl' zIndex='1'/>)
+
 }
 
 const stageNameMap = {
@@ -893,6 +1030,12 @@ export default function RemixReview() {
     >
       {rerender ? <Box pos='absolute' w='0' h='0' bg='transparent' top='-1px' left='-1px'></Box>: null}
       <NextSeo {...postSEO} />
+      <Head>
+        <script src="https://cdn.amcharts.com/lib/4/core.js"></script>
+        <script src="https://cdn.amcharts.com/lib/4/charts.js"></script>
+        <script src="https://www.amcharts.com/lib/4/themes/animated.js"></script>
+        <script src="https://www.amcharts.com/lib/4/themes/dark.js"></script>
+      </Head>
       <>
         <Box w={withToCSectionW}>
           <Flex ref={desktopToc} display={tocContainerDesktopDisplay} w={tocW} h='420px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
@@ -2140,6 +2283,7 @@ export default function RemixReview() {
           and platform benefits are exluded from this value. There are some basic statistics
           for every element of the Financial API. I hope they offer more context to clarify how Remix does in each area.
         </Paragraph>
+        <BusinessImpact />
         <PostHeading id='conclusions'>
           Conclusions
         </PostHeading>

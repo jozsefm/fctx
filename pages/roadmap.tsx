@@ -21,7 +21,7 @@ const introTextFs = { base: '1rem', md: '17px' }
 const marginTop = {
   base: '0 !important'
 }
-const paddingTops = ['176px !important', '62px !important', '82px !important', '91px !important']
+const paddingTops = ['176px !important', '120px !important', '82px !important', '91px !important']
 
 const roadmapSEO = {
   title: "Code To Money Roadmap • Full Context Development",
