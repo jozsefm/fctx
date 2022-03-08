@@ -2275,7 +2275,7 @@ export default function RemixReview() {
           mechanism how you get from the impact of Remix we identified so far to financial results. It can help you
           finding the right selling points while discussing the benefits of the framework with business minded professionals.
         </Paragraph>
-        <Paragraph>
+        <Paragraph minorNext>
           <b>How does this work?</b> The graph is weighted, it start by dividing the total score of each type by the number of
           second level factors they are connected to and propagates that value until reaching the final entries where it accumulates.
           They show the generally expected financial impact of Remix. There are checks at each new connection to maximize the passed on
