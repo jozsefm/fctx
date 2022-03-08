@@ -289,80 +289,88 @@ const BusinessImpact = () => {
       am4core.useTheme(am4themes_dark)
 
       let chart = am4core.create('impact-diagram', am4charts.SankeyDiagram)
+
+      const UXBase = 1350 / 4
+      const PRBase = 10010 / 6
+      const UTBase = 2250 / 2
+      const COBase = 1350
+      const BOBase = 2400 / 4
+
+      const ImpMin = 0.25
+      const ImpSm = 0.5
+      const ImpMd = 0.75
   
       chart.data = [
-        { from: 'Improved User Experience', to: 'Higher Conversion Rate', value: 1 },
-        { from: 'Higher Conversion Rate', to: 'Increased Sales', value: 1 },
-        { from: 'Increased Sales', to: 'Increased Revenue', value: 1 },
+        { from: 'Improved Customer Experience', to: 'Higher Conversion Rate', value: UXBase },
+        { from: 'Higher Conversion Rate', to: 'Increased Sales', value: Math.min(UXBase, 2000) },
+        { from: 'Increased Sales', to: 'Increased Revenue', value: Math.min(UXBase, 2000) + Math.min(PRBase, 2000) + Math.min(BOBase, 2000) },
 
-        { from: 'Improved User Experience', to: 'Higher Customer Engagement', value: 1 },
-        { from: 'Higher Customer Engagement', to: 'Increased Customer Loyalty', value: 1 },
-        { from: 'Increased Customer Loyalty', to: 'Increased Customer Lifetime Value', value: 1 },
-        { from: 'Increased Customer Lifetime Value', to: 'Increased Revenue', value: 1 },
+        { from: 'Improved Customer Experience', to: 'Higher Customer Engagement', value: UXBase },
+        { from: 'Higher Customer Engagement', to: 'Increased Customer Loyalty', value: Math.min(UXBase / 3, 3000) },
+        { from: 'Increased Customer Loyalty', to: 'Increased Revenue', value: Math.min(UXBase / 3, 3000) },
 
-        { from: 'Improved User Experience', to: 'Improved Customer Retention', value: 1 },
-        { from: 'Improved Customer Retention', to: 'Protecting Revenue', value: 1 },
+        { from: 'Improved Customer Experience', to: 'Improved Customer Retention', value: UXBase },
+        { from: 'Improved Customer Retention', to: 'Protecting Revenue', value: Math.min(UXBase, 5000) + Math.min(PRBase, 1000) / 3 },
 
-        { from: 'Improved User Experience', to: 'More Organic Recommendations', value: 1 },
-        { from: 'More Organic Recommendations', to: 'Lower Cost of Customer Acquisition', value: 1 },
-        { from: 'Lower Cost of Customer Acquisition', to: 'Reduced Costs', value: 1 },
+        { from: 'Improved Customer Experience', to: 'More Organic Recommendations', value: UXBase },
+        { from: 'More Organic Recommendations', to: 'Lower Cost of Customer Acquisition', value: Math.min(UXBase, 1000) },
+        { from: 'Lower Cost of Customer Acquisition', to: 'Reduced Costs', value: Math.min(UXBase, 2000) },
 
-        { from: 'Higher Customer Engagement', to: 'Lower Cost of Delay', value: 1 },
-        { from: 'Lower Cost of Delay', to: 'Reduced Costs', value: 1 },
+        { from: 'Higher Customer Engagement', to: 'Lower Cost of Delay', value: Math.min(UXBase / 3, 1000) },
+        { from: 'Lower Cost of Delay', to: 'Reduced Costs', value: Math.min((PRBase + Math.min(UXBase / 3, 1000)), 1000) },
 
-        { from: 'Higher Customer Engagement', to: 'Lower Cost of Quality', value: 1 },
-        { from: 'Lower Cost of Quality', to: 'Reduced Costs', value: 1 },
+        { from: 'Higher Customer Engagement', to: 'Lower Cost of Quality', value: Math.min(UXBase / 3, 1000) },
+        { from: 'Lower Cost of Quality', to: 'Reduced Costs', value: Math.min(UXBase / 3, 1000) },
 
-        { from: 'Increased Productivity', to: 'Higher Delivery Performance', value: 1 },
-        { from: 'Higher Delivery Performance', to: 'Increased Profitability', value: 1 },
-        { from: 'Increased Profitability', to: 'Increased Revenue', value: 1 },
+        { from: 'Increased Productivity', to: 'Higher Delivery Performance', value: PRBase },
+        { from: 'Higher Delivery Performance', to: 'Improved Customer Retention', value: Math.min(PRBase / 3, 1000) },
 
-        { from: 'Higher Delivery Performance', to: 'Better Customer Retention', value: 1 },
-        { from: 'Better Customer Retention', to: 'Protecting Revenue', value: 1 },
+        { from: 'Higher Delivery Performance', to: 'Increased Profitability', value: Math.min(PRBase / 3 , 2000) },
+        { from: 'Increased Profitability', to: 'Increased Revenue', value: Math.min(PRBase / 3 , 2000) },
 
-        { from: 'Higher Delivery Performance', to: 'On Time And Budget Product Delivery', value: 1 },
-        { from: 'On Time And Budget Product Delivery', to: 'Avoiding Costs', value: 1 },
 
-        { from: 'Increased Productivity', to: 'Faster Adoption To Market Change', value: 1 },
-        { from: 'Faster Adoption To Market Change', to: 'Higher Competitive Advantage', value: 1 },
-        { from: 'Higher Competitive Advantage', to: 'Protecting Revenue', value: 1 },
-        { from: 'Higher Competitive Advantage', to: 'Increased Revenue', value: 1 },
+        { from: 'Higher Delivery Performance', to: 'On Time And Budget Product Delivery', value: Math.min(PRBase, 2000) / 3 },
+        { from: 'On Time And Budget Product Delivery', to: 'Avoiding Costs', value: Math.min(Math.min(PRBase, 2000) / 3, 4000) },
 
-        { from: 'Increased Productivity', to: 'Improved Product Quality', value: 1 },
-        { from: 'Improved Product Quality', to: 'Increased Sales', value: 1 },
+        { from: 'Increased Productivity', to: 'Faster Adoption To Market Change', value: PRBase },
+        { from: 'Faster Adoption To Market Change', to: 'Higher Competitive Advantage', value: Math.min(PRBase, 3000) },
+        { from: 'Higher Competitive Advantage', to: 'Protecting Revenue', value: Math.min(Math.min(PRBase, 3000) / 2, 2000) },
+        { from: 'Higher Competitive Advantage', to: 'Increased Revenue', value: Math.min(Math.min(PRBase, 3000) / 2, 1000) },
 
-        { from: 'Increased Productivity', to: 'Option To Cutting Costs', value: 1 },
-        { from: 'Option To Cutting Costs', to: 'Reduced Costs', value: 1 },
+        { from: 'Increased Productivity', to: 'Improved Product Quality', value: PRBase },
+        { from: 'Improved Product Quality', to: 'Increased Sales', value: Math.min(PRBase, 2000) },
 
-        { from: 'Increased Productivity', to: 'Lower Cost of Delay', value: 1 },
+        { from: 'Increased Productivity', to: 'Option To Cutting Costs', value: PRBase },
+        { from: 'Option To Cutting Costs', to: 'Reduced Costs', value: Math.min(PRBase, 500) },
 
-        { from: 'Increased Productivity', to: 'Higher Employee Engagement', value: 1 },
-        { from: 'Higher Employee Engagement', to: 'Increased Reputation', value: 1 },
-        { from: 'Increased Reputation', to: 'Lower Costs Of Hiring', value: 1 },
-        { from: 'Lower Costs Of Hiring', to: 'Reduced Costs', value: 1 },
+        { from: 'Increased Productivity', to: 'Lower Cost of Delay', value: PRBase },
 
-        { from: 'Higher Employee Engagement', to: 'Increased Employee Retention', value: 1 },
-        { from: 'Increased Employee Retention', to: 'Avoiding Costs', value: 1 },
+        { from: 'Increased Productivity', to: 'Higher Employee Engagement', value: PRBase },
+        { from: 'Higher Employee Engagement', to: 'Lower Cost of Hiring', value: Math.min(PRBase / 2, 1000) },
+        { from: 'Lower Cost of Hiring', to: 'Reduced Costs', value: Math.min(Math.min(PRBase / 2, 1000) + Math.min(BOBase, 3000), 1000) },
 
-        { from: 'Better Utilization', to: 'Increased Operational Rfficiency', value: 1 },
-        { from: 'Increased Operational Rfficiency', to: 'Reduced Costs', value: 1 },
+        { from: 'Higher Employee Engagement', to: 'Increased Employee Retention', value: Math.min(PRBase / 2, 2000) },
+        { from: 'Increased Employee Retention', to: 'Avoiding Costs', value: Math.min(Math.min(PRBase, 2000) / 2, 2000) },
 
-        { from: 'Better Utilization', to: 'Reuse Of Existing Assets', value: 1 },
-        { from: 'Reuse Of Existing Assets', to: 'Avoiding Costs', value: 1 },
+        { from: 'Better Utilization', to: 'Increased Operational Efficiency', value: UTBase },
+        { from: 'Increased Operational Efficiency', to: 'Reduced Costs', value: Math.min(UTBase, 2000) },
 
-        { from: 'Lower Services Fees', to: 'Reduced Costs', value: 1 },
+        { from: 'Better Utilization', to: 'Reuse of Existing Assets', value: UTBase },
+        { from: 'Reuse of Existing Assets', to: 'Avoiding Costs', value: Math.min(UTBase, 2000) },
 
-        { from: 'Enabling Business Opportunities', to: 'Increasing Product/Market Fit', value: 1 },
-        { from: 'Increasing Product/Market Fit', to: 'Increased Sales', value: 1 },
+        { from: 'Lower Cost of Services', to: 'Reduced Costs', value: COBase },
 
-        { from: 'Enabling Business Opportunities', to: 'Creating New Products', value: 1 },
-        { from: 'Creating New Products', to: 'Increased Revenue', value: 1 },
+        { from: 'Enabling Business Opportunities', to: 'Improving Product/Market Fit', value: BOBase },
+        { from: 'Improving Product/Market Fit', to: 'Increased Sales', value: Math.min(BOBase, 2000) },
 
-        { from: 'Enabling Business Opportunities', to: 'Accessing New Markets', value: 1 },
-        { from: 'Accessing New Markets', to: 'Increased Revenue', value: 1 },
+        { from: 'Enabling Business Opportunities', to: 'Creating New Products', value: BOBase },
+        { from: 'Creating New Products', to: 'Increased Revenue', value: Math.min(BOBase, 4000) },
 
-        { from: 'Enabling Business Opportunities', to: 'Improved Employer Branding', value: 1 },
-        { from: 'Improved Employer Branding', to: 'Lower Costs Of Hiring', value: 1 },
+        { from: 'Enabling Business Opportunities', to: 'Accessing New Markets', value: BOBase },
+        { from: 'Accessing New Markets', to: 'Increased Revenue', value: Math.min(BOBase, 2000) },
+
+        { from: 'Enabling Business Opportunities', to: 'Improved Employer Branding', value: BOBase },
+        { from: 'Improved Employer Branding', to: 'Lower Cost of Hiring', value: Math.min(BOBase, 3000) },
       ]
       
       chart.dataFields.fromName = "from";
@@ -373,20 +381,6 @@ const BusinessImpact = () => {
       chart.nodes.template.nameLabel.label.truncate = false;
       chart.nodes.template.nameLabel.label.wrap = true;
       chart.nodes.template.nameLabel.label.fontSize = 12;
-
-      chart.nodes._template.adapter.add('level', (a, b) => {
-        console.log(a, b)
-        if (b.properties.name === 'Increased Revenue') {
-          return 4
-        }
-        if (b.properties.name === 'Protecting Revenue') {
-          return 4
-        }
-        if (b.properties.name === 'Avoiding Costs') {
-          return 4
-        }
-        return b.properties.level
-      })
 
       chart.links.template.colorMode = "gradient"
       const hoverState = chart.links.template.states.create("hover");
@@ -406,7 +400,7 @@ const BusinessImpact = () => {
     }
   }, [])
 
-  return (<Flex bg='#242424' pos='relative' left='-50%' w='200%' h='750px' p='20px' borderRadius='md' id='impact-diagram' mb='30px' boxShadow='2xl' zIndex='1'/>)
+  return (<Flex bg='#242424' pos='relative' left='-45%' w='190%' h='760px' p='20px' borderRadius='md' id='impact-diagram' mb='50px' boxShadow='2xl' zIndex='1'/>)
 
 }
 
@@ -1562,7 +1556,7 @@ export default function RemixReview() {
         <Paragraph minorNext>
           Most of the Remix specific planning will revolve around how to break down your
           UI views into hierarchical (parent-child) components that can be matched up to URL segments so the framework can do its magic to
-          optimize data handling as navigation. Of course, your UI needs to have parts that change less frequently than others as you are
+          optimize data handling as navigation. of course, your UI needs to have parts that change less frequently than others as you are
           using it to pull this off.
           The other even more imporant aspect is designing the number and "weight" of loaders (route APIs) present on a given view
           based on how many BE interactions will happen on that screen. (User activity that results in an API call)
@@ -1922,7 +1916,7 @@ export default function RemixReview() {
           </ExternalLink> works through deploying a Node based Docker container
           with your application code on top of it. They also pack in a PostgreSQL database for good measure.
           This way Remix can act as its <ExternalLink href='https://remix.run/blog/remix-vs-next#why-the-apps-are-fast'>own CDN</ExternalLink> custom
-          tailored to your needs. If you go down this route, keep in mind that now it's you who has to operate a CDN. Of course, most of it is
+          tailored to your needs. If you go down this route, keep in mind that now it's you who has to operate a CDN. of course, most of it is
           automated by the infrastructure providers but nonetheless, it's your responsibility to plan and take care of this functionality.
         </Paragraph>
         <Paragraph minorNext>
@@ -2271,19 +2265,34 @@ export default function RemixReview() {
           check how Remix can deliver them. I belive I covered everything that one might be looking for, but if you miss something
           let me know and I will try to update the review! And by the way, if you are unsure how to find the relevant
           properties of Remix for your business case, here comes the business impact summary. If you need more insights
-          then the Full Context Development book goes much deeper into matching technologies with business needs. Check it out!
+          then the Full Context Development book goes much deeper into matching technologies with business needs. <InternalLink href='/book'>Check it out!</InternalLink>
         </Paragraph>
         <PostHeading id='impact'>
           Business Impact
         </PostHeading>
+        <Paragraph minorNext>
+          <b>Description</b>: This chart shows the impact of the Financial API over the 4 Business Values and the detailed
+          mechanism how you get from the impact of Remix we identified so far to financial results. It can help you
+          finding the right selling points while discussing the benefits of the framework with business minded professionals.
+        </Paragraph>
         <Paragraph>
-          <b>Description</b>: Here's a bit of additional info before the results to help you better understand them.
-          The 'Final Score' is the sum total of every impact point gathered on the road. The 'Own Score'
-          is the sum of every impact point that's generated by Remix itself, so ecosystem
-          and platform benefits are exluded from this value. There are some basic statistics
-          for every element of the Financial API. I hope they offer more context to clarify how Remix does in each area.
+          <b>How does this work?</b> The graph is weighted, it start by dividing the total score of each type by the number of
+          second level factors they are connected to and propagates that value until reaching the final entries where it accumulates.
+          They show the generally expected financial impact of Remix. There are checks at each new connection to maximize the passed on
+          value based on the real world impact of the next step. This ensures the final values are realistic.
+        </Paragraph>
+        <Paragraph>
+          <b>Remarks</b>: The impact of the improvements in customer experience might seem miniscule, but in reality they
+          are substantial, it's just that the insane producitivty boost scales is down drastically in comparison.
         </Paragraph>
         <BusinessImpact />
+        <Paragraph>
+          of course this is still not the whole picture but an overview of the most important mechanisms. If you are interested
+          in understanding the elements and connections of the graph in detail you can find it covered in <InternalLink href='/book'>
+            Chapter 3
+          </InternalLink> of the Full Context Development Book. It can be extremely helpful in selling your ideas to management
+          and of course understading the business impact of our work.
+        </Paragraph>
         <PostHeading id='conclusions'>
           Conclusions
         </PostHeading>
