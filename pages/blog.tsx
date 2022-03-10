@@ -52,8 +52,8 @@ const ArticleList = ({ encodedSvgs }) => {
           "
         link='/blog/remix-full-context-review'
         tags={POST_TAGS.remix}
-        imageSrc={IMG_DATA.remix.src}
-        imageAlt={IMG_DATA.remix.alt}
+        imageSrc={IMG_DATA.remix.preview.src}
+        imageAlt={IMG_DATA.remix.preview.alt}
         svg={encodedSvgs.remixReview}
         authorSvg={encodedSvgs.author}
         date={POST_DATES.remix.published}

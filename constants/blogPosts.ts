@@ -26,7 +26,13 @@ export const IMG_DATA = {
     alt: 'A hand balancing a laptop on its corner, that displays code, there is a monitor in the backround also displaying code.'
   },
   remix: {
-    src: '/blog/remixReview.jpg',
-    alt: `The glowing, colorful Remix logo on top of a dark background that's composed of many different pictures representing the full context of software development such as coding, finances, design, money, etc...`
+    preview: {
+      src: '/blog/remixReview.jpg',
+      alt: `The glowing, colorful Remix logo on top of a dark background that's composed of many different pictures representing the full context of software development such as coding, finances, design, money, etc...`
+    },
+    article: {
+      src: '/blog/remixReviewArticle.jpg',
+      alt: `The white Remix logo on top of a dark background that's composed of many different pictures representing the full context of software development such as coding, finances, design, money, etc...`
+    }
   }
 }

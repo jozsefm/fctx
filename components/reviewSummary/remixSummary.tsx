@@ -8,7 +8,7 @@ import {
   Tooltip,
   Legend,
 } from 'chart.js'
-import { PostHeading } from 'components/blog/PostElements'
+import { PostHeading, Quote } from 'components/blog/PostElements'
 import { useMemo } from 'react'
 import { Bar } from 'react-chartjs-2'
 
@@ -54,16 +54,10 @@ export default function RemixAtAGlance({ scores, total }) {
     
     const options = {
       plugins: {
-        title: {
-          display: true,
-          text: 'Total Scores Per Stage'
-        },
         legend: {
-          position: 'bottom' as const // sorry TypeScript I know better
-        },
-        elements: {
-          bar: {
-    
+          position: 'bottom' as const, // sorry TypeScript I know better
+          labels: {
+            boxWidth: 10
           }
         }
       },
@@ -109,12 +103,29 @@ export default function RemixAtAGlance({ scores, total }) {
   }, [])
 
   return (<>
-    <Flex w='100%' h='auto' direction='column' borderRadius='md' border='1px solid #e4e4e4' px='20px' py='20px' >
-      <PostHeading id='glance' display='flex' alignItems='center'>
-        <ChakraImage w='40px' h='40px' src='/blog/review/glance.svg' display='inline-block' mr='15px' />
-        <Text w='calc(100% - 55px)'>At a glance: Remix</Text>
-        <Text w='100%' fontSize='1.2rem' textTransform='uppercase' textAlign='end'>Total Impact: {total.finalScore}</Text>
+    <Flex w='100%' h='auto' direction='column' borderRadius='md' border='1px solid #e4e4e4' bg='#f8f8f8' px='20px' py='10px' >
+      <PostHeading id='glance' display='flex' alignItems='center' mt='5px'>
+        <ChakraImage w='50px' h='50px' src='/blog/review/glance.svg' display='inline-block' mr='15px' />
+        <Text w='calc(100% - 55px)' fontSize='1.5rem' textTransform='uppercase'>At a glance</Text>
+        <Text w='100%' fontSize='1.4rem' textTransform='uppercase' textAlign='end'>Total Impact: {total.finalScore}</Text>
       </PostHeading>
+      <Flex w='100%' mt='5px'>
+        {types.map(type => {
+          return (
+            <Flex w='calc(100% / 5)' align='center' justify='center'>
+              <ChakraImage w='40px' h='40px' src={`/blog/review/${type.toLocaleLowerCase()}-currency.svg`} />
+              <Text ml='6px' fontWeight='bold'>{total[type].total}</Text>
+            </Flex>
+          )
+        })}
+      </Flex>
+      <Flex w='100%'>
+        <Quote bg='#f8f8f8'>
+          Remix is an insane producitvity booster. Its other contributions pale in comparison, but don't let this
+          fool you, those are significant, impactful benefits in their own right. You however have to carefully
+          consider the characteristics of your project, the strenghts of Remix can't shine everywhere.
+        </Quote>
+      </Flex>
       <Flex w='100%' h='auto'>
         <Bar options={options} data={data} />
       </Flex>

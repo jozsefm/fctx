@@ -9,7 +9,7 @@ import NextLink from 'next/link'
 import Head from 'next/head'
 import { MobileContext } from 'contexts/MobileProvider'
 import Image from 'next/image'
-import RemixAtAGlance from 'components/reviewSummary/remixSummary'
+import RemixAtAGlance from 'components/reviewSummary/RemixSummary'
 
 const postSEO = {
   title: "Remix - Full Context Review • Blog • Full Context Development",
@@ -287,7 +287,7 @@ const BusinessImpact = () => {
 
       const chart = am4core.create('impact-diagram', am4charts.SankeyDiagram)
 
-      const UXBase = 1350 / 4
+      const UXBase = 1800 / 4
       const PRBase = 10010 / 6
       const UTBase = 2250 / 2
       const COBase = 1350
@@ -480,12 +480,12 @@ export const stage2score = {
           desc: 'Big plus for Usability on bad network connections'
         },
         {
-          value: 600,
+          value: 1000,
           own: true,
           desc: 'Improved Usability thanks to fast loading and update speeds'
         },
       ],
-      total: 800
+      total: 1200
     },
     {
       type: 'CO',
@@ -736,10 +736,15 @@ export const stage7score = {
         {
           value: 50,
           own: true,
+          desc: "Easy to implement optimistic UI updates improve UX directly and also through better DX"
+        },
+        {
+          value: 50,
+          own: true,
           desc: "Gracefully handling errors on the UI leads to a better user experience"
         },
       ],
-      total: 450
+      total: 500
     },
     {
       type: 'UT',
@@ -1006,25 +1011,25 @@ export default function RemixReview() {
       title='Remix - Full Context Review'
       tags={POST_TAGS.remix}
       svg={svg}
-      imgAlt={IMG_DATA.remix.alt}
-      imgSrc={IMG_DATA.remix.src}
+      imgAlt={IMG_DATA.remix.article.alt}
+      imgSrc={IMG_DATA.remix.article.src}
       publishDate={POST_DATES.remix.published}
       emphasis
     >
       {rerender ? <Box pos='absolute' w='0' h='0' bg='transparent' top='-1px' left='-1px'></Box>: null}
       <NextSeo {...postSEO} />
       <Head>
-        <script src="https://cdn.amcharts.com/lib/4/core.js"></script>
-        <script src="https://cdn.amcharts.com/lib/4/charts.js"></script>
-        <script src="https://www.amcharts.com/lib/4/themes/animated.js"></script>
-        <script src="https://www.amcharts.com/lib/4/themes/dark.js"></script>
+        <script src="/scripts/am4core.js"></script>
+        <script src="/scripts/am4charts.js"></script>
+        <script src="/scripts/theme-animated.js"></script>
+        <script src="/scripts/theme-dark.js"></script>
       </Head>
       <>
         <RemixAtAGlance scores={scores} total={finalStats} />
         <Box w={withToCSectionW} mt='50px'>
-          <Flex ref={desktopToc} display={tocContainerDesktopDisplay} w={tocW} h='420px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
-          <PostHeading id='goal' postStarter>
-            What can you get from this?
+          <Flex ref={desktopToc} display={tocContainerDesktopDisplay} w={tocW} h='435px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
+          <PostHeading id='about' postStarter>
+            About the review
           </PostHeading>
           <Paragraph display='inline' postStarter>
             This is an in-depth analysis, intended to help technical decision makers in evaluating how well Remix can
@@ -1066,12 +1071,13 @@ export default function RemixReview() {
             Otherwise you can 20/80 the article by reading only the Stage Scores
             and the Summary at the end. It will be worth it either way. Let's find out together if both you and Remix swiped right.
           </Paragraph>
-          <Flex ref={mobileToc} display={tocContainerMobileDisplay} w={tocW} h='420px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
+          <Flex ref={mobileToc} display={tocContainerMobileDisplay} w={tocW} h='435px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
           <ToC target={tocTarget}>
             <>
               <Text w='100%' textAlign='center' fontSize='0.8rem' mt='3px' mb='10px'>TABLE OF CONTENTS</Text>
               <OrderedList fontSize='0.8rem' pointerEvents='all'>
-              <ToCItem href='#goal'>What can you get from this?</ToCItem>
+                <ToCItem href='#glance'>At a glance</ToCItem>
+                <ToCItem href='#about'>About the review</ToCItem>
                 <ToCItem href='#fullcontext'>What's this Full Context stuff?</ToCItem>
                 <ToCItem href='#remix'>What is Remix?</ToCItem>
                 <ToCItem href='#framework'>The core framework design</ToCItem>
@@ -1235,8 +1241,39 @@ export default function RemixReview() {
         </Paragraph>
         <Paragraph minorNext>
           <b>Impact points</b>: An exponential scale of 1, 10, 100, 1000 that signifies the relative impact of some technical property over
-          the elements of the Financial API. To roughly define their Even though it will help you
-          to understand the strengths and weaknesses of Remix in a general, the significance of the rated factors changes on a per project basis
+          the elements of the Financial API. Here is the baseline for each value:
+          <Flex justify='flex-start' mt='10px' mb='20px'>
+            <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
+              <ListItem>
+                <b>1</b>: The most minuscule effect possible, localized to an atomic unit of the domain like a single UI element,
+                a one off anonimus function or a single taks of a single person.
+                Examples: Changing the color of a button, a minor change in the runtime of a step in an automated process.
+              </ListItem>
+              <ListItem>
+                <b>10</b>: This is the kind of impact we start ot notice in real life.
+                It affects multiple occurences of an atomic unit, like a reusable UI component, a single class in an OOP codebase
+                or the regular work of an individual.
+                Examples: An improvement to the UX of every Sign Up button in an application, refactoring a method in a frequently used
+                class for better maintainability and understandability or improving the happiness and motivation of a team member.
+              </ListItem>
+              <ListItem>
+                <b>100</b>: An impact of this size is something multiple people will recognize and appreaciate. We usually strive to create this
+                kind of improvements in our work. In different domains it might mean improvements in application wide concerns (speed, security) in one
+                (or a few) part of a larger system. A substantial group of the complete userbase or the performance of a singe or a few teams in a large
+                organization. Examples: Subsystem scale refactoring, team level adoption of new technologies or best practices, improved collaboration
+                between departments.
+              </ListItem>
+              <ListItem>
+                <b>1000</b>: This level of impact operates on the highest size of the domain. The whole codebase, the whole userbase or the whole organization.
+                Creating this kind of change is a major undertaking and can deliver business results complitely changing the course of a company (or a quaterly result).
+                Examples: A complete UI overhaul or other UX improvement affecting every customer.
+                A major restructuring of an organizational level process for improved efficiency.
+                Moving a whole system from a legacy platform to the cloud.
+              </ListItem>
+            </UnorderedList>
+          </Flex>
+          Even though the impact analysis of Remix will help you
+          to understand the strengths and weaknesses of the framework in a general, the significance of the rated factors changes on a per project basis
           so their score should be adjusted to your specific context if you are using this review to support adoption decisions.
         </Paragraph>
         <Paragraph>
@@ -2272,7 +2309,7 @@ export default function RemixReview() {
           value based on the real world impact of the next step. This ensures the final values are realistic.
         </Paragraph>
         <Paragraph>
-          <b>Remarks</b>: The impact of the improvements in customer experience might seem miniscule, but in reality they
+          <b>Remarks</b>: The impact of the improvements in customer experience might seem minuscule, but in reality they
           are substantial, it's just that the insane producitivty boost scales it down drastically in comparison. Another important
           point to keep in mind that productivity directly improves customer experience too as visible from the graph.
         </Paragraph>
