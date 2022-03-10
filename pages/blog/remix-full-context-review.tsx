@@ -9,10 +9,7 @@ import NextLink from 'next/link'
 import Head from 'next/head'
 import { MobileContext } from 'contexts/MobileProvider'
 import Image from 'next/image'
-// import * as am4core from "@amcharts/amcharts4/core";
-// import * as am4charts from "@amcharts/amcharts4/charts";
-// import am4themes_animated from "@amcharts/amcharts4/themes/animated";
-// import am4themes_dark from "@amcharts/amcharts4/themes/dark";
+import RemixAtAGlance from 'components/reviewSummary/remixSummary'
 
 const postSEO = {
   title: "Remix - Full Context Review • Blog • Full Context Development",
@@ -288,17 +285,13 @@ const BusinessImpact = () => {
       am4core.useTheme(am4themes_animated)
       am4core.useTheme(am4themes_dark)
 
-      let chart = am4core.create('impact-diagram', am4charts.SankeyDiagram)
+      const chart = am4core.create('impact-diagram', am4charts.SankeyDiagram)
 
       const UXBase = 1350 / 4
       const PRBase = 10010 / 6
       const UTBase = 2250 / 2
       const COBase = 1350
-      const BOBase = 2400 / 4
-
-      const ImpMin = 0.25
-      const ImpSm = 0.5
-      const ImpMd = 0.75
+      const BOBase = 2400 / 4 
   
       chart.data = [
         { from: 'Improved Customer Experience', to: 'Higher Conversion Rate', value: UXBase },
@@ -400,7 +393,7 @@ const BusinessImpact = () => {
     }
   }, [])
 
-  return (<Flex bg='#242424' pos='relative' left='-45%' w='190%' h='760px' p='20px' borderRadius='md' id='impact-diagram' mb='50px' boxShadow='2xl' zIndex='1'/>)
+  return (<Flex bg='#242424' pos='relative' left='-45%' w='190%' h='760px' p='20px' borderRadius='md' id='impact-diagram' mb='30px' boxShadow='2xl' zIndex='1'/>)
 
 }
 
@@ -412,7 +405,7 @@ const stageNameMap = {
   UT: 'UTILIZATION',
 }
 
-const stage1score = {
+export const stage1score = {
   stage: 1,
   results: [
     {
@@ -449,7 +442,7 @@ const stage1score = {
   ]
 }
 
-const stage2score = {
+export const stage2score = {
   stage: 2,
   results: [
     {
@@ -487,17 +480,12 @@ const stage2score = {
           desc: 'Big plus for Usability on bad network connections'
         },
         {
-          value: 500,
+          value: 600,
           own: true,
           desc: 'Improved Usability thanks to fast loading and update speeds'
         },
-        {
-          value: 100,
-          own: true,
-          desc: 'Better chances at the Awareness stage of the customer lifecycle'
-        },
       ],
-      total: 900
+      total: 800
     },
     {
       type: 'CO',
@@ -513,7 +501,7 @@ const stage2score = {
   ]
 }
 
-const stage3score = {
+export const stage3score = {
   stage: 3,
   results: [
     {
@@ -556,7 +544,7 @@ const stage3score = {
   ]
 }
 
-const stage4score = {
+export const stage4score = {
   stage: 4,
   results: [
     {
@@ -578,7 +566,7 @@ const stage4score = {
   ]
 }
 
-const stage5score = {
+export const stage5score = {
   stage: 5,
   results: [
     {
@@ -627,7 +615,7 @@ const stage5score = {
   ]
 }
 
-const stage6score = {
+export const stage6score = {
   stage: 6,
   results: [
     {
@@ -669,7 +657,7 @@ const stage6score = {
   ]
 }
 
-const stage7score = {
+export const stage7score = {
   stage: 7,
   results: [
     {
@@ -736,7 +724,7 @@ const stage7score = {
       type: 'CX',
       scores: [
         {
-          value: 100,
+          value: 200,
           own: true,
           desc: 'The built-in implementation of common webapp functionalities help new projects to lower time-to-market'
         },
@@ -751,7 +739,7 @@ const stage7score = {
           desc: "Gracefully handling errors on the UI leads to a better user experience"
         },
       ],
-      total: 350
+      total: 450
     },
     {
       type: 'UT',
@@ -772,7 +760,7 @@ const stage7score = {
   ]
 }
 
-const stage8score = {
+export const stage8score = {
   stage: 8,
   results: [
     {
@@ -805,7 +793,7 @@ const stage8score = {
   ]
 }
 
-const stage9score = {
+export const stage9score = {
   stage: 9,
   results: [
     {
@@ -845,7 +833,7 @@ const stage9score = {
   ]
 }
 
-const stage10score = {
+export const stage10score = {
   stage: 10,
   results: [
     {
@@ -862,11 +850,11 @@ const stage10score = {
       type: 'CX',
       scores: [
         {
-          value: 200,
+          value: 100,
           desc: "When your users *want* to give feedback, your can adopt the necessary tools to let them do it delightfully"
         },
       ],
-      total: 200
+      total: 100
     },
     {
       type: 'PR',
@@ -904,48 +892,48 @@ const baseStat = {
   ownCount: 0,
 }
 
-const finalStats = [stage1score, stage2score, stage3score, stage4score, stage5score, stage6score, stage7score, stage8score, stage9score, stage10score]
-  .reduce((totalStats, stageScores) => {
+const scores = [stage1score, stage2score, stage3score, stage4score, stage5score, stage6score, stage7score, stage8score, stage9score, stage10score]
 
-    const combinedStats = stageScores.results
-      .reduce((currentStats, result, i) => {
+const finalStats = scores.reduce((totalStats, stageScores) => {
+  const combinedStats = stageScores.results
+    .reduce((currentStats, result, i) => {
 
-        currentStats[result.type] = result.scores
-          .reduce((combinedScore, score) => {
-            combinedScore.count++
-            combinedScore.total += score.value
+      currentStats[result.type] = result.scores
+        .reduce((combinedScore, score) => {
+          combinedScore.count++
+          combinedScore.total += score.value
 
-            if (score.value < combinedScore.min) {
-              combinedScore.min = score.value
+          if (score.value < combinedScore.min) {
+            combinedScore.min = score.value
+          }
+
+          if (score.value > combinedScore.max) {
+            combinedScore.max = score.value
+          }
+
+          combinedScore.average = (combinedScore.average * i + score.value) / (i + 1)
+
+          if (score['own']) {
+            combinedScore.ownCount++
+            combinedScore.ownTotal += score.value
+
+            if (score.value < combinedScore.ownMin) {
+              combinedScore.ownMin = score.value
+            }
+            
+            if (score.value > combinedScore.ownMax) {
+              combinedScore.ownMax = score.value
             }
 
-            if (score.value > combinedScore.max) {
-              combinedScore.max = score.value
-            }
+            combinedScore.ownAverage = (combinedScore.ownAverage * (combinedScore.ownCount - 1) + score.value) / combinedScore.ownCount
+          }
 
-            combinedScore.average = (combinedScore.average * i + score.value) / (i + 1)
+          return combinedScore
+        }, { ...baseStat })
+      
+      return currentStats
+    }, {})
 
-            if (score['own']) {
-              combinedScore.ownCount++
-              combinedScore.ownTotal += score.value
-
-              if (score.value < combinedScore.ownMin) {
-                combinedScore.ownMin = score.value
-              }
-              
-              if (score.value > combinedScore.ownMax) {
-                combinedScore.ownMax = score.value
-              }
-
-              combinedScore.ownAverage = (combinedScore.ownAverage * (combinedScore.ownCount - 1) + score.value) / combinedScore.ownCount
-            }
-
-            return combinedScore
-          }, { ...baseStat })
-        
-        return currentStats
-      }, {})
-    
     Object.keys(combinedStats).forEach((type) => {
       const total = totalStats[type]
       const combined = combinedStats[type]
@@ -972,17 +960,17 @@ const finalStats = [stage1score, stage2score, stage3score, stage4score, stage5sc
         if (combined.ownMin < total.ownMin) {
           total.ownMin = combined.ownMin
         }
-  
+
         if (combined.ownMax > total.ownMax) {
           total.ownMax = combined.ownMax
         }
-  
+
         total.ownAverage = (total.ownAverage * (total.ownCount - 1) + combined.ownAverage) / total.ownCount
 
         totalStats.ownFinalScore += combined.ownTotal
       }
     })
-    
+
     return totalStats
   }, {
     PR: { ...baseStat, count: 0 },
@@ -992,7 +980,8 @@ const finalStats = [stage1score, stage2score, stage3score, stage4score, stage5sc
     CO: { ...baseStat, count: 0 },
     finalScore: 0,
     ownFinalScore: 0
-  })
+})
+
 
 export default function RemixReview() {
   const [ rerender, forceRerender ] = useState(false)
@@ -1031,7 +1020,8 @@ export default function RemixReview() {
         <script src="https://www.amcharts.com/lib/4/themes/dark.js"></script>
       </Head>
       <>
-        <Box w={withToCSectionW}>
+        <RemixAtAGlance scores={scores} total={finalStats} />
+        <Box w={withToCSectionW} mt='50px'>
           <Flex ref={desktopToc} display={tocContainerDesktopDisplay} w={tocW} h='420px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
           <PostHeading id='goal' postStarter>
             What can you get from this?
@@ -2283,17 +2273,20 @@ export default function RemixReview() {
         </Paragraph>
         <Paragraph>
           <b>Remarks</b>: The impact of the improvements in customer experience might seem miniscule, but in reality they
-          are substantial, it's just that the insane producitivty boost scales is down drastically in comparison.
+          are substantial, it's just that the insane producitivty boost scales it down drastically in comparison. Another important
+          point to keep in mind that productivity directly improves customer experience too as visible from the graph.
         </Paragraph>
         <BusinessImpact />
-        <Paragraph>
-          of course this is still not the whole picture but an overview of the most important mechanisms. If you are interested
-          in understanding the elements and connections of the graph in detail you can find it covered in <InternalLink href='/book'>
-            Chapter 3
-          </InternalLink> of the Full Context Development Book. It can be extremely helpful in selling your ideas to management
-          and of course understading the business impact of our work.
-        </Paragraph>
-        <PostHeading id='conclusions'>
+        <Quote>
+          <Text>
+            Of course this is still not the whole picture but an overview of the most important mechanisms. If you are interested
+            in understanding the elements and connections of the graph in detail you can find it covered in <InternalLink href='/book'>
+              Chapter 3
+            </InternalLink> of the Full Context Development Book. It can be extremely helpful in selling your ideas to management
+            and more importantly, understading the business impact of our work.
+          </Text>
+        </Quote>
+        <PostHeading id='conclusions' mt='20px'>
           Conclusions
         </PostHeading>
         <Paragraph>

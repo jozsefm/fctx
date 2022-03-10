@@ -139,7 +139,6 @@ export default function Index() {
           ssr: false
         },
       )
-
       setBelowFold2(() => <Component2 />)
 
       const Component4 = dynamic(
@@ -150,7 +149,6 @@ export default function Index() {
           ssr: false
         },
       )
-
       setBelowFold4(() => <Component4 />)
 
       const Component5 = dynamic(
@@ -161,7 +159,6 @@ export default function Index() {
           ssr: false
         },
       )
-
       setBelowFold5(() => <Component5 />)
 
       const Component6 = dynamic(
@@ -172,7 +169,6 @@ export default function Index() {
           ssr: false
         },
       )
-
       setBelowFold6(() => <Component6 />)
     }
 

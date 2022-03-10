@@ -1,14 +1,26 @@
 import { UserContext } from 'contexts/UserProvider'
 import setCookies from 'lib/client/cookies'
 import { heartbeat } from 'lib/services/sessionClientService'
+import { useRouter } from 'next/router'
 import { useContext, useEffect } from 'react' 
+
+const skipPath = ['/roadmap', '/legal', '/blog', '/faq', '/support', '/signup', '/pricing', '/access-link', '/limit', '/unsubscribe', '/confirm-subscription']
 
 export default function LocalSession({ children }) {
   const { setLoggedIn, setLoggedOut } = useContext(UserContext)
+  const router = useRouter()
   
   useEffect(() => {
     const pulse = window.sessionStorage.getItem('pulse') === 'true'
-    if (!pulse) {
+
+    const skip = skipPath.reduce((acc, path) => {
+      if (acc) {
+        return acc
+      }
+      return router.pathname.startsWith(path)
+    }, false)
+
+    if (!pulse && !skip) {
       setCookies()
   
       heartbeat()
