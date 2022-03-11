@@ -112,7 +112,7 @@ export default function RemixAtAGlance({ scores, total }) {
       <Flex w='100%' mt='5px'>
         {types.map(type => {
           return (
-            <Flex w='calc(100% / 5)' align='center' justify='center'>
+            <Flex w='calc(100% / 5)' align='center' justify='center' key={type}>
               <ChakraImage w='40px' h='40px' src={`/blog/review/${type.toLocaleLowerCase()}-currency.svg`} />
               <Text ml='6px' fontWeight='bold'>{total[type].total}</Text>
             </Flex>
@@ -121,9 +121,9 @@ export default function RemixAtAGlance({ scores, total }) {
       </Flex>
       <Flex w='100%'>
         <Quote bg='#f8f8f8'>
-          Remix is an insane producitvity booster. Its other contributions pale in comparison, but don't let this
-          fool you, those are significant, impactful benefits in their own right. You however have to carefully
-          consider the characteristics of your project, the strenghts of Remix can't shine everywhere.
+          Remix is an insane productivity booster. Its other contributions pale in comparison, but don't let this
+          fool you. Those are significant, impactful benefits in their own right. You, however, have to carefully
+          consider the characteristics of your project. The strengths of Remix can't shine everywhere.
         </Quote>
       </Flex>
       <Flex w='100%' h='auto'>

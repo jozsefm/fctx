@@ -9,7 +9,7 @@ import NextLink from 'next/link'
 import Head from 'next/head'
 import { MobileContext } from 'contexts/MobileProvider'
 import Image from 'next/image'
-import RemixAtAGlance from 'components/reviewSummary/RemixSummary'
+import RemixAtAGlance from 'components/summaries/RemixSummary'
 
 const postSEO = {
   title: "Remix - Full Context Review • Blog • Full Context Development",
@@ -451,7 +451,7 @@ export const stage2score = {
         {
           value: 500,
           own: true,
-          desc: 'Optimal for global or large scale operations'
+          desc: 'Optimal for global or large-scale operations'
         },
         {
           value: -500,
@@ -510,7 +510,7 @@ export const stage3score = {
         {
           value: 500,
           own: true,
-          desc: 'The variety of deployment targets offers an optinon for most projects that can fit into their processes'
+          desc: 'The variety of deployment targets offers an option for most projects that can fit into their processes'
         },
         {
           value: 50,
@@ -520,7 +520,7 @@ export const stage3score = {
         {
           value: -100,
           own: true,
-          desc: "If you struggle with process quality don't adpot a tool that has no battle tested best practices"
+          desc: "If you struggle with process quality, don't adopt a tool that has no battle tested best practices"
         },
         {
           value: 500,
@@ -574,7 +574,7 @@ export const stage5score = {
       scores: [
         {
           value: 800,
-          desc: 'Premade UI resources are available for most common project needs'
+          desc: 'pre-made UI resources are available for most common project needs'
         },
         {
           value: 200,
@@ -582,7 +582,7 @@ export const stage5score = {
         },
         {
           value: 200,
-          desc: 'Dedicated tooling for fast UI deign & development'
+          desc: 'Dedicated tooling for fast UI design & development'
         },
         {
           value: 50,
@@ -597,7 +597,7 @@ export const stage5score = {
       scores: [
         {
           value: 500,
-          desc: 'With the right skills and processes some tools can enable your designers to contribute into development'
+          desc: 'With the right skills and processes, some tools can enable your designers to contribute to development'
         },
       ],
       total: 500
@@ -607,7 +607,7 @@ export const stage5score = {
       scores: [
         {
           value: 500,
-          desc: 'Premade UI resources are very competitive in pricing (many completely free)'
+          desc: 'pre-made UI resources are very competitive in pricing (many completely free)'
         },
       ],
       total: 500
@@ -628,7 +628,7 @@ export const stage6score = {
         {
           value: 100,
           own: true,
-          desc: 'The Remix abstractions simplify designing API endpoints and HTTP commuication for common use cases'
+          desc: 'The Remix abstractions simplify designing API endpoints and HTTP communication for common use cases'
         },
         {
           value: -50,
@@ -672,7 +672,7 @@ export const stage7score = {
         {
           value: 200,
           own: true,
-          desc: 'High quality official docs to learn from'
+          desc: 'High-quality official docs to learn from'
         },
         {
           value: -50,
@@ -697,7 +697,7 @@ export const stage7score = {
         {
           value: 100,
           own: true,
-          desc: "Local development has a quick feeback loop in most cases out of the box"
+          desc: "Local development has a quick feedback loop in most cases out of the box"
         },
         {
           value: -50,
@@ -726,12 +726,12 @@ export const stage7score = {
         {
           value: 200,
           own: true,
-          desc: 'The built-in implementation of common webapp functionalities help new projects to lower time-to-market'
+          desc: 'The built-in implementation of common web-app functionalities help new projects to lower time-to-market'
         },
         {
           value: 200,
           own: true,
-          desc: "Similarly the efficient API creation and built-in data handling solution accelerates delivery"
+          desc: "Similarly the efficient API creation and built-in data handling solution speeds up delivery"
         },
         {
           value: 50,
@@ -779,7 +779,7 @@ export const stage8score = {
         {
           value: 500,
           own: true,
-          desc: 'New projects can choose from nearly the full range of modern deplyoment infrastucture to create their most effective setup'
+          desc: 'New projects can choose from nearly the full range of modern deployment infrastructure to create their most effective setup'
         },
       ],
       total: 1000
@@ -790,7 +790,7 @@ export const stage8score = {
         {
           value: 100,
           own: true,
-          desc: 'Building and deploying a site or app is usually not free, with Remix you have many options to find a setup that works for you financially'
+          desc: 'Building and deploying a site or app is usually not free. With Remix, you have many options to find a setup that works for you financially'
         },
       ],
       total: 100
@@ -806,7 +806,7 @@ export const stage9score = {
       scores: [
         {
           value: 2000,
-          desc: 'You can choose basically any setup or provider to operate and monitor your Remix project, some can offer tremendous savings on the required dev/ops effort'
+          desc: 'You can choose basically any setup or provider to operate and monitor your Remix project. Some can offer tremendous savings on the required dev/ops effort'
         },
         {
           value: 500,
@@ -830,7 +830,7 @@ export const stage9score = {
       scores: [
         {
           value: 500,
-          desc: 'The wide range of supported ops, maintenance and customer support tools and providers enables you to hand pick a setup that fits your budget'
+          desc: 'The wide range of supported ops, maintenance and customer support tools and providers enable you to handpick a setup that fits your budget'
         },
       ],
       total: 500
@@ -856,7 +856,7 @@ export const stage10score = {
       scores: [
         {
           value: 100,
-          desc: "When your users *want* to give feedback, your can adopt the necessary tools to let them do it delightfully"
+          desc: "When your users *want* to give feedback, you can adopt the necessary tools to let them do it delightfully"
         },
       ],
       total: 100
@@ -866,7 +866,7 @@ export const stage10score = {
       scores: [
         {
           value: 1000,
-          desc: 'Ready made, high-quality solutions for feedback and insight collection takes a lot of effort off the development teams'
+          desc: 'Ready-made, high-quality solutions for feedback and insight collection takes a lot of effort off the development teams'
         },
       ],
       total: 1000
@@ -1035,15 +1035,15 @@ export default function RemixReview() {
             This is an in-depth analysis, intended to help technical decision makers in evaluating how well Remix can
             serve their project needs. It introduces the framework, then takes a deep dive into its technical capabilities and unique
             architectural choices while walking through the <InternalLink href='/roadmap' newTab>Code to Money Roadmap</InternalLink> to
-            identify the business impact of Remix over every aspect of the software development process.  <Text as='span' fontFamily='Roboto' fontStyle='italic'>
-              (If you are not familiar with the Roadmap don't worry, I will briefly explain every
+            identify the business impact of Remix over every aspect of the software development process. <Text as='span' fontFamily='Roboto' fontStyle='italic'>
+              (If you are not familiar with the Roadmap, don't worry. I will briefly explain every
               relevant idea as we go.)
             </Text> By the time you finish reading the review, you will have all the information necessary to
             make an objective decision about adoption and also you will be ready to convince any manager
             that might stand in your way.
             We will discover what kind of projects can benefit the most from using this framework and which types
             can't utilize its strengths. You will learn about the real life influence of Remix over the user experience,
-            developer experience, organizational performance and consequently the expected financial results.
+            developer experience, organizational performance and, consequently, the expected financial results.
             Does it sound good? Then... let's do some more introduction 😉
           </Paragraph>
           <PostHeading id='fullcontext'>
@@ -1051,22 +1051,22 @@ export default function RemixReview() {
           </PostHeading>
           <Paragraph minorNext>
             As this is the first Full Context Review™ out there and virtually nobody knows what does that mean,
-            let me get it out of the way. It's not your regular tech review, this article is written using the Full Context method,
-            which is a well defined system for analyzing programming tools and technologies.
-            You won't be reading small code snippets showcasing how to do the simplest of stuff with Remix then concluding it's awesome.
+            let me get it out of the way. It's not your regular tech review. I created this article using the Full Context method,
+            which is a well-defined system for analyzing programming tools and technologies.
+            You won't be reading small code snippets showcasing how to do the simplest of stuff with Remix, then concluding it's awesome.
             What we do here is going though each and every technical factor that contributes into the financial performance of your
             software product, be it framework architecture, the quality of produced application code, the efficiency of working with Remix,
-            how well it can integrate into your existing workflows and utilize existing skills among many many other considerations. The nice thing about
+            how well it can integrate into your existing workflows and utilize existing skills among many, many other considerations. The nice thing about
             the Full Context approach is that, it provides structure and guidance for doing this without missing any important factor.
           </Paragraph>
           <Paragraph>
-            But to be honest with you, thanks to this the article became quite long. On more than a few ocasions it
+            But to be honest with you, thanks to this the article became quite long. On more than a few occasions it
             goes beyond Remix, as it also covers project concerns that are influenced by but not directly related to the framework.
             A few examples are: observability, product design and business strategy.
-            At times it contains exciting information you won't even find in the official docs. Other times, it will go on and on
+            At times, it contains exciting information you won't even find in the official docs. Other times, it will go on and on
             about things not relevant or interesting to you.
-            In a sense it pains me, but the real goal of this review is not take you on an exciting journey but to help you
-            get real work done. If what you need are structured, objective insights, that you can take with yourself into any serious discussion
+            In a sense, it pains me, but the real goal of this review is not take you on an exciting journey but to help you
+            get actual work done. If what you need are structured, objective insights that you can take with yourself into any serious discussion,
             this is the material you are looking for.
             Otherwise you can 20/80 the article by reading only the Stage Scores
             and the Summary at the end. It will be worth it either way. Let's find out together if both you and Remix swiped right.
@@ -1087,7 +1087,7 @@ export default function RemixReview() {
                 <ToCItem href='#orgproc'>Stage 3: Organization & Processes</ToCItem>
                 <ToCItem href='#product'>Stage 4: Product Strategy</ToCItem>
                 <ToCItem href='#design'>Stage 5: Product Design</ToCItem>
-                <ToCItem href='#software'>Stage 6: Sofware Design</ToCItem>
+                <ToCItem href='#software'>Stage 6: Software Design</ToCItem>
                 <ToCItem href='#implementation'>Stage 7: Implementation</ToCItem>
                 <ToCItem href='#delivery'>Stage 8: Delivery</ToCItem>
                 <ToCItem href='#operation'>Stage 9: Operation</ToCItem>
@@ -1112,24 +1112,24 @@ export default function RemixReview() {
           What is Remix?
         </PostHeading>
         <Paragraph>
-          For those who need a little bit of background here, <ExternalLink href='https://remix.run'>Remix</ExternalLink> is the hot, new React.js based metaframework. If you are unfamiliar with metaframeworks in the frontend world, simply put they are
-          technologies built on top of existing frameworks like React or Svelte, extending them with additonal functionality to improve developer productivity.
-          Common examples are steamlined- routing, data handling and deployment.
-          In our case Remix joined the group of metaframeworks that expand the scope of React into the server side, the familiy of  Next.js, Gatsby, Redwood, Blitz.js among others.
-          It's initially developed by two reputable programmers in the React space: <ExternalLink href='https://twitter.com/ryanflorence'>Ryan Florence</ExternalLink> and <ExternalLink href='https://twitter.com/mjackson'>Michael Jackson</ExternalLink> but
+          For those who need some background here, <ExternalLink href='https://remix.run'>Remix</ExternalLink> is the hot, new React.js based metaframework. If you are unfamiliar with metaframeworks in the frontend world, simply put they are
+          technologies built on top of existing frameworks like React or Svelte, extending them with additional functionality to improve developer productivity.
+          Common examples are streamlined- routing, data handling and deployment.
+          In our case Remix joined the group of metaframeworks that expand the scope of React into the server side, the family of Next.js, Gatsby, Redwood, Blitz.js among others.
+          It's initially developed by two reputable programmers in the React space: <ExternalLink href='https://twitter.com/ryanflorence'>Ryan Florence</ExternalLink> and <ExternalLink href='https://twitter.com/mjackson'>Michael Jackson</ExternalLink>, but
           the team since expanded with other huge names such as <ExternalLink href='https://twitter.com/kentcdodds'>Kent C. Dodds</ExternalLink>.
           How is Remix different from the existing solutions? Why is it interesting to developers?
           Which of its unique design decisions have the greatest financial influence?
           Let's start digging!
-          <Quote>The main focus of this article will be discovering how the design choices of Remix can influence your project's financial performance.</Quote>
+          <Quote>The primary focus of this article will be discovering how the design choices of Remix can influence your project's financial performance.</Quote>
         </Paragraph>
         <PostHeading id='framework'>
           The core framework design
         </PostHeading>
         <Paragraph>
-          We will take a look at the fine grained technical details first. What are the defining characteristics of Remix?
+          We will look at the fine grained technical details first. What are the defining characteristics of Remix?
           It's important to know because those make the most significant business-impact-difference when compared
-          to alternative soltuions. Here's the list:
+          to alternative solutions. Here's the list:
           <Flex justify='flex-start'>
             <UnorderedList pl='10px' mx='30px' my='15px' spacing={2} lineHeight={1.4}>
               <ListItem>
@@ -1154,13 +1154,13 @@ export default function RemixReview() {
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'>Automatic route APIs</Text> the routes can automatically handle their data transport between client and
-                server without any development effort. Special cases are handled out of the box like race conditions, request cancellation, overfetching
+                server with no development effort. Remix handles special cases out of the box like race conditions, request cancellation, overfetching
                 and errors.
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'>Built in client side state management</Text> with the <Code>useLoaderData</Code>, <Code>useActionData</Code> and <Code>
                   useFetcher
-                </Code> hooks. In this area Remix goes farther than any similar framework and handles the data model of your UI in the browser
+                </Code> hooks. In this area, Remix goes farther than any similar framework and handles the data model of your UI in the browser
                 to keep it in sync with the server state.
               </ListItem>
             </UnorderedList>
@@ -1169,26 +1169,26 @@ export default function RemixReview() {
           <Flex justify='flex-start'>
             <UnorderedList pl='10px' mx='30px' my='15px' spacing={2} lineHeight={1.4}>
               <ListItem>
-                The server knows the full UI composition of a page before rendering. Based on that info it can load all the data of every nested
+                The server knows the full UI composition of a page before rendering. Based on that info, it can load all the data of every nested
                 route in parallel. (Fetch, Then Render strategy) It can automatically prefetch resources and pages before user interaction,
                 and can selectively handle only the components that will differ after navigation. All this leads to drastically reduced network payload.
               </ListItem>
               <ListItem>
-                Remix can automatically keep all of the nested routes' data in sync after mutations by knowing about their dependencies and when to revalidate
+                Remix can automatically keep all the nested routes' data in sync after mutations by knowing about their dependencies and when to revalidate
                 them.
               </ListItem>
               <ListItem>
-                Remix apps can offer meaningul but somewhat basic functionality without using any client side JavaScript. Users with JS
+                Remix apps can offer meaningful but somewhat basic functionality without using any client side JavaScript. Users with JS
                 disabled can still interact with the site.
               </ListItem>
               <ListItem>
                 Remix can run at the Edge (no, not the U2 guy) in V8 and Node.js environments and there are plans to support even more.
                 This way it's distributed globally, close to the users and can utilize the modern web infrastructure to its fullest.
-                Also vendor-lockin is less of an issues until you start integrating platform specific features.
+                Also, vendor lock-in is less of an issue unless you integrate platform specific features.
               </ListItem>
               <ListItem>
                 Developers don't need to learn new ways for doing standard tasks. Form handling, accessibility, HTTP requests and responses
-                all work as coverd at <ExternalLink href='https://developer.mozilla.org/en-US/'>MDN</ExternalLink>.
+                all work as covered at <ExternalLink href='https://developer.mozilla.org/en-US/'>MDN</ExternalLink>.
               </ListItem>
             </UnorderedList>
           </Flex>
@@ -1198,16 +1198,16 @@ export default function RemixReview() {
         </PostHeading>
         <Paragraph minorNext>
           We are going to give a score to Remix. What would be the point of using an analysis framework if it couldn't measure and quantify the "goodness" of something?
-          It won't be some willy-nilly X/100 rating. <b>Objective</b> is the keyword around here. Following the Full Context method we will evalute the
+          It won't be some willy-nilly X/100 rating. <b>Objective</b> is the keyword around here. Following the Full Context method, we will evaluate the
           effects of Remix over the "Financial API" or the "5 currencies" using a metric called "Impact Points". Let me briefly explain what are these weird things if you are not familiar with the system.
-          Hang in there! Soon it will be all about Remix I promise.
+          Hang in there! Soon it will be all about Remix, I promise.
         </Paragraph>
         <Paragraph >
           <b>Financial API</b>: The developers' gateway to influencing the financial results of a project.
           It consists of 5 elements that define how well a product will do in terms of
           profit and can be influenced by the tools we use. On the roadmap, I call them "currencies" as we can "exchange" these for
           improved financial gains. One of the main goals of this review is to find out exactly how well can Remix deliver them.
-          <Quote>One of the main goals of this review is to identify the influence of Remix over the Financial API</Quote>
+          <Quote>One of the main goals of this review is to identify the influence of Remix on the Financial API</Quote>
           <Flex justify='flex-start'>
             <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
               <ListItem>
@@ -1234,10 +1234,10 @@ export default function RemixReview() {
           </Flex>
         </Paragraph>
         <Paragraph minorNext>
-          It might not be obvious from this very basic explanation, but the nice thing about the Financial API is that it's all encompassing.
+          It might not be obvious from this very basic explanation, but the nice thing about the Financial API is that it's all-encompassing.
           It covers every possible way how the technical aspects of software development can influence business results. At the end of the
-          review I will summarize all the related metrics and factors that Remix can affect.
-          <Quote noMb>At the end of the review I will summarize every business metric and factor that Remix can influence.</Quote>
+          review, I will summarize all the related metrics and factors that Remix can affect.
+          <Quote noMb>At the end of the review, I will summarize every business metric and factor that Remix can influence.</Quote>
         </Paragraph>
         <Paragraph minorNext>
           <b>Impact points</b>: An exponential scale of 1, 10, 100, 1000 that signifies the relative impact of some technical property over
@@ -1246,26 +1246,26 @@ export default function RemixReview() {
             <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
               <ListItem>
                 <b>1</b>: The most minuscule effect possible, localized to an atomic unit of the domain like a single UI element,
-                a one off anonimus function or a single taks of a single person.
+                a one off anonymous function or a single tasks of a single person.
                 Examples: Changing the color of a button, a minor change in the runtime of a step in an automated process.
               </ListItem>
               <ListItem>
-                <b>10</b>: This is the kind of impact we start ot notice in real life.
-                It affects multiple occurences of an atomic unit, like a reusable UI component, a single class in an OOP codebase
+                <b>10</b>: This is the kind of impact we start to notice in real life.
+                It affects multiple occurrences of an atomic unit, like a reusable UI component, a single class in an OOP codebase
                 or the regular work of an individual.
                 Examples: An improvement to the UX of every Sign Up button in an application, refactoring a method in a frequently used
-                class for better maintainability and understandability or improving the happiness and motivation of a team member.
+                class for better maintainability and understandability, or improving the happiness and motivation of a team member.
               </ListItem>
               <ListItem>
-                <b>100</b>: An impact of this size is something multiple people will recognize and appreaciate. We usually strive to create this
-                kind of improvements in our work. In different domains it might mean improvements in application wide concerns (speed, security) in one
-                (or a few) part of a larger system. A substantial group of the complete userbase or the performance of a singe or a few teams in a large
+                <b>100</b>: An impact of this size is something multiple people will recognize and appreciate. We usually strive to create this
+                kind of improvements in our work. In different domains, it might mean improvements in application wide concerns (speed, security) in one
+                (or a few) part of a larger system. A substantial group of the complete user base or the performance of a single or a few teams in a large
                 organization. Examples: Subsystem scale refactoring, team level adoption of new technologies or best practices, improved collaboration
                 between departments.
               </ListItem>
               <ListItem>
-                <b>1000</b>: This level of impact operates on the highest size of the domain. The whole codebase, the whole userbase or the whole organization.
-                Creating this kind of change is a major undertaking and can deliver business results complitely changing the course of a company (or a quaterly result).
+                <b>1000</b>: This level of impact operates on the highest size of the domain. The whole codebase, the whole user base or the entire organization.
+                Creating this kind of change is a major undertaking and can deliver business results completely changing the course of a company (or a quarterly result).
                 Examples: A complete UI overhaul or other UX improvement affecting every customer.
                 A major restructuring of an organizational level process for improved efficiency.
                 Moving a whole system from a legacy platform to the cloud.
@@ -1273,13 +1273,13 @@ export default function RemixReview() {
             </UnorderedList>
           </Flex>
           Even though the impact analysis of Remix will help you
-          to understand the strengths and weaknesses of the framework in a general, the significance of the rated factors changes on a per project basis
+          understand the strengths and weaknesses of the framework in a general, the significance of the rated factors changes on a per project basis
           so their score should be adjusted to your specific context if you are using this review to support adoption decisions.
         </Paragraph>
         <Paragraph>
           <b>Code to Money Roadmap</b>: It's simply a tour around the software development lifecycle that
           highlights the connections between each stage and the elements of the Financial API. It also gives you
-          a practical checklist for every step about the related sofware engineering concerns. That's why
+          a practical checklist for every step about the related software engineering concerns. That's why
           we can follow it to evaluate the impact of Remix over every aspect of software development and
           give it an as close-to-objective as possible final score.
           Thanks for sticking with me during all the introduction, now let's get started for real!
@@ -1288,50 +1288,50 @@ export default function RemixReview() {
           Stage 1: Business Idea
         </PostHeading>
         <ImageWrapper>
-          <Image layout='fill' src='/blog/remix/idea2.jpg' objectFit='cover' objectPosition='0 -177px'/>
+          <Image priority layout='fill' src='/blog/remix/idea2.jpg' objectFit='cover' objectPosition='0 -177px'/>
           <Flex pos='relative' zIndex='2' margin='0 auto'>
-            <Image className='svg' width='90px' height='90px' src='/blog/remix/idea.svg' />
+            <Image priority className='svg' width='90px' height='90px' src='/blog/remix/idea.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@flo_?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Floriane Vita</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
         <Paragraph minorNext>
-          <b>Short description</b>: The main delivery goal of the project. On the most fundamental level it's a product idea,
-          a solution to a real-world problem. In an established project it means new features and improvements.
+          <b>Short description</b>: The main delivery goal of the project. On the most fundamental level, it's a product idea,
+          a solution to a real-world problem. In an established project, it means new features and improvements.
           The most relevant technical question is: What are the software qualities our product should have to create
           the best solution out there? (Problem focus) And how well can the tech we use deliver them?
         </Paragraph>
         <Paragraph minorNext>
           <b>Remix</b>: By now, you all know that Remix is a tool to deliver
-          full-stack web based sofware (apps or sites). You could definitely use it as "only" a server
+          full-stack web-based software (apps or sites). You could definitely use it as "only" a server
           and there are some <ExternalLink href='https://remix.run/docs/en/v1/guides/resource-routes'>documented uses</ExternalLink> for
           that, but it's not the point of the framework. So stating the obvious, it's made to create online products.
           The interesting part is to find out which are the business cases Remix is most suited for. We will identify them
           as we walk down the road.
         </Paragraph>
         <Paragraph minorNext>
-          From the point of view of this stage, Remix is capable of providing the basic business opportunity for any web based project.
-          On a sidenote, this means it will be used for any kind of web based project, even those it's not the best match for.
+          From the point of view of this stage, Remix is capable of providing the basic business opportunity for any web-based project.
+          On a side-note, this means it will be used for any kind of web-based project, even those it's not the best match for.
           This is not necessarily a bad thing, <i>(for the community)</i> often this leads to innovation within an ecosystem.
         </Paragraph>
         <Paragraph minorNext>
           Where Remix doesn't give you any specialized help are projects that focus on more than HTML content.
           Think in-browser games, data visualization or applications with lots of client-side logic like spreadsheet or rich text editors.
-          Another out of focus area is purely backend products. Good examples are API-as-a-service businesses like Stripe, Cloudinary, etc... 
-          This is not a criticism of the framework, it's just defining its scope. Plus this is in-line with the standard
+          Another out-of-focus area is purely backend products. Good examples are API-as-a-service businesses like Stripe, Cloudinary, etc... 
+          This is not a criticism of the framework, it's just defining its scope. Plus, this is in line with the standard
           feature set of the frameworks in its category.
         </Paragraph>
         <Paragraph minorNext>
-          Thanks to fully supporting edge infrastructure and operating as a server it's a powerful tool to serve
+          Thanks to fully supporting edge infrastructure and operating as a server, it's a powerful tool to serve
           highly dynamic content to the users. This strength comes in handy for projects that do a lot of
-          location-based customization like A/B testing, serving personalized ads or simply Internationalization,
+          location-based customization like A/B testing, serving personalized ads or simply internationalization,
           even if otherwise all the site is a landing page. It's architecture is also a good fit for apps mostly
-          behind authenticaton where you have to ensure each pageview is done by a logged in user.
+          behind authentication where you have to ensure each page view is done by a logged in user.
         </Paragraph>
         <Paragraph minorNext>
           But this approach makes Remix a not particularly good fit for public, mostly static and rarely updated content. <i>
-            (Rare means, the the frequency of deployments doesn't lead to costs comparable to operating a Remix based project.)
-          </i> It can serve these as well with no problem, and beacuse Remix is marketed for developers it will surely be used for these
-          kinds of projects, but it's strengths can't really shine there. <i>
+            (Rare means, the frequency of deployments doesn't lead to costs comparable to operating a Remix based project.)
+          </i> It can serve these as well with no problem, and because Remix is marketed for developers it will surely be used for these
+          kinds of projects, but its strengths can't really shine there. <i>
             (More on that later.)
           </i> I will suggest some alternative solutions that can offset the
           downsides of Remix at the end.
@@ -1345,9 +1345,9 @@ export default function RemixReview() {
           Stage 2: Business Vision & Mission & Strategy
         </PostHeading>
         <ImageWrapper>
-          <Image layout='fill' src='/blog/remix/strategy1.jpg' objectFit='cover' objectPosition='0 -215px'/>
+          <Image priority layout='fill' src='/blog/remix/strategy1.jpg' objectFit='cover' objectPosition='0 -215px'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
-            <Image className='svg' width='90px' height='90px' src='/blog/remix/strategy.svg' />
+            <Image priority className='svg' width='90px' height='90px' src='/blog/remix/strategy.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/photos/people' target='_blank'>People photo created by tirachardz - www.freepik.com</a></ImageContribution>
@@ -1356,28 +1356,28 @@ export default function RemixReview() {
           factors we should gather here are: The specific user types/groups we are targeting right now and what makes each of them happy?
           We should then further infer the necessary technical properties to reach and satisfy them. (Customer satisfaction focus)
           The other, usual components of IT strategy are the specific goals to increase revenue or decrease costs.
-          We should understand the high level technical factors that play into each.
+          We should understand the high-level technical factors that play into each.
         </Paragraph>
         <Paragraph minorNext>
-          <b>Remix</b>: The relevant characteristics of Remix in this regard are that it's built to leverage edge technology
-          and it's focus on providing as-fast-as-possible loading speeds. Why?
+          <b>Remix</b>: The relevant characteristics of Remix in this regard are that it's built to leverage edge technology,
+          and its focus on providing as-fast-as-possible loading speeds. Why?
           Because your strategic goals should be able to benefit from these to realize the most significant benefits of using Remix. 
         </Paragraph>
         <Paragraph minorNext>
           If your customer base is strictly located in a geographical region that one or two data centers can typically cover,
           it doesn't make any sense to deploy your site around the world. This includes projects for any kind of local businesses and
-          organizations, or even national corporations and governments in smaller countries but also company internal tools.
+          organizations, or even national corporations and governments in smaller countries, but also company internal tools.
         </Paragraph>
         <Paragraph minorNext>
           So Remix really shines on projects that serve a geographically large area, the best if it's a global product.
-          Ideally your business should be able to financially benefit from the fast loading speed of your site.
+          Ideally, your business should be able to benefit financially from the fast loading speed of your site.
           While it's generally a good thing for any web product, there are businesses especially sensitive in this regard.
           Good examples are global e-commerce sites, primarily engagement based products (offering valuable information to
           the visitors while operating from ad-based revenue: news, social-media, blogs, reviews, etc...)
           or really any world-class brand that can't afford to lose face with a poor user experience.
         </Paragraph>
         <Paragraph minorNext>
-          If some of your user base will be located in 3rd world countires or in general somewhere with low quality internet access
+          If some of your user base will be located in 3rd world countries or in general somewhere with low-quality internet access,
           the reduced network payload and reduced latency provided by Remix at the edge will support your customers very well.
         </Paragraph>
         <Paragraph minorNext>
@@ -1385,8 +1385,8 @@ export default function RemixReview() {
           conversion-rate, products can usually benefit from the snappy loading or optimistic UI updates Remix can help you deliver. 
         </Paragraph>
         <Paragraph minorNext>
-          On the other hand when the strategic goals include optimizing production costs, Remix, simply because it's relatively
-          new, is a risky choice. We have no examples of how it works out at scale in large organizations. However by the end of the review
+          On the other hand, when the strategic goals include optimizing production costs, Remix, simply because it's relatively
+          new, is a risky choice. We have no examples of how it works out at scale in large organizations. However, by the end of the review,
           you will have a general sense about the likely outcomes.
         </Paragraph>
         <SubScore data={stage2score}/>
@@ -1394,9 +1394,9 @@ export default function RemixReview() {
           Stage 3: Organization & Processes
         </PostHeading>
         <ImageWrapper>
-          <Image layout='fill' src='/blog/remix/org1.jpg' objectFit='cover' objectPosition='0 -212px'/>   
+          <Image priority layout='fill' src='/blog/remix/org1.jpg' objectFit='cover' objectPosition='0 -212px'/>   
           <Flex pos='relative' zIndex='2' margin='0 auto'>
-            <Image className='svg' width='90px' height='90px' src='/blog/remix/org.svg' />
+            <Image priority className='svg' width='90px' height='90px' src='/blog/remix/org.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@hugorrocha?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Hugo Rocha</a> on <a href="https://unsplash.com/s/photos/sticky?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
@@ -1410,7 +1410,7 @@ export default function RemixReview() {
         </Paragraph>
         <Paragraph minorNext>
           <b>Remix</b>: Many process related aspects of Remix are dependent on the deployment target, specifically the
-          integrations it provides. The real goal here is to choose the infrastructure and workflow that minizes process
+          integrations it provides. The real goal here is to choose the infrastructure and workflow that minimizes process
           wastes like overdelivering, waiting or inventory. Without going into the details here, in practice, these mean you should
           not set up a complex system if the project needs don't justify it.
         </Paragraph>
@@ -1418,7 +1418,7 @@ export default function RemixReview() {
           Remix with its data handling capabilities, <ExternalLink href='https://kentcdodds.com/blog/how-i-built-a-modern-website-in-2021#database-interaction-with-prisma'>paired</ExternalLink> with modern tools like <ExternalLink href='https://www.prisma.io/'>Prisma</ExternalLink>,
           and utilizing a serverless deployment target is uniquely
           positioned to support full stack development. That helps in eliminating process wastes like
-          underutilization, defects, motion and waiting. That means if your developers have the right skillset, you can
+          underutilization, defects, motion and waiting. That means if your developers have the right skill set, you can
           work more efficiently by removing the overhead generated by a split BE/FE setup. 
         </Paragraph>
         <Paragraph minorNext>
@@ -1427,7 +1427,7 @@ export default function RemixReview() {
           just about any new technology.
         </Paragraph>
         <Paragraph minorNext>
-          Aodpting a new technology however offers the opportunity to step up any competent programmer into a lead
+          Adopting a new technology, however, offers the opportunity to step up any competent programmer into a lead
           position without upsetting colleagues with many years of experience with another alternative solution.
           It might be just the right step from an organizational perspective to keep employees engaged and loyal
           or to balance some power struggles.
@@ -1437,15 +1437,15 @@ export default function RemixReview() {
           Stage 4: Product Strategy & Roadmap
         </PostHeading>
         <ImageWrapper>
-          <Image layout='fill' src='/blog/remix/product11.jpg' objectFit='cover' objectPosition='0 -153px'/>
+          <Image priority layout='fill' src='/blog/remix/product11.jpg' objectFit='cover' objectPosition='0 -153px'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
-            <Image className='svg' width='90px' height='90px' src='/blog/remix/product.svg' />
+            <Image priority className='svg' width='90px' height='90px' src='/blog/remix/product.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/vectors/infographic' target='_blank'>Infographic vector created by freepik - www.freepik.com</a></ImageContribution>
         <Paragraph minorNext>
-          <b>Short description</b>: Researching and defining the high level goals of the product development and the strategic/feature roadmap.
-          From the developer perspective we are interested in finding the technology properties that might constraint what kind of features
+          <b>Short description</b>: Researching and defining the high-level goals of the product development and the strategic/feature roadmap.
+          From the developer perspective, we are interested in finding the technology properties that might constraint what kind of features
           are efficient to implement. On a project, we also want to make sure the roadmap takes these into account.
         </Paragraph>
         <Paragraph minorNext>
@@ -1461,8 +1461,8 @@ export default function RemixReview() {
           </Quote>
           This means that the Remix data conventions are best suited to handle data that lives on the server.
           Most typical enterprise applications fall into this category. However, when you need to manage complex, global data
-          on the client side you need to feed it "from Remix" and if you want to keep using the framework created route APIs, you
-          have to manually hook up with them. This can possibly become burdensome because Remix can't offer a lot of it's built-in
+          on the client side, you need to feed it "from Remix" and if you want to keep using the framework created route APIs, you
+          have to manually hook up with them. This might become burdensome because Remix can't offer a lot of its built-in
           optimizations when some of your UI state/models are not managed by the framework.
           It can't do things like server side rendering or automatically ensuring that the UI is in sync with the data on the server,
           among <ExternalLink href='https://remix.run/docs/en/v1/guides/data-loading#data-libraries'>many others</ExternalLink>.
@@ -1470,15 +1470,15 @@ export default function RemixReview() {
         <Paragraph minorNext>
           <i>
             Explanation: any client side changes you make on a view/route of your app that is not "stored" in the Remix provided
-            state managment tools will be lost after a server render triggered by an action or url change, as long as it lives in
+            state management tools will be lost after a server render triggered by an action or URL change, as long as it lives in
             the same React component that gets updated. A typical example is any data you fetch on the client side from a 3rd party API.
-            Puting these into, for example, a Redux store won't help as it doesn't automatically send its data to the server so there's no way
+            Putting these into, for example, a Redux store won't help as it doesn't automatically send its data to the server so there's no way
             Remix can correctly server rendered the app. Client side caching or storing stuff in the session might help you out
-            for smaller things but not on the scale required by complex applications.
+            for smaller things, but not on the scale required by complex applications.
           </i>
         </Paragraph>
         <Paragraph minorNext>
-          I have not tried to handle this kind of situation in practice but I think the most annoying part is that the only official way to
+          I have not tried to handle this kind of situation in practice, but I think the most annoying part is that the only official way to
           interact with your route APIs without a <Code>form</Code> in Remix is the <Code>useFetcher</Code> hook. This is also the only way
           to get data from a loader without browser navigation. The real pain is that it's a hook. You can only use it inside React components
           which might make it really awkward or even impossible to use the framework provided loaders/actions from Redux action creators/middleware
@@ -1489,9 +1489,9 @@ export default function RemixReview() {
           Stage 5: Product Design
         </PostHeading>
         <ImageWrapper overlay='#00000066'>
-          <Image layout='fill' src='/blog/remix/design2.jpg' objectFit='cover' objectPosition='0 0'/>
+          <Image priority layout='fill' src='/blog/remix/design2.jpg' objectFit='cover' objectPosition='0 0'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
-            <Image className='svg' width='90px' height='90px' src='/blog/remix/design.svg' />
+            <Image priority className='svg' width='90px' height='90px' src='/blog/remix/design.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@themephotos?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Theme Photos</a> on <a href="https://unsplash.com/s/photos/design?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
@@ -1503,9 +1503,9 @@ export default function RemixReview() {
         </Paragraph>
         <Quote>Honest Disclaimer: I have no affiliate relationship with- or any other financial benefit from the products I'm going to mention in the review.</Quote>
         <Paragraph minorNext>
-          <b>Remix</b>: Remix is nothing special in this regard, however it has the whole React ecosystem at its fingertip.
+          <b>Remix</b>: Remix is nothing special in this regard, however, it has the whole React ecosystem at its fingertip.
           That is an absolute beast from both the integrations and build vs buy options.
-          To enable rapidly iterating with designs there are <ExternalLink href='https://builderx.io/'>specialized</ExternalLink> <ExternalLink href='https://reactstudio.com/'>React</ExternalLink> <ExternalLink href='http://reactide.io/'>IDEs</ExternalLink> for
+          To enable rapidly iterating with designs, there are <ExternalLink href='https://builderx.io/'>specialized</ExternalLink> <ExternalLink href='https://reactstudio.com/'>React</ExternalLink> <ExternalLink href='http://reactide.io/'>IDEs</ExternalLink> for
           integrating UI design and code development, tools to export <ExternalLink href='https://www.figma.com/community/plugin/959795830541939498/Figma-to-React-Component'>Figma</ExternalLink> <ExternalLink href='https://www.figmachine.com/'>designs</ExternalLink> as
           React components and <ExternalLink href='https://react-figma.dev/'>vice versa</ExternalLink>. Similar
           tools exist for <ExternalLink href='https://sketch2react.io/'>Sketch</ExternalLink> and <ExternalLink href='https://www.animaapp.com/features/code'>Adobe XD</ExternalLink>.
@@ -1515,7 +1515,7 @@ export default function RemixReview() {
           support component driven development and possibly setting up your own design system.
         </Paragraph>
         <Paragraph minorNext>
-          The options to buy - or simply use - premade templates, themes and component frameworks are best in class too.
+          The options to buy - or simply use - pre-made templates, themes and component frameworks are best in class too.
           There are tons of top-notch <ExternalLink href='https://github.com/brillout/awesome-react-components#ui-frameworks'>UI libraries</ExternalLink> and <ExternalLink href='https://themeforest.net/search/react?sort=sales'>Site templates</ExternalLink> available
           to choose from. <i>(And of course you can use <ExternalLink href='https://tailwindui.com/'>Tailwind</ExternalLink> too, which is the community favorite
           styling solution for Remix.)</i>
@@ -1530,28 +1530,28 @@ export default function RemixReview() {
           Stage 6: Sofware Design
         </PostHeading>
         <ImageWrapper overlay='#00000087'>
-          <Image layout='fill' src='/blog/remix/software1.jpg' objectFit='cover' objectPosition='0 -164px'/>
+          <Image priority layout='fill' src='/blog/remix/software1.jpg' objectFit='cover' objectPosition='0 -164px'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
-            <Image className='svg' width='90px' height='90px' src='/blog/remix/software.svg' />
+            <Image priority className='svg' width='90px' height='90px' src='/blog/remix/software.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/photos/methodology' target='_blank'>Methodology photo created by rawpixel.com - www.freepik.com</a></ImageContribution>
         <Paragraph minorNext>
           <b>Short description</b>: This is where the software engineering concerns themselves are on the table. This stage is specifically about
-          planning the system design, software architecture, project structure, often including the the tools
-          used for testing, CI/CD and observability. Our main interest is to find how the different tools influence the efficiency of planning
+          planning the system design, software architecture, project structure, often including the tools
+          used for testing, CI/CD and observability. Our primary interest is to find how the different tools influence the efficiency of planning
           and working with the code base long-term.
         </Paragraph>
         <Paragraph minorNext>
-          <b>Remix</b>: Remix has made some innovative architectural decisions we already covered at the beginning.
+          <b>Remix</b>: Remix has made some innovative architectural decisions we have already covered at the beginning.
           We also identified the types of projects that can and those that can't benefit from them. What we didn't cover yet is
-          the long term effects Remix might have on a project, from a technical perspective. How do you ensure
+          the long-term effects Remix might have on a project, from a technical perspective. How do you ensure
           project maintainability and scalability on the code base level? Where are the bottlenecks? Let's dive in.
         </Paragraph>
         <Paragraph minorNext>
-          On the most fundamental level a Remix project is simply React + serverless event handlers. Their maintainability and scalability
-          is proven by world class companies. There are established <ExternalLink href='https://www.simform.com/blog/react-architecture-best-practices'>practices</ExternalLink> for setting up large-scale projects with them.
-          Remix itself shouldn't affect this too much. There are however some open questions:
+          On the most fundamental level, a Remix project is simply React + serverless event handlers. Their maintainability and scalability
+          is proven by world-class companies. There are established <ExternalLink href='https://www.simform.com/blog/react-architecture-best-practices'>practices</ExternalLink> for setting up large-scale projects with them.
+          Remix itself shouldn't affect this too much. There are however, some open questions:
         </Paragraph>
         <Paragraph minorNext>
           <b>I.</b> How can the convention of route and URL based loader/action pattern scale for complex applications?
@@ -1572,7 +1572,7 @@ export default function RemixReview() {
             <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
               <ListItem>
                 Should you put the application behind a traditional CDN or do caching programmatically at the Edge?
-                This is covered by the Remix folks in detail on <ExternalLink href='https://www.youtube.com/watch?v=bfLFHp7Sbkg'>Youtube</ExternalLink> and <ExternalLink href='https://remix.run/blog/remix-vs-next#why-the-apps-are-fast'>their blog</ExternalLink>.
+                This is covered by the Remix folks in detail on <ExternalLink href='https://www.youtube.com/watch?v=bfLFHp7Sbkg'>YouTube</ExternalLink> and <ExternalLink href='https://remix.run/blog/remix-vs-next#why-the-apps-are-fast'>their blog</ExternalLink>.
               </ListItem>
               <ListItem>
                 What's the optimal expiration duration for your content, assets and even URL based queries?
@@ -1585,7 +1585,7 @@ export default function RemixReview() {
           UI views into hierarchical (parent-child) components that can be matched up to URL segments so the framework can do its magic to
           optimize data handling as navigation. of course, your UI needs to have parts that change less frequently than others as you are
           using it to pull this off.
-          The other even more imporant aspect is designing the number and "weight" of loaders (route APIs) present on a given view
+          The other even more important aspect is designing the number and "weight" of loaders (route APIs) present on a given view
           based on how many BE interactions will happen on that screen. (User activity that results in an API call)
           These matter as Remix, by default, executes all loaders on a page in 3 cases:
           <Flex justify='flex-start' my='10px'>
@@ -1594,31 +1594,31 @@ export default function RemixReview() {
                 After an action (forms, <Code>useSubmit</Code>, <Code>fetcher.submit</Code>)
               </ListItem>
               <ListItem>
-                When the url search params change (as any loader could use them)
+                When the URL search params change (as any loader could use them)
               </ListItem>
               <ListItem>
                 The user clicks a link to the exact same URL they are already at
               </ListItem>
             </UnorderedList>
           </Flex>
-          For example if your UI permanently displays the logged in user and some additional information like their balance, unseen notifications, etc...
+          For example, if your UI permanently displays the logged in user and some additional information like their balance, unseen notifications, etc...
           you can put a heavy load on your backend to refetch them after some frequently executed action for each and every user.
-          These can be mitigated using the mentioned loader optimization, but this is specifially why this aspect might require upfront planning. 
+          These can be mitigated using the mentioned loader optimization, but this is specifically why this aspect might require upfront planning. 
         </Paragraph>
         <Paragraph minorNext>
-          On the code level you have to decide how to structure your action handling. Each view will only ever invoke a <ExternalLink href='https://remix.run/docs/en/v1/api/conventions#action'>single</ExternalLink> action handler by default.
-          That function should ideally delegate the task of handling the different actions available on that route. Alternatively you can set up different routes for different actions
+          On the code level, you have to decide how to structure your action handling. Each view will only ever invoke a <ExternalLink href='https://remix.run/docs/en/v1/api/conventions#action'>single</ExternalLink> action handler by default.
+          That function should ideally delegate handling the different actions available on that route. Alternatively, you can set up different routes for different actions
           and post to them specifically. It's best to decide which type to use and when as a project standard.
         </Paragraph>
         <Paragraph minorNext>
-          An unusal aspect of Remix that stems from its architectural decisions is that you have to model your actions (UI initiated API calls)
+          An unusual aspect of Remix that stems from its architectural decisions is that you have to model your actions (UI initiated API calls)
           as <ExternalLink href='https://remix.run/docs/en/v1/pages/faq#how-do-i-handle-multiple-forms-in-one-route'>HTML forms</ExternalLink>. You will use hidden input fields to send data to the route action handler.
           As you might expect it, the data will be sent in the formData format instead of JSON
           so sending structured data includes some weird <ExternalLink href='https://remix.run/docs/en/v1/pages/faq#how-can-i-have-structured-data-in-a-form'>conventions</ExternalLink>.
         </Paragraph>
         <Paragraph minorNext>
-          Finally you will need to carefully consider your traffic pattern and content update frequency to choose the best caching
-          strategy either with a CDN or with edge side application code. The latter is a beter choice for highly dynamic or irregularly updated content
+          Finally, you will need to carefully consider your traffic pattern and content update frequency to choose the best caching
+          strategy either with a CDN or with edge side application code. The latter is a better choice for highly dynamic or irregularly updated content
           as done by the official <ExternalLink href='https://remix.run/docs/en/v1/guides/performance#this-website--flyio'>docs</ExternalLink> itself.
         </Paragraph>
         <SubScore data={stage6score}/>
@@ -1626,9 +1626,9 @@ export default function RemixReview() {
           Stage 7: Implementation & QA
         </PostHeading>
         <ImageWrapper >
-          <Image layout='fill' src='/blog/remix/impl2.jpg' objectFit='cover' objectPosition='0 -264px'/>
+          <Image priority layout='fill' src='/blog/remix/impl2.jpg' objectFit='cover' objectPosition='0 -264px'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
-            <Image className='svg' width='90px' height='90px' src='/blog/remix/implementation.svg' />
+            <Image priority className='svg' width='90px' height='90px' src='/blog/remix/implementation.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@israelandrxde?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Israel Andrade</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
@@ -1636,16 +1636,16 @@ export default function RemixReview() {
           <b>Short description</b>: This stage is about writing and testing our solution. We are interested in the efficiency of working with a given tool.
         </Paragraph>
         <Paragraph minorNext>
-          <b>Remix</b>: There are still parts of the framework we didn't cover and I have to mention how it benefits from the React ecosystem at this step too.
+          <b>Remix</b>: There are still parts of the framework we didn't cover and I have to mention how it benefits from the React ecosystem at this step, too.
         </Paragraph>
         <Paragraph minorNext>
           <b>Documentation</b>: First things first, the <ExternalLink href='https://remix.run/docs/'>docs</ExternalLink> are nicely done. You get solid tutorials for starting out,
           the API part covers every building block of the framework and there are feature specific guides for the common responsibilities of a meta-framework.
           Everything is demonstrated with code examples. All in all, this is a nice foundation for working with Remix effectively.
-          There's also a very handy folder showing how to handle common tooling setups and tasks in their <ExternalLink href='https://github.com/remix-run/remix/tree/main/examples'>Github Repo</ExternalLink>.
+          There's also a very handy folder showing how to handle common tooling setups and tasks in their <ExternalLink href='https://github.com/remix-run/remix/tree/main/examples'>GitHub Repo</ExternalLink>.
         </Paragraph>
         <Paragraph minorNext>
-          Because the project is young the docs are missing less central topics like testing, SEO, AMP support, migration guides, internationalization, etc...
+          Because the project is young, the docs are missing less central topics like testing, SEO, AMP support, migration guides, internationalization, etc...
           I'm sure these will be covered as the community develops best practices.
         </Paragraph>
         <Paragraph minorNext>
@@ -1653,16 +1653,16 @@ export default function RemixReview() {
           and there's already a unofficial <ExternalLink href='https://remix.guide/'>news aggregator</ExternalLink>, <ExternalLink href='https://readmoulton.com/'>newsletter</ExternalLink> and
           the mandatory <ExternalLink href='https://www.youtube.com/c/Remix-Run'>Ýoutube channel</ExternalLink>. On Stackoverflow the <ExternalLink href='https://stackoverflow.com/questions/tagged/remix.run'>[remix.run]</ExternalLink> tag
           seems to be the most relevant for the framework. <i>(Simple [remix] is already associated with an IDE for Ethereum contract development.)</i> These
-          all can become valuble sources of help.
+          all can become valuable sources of help.
         </Paragraph>
         <Paragraph minorNext>
-          Without picking on any given community project, if you search for '<code>remix starter kit</code>' or '<code>remix boilerplate</code>' you will find repos on Github
-          but many has broken demo sites or they are very basic or using a very specific tech stack. I can't recommend any for general use, but they might be nonetheless useful
+          Without picking on any given community project, if you search for '<code>remix starter kit</code>' or '<code>remix boilerplate</code>' you will find repos on GitHub
+          but many have broken demo sites or they are very basic or using a very specific tech stack. I can't recommend any for general use, but they might be nonetheless useful
           examples of setting up some integrations. Maybe <ExternalLink href='https://github.com/one-aalam/remix-starter-kit'>this one</ExternalLink> is the most established.
         </Paragraph>
         <Paragraph minorNext>
           <b>Framework features</b>: On the framework side you get out-of-the-box support for <ExternalLink href='https://remix.run/docs/en/v1/api/remix#cookies'>cookie handling</ExternalLink>, <ExternalLink href='https://remix.run/docs/en/v1/api/remix#sessions'>session handling</ExternalLink>, <ExternalLink href='https://remix.run/docs/en/v1/api/remix#scrollrestoration'>scroll restoration</ExternalLink> and <ExternalLink href='https://remix.run/docs/en/v1/api/remix#link'>page preloading</ExternalLink> before
-          navigation. These all are common features that most web apps can benefit from using. Having them premade will speed up development.
+          navigation. These all are common features that most web apps can benefit from using. Having them pre-made will speed up development.
         </Paragraph>
         <Paragraph minorNext>
           Implementing a fast user experience by default is supported by <ExternalLink href='https://remix.run/blog/react-server-components#obsessed-with-ux'>eliminating</ExternalLink> the
@@ -1671,7 +1671,7 @@ export default function RemixReview() {
         <Paragraph minorNext>
           <b>Styling</b>: The recommended way of <ExternalLink href='https://remix.run/docs/en/v1/guides/styling#styling'>route based styling</ExternalLink> boils
           down to "managed" <Code>{'<link />'}</Code> tags generated by the route handler.
-          This approach is a bit more tedious than the automatic css extracton and code-spliting some other frameworks provide
+          This approach is a bit more tedious than the automatic CSS extractionand code-splitting some other frameworks provide
           but it still is a nice way to scope down your CSS to the minimum required for each view of your app. You also have greater control over the process.
           It's also in line with the web standards based design philosophy of Remix and has many technical benefits for site performance:
           <Flex justify='flex-start' my='10px'>
@@ -1683,7 +1683,7 @@ export default function RemixReview() {
                 CSS can be downloaded in parallel with JS bundles and other assets.
               </ListItem>
               <ListItem>
-                Stlyes can be selectively loaded/unloaded and prefetched based on the changing routes.
+                Styles can be selectively loaded/unloaded and prefetched based on the changing routes.
               </ListItem>
               <ListItem>
                 You can use link media queries to deliver less CSS based on the client device type.
@@ -1691,35 +1691,35 @@ export default function RemixReview() {
             </UnorderedList>
           </Flex>
           Support for CSS-in-JS tools is also there but in general they are less performant than the recommended way. <i>(Not because of Remix but their own nature.)</i> I
-          would say this adds a minor overhead to the required implementation effort
+          would say this adds a minor overhead to the required implementation effort,
           especially if you go with one of the official convention
           of handling <ExternalLink href='https://remix.run/docs/en/v1/guides/styling#surfacing-styles'>shared styles</ExternalLink>, but has many benefits for the users.
           As Remix only supports native CSS in the framework, from a maintainability perspective, you are better off setting up a precompiler like Sass.
         </Paragraph>
         <Paragraph minorNext>
-          <b>Error handling</b>: The built in support for <ExternalLink href='https://remix.run/docs/en/v1/guides/errors'>error handling</ExternalLink> makes it
+          <b>Error handling</b>: The built-in support for <ExternalLink href='https://remix.run/docs/en/v1/guides/errors'>error handling</ExternalLink> makes it
           super easy to deal with both uncaught exceptions and expected errors.
-          Remix automatically catches runtime excetions for you on the server and in the browser and propagates them to the
+          Remix automatically catches runtime exceptions for you on the server and in the browser and propagates them to the
           closest <ExternalLink href='https://remix.run/docs/en/v1/api/conventions#errorboundary'>ErrorBoundary</ExternalLink>.
-          Whenever you throw a response the app will go down the expected error path using the
+          Whenever you throw a response, the app will go down the expected error path using the
           nearest <ExternalLink href='https://remix.run/docs/en/v1/api/conventions#catchboundary'>CatchBoundary</ExternalLink>.
           Both work as standard React error boundaries and the nicest thing Remix does with this pattern is scoping down the broken UI
           to the closest component that exported a Boundary. This is a great implementation of graceful degradation and helps
-          offering a better user experience with low development effort.
+          to offer a better user experience with low development effort.
         </Paragraph>
         <Paragraph minorNext>
           <b>Local development</b>: Remix itself provides an efficient feedback loop with hot-reloading both the server and client bundles
           but it comes with a few <ExternalLink href='https://remix.run/docs/en/v1/other-api/serve'>inconveniences</ExternalLink>, specifically
           about module-side effects remaining in place on the server after file changes. You might have to roll your own dev setup to restart the whole server
           when you need such side effects to rerun on code updates.
-          To have hot-reload with Sass, Less or any CSS precompiler you need to manually set up a change watcher and direct the output into the project.
+          To have hot-reload with Sass, Less or any CSS precompiler, you need to manually set up a change watcher and direct the output into the project.
           Debugging the server code had some <ExternalLink href='https://gist.github.com/kiliman/a9d7c874af03369a1d105a92560d89e9'>quirks</ExternalLink> but
-          seems to be working fine with the standard nodejs tools now.
-          Based on the deployment target however, your development experience can change considerably as you will depend on
+          seems to be working fine with the standard Node.js tools now.
+          Based on the deployment target, however, your development experience can change considerably as you will depend on
           the quality of the tools they provide.
         </Paragraph>
         <Paragraph minorNext>
-          <b>Productivity</b>: The much loved productivity booster TypeScript is also supported but you need to <ExternalLink href='https://remix.run/docs/en/v1/guides/typescript'>manually</ExternalLink> add
+          <b>Productivity</b>: The much loved productivity booster TypeScript is also supported, but you need to <ExternalLink href='https://remix.run/docs/en/v1/guides/typescript'>manually</ExternalLink> add
           and run a type check step in your build process.
         </Paragraph>
         <Paragraph minorNext>
@@ -1728,12 +1728,12 @@ export default function RemixReview() {
           non-js software engineers as it's usage and support of web standards makes it a <i>(somewhat)</i> easier switch than other SPA metaframeworks.
         </Paragraph>
         <Paragraph minorNext>
-          As a member of the React family Remix gains a lot of productivity improvements for free.
+          As a member of the React family, Remix gains a lot of productivity improvements for free.
           JSX, the nice declarative programming model for UI development, the out of the box performance of React.js and a rich ecosystem of complementary technologies
-          such as the top notch <ExternalLink href='https://github.com/facebook/react/tree/main/packages/react-devtools'>DevTools</ExternalLink>, excellent <ExternalLink href='https://reactjs.org/docs/test-utils.html'>unit testing</ExternalLink> support with Jest and React Testing Library (and more), <ExternalLink href='https://reactjs.org/docs/optimizing-performance.html#profiling-components-with-the-devtools-profiler'>performance profiler</ExternalLink> and <ExternalLink href='https://www.reactsight.com/'>UI composition visualization</ExternalLink>.
-          The <ExternalLink href='https://reactcosmos.org/'>component driven development</ExternalLink> tools help boosting development efficiency at this stage as well.
+          such as the top-notch <ExternalLink href='https://github.com/facebook/react/tree/main/packages/react-devtools'>DevTools</ExternalLink>, excellent <ExternalLink href='https://reactjs.org/docs/test-utils.html'>unit testing</ExternalLink> support with Jest and React Testing Library (and more), <ExternalLink href='https://reactjs.org/docs/optimizing-performance.html#profiling-components-with-the-devtools-profiler'>performance profiler</ExternalLink> and <ExternalLink href='https://www.reactsight.com/'>UI composition visualization</ExternalLink>.
+          The <ExternalLink href='https://reactcosmos.org/'>component driven development</ExternalLink> tools help to boost development efficiency at this stage as well.
           Any serious project benefits from documenting the codebase, React <ExternalLink href='https://www.docz.site/docs/introduction'>has</ExternalLink> <ExternalLink href='https://github.com/reactjs/react-docgen'>you</ExternalLink> <ExternalLink href='https://react-styleguidist.js.org/docs/documenting/'>covered</ExternalLink>.
-          To enforce project standard you can use the well established <ExternalLink href='https://eslint.org/'>ESLint</ExternalLink> and <ExternalLink href='https://prettier.io/'>Prettier</ExternalLink> or
+          To enforce project standards, you can use the well established <ExternalLink href='https://eslint.org/'>ESLint</ExternalLink> and <ExternalLink href='https://prettier.io/'>Prettier</ExternalLink> or
           any solution compatible with your tooling.
         </Paragraph>
         <Paragraph minorNext>
@@ -1742,7 +1742,7 @@ export default function RemixReview() {
           or automatic resource scaling according to traffic which is not cheap nor easy to implement, and the list goes on.
         </Paragraph>
         <Paragraph minorNext>
-          <b>Code quality</b>: Finally from the code quality perspective Remix only has minor but positive influence over a project thanks to its handling of
+          <b>Code quality</b>: Finally, from the code quality perspective, Remix only has minor but positive influence over a project thanks to its handling of
           code colocation across the client/server boundary. That makes it easier to see how the different parts of your app are connected and used.
         </Paragraph>
         <SubScore data={stage7score}/>
@@ -1750,26 +1750,26 @@ export default function RemixReview() {
           Stage 8: Delivery
         </PostHeading>
         <ImageWrapper lessBlur>
-          <Image layout='fill' src='/blog/remix/dv18.jpg' objectFit='cover' objectPosition='0 -119px'/>
+          <Image priority layout='fill' src='/blog/remix/dv18.jpg' objectFit='cover' objectPosition='0 -119px'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
-            <Image className='svg' width='90px' height='90px' src='/blog/remix/delivery.svg' />
+            <Image priority className='svg' width='90px' height='90px' src='/blog/remix/delivery.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://pixabay.com/illustrations/monitor-binary-binary-system-1307227/' target='_blank'>Binary System image from pixabay.com</a></ImageContribution>
         <Paragraph minorNext>
           <b>Short description</b>: This is when the implemented code turns into a usable product, accessible to the end users.
           The result can take many shapes, a new boxed software, updates on servers, a physical product (both hardware and software)
-          or digital product (accessible through app or web-stores). For evaluation we are interested in any technical property
+          or digital product (accessible through app or web-stores). For evaluation, we are interested in any technical property
           that can influence the quality of the release process, meaning its speed, failure-rate and how easy it is to recover from a
           failure.
         </Paragraph>
         <Paragraph minorNext>
           <b>Remix</b>: The framework itself has no direct influence over this stage, however the deployment targets it supports have, a lot.
-          In the end Remix delivery is simply uploading the new backend and frontend code to the production environment. Let's take a <i>(somewhat shallow)</i> look
+          In the end, Remix delivery is simply uploading the new backend and frontend code to the production environment. Let's take a <i>(somewhat shallow)</i> look
           at the currently supported options:
         </Paragraph>
         <Paragraph>
-          Based on the <ExternalLink href='https://remix.run/docs/en/v1/other-api/adapter'>docs</ExternalLink> Remix has official adapters for the following environments:
+          Based on the <ExternalLink href='https://remix.run/docs/en/v1/other-api/adapter'>docs</ExternalLink>, Remix has official adapters for the following environments:
           <Flex justify='flex-start' mt='10px'>
             <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
               <ListItem>
@@ -1778,46 +1778,51 @@ export default function RemixReview() {
                 Offers the highest level of control over where and how you deploy it, but the least Edge-y solution. 😆 
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'><ExternalLink href='https://arc.codes/'>Architect</ExternalLink></Text>: An IaC <i>(infrastructure as code)</i> tool to deploy cloud-function based web apps to AWS.
-                A good choice if you are already on AWS or want to have the full power of CloudFormation at your fingertips but with a fast, simplified development and deployment workflow.
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://arc.codes/'>Architect</ExternalLink></Text>: An IaC <i>(infrastructure as code)</i> tool
+                to deploy cloud-function based web apps to AWS.
+                A good choice if you are already on AWS or want to have the full power of CloudFormation at your fingertips, but with a fast, simplified development
+                and deployment workflow.
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'><ExternalLink href='https://vercel.com'>Vercel</ExternalLink></Text>: Integrated serverless infrastructure, CDN, build & deployment tool from the creators of Next.js.
-                Generally a good service for most projects that are frontend heavy or can benefit from the globally distributed CDN, serverless and edge network that Vercel provides.
-                It's also very low maintenance and has a wide variety of integrations with 3rd party services.
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://vercel.com'>Vercel</ExternalLink></Text>: Integrated serverless infrastructure,
+                CDN, build & deployment tool from the creators of Next.js.
+                Generally, an excellent service for most projects that are frontend heavy or can benefit from the globally distributed CDN, serverless and edge network
+                Vercel provides. It's also very low maintenance and has a wide variety of integrations with 3rd party services.
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'><ExternalLink href='https://netlify.com'>Netlify</ExternalLink></Text>: The same type of Jamstack focused integrated service as Vercel.
-                From a benefits point of view Netlify and Vercel are <ExternalLink href='https://bejamas.io/compare/netlify-vs-vercel/'>roughly equal</ExternalLink>, with some minor feature differences
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://netlify.com'>Netlify</ExternalLink></Text>: The same type of Jamstack focused
+                integrated service as Vercel. From a benefits point of view Netlify and Vercel
+                are <ExternalLink href='https://bejamas.io/compare/netlify-vs-vercel/'>roughly equal</ExternalLink>, with some minor feature differences
                 that might make one suit your project needs more than the other.
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'><ExternalLink href='https://workers.cloudflare.com/'>Cloudflare Workers</ExternalLink></Text>: Lightweight, low-cost but powerful serverless infrastructure built on top of the V8 engine.
-                Paired with their other edge solutions it's exceptionally capable of serving static sites and enhance them with dynamic features while offering very high performance, availability, scalability and security.
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://workers.cloudflare.com/'>Cloudflare Workers</ExternalLink></Text>: Lightweight,
+                low-cost but powerful serverless infrastructure built on top of the V8 engine. Paired with their other edge solutions, it's exceptionally capable of
+                serving static sites and enhance them with dynamic features while offering very high performance, availability, scalability and security.
               </ListItem>
             </UnorderedList>
           </Flex>
         </Paragraph>
         <Paragraph>
-          In addition to these, the official <ExternalLink href='https://github.com/remix-run/remix/tree/main/packages/create-remix/templates'>CLI</ExternalLink> offers
+          Besides these, the official <ExternalLink href='https://github.com/remix-run/remix/tree/main/packages/create-remix/templates'>CLI</ExternalLink> offers
           starter templates for:
           <Flex justify='flex-start' mt='10px'>
             <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
               <ListItem>
-                <Text as='span' fontWeight='bold'><ExternalLink href='https://deno.com/deploy'>Deno</ExternalLink></Text>: Famous for it's native support for TypeScript
-                and http ES module imports, it's a fast V8 based global serverless deployment target. It's business value is a bit unclear
+                <Text as='span' fontWeight='bold'><ExternalLink href='https://deno.com/deploy'>Deno</ExternalLink></Text>: Famous for its native support for TypeScript
+                and http ES module imports, it's a fast V8 based global serverless deployment target. Its business value is a bit unclear
                 but the high performance it offers, currently for free and some of its technical capabilities can make it a lucrative offering for some projects.
                 <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://github.com/leon/blog-remix-deno'>1</ExternalLink>, <ExternalLink href='https://github.com/jacob-ebey/deno-remix'>2</ExternalLink></Text>
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'><ExternalLink href='https://fly.io/'>Fly</ExternalLink></Text>: Global
                 server deployment for running full stack apps and databases close to the users.
-                Offers greater customization but requires more manual setup and has fewer datacenters than many serverless alternatives.
+                Offers greater customization but requires more manual setup and has fewer data centers than many serverless alternatives.
                 <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://fly.io/docs/getting-started/remix/'>1</ExternalLink>, <ExternalLink href='https://github.com/kentcdodds/kentcdodds.com'>2</ExternalLink></Text>
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'><ExternalLink href='https://pages.cloudflare.com/'>Cloudflare Pages:</ExternalLink></Text>: A
-                more steamlined deployment experience for JAMStack projects. It integrates with standard Cloudflare Workers to enable usage of the same serverless powers.
+                more streamlined deployment experience for JAMStack projects. It integrates with standard Cloudflare Workers to enable usage of the same serverless powers.
                 If the Cloudflare ecosystem is your thing <i>(Why wouldn't it be? They are great!)</i> this option makes your life easier.
                 <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://developers.cloudflare.com/pages/framework-guides/remix'>1</ExternalLink></Text>
               </ListItem>
@@ -1825,7 +1830,7 @@ export default function RemixReview() {
           </Flex>
         </Paragraph>
         <Paragraph minorNext>
-          Through the community Discord there's support for deploying to:
+          Through the community Discord, there's support for deploying to:
           <Flex justify='flex-start' mt='10px'>
             <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
               <ListItem>
@@ -1848,12 +1853,12 @@ export default function RemixReview() {
               <ListItem>
                 <Text as='span' fontWeight='bold'><ExternalLink href='https://www.fastly.com/'>Fastly</ExternalLink></Text>: The <i>(very fast)</i> edge computing and content delivery platform.
                 Fastly powers so many major websites it's impossible to cram all in here. If their performance, security and simple pricing model got them
-                adopted at Github, Shopify, Stripe, Wired and more then it might be interesting to most projects.
+                adopted at GitHub, Shopify, Stripe, Wired and more, then it might be interesting to most projects.
                 <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://github.com/miekapage/remix-with-fastly'>1</ExternalLink>, <ExternalLink href='https://github.com/lorenries/remix-adapter-fastly/'>2</ExternalLink></Text>
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'><ExternalLink href='https://www.fastify.io/'>Fastify</ExternalLink></Text>: High performance, low overhead Node.js server framework.
-                Well, it's so high performance that it's one of the fastest Node.js servers out there. If speed is your thing, and you need complete control over deployment and infrastructure
+                Well, it's so high performance that it's one of the fastest Node.js servers out there. If speed is your thing, and you need complete control over deployment and infrastructure,
                 this is a good option.
                 <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://github.com/kiliman/remix-fastify-app'>1</ExternalLink></Text>
               </ListItem>
@@ -1864,12 +1869,12 @@ export default function RemixReview() {
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'><ExternalLink href='https://cloud.google.com/'>GCP</ExternalLink></Text>: Google Cloud Platform - Your piece of Google's own infrastructure
-                that let's you build, deploy and scale applications, websites and more. If you want a mature solution, or you already invested in the platform it's a great choice.
+                that lets you build, deploy and scale applications, websites and more. If you want a mature solution, or you already invested in the platform, it's a brilliant choice.
                 <br /> <Text fontSize='0.9rem'>Resources: <ExternalLink href='https://gist.github.com/TheRealFlyingCoder/773bf60f433ccbdbad8c296a99fb3738'>1</ExternalLink></Text>
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'><ExternalLink href='https://render.com/'>Render</ExternalLink></Text>: A cloud provider similar to Vercel and Netlify but with support for
-                more runtimes and more services like Docker, background workers, cron jobs and databases. If you want a more integrated solution around your Remix project this can be
+                more runtimes and more services like Docker, background workers, CRON jobs and databases. If you want a more integrated solution around your Remix project, this can be
                 what you are looking for.
                 <br /> <Text fontSize='0.9rem'>No extra resources available</Text>
               </ListItem>
@@ -1881,7 +1886,7 @@ export default function RemixReview() {
           when using Remix. This is great for the framework as it boosts adoption, which is great for the developers as it leads to
           better support and more innovation, which in turn is also great for the users as they will get a more mature and reliable product.
           A more in-depth look on the specific business implications of each platform is simply beyond the scope of this review. <i>
-            (However, if you are interseted in reading one about some of them let me know in the comments!)
+            (However, if you are interested in reading one about some of them let me know in the comments!)
           </i> 
         </Paragraph>
         <SubScore data={stage8score}/>
@@ -1889,15 +1894,15 @@ export default function RemixReview() {
           Stage 9: Operation
         </PostHeading>
         <ImageWrapper >
-          <Image layout='fill' src='/blog/remix/operation2.jpg' objectFit='cover' objectPosition='0 -156px'/>
+          <Image priority layout='fill' src='/blog/remix/operation2.jpg' objectFit='cover' objectPosition='0 -156px'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
-            <Image className='svg' width='90px' height='90px' src='/blog/remix/operation.svg' />
+            <Image priority className='svg' width='90px' height='90px' src='/blog/remix/operation.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/vectors/internet' target='_blank'>Internet vector created by macrovector - www.freepik.com</a></ImageContribution>
         <Paragraph minorNext>
           <b>Short description</b>: This stage is about keeping the product functional for the end users, monitoring its characteristics, detecting and reacting
-          to issues, and offering customer support. We are interested in finding any technical property that influences how well you can perform these activites. 
+          to issues, and offering customer support. We are interested in finding any technical property that influences how well you can perform these activities. 
         </Paragraph>
         <Paragraph minorNext>
           <b>Remix</b>: The framework itself has nothing to offer in this area and that's fine. This is usually a responsibility handled by separate tools.
@@ -1910,7 +1915,7 @@ export default function RemixReview() {
           There are also good open source and self-hostable alternatives like: <ExternalLink href='https://posthog.com/'>PostHog</ExternalLink> and <ExternalLink href='https://signoz.io/'>SigNoz</ExternalLink>.
         </Paragraph>
         <Paragraph minorNext>
-          Most of the major cloud providers have their own full-fledged observability offering so <ExternalLink href='https://aws.amazon.com/products/management-and-governance/use-cases/monitoring-and-observability'>
+          Most of the major cloud providers have their own full-fledged observability offering, so <ExternalLink href='https://aws.amazon.com/products/management-and-governance/use-cases/monitoring-and-observability'>
             AWS
           </ExternalLink>, <ExternalLink href='https://docs.microsoft.com/en-us/azure/api-management/observability'>
             Azure
@@ -1919,7 +1924,7 @@ export default function RemixReview() {
           </ExternalLink> got you covered without the need for using any 3rd party tools.
         </Paragraph>
         <Paragraph minorNext>
-          Some platforms offer React specific integrations to help you even further like: <ExternalLink href='https://sentry.io/for/react/'>
+          Some platforms offer React specific integrations to help you even further, like: <ExternalLink href='https://sentry.io/for/react/'>
             Sentry
           </ExternalLink>, <ExternalLink href='https://docs.microsoft.com/en-us/azure/azure-monitor/app/javascript-react-plugin'>
             Azure
@@ -1932,13 +1937,13 @@ export default function RemixReview() {
           </ExternalLink>.
         </Paragraph>
         <Paragraph minorNext>
-          <b>Maintenance</b>: From the maintenance point of view the situation is even more dependent on the choosen deployment target.
+          <b>Maintenance</b>: From the maintenance point of view, the situation is even more dependent on the chosen deployment target.
           Ranging from your own managed hosting of a Node.js backend through containerized deployments with Docker, to the
-          semi or fully-managed cloud and edge platforms the volume and price of the required maintenance effort varies greatly.
-          Let's briefly check the best the worst and the most popular ways of running a Remix project.
+          semi or fully managed cloud and edge platforms, the volume and price of the required maintenance effort varies greatly.
+          Let's briefly check the best, the worst and the most popular ways of running a Remix project.
         </Paragraph>
         <Paragraph minorNext>
-          Kent personally and both the official blog and docs advocate for the use of Fly. The official <ExternalLink href='https://github.com/remix-run/remix/tree/main/packages/create-remix/templates/fly-stack'>
+          Kent personally, and both the official blog and docs advocate for the use of Fly. The official <ExternalLink href='https://github.com/remix-run/remix/tree/main/packages/create-remix/templates/fly-stack'>
             starter template
           </ExternalLink> works through deploying a Node based Docker container
           with your application code on top of it. They also pack in a PostgreSQL database for good measure.
@@ -1948,10 +1953,10 @@ export default function RemixReview() {
         </Paragraph>
         <Paragraph minorNext>
           Fly can help you <ExternalLink href='https://fly.io/docs/reference/scaling/#autoscaling'>
-            autoscale
+            auto-scale
           </ExternalLink> and <ExternalLink href='https://fly.io/docs/reference/metrics/'>
             monitor
-          </ExternalLink> your applications. Working with it is mainly a configuartion file and CLI based experience and
+          </ExternalLink> your applications. Working with it is mainly a configuration file and CLI based experience and
           requires more effort than some of the other alternatives like Vercel or CloudFlare Pages but is way more efficient
           than trying to manually achieve the same setup and offers greater customization and control over your stack.
         </Paragraph>
@@ -1961,11 +1966,11 @@ export default function RemixReview() {
           a CLI and everything else is taken care of by the tools.
         </Paragraph>
         <Paragraph minorNext>
-          For the bare bones solution you are most likely to use a Docker image and deploy it somewhere like <ExternalLink href='https://www.heroku.com/'>
+          For the bare bones solution, you are most likely to use a Docker image and deploy it somewhere like <ExternalLink href='https://www.heroku.com/'>
             Heroku
           </ExternalLink>, <ExternalLink href='https://www.digitalocean.com/'>
             DigitalOcean
-          </ExternalLink> or your own VM / hardware. You will either use the host's observability and maintenance solutions or go down
+          </ExternalLink>, or your own VM / hardware. You will either use the host's observability and maintenance solutions or go down
           the <ExternalLink href='https://geekflare.com/nodejs-monitoring-tools/'>
             classic
           </ExternalLink> <ExternalLink href='https://medium.com/iquii/good-practices-for-high-performance-and-scalable-node-js-applications-part-1-3-bb06b6204197'>
@@ -1973,7 +1978,7 @@ export default function RemixReview() {
           </ExternalLink> of DIY. This option has the highest upfront cost and highest risk but comes with the lowest monthly bill (when you get it right).
         </Paragraph>
         <Paragraph minorNext>
-          The high-end setup uses an integrated CI/CD, cloud hosting and compute platform with 0 maintenance needs, built in CDN and web security
+          The high-end setup uses an integrated CI/CD, cloud hosting and compute platform with 0 maintenance needs, built-in CDN and web security
           solutions and a bunch of zero setup extras, hard to put into a full sentence:
           <Flex justify='flex-start' my='10px'>
             <UnorderedList pl='0px' mx='30px' spacing={2} lineHeight={1.3} >
@@ -1990,7 +1995,7 @@ export default function RemixReview() {
                 Site speed enhancements
               </ListItem>
               <ListItem>
-                Globally distributed, high performance storage options (even encrytped)
+                Globally distributed, high performance storage options (even encrypted)
               </ListItem>
               <ListItem>
                 A ton of 1 click integrations with popular 3rd party services
@@ -2017,7 +2022,7 @@ export default function RemixReview() {
           In summary the base stack of Remix allows it to meet all your operational preferences.
         </Paragraph>
         <Paragraph minorNext>
-          <b>Customer support</b>: React and JS comes into play here again as it has integration packages for many of the biggest customer support service
+          <b>Customer support</b>: React and JS come into play here again as it has integration packages for many of the biggest customer support service
           providers: <ExternalLink href='https://github.com/B3nnyL/react-zendesk'>
             Zendesk
           </ExternalLink>, <ExternalLink href='https://github.com/pozil/salesforce-react-integration'>
@@ -2026,8 +2031,8 @@ export default function RemixReview() {
             FreshDesk
           </ExternalLink>, <ExternalLink href='https://github.com/devrnt/react-use-intercom'>
             Intercom
-          </ExternalLink>. But the native web-sdks/clients of these service <i>(and many more)</i> are also available and often provides more functionality.
-          I really like innovatine tools like: <ExternalLink href='https://www.revechat.com/live-chat-saas/'>
+          </ExternalLink>. But the native web-sdks/clients of these services <i>(and many more)</i> are also available and often provide more functionality.
+          I really like innovative tools like: <ExternalLink href='https://www.revechat.com/live-chat-saas/'>
             ReveChat
           </ExternalLink> with co-browsing functionality and <ExternalLink href='https://marker.io/'>
             Marker.io
@@ -2044,16 +2049,16 @@ export default function RemixReview() {
             RootCause
           </ExternalLink> or <ExternalLink href='https://catchjs.com/#jserr'>
             CatchJs
-          </ExternalLink>. All these can help you to decrease issue resolution times, improve customer satisfaction and in the end increase revenue.
+          </ExternalLink>. All these can help you decrease issue resolution times, improve customer satisfaction and in the end increase revenue.
         </Paragraph>
         <SubScore data={stage9score}/>
         <PostHeading id='feedback'>
           Stage 10: Feedback
         </PostHeading>
         <ImageWrapper >
-          <Image layout='fill' src='/blog/remix/feedback.jpg' objectFit='cover' objectPosition='0 -72px'/>
+          <Image priority layout='fill' src='/blog/remix/feedback.jpg' objectFit='cover' objectPosition='0 -72px'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
-            <Image className='svg' width='90px' height='90px' src='/blog/remix/feedback.svg' />
+            <Image priority className='svg' width='90px' height='90px' src='/blog/remix/feedback.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/vectors/label' target='_blank'>Label vector created by freepik - www.freepik.com</a></ImageContribution>
@@ -2063,13 +2068,13 @@ export default function RemixReview() {
           The developer concerns are about how well can we collect and process these data.
         </Paragraph>
         <Paragraph minorNext>
-          <b>Remix</b>: Strictly speaking the last stage is also outside of the responsibility of these types of frameworks. However
+          <b>Remix</b>: Strictly speaking, the last stage is also outside of the responsibility of these types of frameworks. However
           you can integrate everything that the native web platform offers, so let's take a quick look at the options.
         </Paragraph>
         <Paragraph minorNext>
           <b>User feedback</b>: One of the most valuable assets for any commercial product. It can be collected through
-          reviews, surveys, in-app messaging, emails even phone calls and sms. There's and endless number of 3rd party solutions
-          in this category but some of the major ones are: <ExternalLink href='https://feedier.com/platform'>
+          reviews, surveys, in-app messaging, emails, even phone calls and SMS. There's an endless number of 3rd party solutions
+          in this category, but some of the major ones are: <ExternalLink href='https://feedier.com/platform'>
             Feedier
           </ExternalLink>, <ExternalLink href='https://userpilot.com/product/user-sentiment'>
             Userpilot
@@ -2084,7 +2089,7 @@ export default function RemixReview() {
           </ExternalLink>. You can also use the already mentioned ReveChat and Marker.io for this purpose.
         </Paragraph>
         <Paragraph minorNext>
-          Ther are simpler tools with explicit React support like: <ExternalLink href='https://feedback.fish/help/react'>
+          There are simpler tools with explicit React support like: <ExternalLink href='https://feedback.fish/help/react'>
             Feedback Fish
           </ExternalLink>, <ExternalLink href='https://github.com/rishipr/feeder-react-feedback'>
             Feeder
@@ -2119,8 +2124,8 @@ export default function RemixReview() {
           </ExternalLink>.
         </Paragraph>
         <Paragraph minorNext>
-          All in all the availability of the tools built for the web is an awesome, but very much expected, standard property
-          of these metaframeworks. It's only worth noting as your options could be more restricted if Remix was targeting a different platform. <i>
+          All in all, the availability of the tools built for the web is an awesome, but very much expected, standard property
+          of these metaframeworks. It's only worth noting, as your options could be more restricted if Remix was targeting a different platform. <i>
             (eg. Linux desktop)
           </i>
         </Paragraph>
@@ -2129,7 +2134,7 @@ export default function RemixReview() {
           Pros &amp; Cons
         </PostHeading>
         <Paragraph minorNext>
-          I hope that you found the insights you were looking for while following Remix along the Code To Money Road
+          I hope you found the insights you were looking for while following Remix along the Code To Money Road
           or you got answers to your open questions.
           Let's do a quick recap of the highest impact properties of the framework than can make or break the case for its adoption.
         </Paragraph>
@@ -2148,34 +2153,34 @@ export default function RemixReview() {
               letterSpacing='0.2px'
             >
               <ListItem>
-                The framework arhictecture maximizes site loading speed leading to better user experience.
+                The framework architecture maximizes site loading speed, leading to better user experience.
               </ListItem>
               <Divider borderColor='#5e5e5e' />
               <ListItem>
-                The framework arhictecture minimizes overall network payloads leading to better connectivity on low quality interenet access. 
+                The framework architecture minimizes overall network payloads, leading to better connectivity on low-quality internet access. 
               </ListItem>
               <Divider borderColor='#5e5e5e' />
               <ListItem>
-                The built in tools and conventions make it really easy to create HTTP APIs, speeding up development time and lowering maintenance needs.
+                The built-in tools and conventions make it really easy to create HTTP APIs, speeding up development time and lowering maintenance needs.
               </ListItem>
               <Divider borderColor='#5e5e5e' />
               <ListItem>
-                The built in tools and conventions make it really easy to automatically keep the UI state in sync with the data living on the backend.
+                The built-in tools and conventions make it really easy to automatically keep the UI state in sync with the data living on the backend.
                 Thanks to this implementing CRUD like functionality is a breeze.
               </ListItem>
               <Divider borderColor='#5e5e5e' />
               <ListItem>
-                The built in tools and conventions also make it easy to create optimistic UI updates that automatically reconcile with the final results.
+                The built-in tools and conventions also make it easy to create optimistic UI updates that automatically reconcile with the final results.
               </ListItem>
               <Divider borderColor='#5e5e5e' />
               <ListItem>
-                The built in tools and conventions for error handling enable graceful UI degradation improving user experience, and requires low
+                The built-in tools and conventions for error handling enable graceful UI degradation, improving user experience, and require low
                 development effort.
               </ListItem>
               <Divider borderColor='#5e5e5e' />
               <ListItem>
                 Out of the box implementation for common web app functionalities like scroll restoration, cookie and session handling and
-                asset preloading further improves developer productivty and boosts the delivered user experience.
+                asset preloading further improve developer productivity and boost the delivered user experience.
               </ListItem>
               <Divider borderColor='#5e5e5e' />
               <ListItem>
@@ -2183,12 +2188,12 @@ export default function RemixReview() {
               </ListItem>
               <Divider borderColor='#5e5e5e' />
               <ListItem>
-                The use of web standards makes it easier to pick up the framework and teaches transferrable skills to developers
+                The use of web standards makes it easier to pick up the framework and teaches transferrable skills to developers,
                 boosting their motivation.
               </ListItem>
               <Divider borderColor='#5e5e5e' />
               <ListItem>
-                The framework arhictecture supports easy deployment to cutting-edge-platforms reducing the required dev&amp;ops effort by multitudes. 
+                The framework architecture supports easy deployment to cutting-edge-platforms, reducing the required dev&amp;ops effort by multitudes. 
               </ListItem>
               <Divider borderColor='#5e5e5e' />
               <ListItem>
@@ -2196,11 +2201,11 @@ export default function RemixReview() {
               </ListItem>
               <Divider borderColor='#5e5e5e' />
               <ListItem>
-                All of these properties combined makes Remix a uniquely productive tool for full stack development.
+                All of these properties combined make Remix a uniquely productive tool for full stack development.
               </ListItem>
               <Divider borderColor='#5e5e5e' />
               <ListItem>
-                High quality official documentation.
+                High-quality official documentation.
               </ListItem>
               <Divider borderColor='#5e5e5e' />
               <ListItem>
@@ -2224,18 +2229,18 @@ export default function RemixReview() {
               color='#b12323'
             >
               <ListItem>
-                If you want to take advantage of every optimization Remix provides your data handling will be tightly coupled to your URL structure.
+                If you want to take advantage of every optimization Remix provides, your data handling will be tightly coupled to your URL structure.
                 This might have unforeseen consequences as your application grows and the format or displaying of data changes that will
                 require changing the existing URLs.
               </ListItem>
               <Divider borderColor='#5e5e5e' />
               <ListItem>
                 You will need to carefully plan your loader/action and UI composition to prevent overloading
-                the backend with revalidation requiest for not changing data with frequently executed actions.
+                the backend with revalidation requests for non-changing data with frequently executed actions.
               </ListItem>
               <Divider borderColor='#5e5e5e' />
               <ListItem>
-                You will also need to be very concious about your caching strategy, what is the optimal setup
+                You will also need to be very conscious about your caching strategy, what is the optimal setup
                 for your content update, usage and traffic patterns? Do you want to go with a traditional CDN or a custom
                 solution? There are no easy to follow best practices that answer these questions yet.
               </ListItem>
@@ -2254,16 +2259,16 @@ export default function RemixReview() {
               <ListItem>
                 The scalability of form actions. Forms can get very complex with nested or dynamic fields, autosave functionality,
                 client side validation and more. It's not yet clear if there are walls in complexity that might stop
-                the built in mechanism from properly working or simply makes them crumbersome to use.
+                the built-in mechanism from properly working or simply make them cumbersome to use.
               </ListItem>
               <Divider borderColor='#5e5e5e' />
               <ListItem>
-                Remix is currently deployed as a single serverless function. How far can it scale as the number of concurrent users grow?
-                There are plans to support splitting an app to multiple functions based on routes but nothing official is out yet.
+                Remix is currently deployed as a single serverless function. How far can it scale as the number of concurrent users grows?
+                There are plans to support splitting an app to multiple functions based on routes, but nothing official is out yet.
               </ListItem>
               <Divider borderColor='#5e5e5e' />
               <ListItem>
-                Missing best practices and well known drawnbacks as it's a new tool, with no widespread adoption so far.
+                Missing best practices and well-known drawbacks  as it's a new tool, with no widespread adoption so far.
               </ListItem>
             </UnorderedList>
           </Flex>
@@ -2275,23 +2280,23 @@ export default function RemixReview() {
           <b>Description</b>: Here's a bit of additional info to help you better understand the results.
           The 'Final Score' is the sum total of every impact point gathered on the road. The 'Own Score'
           is the number of impact points generated by Remix itself, so ecosystem
-          and platform benefits are exluded from this value. There are some basic statistics
+          and platform benefits are excluded from this value. There are some basic statistics
           for every element of the Financial API to offer more context and clarify how Remix does in each area.
         </Paragraph>
         <FinalScore data={finalStats} />
         <Paragraph minorNext>
-          <b>Interpretation</b>: So what's the meaning of all this? The higher total impact a tools has, the more business / financial
+          <b>Interpretation</b>: So what's the meaning of all this? The higher total impact a tool has, the more business / financial
           benefits it delivers. Separating the own score of a technology is useful for comparison between tools. The
           total value is more meaningful for adoption decisions. Keep in mind that the total values are not a representation of
           how well Remix does in each and every situation. Your specific business/project needs might match up with the lowest scores of
           some areas. What the total value shows is the general potential of Remix, or how likely it is to match the typical needs of
-          web based products.
+          web-based products.
         </Paragraph>
         <Paragraph>
-          To make a well grounded decision about adoption, you first and foremost need to identify your own project needs and
-          check how Remix can deliver them. I belive I covered everything that one might be looking for, but if you miss something
+          To make a well-grounded decision about adoption, you first and foremost need to identify your own project needs and
+          check how Remix can deliver them. I believe I covered everything that one might be looking for, but if you miss something,
           let me know and I will try to update the review! And by the way, if you are unsure how to find the relevant
-          properties of Remix for your business case, here comes the business impact summary. If you need more insights
+          properties of Remix for your business case, here comes the business impact summary. If you need more insights,
           then the Full Context Development book goes much deeper into matching technologies with business needs. <InternalLink href='/book'>Check it out!</InternalLink>
         </Paragraph>
         <PostHeading id='impact'>
@@ -2299,84 +2304,69 @@ export default function RemixReview() {
         </PostHeading>
         <Paragraph minorNext>
           <b>Description</b>: This chart shows the impact of the Financial API over the 4 Business Values and the detailed
-          mechanism how you get from the impact of Remix we identified so far to financial results. It can help you
-          finding the right selling points while discussing the benefits of the framework with business minded professionals.
+          mechanism of how you get from the impact of Remix we identified so far to financial results. It can help you
+          find the right selling points while discussing the benefits of the framework with business minded professionals.
         </Paragraph>
         <Paragraph minorNext>
-          <b>How does this work?</b> The graph is weighted, it start by dividing the total score of each type by the number of
-          second level factors they are connected to and propagates that value until reaching the final entries where it accumulates.
-          They show the generally expected financial impact of Remix. There are checks at each new connection to maximize the passed on
-          value based on the real world impact of the next step. This ensures the final values are realistic.
+          <b>How does this work?</b> The graph is weighted. It starts by dividing the total score of each type by the number of
+          second-level factors they are connected to and propagates the resulting value until reaching the last elements where they accumulate.
+          This shows the generally expected financial impact of Remix. There are checks at each new connection to cap the passed on
+          value based on the real world impact of the next step. This ensures that the final values are realistic.
         </Paragraph>
         <Paragraph>
           <b>Remarks</b>: The impact of the improvements in customer experience might seem minuscule, but in reality they
-          are substantial, it's just that the insane producitivty boost scales it down drastically in comparison. Another important
-          point to keep in mind that productivity directly improves customer experience too as visible from the graph.
+          are substantial, it's just that the insane productivity boost scales it down drastically in comparison. Another important
+          point to keep in mind is that productivity indirectly improves customer experience. It's represented on the chart, and discussed
+          in much more detail in the book.
         </Paragraph>
         <BusinessImpact />
         <Quote>
           <Text>
-            Of course this is still not the whole picture but an overview of the most important mechanisms. If you are interested
-            in understanding the elements and connections of the graph in detail you can find it covered in <InternalLink href='/book'>
+            Of course, this is still not the complete picture, but an overview of the most important mechanisms. If you are interested
+            in understanding the elements and connections of the graph in detail, you can find it covered in <InternalLink href='/book'>
               Chapter 3
             </InternalLink> of the Full Context Development Book. It can be extremely helpful in selling your ideas to management
-            and more importantly, understading the business impact of our work.
+            and, more importantly, understanding the business impact of our work.
           </Text>
         </Quote>
         <PostHeading id='conclusions' mt='20px'>
           Conclusions
         </PostHeading>
-        <Paragraph>
-          Best suited for global startups.
-          Perfect productivity and customer experience booster for applications targeting a global audience
+        <Paragraph minorNext>
+          In summary, Remix is the perfect productivity and customer experience booster for applications targeting a global audience
           where site loading speeds are business critical and the user interactions involve data directly
           represented in a database or ephemeral in nature.
-        </Paragraph>
-        <Paragraph>
-          Suggestion: Address handling complex client-side only logic handling in the docs and guidelines about which caching strategy to use and when.
-        </Paragraph>
-        <Paragraph>
-          Final Thoughts: That's it. That's the first full context review. How was it? Let me know if you liked it or not
-        </Paragraph>
-        <Paragraph>
-          Important Metircs
+          <Quote>
+            <>
+              Remix is the new "King of CRUD". All hail the king!
+              <Text fontStyle='normal' display='inline-block' ml='5px'>🤴</Text>
+            </>
+          </Quote>
+          I would recommend using alternatives for the following cases:
           <Flex justify='flex-start'>
             <UnorderedList pl='10px' mx='30px' my='15px' spacing={2} lineHeight={1.4}>
               <ListItem>
-                Click through and conversion rate
+                Fully static sites: <ExternalLink href='https://astro.build'>Astro</ExternalLink> or
+                anything from this <ExternalLink href='https://jamstack.org/generators/'>list</ExternalLink>.
               </ListItem>
               <ListItem>
-                Usability
+                The need to utilize client side state management libraries: <ExternalLink href='https://nextjs.org/'>Next.js</ExternalLink> paired
+                with this <ExternalLink href='https://github.com/kirill-konshin/next-redux-wrapper'>library</ExternalLink> in case you also want SSR.
               </ListItem>
               <ListItem>
-                Fine grained client side logic: Using Redux is discouraged which is all right until most of your data
-                lives on the server (CRUD et al) so the build-in loader/action functions can take care of them.
-                I'm not sure how much you actually <ExternalLink href='https://remix.run/docs/en/v1/guides/data-loading#data-libraries'>lose out</ExternalLink> of
-                the optimization Remix provides if you still add Redux or similiar solutions into "the mix".
-                Because client-side logic heavy apps will need them, it's nice to organize even those state transitions around
-                state management for easy understandability.
-                Does this mean Remix is best suited for CRUD-like apps?
-              </ListItem>
-              <ListItem>
-                Scalability of form based data handling. Forms can and ofthen get very complex. How does the automatic handling
-                works out in that case?
-              </ListItem>
-              <ListItem>
-                Open question: how to handle rich, client side logic.
-              </ListItem>
-              <ListItem>
-                Open question: how does the resource usage of a Remix server scales with the number of concurrent users?
-                How much information does the Remix server has to keep around to handle the efficient rendering of new views?
-              </ListItem>
-              <ListItem>
-                It's most powerful at serving high-traffic sites, as the benefits of the edge are diminishing if your user base is consistently small.
-              </ListItem>
+                Targeting a geographically small location: your choice of FE technologies, standard hosting provider and <ExternalLink href='https://appwrite.io/'>AppWrite</ExternalLink>.
+              </ListItem>s
             </UnorderedList>
           </Flex>
+        </Paragraph>
+        <Paragraph>
+          With this I conclude the first full context review! How was it? Let me know in the comments! I appreciate any and all feedback as I plan
+          to improve the review format for delivering more insights in a more engaging way.
+          If you would like to read a similar review of some other technology, let me know that as well. Thanks and keep safe Everyone!
         </Paragraph>
       </>
     </PostLayout>
   )
 }
 
-const svg = "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMTY4Ij48ZGVmcy8+PHBhdGggZmlsbD0iIzMzNGMzNiIgZD0iTTAgMGgzMDB2MTY4SDB6Ii8+PGcgZmlsbC1vcGFjaXR5PSIuNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLjYgLjYpIHNjYWxlKDEuMTcxODgpIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNNzIuNyA1NGwxMTcgMi0uNCAyNi0xMTctMnoiLz48ZWxsaXBzZSBjeD0iMTUxIiBjeT0iMTE4IiBmaWxsPSIjMTkwMDE0IiByeD0iMjU1IiByeT0iMzgiLz48ZWxsaXBzZSBjeD0iMTI2IiBjeT0iMzEiIGZpbGw9IiMxZDAyMTkiIHJ4PSIyNTUiIHJ5PSIyOSIvPjxwYXRoIGZpbGw9IiNlOGYxZGUiIGQ9Ik0xODkgNzhMNjUgNDVsMjUgMzV6Ii8+PGNpcmNsZSByPSIxIiBmaWxsPSIjMTYwYjE1IiB0cmFuc2Zvcm09Im1hdHJpeCgtMTguNjAzMDUgMzkuMTc3OTIgLTMzLjkxNzE4IC0xNi4xMDUwNiAzMi43IDU0LjMpIi8+PHBhdGggZmlsbD0iI2ZmY2RkYiIgZD0iTTE4MC4yIDY3LjFsLTE4LjktMTYuMy0yNSAxNC41IDUzIDE2LjR6Ii8+PGVsbGlwc2UgY3g9IjIzMCIgY3k9IjcwIiBmaWxsPSIjMWQwMjE2IiByeD0iNDciIHJ5PSIxNyIvPjxwYXRoIGZpbGw9IiM5YWMxZmEiIGQ9Ik05NS44IDgwLjlsLTI0IDEuMi0xLjYtMzEgMjQtMS4yeiIvPjxlbGxpcHNlIGN4PSI1OSIgY3k9IjYxIiBmaWxsPSIjMDAwMTE1IiByeD0iMzAiIHJ5PSI0Ii8+PHBhdGggZmlsbD0iIzFlMWYxZCIgZD0iTTk2IDU4TDc2LTE2bDg0IDc0eiIvPjxwYXRoIGZpbGw9IiM1YzAwMjkiIGQ9Ik0xNzEuNyA3MC45bC01LjItMjIuNS0xLjcgMzMuNSA4LTl6Ii8+PHBhdGggZmlsbD0iIzNiMjQwMCIgZD0iTTE0OC42IDg4LjhsLTYgLjMtMS4yLTIyIDYtLjJ6Ii8+PC9nPjwvc3ZnPg=="
+const svg = "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMTY4Ij48ZGVmcy8+PHBhdGggZmlsbD0iIzQ2NDM0NCIgZD0iTTAgMGgzMDB2MTY4SDB6Ii8+PGcgZmlsbC1vcGFjaXR5PSIuNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLjYgLjYpIHNjYWxlKDEuMTcxODgpIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNNzMgNjRoMTExdjIySDczeiIvPjxlbGxpcHNlIGN4PSIxMzkiIGN5PSIxMjIiIGZpbGw9IiMwNjA1MDYiIHJ4PSIyNTUiIHJ5PSIzOCIvPjxjaXJjbGUgcj0iMSIgZmlsbD0iIzA5MDkwOSIgdHJhbnNmb3JtPSJtYXRyaXgoLTI1Mi41NTkxIDM1LjE5ODA1IC02LjM2NjA2IC00NS42Nzg4NyA5MyAyMC4zKSIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMTIuOSA3Ny40bC00Ny0xOS4yIDguNy0yLjkgMTMuOCAxLjZ6Ii8+PHBhdGggZmlsbD0iIzEwMGYxMCIgZD0iTTE4MC41IDc1LjNMMjIwIDIxLjFsNjUuNiA0Ny42LTM5LjQgNTQuMnoiLz48Y2lyY2xlIHI9IjEiIGZpbGw9IiMwZTBjMGUiIHRyYW5zZm9ybT0ibWF0cml4KC00My45NDg5NCAtMy43MjM3NSAxLjgwNTQgLTIxLjMwNzg4IDI1IDcyLjkpIi8+PHBhdGggZmlsbD0iI2VkZWZlZSIgZD0iTTEwMyA4M2w0Ny0xOC04NiA1eiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xNTUgNTZoOHYyMmgtOHoiLz48cGF0aCBkPSJNMTMyLjQgODYuM2wtNiAuMy0uOC0xNyA2LS4yeiIvPjxwYXRoIGZpbGw9IiMzMTMwMzEiIGQ9Ik00NS4xIDE1OUwxMDAgNTUuN2wtNi41IDIyLjUtMTA1LTE3Ljd6Ii8+PHBhdGggZmlsbD0iI2ZhZmFmYSIgZD0iTTkwLjcgNTQuNmwxMS42LTEuMi0zNC41IDUuMSAyNi43IDkuN3oiLz48ZWxsaXBzZSBjeD0iMTQzIiBjeT0iOTkiIGZpbGw9IiMxODE3MTciIHJ4PSI0IiByeT0iMzAiLz48L2c+PC9zdmc+"
