@@ -275,6 +275,39 @@ const FinalScore = ({ data }) => {
   )
 }
 
+const chartOverflowY: any = {
+  base: 'scroll',
+  'xl': 'visible'
+}
+
+const chartShadow: any = {
+  base: 'none',
+  'xl': '2xl'
+}
+
+const chartSX = {
+  '@media screen and (min-width: 1em) and (max-width: 39em)': {
+    'div': {
+      left: '40vw !important'
+    }
+  },
+  '@media screen and (min-width: 40em) and (max-width: 61em)': {
+    'div': {
+      left: '35vw !important',
+    }
+  },
+  '@media screen and (min-width: 62em) and (max-width: 79em)': {
+    'div': {
+      left: '25vw !important',
+    }
+  },
+  '@media screen and (min-width: 80em)': {
+    'div': {
+      left: '0 !important',
+    }
+  }
+}
+
 const BusinessImpact = () => {
   useEffect(() => {
     if (process.browser) {
@@ -393,8 +426,9 @@ const BusinessImpact = () => {
     }
   }, [])
 
-  return (<Flex bg='#242424' pos='relative' left='-45%' w='190%' h='760px' p='20px' borderRadius='md' id='impact-diagram' mb='30px' boxShadow='2xl' zIndex='1'/>)
-
+  return (<Flex  bg='#242424' w='100%' h='760px' mb='30px' zIndex='1' borderRadius='md' overflowY={chartOverflowY} pos='relative'>
+    <Flex pos='absolute' bg='#242424' left='-45%' minW='1350px' h='100%' p='20px' borderRadius='md' id='impact-diagram' boxShadow={chartShadow} sx={chartSX}/>
+  </Flex>)
 }
 
 const stageNameMap = {
@@ -1258,13 +1292,14 @@ export default function RemixReview() {
               </ListItem>
               <ListItem>
                 <b>100</b>: An impact of this size is something multiple people will recognize and appreciate. We usually strive to create this
-                kind of improvements in our work. In different domains, it might mean improvements in application wide concerns (speed, security) in one
-                (or a few) part of a larger system. A substantial group of the complete user base or the performance of a single or a few teams in a large
-                organization. Examples: Subsystem scale refactoring, team level adoption of new technologies or best practices, improved collaboration
-                between departments.
+                kind of improvements in our work. It might mean improvements in application wide concerns (speed, security) in one
+                or a few parts of a larger system. In different domains it can affect a substantial group of the complete user base
+                or the performance of a single or a few teams in a large organization.
+                Examples: Subsystem scale refactoring, team level adoption of new technologies or best practices, improving accessibility or offering the service
+                in a new country.
               </ListItem>
               <ListItem>
-                <b>1000</b>: This level of impact operates on the highest size of the domain. The whole codebase, the whole user base or the entire organization.
+                <b>1000</b>: This type of impact operates on the highest level of the domain. The whole codebase, the whole user base or the entire organization.
                 Creating this kind of change is a major undertaking and can deliver business results completely changing the course of a company (or a quarterly result).
                 Examples: A complete UI overhaul or other UX improvement affecting every customer.
                 A major restructuring of an organizational level process for improved efficiency.
