@@ -2174,9 +2174,9 @@ export default function RemixReview() {
           Let's do a quick recap of the highest impact properties of the framework than can make or break the case for its adoption.
         </Paragraph>
         <Paragraph bg='#eef9f1' p='12px'>
-          <Text fontWeight='bold' fontSize='1.1rem' display='flex' alignItems='center' color='#008357'><ChakraImage src='/blog/review/pro1.svg' w='40px' mr='10px'/>PROS</Text>
+          <Text fontWeight='bold' fontSize='1.1rem' display='flex' alignItems='center' color='#008357'><ChakraImage src='/blog/review/pro1.svg' w='40px' mr='10px'/>PROS (14)</Text>
           <Flex justify='flex-start' >
-            <UnorderedList
+            <OrderedList
               pl='10px'
               ml='57px'
               mr='30px'
@@ -2246,13 +2246,13 @@ export default function RemixReview() {
               <ListItem>
                 Helpful and growing community.
               </ListItem>
-            </UnorderedList>
+            </OrderedList>
           </Flex>
         </Paragraph>
         <Paragraph bg='#fdf2f2' p='12px'>
-          <Text fontWeight='bold' fontSize='1.1rem' display='flex' alignItems='center' color='#b12323'><ChakraImage src='/blog/review/con1.svg' w='35px' mr='15px'/>CONS</Text>
+          <Text fontWeight='bold' fontSize='1.1rem' display='flex' alignItems='center' color='#b12323'><ChakraImage src='/blog/review/con1.svg' w='35px' mr='15px'/>CONS (8)</Text>
           <Flex justify='flex-start'>
-            <UnorderedList
+            <OrderedList
               pl='10px'
               ml='57px'
               mr='30px'
@@ -2305,7 +2305,7 @@ export default function RemixReview() {
               <ListItem>
                 Missing best practices and well-known drawbacks  as it's a new tool, with no widespread adoption so far.
               </ListItem>
-            </UnorderedList>
+            </OrderedList>
           </Flex>
         </Paragraph>
         <PostHeading id='score'>
@@ -2373,7 +2373,7 @@ export default function RemixReview() {
           represented in a database or ephemeral in nature.
           <Quote>
             <>
-              Remix is the new "King of CRUD". All hail the king!
+              Hereby I declare Remix the new "King of CRUD UI". All hail the king!
               <Text fontStyle='normal' display='inline-block' ml='5px'>🤴</Text>
             </>
           </Quote>

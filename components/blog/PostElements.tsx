@@ -9,7 +9,8 @@ const textW90 = {base: '90%', md: '100%'}
 const textP20 = {base: '0 20px', md: '0'}
 const postHeadingFs = {base: '1.5rem', md: '1.8rem'}
 const paragraphFs = { base: '0.9rem', md: '16px' }
-const paragraphLh = { base: '22px',  md: '26px' }
+const paragraphLh = { base: '22px', md: '26px' }
+const quoteFs = { base: '1.05rem', md: '1.2rem'}
 
 // for some freakin' reason the normal, generated emotion css class randomly doesn't appear on some of these paragraps
 // whatever I do, even though it's the exact same component as the others. This is workaround to apply the margin  
@@ -42,7 +43,7 @@ export const Quote = ({children, bg = 'white', borderColor = '#343434a6', noMb =
     <Flex justify='flex-start' bg={bg} m={noMb ? '20px 0 0 0' : '20px 0 20px 0'} ml='2.5%' pos='relative'>
       <Flex w='10px' borderLeft='3px solid' borderColor={borderColor} mr='10px'></Flex>
       <Flex w='calc(100% - 10px)' py='15px' pr='15px'>
-        <Text fontSize='1.2rem' lineHeight='1.2' fontFamily='ui-sans-serif' fontStyle='italic'>{children}</Text>
+        <Text fontSize={quoteFs} lineHeight='1.2' fontFamily='ui-sans-serif' fontStyle='italic'>{children}</Text>
       </Flex>
     </Flex>
   )

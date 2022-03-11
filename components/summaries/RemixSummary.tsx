@@ -1,4 +1,4 @@
-import { Flex, Image as ChakraImage, Text } from '@chakra-ui/react'
+import { Flex, Image as ChakraImage, Text, Box } from '@chakra-ui/react'
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -20,6 +20,70 @@ const types = [
   'CO'
 ]
 
+const headlineFs = {
+  base: '2rem',
+  md: '1.5rem'
+}
+
+const totalFs = {
+  base: '1rem',
+  md: '1.4rem'
+}
+
+const scoresSx = {
+  'row-gap': '10px',
+  'column-gap': '10px'
+}
+
+const headerSx = {
+  'row-gap': '25px',
+}
+
+const br: any = {
+  base: null,
+  md: 'md'
+}
+
+const totalTA: any = {
+  base: 'center',
+  lg: 'end'
+}
+
+const totalBB: any = {
+  base: '1px solid #374151',
+  md: '0'
+}
+
+const totalW: any = {
+  base: '83%',
+  md: '440px'
+}
+
+const pb: any = {
+  base: '8px',
+  md: '0'
+}
+
+const glanceW: any = {
+  base: '220px',
+  md: '170px'
+}
+
+const bg: any = {
+  base: 'white',
+  md: '#f8f8f8'
+}
+
+const border: any = {
+  base: null,
+  md: '1px solid #e4e4e4'
+}
+
+
+const imgS: any = {
+  base: '70px',
+  md: '50px'
+}
 
 export default function RemixAtAGlance({ scores, total }) {
   const { data, options } = useMemo(() => {
@@ -103,16 +167,17 @@ export default function RemixAtAGlance({ scores, total }) {
   }, [])
 
   return (<>
-    <Flex w='100%' h='auto' direction='column' borderRadius='md' border='1px solid #e4e4e4' bg='#f8f8f8' px='20px' py='10px' >
-      <PostHeading id='glance' display='flex' alignItems='center' mt='5px'>
-        <ChakraImage w='50px' h='50px' src='/blog/review/glance.svg' display='inline-block' mr='15px' />
-        <Text w='calc(100% - 55px)' fontSize='1.5rem' textTransform='uppercase'>At a glance</Text>
-        <Text w='100%' fontSize='1.4rem' textTransform='uppercase' textAlign='end'>Total Impact: {total.finalScore}</Text>
-      </PostHeading>
-      <Flex w='100%' mt='5px'>
+    <Flex w='100%' h='auto' direction='column' borderRadius={br} border={border} bg={bg} px='20px' py='10px' >
+      <Box id='glance' position='relative' top='-90px' as='span'></Box>
+      <Text as='p' textAlign='start' fontWeight='700' lineHeight='1.05' mb='15px' w='100%' display='flex' alignItems='center' justifyContent='center' flexWrap='wrap' sx={headerSx}>
+        <ChakraImage w={imgS} h={imgS} src='/blog/review/glance.svg' display='inline-block' mr='15px' />
+        <Text w={glanceW} fontSize={headlineFs} textTransform='uppercase'>At a glance</Text>
+        <Text w={totalW} fontSize={totalFs} textTransform='uppercase' textAlign={totalTA} pb={pb} borderBottom={totalBB} minW='308px'>Total Impact: {total.finalScore}</Text>
+      </Text>
+      <Flex w='100%' mt='5px' direction='row' wrap='wrap' justify='center' sx={scoresSx}>
         {types.map(type => {
           return (
-            <Flex w='calc(100% / 5)' align='center' justify='center' key={type}>
+            <Flex w='calc(100% / 5.5)' minW='94px' align='center' justify='center' key={type}>
               <ChakraImage w='40px' h='40px' src={`/blog/review/${type.toLocaleLowerCase()}-currency.svg`} />
               <Text ml='6px' fontWeight='bold'>{total[type].total}</Text>
             </Flex>
@@ -121,7 +186,7 @@ export default function RemixAtAGlance({ scores, total }) {
       </Flex>
       <Flex w='100%'>
         <Quote bg='#f8f8f8'>
-          Remix is an insane productivity booster. Its other contributions pale in comparison, but don't let this
+          Remix is an insanely powerful productivity booster. Its other contributions pale in comparison, but don't let this
           fool you. Those are significant, impactful benefits in their own right. You, however, have to carefully
           consider the characteristics of your project. The strengths of Remix can't shine everywhere.
         </Quote>
