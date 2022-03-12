@@ -37,19 +37,23 @@ const ToC = ({ children, target }) => {
   return target ? createPortal(children, target) : null
 }
 
-const withToCSectionW: any = {
-  base: '90%',
+const memeW: any = {
+  base: 'calc(100% - 32px)',
   md: '100%'
 }
 
+const memeM: any = {
+  base: '0 16px 35px 16px',
+  md: '0 0 35px 0'
+}
+
 const tocW: any = {
-  base: '100%',
-  sm: '255px'
+  base: 'calc(100% - 40px)',
+  md: '255px'
 }
 
 const tocM: any = {
-  base: '0',
-  sm: '0 20px 20px 20px',
+  base: '0 20px 35px 20px',
   md: '0 20px 10px 0'
 }
 
@@ -117,8 +121,18 @@ const ToCItem = ({children, href}) => {
 
 const linkTransition = 'color 0.2s ease-out'
 
+const imgWrpW = {
+  base: '96%',
+  md: '100%'
+}
+
+const imgWrpMl = {
+  base: '2%',
+  md: '0'
+}
+
 const ImageWrapper = ({ children, overlay = '#00000038', lessBlur = false }) => (
-  <Flex w='100%' h='170px' pos='relative' mt='5px' borderRadius='md' sx={{ span: { 'borderRadius': '0.375rem' }, 'img:not(.svg)': { filter: lessBlur ? 'blur(1px)' : 'blur(2px)' } }}>
+  <Flex w={imgWrpW} ml={imgWrpMl} h='170px' pos='relative' mt='5px' borderRadius='md' sx={{ span: { 'borderRadius': '0.375rem' }, 'img:not(.svg)': { filter: lessBlur ? 'blur(1px)' : 'blur(2px)' } }}>
     {children}
     <Flex pos='absolute' top='0' bottom='0' left='0' right='0' bg={overlay} zIndex='1' borderRadius='md' />
   </Flex>
@@ -1021,7 +1035,6 @@ const finalStats = scores.reduce((totalStats, stageScores) => {
     ownFinalScore: 0
 })
 
-
 export default function RemixReview() {
   const [ rerender, forceRerender ] = useState(false)
   const { isMobile } = useContext(MobileContext)
@@ -1060,7 +1073,7 @@ export default function RemixReview() {
       </Head>
       <>
         <RemixAtAGlance scores={scores} total={finalStats} />
-        <Box w={withToCSectionW} mt='50px'>
+        <Box w='100%' mt='50px'>
           <Flex ref={desktopToc} display={tocContainerDesktopDisplay} w={tocW} h='435px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
           <PostHeading id='about' postStarter>
             About the review
@@ -1134,7 +1147,7 @@ export default function RemixReview() {
             </>
           </ToC>
         </Box>
-        <Link href="https://imgflip.com/i/64gzcy" mb='35px' textAlign='center' w='100%' display='flex' justifyContent='center'>
+        <Link href="https://imgflip.com/i/64gzcy" m={memeM} textAlign='center' w={memeW} display='flex' justifyContent='center'>
           <figure>
             <img src="https://i.imgflip.com/64gzcy.jpg" title="Brain before sleep meme adopted to Remix"
               alt="My brain: Was it fun to rewrite the app in Next.js? Me trying to rest in a bed: Yes, but now I have JS fatigue so shut up! My Brain: I saw an article about this new framework called Remix. Me: Eyes go suddenly wide open, I have to check it out RIGHT NOW!"
@@ -2329,7 +2342,7 @@ export default function RemixReview() {
         </Paragraph>
         <Paragraph>
           To make a well-grounded decision about adoption, you first and foremost need to identify your own project needs and
-          check how Remix can deliver them. I believe I covered everything that one might be looking for, but if you miss something,
+          check how Remix can meet them. I believe I covered everything that one might be looking for, but if you miss something,
           let me know and I will try to update the review! And by the way, if you are unsure how to find the relevant
           properties of Remix for your business case, here comes the business impact summary. If you need more insights,
           then the Full Context Development book goes much deeper into matching technologies with business needs. <InternalLink href='/book'>Check it out!</InternalLink>

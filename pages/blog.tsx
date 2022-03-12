@@ -48,7 +48,7 @@ const ArticleList = ({ encodedSvgs }) => {
           In early 2022, Remix is the hot, new React meta-framework everyone seems to be excited about.
           It's created by reputable developers, evangelized by famous open-source engineers and challenges
           the established players on the field. The full context review will show you how Remix can affect your project's
-          financial performance through it's technical properties and help you to evaluate if adopting it is the right choice or not.
+          financial performance through it's technical properties and help you to evaluate if adopting it is the right choice.
           "
         link='/blog/remix-full-context-review'
         tags={POST_TAGS.remix}
