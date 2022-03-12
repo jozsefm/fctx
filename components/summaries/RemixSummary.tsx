@@ -21,12 +21,12 @@ const types = [
 ]
 
 const headlineFs = {
-  base: '2rem',
+  base: '1.5rem',
   md: '1.5rem'
 }
 
 const totalFs = {
-  base: '1rem',
+  base: '1.05rem',
   md: '1.4rem'
 }
 
@@ -81,7 +81,7 @@ const border: any = {
 
 
 const imgS: any = {
-  base: '70px',
+  base: '55px',
   md: '50px'
 }
 

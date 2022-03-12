@@ -4,7 +4,7 @@ import styled from '@emotion/styled'
 import React from 'react'
 
 const textW80 = {base: '80%', md: '100%'}
-const starterTextW = {base: '95%', sm: '100%'}
+const starterTextW = {base: '95%', md: '100%'}
 const textW90 = {base: '95%', md: '100%'}
 const textP20 = {base: '0 20px', md: '0'}
 const postHeadingFs = {base: '1.5rem', md: '1.8rem'}
@@ -35,7 +35,7 @@ export const Paragraph = ({children, display = null, postStarter, minorNext, ...
 
 export const PostHeading = ({children, as = 'h2', display = null, id = null, postStarter, ...rest}: {children: any, as?: any, display?: any, id?: any, postStarter?: boolean} & TextProps) => {
   return (
-    <Text {...rest} textAlign='start' fontSize={postHeadingFs} fontWeight='700' lineHeight='1.05' mb='15px' w={postStarter ? starterTextW : textW80} as={as} display={display} pl={headingPl}>
+    <Text {...rest} textAlign='start' fontSize={postHeadingFs} fontWeight='700' lineHeight='1.05' mb='15px' w={postStarter ? starterTextW : '100%'} as={as} display={display} px={headingPl}>
       {id ? <Box id={id} position='relative' top='-90px'/> : null}
       {children}
     </Text>

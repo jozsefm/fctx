@@ -13,12 +13,12 @@ import RemixAtAGlance from 'components/summaries/RemixSummary'
 
 const postSEO = {
   title: "Remix - Full Context Review • Blog • Full Context Development",
-  description: "Find out how good Remix can be for your project financially and how does it stand out from other React metaframeworks.",
+  description: "Find out how can Remix influence your project financially and how does it stand out from other React metaframeworks",
   canonical: 'https://www.fullcontextdevelopment.com/blog/remix-full-context-review',
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com/blog/remix-full-context-review',
     title: 'Remix - Full Context Review',
-    description: "Are you curious how good Remix can be for your project? Let's find out together!",
+    description: "An in-depth, technical, business-impact analysis and introduction of the framework",
     site_name: 'Full Context Development Blog',
     type: 'article',
     images: [
@@ -56,6 +56,15 @@ const tocM: any = {
   base: '0 20px 35px 20px',
   md: '0 20px 10px 0'
 }
+
+const proconMx: any = {
+  base: 'calc(2.5% + 20px)',
+  md: '0'
+}
+
+const proconListMl: any = { base: '20px', md: '57px' }
+
+const proconListMr: any = { base: '20px', md: '30px' }
 
 const tocContainerDesktopDisplay: any = {
   base: 'none',
@@ -140,13 +149,28 @@ const ImageWrapper = ({ children, overlay = '#00000038', lessBlur = false }) => 
 
 const ImageContribution = ({ children }) => <Text w='100%' mb='5px' mt='8px' fontSize='0.7rem' textAlign='center' color='#565656'>{children}</Text>
 
+const scoreW: any = {
+  base: '85%',
+  md: '100%'
+}
+
+const subscoreDir: any = {
+  base: 'column',
+  md: 'row'
+}
+
+const scoreLineW: any = {
+  base: '100%',
+  md: 'calc(50% - 5px)'
+}
+
 const SubScore = ({ data }) => {
   return (
-    <Flex direction='row' mb='50px' mt='10px' w='100%' p='35px 20px 0 20px' pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' sx={colGap}>
+    <Flex direction={subscoreDir} mb='50px' mt='10px' w={scoreW} p='35px 20px 0 20px' pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' sx={colGap} mx='auto'>
       <Text as='h4' pos='absolute' pl='10px' top='0' left='0' right='0' fontWeight='400' fontSize='1.05rem' color='#2246c7' lineHeight='38px' bg='#cbdaff'><ChakraImage w='24px' h='24px' src='/blog/review/score.svg' display='inline-block' mr='10px' pos='relative' top='5px' />STAGE {data.stage}. SCORES</Text>
       {data.results.map((result, i) => { // index is fine as this is a static list
         return (
-          <Flex key={i} w={data.results.length === 1 || result.fullW ? '100%' : 'calc(50% - 5px)'} mt='15px' mb='20px'>
+          <Flex key={i} w={data.results.length === 1 || result.fullW ? '100%' : scoreLineW} mt='15px' mb='20px'>
             <Flex mr='15px'>
               <ChakraImage w='40px' h='40px' src={`/blog/review/${result.type.toLocaleLowerCase()}-currency.svg`}/>
             </Flex>
@@ -199,9 +223,14 @@ const ScoreLine = ({ children, value, border = false, gap = false }) => {
   )
 }
 
+const sectionW: any = {
+  base: '100%',
+  md: 'auto'
+}
+
 const ScoreSection = ({ data, type }) => {
   return (
-    <Flex w='auto' minW='280px' mt='15px'>
+    <Flex w={sectionW} minW='280px' mt='15px'>
       <Flex mr='15px'>
         <ChakraImage w='55px' h='55px' src={`/blog/review/${type.toLocaleLowerCase()}-currency.svg`}/>
       </Flex>
@@ -228,9 +257,14 @@ const ScoreSection = ({ data, type }) => {
   )
 }
 
+const summaryW = {
+  base: '100%',
+  md: '280px'
+}
+
 const Summary = () => {
   return (
-    <Flex w='280px' mt='15px'>
+    <Flex w={summaryW} mt='15px'>
       <Flex mr='15px'>
         <ChakraImage w='60px' h='60px' src={`/blog/remix/final/recommended3.svg`}/>
       </Flex>
@@ -267,15 +301,35 @@ const Summary = () => {
   )
 }
 
+const finalFs: any = {
+  base: '1rem',
+  md: '1.15rem'
+}
+
+const ownMr: any = {
+  base: '0',
+  sm: '25px'
+}
+
+const finScoreTextLh: any = {
+  base: '20px',
+  md: '55px'
+}
+
+const finScoreTextMY: any = {
+  base: '20px',
+  md: '0'
+}
+
 const FinalScore = ({ data }) => {
   return (
-    <Flex direction='row' mb='50px' mt='10px' w='100%' p='60px 40px 0 40px' pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' justify='space-between' sx={colGap}>
-      <Flex pos='absolute' pl='70px' top='0' left='0' right='0' bg='#fff4cb' justify='space-between'>
-        <Text as='h4' fontWeight='600' fontSize='1.15rem' color='#c76e22' lineHeight='55px'>
+    <Flex direction='row' mb='50px' mt='10px' w={scoreW} p='60px 40px 0 40px' pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' justify='space-between' sx={colGap} mx='auto'>
+      <Flex pos='absolute' pl='70px' top='0' left='0' right='0' bg='#fff4cb' justify='space-between' minH='55px'>
+        <Text as='h4' fontWeight='600' fontSize={finalFs} color='#c76e22' lineHeight={finScoreTextLh} my={finScoreTextMY}>
           <ChakraImage w='50px' h='50px' src='/blog/review/final.svg' display='inline-block' pos='absolute' left='10px' top='3px' />
           THE FINAL SCORE: {data.finalScore} IP
         </Text>
-        <Text as='h4' fontWeight='500' fontSize='.9rem' color='#c76e22' lineHeight='55px' mr='25px'>
+        <Text as='h4' fontWeight='500' fontSize='.9rem' color='#c76e22' lineHeight={finScoreTextLh} mr={ownMr} my={finScoreTextMY}>
           OWN SCORE: {data.ownFinalScore} IP
         </Text>
       </Flex>
@@ -322,6 +376,11 @@ const chartSX = {
   }
 }
 
+const biMb: any = {
+  base: '10px',
+  md: '30px'
+}
+
 const BusinessImpact = () => {
   useEffect(() => {
     if (process.browser) {
@@ -334,33 +393,33 @@ const BusinessImpact = () => {
 
       const chart = am4core.create('impact-diagram', am4charts.SankeyDiagram)
 
-      const UXBase = 1800 / 4
+      const CXBase = 1800 / 4
       const PRBase = 10010 / 6
       const UTBase = 2250 / 2
       const COBase = 1350
       const BOBase = 2400 / 4 
   
       chart.data = [
-        { from: 'Improved Customer Experience', to: 'Higher Conversion Rate', value: UXBase },
-        { from: 'Higher Conversion Rate', to: 'Increased Sales', value: Math.min(UXBase, 2000) },
-        { from: 'Increased Sales', to: 'Increased Revenue', value: Math.min(UXBase, 2000) + Math.min(PRBase, 2000) + Math.min(BOBase, 2000) },
+        { from: 'Improved Customer Experience', to: 'Higher Conversion Rate', value: CXBase },
+        { from: 'Higher Conversion Rate', to: 'Increased Sales', value: Math.min(CXBase, 2000) },
+        { from: 'Increased Sales', to: 'Increased Revenue', value: Math.min(CXBase, 2000) + Math.min(PRBase, 2000) + Math.min(BOBase, 2000) },
 
-        { from: 'Improved Customer Experience', to: 'Higher Customer Engagement', value: UXBase },
-        { from: 'Higher Customer Engagement', to: 'Increased Customer Loyalty', value: Math.min(UXBase / 3, 3000) },
-        { from: 'Increased Customer Loyalty', to: 'Increased Revenue', value: Math.min(UXBase / 3, 3000) },
+        { from: 'Improved Customer Experience', to: 'Higher Customer Engagement', value: CXBase },
+        { from: 'Higher Customer Engagement', to: 'Increased Customer Loyalty', value: Math.min(CXBase / 3, 3000) },
+        { from: 'Increased Customer Loyalty', to: 'Increased Revenue', value: Math.min(CXBase / 3, 3000) },
 
-        { from: 'Improved Customer Experience', to: 'Improved Customer Retention', value: UXBase },
-        { from: 'Improved Customer Retention', to: 'Protecting Revenue', value: Math.min(UXBase, 5000) + Math.min(PRBase, 1000) / 3 },
+        { from: 'Improved Customer Experience', to: 'Improved Customer Retention', value: CXBase },
+        { from: 'Improved Customer Retention', to: 'Protecting Revenue', value: Math.min(CXBase, 5000) + Math.min(PRBase, 1000) / 3 },
 
-        { from: 'Improved Customer Experience', to: 'More Organic Recommendations', value: UXBase },
-        { from: 'More Organic Recommendations', to: 'Lower Cost of Customer Acquisition', value: Math.min(UXBase, 1000) },
-        { from: 'Lower Cost of Customer Acquisition', to: 'Reduced Costs', value: Math.min(UXBase, 2000) },
+        { from: 'Improved Customer Experience', to: 'More Organic Recommendations', value: CXBase },
+        { from: 'More Organic Recommendations', to: 'Lower Cost of Customer Acquisition', value: Math.min(CXBase, 1000) },
+        { from: 'Lower Cost of Customer Acquisition', to: 'Reduced Costs', value: Math.min(CXBase, 2000) },
 
-        { from: 'Higher Customer Engagement', to: 'Lower Cost of Delay', value: Math.min(UXBase / 3, 1000) },
-        { from: 'Lower Cost of Delay', to: 'Reduced Costs', value: Math.min((PRBase + Math.min(UXBase / 3, 1000)), 1000) },
+        { from: 'Higher Customer Engagement', to: 'Lower Cost of Delay', value: Math.min(CXBase / 3, 1000) },
+        { from: 'Lower Cost of Delay', to: 'Reduced Costs', value: Math.min((PRBase + Math.min(CXBase / 3, 1000)), 1000) },
 
-        { from: 'Higher Customer Engagement', to: 'Lower Cost of Quality', value: Math.min(UXBase / 3, 1000) },
-        { from: 'Lower Cost of Quality', to: 'Reduced Costs', value: Math.min(UXBase / 3, 1000) },
+        { from: 'Higher Customer Engagement', to: 'Lower Cost of Quality', value: Math.min(CXBase / 3, 1000) },
+        { from: 'Lower Cost of Quality', to: 'Reduced Costs', value: Math.min(CXBase / 3, 1000) },
 
         { from: 'Increased Productivity', to: 'Higher Delivery Performance', value: PRBase },
         { from: 'Higher Delivery Performance', to: 'Improved Customer Retention', value: Math.min(PRBase / 3, 1000) },
@@ -440,7 +499,7 @@ const BusinessImpact = () => {
     }
   }, [])
 
-  return (<Flex  bg='#242424' w='100%' h='760px' mb='30px' zIndex='1' borderRadius='md' overflowY={chartOverflowY} pos='relative'>
+  return (<Flex  bg='#242424' w='100%' h='760px' mb={biMb} zIndex='1' borderRadius='md' overflowY={chartOverflowY} pos='relative'>
     <Flex pos='absolute' bg='#242424' left='-45%' minW='1350px' h='100%' p='20px' borderRadius='md' id='impact-diagram' boxShadow={chartShadow} sx={chartSX}/>
   </Flex>)
 }
@@ -1336,7 +1395,7 @@ export default function RemixReview() {
           Stage 1: Business Idea
         </PostHeading>
         <ImageWrapper>
-          <Image priority layout='fill' src='/blog/remix/idea2.jpg' objectFit='cover' objectPosition='0 -177px'/>
+          <Image priority layout='fill' src='/blog/remix/idea2.jpg' objectFit='cover' objectPosition='0 57%'/>
           <Flex pos='relative' zIndex='2' margin='0 auto'>
             <Image priority className='svg' width='90px' height='90px' src='/blog/remix/idea.svg' />
           </Flex>
@@ -1393,7 +1452,7 @@ export default function RemixReview() {
           Stage 2: Business Vision & Mission & Strategy
         </PostHeading>
         <ImageWrapper>
-          <Image priority layout='fill' src='/blog/remix/strategy1.jpg' objectFit='cover' objectPosition='0 -215px'/>
+          <Image priority layout='fill' src='/blog/remix/strategy1.jpg' objectFit='cover' objectPosition='0 91%'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
             <Image priority className='svg' width='90px' height='90px' src='/blog/remix/strategy.svg' />
           </Flex>
@@ -1442,7 +1501,7 @@ export default function RemixReview() {
           Stage 3: Organization & Processes
         </PostHeading>
         <ImageWrapper>
-          <Image priority layout='fill' src='/blog/remix/org1.jpg' objectFit='cover' objectPosition='0 -212px'/>   
+          <Image priority layout='fill' src='/blog/remix/org1.jpg' objectFit='cover' objectPosition='0 57%'/>   
           <Flex pos='relative' zIndex='2' margin='0 auto'>
             <Image priority className='svg' width='90px' height='90px' src='/blog/remix/org.svg' />
           </Flex>
@@ -1485,7 +1544,7 @@ export default function RemixReview() {
           Stage 4: Product Strategy & Roadmap
         </PostHeading>
         <ImageWrapper>
-          <Image priority layout='fill' src='/blog/remix/product11.jpg' objectFit='cover' objectPosition='0 -153px'/>
+          <Image priority layout='fill' src='/blog/remix/product11.jpg' objectFit='cover' objectPosition='0 49%'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
             <Image priority className='svg' width='90px' height='90px' src='/blog/remix/product.svg' />
           </Flex>
@@ -1578,7 +1637,7 @@ export default function RemixReview() {
           Stage 6: Sofware Design
         </PostHeading>
         <ImageWrapper overlay='#00000087'>
-          <Image priority layout='fill' src='/blog/remix/software1.jpg' objectFit='cover' objectPosition='0 -164px'/>
+          <Image priority layout='fill' src='/blog/remix/software1.jpg' objectFit='cover' objectPosition='0 51%'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
             <Image priority className='svg' width='90px' height='90px' src='/blog/remix/software.svg' />
           </Flex>
@@ -1674,7 +1733,7 @@ export default function RemixReview() {
           Stage 7: Implementation & QA
         </PostHeading>
         <ImageWrapper >
-          <Image priority layout='fill' src='/blog/remix/impl2.jpg' objectFit='cover' objectPosition='0 -264px'/>
+          <Image priority layout='fill' src='/blog/remix/impl2.jpg' objectFit='cover' objectPosition='0 85%'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
             <Image priority className='svg' width='90px' height='90px' src='/blog/remix/implementation.svg' />
           </Flex>
@@ -1798,7 +1857,7 @@ export default function RemixReview() {
           Stage 8: Delivery
         </PostHeading>
         <ImageWrapper lessBlur>
-          <Image priority layout='fill' src='/blog/remix/dv18.jpg' objectFit='cover' objectPosition='0 -119px'/>
+          <Image priority layout='fill' src='/blog/remix/dv18.jpg' objectFit='cover' objectPosition='0 35%'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
             <Image priority className='svg' width='90px' height='90px' src='/blog/remix/delivery.svg' />
           </Flex>
@@ -1942,7 +2001,7 @@ export default function RemixReview() {
           Stage 9: Operation
         </PostHeading>
         <ImageWrapper >
-          <Image priority layout='fill' src='/blog/remix/operation2.jpg' objectFit='cover' objectPosition='0 -156px'/>
+          <Image priority layout='fill' src='/blog/remix/operation2.jpg' objectFit='cover' objectPosition='0 65%'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
             <Image priority className='svg' width='90px' height='90px' src='/blog/remix/operation.svg' />
           </Flex>
@@ -2104,7 +2163,7 @@ export default function RemixReview() {
           Stage 10: Feedback
         </PostHeading>
         <ImageWrapper >
-          <Image priority layout='fill' src='/blog/remix/feedback.jpg' objectFit='cover' objectPosition='0 -72px'/>
+          <Image priority layout='fill' src='/blog/remix/feedback.jpg' objectFit='cover' objectPosition='0 13%'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
             <Image priority className='svg' width='90px' height='90px' src='/blog/remix/feedback.svg' />
           </Flex>
@@ -2186,13 +2245,13 @@ export default function RemixReview() {
           or you got answers to your open questions.
           Let's do a quick recap of the highest impact properties of the framework than can make or break the case for its adoption.
         </Paragraph>
-        <Paragraph bg='#eef9f1' p='12px'>
+        <Paragraph bg='#eef9f1' p='12px' mx={proconMx}>
           <Text fontWeight='bold' fontSize='1.1rem' display='flex' alignItems='center' color='#008357'><ChakraImage src='/blog/review/pro1.svg' w='40px' mr='10px'/>PROS (14)</Text>
           <Flex justify='flex-start' >
             <OrderedList
               pl='10px'
-              ml='57px'
-              mr='30px'
+              ml={proconListMl}
+              mr={proconListMr}
               my='15px'
               spacing={4}
               lineHeight={1.45}
@@ -2262,13 +2321,13 @@ export default function RemixReview() {
             </OrderedList>
           </Flex>
         </Paragraph>
-        <Paragraph bg='#fdf2f2' p='12px'>
+        <Paragraph bg='#fdf2f2' p='12px' mx={proconMx}>
           <Text fontWeight='bold' fontSize='1.1rem' display='flex' alignItems='center' color='#b12323'><ChakraImage src='/blog/review/con1.svg' w='35px' mr='15px'/>CONS (8)</Text>
           <Flex justify='flex-start'>
             <OrderedList
               pl='10px'
-              ml='57px'
-              mr='30px'
+              ml={proconListMl}
+              mr={proconListMr}
               my='15px'
               spacing={6}
               lineHeight={1.45}
@@ -2368,15 +2427,17 @@ export default function RemixReview() {
           in much more detail in the book.
         </Paragraph>
         <BusinessImpact />
-        <Quote>
-          <Text>
-            Of course, this is still not the complete picture, but an overview of the most important mechanisms. If you are interested
-            in understanding the elements and connections of the graph in detail, you can find it covered in <InternalLink href='/book'>
-              Chapter 3
-            </InternalLink> of the Full Context Development Book. It can be extremely helpful in selling your ideas to management
-            and, more importantly, understanding the business impact of our work.
-          </Text>
-        </Quote>
+        <Flex w='95%' px='20px' mx='auto'>
+          <Quote>
+            <Text>
+              Of course, this is still not the complete picture, but an overview of the most important mechanisms. If you are interested
+              in understanding the elements and connections of the graph in detail, you can find it covered in <InternalLink href='/book'>
+                Chapter 3
+              </InternalLink> of the Full Context Development Book. It can be extremely helpful in selling your ideas to management
+              and, more importantly, understanding the business impact of our work.
+            </Text>
+          </Quote>
+        </Flex>
         <PostHeading id='conclusions' mt='20px'>
           Conclusions
         </PostHeading>
