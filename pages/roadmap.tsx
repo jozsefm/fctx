@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import { Flex, Text, ButtonGroup, Button, IconButton, Icon } from '@chakra-ui/react'
 import { NextSeo } from 'next-seo'
+import Head from 'next/head'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import { DownloadIcon } from '@chakra-ui/icons'
@@ -125,6 +126,9 @@ export default function Roadmap() {
 
   return (
     <>
+      <Head>
+        <meta name="viewport" content="viewport-fit=cover, initial-scale=1.0, width=device-width, user-scalable=no" />
+      </Head>
       <NextSeo {...roadmapSEO} />
       <Flex
         h='auto'

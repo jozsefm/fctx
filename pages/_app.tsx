@@ -12,8 +12,6 @@ import { HeaderProvider } from 'contexts/HeaderProvider'
 import LocalSession from 'components/LocalSession'
 import Head from 'next/head'
 import { DefaultSeo } from 'next-seo'
-// import { DefaultSeo } from 'next-seo'
-// import { getSEOMeta } from 'lib/SEOMeta'
 import 'styles/global.css'
 import 'styles/notion.css'
 import 'react-notion-x/src/styles.css'
@@ -22,7 +20,7 @@ const SEO = {
   openGraph: {
     images: [
       {
-        url: 'https://www.fullcontextdevelopment.com/share.png',
+        url: 'https://www.fullcontextdevelopment.com/preview/share.png',
         width: 1600,
         height: 900,
         alt: 'Full Contest Software Development',

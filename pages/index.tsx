@@ -97,7 +97,7 @@ const iconSX = {
 const indexSEO = {
   title: "Full Context Development - The Next Level of Programming",
   description: `Learn to write code that makes money. A practical guide to hack profits as a sofware engineer.
-  For those who want to lead successful projects or put real-world achievement on their CV.`,
+  For those who want to lead successful projects or put real-world achievement on their CVs.`,
   canonical: 'https://www.fullcontextdevelopment.com',
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com',
