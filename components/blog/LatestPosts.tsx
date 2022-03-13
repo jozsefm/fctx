@@ -5,14 +5,12 @@ import {
   Icon
 } from '@chakra-ui/react'
 import NextLink from 'next/link'
-import { BiMessage, BiMessageAltDots } from 'react-icons/bi'
-import { BsChatText, BsFileRichtext, BsFileText, BsPencilSquare } from 'react-icons/bs'
-import { HiDocumentText } from 'react-icons/hi'
-import { RiMessage3Line } from 'react-icons/ri'
+import { BsPencilSquare } from 'react-icons/bs'
 
 const posts = [
   { title: 'Solo Launching An Online Product', link: '/blog/solo-launching-online-product' },
-  { title: 'What is Full Context Development and why do you need it?', link: '/blog/what-is-full-context-development' }
+  // { title: 'What is Full Context Development and why do you need it?', link: '/blog/what-is-full-context-development' }
+  { title: 'Remix - Full Context Review', link: '/blog/remix-full-context-review' }
 ]
 
 export const LatestPosts = ({ ...props }) => {

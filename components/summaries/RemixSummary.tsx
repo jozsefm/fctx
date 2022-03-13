@@ -8,7 +8,7 @@ import {
   Tooltip,
   Legend,
 } from 'chart.js'
-import { PostHeading, Quote } from 'components/blog/PostElements'
+import { Quote } from 'components/blog/PostElements'
 import { useMemo } from 'react'
 import { Bar } from 'react-chartjs-2'
 
@@ -79,10 +79,14 @@ const border: any = {
   md: '1px solid #e4e4e4'
 }
 
-
 const imgS: any = {
   base: '55px',
   md: '50px'
+}
+
+const chartW: any = {
+  base: '90vw',
+  md: '100%'
 }
 
 export default function RemixAtAGlance({ scores, total }) {
@@ -105,8 +109,6 @@ export default function RemixAtAGlance({ scores, total }) {
       return acc
      }, { BO: [], CX: [], PR: [], UT: [], CO: []  })
     
-    
-    
     ChartJS.register(
       CategoryScale,
       LinearScale,
@@ -126,6 +128,7 @@ export default function RemixAtAGlance({ scores, total }) {
         }
       },
       responsive: true,
+      maintainAspectRatio: false,
       interaction: {
         mode: 'index' as const,
         intersect: false,
@@ -191,7 +194,7 @@ export default function RemixAtAGlance({ scores, total }) {
           consider the characteristics of your project. The strengths of Remix can't shine everywhere.
         </Quote>
       </Flex>
-      <Flex w='100%' h='auto'>
+      <Flex w={chartW} h='250px' mx='auto'>
         <Bar options={options} data={data} />
       </Flex>
     </Flex>

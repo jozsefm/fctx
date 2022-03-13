@@ -9,7 +9,7 @@ export const POST_DATES = {
   launch: { published: new Date('2021-12-09T00:01:01Z'), lastUpdated: null},
   why: { published: new Date('2021-12-09T00:01:01Z'), lastUpdated: null},
   notCode: { published: new Date('2022-02-18T00:01:01Z'), lastUpdated: null},
-  remix: { published: new Date('2022-02-18T00:01:01Z'), lastUpdated: null},
+  remix: { published: new Date('2022-03-13T00:01:01Z'), lastUpdated: null},
 }
 
 export const IMG_DATA = {

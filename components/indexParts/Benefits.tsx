@@ -15,7 +15,7 @@ export const closeExplanationActiveStyles = {
 }
 
 const exploreMaxW = { base: '400px', md: '630px' }
-const exploreFs = { base: '16px', md: '20px' }
+const exploreFs = { base: '18px', md: '20px' }
 const devLevelFs = { base: '4rem' }
 const devDescFs = { base: '1.7rem' }
 const devTextFs = { base: '1rem', mb: '1.15rem' }

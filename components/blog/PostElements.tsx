@@ -3,14 +3,13 @@ import { TextProps } from '@chakra-ui/layout'
 import styled from '@emotion/styled'
 import React from 'react'
 
-const textW80 = {base: '80%', md: '100%'}
 const starterTextW = {base: '95%', md: '100%'}
 const textW90 = {base: '95%', md: '100%'}
 const textP20 = {base: '0 20px', md: '0'}
 const postHeadingFs = {base: '1.5rem', md: '1.8rem'}
-const paragraphFs = { base: '0.9rem', md: '16px' }
+const paragraphFs = { base: '0.95rem', md: '16px' }
 const paragraphLh = { base: '22px', md: '26px' }
-const quoteFs = { base: '1.05rem', md: '1.2rem' }
+const quoteFs = { base: '1.075rem', md: '1.2rem' }
 const headingPl = {
   base: 'calc(2.5% + 20px)',
   md: '0'

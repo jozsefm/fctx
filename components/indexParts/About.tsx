@@ -124,7 +124,7 @@ export default function BelowFold6() {
             I'm not done yet. The material is roughly 60% ~ 70% ready and in the middle of reorganization around the code to money roadmap.
             The detailed progress is shown on the Book Overview page.
             Every major idea is included and the whole system of Full Context Development is built up in the version accessible today.
-            What's missing is filling in some holes in the covered topics.
+            What's missing is filling in a varying number of holes in the covered topics.
             Still, I wanted to release the book so if you are interested you can follow along as I finish and refine the material or even give some
             feedback and influence how the final version will turn out to be. You can also subscribe to the newletter to stay up to date with
             my progress and read interesting ideas about related topics.

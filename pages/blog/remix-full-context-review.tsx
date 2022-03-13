@@ -90,6 +90,11 @@ const colGap: any = {
   columnGap: '10px'
 }
 
+const ulMr: any = {
+  base: '15px',
+  md: '30px'
+}
+
 const Code = ({children}) => {
   return <Box display='inline-block' bg='#ebebeb' color='#e30000' px='0.3rem' borderRadius='md'>
     <code>{children}</code>
@@ -259,40 +264,58 @@ const ScoreSection = ({ data, type }) => {
 
 const summaryW = {
   base: '100%',
-  md: '280px'
+  lg: '280px'
+}
+
+const summaryMinW = {
+  base: '100%',
+  lg: '0'
+}
+
+const checkR = {
+  base: 'max(-4%, -15px)',
+  sm: '8px'
 }
 
 const Summary = () => {
   return (
-    <Flex w={summaryW} mt='15px'>
+    <Flex w={summaryW} minW={summaryMinW} mt='15px'>
       <Flex mr='15px'>
         <ChakraImage w='60px' h='60px' src={`/blog/remix/final/recommended3.svg`}/>
       </Flex>
-      <Flex direction='column' w='100%'  wrap='wrap'>
+      <Flex direction='column' w='100%' wrap='wrap'>
         <Flex direction='row' h='100%'>
           <Flex direction='column' w='100%' pb='10px'>
             <Flex mb='6px'>
               <Text fontWeight='800' fontSize='1rem' pt='18px'>RECOMMENDED FOR:</Text>
             </Flex>
-            <Flex W='100%' align='center' mt='15px' pos='relative'>
-              <ChakraImage w='40px' h='40px' src={`/blog/remix/final/global3.svg`} mr='10px'/>
-              <Text fontWeight='600' fontSize='.8rem'>GLOBAL USER BASE</Text>
-              <ChakraImage w='25px' h='25px' src={`/blog/remix/final/check.svg`} ml='15px' pos='absolute' right='8px'/>
+            <Flex W='100%' align='center' mt='15px' justify='space-between'>
+              <Flex w='100%' align='center'>
+                <ChakraImage w='40px' h='40px' src={`/blog/remix/final/global3.svg`} mr='10px'/>
+                <Text fontWeight='600' fontSize='.8rem'>GLOBAL USER BASE</Text>
+              </Flex>
+              <ChakraImage w='25px' h='25px' src={`/blog/remix/final/check.svg`} ml='15px' />
             </Flex>
-            <Flex W='100%' align='center' mt='15px' pos='relative'>
-              <ChakraImage w='40px' h='40px' src={`/blog/remix/final/server2.svg`} mr='10px'/>
-              <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>DISPLAYED DATA <br /> LIVES ON THE <br /> BACKEND</Text>
-              <ChakraImage w='25px' h='25px' src={`/blog/remix/final/check.svg`} ml='15px' pos='absolute' right='8px'/>
+            <Flex W='100%' align='center' mt='15px' justify='space-between'>
+              <Flex w='100%' align='center'>
+                <ChakraImage w='40px' h='40px' src={`/blog/remix/final/server2.svg`} mr='10px'/>
+                <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>DISPLAYED DATA <br /> LIVES ON THE <br /> BACKEND</Text>
+              </Flex>
+              <ChakraImage w='25px' h='25px' src={`/blog/remix/final/check.svg`} ml='15px' />
             </Flex>
-            <Flex W='100%' align='center' mt='15px' pos='relative'>
-              <ChakraImage w='40px' h='40px' src={`/blog/remix/final/speed3.svg`} mr='10px'/>
-              <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>PERFORMANCE IS BUSINESS CRITICAL</Text>
-              <ChakraImage w='25px' h='25px' src={`/blog/remix/final/check.svg`} ml='15px' pos='absolute' right='8px'/>
+            <Flex W='100%' align='center' mt='15px' justify='space-between'>
+              <Flex w='100%' align='center'>
+                <ChakraImage w='40px' h='40px' src={`/blog/remix/final/speed3.svg`} mr='10px'/>
+                <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>PERFORMANCE IS <br /> BUSINESS CRITICAL</Text>
+              </Flex>
+              <ChakraImage w='25px' h='25px' src={`/blog/remix/final/check.svg`} ml='15px' />
             </Flex>
-            <Flex W='100%' align='center' mt='15px' pos='relative'>
-              <ChakraImage w='40px' h='40px' src={`/blog/remix/final/targeted1.svg`} mr='10px'/>
-              <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>DYNAMIC / <br /> PERSONALIZED <br /> CONTENT</Text>
-              <ChakraImage w='25px' h='25px' src={`/blog/remix/final/check.svg`} ml='15px' pos='absolute' right='8px'/>
+            <Flex W='100%' align='center' mt='15px' justify='space-between'>
+              <Flex w='100%' align='center'>    
+                <ChakraImage w='40px' h='40px' src={`/blog/remix/final/targeted1.svg`} mr='10px'/>
+                <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>DYNAMIC / <br /> PERSONALIZED <br /> CONTENT</Text>
+              </Flex>
+              <ChakraImage w='25px' h='25px' src={`/blog/remix/final/check.svg`} ml='15px' />
             </Flex>
           </Flex>
         </Flex>
@@ -313,23 +336,33 @@ const ownMr: any = {
 
 const finScoreTextLh: any = {
   base: '20px',
-  md: '55px'
+  lg: '55px'
 }
 
 const finScoreTextMY: any = {
-  base: '20px',
-  md: '0'
+  base: '10px',
+  lg: '0'
+}
+
+const finScoreDir: any = {
+  base: 'column',
+  lg: 'row'
+}
+
+const finScoreP: any = {
+  base: '60px 40px 0 10px',
+  sm: '60px 40px 0 40px'
 }
 
 const FinalScore = ({ data }) => {
   return (
-    <Flex direction='row' mb='50px' mt='10px' w={scoreW} p='60px 40px 0 40px' pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' justify='space-between' sx={colGap} mx='auto'>
-      <Flex pos='absolute' pl='70px' top='0' left='0' right='0' bg='#fff4cb' justify='space-between' minH='55px'>
-        <Text as='h4' fontWeight='600' fontSize={finalFs} color='#c76e22' lineHeight={finScoreTextLh} my={finScoreTextMY}>
+    <Flex direction={finScoreDir} mb='50px' mt='10px' w={scoreW} p={finScoreP} pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' justify='space-between' sx={colGap} mx='auto'>
+      <Flex direction={finScoreDir} pos='absolute' pl='70px' top='0' left='0' right='0' bg='#fff4cb' justify='space-between' minH='55px'>
+        <Text as='h4' fontWeight='600' fontSize={finalFs} color='#c76e22' lineHeight={finScoreTextLh} mt={finScoreTextMY}>
           <ChakraImage w='50px' h='50px' src='/blog/review/final.svg' display='inline-block' pos='absolute' left='10px' top='3px' />
           THE FINAL SCORE: {data.finalScore} IP
         </Text>
-        <Text as='h4' fontWeight='500' fontSize='.9rem' color='#c76e22' lineHeight={finScoreTextLh} mr={ownMr} my={finScoreTextMY}>
+        <Text as='h4' fontWeight='500' fontSize='.9rem' color='#c76e22' lineHeight={finScoreTextLh} mr={ownMr} mb={finScoreTextMY}>
           OWN SCORE: {data.ownFinalScore} IP
         </Text>
       </Flex>
@@ -1237,7 +1270,7 @@ export default function RemixReview() {
           It's important to know because those make the most significant business-impact-difference when compared
           to alternative solutions. Here's the list:
           <Flex justify='flex-start'>
-            <UnorderedList pl='10px' mx='30px' my='15px' spacing={2} lineHeight={1.4}>
+            <UnorderedList pl='10px' ml='30px' mr={ulMr} my='15px' spacing={2} lineHeight={1.4}>
               <ListItem>
                 <Text as='span' fontWeight='bold'>URL & layout based nested routing</Text> à la React Router v6. (supports both
                 filesystem defined and custom routes)
@@ -1273,7 +1306,7 @@ export default function RemixReview() {
           </Flex>
           Here are the most significant benefits of these choices for the users and the developers:
           <Flex justify='flex-start'>
-            <UnorderedList pl='10px' mx='30px' my='15px' spacing={2} lineHeight={1.4}>
+            <UnorderedList pl='10px' ml='30px' mr={ulMr} my='15px' spacing={2} lineHeight={1.4}>
               <ListItem>
                 The server knows the full UI composition of a page before rendering. Based on that info, it can load all the data of every nested
                 route in parallel. (Fetch, Then Render strategy) It can automatically prefetch resources and pages before user interaction,
@@ -1315,7 +1348,7 @@ export default function RemixReview() {
           improved financial gains. One of the main goals of this review is to find out exactly how well can Remix deliver them.
           <Quote>One of the main goals of this review is to identify the influence of Remix on the Financial API</Quote>
           <Flex justify='flex-start'>
-            <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
+            <UnorderedList pl='0px' ml='30px' mr={ulMr}  spacing={2} lineHeight={1.3} >
               <ListItem>
                 <Text as='span' fontWeight='bold'>Business Opportunity</Text>: The ability to realize the envisioned
                 product/feature and getting it in front of the users.
@@ -1349,7 +1382,7 @@ export default function RemixReview() {
           <b>Impact points</b>: An exponential scale of 1, 10, 100, 1000 that signifies the relative impact of some technical property over
           the elements of the Financial API. Here is the baseline for each value:
           <Flex justify='flex-start' mt='10px' mb='20px'>
-            <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
+            <UnorderedList pl='0px' ml='30px' mr={ulMr}  spacing={2} lineHeight={1.3} >
               <ListItem>
                 <b>1</b>: The most minuscule effect possible, localized to an atomic unit of the domain like a single UI element,
                 a one off anonymous function or a single tasks of a single person.
@@ -1663,7 +1696,7 @@ export default function RemixReview() {
         <Paragraph minorNext>
           <b>I.</b> How can the convention of route and URL based loader/action pattern scale for complex applications?
           <Flex justify='flex-start' mt='10px' mb='20px'>
-            <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
+            <UnorderedList pl='0px' ml='30px' mr={ulMr}  spacing={2} lineHeight={1.3} >
               <ListItem>
                 What's the optimal number and complexity of loaders on a single page to keep the backend responsive
                 and to keep data read costs low while serving heavy traffic?
@@ -1676,7 +1709,7 @@ export default function RemixReview() {
           </Flex>
           <b>II.</b> What's the most fitting content caching strategy for a given usage/traffic pattern?
           <Flex justify='flex-start' my='10px'>
-            <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
+            <UnorderedList pl='0px' ml='30px' mr={ulMr}  spacing={2} lineHeight={1.3} >
               <ListItem>
                 Should you put the application behind a traditional CDN or do caching programmatically at the Edge?
                 This is covered by the Remix folks in detail on <ExternalLink href='https://www.youtube.com/watch?v=bfLFHp7Sbkg'>YouTube</ExternalLink> and <ExternalLink href='https://remix.run/blog/remix-vs-next#why-the-apps-are-fast'>their blog</ExternalLink>.
@@ -1696,7 +1729,7 @@ export default function RemixReview() {
           based on how many BE interactions will happen on that screen. (User activity that results in an API call)
           These matter as Remix, by default, executes all loaders on a page in 3 cases:
           <Flex justify='flex-start' my='10px'>
-            <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
+            <UnorderedList pl='0px' ml='30px' mr={ulMr}  spacing={2} lineHeight={1.3} >
               <ListItem>
                 After an action (forms, <Code>useSubmit</Code>, <Code>fetcher.submit</Code>)
               </ListItem>
@@ -1782,7 +1815,7 @@ export default function RemixReview() {
           but it still is a nice way to scope down your CSS to the minimum required for each view of your app. You also have greater control over the process.
           It's also in line with the web standards based design philosophy of Remix and has many technical benefits for site performance:
           <Flex justify='flex-start' my='10px'>
-            <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
+            <UnorderedList pl='0px' ml='30px' mr={ulMr}  spacing={2} lineHeight={1.3} >
               <ListItem>
                 Stylesheets are cacheable in the browser and CDN and a style change doesn't break the cache of other resources nor the other way around.
               </ListItem>
@@ -1878,7 +1911,7 @@ export default function RemixReview() {
         <Paragraph>
           Based on the <ExternalLink href='https://remix.run/docs/en/v1/other-api/adapter'>docs</ExternalLink>, Remix has official adapters for the following environments:
           <Flex justify='flex-start' mt='10px'>
-            <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
+            <UnorderedList pl='0px' ml='30px' mr={ulMr}  spacing={2} lineHeight={1.3} >
               <ListItem>
                 <Text as='span' fontWeight='bold'><ExternalLink href='https://expressjs.com/'>Express</ExternalLink></Text>: The industry standard Node.js server.
                 Good for standalone deployments, running in container services like Docker and any kind of host that supports it.
@@ -1914,7 +1947,7 @@ export default function RemixReview() {
           Besides these, the official <ExternalLink href='https://github.com/remix-run/remix/tree/main/packages/create-remix/templates'>CLI</ExternalLink> offers
           starter templates for:
           <Flex justify='flex-start' mt='10px'>
-            <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
+            <UnorderedList pl='0px' ml='30px' mr={ulMr}  spacing={2} lineHeight={1.3} >
               <ListItem>
                 <Text as='span' fontWeight='bold'><ExternalLink href='https://deno.com/deploy'>Deno</ExternalLink></Text>: Famous for its native support for TypeScript
                 and http ES module imports, it's a fast V8 based global serverless deployment target. Its business value is a bit unclear
@@ -1939,7 +1972,7 @@ export default function RemixReview() {
         <Paragraph minorNext>
           Through the community Discord, there's support for deploying to:
           <Flex justify='flex-start' mt='10px'>
-            <UnorderedList pl='0px' mx='30px'  spacing={2} lineHeight={1.3} >
+            <UnorderedList pl='0px' ml='30px' mr={ulMr}  spacing={2} lineHeight={1.3} >
               <ListItem>
                 <Text as='span' fontWeight='bold'><ExternalLink href='https://aws.amazon.com/'>AWS</ExternalLink></Text>: The whole toolset for cloud infrastructure offered by Amazon.
                 As AWS is the de-facto king of IaaS/PaaS I don't have many things to say here. It's likely that this will be one of the most used
@@ -2088,7 +2121,7 @@ export default function RemixReview() {
           The high-end setup uses an integrated CI/CD, cloud hosting and compute platform with 0 maintenance needs, built-in CDN and web security
           solutions and a bunch of zero setup extras, hard to put into a full sentence:
           <Flex justify='flex-start' my='10px'>
-            <UnorderedList pl='0px' mx='30px' spacing={2} lineHeight={1.3} >
+            <UnorderedList pl='0px' ml='30px' mr={ulMr} spacing={2} lineHeight={1.3} >
               <ListItem>
                 Immutable deployments
               </ListItem>
@@ -2453,7 +2486,7 @@ export default function RemixReview() {
           </Quote>
           I would recommend using alternatives for the following cases:
           <Flex justify='flex-start'>
-            <UnorderedList pl='10px' mx='30px' my='15px' spacing={2} lineHeight={1.4}>
+            <UnorderedList pl='10px' ml='30px' mr={ulMr} my='15px' spacing={2} lineHeight={1.4}>
               <ListItem>
                 Fully static sites: <ExternalLink href='https://astro.build'>Astro</ExternalLink> or
                 anything from this <ExternalLink href='https://jamstack.org/generators/'>list</ExternalLink>.
@@ -2463,7 +2496,8 @@ export default function RemixReview() {
                 with this <ExternalLink href='https://github.com/kirill-konshin/next-redux-wrapper'>library</ExternalLink> in case you also want SSR.
               </ListItem>
               <ListItem>
-                Targeting a geographically small location: your choice of FE technologies, standard hosting provider and <ExternalLink href='https://appwrite.io/'>AppWrite</ExternalLink>.
+                Targeting a geographically small location: your choice of FE technologies, standard hosting with Docker support
+                and <ExternalLink href='https://appwrite.io/'>AppWrite</ExternalLink>.
               </ListItem>s
             </UnorderedList>
           </Flex>
