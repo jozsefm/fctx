@@ -1429,8 +1429,8 @@ export default function RemixReview() {
         </PostHeading>
         <ImageWrapper>
           <Image priority layout='fill' src='/blog/remix/idea2.jpg' objectFit='cover' objectPosition='0 57%'/>
-          <Flex pos='relative' zIndex='2' margin='0 auto'>
-            <Image priority className='svg' width='90px' height='90px' src='/blog/remix/idea.svg' />
+          <Flex pos='relative' zIndex='2' margin='0 auto' align='center'>
+            <ChakraImage className='svg' width='90px' height='90px' src='/blog/remix/idea.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@flo_?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Floriane Vita</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
@@ -1486,8 +1486,8 @@ export default function RemixReview() {
         </PostHeading>
         <ImageWrapper>
           <Image priority layout='fill' src='/blog/remix/strategy1.jpg' objectFit='cover' objectPosition='0 91%'/>
-          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
-            <Image priority className='svg' width='90px' height='90px' src='/blog/remix/strategy.svg' />
+          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px' align='center'>
+            <ChakraImage className='svg' width='90px' height='90px' src='/blog/remix/strategy.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/photos/people' target='_blank'>People photo created by tirachardz - www.freepik.com</a></ImageContribution>
@@ -1535,8 +1535,8 @@ export default function RemixReview() {
         </PostHeading>
         <ImageWrapper>
           <Image priority layout='fill' src='/blog/remix/org1.jpg' objectFit='cover' objectPosition='0 57%'/>   
-          <Flex pos='relative' zIndex='2' margin='0 auto'>
-            <Image priority className='svg' width='90px' height='90px' src='/blog/remix/org.svg' />
+          <Flex pos='relative' zIndex='2' margin='0 auto' align='center'>
+            <ChakraImage className='svg' width='90px' height='90px' src='/blog/remix/org.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@hugorrocha?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Hugo Rocha</a> on <a href="https://unsplash.com/s/photos/sticky?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
@@ -1578,8 +1578,8 @@ export default function RemixReview() {
         </PostHeading>
         <ImageWrapper>
           <Image priority layout='fill' src='/blog/remix/product11.jpg' objectFit='cover' objectPosition='0 49%'/>
-          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
-            <Image priority className='svg' width='90px' height='90px' src='/blog/remix/product.svg' />
+          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px' align='center'>
+            <ChakraImage className='svg' width='90px' height='90px' src='/blog/remix/product.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/vectors/infographic' target='_blank'>Infographic vector created by freepik - www.freepik.com</a></ImageContribution>
@@ -1630,8 +1630,8 @@ export default function RemixReview() {
         </PostHeading>
         <ImageWrapper overlay='#00000066'>
           <Image priority layout='fill' src='/blog/remix/design2.jpg' objectFit='cover' objectPosition='0 0'/>
-          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
-            <Image priority className='svg' width='90px' height='90px' src='/blog/remix/design.svg' />
+          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px' align='center'>
+            <ChakraImage className='svg' width='90px' height='90px' src='/blog/remix/design.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@themephotos?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Theme Photos</a> on <a href="https://unsplash.com/s/photos/design?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
@@ -1671,8 +1671,8 @@ export default function RemixReview() {
         </PostHeading>
         <ImageWrapper overlay='#00000087'>
           <Image priority layout='fill' src='/blog/remix/software1.jpg' objectFit='cover' objectPosition='0 51%'/>
-          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
-            <Image priority className='svg' width='90px' height='90px' src='/blog/remix/software.svg' />
+          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px' align='center'>
+            <ChakraImage className='svg' width='90px' height='90px' src='/blog/remix/software.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/photos/methodology' target='_blank'>Methodology photo created by rawpixel.com - www.freepik.com</a></ImageContribution>
@@ -1767,8 +1767,8 @@ export default function RemixReview() {
         </PostHeading>
         <ImageWrapper >
           <Image priority layout='fill' src='/blog/remix/impl2.jpg' objectFit='cover' objectPosition='0 85%'/>
-          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
-            <Image priority className='svg' width='90px' height='90px' src='/blog/remix/implementation.svg' />
+          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px' align='center'>
+            <ChakraImage className='svg' width='90px' height='90px' src='/blog/remix/implementation.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@israelandrxde?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Israel Andrade</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
@@ -1891,8 +1891,8 @@ export default function RemixReview() {
         </PostHeading>
         <ImageWrapper lessBlur>
           <Image priority layout='fill' src='/blog/remix/dv18.jpg' objectFit='cover' objectPosition='0 35%'/>
-          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
-            <Image priority className='svg' width='90px' height='90px' src='/blog/remix/delivery.svg' />
+          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px' align='center'>
+            <ChakraImage className='svg' width='90px' height='90px' src='/blog/remix/delivery.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://pixabay.com/illustrations/monitor-binary-binary-system-1307227/' target='_blank'>Binary System image from pixabay.com</a></ImageContribution>
@@ -2035,8 +2035,8 @@ export default function RemixReview() {
         </PostHeading>
         <ImageWrapper >
           <Image priority layout='fill' src='/blog/remix/operation2.jpg' objectFit='cover' objectPosition='0 65%'/>
-          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
-            <Image priority className='svg' width='90px' height='90px' src='/blog/remix/operation.svg' />
+          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px' align='center'>
+            <ChakraImage className='svg' width='90px' height='90px' src='/blog/remix/operation.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/vectors/internet' target='_blank'>Internet vector created by macrovector - www.freepik.com</a></ImageContribution>
@@ -2197,8 +2197,8 @@ export default function RemixReview() {
         </PostHeading>
         <ImageWrapper >
           <Image priority layout='fill' src='/blog/remix/feedback.jpg' objectFit='cover' objectPosition='0 13%'/>
-          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px'>
-            <Image priority className='svg' width='90px' height='90px' src='/blog/remix/feedback.svg' />
+          <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px' align='center'>
+            <ChakraImage className='svg' width='90px' height='90px' src='/blog/remix/feedback.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/vectors/label' target='_blank'>Label vector created by freepik - www.freepik.com</a></ImageContribution>
