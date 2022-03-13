@@ -230,7 +230,7 @@ export default function BelowFold4() {
         >
           <Flex w='100%' minH={carouselMinH}>
             <Flex direction={heroColDir} maxW='100%' minH={carouselMinH} w='100%' justify='space-between' align='center' pos='relative'>
-              <Flex width={heroW} backgroundImage='url(dev-level/senior.jpg)' backgroundPosition='50% 80%' backgroundRepeat='no-repeat' minH={carouselMinH} align='flex-start' justify='center'>
+              <Flex width={heroW} backgroundImage='url(/dev-level/senior.jpg)' backgroundPosition='50% 80%' backgroundRepeat='no-repeat' minH={carouselMinH} align='flex-start' justify='center'>
                 <Text
                   mt='150px'
                   as='h3'  

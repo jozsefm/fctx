@@ -67,7 +67,7 @@ const ColLower = styled.div`
   margin: 0px auto;
 `
 const ColLowerHeader = styled.h3`
-  color: var(--color);
+  color: const(--color);
   font-size: 20px;
   line-height: 28px;
   font-weight: 500;
@@ -121,6 +121,7 @@ export default function Index() {
   const [ Benefits, setBelowFold4 ] = useState(null)
   const [ Pricing, setBelowFold5 ] = useState(null)
   const [ About, setBelowFold6 ] = useState(null)
+  const [ prodSenseDelay, setProdSenseDelay ] = useState(2100)
   const { user } = useContext(UserContext)
   const { setBgView } = useContext(BackgroundContext)
   const router = useRouter()
@@ -130,6 +131,19 @@ export default function Index() {
     if (user.loggedIn) {
       router.push('/home')
     } else {
+
+      const myElement = document.getElementById('prod-sense')
+      const bounding = myElement.getBoundingClientRect()
+      const myElementHeight = myElement.offsetHeight
+      const myElementWidth = myElement.offsetWidth
+
+      if (!(bounding.top >= -myElementHeight 
+        && bounding.left >= -myElementWidth
+        && bounding.right <= (window.innerWidth || document.documentElement.clientWidth) + myElementWidth
+        && bounding.bottom <= (window.innerHeight || document.documentElement.clientHeight) + myElementHeight)) {
+          setProdSenseDelay(null) // not in viewport
+      }
+      
 
       const Component2 = dynamic(
         () => import('../components/indexParts/Skills'),
@@ -361,8 +375,8 @@ export default function Index() {
                 </div>
               </Fade>
             </Flex>
-            <Flex className='animation-content' display={mobileDisplay} sx={iconSX}>
-              <Fade className='transition' direction='left' triggerOnce duration={400} delay={2100}>
+            <Flex id='prod-sense' className='animation-content' display={mobileDisplay} sx={iconSX}>
+              <Fade className='transition' direction='left' triggerOnce duration={400} delay={prodSenseDelay}>
                 <div>
                   <SecondCol>
                     <ColUpper>
