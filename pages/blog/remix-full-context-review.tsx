@@ -1848,11 +1848,12 @@ export default function RemixReview() {
           to offer a better user experience with low development effort.
         </Paragraph>
         <Paragraph minorNext>
-          <b>Local development</b>: Remix itself provides an efficient feedback loop with hot-reloading both the server and client bundles
+          <b>Local development</b>: Remix itself provides an efficient feedback loop with live-reloading both the server and client bundles
           but it comes with a few <ExternalLink href='https://remix.run/docs/en/v1/other-api/serve'>inconveniences</ExternalLink>, specifically
           about module-side effects remaining in place on the server after file changes. You might have to roll your own dev setup to restart the whole server
-          when you need such side effects to rerun on code updates.
-          To have hot-reload with Sass, Less or any CSS precompiler, you need to manually set up a change watcher and direct the output into the project.
+          when you need such side effects to rerun on code updates. Also notice that live reload is not HMR/fast refresh, all your in-browser state is
+          lost after each update.
+          To have live-reload with Sass, Less or any CSS precompiler, you need to manually set up a change watcher and direct the output into the project.
           Debugging the server code had some <ExternalLink href='https://gist.github.com/kiliman/a9d7c874af03369a1d105a92560d89e9'>quirks</ExternalLink> but
           seems to be working fine with the standard Node.js tools now.
           Based on the deployment target, however, your development experience can change considerably as you will depend on
