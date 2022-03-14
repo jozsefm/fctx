@@ -38,7 +38,7 @@ export default function BelowFold1() {
               date="3 TIPs"
               contentStyle={{ borderTop: '3px solid rgb(193, 255, 229)' }}
               iconStyle={{ background: 'rgb(193, 255, 229)', color: '#fff' }}
-              icon={<Image src='/timeline/strategy.svg' h='auto' w='68%' pos='relative' top='17%' left='17%' />}
+              icon={<Image src='/img/timeline/strategy.svg' h='auto' w='68%' pos='relative' top='17%' left='17%' />}
             >
               <h3 className="vertical-timeline-element-title">The Birth Of The Software</h3>
               <h4 className="vertical-timeline-element-subtitle">Domain: Money</h4>

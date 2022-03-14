@@ -23,7 +23,7 @@ const postSEO = {
     type: 'article',
     images: [
       {
-        url: 'https://www.fullcontextdevelopment.com/blog/social/remix-review.png',
+        url: 'https://www.fullcontextdevelopment.com/img/blog/social/remix-review.png',
         width: 1600,
         height: 900,
         alt: 'Remix - Full Context Review',
@@ -172,12 +172,12 @@ const scoreLineW: any = {
 const SubScore = ({ data }) => {
   return (
     <Flex direction={subscoreDir} mb='50px' mt='10px' w={scoreW} p='35px 20px 0 20px' pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' sx={colGap} mx='auto'>
-      <Text as='h4' pos='absolute' pl='10px' top='0' left='0' right='0' fontWeight='400' fontSize='1.05rem' color='#2246c7' lineHeight='38px' bg='#cbdaff'><ChakraImage w='24px' h='24px' src='/blog/review/score.svg' display='inline-block' mr='10px' pos='relative' top='5px' />STAGE {data.stage}. SCORES</Text>
+      <Text as='h4' pos='absolute' pl='10px' top='0' left='0' right='0' fontWeight='400' fontSize='1.05rem' color='#2246c7' lineHeight='38px' bg='#cbdaff'><ChakraImage w='24px' h='24px' src='/img/blog/review/score.svg' display='inline-block' mr='10px' pos='relative' top='5px' />STAGE {data.stage}. SCORES</Text>
       {data.results.map((result, i) => { // index is fine as this is a static list
         return (
           <Flex key={i} w={data.results.length === 1 || result.fullW ? '100%' : scoreLineW} mt='15px' mb='20px'>
             <Flex mr='15px'>
-              <ChakraImage w='40px' h='40px' src={`/blog/review/${result.type.toLocaleLowerCase()}-currency.svg`}/>
+              <ChakraImage w='40px' h='40px' src={`/img/blog/review/${result.type.toLocaleLowerCase()}-currency.svg`}/>
             </Flex>
             <Flex direction='column' w='100%'>
                 <Flex direction='row' h='100%'vb >
@@ -237,7 +237,7 @@ const ScoreSection = ({ data, type }) => {
   return (
     <Flex w={sectionW} minW='280px' mt='15px'>
       <Flex mr='15px'>
-        <ChakraImage w='55px' h='55px' src={`/blog/review/${type.toLocaleLowerCase()}-currency.svg`}/>
+        <ChakraImage w='55px' h='55px' src={`/img/blog/review/${type.toLocaleLowerCase()}-currency.svg`}/>
       </Flex>
       <Flex direction='column' w='100%'>
         <Flex direction='row' h='100%'>
@@ -281,7 +281,7 @@ const Summary = () => {
   return (
     <Flex w={summaryW} minW={summaryMinW} mt='15px'>
       <Flex mr='15px'>
-        <ChakraImage w='60px' h='60px' src={`/blog/remix/final/recommended3.svg`}/>
+        <ChakraImage w='60px' h='60px' src={`/img/blog/remix/final/recommended3.svg`}/>
       </Flex>
       <Flex direction='column' w='100%' wrap='wrap'>
         <Flex direction='row' h='100%'>
@@ -291,31 +291,31 @@ const Summary = () => {
             </Flex>
             <Flex W='100%' align='center' mt='15px' justify='space-between'>
               <Flex w='100%' align='center'>
-                <ChakraImage w='40px' h='40px' src={`/blog/remix/final/global3.svg`} mr='10px'/>
+                <ChakraImage w='40px' h='40px' src={`/img/blog/remix/final/global3.svg`} mr='10px'/>
                 <Text fontWeight='600' fontSize='.8rem'>GLOBAL USER BASE</Text>
               </Flex>
-              <ChakraImage w='25px' h='25px' src={`/blog/remix/final/check.svg`} ml='15px' />
+              <ChakraImage w='25px' h='25px' src={`/img/blog/remix/final/check.svg`} ml='15px' />
             </Flex>
             <Flex W='100%' align='center' mt='15px' justify='space-between'>
               <Flex w='100%' align='center'>
-                <ChakraImage w='40px' h='40px' src={`/blog/remix/final/server2.svg`} mr='10px'/>
+                <ChakraImage w='40px' h='40px' src={`/img/blog/remix/final/server2.svg`} mr='10px'/>
                 <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>DISPLAYED DATA <br /> LIVES ON THE <br /> BACKEND</Text>
               </Flex>
-              <ChakraImage w='25px' h='25px' src={`/blog/remix/final/check.svg`} ml='15px' />
+              <ChakraImage w='25px' h='25px' src={`/img/blog/remix/final/check.svg`} ml='15px' />
             </Flex>
             <Flex W='100%' align='center' mt='15px' justify='space-between'>
               <Flex w='100%' align='center'>
-                <ChakraImage w='40px' h='40px' src={`/blog/remix/final/speed3.svg`} mr='10px'/>
+                <ChakraImage w='40px' h='40px' src={`/img/blog/remix/final/speed3.svg`} mr='10px'/>
                 <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>PERFORMANCE IS <br /> BUSINESS CRITICAL</Text>
               </Flex>
-              <ChakraImage w='25px' h='25px' src={`/blog/remix/final/check.svg`} ml='15px' />
+              <ChakraImage w='25px' h='25px' src={`/img/blog/remix/final/check.svg`} ml='15px' />
             </Flex>
             <Flex W='100%' align='center' mt='15px' justify='space-between'>
               <Flex w='100%' align='center'>    
-                <ChakraImage w='40px' h='40px' src={`/blog/remix/final/targeted1.svg`} mr='10px'/>
+                <ChakraImage w='40px' h='40px' src={`/img/blog/remix/final/targeted1.svg`} mr='10px'/>
                 <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>DYNAMIC / <br /> PERSONALIZED <br /> CONTENT</Text>
               </Flex>
-              <ChakraImage w='25px' h='25px' src={`/blog/remix/final/check.svg`} ml='15px' />
+              <ChakraImage w='25px' h='25px' src={`/img/blog/remix/final/check.svg`} ml='15px' />
             </Flex>
           </Flex>
         </Flex>
@@ -359,7 +359,7 @@ const FinalScore = ({ data }) => {
     <Flex direction={finScoreDir} mb='50px' mt='10px' w={scoreW} p={finScoreP} pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' justify='space-between' sx={colGap} mx='auto'>
       <Flex direction={finScoreDir} pos='absolute' pl='70px' top='0' left='0' right='0' bg='#fff4cb' justify='space-between' minH='55px'>
         <Text as='h4' fontWeight='600' fontSize={finalFs} color='#c76e22' lineHeight={finScoreTextLh} mt={finScoreTextMY}>
-          <ChakraImage w='50px' h='50px' src='/blog/review/final.svg' display='inline-block' pos='absolute' left='10px' top='3px' />
+          <ChakraImage w='50px' h='50px' src='/img/blog/review/final.svg' display='inline-block' pos='absolute' left='10px' top='3px' />
           THE FINAL SCORE: {data.finalScore} IP
         </Text>
         <Text as='h4' fontWeight='500' fontSize='.9rem' color='#c76e22' lineHeight={finScoreTextLh} mr={ownMr} mb={finScoreTextMY}>
@@ -1428,9 +1428,9 @@ export default function RemixReview() {
           Stage 1: Business Idea
         </PostHeading>
         <ImageWrapper>
-          <Image priority layout='fill' src='/blog/remix/idea2.jpg' objectFit='cover' objectPosition='0 57%'/>
+          <Image priority layout='fill' src='/img/blog/remix/idea2.jpg' objectFit='cover' objectPosition='0 57%'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' align='center'>
-            <ChakraImage className='svg' width='90px' height='90px' src='/blog/remix/idea.svg' />
+            <ChakraImage className='svg' width='90px' height='90px' src='/img/blog/remix/idea.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@flo_?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Floriane Vita</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
@@ -1485,9 +1485,9 @@ export default function RemixReview() {
           Stage 2: Business Vision & Mission & Strategy
         </PostHeading>
         <ImageWrapper>
-          <Image priority layout='fill' src='/blog/remix/strategy1.jpg' objectFit='cover' objectPosition='0 91%'/>
+          <Image priority layout='fill' src='/img/blog/remix/strategy1.jpg' objectFit='cover' objectPosition='0 91%'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px' align='center'>
-            <ChakraImage className='svg' width='90px' height='90px' src='/blog/remix/strategy.svg' />
+            <ChakraImage className='svg' width='90px' height='90px' src='/img/blog/remix/strategy.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/photos/people' target='_blank'>People photo created by tirachardz - www.freepik.com</a></ImageContribution>
@@ -1534,9 +1534,9 @@ export default function RemixReview() {
           Stage 3: Organization & Processes
         </PostHeading>
         <ImageWrapper>
-          <Image priority layout='fill' src='/blog/remix/org1.jpg' objectFit='cover' objectPosition='0 57%'/>   
+          <Image priority layout='fill' src='/img/blog/remix/org1.jpg' objectFit='cover' objectPosition='0 57%'/>   
           <Flex pos='relative' zIndex='2' margin='0 auto' align='center'>
-            <ChakraImage className='svg' width='90px' height='90px' src='/blog/remix/org.svg' />
+            <ChakraImage className='svg' width='90px' height='90px' src='/img/blog/remix/org.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@hugorrocha?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Hugo Rocha</a> on <a href="https://unsplash.com/s/photos/sticky?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
@@ -1577,9 +1577,9 @@ export default function RemixReview() {
           Stage 4: Product Strategy & Roadmap
         </PostHeading>
         <ImageWrapper>
-          <Image priority layout='fill' src='/blog/remix/product11.jpg' objectFit='cover' objectPosition='0 49%'/>
+          <Image priority layout='fill' src='/img/blog/remix/product11.jpg' objectFit='cover' objectPosition='0 49%'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px' align='center'>
-            <ChakraImage className='svg' width='90px' height='90px' src='/blog/remix/product.svg' />
+            <ChakraImage className='svg' width='90px' height='90px' src='/img/blog/remix/product.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/vectors/infographic' target='_blank'>Infographic vector created by freepik - www.freepik.com</a></ImageContribution>
@@ -1629,9 +1629,9 @@ export default function RemixReview() {
           Stage 5: Product Design
         </PostHeading>
         <ImageWrapper overlay='#00000066'>
-          <Image priority layout='fill' src='/blog/remix/design2.jpg' objectFit='cover' objectPosition='0 0'/>
+          <Image priority layout='fill' src='/img/blog/remix/design2.jpg' objectFit='cover' objectPosition='0 0'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px' align='center'>
-            <ChakraImage className='svg' width='90px' height='90px' src='/blog/remix/design.svg' />
+            <ChakraImage className='svg' width='90px' height='90px' src='/img/blog/remix/design.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@themephotos?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Theme Photos</a> on <a href="https://unsplash.com/s/photos/design?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
@@ -1670,9 +1670,9 @@ export default function RemixReview() {
           Stage 6: Sofware Design
         </PostHeading>
         <ImageWrapper overlay='#00000087'>
-          <Image priority layout='fill' src='/blog/remix/software1.jpg' objectFit='cover' objectPosition='0 51%'/>
+          <Image priority layout='fill' src='/img/blog/remix/software1.jpg' objectFit='cover' objectPosition='0 51%'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px' align='center'>
-            <ChakraImage className='svg' width='90px' height='90px' src='/blog/remix/software.svg' />
+            <ChakraImage className='svg' width='90px' height='90px' src='/img/blog/remix/software.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/photos/methodology' target='_blank'>Methodology photo created by rawpixel.com - www.freepik.com</a></ImageContribution>
@@ -1766,9 +1766,9 @@ export default function RemixReview() {
           Stage 7: Implementation & QA
         </PostHeading>
         <ImageWrapper >
-          <Image priority layout='fill' src='/blog/remix/impl2.jpg' objectFit='cover' objectPosition='0 85%'/>
+          <Image priority layout='fill' src='/img/blog/remix/impl2.jpg' objectFit='cover' objectPosition='0 85%'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px' align='center'>
-            <ChakraImage className='svg' width='90px' height='90px' src='/blog/remix/implementation.svg' />
+            <ChakraImage className='svg' width='90px' height='90px' src='/img/blog/remix/implementation.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@israelandrxde?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Israel Andrade</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
@@ -1891,9 +1891,9 @@ export default function RemixReview() {
           Stage 8: Delivery
         </PostHeading>
         <ImageWrapper lessBlur>
-          <Image priority layout='fill' src='/blog/remix/dv18.jpg' objectFit='cover' objectPosition='0 35%'/>
+          <Image priority layout='fill' src='/img/blog/remix/dv18.jpg' objectFit='cover' objectPosition='0 35%'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px' align='center'>
-            <ChakraImage className='svg' width='90px' height='90px' src='/blog/remix/delivery.svg' />
+            <ChakraImage className='svg' width='90px' height='90px' src='/img/blog/remix/delivery.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://pixabay.com/illustrations/monitor-binary-binary-system-1307227/' target='_blank'>Binary System image from pixabay.com</a></ImageContribution>
@@ -2035,9 +2035,9 @@ export default function RemixReview() {
           Stage 9: Operation
         </PostHeading>
         <ImageWrapper >
-          <Image priority layout='fill' src='/blog/remix/operation2.jpg' objectFit='cover' objectPosition='0 65%'/>
+          <Image priority layout='fill' src='/img/blog/remix/operation2.jpg' objectFit='cover' objectPosition='0 65%'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px' align='center'>
-            <ChakraImage className='svg' width='90px' height='90px' src='/blog/remix/operation.svg' />
+            <ChakraImage className='svg' width='90px' height='90px' src='/img/blog/remix/operation.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/vectors/internet' target='_blank'>Internet vector created by macrovector - www.freepik.com</a></ImageContribution>
@@ -2197,9 +2197,9 @@ export default function RemixReview() {
           Stage 10: Feedback
         </PostHeading>
         <ImageWrapper >
-          <Image priority layout='fill' src='/blog/remix/feedback.jpg' objectFit='cover' objectPosition='0 13%'/>
+          <Image priority layout='fill' src='/img/blog/remix/feedback.jpg' objectFit='cover' objectPosition='0 13%'/>
           <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px' align='center'>
-            <ChakraImage className='svg' width='90px' height='90px' src='/blog/remix/feedback.svg' />
+            <ChakraImage className='svg' width='90px' height='90px' src='/img/blog/remix/feedback.svg' />
           </Flex>
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/vectors/label' target='_blank'>Label vector created by freepik - www.freepik.com</a></ImageContribution>
@@ -2280,7 +2280,7 @@ export default function RemixReview() {
           Let's do a quick recap of the highest impact properties of the framework than can make or break the case for its adoption.
         </Paragraph>
         <Paragraph bg='#eef9f1' p='12px' mx={proconMx}>
-          <Text fontWeight='bold' fontSize='1.1rem' display='flex' alignItems='center' color='#008357'><ChakraImage src='/blog/review/pro1.svg' w='40px' mr='10px'/>PROS (14)</Text>
+          <Text fontWeight='bold' fontSize='1.1rem' display='flex' alignItems='center' color='#008357'><ChakraImage src='/img/blog/review/pro1.svg' w='40px' mr='10px'/>PROS (14)</Text>
           <Flex justify='flex-start' >
             <OrderedList
               pl='10px'
@@ -2356,7 +2356,7 @@ export default function RemixReview() {
           </Flex>
         </Paragraph>
         <Paragraph bg='#fdf2f2' p='12px' mx={proconMx}>
-          <Text fontWeight='bold' fontSize='1.1rem' display='flex' alignItems='center' color='#b12323'><ChakraImage src='/blog/review/con1.svg' w='35px' mr='15px'/>CONS (8)</Text>
+          <Text fontWeight='bold' fontSize='1.1rem' display='flex' alignItems='center' color='#b12323'><ChakraImage src='/img/blog/review/con1.svg' w='35px' mr='15px'/>CONS (8)</Text>
           <Flex justify='flex-start'>
             <OrderedList
               pl='10px'

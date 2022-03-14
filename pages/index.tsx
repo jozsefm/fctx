@@ -329,7 +329,7 @@ export default function Index() {
                   <FirstCol>
                     <ColUpper>
                       <Box bg='#e4ffee' borderRadius='40px'>
-                        <IconImage alt="The outline of a stylized stack" src={'/stack.svg'} />
+                        <IconImage alt="The outline of a stylized stack" src={'/img/stack.svg'} />
                       </Box>
                     </ColUpper>
                     <ColLower>
@@ -346,7 +346,7 @@ export default function Index() {
                   <FirstCol>
                     <ColUpper>
                       <Box bg='#e4ffee' borderRadius='40px'>
-                        <IconImage alt="The outline of a stylized stack" src={'/stack.svg'} />
+                        <IconImage alt="The outline of a stylized stack" src={'/img/stack.svg'} />
                       </Box>
                     </ColUpper>
                     <ColLower>
@@ -364,7 +364,7 @@ export default function Index() {
                   <SecondCol>
                     <ColUpper>
                       <Box bg='#ffecef' borderRadius='40px'>
-                        <IconImage alt="A standard package box with a badge on it" src={'/product.svg'}/>
+                        <IconImage alt="A standard package box with a badge on it" src={'/img/product.svg'}/>
                       </Box>
                     </ColUpper>
                     <ColLower>
@@ -381,7 +381,7 @@ export default function Index() {
                   <SecondCol>
                     <ColUpper>
                       <Box bg='#ffecef' borderRadius='40px'>
-                        <IconImage alt="A standard package box with a badge on it" src={'/product.svg'}/>
+                        <IconImage alt="A standard package box with a badge on it" src={'/img/product.svg'}/>
                       </Box>
                     </ColUpper>
                     <ColLower>
@@ -399,7 +399,7 @@ export default function Index() {
                   <ThirdCol>
                     <ColUpper>
                       <Box bg='#ecf2ff' borderRadius='40px'>
-                        <IconImage alt="A group of technical people and a handshake" src={'/represent.svg'}/>
+                        <IconImage alt="A group of technical people and a handshake" src={'/img/represent.svg'}/>
                       </Box>
                     </ColUpper>
                     <ColLower>
@@ -416,7 +416,7 @@ export default function Index() {
                   <ThirdCol>
                     <ColUpper>
                       <Box bg='#ecf2ff' borderRadius='40px'>
-                        <IconImage alt="A group of technical people and a handshake" src={'/represent.svg'}/>
+                        <IconImage alt="A group of technical people and a handshake" src={'/img/represent.svg'}/>
                       </Box>
                     </ColUpper>
                     <ColLower>

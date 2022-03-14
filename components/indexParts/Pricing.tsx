@@ -13,7 +13,7 @@ export default function BelowFold5() {
   return (
     <>
       <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='15px 0 15px 0' pos='relative' mb='29'>
-        <Image src='/showcase.png' w='80%' maxW='1000px' mt='50px'/>
+        <Image src='/img/showcase.png' w='80%' maxW='1000px' mt='50px'/>
         <Flex justify='center' align='center' m='50px 0 40px 0' direction='column'>
           <Text textAlign='center' fontSize='1rem' color='gray.800' fontWeight='700' lineHeight='1.1' mb='15px'>
             Get the online book

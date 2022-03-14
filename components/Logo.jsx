@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { Flex, Text, Icon, Box, LinkBox, LinkOverlay } from '@chakra-ui/react'
 import { useContext } from 'react'
 import { MobileContext } from 'contexts/MobileProvider'
-// import Svg from 'public/fullctx-round.svg'
+// import Svg from 'public/img/fullctx-round.svg'
 
 const logoWidths = { sm: '300px' }
 const logoMarginT = ['5px', '5px', null]
@@ -44,7 +44,7 @@ export default function Logo(props) {
         justifyContent='flex-start'
       >
         <Box w={logoSize} pos={logoImgPos} top={bookView ? logoImgTop : null} left='0' mr={logoImgMarginRs} sx={imageStyle}>
-          <Image id='logo' priority src={bookView ? '/fullctx-round-transparent.svg' : '/fullctx-round.svg'} width={45} height={45} alt='The logo of full context development. A frame that represents the context sorrounding development.'/>
+          <Image id='logo' priority src={bookView ? '/img/fullctx-round-transparent.svg' : '/img/fullctx-round.svg'} width={45} height={45} alt='The logo of full context development. A frame that represents the context sorrounding development.'/>
         </Box>
         <Text
           display={logoTextDisplay}

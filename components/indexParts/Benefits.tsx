@@ -121,27 +121,27 @@ export default function BelowFold4() {
         </Text>
         <Box display={mobileDisplay} mb='60px' pos='relative'>
           <Box display={mobileDisplay} minH='1500px' minW='100%' >
-            <Image src='/roadmap/steps-mobile.png' />
+            <Image src='/img/roadmap/steps-mobile.png' />
           </Box>
           <Box display={mobileDisplay} minH='1500px' minW='100%' pos='absolute' zIndex='-4' left='0' top='0' >
             <IO w='100%' position='relative' align='flex-end'>
               <RevealPath duration={8} direction='horizontal'>
                 <Flex minW='100%' h='100%' bg='white' zIndex='1' />
               </RevealPath>
-              <Image src='/roadmap/path-mobile.png' />
+              <Image src='/img/roadmap/path-mobile.png' />
             </IO>
           </Box>
         </Box>
         <Box display={desktopDisplay}>
           <Flex direction={'row'} w='100%' pos='absolute' left='0' zIndex='-1' justify='space-between' px='5%' maxW='1920px' top='-130px'>
-            <Image src='/roadmap/steps-desktop.png' />
+            <Image src='/img/roadmap/steps-desktop.png' />
           </Flex>
           <Flex direction={'row'} w='100%' pos='absolute' left='0' zIndex='-4' justify='space-between' px='5%' maxW='1920px' top='-130px'>
             <IO w='100%' position='relative' align='flex-end'>
               <RevealPath duration={4}>
                 <Flex minW='100%' h='100%' bg='white' zIndex='1' />
               </RevealPath>
-              <Image src='/roadmap/path-desktop.png' />
+              <Image src='/img/roadmap/path-desktop.png' />
             </IO>
           </Flex>
         </Box>
@@ -230,7 +230,7 @@ export default function BelowFold4() {
         >
           <Flex w='100%' minH={carouselMinH}>
             <Flex direction={heroColDir} maxW='100%' minH={carouselMinH} w='100%' justify='space-between' align='center' pos='relative'>
-              <Flex width={heroW} backgroundImage='url(/dev-level/senior.jpg)' backgroundPosition='50% 80%' backgroundRepeat='no-repeat' minH={carouselMinH} align='flex-start' justify='center'>
+              <Flex width={heroW} backgroundImage='url(/img/senior.jpg)' backgroundPosition='50% 80%' backgroundRepeat='no-repeat' minH={carouselMinH} align='flex-start' justify='center'>
                 <Text
                   mt='150px'
                   as='h3'  

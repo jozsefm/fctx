@@ -173,7 +173,7 @@ export default function RemixAtAGlance({ scores, total }) {
     <Flex w='100%' h='auto' direction='column' borderRadius={br} border={border} bg={bg} px='20px' py='10px' >
       <Box id='glance' position='relative' top='-90px' as='span'></Box>
       <Text as='p' textAlign='start' fontWeight='700' lineHeight='1.05' mb='15px' w='100%' display='flex' alignItems='center' justifyContent='center' flexWrap='wrap' sx={headerSx}>
-        <ChakraImage w={imgS} h={imgS} src='/blog/review/glance.svg' display='inline-block' mr='15px' />
+        <ChakraImage w={imgS} h={imgS} src='/img/blog/review/glance.svg' display='inline-block' mr='15px' />
         <Text w={glanceW} fontSize={headlineFs} textTransform='uppercase'>At a glance</Text>
         <Text w={totalW} fontSize={totalFs} textTransform='uppercase' textAlign={totalTA} pb={pb} borderBottom={totalBB} minW='308px'>Total Impact: {total.finalScore}</Text>
       </Text>
@@ -181,7 +181,7 @@ export default function RemixAtAGlance({ scores, total }) {
         {types.map(type => {
           return (
             <Flex w='calc(100% / 5.5)' minW='94px' align='center' justify='center' key={type}>
-              <ChakraImage w='40px' h='40px' src={`/blog/review/${type.toLocaleLowerCase()}-currency.svg`} />
+              <ChakraImage w='40px' h='40px' src={`/img/blog/review/${type.toLocaleLowerCase()}-currency.svg`} />
               <Text ml='6px' fontWeight='bold'>{total[type].total}</Text>
             </Flex>
           )

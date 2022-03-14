@@ -150,7 +150,7 @@ export const Feedback = ({ chapter, loggedIn = false, footer = false }) => {
           {loggedIn && <Link
             href='https://discord.com/channels/720263958262710332'
             target='_blank'
-            bg={`url(/discord-dark.svg) 50% no-repeat`}
+            bg={`url(/img/discord-dark.svg) 50% no-repeat`}
             w='99px'
             h='27px'
             backgroundSize='88px 27px'

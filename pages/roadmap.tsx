@@ -89,7 +89,7 @@ const btnsMW: any = {
 }
 const bgImg: any = {
   base: null,
-  md: "url(/demo-dark.png)"
+  md: "url(/img/demo-dark.png)"
 }
 const btnsMt: any = {
   base: '30px',
@@ -147,7 +147,7 @@ export default function Roadmap() {
         overflowX='hidden'
       >
         <Flex minH='300px' w='180%' pos='absolute' left='-38%' top='6%' zIndex='-2' display={mobileDisplay}>
-          <Image layout='fill' objectFit='cover' objectPosition='0 0' src='/demo-dark.png' />
+          <Image layout='fill' objectFit='cover' objectPosition='0 0' src='/img/demo-dark.png' />
         </Flex>
         <Flex maxW={descWrpMW} w={descWrpW} m={layout1ColM} bg={descWrpBg} minH='calc(100vh - 91px)' align='center' justify='center'>
           <Flex display={mobileDisplay} w='100%' h='190px' pos='absolute' top='200px' left='0' backgroundImage='linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 1)100%)' zIndex='-1'/> 
@@ -184,11 +184,11 @@ export default function Roadmap() {
               <Flex direction={imgGridDir} w='100%' justify='space-between' mb='80px' align='center'>
                 <ButtonGroup size='md' isAttached colorScheme='blue' variant='outline'>
                   <Button onClick={openViewer2} leftIcon={<Icon as={GoDeviceDesktop} />} mr='-px' borderColor='#5686ff' color='#5686ff'>View Desktop</Button>
-                  <IconButton as='a' href='/roadmap/desktop/code-to-money-roadmap-v.0.0.1-lq.png' download='code-to-money-roadmap-v.0.0.1-lq.png' aria-label='Directly download the code to money roadmap desktop image' icon={<DownloadIcon />} borderColor='#5686ff' color='#5686ff'/>
+                  <IconButton as='a' href='/img/roadmap/desktop/code-to-money-roadmap-v.0.0.1-lq.png' download='code-to-money-roadmap-v.0.0.1-lq.png' aria-label='Directly download the code to money roadmap desktop image' icon={<DownloadIcon />} borderColor='#5686ff' color='#5686ff'/>
                 </ButtonGroup>
                 <ButtonGroup size='md' isAttached colorScheme='blue' variant='outline'>
                   <Button onClick={openViewer4} leftIcon={<Icon as={ImMobile2} />} mr='-px' borderColor='#5686ff' color='#5686ff'>View Mobile</Button>
-                  <IconButton as='a' href='/roadmap/mobile/code-to-money-roadmap-v.0.0.1-mobile-lq.png' download='code-to-money-roadmap-v.0.0.1-mobile-lq.png' aria-label='Directly download the code to money roadmap mobile image' icon={<DownloadIcon />} borderColor='#5686ff' color='#5686ff'/>
+                  <IconButton as='a' href='/img/roadmap/mobile/code-to-money-roadmap-v.0.0.1-mobile-lq.png' download='code-to-money-roadmap-v.0.0.1-mobile-lq.png' aria-label='Directly download the code to money roadmap mobile image' icon={<DownloadIcon />} borderColor='#5686ff' color='#5686ff'/>
                 </ButtonGroup>
               </Flex>  
             </Flex>
@@ -197,11 +197,11 @@ export default function Roadmap() {
               <Flex direction={imgGridDir} w='100%' justify='space-between' mb='80px' align='center'>
                 <ButtonGroup size='sm' isAttached colorScheme='blue' variant='outline' mb='20px'>
                   <Button onClick={openViewer2} leftIcon={<Icon as={GoDeviceDesktop} />} mr='-px' borderColor='#5686ff' color='#5686ff'>View Desktop</Button>
-                  <IconButton as='a' href='/roadmap/desktop/code-to-money-roadmap-v.0.0.1-lq.png' download='code-to-money-roadmap-v.0.0.1-lq.png' aria-label='Directly download the code to money roadmap desktop image' icon={<DownloadIcon />} borderColor='#5686ff' color='#5686ff'/>
+                  <IconButton as='a' href='/img/roadmap/desktop/code-to-money-roadmap-v.0.0.1-lq.png' download='code-to-money-roadmap-v.0.0.1-lq.png' aria-label='Directly download the code to money roadmap desktop image' icon={<DownloadIcon />} borderColor='#5686ff' color='#5686ff'/>
                 </ButtonGroup>
                 <ButtonGroup size='sm' isAttached colorScheme='blue' variant='outline'>
                   <Button onClick={openViewer4} leftIcon={<Icon as={ImMobile2} />} mr='-px' borderColor='#5686ff' color='#5686ff'>View Mobile</Button>
-                  <IconButton as='a' href='/roadmap/mobile/code-to-money-roadmap-v.0.0.1-mobile-lq.png' download='code-to-money-roadmap-v.0.0.1-mobile-lq.png' aria-label='Directly download the code to money roadmap mobile image' icon={<DownloadIcon />} borderColor='#5686ff' color='#5686ff'/>
+                  <IconButton as='a' href='/img/roadmap/mobile/code-to-money-roadmap-v.0.0.1-mobile-lq.png' download='code-to-money-roadmap-v.0.0.1-mobile-lq.png' aria-label='Directly download the code to money roadmap mobile image' icon={<DownloadIcon />} borderColor='#5686ff' color='#5686ff'/>
                 </ButtonGroup>
               </Flex>  
             </Flex>
@@ -210,7 +210,7 @@ export default function Roadmap() {
         <ReactViewer
           visible={viewer2Open}
           onClose={closeViewer2}
-          images={[{ src: '/roadmap/desktop/code-to-money-roadmap-v.0.0.1-lq.png', downloadUrl: '/roadmap/desktop/code-to-money-roadmap-v.0.0.1-lq.png' }]}
+          images={[{ src: '/img/roadmap/desktop/code-to-money-roadmap-v.0.0.1-lq.png', downloadUrl: '/img/roadmap/desktop/code-to-money-roadmap-v.0.0.1-lq.png' }]}
           noNavbar
           changeable={false}
           zoomSpeed={0.7}
@@ -224,7 +224,7 @@ export default function Roadmap() {
         <ReactViewer
           visible={viewer4Open}
           onClose={closeViewer4}
-          images={[{ src: '/roadmap/mobile/code-to-money-roadmap-v.0.0.1-mobile-lq.png', downloadUrl: '/roadmap/mobile/code-to-money-roadmap-v.0.0.1-mobile-lq.png' }]}
+          images={[{ src: '/img/roadmap/mobile/code-to-money-roadmap-v.0.0.1-mobile-lq.png', downloadUrl: '/img/roadmap/mobile/code-to-money-roadmap-v.0.0.1-mobile-lq.png' }]}
           noNavbar
           changeable={false}
           zoomSpeed={0.7}

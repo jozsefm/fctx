@@ -863,7 +863,7 @@ export default function Signup() {
                 <Icon as={IoShieldCheckmarkOutline} fontSize={isMobile ? '1.8rem' : '2.5rem'} mr='6px' /> Pay securely using our partner
                 </Heading>
               <Link href='https://paddle.com' target='_blank' mb={isMobile ? '5px' : '33px'} minH='45px'>
-                <Image src='/paddle.svg' width={isMobile ? '85px' : '120px'}/>
+                <Image src='/img/paddle.svg' width={isMobile ? '85px' : '120px'}/>
               </Link>
               <PaddleWrapper className="paddle-checkout" minW={paddleMinW} w={paddleW} boxShadow={isMobile ? '4px 4px 15px 0px #484848' : signupFormBoxShadows} mb={isMobile ? '200px' : '80px'} hideContent={paddleLoading} pos='relative'>
                 {paddleLoading ? <Flex

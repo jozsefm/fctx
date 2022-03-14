@@ -147,7 +147,7 @@ const generateNodeTextComponent = (description?) => {
     {loggedIn ? <>
       <Text>{description || DESCRIPTION}</Text>
       <Image
-        src='/under-dev.svg'
+        src='/img/under-dev.svg'
         width={400}
         height={400}
         alt='Image of busy developer coding'
@@ -729,7 +729,7 @@ const generateTextComponent = (description?) => {
     {loggedIn ? <>
       <Text>{description || DESCRIPTION}</Text>
       <Image
-        src='/under-dev.svg'
+        src='/img/under-dev.svg'
         width={400}
         height={400}
         alt='Image of busy developer coding'

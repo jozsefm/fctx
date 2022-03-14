@@ -93,7 +93,7 @@ export default function BelowFold6() {
       <Flex direction={colDir} w='100%' align='flex-start' mt='30px' justify='center' p='15px 0 15px 0' bg='#fff' color='rgb(55, 65, 81)' maxW='1350px'>
         <Flex direction='column' align='flex-start' w={imgColW} m={imgM}>
           <Box width={imgW} height={imgH} mt='25px' pos='relative'>
-            <Image layout='fill' priority src='/joe.jpg' alt='A Picture of Joe the author - he looks handsome and radiates of development expertiese. Sadly that is a joke.'/>
+            <Image layout='fill' priority src='/joe-face.jpg' alt='A Picture of Joe the author - he looks handsome and radiates of development expertiese. Sadly that is a joke.'/>
           </Box>
         </Flex>
         <Flex direction='column' w={introW} ml={earlyMl} mt={aboutMt} mr={earlyMr}>

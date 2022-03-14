@@ -213,7 +213,7 @@ const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, bookView, i
         {isMobile && <ChevronRightIcon pos='absolute' top='0' />}
         <Text
           ml={isMobile ? '12px' : null}
-          bg={`url(/discord${isMobile || atTop || bookView || (isOnStickyPage && user.loggedIn) ? '' : '-dark'}.svg) 50% no-repeat`}
+          bg={`url(/img/discord${isMobile || atTop || bookView || (isOnStickyPage && user.loggedIn) ? '' : '-dark'}.svg) 50% no-repeat`}
           w='99px'
           h='27px'
           backgroundSize='88px 27px'

@@ -152,7 +152,7 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, chil
               <Image
                 borderRadius='full'
                 boxSize='40px'
-                src='/joe2.jpg'
+                src='/img/joe2.jpg'
                 alt={`Avatar of Joe`}
                 mr='5px'
               />

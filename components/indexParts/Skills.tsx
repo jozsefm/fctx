@@ -161,7 +161,7 @@ export default function BelowFold2() {
               <Text fontSize={skillFs} lineHeight='5rem' color='#61dd8d14' fontWeight='bold' mr='30px' pos='relative' left={skill1Left} top='10px'>#1</Text>
             </Flex>
             <Flex w='80px' pos='absolute' left={imgLeft} top={imgTop} bottom={imgBottom}>
-              <Image src='/skills/analyze.svg' w='80px'/>
+              <Image src='/img/skills/analyze.svg' w='80px'/>
             </Flex>
             <Flex w='auto' ml={descMl}>
               <Text fontSize='2.5rem' color='#61dd8d' fontWeight='bold' mr={descMr} w={descW} textAlign={descTexA} textShadow='0px 0px 7px #068734'>Analyze</Text>
@@ -177,7 +177,7 @@ export default function BelowFold2() {
               <Text fontSize={skillFs} lineHeight='5rem' color='#ff436114' fontWeight='bold' mr='30px' pos='relative' left={skill2Left} top='10px'>#2</Text>
             </Flex>
             <Flex w='80px' pos='absolute' left={imgLeft} top={imgTop} bottom={imgBottom}>
-              <Image src='/skills/eval.svg' w='80px'/>
+              <Image src='/img/skills/eval.svg' w='80px'/>
             </Flex>
             <Flex w='auto' ml={descMl}>
               <Text fontSize='2.5rem' color='#ff4361' fontWeight='bold' mr={descMr} w={descW} textAlign={descTexA} textShadow='0px 0px 7px #8f1629'>Evaluate</Text>
@@ -193,7 +193,7 @@ export default function BelowFold2() {
               <Text fontSize={skillFs} lineHeight='5rem' color='#5686ff14' fontWeight='bold' mr='30px' pos='relative' left={skill3Left} top='10px'>#3</Text>
             </Flex>
             <Flex w='80px' pos='absolute' left={imgLeft} top={imgTop} bottom={imgBottom}>
-              <Image src='/skills/align.svg'/>
+              <Image src='/img/skills/align.svg'/>
             </Flex>
             <Flex w='auto' ml={descMl}>
               <Text fontSize='2.5rem' color='#5686ff' fontWeight='bold' mr={descMr} w={descW} textAlign={descTexA} textShadow='0px 0px 7px #0d52ff'>Align</Text>

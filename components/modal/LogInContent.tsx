@@ -151,7 +151,7 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
       <ModalHeader>
         <ModalCloseButton />
         <HStack justify='center' >
-          <Image src='/fullctx-full.svg'
+          <Image src='/img/fullctx-full.svg'
             alt='The logo of full context development. A frame that represents the context sorrounding development.'
             width={22}
             height={22}
