@@ -12,26 +12,28 @@ export default function LocalSession({ children }) {
   
   useEffect(() => {
     const pulse = window.sessionStorage.getItem('pulse') === 'true'
-
+    
     const skip = skipPath.reduce((acc, path) => {
       if (acc) {
         return acc
       }
       return router.pathname.startsWith(path)
     }, false)
-
-    if (!pulse && !skip) {
+    
+    if (!pulse) {
       setCookies()
-  
-      heartbeat()
-        .then(({ loggedIn }) => {
-          if (loggedIn !== 'keep') {
-            loggedIn === true ? setLoggedIn(true) : setLoggedOut(false, false)
-          }
-        })
-        .finally(() => {
-          window.sessionStorage.setItem('pulse', 'true')
-        })
+      
+      if (!skip) {
+        heartbeat()
+          .then(({ loggedIn }) => {
+            if (loggedIn !== 'keep') {
+              loggedIn === true ? setLoggedIn(true) : setLoggedOut(false, false)
+            }
+          })
+          .finally(() => {
+            window.sessionStorage.setItem('pulse', 'true')
+          })
+      }
     }
   }, [])
 
