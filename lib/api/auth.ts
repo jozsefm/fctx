@@ -33,7 +33,7 @@ export const authHandler = async (hash, logger) => {
       })
     } catch (error) {
       await logger.send({ message: `Failed to fetch checkout data from Paddle`, error })
-      return res.status(500).json({ message: `022 -- Database error while logging in` })
+      return { status: 500, message: '022 -- Database error while logging in' }
     }
 
     let response
@@ -41,7 +41,7 @@ export const authHandler = async (hash, logger) => {
       response = await result.json()
     } catch (error) {
       await logger.send({ message: `Failed to parse checkout data from Paddle`, error })
-      return res.status(500).json({ message: `022 -- Database error while logging in` })
+      return { status: 500, message: '022 -- Database error while logging in' }
     }
 
     if (response?.order?.customer?.email === email) {
@@ -50,10 +50,10 @@ export const authHandler = async (hash, logger) => {
         await logger.send({ message: `Confirmed user at login` })
       } else {
         await logger.send({ message: `checkoutId not found in DB`, severity: 'ERROR' })
-        return res.status(500).json({ message: `022 -- Database error while logging in` })
+        return { status: 500, message: '022 -- Database error while logging in' }
       }
     } else {
-      return res.status(400).json({ message: `023 -- Failed to log in` })
+      return { status: 400, message: '023 -- Failed to log in' }
     }
   }
 
