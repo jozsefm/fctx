@@ -9,7 +9,7 @@ import NextLink from 'next/link'
 import Head from 'next/head'
 import { MobileContext } from 'contexts/MobileProvider'
 import RemixAtAGlance from 'components/summaries/RemixSummary'
-import { stage10score, stage1score, stage2score, stage3score, stage4score, stage5score, stage6score, stage7score, stage8score, stage9score } from 'constants/scores/remix'
+import { finalRemixStats, remixScores, stage10score, stage1score, stage2score, stage3score, stage4score, stage5score, stage6score, stage7score, stage8score, stage9score } from 'constants/scores/remix'
 import dynamic from 'next/dynamic'
 
 const postSEO = {
@@ -91,115 +91,13 @@ const ToCItem = ({children, href}) => {
 
 const linkTransition = 'color 0.2s ease-out'
 
-const baseStat = {
-  total: 0,
-  min: Number.POSITIVE_INFINITY,
-  max: Number.NEGATIVE_INFINITY,
-  average: 0,
-  count: 0,
-  ownTotal: 0,
-  ownMin: Number.POSITIVE_INFINITY,
-  ownMax: Number.NEGATIVE_INFINITY,
-  ownAverage: 0,
-  ownCount: 0,
-}
-
-const scores = [stage1score, stage2score, stage3score, stage4score, stage5score, stage6score, stage7score, stage8score, stage9score, stage10score]
-
-const finalStats = scores.reduce((totalStats, stageScores) => {
-  const combinedStats = stageScores.results
-    .reduce((currentStats, result, i) => {
-
-      currentStats[result.type] = result.scores
-        .reduce((combinedScore, score) => {
-          combinedScore.count++
-          combinedScore.total += score.value
-
-          if (score.value < combinedScore.min) {
-            combinedScore.min = score.value
-          }
-
-          if (score.value > combinedScore.max) {
-            combinedScore.max = score.value
-          }
-
-          combinedScore.average = (combinedScore.average * i + score.value) / (i + 1)
-
-          if (score['own']) {
-            combinedScore.ownCount++
-            combinedScore.ownTotal += score.value
-
-            if (score.value < combinedScore.ownMin) {
-              combinedScore.ownMin = score.value
-            }
-            
-            if (score.value > combinedScore.ownMax) {
-              combinedScore.ownMax = score.value
-            }
-
-            combinedScore.ownAverage = (combinedScore.ownAverage * (combinedScore.ownCount - 1) + score.value) / combinedScore.ownCount
-          }
-
-          return combinedScore
-        }, { ...baseStat })
-      
-      return currentStats
-    }, {})
-
-    Object.keys(combinedStats).forEach((type) => {
-      const total = totalStats[type]
-      const combined = combinedStats[type]
-      
-      total.count += combined.count
-      total.total += combined.total
-
-      if (combined.min < total.min) {
-        total.min = combined.min
-      }
-
-      if (combined.max > total.max) {
-        total.max = combined.max
-      }
-
-      total.average = (total.average * (total.count - 1) + combined.average) / total.count
-
-      totalStats.finalScore += combined.total
-
-      if (combined.ownTotal) {
-        total.ownCount += combined.ownCount
-        total.ownTotal += combined.ownTotal
-
-        if (combined.ownMin < total.ownMin) {
-          total.ownMin = combined.ownMin
-        }
-
-        if (combined.ownMax > total.ownMax) {
-          total.ownMax = combined.ownMax
-        }
-
-        total.ownAverage = (total.ownAverage * (total.ownCount - 1) + combined.ownAverage) / total.ownCount
-
-        totalStats.ownFinalScore += combined.ownTotal
-      }
-    })
-
-    return totalStats
-  }, {
-    PR: { ...baseStat, count: 0 },
-    BO: { ...baseStat, count: 0 },
-    CX: { ...baseStat, count: 0 },
-    UT: { ...baseStat, count: 0 },
-    CO: { ...baseStat, count: 0 },
-    finalScore: 0,
-    ownFinalScore: 0
-})
-
 export default function RemixReview() {
   const [ rerender, forceRerender ] = useState(false)
   const { isMobile } = useContext(MobileContext)
   const desktopToc = useRef()
   const mobileToc = useRef()
-  const [ Content, setContent ] = useState(null)
+  const [ Meme, setMeme ] = useState(null)
+  const [ RemixRun, setRemixRun ] = useState(null)
 
   const tocTarget = useMemo(() => {
     return isMobile ? mobileToc.current : desktopToc.current
@@ -212,8 +110,8 @@ export default function RemixReview() {
       forceRerender(true)
     }
 
-    const Content = dynamic(
-      () => import('../../components/reviews/remixContent'),
+    const Meme = dynamic(
+      () => import('../../components/reviews/remix/Meme'),
       { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
           <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
         </Flex>,
@@ -221,7 +119,18 @@ export default function RemixReview() {
       },
     )
 
-    setContent(() => <Content />)
+    setMeme(() => <Meme />)
+    
+    const RemixRun = dynamic(
+      () => import('../../components/reviews/remix/RemixRun'),
+      { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
+          <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+        </Flex>,
+        ssr: false
+      },
+    )
+
+    setRemixRun(() => <RemixRun />)
   }, [])
 
   return (
@@ -245,7 +154,7 @@ export default function RemixReview() {
         <script src="/scripts/theme-dark.js"></script>
       </Head>
       <>
-        <RemixAtAGlance scores={scores} total={finalStats} />
+        <RemixAtAGlance scores={remixScores} total={finalRemixStats} />
         <Box w='100%' mt='50px'>
           <Flex ref={desktopToc} display={tocContainerDesktopDisplay} w={tocW} h='435px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
           <PostHeading id='about' postStarter>
@@ -320,7 +229,74 @@ export default function RemixReview() {
             </>
           </ToC>
         </Box>
-        {Content}
+        {Meme}
+        <PostHeading id='remix'>
+          What is Remix Run?
+        </PostHeading>
+        {RemixRun}
+        <PostHeading id='framework'>
+          The core framework design
+        </PostHeading>
+
+        <PostHeading id='review'>
+          The review method
+        </PostHeading>
+
+        <PostHeading id='idea' mt='15px'>
+          Stage 1: Business Idea
+        </PostHeading>
+
+        <PostHeading id='strategy' mt='15px'>
+          Stage 2: Business Vision & Mission & Strategy
+        </PostHeading>
+
+        <PostHeading id='orgproc'>
+          Stage 3: Organization & Processes
+        </PostHeading>
+
+        <PostHeading id='product'>
+          Stage 4: Product Strategy & Roadmap
+        </PostHeading>
+
+        <PostHeading id='design'>
+          Stage 5: Product Design
+        </PostHeading>
+
+        <PostHeading id='software'>
+          Stage 6: Sofware Design
+        </PostHeading>
+
+        <PostHeading id='implementation'>
+          Stage 7: Implementation & QA
+        </PostHeading>
+
+        <PostHeading id='delivery'>
+          Stage 8: Delivery
+        </PostHeading>
+
+        <PostHeading id='operation'>
+          Stage 9: Operation
+        </PostHeading>
+
+        <PostHeading id='feedback'>
+          Stage 10: Feedback
+        </PostHeading>
+
+        <PostHeading id='procon'>
+          Pros &amp; Cons
+        </PostHeading>
+
+        <PostHeading id='score'>
+          Final Score
+        </PostHeading>
+
+        <PostHeading id='impact'>
+          Business Impact
+        </PostHeading>
+
+        <PostHeading id='conclusions' mt='20px'>
+          Conclusions
+        </PostHeading>
       </>
     </PostLayout>
   )

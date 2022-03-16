@@ -61,7 +61,7 @@ export const Paragraph = ({children, display = null, postStarter, minorNext, upd
 
 export const PostHeading = ({children, as = 'h2', display = null, id = null, postStarter, ...rest}: {children: any, as?: any, display?: any, id?: any, postStarter?: boolean} & TextProps) => {
   return (
-    <Text {...rest} textAlign='start' fontSize={postHeadingFs} fontWeight='700' lineHeight='1.05' mb='15px' w={postStarter ? starterTextW : '100%'} as={as} display={display} px={headingPl}>
+    <Text {...rest} textAlign='start' fontSize={postHeadingFs} fontWeight='700' lineHeight='1.05' mb='15px' w={postStarter ? starterTextW : '100%'} as={id ? 'a' : as} display={display} px={headingPl} href={id? `#${id}` : null}>
       {id ? <Box id={id} position='relative' top='-90px'/> : null}
       {children}
     </Text>

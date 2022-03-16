@@ -489,3 +489,106 @@ export const stage10score = {
     },
   ]
 }
+
+const baseStat = {
+  total: 0,
+  min: Number.POSITIVE_INFINITY,
+  max: Number.NEGATIVE_INFINITY,
+  average: 0,
+  count: 0,
+  ownTotal: 0,
+  ownMin: Number.POSITIVE_INFINITY,
+  ownMax: Number.NEGATIVE_INFINITY,
+  ownAverage: 0,
+  ownCount: 0,
+}
+
+export const remixScores = [stage1score, stage2score, stage3score, stage4score, stage5score, stage6score, stage7score, stage8score, stage9score, stage10score]
+
+export const finalRemixStats = remixScores.reduce((totalStats, stageScores) => {
+  const combinedStats = stageScores.results
+    .reduce((currentStats, result, i) => {
+
+      currentStats[result.type] = result.scores
+        .reduce((combinedScore, score) => {
+          combinedScore.count++
+          combinedScore.total += score.value
+
+          if (score.value < combinedScore.min) {
+            combinedScore.min = score.value
+          }
+
+          if (score.value > combinedScore.max) {
+            combinedScore.max = score.value
+          }
+
+          combinedScore.average = (combinedScore.average * i + score.value) / (i + 1)
+
+          if (score['own']) {
+            combinedScore.ownCount++
+            combinedScore.ownTotal += score.value
+
+            if (score.value < combinedScore.ownMin) {
+              combinedScore.ownMin = score.value
+            }
+            
+            if (score.value > combinedScore.ownMax) {
+              combinedScore.ownMax = score.value
+            }
+
+            combinedScore.ownAverage = (combinedScore.ownAverage * (combinedScore.ownCount - 1) + score.value) / combinedScore.ownCount
+          }
+
+          return combinedScore
+        }, { ...baseStat })
+      
+      return currentStats
+    }, {})
+
+    Object.keys(combinedStats).forEach((type) => {
+      const total = totalStats[type]
+      const combined = combinedStats[type]
+      
+      total.count += combined.count
+      total.total += combined.total
+
+      if (combined.min < total.min) {
+        total.min = combined.min
+      }
+
+      if (combined.max > total.max) {
+        total.max = combined.max
+      }
+
+      total.average = (total.average * (total.count - 1) + combined.average) / total.count
+
+      totalStats.finalScore += combined.total
+
+      if (combined.ownTotal) {
+        total.ownCount += combined.ownCount
+        total.ownTotal += combined.ownTotal
+
+        if (combined.ownMin < total.ownMin) {
+          total.ownMin = combined.ownMin
+        }
+
+        if (combined.ownMax > total.ownMax) {
+          total.ownMax = combined.ownMax
+        }
+
+        total.ownAverage = (total.ownAverage * (total.ownCount - 1) + combined.ownAverage) / total.ownCount
+
+        totalStats.ownFinalScore += combined.ownTotal
+      }
+    })
+
+    return totalStats
+  }, {
+    PR: { ...baseStat, count: 0 },
+    BO: { ...baseStat, count: 0 },
+    CX: { ...baseStat, count: 0 },
+    UT: { ...baseStat, count: 0 },
+    CO: { ...baseStat, count: 0 },
+    finalScore: 0,
+    ownFinalScore: 0
+})

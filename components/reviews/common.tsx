@@ -1,0 +1,297 @@
+import { Flex, Text, Box, Link, Image as ChakraImage } from '@chakra-ui/react'
+import NextLink from 'next/link'
+
+const linkHoverStyle = {
+  color: 'rgb(86, 134, 255)',
+  cursor: 'pointer',
+}
+
+const colGap: any = {
+  columnGap: '10px'
+}
+
+export const ulMr: any = {
+  base: '15px',
+  md: '30px'
+}
+
+export const Code = ({children}) => {
+  return <Box display='inline-block' bg='#ebebeb' color='#e30000' px='0.3rem' borderRadius='md'>
+    <code>{children}</code>
+  </Box>
+}
+
+export const InternalLink = ({children, href, newTab = false}) => {
+  return <Link
+    href={href}
+    as={NextLink}
+    passHref
+  ><Text
+      as='a'
+      target={newTab ? '_blank' : null}
+      color='#000'
+      textDecor='underline'
+      _hover={linkHoverStyle}
+      transition={linkTransition}
+    >{children}
+    </Text>
+  </Link>
+}
+
+export const ExternalLink = ({ children, href }) => {
+  return <Link
+    href={href}
+    target='_blank'
+    color='#000'
+    textDecor='underline'
+    _hover={linkHoverStyle}
+    transition={linkTransition}
+  >{children}</Link>
+}
+
+const linkTransition = 'color 0.2s ease-out'
+
+const imgWrpW = {
+  base: '96%',
+  md: '100%'
+}
+
+const imgWrpMl = {
+  base: '2%',
+  md: '0'
+}
+
+export const ImageWrapper = ({ children, overlay = '#00000038', lessBlur = false }) => (
+  <Flex w={imgWrpW} ml={imgWrpMl} h='170px' pos='relative' mt='5px' borderRadius='md' sx={{ span: { 'borderRadius': '0.375rem' }, 'img:not(.svg)': { filter: lessBlur ? 'blur(1px)' : 'blur(2px)' } }}>
+    {children}
+    <Flex pos='absolute' top='0' bottom='0' left='0' right='0' bg={overlay} zIndex='1' borderRadius='md' />
+  </Flex>
+)
+
+export const ImageContribution = ({ children }) => <Text w='100%' mb='5px' mt='8px' fontSize='0.7rem' textAlign='center' color='#565656'>{children}</Text>
+
+export const stageNameMap = {
+  BO: 'BUSINESS OPPORTUNITY',
+  CX: 'CUSTOMER EXPERIENCE',
+  CO: 'COSTS',
+  PR: 'PRODUCTIVITY',
+  UT: 'UTILIZATION',
+}
+
+const scoreW: any = {
+  base: '85%',
+  md: '100%'
+}
+
+const subscoreDir: any = {
+  base: 'column',
+  md: 'row'
+}
+
+const scoreLineW: any = {
+  base: '100%',
+  md: 'calc(50% - 5px)'
+}
+
+
+export const SubScore = ({ data }) => {
+  return (
+    <Flex direction={subscoreDir} mb='50px' mt='10px' w={scoreW} p='35px 20px 0 20px' pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' sx={colGap} mx='auto'>
+      <Text as='h4' pos='absolute' pl='10px' top='0' left='0' right='0' fontWeight='400' fontSize='1.05rem' color='#2246c7' lineHeight='38px' bg='#cbdaff'><ChakraImage w='24px' h='24px' src='/img/blog/review/score.svg' display='inline-block' mr='10px' pos='relative' top='5px' />STAGE {data.stage}. SCORES</Text>
+      {data.results.map((result, i) => { // index is fine as this is a static list
+        return (
+          <Flex key={i} w={data.results.length === 1 || result.fullW ? '100%' : scoreLineW} mt='15px' mb='20px'>
+            <Flex mr='15px'>
+              <ChakraImage w='40px' h='40px' src={`/img/blog/review/${result.type.toLocaleLowerCase()}-currency.svg`}/>
+            </Flex>
+            <Flex direction='column' w='100%'>
+                <Flex direction='row' h='100%'vb >
+                  <Flex direction='column' w='100%' borderBottom='1px solid rgb(55, 65, 81)' pb='10px'>
+                    <Flex mb='6px'>
+                      <Text fontWeight='800' pt='10px'>{stageNameMap[result.type]}</Text>
+                    </Flex>
+                    {result.scores.map((score, i) => {
+                      return (
+                        <Flex key={i} mb='6px'>
+                          <Text minW='13px'  fontWeight={score.value < 0 ? '800' : null }>
+                            {`${score.value >= 0 ? '+' : '-'}`}
+                          </Text>
+                          <Text minW='62px'>{`${Math.abs(score.value)}`}</Text>
+                          <Text fontSize='0.8rem'>{score.desc}</Text>
+                        </Flex>
+                      )
+                    })}
+                  </Flex>
+                </Flex>
+                <Flex mt='6px' align='center'>
+                  <Text minW='13px'>{result.total >= 0 ? '+' : '-'}</Text>
+                  <Text minW='62px'>{Math.abs(result.total)}</Text>
+                  <Text fontWeight='bold'>{result.type} - Impact Point</Text>
+                </Flex>
+            </Flex>
+          </Flex>
+        )
+      })}
+    </Flex>
+  )
+}
+
+const ScoreLine = ({ children, value, border = false, gap = false }) => {
+  return (
+    <Flex
+      mb={border || gap ? '6px' : null}
+      w='95%'
+      justify='space-between'
+      borderBottom={border ? '1px solid #374151' : null}
+      fontWeight={border ? '600' : null}
+    >
+      <Text ml={border ? null : '15px'} fontStyle={border ? null : 'italic'}>
+        {children}:
+      </Text>
+      <Text fontSize='0.8rem' lineHeight='1.45rem'>{Math.round(value)}</Text>
+    </Flex>
+  )
+}
+
+const sectionW: any = {
+  base: '100%',
+  md: 'auto'
+}
+
+export const ScoreSection = ({ data, type }) => {
+  return (
+    <Flex w={sectionW} minW='280px' mt='15px'>
+      <Flex mr='15px'>
+        <ChakraImage w='55px' h='55px' src={`/img/blog/review/${type.toLocaleLowerCase()}-currency.svg`}/>
+      </Flex>
+      <Flex direction='column' w='100%'>
+        <Flex direction='row' h='100%'>
+          <Flex direction='column' w='100%' pb='10px'>
+            <Flex mb='6px'>
+              <Text fontSize='1rem' fontWeight='800' pt='17px'>{stageNameMap[type]}</Text>
+            </Flex>
+            <ScoreLine value={data.total} border>Total</ScoreLine>
+            <ScoreLine value={data.max}>Highest</ScoreLine>
+            <ScoreLine value={data.min}>Lowest</ScoreLine>
+            <ScoreLine value={data.average}>Average</ScoreLine>
+            <ScoreLine value={data.count} gap>Entries</ScoreLine>
+            <ScoreLine value={data.ownTotal} border>Own Total</ScoreLine>
+            <ScoreLine value={data.ownMax}>Own Highest</ScoreLine>
+            <ScoreLine value={data.ownMin}>Own Lowest</ScoreLine>
+            <ScoreLine value={data.ownAverage}>Own Average</ScoreLine>
+            <ScoreLine value={data.ownCount}>Own Entries</ScoreLine>
+          </Flex>
+        </Flex>
+      </Flex>
+    </Flex>
+  )
+}
+
+const summaryW = {
+  base: '100%',
+  lg: '280px'
+}
+
+const summaryMinW = {
+  base: '100%',
+  lg: '0'
+}
+
+export const Summary = () => {
+  return (
+    <Flex w={summaryW} minW={summaryMinW} mt='15px'>
+      <Flex mr='15px'>
+        <ChakraImage w='60px' h='60px' src={`/img/blog/remix/final/recommended3.svg`}/>
+      </Flex>
+      <Flex direction='column' w='100%' wrap='wrap'>
+        <Flex direction='row' h='100%'>
+          <Flex direction='column' w='100%' pb='10px'>
+            <Flex mb='6px'>
+              <Text fontWeight='800' fontSize='1rem' pt='18px'>RECOMMENDED FOR:</Text>
+            </Flex>
+            <Flex W='100%' align='center' mt='15px' justify='space-between'>
+              <Flex w='100%' align='center'>
+                <ChakraImage w='40px' h='40px' src={`/img/blog/remix/final/global3.svg`} mr='10px'/>
+                <Text fontWeight='600' fontSize='.8rem'>GLOBAL USER BASE</Text>
+              </Flex>
+              <ChakraImage w='25px' h='25px' src={`/img/blog/remix/final/check.svg`} ml='15px' />
+            </Flex>
+            <Flex W='100%' align='center' mt='15px' justify='space-between'>
+              <Flex w='100%' align='center'>
+                <ChakraImage w='40px' h='40px' src={`/img/blog/remix/final/server2.svg`} mr='10px'/>
+                <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>DISPLAYED DATA <br /> LIVES ON THE <br /> BACKEND</Text>
+              </Flex>
+              <ChakraImage w='25px' h='25px' src={`/img/blog/remix/final/check.svg`} ml='15px' />
+            </Flex>
+            <Flex W='100%' align='center' mt='15px' justify='space-between'>
+              <Flex w='100%' align='center'>
+                <ChakraImage w='40px' h='40px' src={`/img/blog/remix/final/speed3.svg`} mr='10px'/>
+                <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>PERFORMANCE IS <br /> BUSINESS CRITICAL</Text>
+              </Flex>
+              <ChakraImage w='25px' h='25px' src={`/img/blog/remix/final/check.svg`} ml='15px' />
+            </Flex>
+            <Flex W='100%' align='center' mt='15px' justify='space-between'>
+              <Flex w='100%' align='center'>    
+                <ChakraImage w='40px' h='40px' src={`/img/blog/remix/final/targeted1.svg`} mr='10px'/>
+                <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>DYNAMIC / <br /> PERSONALIZED <br /> CONTENT</Text>
+              </Flex>
+              <ChakraImage w='25px' h='25px' src={`/img/blog/remix/final/check.svg`} ml='15px' />
+            </Flex>
+          </Flex>
+        </Flex>
+      </Flex>
+    </Flex>
+  )
+}
+
+const finalFs: any = {
+  base: '1rem',
+  md: '1.15rem'
+}
+
+const ownMr: any = {
+  base: '0',
+  sm: '25px'
+}
+
+const finScoreTextLh: any = {
+  base: '20px',
+  lg: '55px'
+}
+
+const finScoreTextMY: any = {
+  base: '10px',
+  lg: '0'
+}
+
+const finScoreDir: any = {
+  base: 'column',
+  lg: 'row'
+}
+
+const finScoreP: any = {
+  base: '60px 40px 0 10px',
+  sm: '60px 40px 0 40px'
+}
+
+export const FinalScore = ({ data }) => {
+  return (
+    <Flex direction={finScoreDir} mb='50px' mt='10px' w={scoreW} p={finScoreP} pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' justify='space-between' sx={colGap} mx='auto'>
+      <Flex direction={finScoreDir} pos='absolute' pl='70px' top='0' left='0' right='0' bg='#fff4cb' justify='space-between' minH='55px'>
+        <Text as='h4' fontWeight='600' fontSize={finalFs} color='#c76e22' lineHeight={finScoreTextLh} mt={finScoreTextMY}>
+          <ChakraImage w='50px' h='50px' src='/img/blog/review/final.svg' display='inline-block' pos='absolute' left='10px' top='3px' />
+          THE FINAL SCORE: {data.finalScore} IP
+        </Text>
+        <Text as='h4' fontWeight='500' fontSize='.9rem' color='#c76e22' lineHeight={finScoreTextLh} mr={ownMr} mb={finScoreTextMY}>
+          OWN SCORE: {data.ownFinalScore} IP
+        </Text>
+      </Flex>
+      <ScoreSection data={data.BO} type='BO'/>
+      <ScoreSection data={data.CX} type='CX'/>
+      <ScoreSection data={data.PR} type='PR'/>
+      <ScoreSection data={data.UT} type='UT'/>
+      <ScoreSection data={data.CO} type='CO' />
+      <Summary />
+    </Flex>
+  )
+}

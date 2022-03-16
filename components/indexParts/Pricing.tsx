@@ -6,7 +6,7 @@ import { Ref, useCallback, useEffect, useRef, useState } from 'react'
 import { LinkButton } from 'elements/Button'
 import NextLink from 'next/link'
 
-const personalFeatures = ['Lifetime Online Access', 'Community Membership', 'Interactive Visalizations', 'All Future Updates']
+const personalFeatures = ['Lifetime Online Access', 'Community Membership', 'Direct Customer Support', 'All Future Updates']
 const organizationFeatures = ['Everything in Personal', 'Better Price Per Account', 'Hassle Free Management', 'Easy Invitation']
 
 export default function BelowFold5() {
