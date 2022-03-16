@@ -698,7 +698,7 @@ export default function RemixReviewContent() {
           effects of Remix over the "Financial API" or the "5 currencies" using a metric called "Impact Points". Let me briefly explain what are these weird things if you are not familiar with the system.
           Hang in there! Soon it will be all about Remix, I promise.
         </Paragraph>
-        <Paragraph update={updates[1]}>
+        <Paragraph>
           <b>Financial API</b>: The developers' gateway to influencing the financial results of a project.
           It consists of 5 elements that define how well a product will do in terms of
           profit and can be influenced by the tools we use. On the roadmap, I call them "currencies" as we can "exchange" these for
