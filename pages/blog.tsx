@@ -3,7 +3,7 @@ import {
   Container,
 } from '@chakra-ui/react'
 import { BlogPost } from 'components/blog/BlogPost'
-import { POST_DATES, POST_TAGS, IMG_DATA } from 'constants/blogPosts'
+import { POST_DATES, POST_TAGS, IMG_DATA, POST_VIEWS } from 'constants/blogPosts'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { useContext, useEffect } from 'react'
 import fs from 'fs'
@@ -57,6 +57,7 @@ const ArticleList = ({ encodedSvgs }) => {
         svg={encodedSvgs.remixReview}
         authorSvg={encodedSvgs.author}
         date={POST_DATES.remix.published}
+        views={POST_VIEWS.remix}
       />
       {/* <BlogPost
         attribution={<>
@@ -112,6 +113,7 @@ const ArticleList = ({ encodedSvgs }) => {
         svg={encodedSvgs.launching}
         authorSvg={encodedSvgs.author}
         date={POST_DATES.launch.published}
+        views={POST_VIEWS.launch}
       />
     </Container>
   )

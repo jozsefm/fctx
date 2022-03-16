@@ -1,4 +1,4 @@
-import { Flex, Text, Heading, Image, Box, useDisclosure, Collapse, Button } from '@chakra-ui/react'
+import { Flex, Text, Heading, Image, Box, useDisclosure, Collapse, Button, Icon } from '@chakra-ui/react'
 import Head from 'components/Head'
 import { useCallback, useContext, useEffect, useState } from 'react'
 import styled from '@emotion/styled'
@@ -8,16 +8,28 @@ import { LatestPosts } from 'components/blog/LatestPosts'
 import { NewsletterSubscribe } from 'components/NewsletterSubscribe'
 import commentBox from 'commentbox.io'
 import { ChatIcon } from '@chakra-ui/icons'
+import { IoMdEye } from 'react-icons/io'
 
 const contentMt = { base: '0', md: '-20vh', lg: '-30vh' }
 const contentP = { base: 0, md: 12 }
 const contentPt = { base: '40px', md: 12 }
 const contentW = { base: '100%', md: '80%' }
-const metaJustify = { base: 'center', md: 'flex-end' }
+const metaPublishJustify = { base: 'center', md: 'flex-end' }
+const metaOtherJustify = { base: 'center', md: 'flex-start' }
+const metaWrapJustify = { base: 'center', md: 'space-between' }
+const metaWrapMb = { base: '20px', md: '50px' }
+const metaRowDir: any = { base: 'column', md: 'row-reverse'}
+const metaOtherMt: any = { base: '5px', md: '0' }
 
 const sidePostsD = { base: 'none', '2xl': 'flex'}
 const commentW = { base: '90%', md: '80%'}
 const titleP = { base: '2%', md: '2%'}
+
+const headerH = { base: '60vh', md: '100vh'}
+const headerMaxH = { md: '90vh', lg: '100vh'}
+const imageT = { base: '64px', md: '0'}
+const headingSize: any = { base: '3xl', md: '4xl', lg: '5xl', xl: '7xl'}
+const headingLH = { base: 'var(--chakra-fontSizes-4xl)', md: 'var(--chakra-fontSizes-5xl)', lg: 'var(--chakra-fontSizes-6xl)', xl: 'var(--chakra-fontSizes-8xl)' }
 
 const LayoutFixer = () => <Flex
   display={sidePostsD}
@@ -36,13 +48,7 @@ const CommentWrapper = styled.section`
   }
 `
 
-const headerH = { base: '60vh', md: '100vh'}
-const headerMaxH = { md: '90vh', lg: '100vh'}
-const imageT = { base: '64px', md: '0'}
-const headingSize: any = { base: '3xl', md: '4xl', lg: '5xl', xl: '7xl'}
-const headingLH = { base: 'var(--chakra-fontSizes-4xl)', md: 'var(--chakra-fontSizes-5xl)', lg: 'var(--chakra-fontSizes-6xl)', xl: 'var(--chakra-fontSizes-8xl)'}
-
-export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, children, emphasis = false }) {
+export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, updateDate = null, children, emphasis = false, views = null }) {
   const { setBgView } = useContext(BackgroundContext)
   const imgDataUri = `data:image/svg+xml;base64,${svg}`
   const [imgLoaded, setImgLoaded] = useState(false)
@@ -140,23 +146,48 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, chil
             <Flex
               maxW='720px'
               w='100%'
-              justify={metaJustify}
-              color='gray'
-              align='center'
-              mb='50px'
-              fontSize='.9rem'
+              justify={metaWrapJustify}
+              mb={metaWrapMb}
+              direction={metaRowDir}
             >
-              <Text mr='5px'>Published on</Text>
-              <Text mr='10px'>{publishDate.toLocaleDateString()}</Text>
-              <Text mr='5px'>by:</Text>
-              <Image
-                borderRadius='full'
-                boxSize='40px'
-                src='/img/joe2.jpg'
-                alt={`Avatar of Joe`}
-                mr='5px'
-              />
-              <Text>Joe</Text>
+              <Flex
+                w='100%'
+                justify={metaPublishJustify}
+                color='gray'
+                align='center'
+                fontSize='.9rem'
+              >
+                <Text mr='5px'>Published on:</Text>
+                <Text mr='10px'>{publishDate.toLocaleDateString()}</Text>
+                <Text mr='5px'>by:</Text>
+                <Image
+                  borderRadius='full'
+                  boxSize='40px'
+                  src='/img/joe2.jpg'
+                  alt={`Avatar of Joe`}
+                  mr='5px'
+                />
+                <Text>Joe</Text>
+              </Flex>
+              <Flex
+                w='100%'
+                justify={metaOtherJustify}
+                color='gray'
+                align='center'
+                fontSize='.75rem'
+                mt={metaOtherMt}
+              >
+                {updateDate ? <>
+                  <Text mr='5px'>Last updated:</Text>
+                  <Text mr='10px'>{updateDate.toLocaleDateString()}</Text>
+                  {views ? <>
+                    <Text mr='10px'>—</Text>
+                    <Text lineHeight='0.5rem' mr='3px'><Icon fontSize='1.2rem' opacity='0.7' as={IoMdEye} /></Text>
+                    <Text mr='5px'>Views:</Text>
+                    <Text>{views}k</Text>
+                  </> : null}
+                </> : null}
+              </Flex>
             </Flex>
             <Flex maxW='720' direction='column' align='flex-start'>
               {children}

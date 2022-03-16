@@ -1,5 +1,5 @@
 import { OrderedList, ListItem, Flex, Text, Box, Link, UnorderedList, Image as ChakraImage, Divider } from '@chakra-ui/react'
-import { IMG_DATA, POST_DATES, POST_TAGS } from 'constants/blogPosts'
+import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts'
 import { PostLayout } from 'components/blog/PostLayout'
 import { Paragraph, PostHeading, Quote } from 'components/blog/PostElements'
 import { NextSeo } from 'next-seo'
@@ -10,10 +10,11 @@ import Head from 'next/head'
 import { MobileContext } from 'contexts/MobileProvider'
 import Image from 'next/image'
 import RemixAtAGlance from 'components/summaries/RemixSummary'
+import { TwitterTweetEmbed } from 'react-twitter-embed'
 
 const postSEO = {
   title: "Remix - Full Context Review • Blog • Full Context Development",
-  description: "Find out how can Remix influence your project financially and how does it stand out from other React metaframeworks",
+  description: "Find out how can Remix Run influence your project financially and how does it stand out from other React metaframeworks",
   canonical: 'https://www.fullcontextdevelopment.com/blog/remix-full-context-review',
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com/blog/remix-full-context-review',
@@ -31,6 +32,10 @@ const postSEO = {
       },
     ],
   }
+}
+
+const updates = {
+  1: new Date('2022-03-16T00:01:01Z').toUTCString().split(',')[1].split(' 00')[0]
 }
 
 const ToC = ({ children, target }) => {
@@ -771,6 +776,14 @@ export const stage6score = {
           desc: 'The Remix abstractions simplify designing API endpoints and HTTP communication for common use cases'
         },
         {
+          value: 500,
+          desc: 'Gradual migration to the framework is possible to do through the standard methods'
+        },
+        {
+          value: -100,
+          desc: 'But each migration method has its drawbacks'
+        },
+        {
           value: -50,
           own: true,
           desc: 'Developers need to get used to handle API calls as form submissions with custom form field to encode data'
@@ -781,7 +794,7 @@ export const stage6score = {
           desc: "It's not yet clear how will the Remix route/loader convention scale up with UI complexity and traffic"
         },
       ],
-      total: 500
+      total: 900
     },
     {
       type: 'CO',
@@ -932,8 +945,13 @@ export const stage8score = {
           own: true,
           desc: 'Building and deploying a site or app is usually not free. With Remix, you have many options to find a setup that works for you financially'
         },
+        {
+          value: 100,
+          own: true,
+          desc: "You don't have to worry about vendor lock-in and excessivly high costs resulting from it - unless you adopt too many host specific features"
+        },
       ],
-      total: 100
+      total: 200
     },
   ]
 }
@@ -1153,6 +1171,8 @@ export default function RemixReview() {
       imgAlt={IMG_DATA.remix.article.alt}
       imgSrc={IMG_DATA.remix.article.src}
       publishDate={POST_DATES.remix.published}
+      updateDate={POST_DATES.remix.lastUpdated}
+      views={POST_VIEWS.remix}
       emphasis
     >
       {rerender ? <Box pos='absolute' w='0' h='0' bg='transparent' top='-1px' left='-1px'></Box>: null}
@@ -1248,7 +1268,7 @@ export default function RemixReview() {
           </figure>
         </Link>
         <PostHeading id='remix'>
-          What is Remix?
+          What is Remix Run?
         </PostHeading>
         <Paragraph>
           For those who need some background here, <ExternalLink href='https://remix.run'>Remix</ExternalLink> is the hot, new React.js based metaframework. If you are unfamiliar with metaframeworks in the frontend world, simply put they are
@@ -1341,7 +1361,7 @@ export default function RemixReview() {
           effects of Remix over the "Financial API" or the "5 currencies" using a metric called "Impact Points". Let me briefly explain what are these weird things if you are not familiar with the system.
           Hang in there! Soon it will be all about Remix, I promise.
         </Paragraph>
-        <Paragraph >
+        <Paragraph update={updates[1]}>
           <b>Financial API</b>: The developers' gateway to influencing the financial results of a project.
           It consists of 5 elements that define how well a product will do in terms of
           profit and can be influenced by the tools we use. On the roadmap, I call them "currencies" as we can "exchange" these for
@@ -1660,10 +1680,14 @@ export default function RemixReview() {
           to choose from. <i>(And of course you can use <ExternalLink href='https://tailwindui.com/'>Tailwind</ExternalLink> too, which is the community favorite
           styling solution for Remix.)</i>
         </Paragraph>
-        <Paragraph minorNext>
+        <Paragraph>
           So a Remix project can benefit from a vast ecosystem of tools to help you improve the efficiency of designing and delivering web sites and application.
           The only trouble you might face is with site templates that are set up to use other metaframeworks such as Next.js and Gatsby or simply CRA
           and tools that require <ExternalLink href='https://remix.run/docs/en/v1/guides/styling#css-ecosystem-and-performance'>bundler integration</ExternalLink>.
+        </Paragraph>
+        <Paragraph update={updates[1]} minorNext>
+          I learned that Remix already has special support in <ExternalLink href='https://docs.plasmic.app/learn/remix-quickstart/'>Plasmic</ExternalLink>, a no-code,
+          visual page builder.
         </Paragraph>
         <SubScore data={stage5score}/>
         <PostHeading id='software'>
@@ -1756,10 +1780,45 @@ export default function RemixReview() {
           As you might expect it, the data will be sent in the formData format instead of JSON
           so sending structured data includes some weird <ExternalLink href='https://remix.run/docs/en/v1/pages/faq#how-can-i-have-structured-data-in-a-form'>conventions</ExternalLink>.
         </Paragraph>
-        <Paragraph minorNext>
+        <Paragraph>
           Finally, you will need to carefully consider your traffic pattern and content update frequency to choose the best caching
           strategy either with a CDN or with edge side application code. The latter is a better choice for highly dynamic or irregularly updated content
           as done by the official <ExternalLink href='https://remix.run/docs/en/v1/guides/performance#this-website--flyio'>docs</ExternalLink> itself.
+        </Paragraph>
+        <Paragraph update={updates[1]} minorNext>
+          <b>Migration</b>: An importan point brought up by the readers is how to do gradual migration to Remix. It's an important question to answer as a part of this
+          stage. The quality of the process can have a major impact on developer productivity and the stability of an application, affecting the users too.
+          I found 2 main approaches covered by the community:
+          <Flex justify='flex-start' my='10px'>
+            <UnorderedList pl='0px' ml='30px' mr={ulMr}  spacing={2} lineHeight={1.3} >
+              <ListItem>
+                Selectively route/proxy migrated URLS from a custom server
+              </ListItem>
+              <ListItem>
+                Embedding iframed views into the client that loads from a new Remix backend
+              </ListItem>
+            </UnorderedList>
+          </Flex>
+          Here's a nice <ExternalLink href='https://github.com/edmundhung/remix-migration-strategies'>GitHub repo</ExternalLink> showcasing how to implement these patterns,
+          as well as a <ExternalLink href='https://sergiodxa.com/articles/run-next-and-remix-on-the-same-server'>blog post</ExternalLink> specific to moving from Next.js to Remix.
+          Its <ExternalLink href='https://sergiodxa.com/articles/share-session-and-cookies-between-next-and-remix'>follow-up</ExternalLink> about sharing sessions and cookies
+          between the frameworks can also be very useful. In conclusion, the migration can happen on the same, generic way that you might use to switch between any
+          other technologies. There are some drawbacks however, that you have to consider with each approach:
+          <Flex justify='flex-start' my='10px'>
+            <UnorderedList pl='0px' ml='30px' mr={ulMr}  spacing={2} lineHeight={1.3} >
+              <ListItem>
+                You have to deliver a complete view of the application in each step of the migration with the first approach.
+                That means if you have global state in the UI displayed across different URLs, that must be shared across the framework boundaries somehow which
+                requires careful planning especially if you have to keep them in sync. You might need
+                to <ExternalLink href='https://github.com/remix-run/remix/tree/main/examples/client-only-components'>client-only render</ExternalLink> those components in the Remix version.
+              </ListItem>
+              <ListItem>
+                Embedding content through iframes also makes it harder to share application state, possibly
+                involving <ExternalLink href='https://stackoverflow.com/questions/9153445/how-to-communicate-between-iframe-and-the-parent-site'>cross-document messaging</ExternalLink>.
+                It will further affect: SEO as crawlers do not consider iframe content belonging to the current site and maybe CSS transitions / theme switching.
+              </ListItem>
+            </UnorderedList>
+          </Flex>
         </Paragraph>
         <SubScore data={stage6score}/>
         <PostHeading id='implementation'>
@@ -2438,7 +2497,13 @@ export default function RemixReview() {
           check how Remix can meet them. I believe I covered everything that one might be looking for, but if you miss something,
           let me know and I will try to update the review! And by the way, if you are unsure how to find the relevant
           properties of Remix for your business case, here comes the business impact summary. If you need more insights,
-          then the Full Context Development book goes much deeper into matching technologies with business needs. <InternalLink href='/book'>Check it out!</InternalLink>
+          then the Full Context Development book goes much deeper into matching technologies with business needs. <InternalLink href='/book'>Check it out!</InternalLink> <i>(The article continues below the tweet)</i>
+        </Paragraph>
+        <Paragraph display='flex' minW='100%' w='100%'>
+          <TwitterTweetEmbed
+            tweetId={'1504038839802908672'}
+            options={{ width: 500, align: 'center'}}
+          />
         </Paragraph>
         <PostHeading id='impact'>
           Business Impact

@@ -1,5 +1,5 @@
 import { UnorderedList, ListItem } from '@chakra-ui/react'
-import { IMG_DATA, POST_DATES, POST_TAGS } from 'constants/blogPosts'
+import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts'
 import { CustomLink } from 'components/CustomLink'
 import { PostLayout } from 'components/blog/PostLayout'
 import { Paragraph, PostHeading } from 'components/blog/PostElements'
@@ -27,6 +27,8 @@ export default function Post() {
       imgAlt={IMG_DATA.launch.alt}
       imgSrc={IMG_DATA.launch.src}
       publishDate={POST_DATES.launch.published}
+      updateDate={POST_DATES.launch.lastUpdated}
+      views={POST_VIEWS.launch}
     >
       <NextSeo {...postSEO} />
       <>
@@ -59,14 +61,13 @@ export default function Post() {
           Here's a little bit about my technical background to give you context for the challenges I faced.
           Up to this day, I have around 7 years of experience working in the frontend/web world.
           I was in a lead frontend developer position for more than a year when I quit my job to work on this material full time.
-          Before that I did Wordpress, Java EE, Node.js, Angular.js, Angular 2+, React, Electron and
-          a little Vue.js and React Native professionally for different companies in different industries like small-business real estate, global academic and law publishing,
-          a startup in the academic space and multiple mid-size companies in the renewable energy domain.
+          Before that I used React, Angular 2+ and Angular.js. Vue and a dozen other technolgoies professionally for companies of every size
+          in different industries like small-business real estate, global academic and law publishing,
+          and multiple mid-size companies in the renewable energy domain.
           I only ever deployed a site to production myself on my first project. That's also the only occasion when I designed something.
           Can you guess which one was that? Yes, right, small-business Wordpress.
           The point is that; I was not experienced in every aspect of creating web applications. However, I sure had good insight into the parts I didn't do hands-down.
-          I worked in cross functional scrum teams for many years where UX design was also involved. I have done some full-stack MongoDB + Nodejs myself.
-          I felt ready to do it alone. And I pulled it off for the most part.
+          I felt ready to do it alone. And quite uncatharticly pulled it off for the most part. :)
         </Paragraph>
         <PostHeading>
           About the project
@@ -74,7 +75,7 @@ export default function Post() {
         <Paragraph>
           To give you more context about the technical decisions I made, here are my initial goals about the capabilities of the system.
           I aimed high. My dream is to sell the book to 100.000 developers so I wanted to build a web app that can support that many users.
-          That could have been done easily if I were to use solutions like Auth0 or AWS Amplify, AWS Lambda, Sendgrid or Sendinblue
+          That could have been done easily if I were to use solutions like Auth0 or AWS Amplify, AWS Lambda or Firebase, Sendgrid,
           and some logging provider, but even only for these the monthly price I estimated was above 8000$!
           That's nearly 100k in a year only for letting the app to be operational.
           This is not a product that generates monthly recurring revenue so that kind of money is simply unaffordable to me.

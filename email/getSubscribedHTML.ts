@@ -39,9 +39,9 @@ export const getSubscribedHTML = ({ confirmLink, unsubLink }) => {
                         <td style="word-break: break-word; padding: 35px; font-size: 15px; color:#51545E;">
                           <h1 style="font-size: 22px; margin: 0 auto 35px auto; line-height: 1.6; color: #333333;">Hi! 👋 <br /> Welcome to the newsletter!</h1>
                           <p style="line-height: 1.8;">I'm absolutely thrilled that you joined us!
-                            It's the best place to keep up to date with the latest news and to get access to exclusive insights.
-                            I'm not yet sure about the schedule of the newsletter as the book has just launched and my life got totally unpredictable.
-                            For now you can expect at least a monthly update but I will do my best to hit a bi-weekly mark.
+                            It's the best place to keep up to date with the latest content and news.
+                            I'm not yet sure about the schedule of the newsletter, it's early days for Full Context development, kind of overwhelming.
+                            As soon as I release something meaningful you will hear about it, that's for sure!
                           </p>
                           <p style="line-height: 1.8; margin-bottom: 35px;">
                             I'm asking you to go through a little inconveinence for me and save my system from the huge overhead
@@ -64,7 +64,7 @@ export const getSubscribedHTML = ({ confirmLink, unsubLink }) => {
                           <p style="margin-top: 40px; line-height: 1.8;">
                             If there are problems with the process 
                             please <a href="https://www.fullcontextdevelopment.com/support" target="_blank" style="color: #808080;">contact support</a>. In
-                            case you got this email uninvited you don't need to do anything. Without using the link above you won't receive other messages from me.
+                            case you got this email uninvited you don't need to do anything. Without using the link above you won't receive messages from me after a reminder.
                           </p>
                           <p style="line-height: 1.5; font-style: italic; margin-top: 30px; margin-bottom: 0;">Best Regards,
                             <br>Joe

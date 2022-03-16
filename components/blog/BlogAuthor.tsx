@@ -2,12 +2,15 @@ import {
   Image,
   Text,
   HStack,
+  Icon,
 } from '@chakra-ui/react';
+import { IoMdEye } from 'react-icons/io';
 
 interface BlogAuthorProps {
   date: Date;
   name: string;
   svg: string;
+  views: number;
 }
 
 export const BlogAuthor: React.FC<BlogAuthorProps> = (props) => {
@@ -24,6 +27,9 @@ export const BlogAuthor: React.FC<BlogAuthorProps> = (props) => {
       <Text fontWeight='medium'>{props.name}</Text>
       <Text>—</Text>
       <Text>{props.date.toLocaleDateString()}</Text>
+      <Text lineHeight='0.5rem'><Icon fontSize='1.2rem' opacity='0.7' as={IoMdEye}/></Text>
+      <Text>Views:</Text>
+      <Text>{props.views}k</Text>
     </HStack>
   );
 };

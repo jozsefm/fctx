@@ -1,7 +1,7 @@
 import { Text, Box, Flex } from '@chakra-ui/react'
 import { TextProps } from '@chakra-ui/layout'
 import styled from '@emotion/styled'
-import React from 'react'
+import React, {memo} from 'react'
 
 const starterTextW = {base: '95%', md: '100%'}
 const textW90 = {base: '95%', md: '100%'}
@@ -21,13 +21,40 @@ const FixCssBug: any = styled.section`
   display: ${({display} : any) => {
     return display ? display : 'flex' 
   }};
+  ${({fullW} : any) => {
+    return fullW ? 'width: 100%' : null 
+  }};
   justify-content: center;
 `
 
-export const Paragraph = ({children, display = null, postStarter, minorNext, ...rest}: {children: any, display?: any, postStarter?: boolean, minorNext?: boolean } & TextProps) => {
+const updateMap: any = {}
+
+const getUpdate = (update) => {
+  if (!updateMap[update]) {
+    updateMap[update] = {
+      content: `"Update: ${update}"`,
+      display: 'block',
+      position: 'absolute',
+      color: '#000000d1',
+      background: '#f8f8f8',
+      top: '-19px',
+      left: '0px',
+      fontSize: '0.7rem',
+      lineHeight: '0.9rem',
+      padding: '1px 3px',
+      fontWeight: 'bold',
+      border: '1px solid #d7d7d7',
+      borderRadius: '5px',
+      whiteSpace: 'nowrap',
+    }
+  }
+  return updateMap[update]
+}
+
+export const Paragraph = ({children, display = null, postStarter, minorNext, update = null, fullW, ...rest}: {children: any, display?: any, postStarter?: boolean, minorNext?: boolean, update?: string, fullW?: boolean } & TextProps) => {
   return (
-    <FixCssBug display={display}>
-      <Text textAlign='start' fontSize={paragraphFs} color='rgb(55, 65, 81)' lineHeight={paragraphLh} mb={minorNext ? '17.5px' : '35px'} w={postStarter ? starterTextW : textW90} p={textP20} mx='auto' {...rest}>{children}</Text>
+    <FixCssBug display={display} fullW>
+      <Text textAlign='start' fontSize={paragraphFs} color='rgb(55, 65, 81)' lineHeight={paragraphLh} mb={minorNext ? '17.5px' : '35px'} w={postStarter ? starterTextW : textW90} p={textP20} mx='auto' mt={update ? '8px' : null} _before={update ? getUpdate(update) : null} position={update ? 'relative' : null} {...rest}>{children}</Text>
     </FixCssBug>
   )
 }

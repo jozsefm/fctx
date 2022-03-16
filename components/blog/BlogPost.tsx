@@ -12,7 +12,7 @@ import { BlogTags } from 'components/blog/BlogTags'
 import { BlogAuthor } from 'components/blog/BlogAuthor'
 import { useCallback, useState } from 'react'
 
-export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, title, link, date, svg, authorSvg }) => {
+export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, title, link, date, svg, authorSvg, views }) => {
   const imgDataUri = `data:image/svg+xml;base64,${svg}`
   const [imgLoaded, setImgLoaded] = useState(false)
   const onImgLoaded = useCallback(() => {
@@ -89,7 +89,7 @@ export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, t
           fontSize='lg'>
           {description}
         </Text>
-        <BlogAuthor name='Joe' date={date} svg={authorSvg} />
+        <BlogAuthor name='Joe' date={date} svg={authorSvg} views={views}/>
       </LinkBox >
     </Box>
   )
