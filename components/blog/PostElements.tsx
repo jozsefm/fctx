@@ -1,7 +1,8 @@
-import { Text, Box, Flex } from '@chakra-ui/react'
+import { Text, Box, Flex, Icon } from '@chakra-ui/react'
 import { TextProps } from '@chakra-ui/layout'
 import styled from '@emotion/styled'
-import React, {memo} from 'react'
+import React from 'react'
+import { FaHashtag } from 'react-icons/fa'
 
 const starterTextW = {base: '95%', md: '100%'}
 const textW90 = {base: '95%', md: '100%'}
@@ -14,6 +15,11 @@ const headingPl = {
   base: 'calc(2.5% + 20px)',
   md: '0'
 }
+const hashHover = {
+  '&:hover .hash': {
+    color: 'inherit'
+  }
+}
 
 // for some freakin' reason the normal, generated emotion css class randomly doesn't appear on some of these paragraps
 // whatever I do, even though it's the exact same component as the others. This is workaround to apply the margin  
@@ -21,8 +27,8 @@ const FixCssBug: any = styled.section`
   display: ${({display} : any) => {
     return display ? display : 'flex' 
   }};
-  ${({fullW} : any) => {
-    return fullW ? 'width: 100%' : null 
+  ${({update} : any) => {
+    return update ? 'padding-left: 10px; background: #f3f6fb;' : null 
   }};
   justify-content: center;
 `
@@ -37,8 +43,8 @@ const getUpdate = (update) => {
       position: 'absolute',
       color: '#000000d1',
       background: '#f8f8f8',
-      top: '-19px',
-      left: '0px',
+      top: '-33px',
+      left: '-12px',
       fontSize: '0.7rem',
       lineHeight: '0.9rem',
       padding: '1px 3px',
@@ -51,9 +57,9 @@ const getUpdate = (update) => {
   return updateMap[update]
 }
 
-export const Paragraph = ({children, display = null, postStarter, minorNext, update = null, fullW, ...rest}: {children: any, display?: any, postStarter?: boolean, minorNext?: boolean, update?: string, fullW?: boolean } & TextProps) => {
+export const Paragraph = ({children, display = null, postStarter, minorNext, update = null, ...rest}: {children: any, display?: any, postStarter?: boolean, minorNext?: boolean, update?: string } & TextProps) => {
   return (
-    <FixCssBug display={display} fullW>
+    <FixCssBug display={display} update={update}>
       <Text textAlign='start' fontSize={paragraphFs} color='rgb(55, 65, 81)' lineHeight={paragraphLh} mb={minorNext ? '17.5px' : '35px'} w={postStarter ? starterTextW : textW90} p={textP20} mx='auto' mt={update ? '8px' : null} _before={update ? getUpdate(update) : null} position={update ? 'relative' : null} {...rest}>{children}</Text>
     </FixCssBug>
   )
@@ -61,7 +67,10 @@ export const Paragraph = ({children, display = null, postStarter, minorNext, upd
 
 export const PostHeading = ({children, as = 'h2', display = null, id = null, postStarter, ...rest}: {children: any, as?: any, display?: any, id?: any, postStarter?: boolean} & TextProps) => {
   return (
-    <Text {...rest} textAlign='start' fontSize={postHeadingFs} fontWeight='700' lineHeight='1.05' mb='15px' w={postStarter ? starterTextW : '100%'} as={id ? 'a' : as} display={display} px={headingPl} href={id? `#${id}` : null}>
+    <Text {...rest} textAlign='start' fontSize={postHeadingFs} fontWeight='700' lineHeight='1.05' mb='15px' w={postStarter ? starterTextW : '100%'} as={id ? 'a' : as} display={display ? display : postStarter ? 'block' : id ? 'block' : null} px={headingPl} href={id? `#${id}` : null} sx={hashHover}>
+      {id && !postStarter ? <Box className='hash' w='0' h='0' pos='relative' color='#8181818f'>
+        <Icon fontSize='1.1rem' position='absolute' left='-25px' top='4px' as={FaHashtag}/>
+      </Box> : null}
       {id ? <Box id={id} position='relative' top='-90px'/> : null}
       {children}
     </Text>

@@ -1,0 +1,43 @@
+import { ListItem, Flex, Text, UnorderedList} from '@chakra-ui/react'
+import { Paragraph, Quote } from 'components/blog/PostElements'
+import { ExternalLink, ulMr } from '../common'
+
+export default function Conclusions() {
+  return (
+    <>
+      <Paragraph minorNext>
+        In summary, Remix is the perfect productivity and customer experience booster for applications targeting a global audience
+        where site loading speeds are business critical and the user interactions involve data directly
+        represented in a database or ephemeral in nature.
+        <Quote>
+          <>
+            Hereby I declare Remix the new "King of CRUD UI". All hail the king!
+            <Text fontStyle='normal' display='inline-block' ml='5px'>🤴</Text>
+          </>
+        </Quote>
+        I would recommend using alternatives for the following cases:
+        <Flex justify='flex-start'>
+          <UnorderedList pl='10px' ml='30px' mr={ulMr} my='15px' spacing={2} lineHeight={1.4}>
+            <ListItem>
+              Fully static sites: <ExternalLink href='https://astro.build'>Astro</ExternalLink> or
+              anything from this <ExternalLink href='https://jamstack.org/generators/'>list</ExternalLink>.
+            </ListItem>
+            <ListItem>
+              The need to utilize client side state management libraries: <ExternalLink href='https://nextjs.org/'>Next.js</ExternalLink> paired
+              with this <ExternalLink href='https://github.com/kirill-konshin/next-redux-wrapper'>library</ExternalLink> in case you also want SSR.
+            </ListItem>
+            <ListItem>
+              Targeting a geographically small location: your choice of FE technologies, standard hosting with Docker support
+              and <ExternalLink href='https://appwrite.io/'>AppWrite</ExternalLink>.
+            </ListItem>s
+          </UnorderedList>
+        </Flex>
+      </Paragraph>
+      <Paragraph>
+        With this I conclude the first full context review! How was it? Let me know in the comments! I appreciate any and all feedback as I plan
+        to improve the review format for delivering more insights in a more engaging way.
+        If you would like to read a similar review of some other technology, let me know that as well. Thanks and keep safe Everyone!
+      </Paragraph>
+    </>
+  )
+}

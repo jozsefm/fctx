@@ -1,19 +1,19 @@
-import { OrderedList, ListItem, Flex, Text, Box, Link, SkeletonText } from '@chakra-ui/react'
+import { OrderedList, ListItem, Flex, Text, Box, SkeletonText } from '@chakra-ui/react'
 import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts'
 import { PostLayout } from 'components/blog/PostLayout'
 import { Paragraph, PostHeading } from 'components/blog/PostElements'
 import { NextSeo } from 'next-seo'
 import { useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import NextLink from 'next/link'
 import Head from 'next/head'
 import { MobileContext } from 'contexts/MobileProvider'
 import RemixAtAGlance from 'components/summaries/RemixSummary'
-import { finalRemixStats, remixScores, stage10score, stage1score, stage2score, stage3score, stage4score, stage5score, stage6score, stage7score, stage8score, stage9score } from 'constants/scores/remix'
+import { finalRemixStats, remixScores } from 'constants/scores/remix'
 import dynamic from 'next/dynamic'
+import { InternalLink } from 'components/reviews/common'
 
 const postSEO = {
-  title: "Remix - Full Context Review • Blog • Full Context Development",
+  title: "Remix - Full Context Review",
   description: "Find out how can Remix Run influence your project financially and how does it stand out from other React metaframeworks",
   canonical: 'https://www.fullcontextdevelopment.com/blog/remix-full-context-review',
   openGraph: {
@@ -58,38 +58,14 @@ const tocContainerMobileDisplay: any = {
   md: 'none'
 }
 
-const linkHoverStyle = {
-  color: 'rgb(86, 134, 255)',
-  cursor: 'pointer',
-}
-
 const tocItemHoverStyle = {
   color: 'rgb(86, 134, 255)',
   fontWeight: '500'
 }
 
-const InternalLink = ({children, href, newTab = false}) => {
-  return <Link
-    href={href}
-    as={NextLink}
-    passHref
-  ><Text
-      as='a'
-      target={newTab ? '_blank' : null}
-      color='#000'
-      textDecor='underline'
-      _hover={linkHoverStyle}
-      transition={linkTransition}
-    >{children}
-    </Text>
-  </Link>
-}
-
 const ToCItem = ({children, href}) => {
   return <ListItem _hover={tocItemHoverStyle} ml='12px'><a href={href}>{children}</a></ListItem>
 }
-
-const linkTransition = 'color 0.2s ease-out'
 
 export default function RemixReview() {
   const [ rerender, forceRerender ] = useState(false)
@@ -98,6 +74,22 @@ export default function RemixReview() {
   const mobileToc = useRef()
   const [ Meme, setMeme ] = useState(null)
   const [ RemixRun, setRemixRun ] = useState(null)
+  const [ Framework, setFramework ] = useState(null)
+  const [ ReviewMethod, setReviewMethod ] = useState(null)
+  const [ BusinessIdea, setBusinessIdea ] = useState(null)
+  const [ Strategy, setStrategy ] = useState(null)
+  const [ OrgProc, setOrgProc ] = useState(null)
+  const [ Product, setProduct ] = useState(null)
+  const [ Design, setDesign ] = useState(null)
+  const [ Software, setSoftware ] = useState(null)
+  const [ Implementation, setImplementation ] = useState(null)
+  const [ Delivery, setDelivery ] = useState(null)
+  const [ Operation, setOperation ] = useState(null)
+  const [ Feedback, setFeedback ] = useState(null)
+  const [ ProCon, setProCon ] = useState(null)
+  const [ Final, setFinal ] = useState(null)
+  const [ Impact, setImpact ] = useState(null)
+  const [ Conclusions, setConclusions ] = useState(null)
 
   const tocTarget = useMemo(() => {
     return isMobile ? mobileToc.current : desktopToc.current
@@ -131,6 +123,182 @@ export default function RemixReview() {
     )
 
     setRemixRun(() => <RemixRun />)
+
+    const Framework = dynamic(
+      () => import('../../components/reviews/remix/Framework'),
+      { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
+          <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+        </Flex>,
+        ssr: false
+      },
+    )
+
+    setFramework(() => <Framework />)
+
+    const ReviewMethod = dynamic(
+      () => import('../../components/reviews/remix/ReviewMethod'),
+      { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
+          <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+        </Flex>,
+        ssr: false
+      },
+    )
+
+    setReviewMethod(() => <ReviewMethod />)
+
+    const BusinessIdea = dynamic(
+      () => import('../../components/reviews/remix/BusinessIdea'),
+      { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
+          <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+        </Flex>,
+        ssr: false
+      },
+    )
+
+    setBusinessIdea(() => <BusinessIdea />)
+
+    const Impact = dynamic(
+      () => import('../../components/reviews/remix/Impact'),
+      { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
+          <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+        </Flex>,
+        ssr: false
+      },
+    )
+
+    setImpact(() => <Impact />)
+
+    const Strategy = dynamic(
+      () => import('../../components/reviews/remix/Strategy'),
+      { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
+          <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+        </Flex>,
+        ssr: false
+      },
+    )
+
+    setStrategy(() => <Strategy />)
+
+    const OrgProc = dynamic(
+      () => import('../../components/reviews/remix/OrgProc'),
+      { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
+          <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+        </Flex>,
+        ssr: false
+      },
+    )
+
+    setOrgProc(() => <OrgProc />)
+
+    const Product = dynamic(
+      () => import('../../components/reviews/remix/Product'),
+      { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
+          <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+        </Flex>,
+        ssr: false
+      },
+    )
+
+    setProduct(() => <Product />)
+
+    const Design = dynamic(
+      () => import('../../components/reviews/remix/Design'),
+      { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
+          <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+        </Flex>,
+        ssr: false
+      },
+    )
+
+    setDesign(() => <Design />)
+
+    const Software = dynamic(
+      () => import('../../components/reviews/remix/Software'),
+      { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
+          <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+        </Flex>,
+        ssr: false
+      },
+    )
+
+    setSoftware(() => <Software />)
+
+    const Implementation = dynamic(
+      () => import('../../components/reviews/remix/Implementation'),
+      { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
+          <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+        </Flex>,
+        ssr: false
+      },
+    )
+
+    setImplementation(() => <Implementation />)
+
+    const Delivery = dynamic(
+      () => import('../../components/reviews/remix/Delivery'),
+      { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
+          <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+        </Flex>,
+        ssr: false
+      },
+    )
+
+    setDelivery(() => <Delivery />)
+
+    const Operation = dynamic(
+      () => import('../../components/reviews/remix/Operation'),
+      { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
+          <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+        </Flex>,
+        ssr: false
+      },
+    )
+
+    setOperation(() => <Operation />)
+
+    const Feedback = dynamic(
+      () => import('../../components/reviews/remix/Feedback'),
+      { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
+          <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+        </Flex>,
+        ssr: false
+      },
+    )
+
+    setFeedback(() => <Feedback />)
+
+    const ProCon = dynamic(
+      () => import('../../components/reviews/remix/ProCon'),
+      { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
+          <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+        </Flex>,
+        ssr: false
+      },
+    )
+
+    setProCon(() => <ProCon />)
+
+    const Final = dynamic(
+      () => import('../../components/reviews/remix/Final'),
+      { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
+          <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+        </Flex>,
+        ssr: false
+      },
+    )
+
+    setFinal(() => <Final />)
+
+    const Conclusions = dynamic(
+      () => import('../../components/reviews/remix/Conclusions'),
+      { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
+          <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
+        </Flex>,
+        ssr: false
+      },
+    )
+
+    setConclusions(() => <Conclusions />)
   }, [])
 
   return (
@@ -237,66 +405,67 @@ export default function RemixReview() {
         <PostHeading id='framework'>
           The core framework design
         </PostHeading>
-
+        {Framework}
         <PostHeading id='review'>
           The review method
         </PostHeading>
-
-        <PostHeading id='idea' mt='15px'>
+        {ReviewMethod}
+        <PostHeading id='idea'>
           Stage 1: Business Idea
         </PostHeading>
-
-        <PostHeading id='strategy' mt='15px'>
+        {BusinessIdea}
+        <PostHeading id='strategy'>
           Stage 2: Business Vision & Mission & Strategy
         </PostHeading>
-
+        {Strategy}
         <PostHeading id='orgproc'>
           Stage 3: Organization & Processes
         </PostHeading>
-
+        {OrgProc}
         <PostHeading id='product'>
           Stage 4: Product Strategy & Roadmap
         </PostHeading>
-
+        {Product}
         <PostHeading id='design'>
           Stage 5: Product Design
         </PostHeading>
-
+        {Design}
         <PostHeading id='software'>
           Stage 6: Sofware Design
         </PostHeading>
-
+        {Software}
         <PostHeading id='implementation'>
           Stage 7: Implementation & QA
         </PostHeading>
-
+        {Implementation}
         <PostHeading id='delivery'>
           Stage 8: Delivery
         </PostHeading>
-
+        {Delivery}
         <PostHeading id='operation'>
           Stage 9: Operation
         </PostHeading>
-
+        {Operation}
         <PostHeading id='feedback'>
           Stage 10: Feedback
         </PostHeading>
-
+        {Feedback}
         <PostHeading id='procon'>
           Pros &amp; Cons
         </PostHeading>
-
+        {ProCon}
         <PostHeading id='score'>
           Final Score
         </PostHeading>
-
+        {Final}
         <PostHeading id='impact'>
           Business Impact
         </PostHeading>
-
+        {Impact}
         <PostHeading id='conclusions' mt='20px'>
           Conclusions
         </PostHeading>
+        {Conclusions}
       </>
     </PostLayout>
   )

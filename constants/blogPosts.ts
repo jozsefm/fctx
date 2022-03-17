@@ -7,7 +7,7 @@ export const POST_TAGS = {
 
 export const POST_VIEWS = {
   launch: 0.1,
-  remix: 2.6,
+  remix: 2.7,
 }
 
 export const POST_DATES = {
