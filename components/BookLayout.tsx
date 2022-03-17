@@ -464,7 +464,7 @@ export default function BookLayout({children}) {
   }, [chapter]) 
 
   const lockedContent = useMemo(() => {
-    let page = (router.asPath as string).replace('/book/', '')
+    let page = (router.asPath as string).replace('/book/', '').split('#')[0]
     return user.loggedIn ? false : !freeUrls.includes(page)
   }, [router.asPath, user])
 
@@ -547,6 +547,7 @@ export default function BookLayout({children}) {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', setNotionContentWidth)
       observer.disconnect()
+      ;(window as unknown as any).headerSet = false
     }
   }, [])
 
@@ -568,6 +569,7 @@ export default function BookLayout({children}) {
     router.events.on('routeChangeComplete', handleRouteChangeComplete)
 
     const handleRouteChangeStart = () => {
+      ;(window as unknown as any).headerSet = false
       const toLeave = router.query.page
       const TOCIndex = navConfig.findIndex(entry => {
         return entry.path === toLeave
@@ -820,27 +822,32 @@ function createContentTOC(contentRef, url, navConfig, TOC, observer) {
 }
 
 function createContentHeader(contentRef, customNotionTopBarRef, notionHeaderRef) {
-  const notionPage: HTMLElement = contentRef?.current?.querySelector('.notion-page-scroller')
-  if (notionPage) { // on root /book it's not there
-    const notionHeader = contentRef?.current?.querySelector('.notion-header')
+  if (process.browser) {
+    if (!(window as unknown as any).headerSet) {
+      const notionPage: HTMLElement = contentRef?.current?.querySelector('.notion-page-scroller')
+      if (notionPage) { // on root /book it's not there
+        const notionHeader = contentRef?.current?.querySelector('.notion-header')
+        
+        const pageHeader = document.createElement('div')
+        pageHeader.id = 'page-header'
+        notionHeaderRef.current = pageHeader
     
-    const pageHeader = document.createElement('div')
-    pageHeader.id = 'page-header'
-    notionHeaderRef.current = pageHeader
-
-    if (notionHeader) {
-      notionHeader.classList.add('to-reveal')
-      notionHeader?.parentNode?.removeChild(notionHeader)
-      pageHeader.appendChild(notionHeader)
+        if (notionHeader) {
+          notionHeader.classList.add('to-reveal')
+          notionHeader?.parentNode?.removeChild(notionHeader)
+          pageHeader.appendChild(notionHeader)
+        }
+        
+        const headerContent = customNotionTopBarRef?.current
+        if (headerContent) {
+          headerContent?.parentNode?.removeChild(headerContent)
+          pageHeader.classList.add('top-visible')
+          pageHeader.appendChild(headerContent)
+        }
+      
+        notionPage.insertBefore(pageHeader, notionPage.firstChild)
+        ;(window as unknown as any).headerSet = true
+      }
     }
-    
-    const headerContent = customNotionTopBarRef?.current
-    if (headerContent) {
-      headerContent?.parentNode?.removeChild(headerContent)
-      pageHeader.classList.add('top-visible')
-      pageHeader.appendChild(headerContent)
-    }
-  
-    notionPage.insertBefore(pageHeader, notionPage.firstChild)
   }
 }

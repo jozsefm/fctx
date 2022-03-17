@@ -3,11 +3,13 @@ export const POST_TAGS = {
   why: ['#full context development', '#software engineering', '#introduction'],
   notCode: ['#full context development', '#technical', '#coding'],
   remix: ['#full context review', '#remix', '#frontend'],
+  delightful: ['#full context analysis', '#code quality', '#productivity'],
 }
 
 export const POST_VIEWS = {
   launch: 0.1,
   remix: 2.7,
+  delightful: 0,
 }
 
 export const POST_DATES = {
@@ -15,6 +17,7 @@ export const POST_DATES = {
   why: { published: new Date('2021-12-09T00:01:01Z'), lastUpdated: null},
   notCode: { published: new Date('2022-02-18T00:01:01Z'), lastUpdated: null},
   remix: { published: new Date('2022-03-13T00:01:01Z'), lastUpdated: new Date('2022-03-16T00:01:01Z')},
+  delightful: { published: new Date('2022-03-17T00:01:01Z'), lastUpdated: null},
 }
 
 export const IMG_DATA = {
@@ -39,5 +42,15 @@ export const IMG_DATA = {
       src: '/img/blog/remixReviewArticle.jpg',
       alt: `The white Remix logo on top of a dark background that's composed of many different pictures representing the full context of software development such as coding, finances, design, money, etc...`
     }
-  }
+  },
+  delightful: {
+    preview: {
+      src: '/img/blog/delightful-preview.jpg',
+      alt: "A teenage girl wondering if Josh W. Comeau's Delightful React File/Directory Structure is really that delightful?"
+    },
+    article: {
+      src: '/img/blog/delightful-cover.jpg',
+      alt: "A teenage girl wondering if Josh W. Comeau's Delightful React File/Directory Structure is really that delightful?"
+    }
+  },
 }

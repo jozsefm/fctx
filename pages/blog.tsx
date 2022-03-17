@@ -43,6 +43,24 @@ const ArticleList = ({ encodedSvgs }) => {
         attribution={<>
           <a target='_blank' href="https://remix.run/">The Remix logo and all associated rights are owned by the folks at remix.run</a>
         </>}
+        title="Full Context Analysis Of Josh W. Comeau's React Project Structure"
+        description="
+          Most of you know Josh, he is famous for doing a good job with whatever he publishes.
+          Here I take a quick look on his latest blog post and see how his advice performs from a Full Context perspective.
+          "
+        link='/blog/is-it-really-delightful-full-context-analysis'
+        tags={POST_TAGS.delightful}
+        imageSrc={IMG_DATA.delightful.preview.src}
+        imageAlt={IMG_DATA.delightful.preview.alt}
+        svg={encodedSvgs.delightful}
+        authorSvg={encodedSvgs.author}
+        date={POST_DATES.delightful.published}
+        views={POST_VIEWS.delightful}
+      />
+      <BlogPost
+        attribution={<>
+          <a target='_blank' href="https://remix.run/">The Remix logo and all associated rights are owned by the folks at remix.run</a>
+        </>}
         title='Remix - Full Context Review'
         description="
           In early 2022, Remix is the hot, new React meta-framework everyone seems to be excited about.

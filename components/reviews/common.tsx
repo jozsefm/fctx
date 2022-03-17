@@ -97,7 +97,11 @@ const scoreLineW: any = {
 export const SubScore = ({ data }) => {
   return (
     <Flex direction={subscoreDir} mb='50px' mt='10px' w={scoreW} p='35px 20px 0 20px' pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' sx={colGap} mx='auto'>
-      <Text as='h4' pos='absolute' pl='10px' top='0' left='0' right='0' fontWeight='400' fontSize='1.05rem' color='#2246c7' lineHeight='38px' bg='#cbdaff'><ChakraImage w='24px' h='24px' src='/img/blog/review/score.svg' display='inline-block' mr='10px' pos='relative' top='5px' />STAGE {data.stage}. SCORES</Text>
+      <Text as='h4' pos='absolute' pl='10px' top='0' left='0' right='0' fontWeight='400' fontSize='1.05rem' color='#2246c7' lineHeight='38px' bg='#cbdaff'><ChakraImage w='24px' h='24px' src='/img/blog/review/score.svg' display='inline-block' mr='10px' pos='relative' top='5px' />
+        {data.stage
+          ? `STAGE ${data.stage}. SCORES`
+          : 'IMPACT SCORE'}
+      </Text>
       {data.results.map((result, i) => { // index is fine as this is a static list
         return (
           <Flex key={i} w={data.results.length === 1 || result.fullW ? '100%' : scoreLineW} mt='15px' mb='20px'>

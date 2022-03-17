@@ -8,9 +8,10 @@ import NextLink from 'next/link'
 import { BsPencilSquare } from 'react-icons/bs'
 
 const posts = [
+  { title: 'Is It Really That Delightful? - Full Context Analysis', link: '/blog/is-it-really-delightful-full-context-analysis' },
+  { title: 'Remix - Full Context Review', link: '/blog/remix-full-context-review' },
   { title: 'Solo Launching An Online Product', link: '/blog/solo-launching-online-product' },
   // { title: 'What is Full Context Development and why do you need it?', link: '/blog/what-is-full-context-development' }
-  { title: 'Remix - Full Context Review', link: '/blog/remix-full-context-review' }
 ]
 
 export const LatestPosts = ({ ...props }) => {

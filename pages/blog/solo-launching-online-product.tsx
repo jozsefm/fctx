@@ -6,7 +6,7 @@ import { Paragraph, PostHeading } from 'components/blog/PostElements'
 import { NextSeo } from 'next-seo'
 
 const postSEO = {
-  title: "Solo launching an online product as a frontend developer - Part 1 • Blog • Full Context Development",
+  title: "Solo launching an online product as a frontend developer - Part 1",
   description: "The story of creating an online product by myself for the first time - Part 1",
   canonical: 'https://www.fullcontextdevelopment.com/blog/solo-launching-online-product',
   openGraph: {
