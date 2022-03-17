@@ -13,7 +13,7 @@ const postSEO = {
   canonical: 'https://www.fullcontextdevelopment.com/blog/is-it-really-delightful-full-context-analysis',
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com/blog/is-it-really-delightful-full-context-analysis',
-    title: 'Remix - Full Context Review',
+    title: 'Is It Really That Delightful? - Full Context Analysis',
     description: "Analyzing Josh W. Comeau's Delightful React File/Directory Structure from a Full Context perspective",
     site_name: 'Full Context Development Blog',
     type: 'article',
@@ -22,7 +22,7 @@ const postSEO = {
         url: 'https://www.fullcontextdevelopment.com/img/blog/social/delightful.jpg',
         width: 1600,
         height: 900,
-        alt: 'Remix - Full Context Review',
+        alt: 'Is It Really That Delightful? - Full Context Analysis',
         type: 'image/jpeg',
       },
     ],

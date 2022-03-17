@@ -40,9 +40,7 @@ const ArticleList = ({ encodedSvgs }) => {
       <NextSeo {...blogSEO} />
       <Heading as='h1' mb={titleMb}>Full Context Development Blog</Heading>
       <BlogPost
-        attribution={<>
-          <a target='_blank' href="https://remix.run/">The Remix logo and all associated rights are owned by the folks at remix.run</a>
-        </>}
+        attribution={null}
         title="Full Context Analysis Of Josh W. Comeau's React Project Structure"
         description="
           Most of you know Josh, he is famous for doing a good job with whatever he publishes.
