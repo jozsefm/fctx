@@ -1,6 +1,5 @@
 import { Text, Link } from '@chakra-ui/react'
 
-
 const memeW: any = {
   base: 'calc(100% - 32px)',
   md: '100%'

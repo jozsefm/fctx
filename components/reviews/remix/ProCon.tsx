@@ -1,5 +1,5 @@
 import { OrderedList, ListItem, Flex, Text, Image as ChakraImage, Divider } from '@chakra-ui/react'
-import { Paragraph, PostHeading } from 'components/blog/PostElements'
+import { Paragraph } from 'components/blog/PostElements'
 
 const proconMx: any = {
   base: 'calc(2.5% + 20px)',

@@ -1,4 +1,4 @@
-import { Paragraph, PostHeading } from 'components/blog/PostElements'
+import { Paragraph } from 'components/blog/PostElements'
 import { TwitterTweetEmbed } from 'react-twitter-embed'
 import { finalRemixStats } from 'constants/scores/remix'
 import { FinalScore, InternalLink } from '../common'
