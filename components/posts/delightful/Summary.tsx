@@ -14,7 +14,7 @@ export default function Summary() {
         </i>
       </Paragraph>
       <SubScore data={delightfulScore} />
-      <Quote>The Delightful React File/Directory Structure will really delight not only the developers but the customers and the managment as well.</Quote>
+      <Quote>The Delightful React File/Directory Structure will really delight not only the developers but the customers and the management as well.</Quote>
     </>
   )
 }
