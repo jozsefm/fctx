@@ -22,7 +22,7 @@ const errorMessages = {
   },
   3: {
     title: 'This confirmation token is invalid.',
-    desc: 'It might be already used or expired! However if you think this is an issue on my side, please'
+    desc: 'It might be already used or expired! If you disabled the use of cookies our system will not process the request. However if you think this is an issue on my side, please'
   }
 }
 
@@ -94,7 +94,7 @@ export default function ConfirmSubscription() {
       }
       <ContentFooter m='80px 10px'>
         <Flex maxW='600px' flexDir='column' alignItems='center'>
-          <Text fontSize='0.8rem' textAlign='center'><b>*</b>By subscribing to the newsletter you already agreed to our <Link href='/legal/tos' color='#5b5eff'>Terms of Service</Link> and <Link href='/legal/privacy' color='#5b5eff'>Privacy Policy</Link>.</Text>
+          <Text fontSize='0.8rem' textAlign='center'><b>*</b>By subscribing to the newsletter you agreed to our <Link href='/legal/tos' color='#5b5eff'>Terms of Service</Link> and <Link href='/legal/privacy' color='#5b5eff'>Privacy Policy</Link>.</Text>
         </Flex>
       </ContentFooter>
     </>
