@@ -11,7 +11,7 @@ export default function LocalSession({ children }) {
   const router = useRouter()
   
   useEffect(() => {
-    const pulse = window.sessionStorage.getItem('pulse') === 'true'
+    const pulse = window.sessionStorage.getItem('pulse-1') === 'true'
     
     const skip = skipPath.reduce((acc, path) => {
       if (acc) {
@@ -31,7 +31,7 @@ export default function LocalSession({ children }) {
             }
           })
           .finally(() => {
-            window.sessionStorage.setItem('pulse', 'true')
+            window.sessionStorage.setItem('pulse-1', 'true')
           })
       }
     }
