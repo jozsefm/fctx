@@ -5,6 +5,11 @@ import Zoom from 'react-medium-image-zoom'
 import 'react-medium-image-zoom/dist/styles.css'
 import { HiOutlineChevronDoubleDown } from 'react-icons/hi'
 
+const endMb = {
+  base: '25px',
+  md: '0'
+}
+
 export default function Conclusions() {
   return (
     <>
@@ -41,7 +46,7 @@ export default function Conclusions() {
         to improve the review format for delivering more insights in a more engaging way.
         If you would like to read a similar review of some other technology, let me know that as well. Thanks and keep safe Everyone!
       </Paragraph>
-      <Flex minW='100%' w='100%' p='0 30px' justify='center' direction='column' align='center'>
+      <Flex minW='100%' w='100%' p='0 30px' justify='center' direction='column' align='center' mb={endMb}>
         <Zoom>
           <Img
             borderRadius='lg'
@@ -61,7 +66,7 @@ export default function Conclusions() {
             <Text ml='5px' fontSize='0.9rem'>Tweet it</Text>
           </Button>
         </Flex>
-        <Flex w='100%' maxW='500px' justify='center' mt='0px'>
+        <Flex w='100%' maxW='500px' justify='center'>
           <Icon color='#4c5e82' fontSize='1.5rem' as={HiOutlineChevronDoubleDown} />
         </Flex>
       </Flex>
