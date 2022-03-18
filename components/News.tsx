@@ -59,7 +59,7 @@ export function News() {
               </Text>
               <Text lineHeight='2rem'>
                 About the topic of this post, as many of you have recently bought the book, I
-                quickly cleaned up the most critical issues with the material.
+                quickly cleaned up the most critical issues within the material.
                 I added notifications to the work-in-progress chapters, fixed every typo I left in there,
                 added a missing image to Ch. 6 and started integrating an image viewer to Ch 2. (not yet done)
                 I want to be honest with all of you, I moved really fast to hit production and while
