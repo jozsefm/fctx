@@ -20,7 +20,7 @@ import GD2 from 'constants/chapters/972d1bbf471e4e0fb6d9fa823b46fe44.json'
 import GD3 from 'constants/chapters/6d0b2bc40c6e45d09c13a20e1ef62914.json'
 import GD4 from 'constants/chapters/2e4b059bdee54a8bbf84c4d4df3c93ed.json'
 import { cxTable } from 'constants/notionCollectionViewData/CX'
-// import fs from 'fs'
+import fs from 'fs'
 
 export const notion = new NotionAPI({
   authToken: process.env.NOTION_AUTH_TOKEN
@@ -108,7 +108,7 @@ export async function getPage(pageId: string): Promise<ExtendedRecordMap> {
 
   await logger.send({ message: 'Loaded directly from Notion', pageId, severity: 'FATAL' })
 
-  // fs.writeFileSync(`${pageId}.json`, JSON.stringify(recordMap))
+  fs.writeFileSync(`${pageId}.json`, JSON.stringify(recordMap))
 
   return recordMap
 }

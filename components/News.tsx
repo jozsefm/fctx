@@ -41,6 +41,35 @@ export function News() {
         <SimpleGrid columns={{ base: 1, md: 2 }} spacing={12}>
           <NewsEntry
             type='update'
+            heading='Update #1: Minor content fixes + community news'
+            summary="As the book started to get tracton I addressed the most critical issues with the book."
+            date={newsEntriesData.updateNo1.date}
+            onReadMore={setupAndOpenModal}
+            modalBody={<>
+              <Text lineHeight='2rem'>
+                Hi Everyone! A warm welcome to every new member of the full context development community!
+                This was a pretty darn good week for us.
+              </Text>
+              <Text lineHeight='2rem'>
+                The first ever full context review (about Remix) got popular!
+                It was showcased in the 307 issue of the 'reactnewsletter.com' newsletter and got listed on
+                https://react.libhunt.com/ as well! I believe It was close to making it into the React Status by Cooperpress
+                as it was ranked number 1 on their daily digest at https://discovery.cooperpress.com/react.html for the 13th of March.
+                It would have been awesome to get in there, I will be working hard to reach that one day.
+              </Text>
+              <Text lineHeight='2rem'>
+                About the topic of this post, as many of you have recently bought the book, I
+                quickly cleaned up the most critical issues with the material.
+                I added notifications to the work-in-progress chapters, fixed every typo I left in there,
+                added a missing image to Ch. 6 and started integrating an image viewer to Ch 2. (not yet done)
+                I want to be honest with all of you, I moved really fast to hit production and while
+                the system is stable there are these minor flaws here and there. If you notice anything let me know!
+                Thanks guys! All the best until the next one!
+              </Text>
+            </>}
+          />  
+        <NewsEntry
+            type='update'
             heading='To every awesome person who joined early'
             summary="A heartfelt thank you and a quick summary of feedback"
             date={newsEntriesData.early.date}
