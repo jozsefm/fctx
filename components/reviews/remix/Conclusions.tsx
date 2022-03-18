@@ -45,7 +45,7 @@ export default function Conclusions() {
           <Img
             borderRadius='lg'
             alt="Agressive muscular Egyptian slave driver tagged Remix is whipping a skinny guy tagged Developers with the quote over the image: Remix is an insanely powerful productivity booster"
-            src="/img/blog/remix/remix-prod-booster.jpg"
+            src="/img/blog/remix/remixProdBooster.jpg"
             width="500px"
           />
         </Zoom>
@@ -53,7 +53,7 @@ export default function Conclusions() {
           <Button
             bg='transparent'
             as='a'
-            href='https://twitter.com/intent/tweet?text=https%3A%2F%2Fwww.fullcontextdevelopment.com%2Fimg%2Fblog%2Fremix%2Fremix-prod-booster.jpg'
+            href='https://twitter.com/intent/tweet?text=https%3A%2F%2Fwww.fullcontextdevelopment.com%2Fimg%2Fblog%2Fremix%2FremixProdBooster.jpg'
             target='_blank'
           >
             <Img w='auto' h='30px' src='/img/twitter-button.png' />
