@@ -1,6 +1,8 @@
-import { ListItem, Flex, Text, UnorderedList} from '@chakra-ui/react'
+import { ListItem, Flex, Text, Img, Button, UnorderedList} from '@chakra-ui/react'
 import { Paragraph, Quote } from 'components/blog/PostElements'
 import { ExternalLink, ulMr } from '../common'
+import Zoom from 'react-medium-image-zoom'
+import 'react-medium-image-zoom/dist/styles.css'
 
 export default function Conclusions() {
   return (
@@ -38,6 +40,27 @@ export default function Conclusions() {
         to improve the review format for delivering more insights in a more engaging way.
         If you would like to read a similar review of some other technology, let me know that as well. Thanks and keep safe Everyone!
       </Paragraph>
+      <Flex minW='100%' w='100%' p='0 30px' justify='center' mb='35px' direction='column' align='center'>
+        <Zoom>
+          <Img
+            borderRadius='lg'
+            alt="Agressive muscular Egyptian slave driver tagged Remix is whipping a skinny guy tagged Developers with the quote over the image: Remix is an insanely powerful productivity booster"
+            src="/img/blog/remix/remix-prod-booster.jpg"
+            width="500px"
+          />
+        </Zoom>
+        <Flex w='100%' maxW='500px' justify='flex-end' mt='10px'>
+          <Button
+            bg='transparent'
+            as='a'
+            href='https://twitter.com/intent/tweet?text=https%3A%2F%2Fwww.fullcontextdevelopment.com%2Fimg%2Fblog%2Fremix%2Fremix-prod-booster.jpg'
+            target='_blank'
+          >
+            <Img w='auto' h='30px' src='/img/twitter-button.png' />
+            <Text ml='5px' fontSize='0.9rem'>Tweet it</Text>
+          </Button>
+        </Flex>
+      </Flex>
     </>
   )
 }

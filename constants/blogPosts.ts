@@ -8,7 +8,7 @@ export const POST_TAGS = {
 
 export const POST_VIEWS = {
   launch: 0.1,
-  remix: 2.7,
+  remix: 2.9,
   delightful: 0,
 }
 
@@ -16,7 +16,7 @@ export const POST_DATES = {
   launch: { published: new Date('2021-12-09T00:01:01Z'), lastUpdated: new Date('2022-03-16T00:01:01Z')},
   why: { published: new Date('2021-12-09T00:01:01Z'), lastUpdated: null},
   notCode: { published: new Date('2022-02-18T00:01:01Z'), lastUpdated: null},
-  remix: { published: new Date('2022-03-13T00:01:01Z'), lastUpdated: new Date('2022-03-16T00:01:01Z')},
+  remix: { published: new Date('2022-03-13T00:01:01Z'), lastUpdated: new Date('2022-03-18T00:01:01Z')},
   delightful: { published: new Date('2022-03-17T00:01:01Z'), lastUpdated: null},
 }
 

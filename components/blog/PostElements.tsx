@@ -28,7 +28,33 @@ const FixCssBug: any = styled.section`
     return display ? display : 'flex' 
   }};
   ${({update} : any) => {
-    return update ? 'padding-left: 10px; background: #f3f6fb;' : null 
+  return update
+    ? `
+        background: #f3f6fb;
+        margin-bottom: 15px;
+        width: 95%;
+        margin: 0 auto 15px auto;
+
+        & > p {
+          padding-left: 9px;
+          padding-right: 9px;
+        }
+
+        @media screen and (min-width: 48em) {
+          width: 103%;
+          padding-left: 10px;
+          padding-right: 10px;
+          margin: 0 0 15px 0;
+          left: -10px;
+          position: relative;
+          
+          & > P {
+            padding-left: 0;
+            padding-right: 0;
+          }
+        }
+      `
+    : null
   }};
   justify-content: center;
 `
@@ -44,7 +70,7 @@ const getUpdate = (update) => {
       color: '#000000d1',
       background: '#f8f8f8',
       top: '-33px',
-      left: '-12px',
+      left: '-1px',
       fontSize: '0.7rem',
       lineHeight: '0.9rem',
       padding: '1px 3px',
@@ -60,7 +86,7 @@ const getUpdate = (update) => {
 export const Paragraph = ({children, display = null, postStarter, minorNext, update = null, ...rest}: {children: any, display?: any, postStarter?: boolean, minorNext?: boolean, update?: string } & TextProps) => {
   return (
     <FixCssBug display={display} update={update}>
-      <Text textAlign='start' fontSize={paragraphFs} color='rgb(55, 65, 81)' lineHeight={paragraphLh} mb={minorNext ? '17.5px' : '35px'} w={postStarter ? starterTextW : textW90} p={textP20} mx='auto' mt={update ? '8px' : null} _before={update ? getUpdate(update) : null} position={update ? 'relative' : null} {...rest}>{children}</Text>
+      <Text textAlign='start' fontSize={paragraphFs} color='rgb(55, 65, 81)' lineHeight={paragraphLh} mb={update ? '8px': minorNext ? '17.5px' : '35px'} w={postStarter ? starterTextW : textW90} p={textP20} mx='auto' mt={update ? '8px' : null} _before={update ? getUpdate(update) : null} position={update ? 'relative' : null} {...rest}>{children}</Text>
     </FixCssBug>
   )
 }

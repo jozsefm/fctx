@@ -311,6 +311,11 @@ export const stage7score = {
           desc: "Easier to navigate your codebase thanks to colocation across the client/server boundary"
         },
         {
+          value: 100,
+          own: true,
+          desc: 'The "Stacks" functionality of the CLI can automatically set up complex application stacks which removes a lot of initial complexity from projects'
+        },
+        {
           value: 1000,
           desc: "Using the right deployment targets can remove a lot of the otherwise necessary development work"
         },
