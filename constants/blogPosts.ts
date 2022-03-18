@@ -4,12 +4,14 @@ export const POST_TAGS = {
   notCode: ['#full context development', '#technical', '#coding'],
   remix: ['#full context review', '#remix', '#frontend'],
   delightful: ['#full context analysis', '#code quality', '#productivity'],
+  next: ['#full context review', '#next.js', '#frontend'],
 }
 
 export const POST_VIEWS = {
   launch: 0.1,
   remix: 2.7,
   delightful: 0,
+  next: 0,
 }
 
 export const POST_DATES = {
@@ -18,6 +20,7 @@ export const POST_DATES = {
   notCode: { published: new Date('2022-02-18T00:01:01Z'), lastUpdated: null},
   remix: { published: new Date('2022-03-13T00:01:01Z'), lastUpdated: new Date('2022-03-16T00:01:01Z')},
   delightful: { published: new Date('2022-03-17T00:01:01Z'), lastUpdated: null},
+  next: { published: new Date('2022-03-24T00:01:01Z'), lastUpdated: null},
 }
 
 export const IMG_DATA = {
@@ -51,6 +54,16 @@ export const IMG_DATA = {
     article: {
       src: '/img/blog/delightful-cover.jpg',
       alt: "A teenage girl wondering if Josh W. Comeau's Delightful React File/Directory Structure is really that delightful?"
+    }
+  },
+  next: {
+    preview: {
+      src: '/img/blog/nextReview.jpg',
+      alt: ""
+    },
+    article: {
+      src: '/img/blog/nextReview.jpg',
+      alt: ""
     }
   },
 }
