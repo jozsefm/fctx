@@ -53,7 +53,7 @@ export default function Conclusions() {
           <Button
             bg='transparent'
             as='a'
-            href='https://twitter.com/intent/tweet?text=https%3A%2F%2Fwww.fullcontextdevelopment.com%2Fimg%2Fblog%2Fremix%2FremixProdBooster.jpg'
+            href='https://twitter.com/intent/tweet?text=https%3A%2F%2Fpbs.twimg.com%2Fmedia%2FFOH-MPXXsAAU708%3Fformat%3Djpg%20%23fullctxdev'
             target='_blank'
           >
             <Img w='auto' h='30px' src='/img/twitter-button.png' />
