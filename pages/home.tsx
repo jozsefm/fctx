@@ -59,12 +59,12 @@ const homeSEO = {
   canonical: 'https://www.fullcontextdevelopment.com/home',
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com',
-    title: 'User Homepage Full Context Development',
-    description: 'Where software engingeers can learn the art of tech decisions',
+    title: 'User Homepage • Full Context Development',
+    description: "Learn to write code that makes money - the software engineer's guide to hack profits.",
   },
 }
 
-export default function Homepage({ validate, error }) {
+export default function Homepage({ validate }) {
   const { setLoggedIn, setLoggedOut } = useContext(UserContext)
 
   useEffect(() => {

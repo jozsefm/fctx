@@ -1,5 +1,4 @@
 import { Flex, Text, Heading, Image, Box, useDisclosure, Collapse, Button, Icon } from '@chakra-ui/react'
-import Head from 'components/Head'
 import { useCallback, useContext, useEffect, useState } from 'react'
 import styled from '@emotion/styled'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
@@ -25,11 +24,12 @@ const sidePostsD = { base: 'none', '2xl': 'flex'}
 const commentW = { base: '90%', md: '80%'}
 const titleP = { base: '2%', md: '2%'}
 
-const headerH = { base: '60vh', md: '100vh'}
+const headerH = { base: '50vh', md: '100vh'}
 const headerMaxH = { md: '90vh', lg: '100vh'}
 const imageT = { base: '64px', md: '0'}
 const headingSize: any = { base: '3xl', md: '4xl', lg: '5xl', xl: '7xl'}
 const headingLH = { base: 'var(--chakra-fontSizes-4xl)', md: 'var(--chakra-fontSizes-5xl)', lg: 'var(--chakra-fontSizes-6xl)', xl: 'var(--chakra-fontSizes-8xl)' }
+const headingMt = { base: '15vh', md: '25vh' }
 
 const LayoutFixer = () => <Flex
   display={sidePostsD}
@@ -48,7 +48,7 @@ const CommentWrapper = styled.section`
   }
 `
 
-export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, updateDate = null, children, emphasis = false, views = null }) {
+export function PostLayout({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt, publishDate, updateDate = null, children, emphasis = false, views = null }) {
   const { setBgView } = useContext(BackgroundContext)
   const imgDataUri = `data:image/svg+xml;base64,${svg}`
   const [imgLoaded, setImgLoaded] = useState(false)
@@ -99,7 +99,7 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, upda
           zIndex='2'
           pointerEvents='none'
         >
-          <Heading maxW='1240px' as='h1' fontSize={headingSize} lineHeight={headingLH} mt='25vh' textAlign='center' textShadow='0 0 5px black' px={titleP} >{title}</Heading>
+          <Heading maxW='1240px' as='h1' fontSize={headingSize} lineHeight={headingLH} mt={headingMt} textAlign='center' textShadow='0 0 5px black' px={titleP} >{title}</Heading>
           <Flex maxW='1240px' w='80%' justify='center' align='center' mt='25px' ><BlogTags tags={tags} justify='center' alt emphasis={emphasis}/></Flex>
         </Flex>
         <Flex
@@ -119,6 +119,7 @@ export function PostLayout({ title, tags, svg, imgSrc, imgAlt, publishDate, upda
             transition={imgLoaded ? 'transform 200ms ease-in-out' : null}
             onLoad={onImgLoaded}
             src={imgSrc}
+            srcSet={imgSrcSet}
             fallbackSrc={imgDataUri}
             alt={imgAlt}
 

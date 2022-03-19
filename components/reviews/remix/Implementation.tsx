@@ -3,6 +3,7 @@ import { Paragraph } from 'components/blog/PostElements'
 import Image from 'next/image'
 import { stage7score } from 'constants/scores/remix'
 import { Code, ExternalLink, ImageContribution, ImageWrapper, SubScore, ulMr } from '../common'
+import { remixUpdates } from './updates'
 
 export default function Implementation() {
   return (
@@ -105,10 +106,15 @@ export default function Implementation() {
         <b>Productivity</b>: The much loved productivity booster TypeScript is also supported, but you need to <ExternalLink href='https://remix.run/docs/en/v1/guides/typescript'>manually</ExternalLink> add
         and run a type check step in your build process.
       </Paragraph>
-      <Paragraph minorNext>
+      <Paragraph>
         Developer productivity will be initially set back thanks to the inevitable learning curve of a new framework,
         but for experienced React developers it will be quite minimal. There's a unique appeal of Remix for the non-react or even to
         non-js software engineers as it's usage and support of web standards makes it a <i>(somewhat)</i> easier switch than other SPA metaframeworks.
+      </Paragraph>
+      <Paragraph update={remixUpdates[2]}>
+        Since publishing the article the development team released <ExternalLink href='https://remix.run/docs/en/v1/pages/stacks'>Remix Stacks</ExternalLink> a
+        new feature of their CLI to automatically set up complete application stacks. It helps you get started super quick with new projects, saving time and effort
+        on a usually boring and often error prone task. It's customizable to your own needs so the community will definitely put together many stacks, using popular tools.
       </Paragraph>
       <Paragraph minorNext>
         As a member of the React family, Remix gains a lot of productivity improvements for free.

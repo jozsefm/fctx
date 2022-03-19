@@ -59,8 +59,9 @@ const ArticleList = ({ encodedSvgs }) => {
         attribution={null}
         title="Full Context Analysis Of Josh W. Comeau's React Project Structure"
         description="
-          Most of you know Josh, he is famous for doing a good job with whatever he publishes.
-          Here I take a quick look on his latest blog post and see how his advice performs from a Full Context perspective.
+          Most of you know Josh, he is famous for his CSS-for-JS-devs course and React educational background.
+          Here I take a quick look on his latest blog post to see how his advice performs from a Full Context perspective
+          and teach some valuable lessons about how coding decisions relate to real world outcomes.
           "
         link='/blog/is-it-really-delightful-full-context-analysis'
         tags={POST_TAGS.delightful}

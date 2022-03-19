@@ -23,7 +23,8 @@ export const imgIds = {
     'unsplash.com': '/img/book/ch5/header.jpg'
   },
   'f1e5a67f96dd4f089b49f689caa8012a': {
-    'unsplash.com': '/img/book/ch6/header.jpg'
+    'unsplash.com': '/img/book/ch6/header.jpg',
+    '4eh3ki.jpg': '/img/book/ch6/allux.jpg'
   },
   '44cf4641cfc346d0ae97270454bffc44': {
     'unsplash.com': '/img/book/ch7/header.jpg'

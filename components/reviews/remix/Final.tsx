@@ -1,15 +1,6 @@
 import { Paragraph } from 'components/blog/PostElements'
-import { TwitterTweetEmbed } from 'react-twitter-embed'
 import { finalRemixStats } from 'constants/scores/remix'
 import { FinalScore, InternalLink } from '../common'
-import { Flex } from '@chakra-ui/layout'
-
-const tweetWrapSx = {
-  '& > div': {
-    width: '100%',
-    marginBottom: '30px'
-  }
-}
 
 export default function Final() {
   return (
@@ -35,14 +26,8 @@ export default function Final() {
         check how Remix can meet them. I believe I covered everything that one might be looking for, but if you miss something,
         let me know and I will try to update the review! And by the way, if you are unsure how to find the relevant
         properties of Remix for your business case, here comes the business impact summary. If you need more insights,
-        then the Full Context Development book goes much deeper into matching technologies with business needs. <InternalLink href='/book'>Check it out!</InternalLink> <i>(The article continues below the tweet)</i>
+        then the Full Context Development book goes much deeper into matching technologies with business needs. <InternalLink href='/book'>Check it out!</InternalLink>
       </Paragraph>
-      <Flex minW='100%' w='100%' sx={tweetWrapSx}>
-        <TwitterTweetEmbed
-          tweetId={'1504038839802908672'}
-          options={{ width: 500, align: 'center'}}
-        />
-      </Flex>
     </>
   )
 }
