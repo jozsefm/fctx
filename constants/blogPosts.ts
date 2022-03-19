@@ -5,6 +5,7 @@ export const POST_TAGS = {
   remix: ['#full context review', '#remix', '#frontend'],
   delightful: ['#full context analysis', '#code quality', '#productivity'],
   next: ['#full context review', '#next.js', '#frontend'],
+  remixVsNext: ['#full context comparison', '#next.js', '#remix'],
 }
 
 export const POST_VIEWS = {
@@ -12,6 +13,7 @@ export const POST_VIEWS = {
   remix: 2.9,
   delightful: 0,
   next: 0,
+  remixVsNext: 0,
 }
 
 export const POST_DATES = {
@@ -21,6 +23,7 @@ export const POST_DATES = {
   remix: { published: new Date('2022-03-13T00:01:01Z'), lastUpdated: new Date('2022-03-18T00:01:01Z')},
   delightful: { published: new Date('2022-03-17T00:01:01Z'), lastUpdated: null},
   next: { published: new Date('2022-03-24T00:01:01Z'), lastUpdated: null},
+  remixVsNext: { published: new Date('2022-03-26T00:01:01Z'), lastUpdated: null},
 }
 
 export const IMG_DATA = {
@@ -58,11 +61,21 @@ export const IMG_DATA = {
   },
   next: {
     preview: {
-      src: '/img/blog/nextReview.jpg',
+      src: '/img/blog/nextPreview.jpg',
       alt: ""
     },
     article: {
-      src: '/img/blog/nextReview.jpg',
+      src: '/img/blog/nextArticle.jpg',
+      alt: ""
+    }
+  },
+  remixVsNext: {
+    preview: {
+      src: '/img/blog/remixVsNext.jpg',
+      alt: ""
+    },
+    article: {
+      src: '/img/blog/remixVsNext.jpg',
       alt: ""
     }
   },

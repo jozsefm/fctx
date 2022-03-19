@@ -41,6 +41,22 @@ const ArticleList = ({ encodedSvgs }) => {
       <Heading as='h1' mb={titleMb}>Full Context Development Blog</Heading>
       <BlogPost
         attribution={null}
+        title='Remix vs Next - Full Context Comparison'
+        description="
+          The highly requested review of Next.js, the currently reigning king of React metaframeworks. Let's see
+          why is it the rightful holder if this title and find out when and why you might actually not want to use it.
+          "
+        link='/blog/remix-vs-next-full-context-comparison'
+        tags={POST_TAGS.next}
+        imageSrc={IMG_DATA.remixVsNext.preview.src}
+        imageAlt={IMG_DATA.remixVsNext.preview.alt}
+        svg={encodedSvgs.remixReview}
+        authorSvg={encodedSvgs.author}
+        date={POST_DATES.remixVsNext.published}
+        views={POST_VIEWS.remixVsNext}
+      />
+      <BlogPost
+        attribution={null}
         title='Next.js - Full Context Review'
         description="
           The highly requested review of Next.js, the currently reigning king of React metaframeworks. Let's see

@@ -303,7 +303,7 @@ export default function RemixReview() {
 
   return (
     <PostLayout
-      title='Remix - Full Context Review'
+      title='Next.js - Full Context Review'
       tags={POST_TAGS.remix}
       svg={svg}
       imgAlt={IMG_DATA.next.article.alt}
