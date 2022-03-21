@@ -10,9 +10,9 @@ import { ChatIcon } from '@chakra-ui/icons'
 import { IoMdEye } from 'react-icons/io'
 import { HiOutlineChevronDoubleDown } from 'react-icons/hi'
 
-const contentMt = { base: '0', md: '-20vh', lg: '-30vh' }
+const contentMt = { base: '0', md: '-30vh', lg: '-30vh' }
 const contentP = { base: 0, md: 12 }
-const contentBorderH = { base: 0, md: 'calc(20vh)', lg: 'calc(30vh)' }
+const contentBorderH = { base: 0, md: 'calc(30vh)' }
 const contentPt = { base: '40px', md: 12 }
 const contentW = { base: '100%', md: '80%' }
 const metaPublishJustify = { base: 'center', md: 'flex-end' }
@@ -27,7 +27,7 @@ const commentW = { base: '90%', md: '80%'}
 const titleP = { base: '2%', md: '2%'}
 
 const headerH = { base: '50vh', md: '100vh'}
-const headerMaxH = { md: '90vh', lg: '100vh'}
+const headerMaxH = { md: '100vh'}
 const imageT = { base: '64px', md: '0'}
 const headingSize: any = { base: '3xl', md: '4xl', lg: '5xl', xl: '7xl'}
 const headingLH = { base: 'var(--chakra-fontSizes-4xl)', md: 'var(--chakra-fontSizes-5xl)', lg: 'var(--chakra-fontSizes-6xl)', xl: 'var(--chakra-fontSizes-8xl)' }
