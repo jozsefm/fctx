@@ -12,7 +12,7 @@ import { BlogTags } from 'components/blog/BlogTags'
 import { BlogAuthor } from 'components/blog/BlogAuthor'
 import { useCallback, useState } from 'react'
 
-export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, title, link, date, svg, authorSvg, views }) => {
+export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, title, link, date, svg, authorSvg, views, imgBorder = null }) => {
   const imgDataUri = `data:image/svg+xml;base64,${svg}`
   const [imgLoaded, setImgLoaded] = useState(false)
   const onImgLoaded = useCallback(() => {
@@ -48,6 +48,7 @@ export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, t
               transition='filter 400ms ease-in-out, transform 400ms ease-in-out'
               onLoad={onImgLoaded}
               borderRadius='lg'
+              border={imgBorder}
               src={imageSrc}
               fallbackSrc={imgDataUri}
               alt={imageAlt}
@@ -77,7 +78,7 @@ export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, t
         justifyContent='center'
         marginTop={{ base: '3', sm: '0' }}>
         <BlogTags tags={tags} />
-        <Heading marginTop='1'>
+        <Heading marginTop='1' lineHeight='1.2'>
           <LinkOverlay textDecoration='none' _hover={{ textDecoration: 'none' }} href={link}>
             {title}
           </LinkOverlay>
@@ -86,7 +87,9 @@ export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, t
           as='p'
           marginTop='2'
           color={useColorModeValue('gray.700', 'gray.200')}
-          fontSize='lg'>
+          fontSize='lg'
+          lineHeight='1.33'
+        >
           {description}
         </Text>
         <BlogAuthor name='Joe' date={date} svg={authorSvg} views={views}/>

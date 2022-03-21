@@ -45,7 +45,7 @@ const tocW: any = {
 
 const tocM: any = {
   base: '0 20px 35px 20px',
-  md: '0 20px 10px 0'
+  md: '0 40px 40px 0'
 }
 
 const tocContainerDesktopDisplay: any = {

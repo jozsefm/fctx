@@ -96,7 +96,7 @@ const scoreLineW: any = {
 
 export const SubScore = ({ data }) => {
   return (
-    <Flex direction={subscoreDir} mb='50px' mt='10px' w={scoreW} p='35px 20px 0 20px' pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' sx={colGap} mx='auto'>
+    <Flex direction={subscoreDir} fontFamily='Inter,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif' mb='80px' mt='10px' w={scoreW} p='35px 20px 0 20px' pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' sx={colGap} mx='auto'>
       <Text as='h4' pos='absolute' pl='10px' top='0' left='0' right='0' fontWeight='400' fontSize='1.05rem' color='#2246c7' lineHeight='38px' bg='#cbdaff'><ChakraImage w='24px' h='24px' src='/img/blog/review/score.svg' display='inline-block' mr='10px' pos='relative' top='5px' />
         {data.stage
           ? `STAGE ${data.stage}. SCORES`
@@ -280,7 +280,7 @@ const finScoreP: any = {
 
 export const FinalScore = ({ data }) => {
   return (
-    <Flex direction={finScoreDir} mb='50px' mt='10px' w={scoreW} p={finScoreP} pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' justify='space-between' sx={colGap} mx='auto'>
+    <Flex direction={finScoreDir} fontFamily='Inter,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif' mb='80px' mt='10px' w={scoreW} p={finScoreP} pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' justify='space-between' sx={colGap} mx='auto'>
       <Flex direction={finScoreDir} pos='absolute' pl='70px' top='0' left='0' right='0' bg='#fff4cb' justify='space-between' minH='55px'>
         <Text as='h4' fontWeight='600' fontSize={finalFs} color='#c76e22' lineHeight={finScoreTextLh} mt={finScoreTextMY}>
           <ChakraImage w='50px' h='50px' src='/img/blog/review/final.svg' display='inline-block' pos='absolute' left='10px' top='3px' />

@@ -29,7 +29,7 @@ export const BlogAuthor: React.FC<BlogAuthorProps> = (props) => {
       <Text>{props.date.toLocaleDateString()}</Text>
       <Text lineHeight='0.5rem'><Icon fontSize='1.2rem' opacity='0.7' as={IoMdEye}/></Text>
       <Text>Views:</Text>
-      {props.views ? <Text>{props.views}k</Text> : <Text>counting...</Text>}
+      {props.views > 0.99999 ? <Text>{props.views}k</Text> : <Text> &lt; 1k</Text>}
     </HStack>
   );
 };

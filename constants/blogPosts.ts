@@ -9,9 +9,9 @@ export const POST_TAGS = {
 }
 
 export const POST_VIEWS = {
-  launch: 0.1,
-  remix: 2.9,
-  delightful: 0,
+  launch: 0.15,
+  remix: 3.4,
+  delightful: 0.05,
   next: 0,
   remixVsNext: 0,
 }
@@ -75,7 +75,7 @@ export const IMG_DATA = {
       alt: ""
     },
     article: {
-      src: '/img/blog/remixVsNext.jpg',
+      src: '/img/blog/remix-vs-next-cover.jpg',
       alt: ""
     }
   },

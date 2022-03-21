@@ -8,9 +8,11 @@ import { NewsletterSubscribe } from 'components/NewsletterSubscribe'
 import commentBox from 'commentbox.io'
 import { ChatIcon } from '@chakra-ui/icons'
 import { IoMdEye } from 'react-icons/io'
+import { HiOutlineChevronDoubleDown } from 'react-icons/hi'
 
 const contentMt = { base: '0', md: '-20vh', lg: '-30vh' }
 const contentP = { base: 0, md: 12 }
+const contentBorderH = { base: 0, md: 'calc(20vh)', lg: 'calc(30vh)' }
 const contentPt = { base: '40px', md: 12 }
 const contentW = { base: '100%', md: '80%' }
 const metaPublishJustify = { base: 'center', md: 'flex-end' }
@@ -48,6 +50,12 @@ const CommentWrapper = styled.section`
   }
 `
 
+const contentBorder = '6px solid #32b997'
+const contentHeadBT = {
+  base: 'none',
+  md: '6px solid #32b997'
+}
+
 export function PostLayout({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt, publishDate, updateDate = null, children, emphasis = false, views = null }) {
   const { setBgView } = useContext(BackgroundContext)
   const imgDataUri = `data:image/svg+xml;base64,${svg}`
@@ -82,8 +90,8 @@ export function PostLayout({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt,
         w='100%'
         direction='column'
         align='center'
-        fontFamily='Inter,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
-        bg='#efefef75'
+        fontFamily="'Raleway', sans-serif"
+        fontWeight='500'
         color='rgb(55, 65, 81)'
       >
         <Flex
@@ -114,7 +122,7 @@ export function PostLayout({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt,
           <Image
             w='100%'
             fit='cover'
-            filter={imgLoaded ? null : 'blur(12px)'}
+            filter={imgLoaded ? 'brightness(0.6)' : 'brightness(0.6) blur(12px)'}
             transform={imgLoaded ? null : 'scale(1.03)'}
             transition={imgLoaded ? 'transform 200ms ease-in-out' : null}
             onLoad={onImgLoaded}
@@ -126,7 +134,7 @@ export function PostLayout({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt,
           />
         </Flex>
 
-        <Flex position='relative' w='100%' align='flex-start' justify='space-evenly' direction='row' zIndex='1'>
+        <Flex position='relative' w='100%' align='flex-start' justify='space-evenly' direction='row' zIndex='1' borderTop={contentHeadBT}>
           <LayoutFixer />
           <Flex
             maxW='940px'
@@ -134,15 +142,26 @@ export function PostLayout({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt,
             minH='100vh'
             direction='column'
             align='center'
-            mb='70px'
+            mb='20px'
             mt={contentMt}
             bg='white'
             p={contentP}
             pt={contentPt}
             borderTopLeftRadius='12px'
             borderTopRightRadius='12px'
-            boxShadow='xl'
+            position='relative'
           >
+            <Flex
+              w='100%'
+              top='0'
+              h={contentBorderH}
+              position='absolute'
+              borderTop={contentBorder}
+              borderLeft={contentBorder}
+              borderRight={contentBorder}
+              borderTopLeftRadius='12px'
+              borderTopRightRadius='12px'
+            />
             <Flex
               maxW='720px'
               w='100%'
@@ -189,8 +208,11 @@ export function PostLayout({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt,
                 </> : null}
               </Flex>
             </Flex>
-            <Flex maxW='720' direction='column' align='flex-start'>
+            <Flex maxW='720px' direction='column' align='flex-start'>
               {children}
+              <Flex w='100%' justify='center'>
+                <Icon color='#4c5e82' fontSize='1.5rem' as={HiOutlineChevronDoubleDown} />
+              </Flex>
             </Flex>
           </Flex>
           <LatestPosts

@@ -1,5 +1,5 @@
 import { ListItem, Flex, Text, UnorderedList, Image as ChakraImage } from '@chakra-ui/react'
-import { Paragraph } from 'components/blog/PostElements'
+import { Paragraph, PostList } from 'components/blog/PostElements'
 import Image from 'next/image'
 import { stage8score } from 'constants/scores/remix'
 import { ExternalLink, ImageContribution, ImageWrapper, SubScore, ulMr } from '../common'
@@ -28,8 +28,8 @@ export default function Delivery() {
       </Paragraph>
       <Paragraph>
         Based on the <ExternalLink href='https://remix.run/docs/en/v1/other-api/adapter'>docs</ExternalLink>, Remix has official adapters for the following environments:
-        <Flex justify='flex-start' mt='10px'>
-          <UnorderedList pl='0px' ml='30px' mr={ulMr}  spacing={2} lineHeight={1.3} >
+        <PostList noMb minor>
+          <>
             <ListItem>
               <Text as='span' fontWeight='bold'><ExternalLink href='https://expressjs.com/'>Express</ExternalLink></Text>: The industry standard Node.js server.
               Good for standalone deployments, running in container services like Docker and any kind of host that supports it.
@@ -58,14 +58,14 @@ export default function Delivery() {
               low-cost but powerful serverless infrastructure built on top of the V8 engine. Paired with their other edge solutions, it's exceptionally capable of
               serving static sites and enhance them with dynamic features while offering very high performance, availability, scalability and security.
             </ListItem>
-          </UnorderedList>
-        </Flex>
+          </>
+        </PostList>
       </Paragraph>
       <Paragraph>
         Besides these, the official <ExternalLink href='https://github.com/remix-run/remix/tree/main/packages/create-remix/templates'>CLI</ExternalLink> offers
         starter templates for:
-        <Flex justify='flex-start' mt='10px'>
-          <UnorderedList pl='0px' ml='30px' mr={ulMr}  spacing={2} lineHeight={1.3} >
+        <PostList noMb minor>
+          <>
             <ListItem>
               <Text as='span' fontWeight='bold'><ExternalLink href='https://deno.com/deploy'>Deno</ExternalLink></Text>: Famous for its native support for TypeScript
               and http ES module imports, it's a fast V8 based global serverless deployment target. Its business value is a bit unclear
@@ -84,13 +84,13 @@ export default function Delivery() {
               If the Cloudflare ecosystem is your thing <i>(Why wouldn't it be? They are great!)</i> this option makes your life easier.
               <br /> <Text fontSize='0.9rem'>Guides: <ExternalLink href='https://developers.cloudflare.com/pages/framework-guides/remix'>1</ExternalLink></Text>
             </ListItem>
-          </UnorderedList>
-        </Flex>
+          </>
+        </PostList>
       </Paragraph>
       <Paragraph minorNext>
         Through the community Discord, there's support for deploying to:
-        <Flex justify='flex-start' mt='10px'>
-          <UnorderedList pl='0px' ml='30px' mr={ulMr}  spacing={2} lineHeight={1.3} >
+        <PostList noMb minor>
+          <>
             <ListItem>
               <Text as='span' fontWeight='bold'><ExternalLink href='https://aws.amazon.com/'>AWS</ExternalLink></Text>: The whole toolset for cloud infrastructure offered by Amazon.
               As AWS is the de-facto king of IaaS/PaaS I don't have many things to say here. It's likely that this will be one of the most used
@@ -136,8 +136,8 @@ export default function Delivery() {
               what you are looking for.
               <br /> <Text fontSize='0.9rem'>No extra resources available</Text>
             </ListItem>
-          </UnorderedList>
-        </Flex>
+          </>
+        </PostList>
       </Paragraph>
       <Paragraph minorNext>
         Just looking at the list proves it without a shadow of a doubt that any project can find its ideal deployment target and -workflow

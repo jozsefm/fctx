@@ -39,12 +39,12 @@ const ArticleList = ({ encodedSvgs }) => {
     <Container maxW={'7xl'} p={mainP} minH='100vh' mt={marginTops}>
       <NextSeo {...blogSEO} />
       <Heading as='h1' mb={titleMb}>Full Context Development Blog</Heading>
-      <BlogPost
+      {/* <BlogPost
         attribution={null}
-        title='Remix vs Next - Full Context Comparison'
+        title='Remix vs Next - Who Is The King Of Frontend?'
         description="
-          The highly requested review of Next.js, the currently reigning king of React metaframeworks. Let's see
-          why is it the rightful holder if this title and find out when and why you might actually not want to use it.
+          The only Remix vs Next article you really needed. Let see how does the battle for the throne of React metaframeworks
+          plays out from a Full Context perspective? Will Remix defeat the current champion?
           "
         link='/blog/remix-vs-next-full-context-comparison'
         tags={POST_TAGS.next}
@@ -69,21 +69,22 @@ const ArticleList = ({ encodedSvgs }) => {
         svg={encodedSvgs.remixReview}
         authorSvg={encodedSvgs.author}
         date={POST_DATES.next.published}
-        views={POST_VIEWS.remix}
-      />
+        views={POST_VIEWS.next}
+      /> */}
       <BlogPost
         attribution={null}
         title="Full Context Analysis Of Josh W. Comeau's React Project Structure"
         description="
-          Most of you know Josh, he is famous for his CSS-for-JS-devs course and React educational background.
-          Here I take a quick look on his latest blog post to see how his advice performs from a Full Context perspective
-          and teach some valuable lessons about how coding decisions relate to real world outcomes.
+          Many of you know Josh, he is famous for his CSS-for-JS-devs course and React educational background.
+          Here I take a quick look at his latest blog post to analyse how his advice performs from a Full Context perspective
+          and to teach some valuable lessons about the relationships between coding decisions and real world outcomes.
           "
         link='/blog/is-it-really-delightful-full-context-analysis'
         tags={POST_TAGS.delightful}
         imageSrc={IMG_DATA.delightful.preview.src}
         imageAlt={IMG_DATA.delightful.preview.alt}
-        svg={encodedSvgs.delightful}
+        imgBorder='3px solid #24799e'
+        svg={encodedSvgs.delightfulPreview}
         authorSvg={encodedSvgs.author}
         date={POST_DATES.delightful.published}
         views={POST_VIEWS.delightful}

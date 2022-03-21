@@ -1,5 +1,5 @@
 import { ListItem, Flex, Text, UnorderedList} from '@chakra-ui/react'
-import { Paragraph, Quote } from 'components/blog/PostElements'
+import { Paragraph, PostList, Quote } from 'components/blog/PostElements'
 
 import { ulMr } from '../common'
 
@@ -17,9 +17,9 @@ export default function ReviewMethod() {
         It consists of 5 elements that define how well a product will do in terms of
         profit and can be influenced by the tools we use. On the roadmap, I call them "currencies" as we can "exchange" these for
         improved financial gains. One of the main goals of this review is to find out exactly how well can Remix deliver them.
-        <Quote>One of the main goals of this review is to identify the influence of Remix on the Financial API</Quote>
-        <Flex justify='flex-start'>
-          <UnorderedList pl='0px' ml='30px' mr={ulMr}  spacing={2} lineHeight={1.3} >
+        <Quote noMb>One of the main goals of this review is to identify the influence of Remix on the Financial API</Quote>
+        <PostList noMb>
+          <>
             <ListItem>
               <Text as='span' fontWeight='bold'>Business Opportunity</Text>: The ability to realize the envisioned
               product/feature and getting it in front of the users.
@@ -40,8 +40,8 @@ export default function ReviewMethod() {
               <Text as='span' fontWeight='bold'>Costs</Text>: Costs directly related to technologies/tools like any kind of service or licence fees.
               There are cost factors in the other elements too, but those are handled separately.
             </ListItem>
-          </UnorderedList>
-        </Flex>
+          </>
+        </PostList>
       </Paragraph>
       <Paragraph minorNext>
         It might not be obvious from this very basic explanation, but the nice thing about the Financial API is that it's all-encompassing.
@@ -52,8 +52,8 @@ export default function ReviewMethod() {
       <Paragraph minorNext>
         <b>Impact points</b>: An exponential scale of 1, 10, 100, 1000 that signifies the relative impact of some technical property over
         the elements of the Financial API. Here is the baseline for each value:
-        <Flex justify='flex-start' mt='10px' mb='20px'>
-          <UnorderedList pl='0px' ml='30px' mr={ulMr}  spacing={2} lineHeight={1.3} >
+        <PostList>
+          <>
             <ListItem>
               <b>1</b>: The most minuscule effect possible, localized to an atomic unit of the domain like a single UI element,
               a one off anonymous function or a single tasks of a single person.
@@ -81,8 +81,8 @@ export default function ReviewMethod() {
               A major restructuring of an organizational level process for improved efficiency.
               Moving a whole system from a legacy platform to the cloud.
             </ListItem>
-          </UnorderedList>
-        </Flex>
+          </>
+        </PostList>
         Even though the impact analysis of Remix will help you
         understand the strengths and weaknesses of the framework in a general, the significance of the rated factors changes on a per project basis
         so their score should be adjusted to your specific context if you are using this review to support adoption decisions.

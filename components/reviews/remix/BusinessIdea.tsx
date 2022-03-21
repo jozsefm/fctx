@@ -57,7 +57,7 @@ export default function BusinessIdea() {
         </i> I will suggest some alternative solutions that can offset the
         downsides of Remix at the end.
       </Paragraph>
-      <Paragraph>
+      <Paragraph minorNext>
         As a minor plus for business opportunities, its capability to work without JS can make it desirable in
         the narrow domain of online privacy centric products where your users are more likely to visit you with JS disabled.
       </Paragraph>

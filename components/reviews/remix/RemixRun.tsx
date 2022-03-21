@@ -3,7 +3,7 @@ import { ExternalLink } from '../common'
 
 export default function RemixRun() {
   return (
-    <Paragraph>
+    <Paragraph mb='15px'>
       For those who need some background here, <ExternalLink href='https://remix.run'>Remix</ExternalLink> is the hot, new React.js based metaframework. If you are unfamiliar with metaframeworks in the frontend world, simply put they are
       technologies built on top of existing frameworks like React or Svelte, extending them with additional functionality to improve developer productivity.
       Common examples are streamlined- routing, data handling and deployment.

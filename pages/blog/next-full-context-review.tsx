@@ -103,7 +103,7 @@ export default function RemixReview() {
     }
 
     const Meme = dynamic(
-      () => import('../../components/reviews/remix/Meme'),
+      () => import('../../components/reviews/next/Meme'),
       { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
           <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
         </Flex>,
@@ -324,26 +324,15 @@ export default function RemixReview() {
       <>
         {/* <RemixAtAGlance scores={remixScores} total={finalRemixStats} /> */}
         <Box w='100%' mt='50px'>
-          <Flex ref={desktopToc} display={tocContainerDesktopDisplay} w={tocW} h='435px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
+          {/* <Flex ref={desktopToc} display={tocContainerDesktopDisplay} w={tocW} h='435px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/> */}
           <PostHeading id='about' postStarter>
-            About the review
+            Hi there,
           </PostHeading>
           <Paragraph display='inline' postStarter>
-            This is an in-depth analysis, intended to help technical decision makers in evaluating how well Remix can
-            serve their project needs. It introduces the framework, then takes a deep dive into its technical capabilities and unique
-            architectural choices while walking through the <InternalLink href='/roadmap' newTab>Code to Money Roadmap</InternalLink> to
-            identify the business impact of Remix over every aspect of the software development process. <Text as='span' fontFamily='Roboto' fontStyle='italic'>
-              (If you are not familiar with the Roadmap, don't worry. I will briefly explain every
-              relevant idea as we go.)
-            </Text> By the time you finish reading the review, you will have all the information necessary to
-            make an objective decision about adoption and also you will be ready to convince any manager
-            that might stand in your way.
-            We will discover what kind of projects can benefit the most from using this framework and which types
-            can't utilize its strengths. You will learn about the real life influence of Remix over the user experience,
-            developer experience, organizational performance and, consequently, the expected financial results.
-            Does it sound good? Then... let's do some more introduction 😉
+            You seems to found an article just in the making! I hope you were eagerly looking around and stumbled into it.
+            I'm working hard to get this out soon! Consider subscribing to the newletter to avoid missing it out!
           </Paragraph>
-          <PostHeading id='fullcontext'>
+          {/* <PostHeading id='fullcontext'>
             What's this Full Context stuff?
           </PostHeading>
           <Paragraph minorNext>
@@ -395,9 +384,9 @@ export default function RemixReview() {
                 <ToCItem href='#conclusions'>Conclusions</ToCItem>
               </OrderedList>
             </>
-          </ToC>
+          </ToC>*/}
         </Box>
-        {Meme}
+        {/* {Meme}
         <PostHeading id='remix'>
           What is Remix Run?
         </PostHeading>
@@ -460,12 +449,12 @@ export default function RemixReview() {
         {Final}
         <PostHeading id='impact'>
           Business Impact
-        </PostHeading>
+        </PostHeading> */}
         {/* {Impact} */}
-        <PostHeading id='conclusions' mt='20px'>
+        {/* <PostHeading id='conclusions' mt='20px'>
           Conclusions
         </PostHeading>
-        {Conclusions}
+        {Conclusions} */}
       </>
     </PostLayout>
   )

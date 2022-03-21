@@ -1,15 +1,16 @@
-import { Text, Box, Flex, Icon } from '@chakra-ui/react'
+import { Text, Box, Flex, Icon, UnorderedList } from '@chakra-ui/react'
 import { TextProps } from '@chakra-ui/layout'
 import styled from '@emotion/styled'
 import React from 'react'
 import { FaHashtag } from 'react-icons/fa'
+import { ulMr } from 'components/reviews/common'
 
 const starterTextW = {base: '95%', md: '100%'}
 const textW90 = {base: '95%', md: '100%'}
 const textP20 = {base: '0 20px', md: '0'}
-const postHeadingFs = {base: '1.5rem', md: '1.8rem'}
-const paragraphFs = { base: '0.95rem', md: '16px' }
-const paragraphLh = { base: '22px', md: '26px' }
+const postHeadingFs = {base: '2rem'}
+const paragraphFs = { base: '18px' }
+const paragraphLh = { base: '30px' }
 const quoteFs = { base: '1.075rem', md: '1.2rem' }
 const headingPl = {
   base: 'calc(2.5% + 20px)',
@@ -86,7 +87,7 @@ const getUpdate = (update) => {
 export const Paragraph = ({children, display = null, postStarter, minorNext, update = null, ...rest}: {children: any, display?: any, postStarter?: boolean, minorNext?: boolean, update?: string } & TextProps) => {
   return (
     <FixCssBug display={display} update={update}>
-      <Text textAlign='start' fontSize={paragraphFs} color='rgb(55, 65, 81)' lineHeight={paragraphLh} mb={update ? '8px': minorNext ? '17.5px' : '35px'} w={postStarter ? starterTextW : textW90} p={textP20} mx='auto' mt={update ? '8px' : null} _before={update ? getUpdate(update) : null} position={update ? 'relative' : null} {...rest}>{children}</Text>
+      <Text textAlign='start' fontSize={paragraphFs} color='rgb(18, 18, 18)' lineHeight={paragraphLh} mb={update ? '8px': minorNext ? '40px' : '48px'} w={postStarter ? starterTextW : textW90} p={textP20} mx='auto' mt={update ? '8px' : null} _before={update ? getUpdate(update) : null} position={update ? 'relative' : null} {...rest}>{children}</Text>
     </FixCssBug>
   )
 }
@@ -105,11 +106,21 @@ export const PostHeading = ({children, as = 'h2', display = null, id = null, pos
 
 export const Quote = ({children, bg = 'white', borderColor = '#343434a6', noMb = false}: {children: React.ReactChild, borderColor?: string, bg?: string, noMb?: boolean}) => {
   return (
-    <Flex justify='flex-start' bg={bg} m={noMb ? '20px 0 0 0' : '20px 0 20px 0'} ml='2.5%' pos='relative'>
+    <Flex justify='flex-start' bg={bg} m={noMb ? '35px 0 0 0' : '35px 0 35px 0'} ml='2.5%' pos='relative'>
       <Flex w='10px' borderLeft='3px solid' borderColor={borderColor} mr='10px'></Flex>
       <Flex w='calc(100% - 10px)' py='15px' pr='15px'>
         <Text fontSize={quoteFs} lineHeight='1.2' fontFamily='ui-sans-serif' fontStyle='italic'>{children}</Text>
       </Flex>
+    </Flex>
+  )
+}
+
+export const PostList = ({ children, minor = false, noMb = false }) => {
+  return (
+    <Flex justify='flex-start'>
+      <UnorderedList pl='10px' ml='30px' mr={ulMr} my={!noMb ? minor ? '25px': '50px' : null} mb={noMb? '0' : null} mt={noMb? minor ? '25px': '50px' : null} spacing={4} lineHeight={1.5}>
+        { children }
+      </UnorderedList>
     </Flex>
   )
 }

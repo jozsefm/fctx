@@ -9,20 +9,20 @@ import { ExternalLink, InternalLink } from 'components/reviews/common'
 
 const postSEO = {
   title: "Remix vs Next.js - Full Context Comparison",
-  description: "Analysing Josh W. Comeau's Delightful React File/Directory Structure from a Full Context perspective",
-  canonical: 'https://www.fullcontextdevelopment.com/blog/is-it-really-delightful-full-context-analysis',
+  description: "",
+  canonical: 'https://www.fullcontextdevelopment.com/blog/remix-vs-next-full-context-comparison',
   openGraph: {
-    url: 'https://www.fullcontextdevelopment.com/blog/is-it-really-delightful-full-context-analysis',
-    title: 'Is It Really That Delightful? - Full Context Analysis',
-    description: "Analyzing Josh W. Comeau's Delightful React File/Directory Structure from a Full Context perspective",
+    url: 'https://www.fullcontextdevelopment.com/blog/remix-vs-next-full-context-comparison',
+    title: '',
+    description: "",
     site_name: 'Full Context Development Blog',
     type: 'article',
     images: [
       {
-        url: 'https://www.fullcontextdevelopment.com/img/blog/social/delightful.jpg',
+        url: '',
         width: 1600,
         height: 900,
-        alt: 'Is It Really That Delightful? - Full Context Analysis',
+        alt: '',
         type: 'image/jpeg',
       },
     ],

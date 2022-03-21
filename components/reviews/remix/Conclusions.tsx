@@ -1,16 +1,29 @@
-import { ListItem, Flex, Text, Img, Button, UnorderedList, Icon } from '@chakra-ui/react'
+import { ListItem, Flex, Text, Img, Button, UnorderedList, Icon, Tooltip } from '@chakra-ui/react'
 import { Paragraph, Quote } from 'components/blog/PostElements'
 import { ExternalLink, ulMr } from '../common'
 import Zoom from 'react-medium-image-zoom'
 import 'react-medium-image-zoom/dist/styles.css'
-import { HiOutlineChevronDoubleDown } from 'react-icons/hi'
+import { FiShare2 } from 'react-icons/fi'
+import { useCallback, useRef, useState } from 'react'
 
 const endMb = {
-  base: '25px',
-  md: '0'
+  base: '25px'
 }
 
+const copyLink = () => { navigator.clipboard.writeText('https://www.fullcontextdevelopment.com/img/blog/remix/remixProdBooster.jpg')}
+
 export default function Conclusions() {
+  const tooltipRef = useRef(null)
+  const [showCopied, setShowCopied] = useState(false)
+  const doCopy = useCallback(() => {
+    copyLink()
+    setShowCopied(true)
+    setTimeout(() => {
+      if (tooltipRef.current) {
+        setShowCopied(false)
+      }
+    }, 2000)
+  }, [])
   return (
     <>
       <Paragraph minorNext>
@@ -55,7 +68,16 @@ export default function Conclusions() {
             width="500px"
           />
         </Zoom>
-        <Flex w='100%' maxW='500px' justify='flex-end' mt='10px'>
+        <Flex w='100%' maxW='500px' justify='center' mt='15px'>
+          <Tooltip hasArrow label='Link copyed to clipboard' shouldWrapChildren mt='3' isOpen={showCopied} ref={tooltipRef}>
+            <Button
+              bg='transparent'
+              onClick={doCopy}
+            >
+              <Icon fontSize='1.45rem' as={FiShare2}/>
+              <Text ml='5px' fontSize='0.9rem'>Copy link</Text>
+            </Button>
+          </Tooltip>
           <Button
             bg='transparent'
             as='a'
@@ -65,9 +87,6 @@ export default function Conclusions() {
             <Img w='auto' h='30px' src='/img/twitter-button.png' />
             <Text ml='5px' fontSize='0.9rem'>Tweet it</Text>
           </Button>
-        </Flex>
-        <Flex w='100%' maxW='500px' justify='center'>
-          <Icon color='#4c5e82' fontSize='1.5rem' as={HiOutlineChevronDoubleDown} />
         </Flex>
       </Flex>
     </>

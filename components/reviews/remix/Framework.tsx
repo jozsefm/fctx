@@ -1,5 +1,5 @@
 import { ListItem, Flex, Text, UnorderedList } from '@chakra-ui/react'
-import { Paragraph } from 'components/blog/PostElements'
+import { Paragraph, PostList } from 'components/blog/PostElements'
 import { Code, ExternalLink, ulMr } from '../common'
 
 export default function Framework() {
@@ -8,8 +8,8 @@ export default function Framework() {
       We will look at the fine grained technical details first. What are the defining characteristics of Remix?
       It's important to know because those make the most significant business-impact-difference when compared
       to alternative solutions. Here's the list:
-      <Flex justify='flex-start'>
-        <UnorderedList pl='10px' ml='30px' mr={ulMr} my='15px' spacing={2} lineHeight={1.4}>
+      <PostList>
+        <>
           <ListItem>
             <Text as='span' fontWeight='bold'>URL & layout based nested routing</Text> à la React Router v6. (supports both
             filesystem defined and custom routes)
@@ -41,11 +41,11 @@ export default function Framework() {
             </Code> hooks. In this area, Remix goes farther than any similar framework and handles the data model of your UI in the browser
             to keep it in sync with the server state.
           </ListItem>
-        </UnorderedList>
-      </Flex>
+        </>
+      </PostList>
       Here are the most significant benefits of these choices for the users and the developers:
-      <Flex justify='flex-start'>
-        <UnorderedList pl='10px' ml='30px' mr={ulMr} my='15px' spacing={2} lineHeight={1.4}>
+      <PostList>
+        <>
           <ListItem>
             The server knows the full UI composition of a page before rendering. Based on that info, it can load all the data of every nested
             route in parallel. (Fetch, Then Render strategy) It can automatically prefetch resources and pages before user interaction,
@@ -68,8 +68,8 @@ export default function Framework() {
             Developers don't need to learn new ways for doing standard tasks. Form handling, accessibility, HTTP requests and responses
             all work as covered at <ExternalLink href='https://developer.mozilla.org/en-US/'>MDN</ExternalLink>.
           </ListItem>
-        </UnorderedList>
-      </Flex>
+        </>
+      </PostList>
     </Paragraph>
   )
 }
