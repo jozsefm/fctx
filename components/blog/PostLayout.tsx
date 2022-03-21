@@ -168,6 +168,7 @@ export function PostLayout({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt,
               justify={metaWrapJustify}
               mb={metaWrapMb}
               direction={metaRowDir}
+              fontFamily='Inter,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
             >
               <Flex
                 w='100%'

@@ -96,7 +96,7 @@ export const PostHeading = ({children, as = 'h2', display = null, id = null, pos
   return (
     <Text {...rest} textAlign='start' fontSize={postHeadingFs} fontWeight='700' lineHeight='1.05' mb='15px' w={postStarter ? starterTextW : '100%'} as={id ? 'a' : as} display={display ? display : postStarter ? 'block' : id ? 'block' : null} px={headingPl} href={id? `#${id}` : null} sx={hashHover}>
       {id && !postStarter ? <Box className='hash' w='0' h='0' pos='relative' color='#8181818f'>
-        <Icon fontSize='1.1rem' position='absolute' left='-25px' top='4px' as={FaHashtag}/>
+        <Icon fontSize='1.1rem' position='absolute' left='-25px' top='8px' as={FaHashtag}/>
       </Box> : null}
       {id ? <Box id={id} position='relative' top='-90px'/> : null}
       {children}
