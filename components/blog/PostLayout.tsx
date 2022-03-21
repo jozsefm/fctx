@@ -161,6 +161,7 @@ export function PostLayout({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt,
               borderRight={contentBorder}
               borderTopLeftRadius='12px'
               borderTopRightRadius='12px'
+              pointerEvents='none'
             />
             <Flex
               maxW='720px'

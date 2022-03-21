@@ -22,7 +22,7 @@ export default function Conclusions() {
       if (tooltipRef.current) {
         setShowCopied(false)
       }
-    }, 2000)
+    }, 1200)
   }, [])
   return (
     <>
@@ -69,7 +69,7 @@ export default function Conclusions() {
           />
         </Zoom>
         <Flex w='100%' maxW='500px' justify='center' mt='15px'>
-          <Tooltip hasArrow label='Link copyed to clipboard' shouldWrapChildren mt='3' isOpen={showCopied} ref={tooltipRef}>
+          <Tooltip label='Link copied to clipboard' shouldWrapChildren mt='3' isOpen={showCopied} ref={tooltipRef} borderRadius='md'>
             <Button
               bg='transparent'
               onClick={doCopy}

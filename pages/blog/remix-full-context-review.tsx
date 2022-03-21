@@ -322,8 +322,7 @@ export default function RemixReview() {
         <script src="/scripts/theme-dark.js"></script>
       </Head>
       <>
-        <RemixAtAGlance scores={remixScores} total={finalRemixStats} />
-        <Box w='100%' mt='50px'>
+        <Box w='100%'>
           <Flex ref={desktopToc} display={tocContainerDesktopDisplay} w={tocW} h='435px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
           <PostHeading id='about' postStarter>
             About the review
@@ -343,7 +342,8 @@ export default function RemixReview() {
             developer experience, organizational performance and, consequently, the expected financial results.
             Does it sound good? Then... let's do some more introduction 😉
           </Paragraph>
-          <PostHeading id='fullcontext'>
+          <RemixAtAGlance scores={remixScores} total={finalRemixStats} />
+          <PostHeading id='fullcontext' mt='50px'>
             What's this Full Context stuff?
           </PostHeading>
           <Paragraph minorNext>
