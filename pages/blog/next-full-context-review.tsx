@@ -24,7 +24,7 @@ const postSEO = {
     type: 'article',
     images: [
       {
-        url: 'https://www.fullcontextdevelopment.com/img/blog/social/next-review.png',
+        url: 'https://www.fullcontextdevelopment.com/img/blog/hotlink-ok/social/next-review.png',
         width: 1600,
         height: 900,
         alt: 'Next.js - Full Context Review',

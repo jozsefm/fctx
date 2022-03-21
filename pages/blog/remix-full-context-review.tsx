@@ -24,7 +24,7 @@ const postSEO = {
     type: 'article',
     images: [
       {
-        url: 'https://www.fullcontextdevelopment.com/img/blog/social/remix-review.png',
+        url: 'https://www.fullcontextdevelopment.com/img/blog/hotlink-ok/social/remix-review.png',
         width: 1600,
         height: 900,
         alt: 'Remix - Full Context Review',

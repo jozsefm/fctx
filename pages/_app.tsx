@@ -20,7 +20,7 @@ const SEO = {
   openGraph: {
     images: [
       {
-        url: 'https://www.fullcontextdevelopment.com/img/share.png',
+        url: 'https://www.fullcontextdevelopment.com/img/hotlink-ok/share.png',
         width: 1600,
         height: 900,
         alt: 'Full Contest Software Development',

@@ -17,7 +17,7 @@ const postSEO = {
     type: 'article',
     images: [
       {
-        url: 'https://www.fullcontextdevelopment.com/img/blog/social/not-paid-to-code.png',
+        url: 'https://www.fullcontextdevelopment.com/img/blog/hotlink-ok/social/not-paid-to-code.png',
         width: 1600,
         height: 900,
         alt: 'You are not paid to code - Full Context Development Blog',

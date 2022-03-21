@@ -19,7 +19,7 @@ const postSEO = {
     type: 'article',
     images: [
       {
-        url: 'https://www.fullcontextdevelopment.com/img/blog/social/delightful.jpg',
+        url: 'https://www.fullcontextdevelopment.com/img/blog/hotlink-ok/social/delightful.jpg',
         width: 1600,
         height: 900,
         alt: 'Is It Really That Delightful? - Full Context Analysis',
