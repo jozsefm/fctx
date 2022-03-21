@@ -40,7 +40,7 @@ const ToC = ({ children, target }) => {
 
 const tocW: any = {
   base: 'calc(100% - 40px)',
-  md: '255px'
+  md: '270px'
 }
 
 const tocM: any = {
@@ -323,7 +323,7 @@ export default function RemixReview() {
       </Head>
       <>
         <Box w='100%'>
-          <Flex ref={desktopToc} display={tocContainerDesktopDisplay} w={tocW} h='435px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
+          <Flex ref={desktopToc} display={tocContainerDesktopDisplay} w={tocW} h='455px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' fontWeight='400' color='#42555e' border='1px solid #cbcbcb'/>
           <PostHeading id='about' postStarter>
             About the review
           </PostHeading>
@@ -340,7 +340,7 @@ export default function RemixReview() {
             We will discover what kind of projects can benefit the most from using this framework and which types
             can't utilize its strengths. You will learn about the real life influence of Remix over the user experience,
             developer experience, organizational performance and, consequently, the expected financial results.
-            Does it sound good? Then... let's do some more introduction 😉
+            Does it sound good? Then... let's do some more introduction. 😉 — right after the short summary:
           </Paragraph>
           <RemixAtAGlance scores={remixScores} total={finalRemixStats} />
           <PostHeading id='fullcontext' mt='50px'>
@@ -368,11 +368,11 @@ export default function RemixReview() {
             Otherwise you can 20/80 the article by reading only the Stage Scores
             and the Summary at the end. It will be worth it either way. Let's find out together if both you and Remix swiped right.
           </Paragraph>
-          <Flex ref={mobileToc} display={tocContainerMobileDisplay} w={tocW} h='435px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
+          <Flex ref={mobileToc} display={tocContainerMobileDisplay} w={tocW} h='455px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' fontWeight='400' color='#42555e' border='1px solid #cbcbcb'/>
           <ToC target={tocTarget}>
             <>
-              <Text w='100%' textAlign='center' fontSize='0.8rem' mt='3px' mb='10px'>TABLE OF CONTENTS</Text>
-              <OrderedList fontSize='0.8rem' pointerEvents='all'>
+              <Text w='100%' textAlign='center' fontSize='0.85rem' mt='3px' mb='5px'>TABLE OF CONTENTS</Text>
+              <OrderedList fontSize='0.85rem' pointerEvents='all'>
                 <ToCItem href='#glance'>At a glance</ToCItem>
                 <ToCItem href='#about'>About the review</ToCItem>
                 <ToCItem href='#fullcontext'>What's this Full Context stuff?</ToCItem>
