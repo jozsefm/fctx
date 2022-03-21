@@ -95,34 +95,13 @@ export default function RemixVsNext() {
     >
       <NextSeo {...postSEO} />
       <>
-        <PostHeading id='source'>
-          The source material
+        <PostHeading id='about' postStarter>
+          Hi there,
         </PostHeading>
-        <Paragraph>
-          Josh W. Comeau (<ExternalLink href='https://twitter.com/joshwcomeau'>@joshwcomeau</ExternalLink>) recently published
-          a <ExternalLink href='https://www.joshwcomeau.com/react/file-structure/'>post</ExternalLink> about his preferred
-          React project structure. It's titled:
-          <Quote>Delightful React File/Directory Structure</Quote>
-          It got quite popular, so I thought it's the perfect opportunity to quickly hop in,
-          take a look at his approach from the big picture perspective and maybe teach all of us a few valuable lessons about
-          how software engineering decisions affect real-life outcomes. If you want, you can jump straight to the <InternalLink href='#summary'>summary</InternalLink>.
+        <Paragraph display='inline' postStarter>
+          You seems to found an article just in the making! I hope you were eagerly looking around and stumbled into it.
+          I'm working hard to get this out soon! Consider subscribing to the newletter to avoid missing it out!
         </Paragraph>
-        <PostHeading id='big-picture'>
-          What's this big picture?
-        </PostHeading>
-        {BigPicture}
-        <PostHeading id='breakdown'>
-          Let's break it down
-        </PostHeading>
-        {BreakDown}
-        <PostHeading id='delight'>
-          Where's the delight?
-        </PostHeading>
-        {WheresDelight}
-        <PostHeading id='summary'>
-          Summary
-        </PostHeading>
-        {Summary}
       </>
     </PostLayout>
   )

@@ -39,11 +39,11 @@ const ArticleList = ({ encodedSvgs }) => {
     <Container maxW={'7xl'} p={mainP} minH='100vh' mt={marginTops}>
       <NextSeo {...blogSEO} />
       <Heading as='h1' mb={titleMb}>Full Context Development Blog</Heading>
-      {/* <BlogPost
+      <BlogPost
         attribution={null}
-        title='Remix vs Next - Who Is The King Of Frontend?'
+        title='Remix vs Next - Who Is The King Of React Frameworks?'
         description="
-          The only Remix vs Next article you really needed. Let see how does the battle for the throne of React metaframeworks
+          The only Remix vs Next article you ever needed. Let see how does the battle for the throne of React metaframeworks
           plays out from a Full Context perspective? Will Remix defeat the current champion?
           "
         link='/blog/remix-vs-next-full-context-comparison'
@@ -70,7 +70,7 @@ const ArticleList = ({ encodedSvgs }) => {
         authorSvg={encodedSvgs.author}
         date={POST_DATES.next.published}
         views={POST_VIEWS.next}
-      /> */}
+      />
       <BlogPost
         attribution={null}
         title="Full Context Analysis Of Josh W. Comeau's React Project Structure"
