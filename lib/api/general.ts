@@ -25,7 +25,7 @@ export const validateHash = (req, logger) => {
     hash = vr.data.hash
   }
   if (!hash || typeof hash !== 'string' || hash.length !== 64) {
-    logger.send({ message: 'Bad request - Invalid hash used', severity: 'ATTACK' })
+    logger.send({ message: 'Bad request - Invalid hash used', severity: 'ATTACK', hash: hash?.substring?.(0, 100) })
     return { status: 400, message: '094 -- Wrong request' }
   }
 

@@ -37,6 +37,7 @@ export const resetHandler = async (id, data, logger) => {
 
   // no need to care - probably track somehow as it might be an attack indicator.
   if (!user) {
+    await logger.send({ message: 'Reset request for non-existent user', severity: 'ATTACK', email })
     return { status: 200, message: 'OK' }
   }
 

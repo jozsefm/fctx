@@ -50,11 +50,6 @@ export const tocM: any = {
   md: '0 40px 40px 0'
 }
 
-const tocContainerMobileDisplay: any = {
-  base: 'inline-flex',
-  md: 'none'
-}
-
 const tocItemHoverStyle = {
   '& a:hover': {
     color: 'rgb(86, 134, 255)',
@@ -85,15 +80,15 @@ const fblItems = [
 ]
 
 const ToCItem = ({children, href, subItems = null, onClick}) => {
-  return <ListItem sx={tocItemHoverStyle} ml='12px' w='calc(100% - 20px)' onClick={onClick}>
-    <a href={href}>{children}</a>
+  return <ListItem sx={tocItemHoverStyle} ml='12px' w='calc(100% - 20px)'>
+    <a onClick={onClick} href={href}>{children}</a>
     {subItems
       ? <UnorderedList mt='2px' spacing='1.1'>
           {subItems.map(({name, href}) => {
             return (
               <ListItem key={name} fontSize='0.7rem' listStyleType='none' ml='-12px'>
                 <ListIcon as={BiSubdirectoryRight} />
-                <a href={href}>{name}</a>
+                <a onClick={onClick} href={href}>{name}</a>
               </ListItem>
             )
           })}
@@ -368,7 +363,7 @@ const RemixReview = () => {
       <>
         <Box w='100%'>
           <PostHeading id='about'>
-            About the review
+            The Ultimate Adoption Guide
           </PostHeading>
           <Paragraph>
             This is an in-depth analysis, intended to help technical decision makers in evaluating how well Remix can
@@ -415,7 +410,7 @@ const RemixReview = () => {
             <Text textAlign='start' fontSize='1.2rem' ml='12px' mb='15px'>TABLE OF CONTENTS</Text>
             <Scrollbars universal autoHide hideTracksWhenNotNeeded>
               <OrderedList fontSize='0.82rem' textTransform='uppercase' spacing={1.9} color='#000' overflowY='hidden' p='18px 25px' borderLeft='3px solid #32b997' bg='whitesmoke' w='83%' borderRadius='12px'>
-                <ToCItem href='#about' onClick={toggelOnNav}>About the review</ToCItem>
+                <ToCItem href='#about' onClick={toggelOnNav}>The Ultimate Adoption Guide</ToCItem>
                 <ToCItem href='#glance' onClick={toggelOnNav}>Remix in numbers</ToCItem>
                 <ToCItem href='#fullcontext' onClick={toggelOnNav}>What's this Full Context stuff?</ToCItem>
                 <ToCItem href='#remix' onClick={toggelOnNav}>What is Remix?</ToCItem>

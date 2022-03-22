@@ -55,7 +55,7 @@ export const PostLayout = ({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt,
   const { setBgView } = useContext(BackgroundContext)
   const imgDataUri = `data:image/svg+xml;base64,${svg}`
   const [imgLoaded, setImgLoaded] = useState(false)
-  const { desktopTocRef, mobileTocRef, showMobileMenu, toggleMobileMenu } = useContext(BlogTOCContext)
+  const { desktopTocRef, mobileTocRef, showMobileMenu, toggleMobileMenu, closeMobileMenu } = useContext(BlogTOCContext)
 
   const onImgLoaded = useCallback(() => {
     setTimeout(() => setImgLoaded(true), 200)
@@ -75,6 +75,7 @@ export const PostLayout = ({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt,
     return () => {
       setBgView('generic')
       removeComments()
+      closeMobileMenu()
     }
   }, []) 
 

@@ -130,8 +130,7 @@ export default function Index() {
     setBgView('index')
     if (user.loggedIn) {
       router.push('/home')
-    } else {
-
+    } else if (!Skills || !Benefits || !Pricing || !About) {
       const myElement = document.getElementById('prod-sense')
       const bounding = myElement.getBoundingClientRect()
       const myElementHeight = myElement.offsetHeight

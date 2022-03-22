@@ -4,6 +4,7 @@ const init = {
   desktopTocRef: null,
   mobileTocRef: null,
   toggleMobileMenu: () => { },
+  closeMobileMenu: () => { },
   showMobileMenu: false
   
 }
@@ -18,9 +19,13 @@ export const BlogTOCProvider = ({ children }) => {
     setShowMobileMenu(!showMobileMenu)
   }, [showMobileMenu])
 
+  const closeMobileMenu = useCallback(() => {
+    setShowMobileMenu(false)
+  }, [showMobileMenu])
+
 
   return (
-    <BlogTOCContext.Provider value={{ desktopTocRef, mobileTocRef, toggleMobileMenu, showMobileMenu }}>
+    <BlogTOCContext.Provider value={{ desktopTocRef, mobileTocRef, toggleMobileMenu, showMobileMenu, closeMobileMenu }}>
       {children}
     </BlogTOCContext.Provider>
   )
