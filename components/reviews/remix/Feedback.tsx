@@ -23,7 +23,7 @@ export default function Feedback() {
         <b>Remix</b>: Strictly speaking, the last stage is also outside of the responsibility of these types of frameworks. However
         you can integrate everything that the native web platform offers, so let's take a quick look at the options.
       </Paragraph>
-      <Paragraph minorNext>
+      <Paragraph minorNext id='user-feedback'>
         <b>User feedback</b>: One of the most valuable assets for any commercial product. It can be collected through
         reviews, surveys, in-app messaging, emails, even phone calls and SMS. There's an endless number of 3rd party solutions
         in this category, but some of the major ones are: <ExternalLink href='https://feedier.com/platform'>
@@ -49,7 +49,7 @@ export default function Feedback() {
           React Slack Feedback
         </ExternalLink>.
       </Paragraph>
-      <Paragraph minorNext>
+      <Paragraph minorNext id='analytics'>
         <b>Analytics:</b> You might want to have fine grained insights into the  usage patterns of the application.
         Who are your users? Where are they coming from? There are many options but the most well known is of course <ExternalLink href='analytics.google.com'>
           Google Analytics
@@ -61,7 +61,7 @@ export default function Feedback() {
           Fathom Analytics
         </ExternalLink> while staying GDPR complaint too.
       </Paragraph>
-      <Paragraph minorNext>
+      <Paragraph minorNext id='user-insights'>
         <b>User insights:</b> Gaining rich insights into customer journeys, conversion and engagement statistics
         are essential to many businesses and is supported by tools such as <ExternalLink href='https://www.hotjar.com/'>
           Hotjar

@@ -2,7 +2,7 @@ import { UnorderedList, ListItem } from '@chakra-ui/react'
 import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts'
 import { CustomLink } from 'components/CustomLink'
 import { PostLayout } from 'components/blog/PostLayout'
-import { Paragraph, PostHeading } from 'components/blog/PostElements'
+import { Paragraph, PostFooter, PostHeading } from 'components/blog/PostElements'
 import { NextSeo } from 'next-seo'
 
 const postSEO = {
@@ -149,6 +149,7 @@ export default function Post() {
           This is all I planned for this post. If you feel strongly about some of the challenges above let me know in the comments at the bottom or
           through <CustomLink to='https://twitter.com/fullctxdev' target='_blank'>Twitter</CustomLink> and I will prioritize writing about those.
         </Paragraph>
+        <PostFooter />
       </>
     </PostLayout>
   )

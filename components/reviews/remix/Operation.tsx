@@ -22,7 +22,7 @@ export default function Operation() {
         <b>Remix</b>: The framework itself has nothing to offer in this area and that's fine. This is usually a responsibility handled by separate tools.
         The JS/React ecosystem paired with the wide variety of supported hosting providers spoils us in this regard.
       </Paragraph>
-      <Paragraph minorNext>
+      <Paragraph minorNext id='observability'>
         <b>Observability</b>: You won't have a hard time finding the right observability tools for your needs with Remix.
         The multifaceted industry leading solutions like <ExternalLink href='https://opentelemetry.io/'>OpenTelemetry</ExternalLink>, <ExternalLink href='https://newrelic.com/'>NewRelic</ExternalLink>, <ExternalLink href='https://www.datadoghq.com/'>DataDog</ExternalLink>, <ExternalLink href='https://sematext.com/'>SemaText</ExternalLink>, <ExternalLink href='https://www.dynatrace.com/'>Dynatrace</ExternalLink>, <ExternalLink href='https://sentry.io/'>Sentry</ExternalLink> or <ExternalLink href='https://stackify.com/'>Stackify</ExternalLink> are
         all available in most cloud providers and through classic client and server-side libraries/SDKs.
@@ -50,7 +50,7 @@ export default function Operation() {
           LogRocket
         </ExternalLink>.
       </Paragraph>
-      <Paragraph minorNext>
+      <Paragraph minorNext id='maintenance'>
         <b>Maintenance</b>: From the maintenance point of view, the situation is even more dependent on the chosen deployment target.
         Ranging from your own managed hosting of a Node.js backend through containerized deployments with Docker, to the
         semi or fully managed cloud and edge platforms, the volume and price of the required maintenance effort varies greatly.
@@ -135,7 +135,7 @@ export default function Operation() {
         their immutable deployments help a lot when you need to roll back changes when eventually something goes wrong.
         In summary the base stack of Remix allows it to meet all your operational preferences.
       </Paragraph>
-      <Paragraph minorNext>
+      <Paragraph minorNext id='customer-support'>
         <b>Customer support</b>: React and JS come into play here again as it has integration packages for many of the biggest customer support service
         providers: <ExternalLink href='https://github.com/B3nnyL/react-zendesk'>
           Zendesk

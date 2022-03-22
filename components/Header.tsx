@@ -148,7 +148,7 @@ const SignInButtonScrolledHoverStyles = {
 
 type ModalViewValues = keyof typeof ModalViews
 
-const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, bookView}) => (
+const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, bookView, isBlog}) => (
   <>
     {isMobile && (<>
       <Flex fontSize='0.9rem' align='center' mb='1' wrap='wrap' color='#adb7bb'>
@@ -179,7 +179,7 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, bookView}) => (
           Log In <Icon as={BsPersonCircle} w={isMobile ? '1.4rem' : '1.2rem'} h={isMobile ? '1.4rem' : '1.2rem'} ml='5px' />
         </Button>
       </HeaderMenuItem>
-      <HeaderMenuItem to='/signup' isLast>
+      <HeaderMenuItem to={isBlog ? '/' : '/signup'} isLast>
         <Button
           fontSize={menuTextFontSizes}
           size={isMobile ? 'md' : 'sm'}
@@ -189,7 +189,7 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, bookView}) => (
           colorScheme='blue'
           bg='rgb(86, 134, 255)'
         >
-          Buy the book
+          {isBlog ? 'Check the book' : 'Buy the book'}
         </Button>
       </HeaderMenuItem>
     </>)}
@@ -311,6 +311,11 @@ const Header = (props) => {
   const isOnStickyPage = useMemo(() => {
     return router.pathname === '/' || router.pathname === '/home'
   }, [router.pathname])
+
+  const isBlog = useMemo(() => {
+    return router.pathname.startsWith('/blog')
+  }, [router.pathname])
+  
   
   const toggleMenu = useCallback(() => {
     if (isMobile) {
@@ -492,7 +497,7 @@ const Header = (props) => {
               fontWeight='400'
             >
               {!user.loggedIn
-                ? <MenuWithoutSession onOpen={onOpen} isMobile={isMobile} atTop={atTop} showMenu={showMenu} bookView={bookView}/>
+                ? <MenuWithoutSession onOpen={onOpen} isMobile={isMobile} atTop={atTop} showMenu={showMenu} bookView={bookView} isBlog={isBlog}/>
                 : <MenuWithSession onLogout={onLogout} user={user} isMobile={isMobile} atTop={atTop} showMenu={showMenu} bookView={bookView} isOnStickyPage={isOnStickyPage}/>
               }
             </MenuFlexContainer>

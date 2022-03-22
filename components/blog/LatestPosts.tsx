@@ -18,29 +18,39 @@ export const LatestPosts = ({ ...props }) => {
   return (
     <Flex
       direction='column'
+      align='center'
       {...props}
     >
-      <Text
-        fontWeight='bold'
-        mb='20px'
-        ml='-10px'
-        mr='-10px'
-        fontSize='1rem'
-        borderBottom='1px solid'
-        borderBottomColor='#565e6c'
-        pb='15px'
-        textAlign='center'
-        color='#565e6c'
+      <Flex
+        direction='column'
+        borderRadius='md'
+        border='1px solid #e0e0e0'
+        maxW='80%'
+        w='100%'
+        p='6'
+        color='rgb(18, 18, 18)'
       >
-        Check out the latest posts
-      </Text>
-      {posts.map(({ title, link }) => (
-        <Flex mb='12px' key={link}>
-          <Link href={link} as={NextLink} passHref>
-            <Text as='a' lineHeight='1.1rem' fontSize='0.9rem'><Flex align='flex-start'><Icon as={BsPencilSquare} fontSize='1.1rem' mr='5px' />{title}</Flex></Text>
-          </Link>
-        </Flex>
-      ))}
+        <Text
+          fontWeight='400'
+          mb='20px'
+          ml='-10px'
+          mr='-10px'
+          fontSize='1.1rem'
+          borderBottom='1px solid'
+          borderBottomColor='#565e6c'
+          pb='15px'
+          textAlign='center'
+        >
+          CHECK OUT THE LATEST POSTS
+        </Text>
+        {posts.map(({ title, link }) => (
+          <Flex mb='12px' key={link}>
+            <Link href={link} as={NextLink} passHref>
+              <Text as='a' lineHeight='1.1rem' fontSize='0.9rem'><Flex align='flex-start'><Icon as={BsPencilSquare} fontSize='1.1rem' mr='5px' />{title}</Flex></Text>
+            </Link>
+          </Flex>
+        ))}
+      </Flex>
     </Flex>
   )
 }

@@ -1,7 +1,7 @@
 import { Flex, SkeletonText } from '@chakra-ui/react'
 import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts'
 import { PostLayout } from 'components/blog/PostLayout'
-import { Paragraph, PostHeading, Quote } from 'components/blog/PostElements'
+import { Paragraph, PostFooter, PostHeading, Quote } from 'components/blog/PostElements'
 import { NextSeo } from 'next-seo'
 import { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
@@ -123,6 +123,7 @@ export default function DelightfulReaction() {
           Summary
         </PostHeading>
         {Summary}
+        <PostFooter />
       </>
     </PostLayout>
   )

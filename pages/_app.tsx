@@ -9,6 +9,7 @@ import { MobileProvider } from 'contexts/MobileProvider'
 import { BackgroundProvider } from 'contexts/BackgroundProvider'
 import { NavigationProvider } from 'contexts/NavigationProvider'
 import { HeaderProvider } from 'contexts/HeaderProvider'
+import { BlogTOCProvider } from 'contexts/BlogTOCProvider'
 import LocalSession from 'components/LocalSession'
 import Head from 'next/head'
 import { DefaultSeo } from 'next-seo'
@@ -56,11 +57,13 @@ function FullContextDevelopment({ Component, pageProps }) {
               <BackgroundProvider>
                 <NavigationProvider>
                   <HeaderProvider>
-                    <LocalSession>
-                      <Layout>
-                        <Component {...pageProps} />
-                      </Layout>
-                    </LocalSession>
+                    <BlogTOCProvider>
+                      <LocalSession>
+                        <Layout>
+                          <Component {...pageProps} />
+                        </Layout>
+                      </LocalSession>
+                    </BlogTOCProvider>
                   </HeaderProvider>
                 </NavigationProvider>
               </BackgroundProvider>

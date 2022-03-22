@@ -1,7 +1,7 @@
 import { Flex, SkeletonText } from '@chakra-ui/react'
 import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts'
 import { PostLayout } from 'components/blog/PostLayout'
-import { Paragraph, PostHeading, Quote } from 'components/blog/PostElements'
+import { Paragraph, PostFooter, PostHeading, Quote } from 'components/blog/PostElements'
 import { NextSeo } from 'next-seo'
 import { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
@@ -102,6 +102,7 @@ export default function RemixVsNext() {
           You seems to found an article just in the making! I hope you were eagerly looking around and stumbled into it.
           I'm working hard to get this out soon! Consider subscribing to the newletter to avoid missing it out!
         </Paragraph>
+        <PostFooter />
       </>
     </PostLayout>
   )

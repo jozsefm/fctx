@@ -2,7 +2,7 @@ import { Container, OrderedList, ListItem } from '@chakra-ui/react'
 import { IMG_DATA, POST_DATES, POST_TAGS } from 'constants/blogPosts'
 import { CustomLink } from 'components/CustomLink'
 import { PostLayout } from 'components/blog/PostLayout'
-import { Paragraph, PostHeading } from 'components/blog/PostElements'
+import { Paragraph, PostFooter, PostHeading } from 'components/blog/PostElements'
 import { NextSeo } from 'next-seo'
 
 const postSEO = {
@@ -207,6 +207,7 @@ export default function Post() {
           The book <CustomLink to='/book'>overview</CustomLink> describes the entire system,
           just as the other <CustomLink to='/book/chapter-1'>2 free chapters</CustomLink>. For the complete experience, you can already <CustomLink to='/signup'>sign up</CustomLink>.
         </Paragraph>
+        <PostFooter />
       </>
     </PostLayout>
   )

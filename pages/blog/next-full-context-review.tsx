@@ -1,7 +1,7 @@
 import { OrderedList, ListItem, Flex, Text, Box, SkeletonText } from '@chakra-ui/react'
 import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts'
 import { PostLayout } from 'components/blog/PostLayout'
-import { Paragraph, PostHeading } from 'components/blog/PostElements'
+import { Paragraph, PostFooter, PostHeading } from 'components/blog/PostElements'
 import { NextSeo } from 'next-seo'
 import { useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -455,6 +455,7 @@ export default function RemixReview() {
           Conclusions
         </PostHeading>
         {Conclusions} */}
+        <PostFooter />
       </>
     </PostLayout>
   )

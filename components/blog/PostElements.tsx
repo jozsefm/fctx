@@ -1,19 +1,25 @@
-import { Text, Box, Flex, Icon, UnorderedList } from '@chakra-ui/react'
+import { Text, Box, Flex, Icon, UnorderedList, useDisclosure, Button, Collapse } from '@chakra-ui/react'
 import { TextProps } from '@chakra-ui/layout'
 import styled from '@emotion/styled'
 import React from 'react'
 import { FaHashtag } from 'react-icons/fa'
 import { ulMr } from 'components/reviews/common'
+import { NewsletterSubscribe } from 'components/NewsletterSubscribe'
+import { ChatIcon } from '@chakra-ui/icons'
 
 const starterTextW = {base: '95%', md: '100%'}
 const textW90 = {base: '95%', md: '100%'}
-const textP20 = {base: '0 20px', md: '0'}
+const textP20 = {base: '0 15px', md: '0'}
 const postHeadingFs = {base: '2rem'}
-const paragraphFs = { base: '18px' }
-const paragraphLh = { base: '30px' }
-const quoteFs = { base: '1.075rem', md: '1.2rem' }
+const paragraphFs = { base: '16px' }
+const paragraphLh = { base: '27.2px' }
+const quoteFs = { base: '1.2rem' }
 const headingPl = {
-  base: 'calc(2.5% + 20px)',
+  base: '25px',
+  md: '0'
+}
+const headingPr = {
+  base: '25px',
   md: '0'
 }
 const hashHover = {
@@ -21,6 +27,9 @@ const hashHover = {
     color: 'inherit'
   }
 }
+const commentW = { base: '90%', md: '80%' }
+const footerP = { base: '0 30px', md: '0' }
+const hashtagDisplay = {base: 'none', md: 'block'}
 
 // for some freakin' reason the normal, generated emotion css class randomly doesn't appear on some of these paragraps
 // whatever I do, even though it's the exact same component as the others. This is workaround to apply the margin  
@@ -60,6 +69,15 @@ const FixCssBug: any = styled.section`
   justify-content: center;
 `
 
+const CommentWrapper = styled.section`
+  width: 100%;
+  margin-bottom: 50px;
+
+  .comment-collapse {
+    width: 100%
+  }
+`
+
 const updateMap: any = {}
 
 const getUpdate = (update) => {
@@ -84,9 +102,10 @@ const getUpdate = (update) => {
   return updateMap[update]
 }
 
-export const Paragraph = ({children, display = null, postStarter, minorNext, update = null, ...rest}: {children: any, display?: any, postStarter?: boolean, minorNext?: boolean, update?: string } & TextProps) => {
+export const Paragraph = ({children, display = null, postStarter, minorNext, update = null, id = null, ...rest}: {children: any, display?: any, postStarter?: boolean, minorNext?: boolean, update?: string } & TextProps) => {
   return (
     <FixCssBug display={display} update={update}>
+      {id ? <Box id={id} position='relative' top='-90px'/> : null}
       <Text textAlign='start' fontSize={paragraphFs} color='rgb(18, 18, 18)' lineHeight={paragraphLh} mb={update ? '8px': minorNext ? '40px' : '48px'} w={postStarter ? starterTextW : textW90} p={textP20} mx='auto' mt={update ? '8px' : null} _before={update ? getUpdate(update) : null} position={update ? 'relative' : null} {...rest}>{children}</Text>
     </FixCssBug>
   )
@@ -94,8 +113,8 @@ export const Paragraph = ({children, display = null, postStarter, minorNext, upd
 
 export const PostHeading = ({children, as = 'h2', display = null, id = null, postStarter, ...rest}: {children: any, as?: any, display?: any, id?: any, postStarter?: boolean} & TextProps) => {
   return (
-    <Text {...rest} textAlign='start' fontSize={postHeadingFs} fontWeight='700' lineHeight='1.05' mb='15px' w={postStarter ? starterTextW : '100%'} as={id ? 'a' : as} display={display ? display : postStarter ? 'block' : id ? 'block' : null} px={headingPl} href={id? `#${id}` : null} sx={hashHover}>
-      {id && !postStarter ? <Box className='hash' w='0' h='0' pos='relative' color='#8181818f'>
+    <Text {...rest} textAlign='start' fontSize={postHeadingFs} fontWeight='700' lineHeight='1.05' mb='15px' w={postStarter ? starterTextW : '100%'} as={id ? 'a' : as} display={display ? display : postStarter ? 'block' : id ? 'block' : null} pl={headingPl} pr={headingPr} href={id? `#${id}` : null} sx={hashHover}>
+      {id && !postStarter ? <Box display={hashtagDisplay} className='hash' w='0' h='0' pos='relative' color='#8181818f'>
         <Icon fontSize='1.1rem' position='absolute' left='-25px' top='8px' as={FaHashtag}/>
       </Box> : null}
       {id ? <Box id={id} position='relative' top='-90px'/> : null}
@@ -115,12 +134,39 @@ export const Quote = ({children, bg = 'white', borderColor = '#343434a6', noMb =
   )
 }
 
+const postListMl: any = {
+  base: '15px',
+  md: '30px'
+}
+
 export const PostList = ({ children, minor = false, noMb = false }) => {
   return (
     <Flex justify='flex-start'>
-      <UnorderedList pl='10px' ml='30px' mr={ulMr} my={!noMb ? minor ? '25px': '50px' : null} mb={noMb? '0' : null} mt={noMb? minor ? '25px': '50px' : null} spacing={4} lineHeight={1.5}>
+      <UnorderedList pl='10px' ml={postListMl} mr={ulMr} my={!noMb ? minor ? '25px': '50px' : null} mb={noMb? '0' : null} mt={noMb? minor ? '25px': '50px' : null} spacing={4} lineHeight={1.5}>
         { children }
       </UnorderedList>
     </Flex>
+  )
+}
+
+export const PostFooter = () => {
+  const { isOpen, onToggle } = useDisclosure()
+  return (
+    <>
+      <Box w='100%' direction='column' align='center' mt='20px' p={footerP}>
+        <Text fontFamily='Gerogia, serif' fontStyle='italic' mb='60px' fontSize='1.4rem' textAlign='center'>If you want to get notified when similar content is coming out</Text>
+        <NewsletterSubscribe />
+        <Button onClick={onToggle} mt='50px' leftIcon={<ChatIcon />}>Show Comments</Button>
+        <CommentWrapper>
+          <Collapse in={isOpen} animateOpacity className='comment-collapse'>
+            <Box
+              minW='100%'
+            >
+              <Box className="commentbox" maxW='900px' w={commentW} m='0 auto 100px auto'/>
+            </Box>
+          </Collapse>
+        </CommentWrapper>
+      </Box>
+    </>
   )
 }

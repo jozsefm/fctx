@@ -1,14 +1,13 @@
-import { Flex, Text, Heading, Image, Box, useDisclosure, Collapse, Button, Icon } from '@chakra-ui/react'
+import { Flex, Text, Heading, Image, Icon } from '@chakra-ui/react'
 import { useCallback, useContext, useEffect, useState } from 'react'
-import styled from '@emotion/styled'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { BlogTags } from 'components/blog/BlogTags'
 import { LatestPosts } from 'components/blog/LatestPosts'
-import { NewsletterSubscribe } from 'components/NewsletterSubscribe'
 import commentBox from 'commentbox.io'
-import { ChatIcon } from '@chakra-ui/icons'
 import { IoMdEye } from 'react-icons/io'
-import { HiOutlineChevronDoubleDown } from 'react-icons/hi'
+import { tocW } from 'pages/blog/remix-full-context-review'
+import { BlogTOCContext } from 'contexts/BlogTOCProvider'
+import { MobileMenuButton } from './MobileMenu'
 
 const contentMt = { base: '0', md: '-30vh', lg: '-30vh' }
 const contentP = { base: 0, md: 12 }
@@ -23,7 +22,7 @@ const metaRowDir: any = { base: 'column', md: 'row-reverse'}
 const metaOtherMt: any = { base: '5px', md: '0' }
 
 const sidePostsD = { base: 'none', '2xl': 'flex'}
-const commentW = { base: '90%', md: '80%'}
+
 const titleP = { base: '2%', md: '2%'}
 
 const headerH = { base: '50vh', md: '100vh'}
@@ -33,22 +32,18 @@ const headingSize: any = { base: '3xl', md: '4xl', lg: '5xl', xl: '7xl'}
 const headingLH = { base: 'var(--chakra-fontSizes-4xl)', md: 'var(--chakra-fontSizes-5xl)', lg: 'var(--chakra-fontSizes-6xl)', xl: 'var(--chakra-fontSizes-8xl)' }
 const headingMt = { base: '15vh', md: '25vh' }
 
-const LayoutFixer = () => <Flex
+const LayoutFixer = ({ children }) => <Flex
   display={sidePostsD}
-  visibility='hidden'
-  maxW='18%'
-  m='3'
-  p='3'
+  maxW='24%'
   w='100%'
-/>
-
-const CommentWrapper = styled.section`
-  width: 100%;
-
-  .comment-collapse {
-    width: 100%
-  }
-`
+  pos='sticky'
+  top='65px'
+  h='100vh'
+  p='12'
+  pr='0'
+  pt='7'
+  overflowX='hidden'
+>{children}</Flex>
 
 const contentBorder = '6px solid #32b997'
 const contentHeadBT = {
@@ -56,15 +51,16 @@ const contentHeadBT = {
   md: '6px solid #32b997'
 }
 
-export function PostLayout({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt, publishDate, updateDate = null, children, emphasis = false, views = null }) {
+export const PostLayout = ({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt, publishDate, updateDate = null, children, emphasis = false, views = null, toc = false }) => {
   const { setBgView } = useContext(BackgroundContext)
   const imgDataUri = `data:image/svg+xml;base64,${svg}`
   const [imgLoaded, setImgLoaded] = useState(false)
-  const { isOpen, onToggle } = useDisclosure()
+  const { desktopTocRef, mobileTocRef, showMobileMenu, toggleMobileMenu } = useContext(BlogTOCContext)
 
   const onImgLoaded = useCallback(() => {
     setTimeout(() => setImgLoaded(true), 200)
   }, [])
+
 
   useEffect(() => {
     setBgView('blogPost')
@@ -90,8 +86,8 @@ export function PostLayout({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt,
         w='100%'
         direction='column'
         align='center'
-        fontFamily="'Raleway', sans-serif"
-        fontWeight='500'
+        fontFamily="Inter, sans-serif"
+        fontWeight='400'
         color='rgb(55, 65, 81)'
       >
         <Flex
@@ -135,7 +131,10 @@ export function PostLayout({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt,
         </Flex>
 
         <Flex position='relative' w='100%' align='flex-start' justify='space-evenly' direction='row' zIndex='1' borderTop={contentHeadBT}>
-          <LayoutFixer />
+          <LayoutFixer>
+            <Flex ref={desktopTocRef} w={tocW} direction='column' mb='60px'/>
+            <Flex pos='absolute' w='6px' right='-6px' top='0' height='100vh'/>
+          </LayoutFixer>
           <Flex
             maxW='940px'
             w={contentW}
@@ -212,41 +211,24 @@ export function PostLayout({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt,
             </Flex>
             <Flex maxW='720px' direction='column' align='flex-start'>
               {children}
-              <Flex w='100%' justify='center'>
-                <Icon color='#4c5e82' fontSize='1.5rem' as={HiOutlineChevronDoubleDown} />
-              </Flex>
             </Flex>
           </Flex>
           <LatestPosts
             display={sidePostsD}
             position='sticky'
             justify='center'
-            maxW='18%'
+            maxW='24%'
             w='100%'
             m='3'
             mt='6'
-            p='6'
             right='0'
-            top='80px'
-            bg='white'
-            borderRadius='md'
-            border='1px solid #e0e0e0'
+            top='100px'
           />
         </Flex>
-        <Flex mb='50px' maxW='90%' w='600px' direction='column' align='center'>
-          <Text fontFamily='Gerogia, serif' fontStyle='italic' mb='60px' fontSize='1.4rem' textAlign='center'>If you want to get notified when similar content is coming out</Text>
-          <NewsletterSubscribe />
-          <Button onClick={onToggle} mt='50px' leftIcon={<ChatIcon />}>Show Comments</Button>
-        </Flex>
-        <CommentWrapper>
-          <Collapse in={isOpen} animateOpacity className='comment-collapse'>
-            <Box
-              minW='100%'
-            >
-              <Box className="commentbox" maxW='900px' w={commentW} m='0 auto 100px auto'/>
-            </Box>
-          </Collapse>
-        </CommentWrapper>
+      </Flex>
+      {toc ? <MobileMenuButton isOpen={showMobileMenu} toggleMobileMenu={toggleMobileMenu} /> : null}
+      <Flex display={showMobileMenu ? 'flex' : 'none'} position='fixed' zIndex='2' top='61px' h='calc(100vh - 55px)' left='0' right='0' bg='whitesmoke'>
+        <Flex ref={mobileTocRef} direction='column' position='relative' my='30px' w='100%'/>
       </Flex>
     </>
   )

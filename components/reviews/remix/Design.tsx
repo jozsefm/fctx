@@ -20,8 +20,8 @@ export default function Design() {
         The output of this stage can include: UI / Visual design, Interaction design, Information architecture and more.
         There really are just 2 related technical concerns of software development. First is tech stack integration with the design tools.
         Second is options to buy vs. build.
+        <Quote>Honest Disclaimer: I have no affiliate relationship with- or any other financial benefit from the products I'm going to mention in the review.</Quote>
       </Paragraph>
-      <Quote>Honest Disclaimer: I have no affiliate relationship with- or any other financial benefit from the products I'm going to mention in the review.</Quote>
       <Paragraph minorNext>
         <b>Remix</b>: Remix is nothing special in this regard, however, it has the whole React ecosystem at its fingertip.
         That is an absolute beast from both the integrations and build vs buy options.

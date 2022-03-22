@@ -102,11 +102,11 @@ export default function Software() {
         strategy either with a CDN or with edge side application code. The latter is a better choice for highly dynamic or irregularly updated content
         as done by the official <ExternalLink href='https://remix.run/docs/en/v1/guides/performance#this-website--flyio'>docs</ExternalLink> itself.
       </Paragraph>
-      <Paragraph update={remixUpdates[1]} minorNext>
+      <Paragraph update={remixUpdates[1]} minorNext id='migration'>
         <b>Migration</b>: An importan point brought up by the readers is how to do gradual migration to Remix. It's an important question to answer as a part of this
         stage. The quality of the process can have a major impact on developer productivity and the stability of an application, affecting the users too.
         I found 2 main approaches covered by the community:
-        <PostList>
+        <PostList minor>
           <>
             <ListItem>
               Selectively route/proxy migrated URLS from a custom server
@@ -121,7 +121,7 @@ export default function Software() {
         Its <ExternalLink href='https://sergiodxa.com/articles/share-session-and-cookies-between-next-and-remix'>follow-up</ExternalLink> about sharing sessions and cookies
         between the frameworks can also be very useful. In conclusion, the migration can happen on the same, generic way that you might use to switch between any
         other technologies. There are some drawbacks however, that you have to consider with each approach:
-        <PostList>
+        <PostList minor>
           <>
             <ListItem>
               You have to deliver a complete view of the application in each step of the migration with the first method.

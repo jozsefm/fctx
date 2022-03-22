@@ -31,12 +31,12 @@ const totalFs = {
 }
 
 const scoresSx = {
-  'row-gap': '10px',
-  'column-gap': '10px'
+  rowGap: '10px',
+  columnGap: '10px'
 }
 
 const headerSx = {
-  'row-gap': '25px',
+  rowGap: '25px',
 }
 
 const br: any = {
