@@ -1,9 +1,9 @@
-import { OrderedList, ListItem, Flex, Text, Box, SkeletonText } from '@chakra-ui/react'
+import { OrderedList, ListItem, Flex, Text, Box, SkeletonText, ListIcon, UnorderedList } from '@chakra-ui/react'
 import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts'
 import { PostLayout } from 'components/blog/PostLayout'
 import { Paragraph, PostFooter, PostHeading } from 'components/blog/PostElements'
 import { NextSeo } from 'next-seo'
-import { useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Head from 'next/head'
 import { MobileContext } from 'contexts/MobileProvider'
@@ -11,6 +11,9 @@ import RemixAtAGlance from 'components/summaries/RemixSummary'
 import { finalRemixStats, remixScores } from 'constants/scores/remix'
 import dynamic from 'next/dynamic'
 import { InternalLink } from 'components/reviews/common'
+import { BlogTOCContext } from 'contexts/BlogTOCProvider'
+import { BiSubdirectoryRight } from 'react-icons/bi'
+import Scrollbars from 'rc-scrollbars'
 
 const postSEO = {
   title: "Next.js - Full Context Review",
@@ -34,37 +37,65 @@ const postSEO = {
   }
 }
 
+
 const ToC = ({ children, target }) => {
   return target ? createPortal(children, target) : null
 }
 
-const tocW: any = {
-  base: 'calc(100% - 40px)',
-  md: '255px'
+export const tocW: any = {
+  base: '100%'
 }
 
-const tocM: any = {
+export const tocM: any = {
   base: '0 20px 35px 20px',
-  md: '0 20px 10px 0'
-}
-
-const tocContainerDesktopDisplay: any = {
-  base: 'none',
-  md: 'inline-flex'
-}
-
-const tocContainerMobileDisplay: any = {
-  base: 'inline-flex',
-  md: 'none'
+  md: '0 40px 40px 0'
 }
 
 const tocItemHoverStyle = {
-  color: 'rgb(86, 134, 255)',
-  fontWeight: '500'
+  '& a:hover': {
+    color: 'rgb(86, 134, 255)',
+    fontWeight: '500'
+  }
 }
 
-const ToCItem = ({children, href}) => {
-  return <ListItem _hover={tocItemHoverStyle} ml='12px'><a href={href}>{children}</a></ListItem>
+const sfItems = [{name: 'Migration', href: '#migration'}]
+const implItems = [
+  { name: 'documentation', href: '#documentation' },
+  { name: 'community', href: '#community' },
+  { name: 'framework features', href: '#framework-features' },
+  { name: 'styling', href: '#styling' },
+  { name: 'error handling', href: '#error-handling' },
+  { name: 'local development', href: '#local-development' },
+  { name: 'productivity', href: '#productivity' },
+  { name: 'code-quality', href: '#code-quality' },
+]
+const oplItems = [
+  { name: 'observability', href: '#observability' },
+  { name: 'Maintenance', href: '#maintenance' },
+  { name: 'Customer support', href: '#customer-support' },
+]
+const fblItems = [
+  { name: 'User feedback', href: '#user-feedback' },
+  { name: 'Analytics', href: '#analytics' },
+  { name: 'User Insights', href: '#user-insights' },
+]
+
+const ToCItem = ({children, href, subItems = null, onClick}) => {
+  return <ListItem sx={tocItemHoverStyle} ml='12px' w='calc(100% - 20px)'>
+    <a onClick={onClick} href={href}>{children}</a>
+    {subItems
+      ? <UnorderedList mt='2px' spacing='1.1'>
+          {subItems.map(({name, href}) => {
+            return (
+              <ListItem key={name} fontSize='0.7rem' listStyleType='none' ml='-12px'>
+                <ListIcon as={BiSubdirectoryRight} />
+                <a onClick={onClick} href={href}>{name}</a>
+              </ListItem>
+            )
+          })}
+        </UnorderedList>
+      : null}
+  </ListItem>
 }
 
 export default function RemixReview() {
@@ -89,11 +120,12 @@ export default function RemixReview() {
   const [ ProCon, setProCon ] = useState(null)
   const [ Final, setFinal ] = useState(null)
   const [ Impact, setImpact ] = useState(null)
-  const [ Conclusions, setConclusions ] = useState(null)
+  const [ Conclusions, setConclusions] = useState(null)
+  const { desktopTocRef, mobileTocRef, showMobileMenu, toggleMobileMenu } = useContext(BlogTOCContext)
 
   const tocTarget = useMemo(() => {
-    return isMobile ? mobileToc.current : desktopToc.current
-  }, [isMobile, mobileToc.current, desktopToc.current])
+    return isMobile ? mobileTocRef.current : desktopTocRef.current
+  }, [isMobile, mobileTocRef.current, desktopTocRef.current])
 
   useEffect(() => { // on back-navigation the ToC doesn't render because reasons, we need to force a rerender to make it appear.
     const desktopToC = desktopToc.current
@@ -114,7 +146,7 @@ export default function RemixReview() {
     setMeme(() => <Meme />)
     
     const RemixRun = dynamic(
-      () => import('../../components/reviews/remix/RemixRun'),
+      () => import('../../components/reviews/next/RemixRun'),
       { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
           <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
         </Flex>,
@@ -125,7 +157,7 @@ export default function RemixReview() {
     setRemixRun(() => <RemixRun />)
 
     const Framework = dynamic(
-      () => import('../../components/reviews/remix/Framework'),
+      () => import('../../components/reviews/next/Framework'),
       { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
           <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
         </Flex>,
@@ -136,7 +168,7 @@ export default function RemixReview() {
     setFramework(() => <Framework />)
 
     const ReviewMethod = dynamic(
-      () => import('../../components/reviews/remix/ReviewMethod'),
+      () => import('../../components/reviews/next/ReviewMethod'),
       { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
           <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
         </Flex>,
@@ -147,7 +179,7 @@ export default function RemixReview() {
     setReviewMethod(() => <ReviewMethod />)
 
     const BusinessIdea = dynamic(
-      () => import('../../components/reviews/remix/BusinessIdea'),
+      () => import('../../components/reviews/next/BusinessIdea'),
       { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
           <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
         </Flex>,
@@ -158,7 +190,7 @@ export default function RemixReview() {
     setBusinessIdea(() => <BusinessIdea />)
 
     const Impact = dynamic(
-      () => import('../../components/reviews/remix/Impact'),
+      () => import('../../components/reviews/next/Impact'),
       { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
           <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
         </Flex>,
@@ -169,7 +201,7 @@ export default function RemixReview() {
     setImpact(() => <Impact />)
 
     const Strategy = dynamic(
-      () => import('../../components/reviews/remix/Strategy'),
+      () => import('../../components/reviews/next/Strategy'),
       { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
           <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
         </Flex>,
@@ -180,7 +212,7 @@ export default function RemixReview() {
     setStrategy(() => <Strategy />)
 
     const OrgProc = dynamic(
-      () => import('../../components/reviews/remix/OrgProc'),
+      () => import('../../components/reviews/next/OrgProc'),
       { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
           <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
         </Flex>,
@@ -191,7 +223,7 @@ export default function RemixReview() {
     setOrgProc(() => <OrgProc />)
 
     const Product = dynamic(
-      () => import('../../components/reviews/remix/Product'),
+      () => import('../../components/reviews/next/Product'),
       { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
           <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
         </Flex>,
@@ -202,7 +234,7 @@ export default function RemixReview() {
     setProduct(() => <Product />)
 
     const Design = dynamic(
-      () => import('../../components/reviews/remix/Design'),
+      () => import('../../components/reviews/next/Design'),
       { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
           <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
         </Flex>,
@@ -213,7 +245,7 @@ export default function RemixReview() {
     setDesign(() => <Design />)
 
     const Software = dynamic(
-      () => import('../../components/reviews/remix/Software'),
+      () => import('../../components/reviews/next/Software'),
       { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
           <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
         </Flex>,
@@ -224,7 +256,7 @@ export default function RemixReview() {
     setSoftware(() => <Software />)
 
     const Implementation = dynamic(
-      () => import('../../components/reviews/remix/Implementation'),
+      () => import('../../components/reviews/next/Implementation'),
       { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
           <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
         </Flex>,
@@ -235,7 +267,7 @@ export default function RemixReview() {
     setImplementation(() => <Implementation />)
 
     const Delivery = dynamic(
-      () => import('../../components/reviews/remix/Delivery'),
+      () => import('../../components/reviews/next/Delivery'),
       { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
           <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
         </Flex>,
@@ -246,7 +278,7 @@ export default function RemixReview() {
     setDelivery(() => <Delivery />)
 
     const Operation = dynamic(
-      () => import('../../components/reviews/remix/Operation'),
+      () => import('../../components/reviews/next/Operation'),
       { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
           <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
         </Flex>,
@@ -257,7 +289,7 @@ export default function RemixReview() {
     setOperation(() => <Operation />)
 
     const Feedback = dynamic(
-      () => import('../../components/reviews/remix/Feedback'),
+      () => import('../../components/reviews/next/Feedback'),
       { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
           <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
         </Flex>,
@@ -268,7 +300,7 @@ export default function RemixReview() {
     setFeedback(() => <Feedback />)
 
     const ProCon = dynamic(
-      () => import('../../components/reviews/remix/ProCon'),
+      () => import('../../components/reviews/next/ProCon'),
       { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
           <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
         </Flex>,
@@ -279,7 +311,7 @@ export default function RemixReview() {
     setProCon(() => <ProCon />)
 
     const Final = dynamic(
-      () => import('../../components/reviews/remix/Final'),
+      () => import('../../components/reviews/next/Final'),
       { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
           <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
         </Flex>,
@@ -290,7 +322,7 @@ export default function RemixReview() {
     setFinal(() => <Final />)
 
     const Conclusions = dynamic(
-      () => import('../../components/reviews/remix/Conclusions'),
+      () => import('../../components/reviews/next/Conclusions'),
       { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
           <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
         </Flex>,
@@ -300,6 +332,15 @@ export default function RemixReview() {
 
     setConclusions(() => <Conclusions />)
   }, [])
+
+  const toggleMobileMenuOnTocNavigation = useCallback(() => {
+    console.log(showMobileMenu)
+    if (showMobileMenu) {
+      toggleMobileMenu()
+    }
+  }, [showMobileMenu, toggleMobileMenu])
+
+  const toggelOnNav = toggleMobileMenuOnTocNavigation
 
   return (
     <PostLayout
@@ -312,6 +353,7 @@ export default function RemixReview() {
       updateDate={POST_DATES.next.lastUpdated}
       views={POST_VIEWS.remix}
       emphasis
+      toc
     >
       {rerender ? <Box pos='absolute' w='0' h='0' bg='transparent' top='-1px' left='-1px'></Box>: null}
       <NextSeo {...postSEO} />
@@ -326,65 +368,38 @@ export default function RemixReview() {
         <Box w='100%' mt='50px'>
           {/* <Flex ref={desktopToc} display={tocContainerDesktopDisplay} w={tocW} h='435px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/> */}
           <PostHeading id='about' postStarter>
-            Hi there,
+            What else is left to be written about Next.js?
           </PostHeading>
           <Paragraph display='inline' postStarter>
-            You seems to found an article just in the making! I hope you were eagerly looking around and stumbled into it.
-            I'm working hard to get this out soon! Consider subscribing to the newletter to avoid missing it out!
+            You are not here to read the 10000-th generic introduction to Next.
           </Paragraph>
-          {/* <PostHeading id='fullcontext'>
-            What's this Full Context stuff?
-          </PostHeading>
-          <Paragraph minorNext>
-            As this is the first Full Context Review™ out there and virtually nobody knows what does that mean,
-            let me get it out of the way. It's not your regular tech review. I created this article using the Full Context method,
-            which is a well-defined system for analyzing programming tools and technologies.
-            You won't be reading small code snippets showcasing how to do the simplest of stuff with Remix, then concluding it's awesome.
-            What we do here is going though each and every technical factor that contributes into the financial performance of your
-            software product, be it framework architecture, the quality of produced application code, the efficiency of working with Remix,
-            how well it can integrate into your existing workflows and utilize existing skills among many, many other considerations. The nice thing about
-            the Full Context approach is that, it provides structure and guidance for doing this without missing any important factor.
-          </Paragraph>
-          <Paragraph>
-            But to be honest with you, thanks to this the article became quite long. On more than a few occasions it
-            goes beyond Remix, as it also covers project concerns that are influenced by but not directly related to the framework.
-            A few examples are: observability, product design and business strategy.
-            At times, it contains exciting information you won't even find in the official docs. Other times, it will go on and on
-            about things not relevant or interesting to you.
-            In a sense, it pains me, but the real goal of this review is not take you on an exciting journey but to help you
-            get actual work done. If what you need are structured, objective insights that you can take with yourself into any serious discussion,
-            this is the material you are looking for.
-            Otherwise you can 20/80 the article by reading only the Stage Scores
-            and the Summary at the end. It will be worth it either way. Let's find out together if both you and Remix swiped right.
-          </Paragraph>
-          <Flex ref={mobileToc} display={tocContainerMobileDisplay} w={tocW} h='435px' m={tocM} float='left' direction='column' p='8px' bg='whitesmoke' borderRadius='md' fontFamily='Rubik' color='#42555e' border='1px solid #cbcbcb'/>
           <ToC target={tocTarget}>
-            <>
-              <Text w='100%' textAlign='center' fontSize='0.8rem' mt='3px' mb='10px'>TABLE OF CONTENTS</Text>
-              <OrderedList fontSize='0.8rem' pointerEvents='all'>
-                <ToCItem href='#glance'>At a glance</ToCItem>
-                <ToCItem href='#about'>About the review</ToCItem>
-                <ToCItem href='#fullcontext'>What's this Full Context stuff?</ToCItem>
-                <ToCItem href='#remix'>What is Remix?</ToCItem>
-                <ToCItem href='#framework'>The core framework design</ToCItem>
-                <ToCItem href='#review'>The review method</ToCItem>
-                <ToCItem href='#idea'>Stage 1: Business Idea</ToCItem>
-                <ToCItem href='#strategy'>Stage 2: Business Strategy</ToCItem>
-                <ToCItem href='#orgproc'>Stage 3: Organization & Processes</ToCItem>
-                <ToCItem href='#product'>Stage 4: Product Strategy</ToCItem>
-                <ToCItem href='#design'>Stage 5: Product Design</ToCItem>
-                <ToCItem href='#software'>Stage 6: Software Design</ToCItem>
-                <ToCItem href='#implementation'>Stage 7: Implementation</ToCItem>
-                <ToCItem href='#delivery'>Stage 8: Delivery</ToCItem>
-                <ToCItem href='#operation'>Stage 9: Operation</ToCItem>
-                <ToCItem href='#feedback'>Stage 10: Feedback</ToCItem>
-                <ToCItem href='#procon'>Pros &amp; Cons</ToCItem>
-                <ToCItem href='#score'>Final Score</ToCItem>
-                <ToCItem href='#impact'>Business Impact</ToCItem>
-                <ToCItem href='#conclusions'>Conclusions</ToCItem>
+            <Text textAlign='start' fontSize='1.2rem' ml='12px' mb='15px'>TABLE OF CONTENTS</Text>
+            <Scrollbars universal autoHide hideTracksWhenNotNeeded>
+              <OrderedList fontSize='0.82rem' textTransform='uppercase' spacing={1.9} color='#000' overflowY='hidden' p='18px 25px' borderLeft='3px solid #32b997' bg='whitesmoke' w='83%' borderRadius='12px'>
+                <ToCItem href='#about' onClick={toggelOnNav}>The Ultimate Adoption Guide</ToCItem>
+                <ToCItem href='#glance' onClick={toggelOnNav}>Remix in numbers</ToCItem>
+                <ToCItem href='#fullcontext' onClick={toggelOnNav}>What's this Full Context stuff?</ToCItem>
+                <ToCItem href='#remix' onClick={toggelOnNav}>What is Remix?</ToCItem>
+                <ToCItem href='#framework' onClick={toggelOnNav}>The core framework design</ToCItem>
+                <ToCItem href='#review' onClick={toggelOnNav}>The review method</ToCItem>
+                <ToCItem href='#idea' onClick={toggelOnNav}>Stage 1: Business Idea</ToCItem>
+                <ToCItem href='#strategy' onClick={toggelOnNav}>Stage 2: Business Strategy</ToCItem>
+                <ToCItem href='#orgproc' onClick={toggelOnNav}>Stage 3: Organization & Processes</ToCItem>
+                <ToCItem href='#product' onClick={toggelOnNav}>Stage 4: Product Strategy</ToCItem>
+                <ToCItem href='#design' onClick={toggelOnNav}>Stage 5: Product Design</ToCItem>
+                <ToCItem href='#software' subItems={sfItems} onClick={toggelOnNav}>Stage 6: Software Design</ToCItem>
+                <ToCItem href='#implementation' subItems={implItems} onClick={toggelOnNav}>Stage 7: Implementation</ToCItem>
+                <ToCItem href='#delivery' onClick={toggelOnNav}>Stage 8: Delivery</ToCItem>
+                <ToCItem href='#operation' subItems={oplItems} onClick={toggelOnNav}>Stage 9: Operation</ToCItem>
+                <ToCItem href='#feedback' subItems={fblItems} onClick={toggelOnNav}>Stage 10: Feedback</ToCItem>
+                <ToCItem href='#procon' onClick={toggelOnNav}>Pros &amp; Cons</ToCItem>
+                <ToCItem href='#score' onClick={toggelOnNav}>Final Score</ToCItem>
+                <ToCItem href='#impact' onClick={toggelOnNav}>Business Impact</ToCItem>
+                <ToCItem href='#conclusions' onClick={toggelOnNav}>Conclusions</ToCItem>
               </OrderedList>
-            </>
-          </ToC>*/}
+            </Scrollbars>
+          </ToC>
         </Box>
         {/* {Meme}
         <PostHeading id='remix'>
