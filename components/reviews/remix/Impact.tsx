@@ -42,7 +42,7 @@ const biMb: any = {
   md: '30px'
 }
 
-const setupChart = (chart, total = 0) => {
+const setupChart = (charter, total = 0) => {
   const am4core = window['am4core']
   const am4charts = window['am4charts']
   const am4themes_animated = window['am4themes_animated']
@@ -52,7 +52,7 @@ const setupChart = (chart, total = 0) => {
     am4core.useTheme(am4themes_animated)
     am4core.useTheme(am4themes_dark)
 
-    chart = am4core.create('impact-diagram', am4charts.SankeyDiagram)
+    charter.chart = am4core.create('impact-diagram', am4charts.SankeyDiagram)
 
     const CXBase = finalRemixStats.CX.total / 4
     const PRBase = finalRemixStats.PR.total / 6
@@ -60,7 +60,7 @@ const setupChart = (chart, total = 0) => {
     const COBase = finalRemixStats.CO.total
     const BOBase = finalRemixStats.BO.total / 4 
 
-    chart.data = [
+    charter.chart.data = [
       { from: 'Improved Customer Experience', to: 'Higher Conversion Rate', value: CXBase },
       { from: 'Higher Conversion Rate', to: 'Increased Sales', value: Math.min(CXBase, 2000) },
       { from: 'Increased Sales', to: 'Increased Revenue', value: Math.min(CXBase, 2000) + Math.min(PRBase, 2000) + Math.min(BOBase, 2000) },
@@ -133,40 +133,43 @@ const setupChart = (chart, total = 0) => {
       { from: 'Improved Employer Branding', to: 'Lower Cost of Hiring', value: Math.min(BOBase, 3000) },
     ]
     
-    chart.dataFields.fromName = "from";
-    chart.dataFields.toName = "to";
-    chart.dataFields.value = "value";
+    charter.chart.dataFields.fromName = "from";
+    charter.chart.dataFields.toName = "to";
+    charter.chart.dataFields.value = "value";
 
-    chart.nodes.template.nameLabel.label.width = 200;
-    chart.nodes.template.nameLabel.label.truncate = false;
-    chart.nodes.template.nameLabel.label.wrap = true;
-    chart.nodes.template.nameLabel.label.fontSize = 12;
+    charter.chart.nodes.template.nameLabel.label.width = 200;
+    charter.chart.nodes.template.nameLabel.label.truncate = false;
+    charter.chart.nodes.template.nameLabel.label.wrap = true;
+    charter.chart.nodes.template.nameLabel.label.fontSize = 12;
 
-    chart.links.template.colorMode = "gradient"
-    const hoverState = chart.links.template.states.create("hover");
+    charter.chart.links.template.colorMode = "gradient"
+    const hoverState = charter.chart.links.template.states.create("hover");
     hoverState.properties.fillOpacity = 1;
 
-    chart.titles.template.fontSize = 18;
-    chart.titles.template.paddingBottom = 10;
-    chart.titles.create().text = "Remix: Business Impact Analysis";
+    charter.chart.titles.template.fontSize = 18;
+    charter.chart.titles.template.paddingBottom = 10;
+    charter.chart.titles.create().text = "Remix: Business Impact Analysis";
 
-    chart.nodes.template.cursorOverStyle = am4core.MouseCursorStyle.pointer;
-    chart.nodes.template.readerTitle = "Click to show/hide or drag to rearrange";
-    chart.nodes.template.showSystemTooltip = true;
+    charter.chart.nodes.template.cursorOverStyle = am4core.MouseCursorStyle.pointer;
+    charter.chart.nodes.template.readerTitle = "Click to show/hide or drag to rearrange";
+    charter.chart.nodes.template.showSystemTooltip = true;
 
-    chart.padding(0, 120, 0, 50)
-  } else if (total < 300){
+    charter.chart.padding(0, 120, 0, 50)
+    return
+  } else if (total < 300) {
     total++
-    setTimeout(setupChart, 120)
+    setTimeout(() => setupChart(charter, total), 120)
   }
 }
 
 const BusinessImpact = () => {
   useEffect(() => {
     if (process.browser) {
-      let chart
-      setupChart(chart)
-      return () => chart?.dispose?.()
+      let charter = {
+        chart: null
+      }
+      setupChart(charter)
+      return () => charter.chart?.dispose()
     }
   }, [])
 

@@ -334,7 +334,6 @@ export default function RemixReview() {
   }, [])
 
   const toggleMobileMenuOnTocNavigation = useCallback(() => {
-    console.log(showMobileMenu)
     if (showMobileMenu) {
       toggleMobileMenu()
     }
