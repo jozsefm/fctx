@@ -3,6 +3,7 @@ import { Paragraph, Quote } from 'components/blog/PostElements'
 import { finalRemixStats } from 'constants/scores/remix'
 import { useEffect } from 'react'
 import { InternalLink } from '../common'
+import Script from 'next/script'
 
 const chartOverflowY: any = {
   base: 'scroll',
@@ -181,6 +182,10 @@ const BusinessImpact = () => {
 export default function Impact() {
   return (
     <>
+      <Script src="/scripts/am4core.js" strategy="afterInteractive"/>
+      <Script src="/scripts/am4charts.js" strategy="lazyOnload"/>
+      <Script src="/scripts/theme-animated.js" strategy="lazyOnload"/>
+      <Script src="/scripts/theme-dark.js" strategy="lazyOnload"/>
       <Paragraph minorNext>
         <b>Description</b>: This chart shows the impact of the Financial API over the 4 Business Values and the detailed
         mechanism of how you get from the impact of Remix we identified so far to financial results. It can help you

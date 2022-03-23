@@ -5,7 +5,6 @@ import { BlogTags } from 'components/blog/BlogTags'
 import { LatestPosts } from 'components/blog/LatestPosts'
 import commentBox from 'commentbox.io'
 import { IoMdEye } from 'react-icons/io'
-import { tocW } from 'pages/blog/remix-full-context-review'
 import { BlogTOCContext } from 'contexts/BlogTOCProvider'
 import { MobileMenuButton } from './MobileMenu'
 
@@ -20,17 +19,17 @@ const metaWrapJustify = { base: 'center', md: 'space-between' }
 const metaWrapMb = { base: '20px', md: '50px' }
 const metaRowDir: any = { base: 'column', md: 'row-reverse'}
 const metaOtherMt: any = { base: '5px', md: '0' }
-
 const sidePostsD = { base: 'none', '2xl': 'flex'}
-
 const titleP = { base: '2%', md: '2%'}
-
 const headerH = { base: '50vh', md: '100vh'}
 const headerMaxH = { md: '100vh'}
 const imageT = { base: '64px', md: '0'}
 const headingSize: any = { base: '3xl', md: '4xl', lg: '5xl', xl: '7xl'}
 const headingLH = { base: 'var(--chakra-fontSizes-4xl)', md: 'var(--chakra-fontSizes-5xl)', lg: 'var(--chakra-fontSizes-6xl)', xl: 'var(--chakra-fontSizes-8xl)' }
 const headingMt = { base: '15vh', md: '25vh' }
+const tocW: any = {
+  base: '100%'
+}
 
 const LayoutFixer = ({ children }) => <Flex
   display={sidePostsD}
@@ -46,10 +45,6 @@ const LayoutFixer = ({ children }) => <Flex
 >{children}</Flex>
 
 const contentBorder = '6px solid #32b997'
-const contentHeadBT = {
-  base: 'none',
-  md: '6px solid #32b997'
-}
 
 export const PostLayout = ({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt, publishDate, updateDate = null, children, emphasis = false, views = null, toc = false }) => {
   const { setBgView } = useContext(BackgroundContext)
@@ -130,8 +125,7 @@ export const PostLayout = ({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt,
 
           />
         </Flex>
-
-        <Flex position='relative' w='100%' align='flex-start' justify={{base: 'space-evenly', '2xl': 'flex-start'}} direction='row' zIndex='1' borderTop={contentHeadBT}>
+        <Flex position='relative' w='100%' align='flex-start' justify='space-evenly' direction='row' zIndex='1'>
           <LayoutFixer>
             <Flex ref={desktopTocRef} w={tocW} direction='column' mb='60px'/>
             <Flex pos='absolute' w='6px' right='-6px' top='0' height='100vh'/>
