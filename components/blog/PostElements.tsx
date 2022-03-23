@@ -1,11 +1,13 @@
-import { Text, Box, Flex, Icon, UnorderedList, useDisclosure, Button, Collapse } from '@chakra-ui/react'
-import { TextProps } from '@chakra-ui/layout'
+import { Text, Box, Flex, Icon, UnorderedList, useDisclosure, Button, Collapse, ListItem, ListIcon, OrderedList, TextProps } from '@chakra-ui/react'
 import styled from '@emotion/styled'
 import React from 'react'
 import { FaHashtag } from 'react-icons/fa'
 import { ulMr } from 'components/reviews/common'
 import { NewsletterSubscribe } from 'components/NewsletterSubscribe'
 import { ChatIcon } from '@chakra-ui/icons'
+import { createPortal } from 'react-dom'
+import Scrollbars from 'rc-scrollbars'
+import { BiSubdirectoryRight } from 'react-icons/bi'
 
 const starterTextW = {base: '95%', md: '100%'}
 const textW90 = {base: '95%', md: '100%'}
@@ -168,5 +170,49 @@ export const PostFooter = () => {
         </CommentWrapper>
       </Box>
     </>
+  )
+}
+
+const tocItemHoverStyle = {
+  '& a:hover': {
+    color: 'rgb(86, 134, 255)',
+    fontWeight: '500'
+  }
+}
+
+const ToC = ({ children, target }) => {
+  return target ? createPortal(children, target) : null
+}
+
+const ToCItem = ({children, href, subItems = null, onClick}) => {
+  return <ListItem sx={tocItemHoverStyle} ml='12px' w='calc(100% - 20px)'>
+    <a onClick={onClick} href={href}>{children}</a>
+    {subItems
+      ? <UnorderedList mt='2px' spacing='1.1'>
+          {subItems.map(({name, href}) => {
+            return (
+              <ListItem key={name} fontSize='0.7rem' listStyleType='none' ml='-12px'>
+                <ListIcon as={BiSubdirectoryRight} />
+                <a onClick={onClick} href={href}>{name}</a>
+              </ListItem>
+            )
+          })}
+        </UnorderedList>
+      : null}
+  </ListItem>
+}
+
+export const BlogToC = ({tocTarget, toggelOnNav, tocItems}) => {
+  return (
+    <ToC target={tocTarget}>
+      <Text textAlign='start' fontSize='1.2rem' ml='12px' mb='15px'>TABLE OF CONTENTS</Text>
+      <Scrollbars universal autoHide hideTracksWhenNotNeeded>
+        <OrderedList fontSize='0.82rem' textTransform='uppercase' spacing={1.9} color='#000' overflowY='hidden' p='18px 25px' borderLeft='3px solid rgb(203, 203, 203)' bg='whitesmoke' w='83%' borderRadius='12px'>
+          {tocItems ? tocItems.map(( { href, name, subItems = null }) => {
+            return <ToCItem href={href} onClick={toggelOnNav} subItems={subItems} key={href}>{name}</ToCItem>
+          }) : null}
+        </OrderedList>
+      </Scrollbars>
+    </ToC>
   )
 }

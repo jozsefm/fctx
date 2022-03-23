@@ -1,19 +1,15 @@
-import { OrderedList, ListItem, Flex, Text, Box, SkeletonText, UnorderedList, ListIcon } from '@chakra-ui/react'
+import { Flex, Text, Box, SkeletonText } from '@chakra-ui/react'
 import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts'
 import { PostLayout } from 'components/blog/PostLayout'
-import { Paragraph, PostFooter, PostHeading } from 'components/blog/PostElements'
+import { BlogToC, Paragraph, PostFooter, PostHeading } from 'components/blog/PostElements'
 import { NextSeo } from 'next-seo'
 import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { createPortal } from 'react-dom'
-import Script from 'next/script'
 import { MobileContext } from 'contexts/MobileProvider'
 import RemixAtAGlance from 'components/summaries/RemixSummary'
 import { finalRemixStats, remixScores } from 'constants/scores/remix'
 import dynamic from 'next/dynamic'
 import { InternalLink } from 'components/reviews/common'
 import { BlogTOCContext } from 'contexts/BlogTOCProvider'
-import { BiSubdirectoryRight } from 'react-icons/bi'
-import Scrollbars from 'rc-scrollbars'
 
 const postSEO = {
   title: "Remix - Full Context Review",
@@ -34,26 +30,6 @@ const postSEO = {
         type: 'image/png',
       },
     ],
-  }
-}
-
-const ToC = ({ children, target }) => {
-  return target ? createPortal(children, target) : null
-}
-
-export const tocW: any = {
-  base: '100%'
-}
-
-export const tocM: any = {
-  base: '0 20px 35px 20px',
-  md: '0 40px 40px 0'
-}
-
-const tocItemHoverStyle = {
-  '& a:hover': {
-    color: 'rgb(86, 134, 255)',
-    fontWeight: '500'
   }
 }
 
@@ -79,23 +55,92 @@ const fblItems = [
   { name: 'User Insights', href: '#user-insights' },
 ]
 
-const ToCItem = ({children, href, subItems = null, onClick}) => {
-  return <ListItem sx={tocItemHoverStyle} ml='12px' w='calc(100% - 20px)'>
-    <a onClick={onClick} href={href}>{children}</a>
-    {subItems
-      ? <UnorderedList mt='2px' spacing='1.1'>
-          {subItems.map(({name, href}) => {
-            return (
-              <ListItem key={name} fontSize='0.7rem' listStyleType='none' ml='-12px'>
-                <ListIcon as={BiSubdirectoryRight} />
-                <a onClick={onClick} href={href}>{name}</a>
-              </ListItem>
-            )
-          })}
-        </UnorderedList>
-      : null}
-  </ListItem>
-}
+const nextToCItems = [
+  {
+    href: '#about',
+    name: 'The Ultimate Adoption Guide'
+  },
+  {
+    href: '#glance',
+    name: 'Remix in numbers'
+  },
+  {
+    href: '#fullcontext',
+    name: "What's this Full Context stuff?"
+  },
+  {
+    href: '#remix',
+    name: 'What is Remix?'
+  },
+  {
+    href: '#framework',
+    name: 'The core framework design'
+  },
+  {
+    href: '#review',
+    name: 'The review method'
+  },
+  {
+    href: '#idea',
+    name: 'Stage 1: Business Idea'
+  },
+  {
+    href: '#strategy',
+    name: 'Stage 2: Business Strategy'
+  },
+  {
+    href: '#orgproc',
+    name: 'Stage 3: Organization & Processes'
+  },
+  {
+    href: '#product',
+    name: 'Stage 4: Product Strategy'
+  },
+  {
+    href: '#design',
+    name: 'Stage 5: Product Design'
+  },
+  {
+    href: '#software',
+    name: 'Stage 6: Software Design',
+    subItems: sfItems
+  },
+  {
+    href: '#implementation',
+    name: 'Stage 7: Implementation',
+    subItems: implItems
+  },
+  {
+    href: '#delivery',
+    name: 'Stage 8: Delivery'
+  },
+  {
+    href: '#operation',
+    name: 'Stage 9: Operation',
+    subItems: oplItems
+  },
+  {
+    href: '#feedback',
+    name: 'Stage 10: Feedback',
+    subItems: fblItems
+  },
+  {
+    href: '#procon',
+    name: 'Pros & Cons'
+  },
+  {
+    href: '#score',
+    name: 'Final Score'
+  },
+  {
+    href: '#impact',
+    name: 'Business Impact'
+  },
+  {
+    href: '#conclusions',
+    name: 'Conclusions'
+  },
+]
 
 const RemixReview = () => {
   const [ rerender, forceRerender ] = useState(false)
@@ -353,10 +398,7 @@ const RemixReview = () => {
     >
       {rerender ? <Box pos='absolute' w='0' h='0' bg='transparent' top='-1px' left='-1px'></Box>: null}
       <NextSeo {...postSEO} />
-      <Script src="/scripts/am4core.js" strategy="afterInteractive"/>
-      <Script src="/scripts/am4charts.js" strategy="lazyOnload"/>
-      <Script src="/scripts/theme-animated.js" strategy="lazyOnload"/>
-      <Script src="/scripts/theme-dark.js" strategy="lazyOnload"/>
+      <BlogToC tocTarget={tocTarget} toggelOnNav={toggelOnNav} tocItems={nextToCItems} />
       <>
         <Box w='100%'>
           <PostHeading id='about'>
@@ -403,33 +445,6 @@ const RemixReview = () => {
             Otherwise you can 20/80 the article by reading only the Stage Scores
             and the Summary at the end. It will be worth it either way. Let's find out together if both you and Remix swiped right.
           </Paragraph>
-          <ToC target={tocTarget}>
-            <Text textAlign='start' fontSize='1.2rem' ml='12px' mb='15px'>TABLE OF CONTENTS</Text>
-            <Scrollbars universal autoHide hideTracksWhenNotNeeded>
-              <OrderedList fontSize='0.82rem' textTransform='uppercase' spacing={1.9} color='#000' overflowY='hidden' p='18px 25px' borderLeft='3px solid #32b997' bg='whitesmoke' w='83%' borderRadius='12px'>
-                <ToCItem href='#about' onClick={toggelOnNav}>The Ultimate Adoption Guide</ToCItem>
-                <ToCItem href='#glance' onClick={toggelOnNav}>Remix in numbers</ToCItem>
-                <ToCItem href='#fullcontext' onClick={toggelOnNav}>What's this Full Context stuff?</ToCItem>
-                <ToCItem href='#remix' onClick={toggelOnNav}>What is Remix?</ToCItem>
-                <ToCItem href='#framework' onClick={toggelOnNav}>The core framework design</ToCItem>
-                <ToCItem href='#review' onClick={toggelOnNav}>The review method</ToCItem>
-                <ToCItem href='#idea' onClick={toggelOnNav}>Stage 1: Business Idea</ToCItem>
-                <ToCItem href='#strategy' onClick={toggelOnNav}>Stage 2: Business Strategy</ToCItem>
-                <ToCItem href='#orgproc' onClick={toggelOnNav}>Stage 3: Organization & Processes</ToCItem>
-                <ToCItem href='#product' onClick={toggelOnNav}>Stage 4: Product Strategy</ToCItem>
-                <ToCItem href='#design' onClick={toggelOnNav}>Stage 5: Product Design</ToCItem>
-                <ToCItem href='#software' subItems={sfItems} onClick={toggelOnNav}>Stage 6: Software Design</ToCItem>
-                <ToCItem href='#implementation' subItems={implItems} onClick={toggelOnNav}>Stage 7: Implementation</ToCItem>
-                <ToCItem href='#delivery' onClick={toggelOnNav}>Stage 8: Delivery</ToCItem>
-                <ToCItem href='#operation' subItems={oplItems} onClick={toggelOnNav}>Stage 9: Operation</ToCItem>
-                <ToCItem href='#feedback' subItems={fblItems} onClick={toggelOnNav}>Stage 10: Feedback</ToCItem>
-                <ToCItem href='#procon' onClick={toggelOnNav}>Pros &amp; Cons</ToCItem>
-                <ToCItem href='#score' onClick={toggelOnNav}>Final Score</ToCItem>
-                <ToCItem href='#impact' onClick={toggelOnNav}>Business Impact</ToCItem>
-                <ToCItem href='#conclusions' onClick={toggelOnNav}>Conclusions</ToCItem>
-              </OrderedList>
-            </Scrollbars>
-          </ToC>
         </Box>
         {Meme}
         <PostHeading id='remix'>
