@@ -63,7 +63,7 @@ export default function Conclusions() {
         <Zoom>
           <Img
             borderRadius='lg'
-            alt="Agressive muscular Egyptian slave driver tagged Remix is whipping a skinny guy tagged Developers with the quote over the image: Remix is an insanely powerful productivity booster"
+            alt="Rocket tagged 'Remix' flying up high, pulling 3 office workers, representing developers, with itself. Image caption: Remix is an insanely powerful productivity booster."
             src="/img/blog/remix/remix-meme.jpg"
             width="500px"
           />
