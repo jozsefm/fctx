@@ -3,9 +3,9 @@ import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts
 import { PostLayout } from 'components/blog/PostLayout'
 import { Paragraph, PostFooter, PostHeading } from 'components/blog/PostElements'
 import { NextSeo } from 'next-seo'
-import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import Head from 'next/head'
+import Script from 'next/script'
 import { MobileContext } from 'contexts/MobileProvider'
 import RemixAtAGlance from 'components/summaries/RemixSummary'
 import { finalRemixStats, remixScores } from 'constants/scores/remix'
@@ -354,12 +354,10 @@ const RemixReview = () => {
     >
       {rerender ? <Box pos='absolute' w='0' h='0' bg='transparent' top='-1px' left='-1px'></Box>: null}
       <NextSeo {...postSEO} />
-      <Head>
-        <script src="/scripts/am4core.js"></script>
-        <script src="/scripts/am4charts.js"></script>
-        <script src="/scripts/theme-animated.js"></script>
-        <script src="/scripts/theme-dark.js"></script>
-      </Head>
+      <Script src="/scripts/am4core.js" strategy="afterInteractive"/>
+      <Script src="/scripts/am4charts.js" strategy="lazyOnload"/>
+      <Script src="/scripts/theme-animated.js" strategy="lazyOnload"/>
+      <Script src="/scripts/theme-dark.js" strategy="lazyOnload"/>
       <>
         <Box w='100%'>
           <PostHeading id='about'>

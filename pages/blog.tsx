@@ -39,7 +39,7 @@ const ArticleList = ({ encodedSvgs }) => {
     <Container maxW={'7xl'} p={mainP} minH='100vh' mt={marginTops}>
       <NextSeo {...blogSEO} />
       <Heading as='h1' mb={titleMb}>Full Context Development Blog</Heading>
-      <BlogPost
+      {/* <BlogPost
         attribution={null}
         title='Remix vs Next - Who Is The King Of React Frameworks?'
         description="
@@ -70,7 +70,7 @@ const ArticleList = ({ encodedSvgs }) => {
         authorSvg={encodedSvgs.author}
         date={POST_DATES.next.published}
         views={POST_VIEWS.next}
-      />
+      /> */}
       <BlogPost
         attribution={null}
         title="Full Context Analysis Of Josh W. Comeau's React Project Structure"

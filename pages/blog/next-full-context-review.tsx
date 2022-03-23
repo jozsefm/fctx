@@ -5,7 +5,7 @@ import { Paragraph, PostFooter, PostHeading } from 'components/blog/PostElements
 import { NextSeo } from 'next-seo'
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import Head from 'next/head'
+import Script from 'next/script'
 import { MobileContext } from 'contexts/MobileProvider'
 import RemixAtAGlance from 'components/summaries/RemixSummary'
 import { finalRemixStats, remixScores } from 'constants/scores/remix'
@@ -357,12 +357,12 @@ export default function RemixReview() {
     >
       {rerender ? <Box pos='absolute' w='0' h='0' bg='transparent' top='-1px' left='-1px'></Box>: null}
       <NextSeo {...postSEO} />
-      {/* <Head>
-        <script src="/scripts/am4core.js"></script>
-        <script src="/scripts/am4charts.js"></script>
-        <script src="/scripts/theme-animated.js"></script>
-        <script src="/scripts/theme-dark.js"></script>
-      </Head> */}
+      {/*
+        <Script src="/scripts/am4core.js" />
+        <Script src="/scripts/am4charts.js" />
+        <Script src="/scripts/theme-animated.js" />
+        <Script src="/scripts/theme-dark.js" />
+      */}
       <>
         {/* <RemixAtAGlance scores={remixScores} total={finalRemixStats} /> */}
         <Box w='100%' mt='50px'>

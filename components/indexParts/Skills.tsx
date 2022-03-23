@@ -140,7 +140,7 @@ export default function BelowFold2() {
             This is <span style={unlikeStyle}>not</span> your regular tutorial
           </Heading>
         </Flex>
-        <Flex w='100%' maxW='1200px' direction='column' justify='center' align='center'>
+        <Flex w='100%' maxW='1150px' direction='column' justify='center' align='center'>
           <Text
             mb='130px'
             as='h3'
@@ -152,7 +152,7 @@ export default function BelowFold2() {
             lineHeight='1.2'
             letterSpacing='-1px'
           >
-            While taking the roundtrip from code to money you will acquire <span style={unlikeStyle}>timeless</span> and <span style={unlikeStyle}>technology independent</span> skills
+            I will take you to a roundtrip from money to code and teach you <span style={unlikeStyle}>timeless</span> and <span style={unlikeStyle}>technology independent</span> skills
           </Text>
         </Flex>
         <Flex w='100%' maxW='1200px' direction={colDir} justify='space-between' align='center' mb='60px'>

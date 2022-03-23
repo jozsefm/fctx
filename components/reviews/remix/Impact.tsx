@@ -42,121 +42,131 @@ const biMb: any = {
   md: '30px'
 }
 
+const setupChart = (chart, total = 0) => {
+  const am4core = window['am4core']
+  const am4charts = window['am4charts']
+  const am4themes_animated = window['am4themes_animated']
+  const am4themes_dark = window['am4themes_dark']
+
+  if (am4core && am4charts && am4themes_animated && am4themes_dark) {
+    am4core.useTheme(am4themes_animated)
+    am4core.useTheme(am4themes_dark)
+
+    chart = am4core.create('impact-diagram', am4charts.SankeyDiagram)
+
+    const CXBase = finalRemixStats.CX.total / 4
+    const PRBase = finalRemixStats.PR.total / 6
+    const UTBase = finalRemixStats.UT.total / 2
+    const COBase = finalRemixStats.CO.total
+    const BOBase = finalRemixStats.BO.total / 4 
+
+    chart.data = [
+      { from: 'Improved Customer Experience', to: 'Higher Conversion Rate', value: CXBase },
+      { from: 'Higher Conversion Rate', to: 'Increased Sales', value: Math.min(CXBase, 2000) },
+      { from: 'Increased Sales', to: 'Increased Revenue', value: Math.min(CXBase, 2000) + Math.min(PRBase, 2000) + Math.min(BOBase, 2000) },
+
+      { from: 'Improved Customer Experience', to: 'Higher Customer Engagement', value: CXBase },
+      { from: 'Higher Customer Engagement', to: 'Increased Customer Loyalty', value: Math.min(CXBase / 3, 3000) },
+      { from: 'Increased Customer Loyalty', to: 'Increased Revenue', value: Math.min(CXBase / 3, 3000) },
+
+      { from: 'Improved Customer Experience', to: 'Improved Customer Retention', value: CXBase },
+      { from: 'Improved Customer Retention', to: 'Protecting Revenue', value: Math.min(CXBase, 5000) + Math.min(PRBase, 1000) / 3 },
+
+      { from: 'Improved Customer Experience', to: 'More Organic Recommendations', value: CXBase },
+      { from: 'More Organic Recommendations', to: 'Lower Cost of Customer Acquisition', value: Math.min(CXBase, 1000) },
+      { from: 'Lower Cost of Customer Acquisition', to: 'Reduced Costs', value: Math.min(CXBase, 2000) },
+
+      { from: 'Higher Customer Engagement', to: 'Lower Cost of Delay', value: Math.min(CXBase / 3, 1000) },
+      { from: 'Lower Cost of Delay', to: 'Reduced Costs', value: Math.min((PRBase + Math.min(CXBase / 3, 1000)), 1000) },
+
+      { from: 'Higher Customer Engagement', to: 'Lower Cost of Quality', value: Math.min(CXBase / 3, 1000) },
+      { from: 'Lower Cost of Quality', to: 'Reduced Costs', value: Math.min(CXBase / 3, 1000) },
+
+      { from: 'Increased Productivity', to: 'Higher Delivery Performance', value: PRBase },
+      { from: 'Higher Delivery Performance', to: 'Improved Customer Retention', value: Math.min(PRBase / 3, 1000) },
+
+      { from: 'Higher Delivery Performance', to: 'Increased Profitability', value: Math.min(PRBase / 3 , 2000) },
+      { from: 'Increased Profitability', to: 'Increased Revenue', value: Math.min(PRBase / 3 , 2000) },
+
+
+      { from: 'Higher Delivery Performance', to: 'On Time And Budget Product Delivery', value: Math.min(PRBase, 2000) / 3 },
+      { from: 'On Time And Budget Product Delivery', to: 'Avoiding Costs', value: Math.min(Math.min(PRBase, 2000) / 3, 4000) },
+
+      { from: 'Increased Productivity', to: 'Faster Adoption To Market Change', value: PRBase },
+      { from: 'Faster Adoption To Market Change', to: 'Higher Competitive Advantage', value: Math.min(PRBase, 3000) },
+      { from: 'Higher Competitive Advantage', to: 'Protecting Revenue', value: Math.min(Math.min(PRBase, 3000) / 2, 2000) },
+      { from: 'Higher Competitive Advantage', to: 'Increased Revenue', value: Math.min(Math.min(PRBase, 3000) / 2, 1000) },
+
+      { from: 'Increased Productivity', to: 'Improved Product Quality', value: PRBase },
+      { from: 'Improved Product Quality', to: 'Increased Sales', value: Math.min(PRBase, 2000) },
+
+      { from: 'Increased Productivity', to: 'Option To Cutting Costs', value: PRBase },
+      { from: 'Option To Cutting Costs', to: 'Reduced Costs', value: Math.min(PRBase, 500) },
+
+      { from: 'Increased Productivity', to: 'Lower Cost of Delay', value: PRBase },
+
+      { from: 'Increased Productivity', to: 'Higher Employee Engagement', value: PRBase },
+      { from: 'Higher Employee Engagement', to: 'Lower Cost of Hiring', value: Math.min(PRBase / 2, 1000) },
+      { from: 'Lower Cost of Hiring', to: 'Reduced Costs', value: Math.min(Math.min(PRBase / 2, 1000) + Math.min(BOBase, 3000), 1000) },
+
+      { from: 'Higher Employee Engagement', to: 'Increased Employee Retention', value: Math.min(PRBase / 2, 2000) },
+      { from: 'Increased Employee Retention', to: 'Avoiding Costs', value: Math.min(Math.min(PRBase, 2000) / 2, 2000) },
+
+      { from: 'Better Utilization', to: 'Increased Operational Efficiency', value: UTBase },
+      { from: 'Increased Operational Efficiency', to: 'Reduced Costs', value: Math.min(UTBase, 2000) },
+
+      { from: 'Better Utilization', to: 'Reuse of Existing Assets', value: UTBase },
+      { from: 'Reuse of Existing Assets', to: 'Avoiding Costs', value: Math.min(UTBase, 2000) },
+
+      { from: 'Lower Cost of Services', to: 'Reduced Costs', value: COBase },
+
+      { from: 'Enabling Business Opportunities', to: 'Improving Product/Market Fit', value: BOBase },
+      { from: 'Improving Product/Market Fit', to: 'Increased Sales', value: Math.min(BOBase, 2000) },
+
+      { from: 'Enabling Business Opportunities', to: 'Creating New Products', value: BOBase },
+      { from: 'Creating New Products', to: 'Increased Revenue', value: Math.min(BOBase, 4000) },
+
+      { from: 'Enabling Business Opportunities', to: 'Accessing New Markets', value: BOBase },
+      { from: 'Accessing New Markets', to: 'Increased Revenue', value: Math.min(BOBase, 2000) },
+
+      { from: 'Enabling Business Opportunities', to: 'Improved Employer Branding', value: BOBase },
+      { from: 'Improved Employer Branding', to: 'Lower Cost of Hiring', value: Math.min(BOBase, 3000) },
+    ]
+    
+    chart.dataFields.fromName = "from";
+    chart.dataFields.toName = "to";
+    chart.dataFields.value = "value";
+
+    chart.nodes.template.nameLabel.label.width = 200;
+    chart.nodes.template.nameLabel.label.truncate = false;
+    chart.nodes.template.nameLabel.label.wrap = true;
+    chart.nodes.template.nameLabel.label.fontSize = 12;
+
+    chart.links.template.colorMode = "gradient"
+    const hoverState = chart.links.template.states.create("hover");
+    hoverState.properties.fillOpacity = 1;
+
+    chart.titles.template.fontSize = 18;
+    chart.titles.template.paddingBottom = 10;
+    chart.titles.create().text = "Remix: Business Impact Analysis";
+
+    chart.nodes.template.cursorOverStyle = am4core.MouseCursorStyle.pointer;
+    chart.nodes.template.readerTitle = "Click to show/hide or drag to rearrange";
+    chart.nodes.template.showSystemTooltip = true;
+
+    chart.padding(0, 120, 0, 50)
+  } else if (total < 300){
+    total++
+    setTimeout(setupChart, 120)
+  }
+}
+
 const BusinessImpact = () => {
   useEffect(() => {
     if (process.browser) {
-      const am4core = window['am4core']
-      const am4charts = window['am4charts']
-      const am4themes_animated = window['am4themes_animated']
-      const am4themes_dark = window['am4themes_dark']
-      am4core.useTheme(am4themes_animated)
-      am4core.useTheme(am4themes_dark)
-
-      const chart = am4core.create('impact-diagram', am4charts.SankeyDiagram)
-
-      const CXBase = finalRemixStats.CX.total / 4
-      const PRBase = finalRemixStats.PR.total / 6
-      const UTBase = finalRemixStats.UT.total / 2
-      const COBase = finalRemixStats.CO.total
-      const BOBase = finalRemixStats.BO.total / 4 
-  
-      chart.data = [
-        { from: 'Improved Customer Experience', to: 'Higher Conversion Rate', value: CXBase },
-        { from: 'Higher Conversion Rate', to: 'Increased Sales', value: Math.min(CXBase, 2000) },
-        { from: 'Increased Sales', to: 'Increased Revenue', value: Math.min(CXBase, 2000) + Math.min(PRBase, 2000) + Math.min(BOBase, 2000) },
-
-        { from: 'Improved Customer Experience', to: 'Higher Customer Engagement', value: CXBase },
-        { from: 'Higher Customer Engagement', to: 'Increased Customer Loyalty', value: Math.min(CXBase / 3, 3000) },
-        { from: 'Increased Customer Loyalty', to: 'Increased Revenue', value: Math.min(CXBase / 3, 3000) },
-
-        { from: 'Improved Customer Experience', to: 'Improved Customer Retention', value: CXBase },
-        { from: 'Improved Customer Retention', to: 'Protecting Revenue', value: Math.min(CXBase, 5000) + Math.min(PRBase, 1000) / 3 },
-
-        { from: 'Improved Customer Experience', to: 'More Organic Recommendations', value: CXBase },
-        { from: 'More Organic Recommendations', to: 'Lower Cost of Customer Acquisition', value: Math.min(CXBase, 1000) },
-        { from: 'Lower Cost of Customer Acquisition', to: 'Reduced Costs', value: Math.min(CXBase, 2000) },
-
-        { from: 'Higher Customer Engagement', to: 'Lower Cost of Delay', value: Math.min(CXBase / 3, 1000) },
-        { from: 'Lower Cost of Delay', to: 'Reduced Costs', value: Math.min((PRBase + Math.min(CXBase / 3, 1000)), 1000) },
-
-        { from: 'Higher Customer Engagement', to: 'Lower Cost of Quality', value: Math.min(CXBase / 3, 1000) },
-        { from: 'Lower Cost of Quality', to: 'Reduced Costs', value: Math.min(CXBase / 3, 1000) },
-
-        { from: 'Increased Productivity', to: 'Higher Delivery Performance', value: PRBase },
-        { from: 'Higher Delivery Performance', to: 'Improved Customer Retention', value: Math.min(PRBase / 3, 1000) },
-
-        { from: 'Higher Delivery Performance', to: 'Increased Profitability', value: Math.min(PRBase / 3 , 2000) },
-        { from: 'Increased Profitability', to: 'Increased Revenue', value: Math.min(PRBase / 3 , 2000) },
-
-
-        { from: 'Higher Delivery Performance', to: 'On Time And Budget Product Delivery', value: Math.min(PRBase, 2000) / 3 },
-        { from: 'On Time And Budget Product Delivery', to: 'Avoiding Costs', value: Math.min(Math.min(PRBase, 2000) / 3, 4000) },
-
-        { from: 'Increased Productivity', to: 'Faster Adoption To Market Change', value: PRBase },
-        { from: 'Faster Adoption To Market Change', to: 'Higher Competitive Advantage', value: Math.min(PRBase, 3000) },
-        { from: 'Higher Competitive Advantage', to: 'Protecting Revenue', value: Math.min(Math.min(PRBase, 3000) / 2, 2000) },
-        { from: 'Higher Competitive Advantage', to: 'Increased Revenue', value: Math.min(Math.min(PRBase, 3000) / 2, 1000) },
-
-        { from: 'Increased Productivity', to: 'Improved Product Quality', value: PRBase },
-        { from: 'Improved Product Quality', to: 'Increased Sales', value: Math.min(PRBase, 2000) },
-
-        { from: 'Increased Productivity', to: 'Option To Cutting Costs', value: PRBase },
-        { from: 'Option To Cutting Costs', to: 'Reduced Costs', value: Math.min(PRBase, 500) },
-
-        { from: 'Increased Productivity', to: 'Lower Cost of Delay', value: PRBase },
-
-        { from: 'Increased Productivity', to: 'Higher Employee Engagement', value: PRBase },
-        { from: 'Higher Employee Engagement', to: 'Lower Cost of Hiring', value: Math.min(PRBase / 2, 1000) },
-        { from: 'Lower Cost of Hiring', to: 'Reduced Costs', value: Math.min(Math.min(PRBase / 2, 1000) + Math.min(BOBase, 3000), 1000) },
-
-        { from: 'Higher Employee Engagement', to: 'Increased Employee Retention', value: Math.min(PRBase / 2, 2000) },
-        { from: 'Increased Employee Retention', to: 'Avoiding Costs', value: Math.min(Math.min(PRBase, 2000) / 2, 2000) },
-
-        { from: 'Better Utilization', to: 'Increased Operational Efficiency', value: UTBase },
-        { from: 'Increased Operational Efficiency', to: 'Reduced Costs', value: Math.min(UTBase, 2000) },
-
-        { from: 'Better Utilization', to: 'Reuse of Existing Assets', value: UTBase },
-        { from: 'Reuse of Existing Assets', to: 'Avoiding Costs', value: Math.min(UTBase, 2000) },
-
-        { from: 'Lower Cost of Services', to: 'Reduced Costs', value: COBase },
-
-        { from: 'Enabling Business Opportunities', to: 'Improving Product/Market Fit', value: BOBase },
-        { from: 'Improving Product/Market Fit', to: 'Increased Sales', value: Math.min(BOBase, 2000) },
-
-        { from: 'Enabling Business Opportunities', to: 'Creating New Products', value: BOBase },
-        { from: 'Creating New Products', to: 'Increased Revenue', value: Math.min(BOBase, 4000) },
-
-        { from: 'Enabling Business Opportunities', to: 'Accessing New Markets', value: BOBase },
-        { from: 'Accessing New Markets', to: 'Increased Revenue', value: Math.min(BOBase, 2000) },
-
-        { from: 'Enabling Business Opportunities', to: 'Improved Employer Branding', value: BOBase },
-        { from: 'Improved Employer Branding', to: 'Lower Cost of Hiring', value: Math.min(BOBase, 3000) },
-      ]
-      
-      chart.dataFields.fromName = "from";
-      chart.dataFields.toName = "to";
-      chart.dataFields.value = "value";
-
-      chart.nodes.template.nameLabel.label.width = 200;
-      chart.nodes.template.nameLabel.label.truncate = false;
-      chart.nodes.template.nameLabel.label.wrap = true;
-      chart.nodes.template.nameLabel.label.fontSize = 12;
-
-      chart.links.template.colorMode = "gradient"
-      const hoverState = chart.links.template.states.create("hover");
-      hoverState.properties.fillOpacity = 1;
-
-      chart.titles.template.fontSize = 18;
-      chart.titles.template.paddingBottom = 10;
-      chart.titles.create().text = "Remix: Business Impact Analysis";
-
-      chart.nodes.template.cursorOverStyle = am4core.MouseCursorStyle.pointer;
-      chart.nodes.template.readerTitle = "Click to show/hide or drag to rearrange";
-      chart.nodes.template.showSystemTooltip = true;
-
-      chart.padding(0, 120, 0, 50)
-
-      return () => chart.dispose()
+      let chart
+      setupChart(chart)
+      return () => chart?.dispose?.()
     }
   }, [])
 
