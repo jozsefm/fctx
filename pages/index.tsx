@@ -243,6 +243,7 @@ export default function Index() {
           <Flex w='100%' display={desktopDisplay} align='center' justify='center'>
             <Fade direction='left' delay={100} triggerOnce>
               <Text
+                maxW='700px'
                 as='h2'
                 mb='25px'
                 textAlign='center'
@@ -252,7 +253,7 @@ export default function Index() {
                 lineHeight='1.2'
                 letterSpacing='-1px'
                 >
-                Learn how your <span style={bluText}>code</span> turns into <span style={bluText}>money</span>
+                Learn to <span style={bluText}>think</span> like an <span style={bluText}>enterprise architect</span> starting from today
               </Text>
             </Fade>
           </Flex>
@@ -268,7 +269,7 @@ export default function Index() {
                 lineHeight='1.2'
                 letterSpacing='-1px'
                 >
-                Learn how your <span style={bluText}>code</span> turns into <span style={bluText}>money</span>
+                Learn to <span style={bluText}>think</span> like an <span style={bluText}>enterprise architect</span> starting from today
               </Text>
             </Fade>
           </Flex>

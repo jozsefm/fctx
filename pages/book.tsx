@@ -49,6 +49,16 @@ export default function BookOverview() {
         Full Context Sofware Development Book
       </Heading>
       <Text
+        fontSize={isMobile ? '1.2rem' : '2rem'}
+        mb='20px'
+        fontWeight='bold'
+        maxW='720px'
+        textAlign='start'
+        fontStyle='italic'
+      >
+        - Learn to think like an Enterprise Architect -
+      </Text>
+      <Text
         textTransform='uppercase'
         fontSize={isMobile ? '1.2rem' : '1.5rem'}
         mb='30px'

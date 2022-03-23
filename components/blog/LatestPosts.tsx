@@ -2,15 +2,14 @@ import {
   Link,
   Flex,
   Text,
-  Icon
+  Image
 } from '@chakra-ui/react'
 import NextLink from 'next/link'
-import { BsPencilSquare } from 'react-icons/bs'
 
 const posts = [
-  { title: 'Is It Really That Delightful? - Full Context Analysis', link: '/blog/is-it-really-delightful-full-context-analysis' },
-  { title: 'Remix - Full Context Review', link: '/blog/remix-full-context-review' },
-  { title: 'Solo Launching An Online Product', link: '/blog/solo-launching-online-product' },
+  { title: 'Is It Really That Delightful? - Full Context Analysis', link: '/blog/is-it-really-delightful-full-context-analysis', img: '/img/blog/delightful-preview.jpg' },
+  { title: 'Remix - Full Context Review', link: '/blog/remix-full-context-review', img: '/img/blog/remixReview.jpg' },
+  { title: 'Solo Launching An Online Product', link: '/blog/solo-launching-online-product', img: '/img/blog/launching.jpg' },
   // { title: 'What is Full Context Development and why do you need it?', link: '/blog/what-is-full-context-development' }
 ]
 
@@ -43,10 +42,17 @@ export const LatestPosts = ({ ...props }) => {
         >
           CHECK OUT THE LATEST POSTS
         </Text>
-        {posts.map(({ title, link }) => (
+        {posts.map(({ title, link, img }) => (
           <Flex mb='12px' key={link}>
             <Link href={link} as={NextLink} passHref>
-              <Text as='a' lineHeight='1.1rem' fontSize='0.9rem'><Flex align='flex-start'><Icon as={BsPencilSquare} fontSize='1.1rem' mr='5px' />{title}</Flex></Text>
+              <Text as='a' lineHeight='1.1rem' fontSize='0.9rem'>
+                <Flex align='flex-start'>
+                  <Flex p='0.2rem' bg='#32b997' borderRadius='lg' maxW='62px' w='100%' mr='5px' align='center' justify='center' >
+                    <Image borderRadius='md' w='calc(32px * 1.7)' h='calc(18px * 1.7)' src={img} pos='relative' left='-0.5px'/>
+                  </Flex>
+                  {title}
+                </Flex>
+              </Text>
             </Link>
           </Flex>
         ))}
