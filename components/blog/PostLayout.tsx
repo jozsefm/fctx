@@ -131,7 +131,7 @@ export const PostLayout = ({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt,
           />
         </Flex>
 
-        <Flex position='relative' w='100%' align='flex-start' justify='space-evenly' direction='row' zIndex='1' borderTop={contentHeadBT}>
+        <Flex position='relative' w='100%' align='flex-start' justify={{base: 'space-evenly', '2xl': 'flex-start'}} direction='row' zIndex='1' borderTop={contentHeadBT}>
           <LayoutFixer>
             <Flex ref={desktopTocRef} w={tocW} direction='column' mb='60px'/>
             <Flex pos='absolute' w='6px' right='-6px' top='0' height='100vh'/>
