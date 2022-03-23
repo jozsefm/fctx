@@ -45,6 +45,9 @@ const LayoutFixer = ({ children }) => <Flex
 >{children}</Flex>
 
 const contentBorder = '6px solid #32b997'
+const contentJustify: any = {
+  base: 'space-evenly', '2xl': 'flex-start'
+}
 
 export const PostLayout = ({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt, publishDate, updateDate = null, children, emphasis = false, views = null, toc = false }) => {
   const { setBgView } = useContext(BackgroundContext)
@@ -125,7 +128,7 @@ export const PostLayout = ({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt,
 
           />
         </Flex>
-        <Flex position='relative' w='100%' align='flex-start' justify='space-evenly' direction='row' zIndex='1'>
+        <Flex position='relative' w='100%' align='flex-start' justify={contentJustify} direction='row' zIndex='1'>
           <LayoutFixer>
             <Flex ref={desktopTocRef} w={tocW} direction='column' mb='60px'/>
             <Flex pos='absolute' w='6px' right='-6px' top='0' height='100vh'/>
