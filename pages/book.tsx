@@ -18,8 +18,27 @@ const bookSEO = {
   }
 }
 
+const headingFs: any = {
+  base: '1.875rem',
+  md: '3.75rem'
+}
+
+const sloganFs: any = {
+  base: '1.2rem',
+  md: '2rem'
+}
+
+const sloganPx: any = {
+  base: '25px',
+  md: '0'
+}
+
+const descFs: any = {
+  base: '1.2rem',
+  md: '1.5rem'
+}
+
 export default function BookOverview() {
-  const { isMobile } = useContext(MobileContext)
   const { user } = useContext(UserContext)
   const restricted = useMemo(() => {
     return !user.loggedIn
@@ -39,28 +58,29 @@ export default function BookOverview() {
     >
       <Heading
         as='h1'
-        size={isMobile ? 'xl' : '3xl'}
+        fontSize={headingFs}
         color='black'
         textAlign='center'
-        p={['10px 20px 10px 20px']}
+        p='10px 20px 10px 20px'
         mb='15px'
         mt='15px'
       >
         Full Context Sofware Development Book
       </Heading>
       <Text
-        fontSize={isMobile ? '1.2rem' : '2rem'}
+        fontSize={sloganFs}
         mb='20px'
+        px={sloganPx}
         fontWeight='bold'
         maxW='720px'
-        textAlign='start'
+        textAlign='center'
         fontStyle='italic'
       >
         - Learn to think like an Enterprise Architect -
       </Text>
       <Text
         textTransform='uppercase'
-        fontSize={isMobile ? '1.2rem' : '1.5rem'}
+        fontSize={descFs}
         mb='30px'
         color='#666'
         fontWeight='bold'

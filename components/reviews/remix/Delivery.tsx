@@ -121,7 +121,7 @@ export default function Delivery() {
               <br /> <Text fontSize='0.9rem'>Community guides: <ExternalLink href='https://github.com/kiliman/remix-fastify-app'>1</ExternalLink></Text>
             </ListItem>
             <ListItem>
-              <Text as='span' fontWeight='bold'><ExternalLink href='https://firebase.google.com/'>Firebase</ExternalLink></Text>: Google's productivity focused app development and deliver platform.
+              <Text as='span' fontWeight='bold'><ExternalLink href='https://firebase.google.com/'>Firebase</ExternalLink></Text>: Google's productivity focused app development and delivery platform.
               If you want high development speed this Backend as a Service provider got you covered with its integrated solution. However as your business scales it can become costly and hard to migrate from.
               <br /> <Text fontSize='0.9rem'>Community guides: <ExternalLink href='https://github.com/dbanisimov/remix-firebase-hosted-bundle'>1</ExternalLink>, <ExternalLink href='https://github.com/dbanisimov/remix-firebase-express'>2</ExternalLink>, <ExternalLink href='https://github.com/Matthew-Mallimo/remix-firebase-auth-provider-example'>3</ExternalLink>, <ExternalLink href='https://gist.github.com/TheRealFlyingCoder/80556cb29463ae3d2b424f61e8e5830d'>4</ExternalLink>, <ExternalLink href='https://youtu.be/Kwijy7beeJ0?t=2611'>5</ExternalLink>, <ExternalLink href='https://github.com/ruarfff/spodcast'>6</ExternalLink></Text>
             </ListItem>
