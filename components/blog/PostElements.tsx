@@ -185,13 +185,13 @@ const ToC = ({ children, target }) => {
 }
 
 const ToCItem = ({children, href, subItems = null, onClick}) => {
-  return <ListItem sx={tocItemHoverStyle} ml='12px' w='calc(100% - 20px)'>
+  return <ListItem sx={tocItemHoverStyle} ml='12px' w='calc(100% - 20px)' lineHeight='1.4' letterSpacing='-0.2px' fontWeight='500'>
     <a onClick={onClick} href={href}>{children}</a>
     {subItems
       ? <UnorderedList mt='2px' spacing='1.1'>
           {subItems.map(({name, href}) => {
             return (
-              <ListItem key={name} fontSize='0.7rem' listStyleType='none' ml='-12px'>
+              <ListItem key={name} fontSize='0.7rem' listStyleType='none' ml='-12px' fontWeight='400'>
                 <ListIcon as={BiSubdirectoryRight} />
                 <a onClick={onClick} href={href}>{name}</a>
               </ListItem>
@@ -202,12 +202,22 @@ const ToCItem = ({children, href, subItems = null, onClick}) => {
   </ListItem>
 }
 
+const tocBL: any = {
+  base: 0,
+  md: '3px solid rgb(203, 203, 203)'
+}
+
+const tocFs: any = {
+  base: '0.9rem',
+  md: '0.82rem'
+}
+
 export const BlogToC = ({tocTarget, toggelOnNav, tocItems}) => {
   return (
     <ToC target={tocTarget}>
       <Text textAlign='start' fontSize='1.2rem' ml='12px' mb='15px'>TABLE OF CONTENTS</Text>
       <Scrollbars universal autoHide hideTracksWhenNotNeeded>
-        <OrderedList fontSize='0.82rem' textTransform='uppercase' spacing={2} color='#000' overflowY='hidden' p='18px 25px' borderLeft='3px solid rgb(203, 203, 203)' bg='whitesmoke' w='83%' borderRadius='12px'>
+        <OrderedList fontSize={tocFs} textTransform='uppercase' spacing={2} color='#000' overflowY='hidden' p='18px 25px' borderLeft={tocBL} bg='whitesmoke' w='83%' borderRadius='12px'>
           {tocItems ? tocItems.map(( { href, name, subItems = null }) => {
             return <ToCItem href={href} onClick={toggelOnNav} subItems={subItems} key={href}>{name}</ToCItem>
           }) : null}

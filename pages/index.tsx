@@ -1,5 +1,5 @@
-import { useContext, useEffect, useState } from 'react'
-import { Flex, Heading, Text, Box, SkeletonText } from '@chakra-ui/react'
+import { useCallback, useContext, useEffect, useState } from 'react'
+import { Flex, Heading, Text, Box, SkeletonText, Image } from '@chakra-ui/react'
 import styled from '@emotion/styled'
 import { UserContext } from 'contexts/UserProvider'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
@@ -25,7 +25,7 @@ const earlyAccessMt = { base: '20px', lg: '25px' }
 const headingMts = {base: null, lg: '25px'}
 const spacerHeights = ['80px', '125px', '110px']
 const spacerMts = ['0', '30px', '0']
-const featuresMaxW = { base: '100%', lg: '906px' }
+const featuresMaxW = { base: '100%', lg: '1200px' }
 const FeaturesMb = { base: '50px', md: '120px' }
 const titleMinH = { base: '110px', md: 'none' }
 
@@ -132,6 +132,7 @@ const SliderText = ({ children }) => (
     letterSpacing='-1px'
     mb='30px'
     mx='50px'
+    pos='relative'
   >
     {children}
   </Text>
@@ -144,6 +145,7 @@ export default function Index() {
   const [ Benefits, setBelowFold4 ] = useState(null)
   const [ Pricing, setBelowFold5 ] = useState(null)
   const [ About, setBelowFold6 ] = useState(null)
+  const [ currentCarousel, setCurrentCarousel ] = useState(0)
   const [ prodSenseDelay, setProdSenseDelay ] = useState(2100)
   const { user } = useContext(UserContext)
   const { setBgView } = useContext(BackgroundContext)
@@ -154,18 +156,17 @@ export default function Index() {
     if (user.loggedIn) {
       router.push('/home')
     } else if (!Skills || !Benefits || !Pricing || !About) {
-      const myElement = document.getElementById('prod-sense')
-      const bounding = myElement.getBoundingClientRect()
-      const myElementHeight = myElement.offsetHeight
-      const myElementWidth = myElement.offsetWidth
+      // const myElement = document.getElementById('prod-sense')
+      // const bounding = myElement.getBoundingClientRect()
+      // const myElementHeight = myElement.offsetHeight
+      // const myElementWidth = myElement.offsetWidth
 
-      if (!(bounding.top >= -myElementHeight 
-        && bounding.left >= -myElementWidth
-        && bounding.right <= (window.innerWidth || document.documentElement.clientWidth) + myElementWidth
-        && bounding.bottom <= (window.innerHeight || document.documentElement.clientHeight) + myElementHeight)) {
-          setProdSenseDelay(null) // not in viewport
-      }
-      
+      // if (!(bounding.top >= -myElementHeight 
+      //   && bounding.left >= -myElementWidth
+      //   && bounding.right <= (window.innerWidth || document.documentElement.clientWidth) + myElementWidth
+      //   && bounding.bottom <= (window.innerHeight || document.documentElement.clientHeight) + myElementHeight)) {
+      //     setProdSenseDelay(null) // not in viewport
+      // }
 
       const Component2 = dynamic(
         () => import('../components/indexParts/Skills'),
@@ -209,6 +210,10 @@ export default function Index() {
     }
 
   }, [user])
+
+  const onSliderChangeHandler = useCallback(({activeIndex}) => {
+    setCurrentCarousel(activeIndex)
+  }, [])
 
   return (
     <>
@@ -267,7 +272,6 @@ export default function Index() {
               fontSize={secondaryHeaderFs}
               fontWeight='700'
               lineHeight='24px'
-              letterSpacing='-0.2px'
               mb='100px'
               color={darkTextColor}
               textTransform='uppercase'
@@ -276,11 +280,21 @@ export default function Index() {
               px='18px'
               as='h2'
             >
-              I teach developers essential skills to boost their programming career that you won't find covered elsewhere. You will learn to:
+              I teach developers essential skills to boost their programming career that's not covered anywhere else. You will learn to:
             </Text>
             <Fade direction='left' delay={100} triggerOnce>
               <Flex maxW='700px' mb='10px' pos='relative'>
-                <Flex pos='absolute' w='795px' h='194px' bg='linear-gradient(-70deg,#a2facf,#64acff)' top='-50px' left='-46px' borderRadius='3xl' transform='skew(333deg, 178deg)' boxShadow='8px 7px 25px #00000033'/>
+                <Flex pos='absolute' w='795px' h='194px' bg='linear-gradient(-70deg,#a2facf,#64acff)' top='-50px' left='-46px' borderRadius='3xl' transform='skew(333deg, 178deg)' boxShadow='8px 7px 25px #00000033' />
+                { currentCarousel === 0
+                  ? <Image src='/img/carousel/architecture.svg' pos='absolute' left='-85px' top='-75px' w='105px' h='105px' zIndex='2' userSelect='none'/>
+                  : currentCarousel === 1
+                  ? <Image src='/img/carousel/evaluate.svg' pos='absolute' left='-85px' top='-75px' w='105px' h='105px' zIndex='2' userSelect='none'/>
+                  : currentCarousel === 2
+                  ? <Image src='/img/carousel/sell.svg' pos='absolute' left='-85px' top='-75px' w='105px' h='105px' zIndex='2' userSelect='none'/>
+                  : currentCarousel === 3
+                  ? <Image src='/img/carousel/design.svg' pos='absolute' left='-85px' top='-75px' w='105px' h='105px' zIndex='2' userSelect='none'/>
+                  : null
+                }
                 <Swiper
                   navigation={true}
                   modules={swiperModules}
@@ -289,10 +303,11 @@ export default function Index() {
                     delay: 3500,
                     disableOnInteraction: true,
                   }}
+                  onSlideChange={onSliderChangeHandler}
                 >
                   <SwiperSlide>
                     <SliderText>
-                     <><span style={carouselText}>Think</span> like an <span style={carouselText}>enterprise architect</span> starting from today</>
+                     <><span style={carouselText}>Think</span> like an <span style={carouselText}>Enterprise Architect</span> starting from today</>
                     </SliderText>
                   </SwiperSlide>
                   <SwiperSlide>
@@ -307,7 +322,7 @@ export default function Index() {
                   </SwiperSlide>
                   <SwiperSlide>
                     <SliderText>
-                     <><span style={carouselText}>Design software</span> like a <span style={carouselText}>Tech Lead</span> of a Fortune 1000 company</>
+                     <><span style={carouselText}>Design software</span> like a <span style={carouselText}>Tech Lead</span> at a Fortune 1000 company</>
                     </SliderText>
                   </SwiperSlide>
                 </Swiper>
@@ -382,108 +397,28 @@ export default function Index() {
           >
             <Flex className='animation-content' display={desktopDisplay}>
               <Fade direction='up' triggerOnce duration={400} delay={1700}>
-                <div>
-                  <FirstCol>
-                    <ColUpper>
-                      <Box bg='#e4ffee' borderRadius='40px'>
-                        <IconImage alt="The outline of a stylized stack" src={'/img/stack.svg'} />
-                      </Box>
-                    </ColUpper>
-                    <ColLower>
-                      <ColLowerHeader>{iconOneText}</ColLowerHeader>
-                      <ColLowerText>Learn to identify the tools and techniques that will generate the highest profit on your project</ColLowerText>
-                    </ColLower>
-                  </FirstCol>
-                </div>
-              </Fade>
-            </Flex>
-            <Flex className='animation-content' display={mobileDisplay} sx={iconSX}>
-              <Fade className='transition' direction='left' triggerOnce duration={400} delay={1700}>
-                <div>
-                  <FirstCol>
-                    <ColUpper>
-                      <Box bg='#e4ffee' borderRadius='40px'>
-                        <IconImage alt="The outline of a stylized stack" src={'/img/stack.svg'} />
-                      </Box>
-                    </ColUpper>
-                    <ColLower>
-                      <ColLowerHeader>{iconOneText}</ColLowerHeader>
-                      <ColLowerText>Learn to identify the tools and techniques that will generate the highest profit on your project</ColLowerText>
-                    </ColLower>
-                  </FirstCol>
-                </div>
-              </Fade>
-            </Flex>
-
-            <Flex className='animation-content' display={desktopDisplay}>
-              <Fade direction='up' triggerOnce duration={400} delay={1700}>
-                <div>
-                  <SecondCol>
-                    <ColUpper>
-                      <Box bg='#ffecef' borderRadius='40px'>
-                        <IconImage alt="A standard package box with a badge on it" src={'/img/product.svg'}/>
-                      </Box>
-                    </ColUpper>
-                    <ColLower>
-                      <ColLowerHeader>{iconTwoText}</ColLowerHeader>
-                      <ColLowerText>Master how to choose the technical properties of code and software to optimize customer satisfaction</ColLowerText>
-                    </ColLower>
-                  </SecondCol>
-                </div>
-              </Fade>
-            </Flex>
-            <Flex id='prod-sense' className='animation-content' display={mobileDisplay} sx={iconSX}>
-              <Fade className='transition' direction='left' triggerOnce duration={400} delay={prodSenseDelay}>
-                <div>
-                  <SecondCol>
-                    <ColUpper>
-                      <Box bg='#ffecef' borderRadius='40px'>
-                        <IconImage alt="A standard package box with a badge on it" src={'/img/product.svg'}/>
-                      </Box>
-                    </ColUpper>
-                    <ColLower>
-                      <ColLowerHeader>{iconTwoText}</ColLowerHeader>
-                      <ColLowerText>Master how to choose the technical properties of code and software to optimize customer satisfaction</ColLowerText>
-                    </ColLower>
-                  </SecondCol>
-                </div>
+                <Flex>
+                  <Image w='100%' h='auto' src='/img/marketing/break1.jpg' borderRadius='3xl' boxShadow='2xl' objectFit='cover' minH='265px'/>
+                </Flex>
               </Fade>
             </Flex>
             
             <Flex className='animation-content' display={desktopDisplay}>
               <Fade direction='up' triggerOnce duration={400} delay={1700}>
-                <div>
-                  <ThirdCol>
-                    <ColUpper>
-                      <Box bg='#ecf2ff' borderRadius='40px'>
-                        <IconImage alt="A group of technical people and a handshake" src={'/img/represent.svg'}/>
-                      </Box>
-                    </ColUpper>
-                    <ColLower>
-                      <ColLowerHeader>{iconThreeText}</ColLowerHeader>
-                      <ColLowerText>Learn to speak the language of the business so you can pave the way for the ideal technical changes</ColLowerText>
-                    </ColLower>
-                  </ThirdCol>
-                </div>
+              <Flex>
+                  <Image w='100%' h='auto' src='/img/marketing/decide5.jpg' borderRadius='3xl' boxShadow='2xl' objectFit='cover' minH='265px'/>
+                </Flex>
               </Fade>
             </Flex>
-            <Flex className='animation-content' display={mobileDisplay} sx={iconSX}>
-              <Fade className='transition' direction='left' triggerOnce duration={400} delay={null}>
-                <div>
-                  <ThirdCol>
-                    <ColUpper>
-                      <Box bg='#ecf2ff' borderRadius='40px'>
-                        <IconImage alt="A group of technical people and a handshake" src={'/img/represent.svg'}/>
-                      </Box>
-                    </ColUpper>
-                    <ColLower>
-                      <ColLowerHeader>{iconThreeText}</ColLowerHeader>
-                      <ColLowerText>Learn to speak the language of the business so you can pave the way for the ideal technical changes</ColLowerText>
-                    </ColLower>
-                  </ThirdCol>
-                </div>
+            
+            <Flex className='animation-content' display={desktopDisplay}>
+              <Fade direction='up' triggerOnce duration={400} delay={1700}>
+              <Flex>
+                  <Image w='100%' h='auto' src='/img/marketing/worlds2.jpg' borderRadius='3xl' boxShadow='2xl' objectFit='cover' minH='265px'/>
+                </Flex>
               </Fade>
-            </Flex>            
+            </Flex>
+                    
           </FeaturesWrapper>
         </Flex>
         {Skills}
