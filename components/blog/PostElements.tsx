@@ -125,9 +125,9 @@ export const PostHeading = ({children, as = 'h2', display = null, id = null, pos
   )
 }
 
-export const Quote = ({children, bg = 'white', borderColor = '#343434a6', noMb = false}: {children: React.ReactChild, borderColor?: string, bg?: string, noMb?: boolean}) => {
+export const Quote = ({children, bg = 'white', borderColor = '#343434a6', noMb = false, smallM = false}: {children: React.ReactChild, borderColor?: string, bg?: string, noMb?: boolean, smallM?: boolean}) => {
   return (
-    <Flex justify='flex-start' bg={bg} m={noMb ? '35px 0 0 0' : '35px 0 35px 0'} ml='2.5%' pos='relative'>
+    <Flex justify='flex-start' bg={bg} m={smallM ? '10px 0' : noMb ? '35px 0 0 0' : '35px 0 35px 0'} ml='2.5%' pos='relative'>
       <Flex w='10px' borderLeft='3px solid' borderColor={borderColor} mr='10px'></Flex>
       <Flex w='calc(100% - 10px)' py='15px' pr='15px'>
         <Text fontSize={quoteFs} lineHeight='1.2' fontFamily='ui-sans-serif' fontStyle='italic'>{children}</Text>
@@ -207,7 +207,7 @@ export const BlogToC = ({tocTarget, toggelOnNav, tocItems}) => {
     <ToC target={tocTarget}>
       <Text textAlign='start' fontSize='1.2rem' ml='12px' mb='15px'>TABLE OF CONTENTS</Text>
       <Scrollbars universal autoHide hideTracksWhenNotNeeded>
-        <OrderedList fontSize='0.82rem' textTransform='uppercase' spacing={1.9} color='#000' overflowY='hidden' p='18px 25px' borderLeft='3px solid rgb(203, 203, 203)' bg='whitesmoke' w='83%' borderRadius='12px'>
+        <OrderedList fontSize='0.82rem' textTransform='uppercase' spacing={2} color='#000' overflowY='hidden' p='18px 25px' borderLeft='3px solid rgb(203, 203, 203)' bg='whitesmoke' w='83%' borderRadius='12px'>
           {tocItems ? tocItems.map(( { href, name, subItems = null }) => {
             return <ToCItem href={href} onClick={toggelOnNav} subItems={subItems} key={href}>{name}</ToCItem>
           }) : null}

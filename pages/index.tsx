@@ -8,8 +8,13 @@ import { NextSeo } from 'next-seo'
 import TopBackground from 'components/TopBackground'
 import { useRouter } from 'next/router'
 import dynamic from 'next/dynamic'
-import { bluText, secondaryHeaderMb, sloganFontSize } from 'constants/styles/indexStyles'
+import { bluText, carouselText, secondaryHeaderMb, sloganFontSize } from 'constants/styles/indexStyles'
 import { darkTextColor } from 'constants/styles/commonStyles'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import { Autoplay, Navigation } from 'swiper'
+import 'swiper/css'
+import 'swiper/css/bundle'
+import 'swiper/css/navigation'
 
 const fontSizes = ['2.7rem', '2.9rem', '65px', '80px']
 const secondaryHeaderFs = { base: '16px', md: '19px' }
@@ -18,7 +23,7 @@ const earlyAccessFs = { base: '16px' }
 const earlyAccessLh = { base: '18px' }
 const earlyAccessMt = { base: '20px', lg: '25px' }
 const headingMts = {base: null, lg: '25px'}
-const spacerHeights = ['80px', '125px', '160px']
+const spacerHeights = ['80px', '125px', '110px']
 const spacerMts = ['0', '30px', '0']
 const featuresMaxW = { base: '100%', lg: '906px' }
 const FeaturesMb = { base: '50px', md: '120px' }
@@ -111,10 +116,28 @@ const marginTop = ['87px !important', '87px !important', '100px !important', '91
 const mobileDisplay = { base: 'flex', md: 'none' }
 const desktopDisplay = { base: 'none', md: 'flex' }
 
-const subHeadText = `The missing guide to writing code and making programming decisions based on business impact`
+const subHeadText = `I will show you the way to see further than code`
 const iconOneText = `Optimize the tech stack`
 const iconTwoText = `Unlock your product sense`
 const iconThreeText = `Represent engineering`
+
+const SliderText = ({ children }) => (
+  <Text
+    as='h2'
+    textAlign='center'
+    fontSize={sloganFontSize}
+    fontWeight='700'
+    color='white'
+    lineHeight='1.2'
+    letterSpacing='-1px'
+    mb='30px'
+    mx='50px'
+  >
+    {children}
+  </Text>
+)
+
+const swiperModules = [Autoplay, Navigation]
 
 export default function Index() {
   const [ Skills, setBelowFold2 ] = useState(null)
@@ -220,8 +243,7 @@ export default function Index() {
         >
           Full Context Software Development
         </Heading>
-        <Heading
-          as='h5'
+        <Text
           mt={earlyAccessMt}
           textAlign='center'
           letterSpacing='1px'
@@ -233,28 +255,63 @@ export default function Index() {
           zIndex='1'
         >
           EARLY ACCESS
-        </Heading>
+        </Text>
         <Flex h={spacerHeights} mt={spacerMts} justify='center' align='flex-start' zIndex='1'></Flex>
         <Box
-          m='0 auto 20px auto'
+          m='0 auto 80px auto'
           w='80%'
           minW='270px'
         >
-          <Flex w='100%' display={desktopDisplay} align='center' justify='center'>
+          <Flex w='100%' display={desktopDisplay} align='center' justify='center' direction='column'>
+            <Text
+              fontSize={secondaryHeaderFs}
+              fontWeight='700'
+              lineHeight='24px'
+              letterSpacing='-0.2px'
+              mb='100px'
+              color={darkTextColor}
+              textTransform='uppercase'
+              textAlign='center'
+              maxW='800px'
+              px='18px'
+              as='h2'
+            >
+              I teach developers essential skills to boost their programming career that you won't find covered elsewhere. You will learn to:
+            </Text>
             <Fade direction='left' delay={100} triggerOnce>
-              <Text
-                maxW='700px'
-                as='h2'
-                mb='25px'
-                textAlign='center'
-                fontSize={sloganFontSize}
-                fontWeight='700'
-                color={darkTextColor}
-                lineHeight='1.2'
-                letterSpacing='-1px'
+              <Flex maxW='700px' mb='10px' pos='relative'>
+                <Flex pos='absolute' w='795px' h='194px' bg='linear-gradient(-70deg,#a2facf,#64acff)' top='-50px' left='-46px' borderRadius='3xl' transform='skew(333deg, 178deg)' boxShadow='8px 7px 25px #00000033'/>
+                <Swiper
+                  navigation={true}
+                  modules={swiperModules}
+                  grabCursor={true}
+                  autoplay={{
+                    delay: 3500,
+                    disableOnInteraction: true,
+                  }}
                 >
-                Learn to <span style={bluText}>think</span> like an <span style={bluText}>enterprise architect</span> starting from today
-              </Text>
+                  <SwiperSlide>
+                    <SliderText>
+                     <><span style={carouselText}>Think</span> like an <span style={carouselText}>enterprise architect</span> starting from today</>
+                    </SliderText>
+                  </SwiperSlide>
+                  <SwiperSlide>
+                    <SliderText>
+                     <><span style={carouselText}>Evaluate technologies</span> like a <span style={carouselText}>CTO</span> regardless your experience</>
+                    </SliderText>
+                  </SwiperSlide>
+                  <SwiperSlide>
+                    <SliderText>
+                     <><span style={carouselText}>Sell your ideas</span> like a <span style={carouselText}>Consultant</span> whenever needed</>
+                    </SliderText>
+                  </SwiperSlide>
+                  <SwiperSlide>
+                    <SliderText>
+                     <><span style={carouselText}>Design software</span> like a <span style={carouselText}>Tech Lead</span> of a Fortune 1000 company</>
+                    </SliderText>
+                  </SwiperSlide>
+                </Swiper>
+              </Flex>
             </Fade>
           </Flex>
           <Flex w='100%' display={mobileDisplay} align='center' justify='center'>
@@ -268,7 +325,8 @@ export default function Index() {
                 color={darkTextColor}
                 lineHeight='1.2'
                 letterSpacing='-1px'
-                >
+                overflow='hidden'
+              >
                 Learn to <span style={bluText}>think</span> like an <span style={bluText}>enterprise architect</span> starting from today
               </Text>
             </Fade>
@@ -322,7 +380,6 @@ export default function Index() {
             textShadow='rgb(0 0 0 / 0%) 1px 1px 1px'
             fontFamily='Roboto, sans-serif'
           >
-            
             <Flex className='animation-content' display={desktopDisplay}>
               <Fade direction='up' triggerOnce duration={400} delay={1700}>
                 <div>

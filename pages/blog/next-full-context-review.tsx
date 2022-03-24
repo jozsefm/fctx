@@ -1,7 +1,7 @@
 import { OrderedList, ListItem, Flex, Text, Box, SkeletonText, ListIcon, UnorderedList } from '@chakra-ui/react'
 import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts'
 import { PostLayout } from 'components/blog/PostLayout'
-import { BlogToC, Paragraph, PostFooter, PostHeading } from 'components/blog/PostElements'
+import { BlogToC, Paragraph, PostFooter, PostHeading, Quote } from 'components/blog/PostElements'
 import { NextSeo } from 'next-seo'
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -69,87 +69,7 @@ const fblItems = [
 const nextToCItems = [
   {
     href: '#about',
-    name: 'The Ultimate Adoption Guide'
-  },
-  {
-    href: '#glance',
-    name: 'Remix in numbers'
-  },
-  {
-    href: '#fullcontext',
-    name: "What's this Full Context stuff?"
-  },
-  {
-    href: '#remix',
-    name: 'What is Remix?'
-  },
-  {
-    href: '#framework',
-    name: 'The core framework design'
-  },
-  {
-    href: '#review',
-    name: 'The review method'
-  },
-  {
-    href: '#idea',
-    name: 'Stage 1: Business Idea'
-  },
-  {
-    href: '#strategy',
-    name: 'Stage 2: Business Strategy'
-  },
-  {
-    href: '#orgproc',
-    name: 'Stage 3: Organization & Processes'
-  },
-  {
-    href: '#product',
-    name: 'Stage 4: Product Strategy'
-  },
-  {
-    href: '#design',
-    name: 'Stage 5: Product Design'
-  },
-  {
-    href: '#software',
-    name: 'Stage 6: Software Design',
-    subItems: sfItems
-  },
-  {
-    href: '#implementation',
-    name: 'Stage 7: Implementation',
-    subItems: implItems
-  },
-  {
-    href: '#delivery',
-    name: 'Stage 8: Delivery'
-  },
-  {
-    href: '#operation',
-    name: 'Stage 9: Operation',
-    subItems: oplItems
-  },
-  {
-    href: '#feedback',
-    name: 'Stage 10: Feedback',
-    subItems: fblItems
-  },
-  {
-    href: '#procon',
-    name: 'Pros & Cons'
-  },
-  {
-    href: '#score',
-    name: 'Final Score'
-  },
-  {
-    href: '#impact',
-    name: 'Business Impact'
-  },
-  {
-    href: '#conclusions',
-    name: 'Conclusions'
+    name: 'What else is left to be written about Next.js?'
   },
 ]
 
@@ -411,30 +331,32 @@ export default function RemixReview() {
     >
       {rerender ? <Box pos='absolute' w='0' h='0' bg='transparent' top='-1px' left='-1px'></Box>: null}
       <NextSeo {...postSEO} />
-      {/*
-        <Script src="/scripts/am4core.js" />
-        <Script src="/scripts/am4charts.js" />
-        <Script src="/scripts/theme-animated.js" />
-        <Script src="/scripts/theme-dark.js" />
-      */}
       <>
         <BlogToC tocTarget={tocTarget} toggelOnNav={toggelOnNav} tocItems={nextToCItems} />
         {/* <RemixAtAGlance scores={remixScores} total={finalRemixStats} /> */}
-        <Box w='100%'>
-          <PostHeading id='about'>
-            What else is left to be written about Next.js?
-          </PostHeading>
-          <Paragraph minorNext>
-            If you are thinking along that line you are up-to-date in the frontend world! Next is so popular and honestly speaking so over-covered
-            by the community that it's the natural reaction to think this is the 10000th article covering how to work with Next and why developers love it.
-            ... and you would be right at any other place, but not here. At the Full Context Development blog, I go <b>deeper</b>, into more <b>detail</b> and
-            discover <b>insights</b> you have never seen elsewhere!
-          </Paragraph>
-          <Paragraph minorNext>
-            And I do mean it. If you can find an article that's better in these regards, published before this post goes online,
-            I will take down this review and instead put a link to that material in here and to your personal site/profile. Let me know!
-          </Paragraph>
-        </Box>
+        <PostHeading id='about'>
+          What else is left to be written about Next.js?
+        </PostHeading>
+        <Paragraph minorNext>
+          If you are thinking along that line you are up-to-date in the frontend world! Next is so popular and honestly speaking so over-covered
+          by the community that it's the natural reaction to think this is yet another one of the countless introductory posts seeking for attention.
+          It's very likely you would be right at any other place, but not here. At the Full Context Development blog, I go from <b>technical</b> details,
+          to <b>real-life</b> outcomes and discover <b>insights</b> you have never seen elsewhere!
+          These reviews give you the <b>tools</b> that you need for serious technology evaluation even in a corporate setting.
+        </Paragraph>
+        <Paragraph minorNext>
+          <Quote smallM>
+            <>
+              <b>What about Next.js?</b> You will learn exactly how well can it serve your project needs, be it developer productivity, customer satisfaction or
+              financial results, short-, mid- or long-term. I got you covered! After exploring its strengths and weaknesses I will give pratcical suggestion
+              about when to use it and when go with some other tool.
+            </>
+          </Quote>
+        </Paragraph>
+        <Paragraph minorNext>
+          And I do mean it. If you can find an article that's better in these regards, published before this post goes online,
+          I will take down this review and instead put a link to that material in here and to your personal site/profile. Let me know!
+        </Paragraph>
         {/* {Meme}
         <PostHeading id='remix'>
           What is Remix Run?

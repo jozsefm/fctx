@@ -12,6 +12,7 @@ import { HeaderProvider } from 'contexts/HeaderProvider'
 import { BlogTOCProvider } from 'contexts/BlogTOCProvider'
 import LocalSession from 'components/LocalSession'
 import Head from 'next/head'
+import Script from 'next/script'
 import { DefaultSeo } from 'next-seo'
 import 'styles/global.css'
 import 'styles/notion.css'
@@ -47,8 +48,8 @@ function FullContextDevelopment({ Component, pageProps }) {
     <>
       <Head>
         <meta name="viewport" content="viewport-fit=cover, initial-scale=1.0, width=device-width" />
-        <script defer data-domain="fullcontextdevelopment.com" data-api="/scripts/api/event" src="/scripts/js/ps.js"></script>
       </Head>
+        <Script defer data-domain="fullcontextdevelopment.com" data-api="/scripts/api/event" src="/scripts/js/ps.js" />
       <DefaultSeo {...SEO}/>
       <ChakraProvider theme={theme}>
         <UserProvider>

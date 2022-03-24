@@ -130,7 +130,7 @@ export const PostLayout = ({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt,
         </Flex>
         <Flex position='relative' w='100%' align='flex-start' justify={contentJustify} direction='row' zIndex='1'>
           <LayoutFixer>
-            <Flex ref={desktopTocRef} w={tocW} direction='column' mb='60px'/>
+            <Flex ref={desktopTocRef} w={tocW} direction='column'/>
             <Flex pos='absolute' w='6px' right='-6px' top='0' height='100vh'/>
           </LayoutFixer>
           <Flex
