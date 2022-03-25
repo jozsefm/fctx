@@ -12,6 +12,7 @@
 :root {
   --body-overflow: auto;
   --root-z: 0;
+  --font-scale: 1;
 }
 
 body {

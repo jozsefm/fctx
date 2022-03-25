@@ -40,6 +40,7 @@ import { UserContext } from 'contexts/UserProvider'
 import { ErrorBoundary } from 'components/ErrorBoundary'
 import { Feedback } from './Feedback'
 import { sendAnswer } from 'lib/services/feedbackClientService'
+import { MdOutlineFormatSize, MdOutlineRestartAlt } from 'react-icons/md'
 
 let lastScroll = Date.now()
 let manualContentNavigation = false
@@ -439,15 +440,40 @@ export default function BookLayout({children}) {
   }, [])
   const { targetRef, toggleRef, setup } = useClickOutside(signalTocClose, '#page-wrapper')
   const { user } = useContext(UserContext)
+  
   // the adding of the customNotionHeader to the top of the page on initial render creates a layout shift
   // I made it unnoticable by toggling a class that adds a top margin, for some reason it was only
   // visible as a free user. I had no idea why was it not visible when logged in.
-  const [keepPosition, setKeepPosition] = useState(true)
+  const [ keepPosition, setKeepPosition ] = useState(true)
+  const [ fontSizeScale, setFontSizeScale ] = useState(1)
   const { isOpen, onOpen, onClose } = useDisclosure()
   const feedbackRef = useRef()
   const cancelRef = useRef()
   const [chapter, setChapter] = useState(null)
   const [showTextArea, setShowTextArea] = useState(false)
+
+  const onIncreaseFontSize = useCallback(() => {
+    if (fontSizeScale === 1) {
+      setFontSizeScale(2)
+      document.documentElement.style.setProperty('--font-scale', '1.05')
+    }
+    if (fontSizeScale === 2) {
+      setFontSizeScale(3)
+      document.documentElement.style.setProperty('--font-scale', '1.15')
+    }
+    if (fontSizeScale === 3) {
+      setFontSizeScale(4)
+      document.documentElement.style.setProperty('--font-scale', '1.3')
+    }
+    if (fontSizeScale === 4) {
+      setFontSizeScale(5)
+      document.documentElement.style.setProperty('--font-scale', '1.5')
+    }
+    if (fontSizeScale === 5) {
+      setFontSizeScale(1)
+      document.documentElement.style.setProperty('--font-scale', '1')
+    }
+  }, [fontSizeScale])
 
   const onWhatIsSoftwareChange = useCallback(debounce(async ({ target }) => {
     await sendAnswer({ question: 1, answer: target.value })
@@ -714,10 +740,13 @@ export default function BookLayout({children}) {
           pt={router.asPath !== '/book' && lockedContent ? '20vh' : null}
           pl={router.asPath !== '/book' && lockedContent && !readMode && isLarge ? '255px' : null}
         >
-          {propsChildren}
+          {propsChildren} 
         </Box>
 
-        <Box ref={customNotionTopBarRef} className={(lockedContent ? 'locked ' : '') + 'buttons'} display={router.asPath === '/book' ? 'none !important' : 'block'}>
+        <Flex align='center' justify='center' ref={customNotionTopBarRef} className={(lockedContent ? 'locked ' : '') + 'buttons'} display={router.asPath === '/book' ? 'none !important' : 'flex'}>
+          <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={onIncreaseFontSize} maxH='56px' >
+            <Icon as={fontSizeScale === 5 ? MdOutlineRestartAlt : MdOutlineFormatSize} transform={fontSizeScale === 5 ? 'scale(1.2)' : null}w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
+          </Button>
           {!lockedContent && <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={onOpen} ref={feedbackRef}>
             <Icon as={HiSpeakerphone} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
           </Button>}
@@ -735,9 +764,10 @@ export default function BookLayout({children}) {
               : null
             }
           </Button>
-        </Box>
+        </Flex>
         <Textarea
-          placeholder='I would be extra happy if you could use this field and by doing so allowing me to use your answer anonimously. (max 1500 characters are allowed)'
+          minH='85px'
+          placeholder='I would be extra happy if you could use this field and by doing so allowing me to use your answer anonimously. (max 1500 characters - the form will auto submit once you are done)'
           _placeholder={inputPlaceholderStyles}
           ref={textAreaRef}
           display={showTextArea ? 'block' : 'none'}
