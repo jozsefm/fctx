@@ -24,6 +24,7 @@
     "@supabase/supabase-js": "^1.22.6",
     "@svgr/webpack": "^5.5.0",
     "abort-controller": "^3.0.0",
+    "atropos": "^1.0.2",
     "burner-email-providers": "^1.0.38",
     "chart.js": "^3.7.1",
     "classnames": "^2.2.6",

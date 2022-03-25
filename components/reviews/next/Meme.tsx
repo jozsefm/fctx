@@ -12,11 +12,21 @@ const memeM: any = {
 
 export default function Meme() {
   return (
-    <Link href="https://imgflip.com/i/64gzcy" m={memeM} textAlign='center' w={memeW} display='flex' justifyContent='center'>
+    <Link href="https://imgflip.com/i/69xf10" m={memeM} textAlign='center' w={memeW} display='flex' justifyContent='center'>
       <figure>
-      <a href="https://imgflip.com/i/698saq"><img src="https://i.imgflip.com/698saq.jpg" title="made at imgflip.com"/></a>
-        <figcaption><Text fontSize='0.8rem' mt='3px'>Old news in 2022...</Text></figcaption>  
+        <img src="https://i.imgflip.com/69xf10.jpg" title="made at imgflip.com"/>
+        <figcaption>
+          <Text fontSize='0.8rem' mt='3px'>Old news in 2022...</Text>
+        </figcaption>
       </figure>
     </Link>
+    // <Link href="https://imgflip.com/i/69xdl6" m={memeM} textAlign='center' w={memeW} display='flex' justifyContent='center'>
+    //   <figure>
+    //     <img src="https://i.imgflip.com/69xdl6.jpg" title="made at imgflip.com"/>
+    //     <figcaption>
+    //       <Text fontSize='0.8rem' mt='3px'>Old news in 2022...</Text>
+    //     </figcaption>
+    //   </figure>
+    // </Link>
   )
 }

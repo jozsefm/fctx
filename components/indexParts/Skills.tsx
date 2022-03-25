@@ -152,7 +152,8 @@ export default function BelowFold2() {
             lineHeight='1.2'
             letterSpacing='-1px'
           >
-            I will take you to a roundtrip from money to code and teach you <span style={unlikeStyle}>timeless</span> and <span style={unlikeStyle}>technology independent</span> skills
+            I will take you to a roundtrip from code to money and teach you <span style={unlikeStyle}>timeless</span> and <span style={unlikeStyle}>technology independent</span> skills
+            that will stay relevant untill the day you retire
           </Text>
         </Flex>
         <Flex w='100%' maxW='1200px' direction={colDir} justify='space-between' align='center' mb='60px'>
