@@ -185,13 +185,13 @@ const ToC = ({ children, target }) => {
 }
 
 const ToCItem = ({children, href, subItems = null, onClick}) => {
-  return <ListItem sx={tocItemHoverStyle} ml='12px' w='calc(100% - 20px)' lineHeight='1.4' letterSpacing='-0.2px' fontWeight='500'>
+  return <ListItem sx={tocItemHoverStyle} ml='12px' w='calc(100% - 20px)' lineHeight='1.4' letterSpacing='-0.2px'>
     <a onClick={onClick} href={href}>{children}</a>
     {subItems
       ? <UnorderedList mt='2px' spacing='1.1'>
           {subItems.map(({name, href}) => {
             return (
-              <ListItem key={name} fontSize='0.7rem' listStyleType='none' ml='-12px' fontWeight='400'>
+              <ListItem key={name} fontSize='0.7rem' listStyleType='none' ml='-12px'>
                 <ListIcon as={BiSubdirectoryRight} />
                 <a onClick={onClick} href={href}>{name}</a>
               </ListItem>
@@ -212,7 +212,7 @@ const tocFs: any = {
   md: '0.82rem'
 }
 
-export const BlogToC = ({tocTarget, toggelOnNav, tocItems}) => {
+export const BlogToC = ({ tocTarget, toggelOnNav, tocItems }) => {
   return (
     <ToC target={tocTarget}>
       <Text textAlign='start' fontSize='1.2rem' ml='12px' mb='15px'>TABLE OF CONTENTS</Text>

@@ -59,7 +59,6 @@ export const PostLayout = ({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt,
     setTimeout(() => setImgLoaded(true), 200)
   }, [])
 
-
   useEffect(() => {
     setBgView('blogPost')
     let removeComments = () => { }

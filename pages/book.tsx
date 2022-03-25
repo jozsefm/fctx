@@ -1,6 +1,5 @@
 import { useContext, useMemo } from 'react'
 import { Flex, Heading, Text } from '@chakra-ui/react'
-import { MobileContext } from 'contexts/MobileProvider'
 import { UserContext } from 'contexts/UserProvider'
 import { FlexGrid } from 'components/FlexGrid'
 import { navConfig } from 'constants/pageIds'
@@ -72,11 +71,12 @@ export default function BookOverview() {
         mb='20px'
         px={sloganPx}
         fontWeight='bold'
-        maxW='720px'
+        maxW='820px'
+        letterSpacing='-0.5px'
         textAlign='center'
         fontStyle='italic'
       >
-        - Learn to think like an Enterprise Architect -
+        - Master the highest-level of technical decision making -
       </Text>
       <Text
         textTransform='uppercase'

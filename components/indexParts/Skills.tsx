@@ -1,10 +1,18 @@
-import { Flex, Text, Image, Heading } from '@chakra-ui/react'
+import { Flex, Text, Image, Heading, Icon, Link } from '@chakra-ui/react'
+import { LinkButton } from 'elements/Button'
+import NextLink from 'next/link'
+import { IoBookOutline, IoMapOutline } from 'react-icons/io5'
+import { darkTextColorAlpha } from 'constants/styles/commonStyles'
+import { HiOutlineChevronDoubleDown } from 'react-icons/hi'
 
 const sloganFontSize = { base: '1.7rem', md: '34px' }
 const bluText = { color: '#5686ff' }
 const unlikeStyle = { ...bluText, textShadow: `0 0 3px ${bluText.color}` }
 const fontSizes = ['2.7rem', '2.9rem', '65px', '65px']
 const headingLh = ['2.8rem', '3.1rem', '68px', '68px']
+const secondaryFs = ['2.7rem', '2.9rem', '65px', '2.5rem']
+const secondaryLh = ['2.8rem', '3.1rem', '68px', '2.9rem']
+const benefitListFs = { base: '1.5rem', md: '28px' }
 
 const sectionBg: any = {
   background: [['#212020', '-webkit-radial-gradient(farthest-corner at 50% 50%, #111e2e, #212020)', '-moz-radial-gradient(farthest-corner at 50% 50%, #111e2e, #212020)', 'radial-gradient(farthest-corner at 50% 50%, #122031, #212020)']]
@@ -118,6 +126,22 @@ const wrapperMinH: any = {
   lg: '1050px',
 }
 
+const AlternateStartStyle = {
+  bg: 'green.500',
+}
+
+const AlternateCheckStyle = {
+  bg: 'rgb(61, 80, 104)',
+  color: 'white'
+}
+
+const AlternateActiveStyle = {
+  bg: darkTextColorAlpha,
+  color: 'white'
+}
+
+const checkToCFs = {base: '0.8rem', md: '0.9rem'}
+
 export default function BelowFold2() {
 
   return (
@@ -201,8 +225,167 @@ export default function BelowFold2() {
             </Flex>
           </Flex>
           <Flex w={textW} mt={textMt} mb={textMbLast} textAlign={textTextA}>
-          <Text color={bluText.color} fontWeight='700' fontSize='1.2rem' ml={textMl} mr={textMr}>Both your everyday coding practices and major technical decisions with the business goals of the company over the full lifetime of a project</Text>
+            <Text color={bluText.color} fontWeight='700' fontSize='1.2rem' ml={textMl} mr={textMr}>Both your everyday coding practices and major technical decisions with the business goals of the company over the full lifetime of a project</Text>
           </Flex>
+        </Flex>
+        <Flex w='100%' maxW='1200px' direction='column' justify='center' align='center'>
+          <Heading
+            maxW='1000px'
+            as='h3'
+            mt='150px'
+            mb='100px'
+            color='white'
+            textAlign='center'
+            letterSpacing='-1px'
+            lineHeight={secondaryLh}
+            fontSize={secondaryFs}
+            fontWeight='700'
+            pb='20px'
+          >
+            Equipped with these skills you will be able to
+          </Heading>
+        </Flex>
+        <Flex w='100%' maxW='900px' direction='column' justify='center' align='flex-start'>
+          <Text
+            mx={subHMx}
+            textAlign='start'
+            fontSize={benefitListFs}
+            fontWeight='700'
+            color='white'
+            lineHeight='1.2'
+            letterSpacing='-1px'
+            display='flex'
+            alignItems='center'
+          >
+            <Image w='40px' h='40px' src={`/img/blog/remix/final/check.svg`} mr='20px' display='inline-block'/>
+            Start greenfield projects with confidence
+          </Text>
+          <Text
+            mt='50px'
+            mx={subHMx}
+            textAlign='start'
+            fontSize={benefitListFs}
+            fontWeight='700'
+            color='white'
+            lineHeight='1.2'
+            letterSpacing='-1px'
+            pl='60px'
+            pos='relative'
+          >
+            <Image w='40px' h='40px' src={`/img/blog/remix/final/check.svg`} mr='20px' pos='absolute' left='0px' top='10px'/>
+            Improve the financial performance of any software product (including your own)
+          </Text>
+          <Text
+            mt='50px'
+            mx={subHMx}
+            textAlign='start'
+            fontSize={benefitListFs}
+            fontWeight='700'
+            color='white'
+            lineHeight='1.2'
+            letterSpacing='-1px'
+            display='flex'
+            alignItems='center'
+          >
+            <Image w='40px' h='40px' src={`/img/blog/remix/final/check.svg`} mr='20px' display='inline-block'/>
+            Put real-world achievements on your CV
+          </Text>
+          <Text
+            mt='50px'
+            mx={subHMx}
+            textAlign='start'
+            fontSize={benefitListFs}
+            fontWeight='700'
+            color='white'
+            lineHeight='1.2'
+            letterSpacing='-1px'
+            pl='60px'
+            pos='relative'
+          >
+            <Image w='40px' h='40px' src={`/img/blog/remix/final/check.svg`} mr='20px' pos='absolute' left='0px' top='10px'/>
+            Identify the productivity impact of your engineering choices
+          </Text>
+          <Text
+            mt='50px'
+            mx={subHMx}
+            textAlign='start'
+            fontSize={benefitListFs}
+            fontWeight='700'
+            color='white'
+            lineHeight='1.2'
+            letterSpacing='-1px'
+            pl='60px'
+            pos='relative'
+          >
+            <Image w='40px' h='40px' src={`/img/blog/remix/final/check.svg`} mr='20px' pos='absolute' left='0px' top='10px'/>
+            Give more precise and valuable technical advice to friends & family... or your clients
+          </Text>
+        </Flex>
+        <Flex w='100%' maxW='1200px' direction='column' justify='center' align='center'>
+          <Heading
+            maxW='1000px'
+            as='h3'
+            mt='120px'
+            mb='50px'
+            color='white'
+            textAlign='center'
+            letterSpacing='-1px'
+            lineHeight={secondaryLh}
+            fontSize={secondaryFs}
+            fontWeight='700'
+            pb='20px'
+          >
+            Sounds interesting? <br /> You can learn more by checking out the:
+          </Heading>
+        </Flex>
+        <Flex align='center' justify='center' direction={colDir} mb='90px'>
+          <LinkButton
+            justifyContent='space-between'
+            lh='2.5rem'
+            size='sm'
+            height='2.5rem'
+            variant='outline'
+            colorScheme='green'
+            textAlign='center'
+            color='#fff'
+            fontWeight='500'
+            fontSize='0.9rem'
+            bg='#3ec348'
+            border='none'
+            w='auto'
+            minW='185px'
+            _hover={AlternateStartStyle}
+            _focus={AlternateStartStyle}
+            leftIcon={<Icon as={IoBookOutline} fontSize='1.8rem' />}
+          >
+            <Link href='/book' as={NextLink} passHref><Text as='a' h='100%' w='100%' pl='30px !important' fontSize='md'>Free Chapters</Text></Link>
+          </LinkButton>
+          <Text textAlign='center' fontSize='1.1rem' color='#000000' lineHeight='32px' w='100%' maxW='68px'>
+            or
+          </Text>
+          <LinkButton
+            justifyContent='space-between'
+            lh='2.5rem'
+            size='sm'
+            height='2.5rem'
+            variant='outline'
+            colorScheme='blue'
+            textAlign='center'
+            color='#fff'
+            fontWeight='500'
+            fontSize={checkToCFs}
+            w='auto'
+            minW='155px'
+            _hover={AlternateCheckStyle}
+            _focus={AlternateCheckStyle}
+            _active={AlternateActiveStyle}
+            leftIcon={<Icon as={IoMapOutline} fontSize='1.8rem' />}
+          >
+            <Link href='/roadmap' as={NextLink} passHref><Text as='a' h='100%' w='100%' pl='30px !important' fontSize='md'>Roadmap</Text></Link>
+          </LinkButton>
+        </Flex>
+        <Flex w='100%' maxW='1200px' direction='column' mt='' justify='center' align='center' mb='110px'>
+          <Icon as={HiOutlineChevronDoubleDown} color='white' fontSize='2rem' />
         </Flex>
       </Flex>
     </>
