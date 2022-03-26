@@ -286,9 +286,11 @@ export default function BelowFold2() {
             letterSpacing='-1px'
             display='flex'
             alignItems='center'
+            pl='60px'
+            pos='relative'
           >
-            <Image w='40px' h='40px' src={`/img/blog/remix/final/check.svg`} mr='20px' display='inline-block'/>
-            Put real-world achievements on your CV
+            <Image w='40px' h='40px' src={`/img/blog/remix/final/check.svg`} mr='20px' pos='absolute' left='0px' top='10px'/>
+            See through the hype of the newest trending technologies
           </Text>
           <Text
             mt='50px'

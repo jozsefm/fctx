@@ -78,10 +78,6 @@ const secondColH: any = {
   base: '0',
   md: '200px'
 }
-const introTextMaxW: any = {
-  base: '400px',
-  md: '620px'
-}
 const earlyTextMaxW: any = {
   base: '400px',
   md: '660px'
@@ -121,14 +117,13 @@ export default function BelowFold6() {
             About Early Access
           </Text>
           <Text textAlign='start' fontSize={introTextFs} lineHeight='22px' mb='15px' w={introDetailW} maxW={earlyTextMaxW} minW='292px' p='0 20px' >
-            I'm not done yet. The material is roughly 60% ~ 70% ready and in the middle of reorganization.
+            I'm not done yet. The material is roughly 60% ready and I'm still constantly rethinking parts of it.
             The detailed progress is shown on the Book Overview page.
             Every major idea is included and the whole system of Full Context Development is built up in the version accessible today.
-            What's missing is filling in a varying number of holes in the covered topics.
-            Still, I wanted to release the book as I believe it already holds immerse value. If you are interested you can follow along as I finish
+            What's missing is filling in a varying number of holes in the covered topics, or polishing some rough edges.
+            Still, I wanted to release the book as I believe it already holds immense value. If you are interested you can follow along as I finish
             and refine the material or even give some feedback and influence how the final version will turn out to be.
             This a learning journey for me as well, expect changes in already "finished" parts as I iterate based on new knowledge.
-            This is the main reason I decided to create an online book, to be able to quickly rethink any part of it.
             You can also subscribe to the newletter to stay up to date with my progress and read interesting ideas about related topics.
           </Text>
         </Flex>

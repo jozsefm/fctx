@@ -8,7 +8,7 @@ import { NextSeo } from 'next-seo'
 import TopBackground from 'components/TopBackground'
 import { useRouter } from 'next/router'
 import dynamic from 'next/dynamic'
-import { carouselText, secondaryHeaderFs, sloganFontSize } from 'constants/styles/indexStyles'
+import { carouselText, sloganFontSize } from 'constants/styles/indexStyles'
 import { darkTextColor } from 'constants/styles/commonStyles'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Autoplay, Navigation } from 'swiper'
@@ -22,9 +22,12 @@ const earlyAccessFs = { base: '16px' }
 const earlyAccessLh = { base: '18px' }
 const earlyAccessMt = { base: '20px', lg: '25px' }
 const headingMts = {base: null, lg: '25px'}
-const spacerHeights = ['80px', '125px', '120px']
+const spacerHeights = ['100px', '125px', '120px']
 const spacerMts = ['0', '30px', '0']
 const titleMinH = { base: '110px', md: 'none' }
+const secondaryHeaderMb = { base: '170px', md: '120px' }
+const introFs = { base: '18px', md: '24px' }
+const introFw = { base: '400', md: '500' }
 
 const PageWrapper = styled(Flex)`
   .heading-text {
@@ -46,11 +49,15 @@ const indexSEO = {
 }
 
 const marginTop = ['87px !important', '87px !important', '100px !important', '91px !important']
-
-const mobileDisplay = { base: 'flex', md: 'none' }
-const desktopDisplay = { base: 'none', md: 'flex' }
-const carouselBgW = { base: '100%', lg: '795px' }
+const carouselBgW = { base: '106%', lg: '795px' }
 const carouselBgH = { base: '194px' }
+const carouselBgLeft = { base: '0', lg: '-46px' }
+const carouselImgLeft = { base: 'calc(50% - 52.5px)', lg: '-85px' }
+const carouselImgTop = { base: '-95%', lg: '-75px' }
+const introWrapW = { base: '100%', md: '80%' }
+const introWrapOverflow = { base: 'hidden', md: 'visible' }
+
+
 const carouselStyle = {
   '.fader': {
     width: '100%'
@@ -195,15 +202,16 @@ export default function Index() {
         <Flex h={spacerHeights} mt={spacerMts} justify='center' align='flex-start' zIndex='1'></Flex>
         <Box
           m='0 auto 80px auto'
-          w='80%'
+          w={introWrapW}
           minW='270px'
+          overflow={introWrapOverflow}
         >
           <Flex w='100%' align='center' justify='center' direction='column' sx={carouselStyle}>
             <Text
-              fontSize={secondaryHeaderFs}
-              fontWeight='500'
+              fontSize={introFs}
+              fontWeight={introFw}
               lineHeight='30px'
-              mb='120px'
+              mb={secondaryHeaderMb}
               color={darkTextColor}
               textAlign='center'
               maxW='820px'
@@ -215,15 +223,15 @@ export default function Index() {
             </Text>
             <Fade direction='left' delay={100} triggerOnce className='fader'>
               <Flex w='100%' mb='50px' pos='relative'>
-                <Flex pos='absolute' w={carouselBgW} h={carouselBgH} bg='linear-gradient(-70deg,#710eaf,#5686ff)' top='-50px' left='-46px' borderRadius='3xl' transform='skew(333deg, 178deg)' boxShadow='8px 7px 25px #00000033' />
+                <Flex pos='absolute' w={carouselBgW} h={carouselBgH} bg='linear-gradient(-70deg,#710eaf,#5686ff)' top='-50px' left={carouselBgLeft} borderRadius='3xl' transform='skew(333deg, 178deg)' boxShadow='8px 7px 25px #00000033' />
                 { currentCarousel === 0
-                  ? <Image src='/img/carousel/architecture.svg' pos='absolute' left='-85px' top='-75px' w='105px' h='105px' zIndex='2' userSelect='none'/>
+                  ? <Image src='/img/carousel/architecture.svg' pos='absolute' left={carouselImgLeft} top={carouselImgTop} w='105px' h='105px' zIndex='2' userSelect='none'/>
                   : currentCarousel === 1
-                  ? <Image src='/img/carousel/evaluate.svg' pos='absolute' left='-85px' top='-75px' w='105px' h='105px' zIndex='2' userSelect='none'/>
+                  ? <Image src='/img/carousel/evaluate.svg' pos='absolute' left={carouselImgLeft} top={carouselImgTop} w='105px' h='105px' zIndex='2' userSelect='none'/>
                   : currentCarousel === 2
-                  ? <Image src='/img/carousel/sell.svg' pos='absolute' left='-85px' top='-75px' w='105px' h='105px' zIndex='2' userSelect='none'/>
+                  ? <Image src='/img/carousel/sell.svg' pos='absolute' left={carouselImgLeft} top={carouselImgTop} w='105px' h='105px' zIndex='2' userSelect='none'/>
                   : currentCarousel === 3
-                  ? <Image src='/img/carousel/design.svg' pos='absolute' left='-85px' top='-75px' w='105px' h='105px' zIndex='2' userSelect='none'/>
+                  ? <Image src='/img/carousel/design.svg' pos='absolute' left={carouselImgLeft} top={carouselImgTop} w='105px' h='105px' zIndex='2' userSelect='none'/>
                   : null
                 }
                 <Swiper
