@@ -11,8 +11,11 @@ const unlikeStyle = { ...bluText, textShadow: `0 0 3px ${bluText.color}` }
 const fontSizes = ['2.7rem', '2.9rem', '65px', '65px']
 const headingLh = ['2.8rem', '3.1rem', '68px', '68px']
 const secondaryFs = ['2.7rem', '2.9rem', '65px', '2.5rem']
-const secondaryLh = ['2.8rem', '3.1rem', '68px', '2.9rem']
-const benefitListFs = { base: '1.5rem', md: '28px' }
+const secondaryAltFs = ['2.2rem', '2.9rem', '65px', '2.5rem']
+const secondaryLh = ['3.2rem', '3.1rem', '68px', '2.9rem']
+const secondaryAltLh = ['2.8rem', '3.1rem', '68px', '2.9rem']
+const benefitListFs = { base: '1.4rem', md: '28px' }
+const benefitListMW = { base: '570px', md: '900px' }
 
 const sectionBg: any = {
   background: [['#212020', '-webkit-radial-gradient(farthest-corner at 50% 50%, #111e2e, #212020)', '-moz-radial-gradient(farthest-corner at 50% 50%, #111e2e, #212020)', 'radial-gradient(farthest-corner at 50% 50%, #122031, #212020)']]
@@ -125,6 +128,13 @@ const wrapperMinH: any = {
   md: '1180px',
   lg: '1050px',
 }
+const equippedTextMt: any = {
+  base: '50px',
+  md: '150px'
+}
+const equippedTextMb: any = {
+  base: '100px',
+}
 
 const AlternateStartStyle = {
   bg: 'green.500',
@@ -159,7 +169,7 @@ export default function BelowFold2() {
             lineHeight={headingLh}
             fontSize={fontSizes}
             fontWeight='700'
-            pb='20px'
+            p='0 20px 20px 20px'
           >
             This is <span style={unlikeStyle}>not</span> your regular tutorial
           </Heading>
@@ -232,20 +242,20 @@ export default function BelowFold2() {
           <Heading
             maxW='1000px'
             as='h3'
-            mt='150px'
-            mb='100px'
+            mt={equippedTextMt}
+            mb={equippedTextMb}
             color='white'
             textAlign='center'
             letterSpacing='-1px'
             lineHeight={secondaryLh}
             fontSize={secondaryFs}
             fontWeight='700'
-            pb='20px'
+            p='0 20px 20px 20px'
           >
             Equipped with these skills you will be able to
           </Heading>
         </Flex>
-        <Flex w='100%' maxW='900px' direction='column' justify='center' align='flex-start'>
+        <Flex w='100%' maxW={benefitListMW} direction='column' justify='center' align='flex-start'>
           <Text
             mx={subHMx}
             textAlign='start'
@@ -332,10 +342,10 @@ export default function BelowFold2() {
             color='white'
             textAlign='center'
             letterSpacing='-1px'
-            lineHeight={secondaryLh}
-            fontSize={secondaryFs}
+            lineHeight={secondaryAltLh}
+            fontSize={secondaryAltFs}
             fontWeight='700'
-            pb='20px'
+            p='0 20px 20px 20px'
           >
             Sounds interesting? <br /> You can learn more by checking out the:
           </Heading>
@@ -362,8 +372,8 @@ export default function BelowFold2() {
           >
             <Link href='/book' as={NextLink} passHref><Text as='a' h='100%' w='100%' pl='30px !important' fontSize='md'>Free Chapters</Text></Link>
           </LinkButton>
-          <Text textAlign='center' fontSize='1.1rem' color='#000000' lineHeight='32px' w='100%' maxW='68px'>
-            or
+          <Text textAlign='center' fontSize='1.1rem' color='#000000' lineHeight='40px' w='100%' maxW='68px'>
+            &nbsp;
           </Text>
           <LinkButton
             justifyContent='space-between'

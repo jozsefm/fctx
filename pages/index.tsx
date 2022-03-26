@@ -27,7 +27,7 @@ const spacerMts = ['0', '30px', '0']
 const titleMinH = { base: '110px', md: 'none' }
 const secondaryHeaderMb = { base: '170px', md: '120px' }
 const introFs = { base: '18px', md: '24px' }
-const introFw = { base: '400', md: '500' }
+const introFw = { base: '400', sm: '500', md: '500' }
 
 const PageWrapper = styled(Flex)`
   .heading-text {
@@ -51,12 +51,13 @@ const indexSEO = {
 const marginTop = ['87px !important', '87px !important', '100px !important', '91px !important']
 const carouselBgW = { base: '106%', lg: '795px' }
 const carouselBgH = { base: '194px' }
-const carouselBgLeft = { base: '0', lg: '-46px' }
+const carouselBgTop = { base: '-50px', sm: '-60px', md: '-50px' }
+const carouselBgLeft = { base: '0', sm: '-23px', lg: '-46px' }
 const carouselImgLeft = { base: 'calc(50% - 52.5px)', lg: '-85px' }
-const carouselImgTop = { base: '-95%', lg: '-75px' }
+const carouselImgTop = { base: '-95%', sm: '-130%', lg: '-75px' }
 const introWrapW = { base: '100%', md: '80%' }
 const introWrapOverflow = { base: 'hidden', md: 'visible' }
-
+const introWrapM = { base: '0 auto 60px auto', md: '0 auto 80px auto' }
 
 const carouselStyle = {
   '.fader': {
@@ -165,6 +166,7 @@ export default function Index() {
         direction='column'
         align='center'
         fontFamily='Inter,"Trebuchet MS",Roboto,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif'
+        oveflow='hidden' // TODO identify why does the layout overflow on mobile view and solve that instead of handling the symptom.
       >
         <TopBackground />
         <Heading
@@ -201,7 +203,7 @@ export default function Index() {
         </Text>
         <Flex h={spacerHeights} mt={spacerMts} justify='center' align='flex-start' zIndex='1'></Flex>
         <Box
-          m='0 auto 80px auto'
+          m={introWrapM}
           w={introWrapW}
           minW='270px'
           overflow={introWrapOverflow}
@@ -223,7 +225,7 @@ export default function Index() {
             </Text>
             <Fade direction='left' delay={100} triggerOnce className='fader'>
               <Flex w='100%' mb='50px' pos='relative'>
-                <Flex pos='absolute' w={carouselBgW} h={carouselBgH} bg='linear-gradient(-70deg,#710eaf,#5686ff)' top='-50px' left={carouselBgLeft} borderRadius='3xl' transform='skew(333deg, 178deg)' boxShadow='8px 7px 25px #00000033' />
+                <Flex pos='absolute' w={carouselBgW} h={carouselBgH} bg='linear-gradient(-70deg,#710eaf,#5686ff)' top={carouselBgTop} left={carouselBgLeft} borderRadius='3xl' transform='skew(333deg, 178deg)' boxShadow='8px 7px 25px #00000033' />
                 { currentCarousel === 0
                   ? <Image src='/img/carousel/architecture.svg' pos='absolute' left={carouselImgLeft} top={carouselImgTop} w='105px' h='105px' zIndex='2' userSelect='none'/>
                   : currentCarousel === 1
