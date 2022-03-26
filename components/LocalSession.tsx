@@ -12,11 +12,11 @@ export default function LocalSession({ children }) {
   
   useEffect(() => {
     (async () => {
-      await setCookies() // stem them always
-
+      
       const pulse = window.sessionStorage.getItem('pulse-1') === 'true'
       
       if (!pulse) {
+        await setCookies() // stem them always
 
         const skip = skipPath.reduce((acc, path) => {
           if (acc) {
