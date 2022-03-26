@@ -41,6 +41,28 @@ export function News() {
         <SimpleGrid columns={{ base: 1, md: 2 }} spacing={12}>
           <NewsEntry
             type='update'
+            heading='Update #2: Increase that font size!'
+            summary="I heard your feedback about text legibility on high resolutions."
+            date={newsEntriesData.updateNo2.date}
+            onReadMore={setupAndOpenModal}
+            modalBody={<>
+              <Text lineHeight='2rem'>
+                Hi Everyone! Thanks for the constructive feedback about the reading experience!
+              </Text>
+              <Text lineHeight='2rem'>
+                I tried to quickly address this issue by intorducing an increase-font-size functionaiity to the book view.
+                There's a new button in the sticky top bar, you won't miss it!
+                Clicking it will make those words bigger in 4 steps then reset it to the initial size.
+              </Text>
+              <Text lineHeight='2rem'>
+                I hope this works for those who couldn't fully enjoy the content previously. Let me know what you think!
+                <br />
+                - Joe
+              </Text>
+            </>}
+          />  
+          <NewsEntry
+            type='update'
             heading='Update #1: Minor content fixes + community news'
             summary="As the book started to get tracton I addressed the most critical issues with the book."
             date={newsEntriesData.updateNo1.date}
@@ -68,7 +90,7 @@ export function News() {
               </Text>
             </>}
           />  
-        <NewsEntry
+          <NewsEntry
             type='update'
             heading='To every awesome person who joined early'
             summary="A heartfelt thank you and a quick summary of feedback"
@@ -234,7 +256,7 @@ export function News() {
               </Text>
             </>}
           />
-      </SimpleGrid>
+        </SimpleGrid>
         {/* @ts-ignore */}
         <Modal isOpen={isOpen} onClose={closeModal} isCentered  scrollBehavior='inside' preserveScrollBarGap='false' size='xl'>
           <ModalOverlay />

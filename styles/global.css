@@ -14,6 +14,7 @@
   --root-z: 0;
   --swiper-navigation-color: black;
   --swiper-navigation-size: 20px !important;
+  --font-scale: 1;
 }
 
 body {
