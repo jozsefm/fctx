@@ -11,31 +11,33 @@ export default function LocalSession({ children }) {
   const router = useRouter()
   
   useEffect(() => {
-    setCookies() // stem them always
+    (async () => {
+      await setCookies() // stem them always
 
-    const pulse = window.sessionStorage.getItem('pulse-1') === 'true'
-    
-    if (!pulse) {
-
-      const skip = skipPath.reduce((acc, path) => {
-        if (acc) {
-          return acc
-        }
-        return router.pathname.startsWith(path)
-      }, false)
+      const pulse = window.sessionStorage.getItem('pulse-1') === 'true'
       
-      if (!skip) {
-        heartbeat()
-          .then(({ loggedIn }) => {
-            if (loggedIn !== 'keep') {
-              loggedIn === true ? setLoggedIn(true) : setLoggedOut(false, false)
-            }
-          })
-          .finally(() => {
-            window.sessionStorage.setItem('pulse-1', 'true')
-          })
+      if (!pulse) {
+
+        const skip = skipPath.reduce((acc, path) => {
+          if (acc) {
+            return acc
+          }
+          return router.pathname.startsWith(path)
+        }, false)
+        
+        if (!skip) {
+          heartbeat()
+            .then(({ loggedIn }) => {
+              if (loggedIn !== 'keep') {
+                loggedIn === true ? setLoggedIn(true) : setLoggedOut(false, false)
+              }
+            })
+            .finally(() => {
+              window.sessionStorage.setItem('pulse-1', 'true')
+            })
+        }
       }
-    }
+    })()
   }, [])
 
   return children
