@@ -7,6 +7,7 @@ import commentBox from 'commentbox.io'
 import { IoMdEye } from 'react-icons/io'
 import { BlogTOCContext } from 'contexts/BlogTOCProvider'
 import { MobileMenuButton } from './MobileMenu'
+import { MobileContext } from 'contexts/MobileProvider'
 
 const contentMt = { base: '0', md: '-30vh', lg: '-30vh' }
 const contentP = { base: 0, md: 12 }
@@ -54,6 +55,14 @@ export const PostLayout = ({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt,
   const imgDataUri = `data:image/svg+xml;base64,${svg}`
   const [imgLoaded, setImgLoaded] = useState(false)
   const { desktopTocRef, mobileTocRef, showMobileMenu, toggleMobileMenu, closeMobileMenu } = useContext(BlogTOCContext)
+  const { isMobile } = useContext(MobileContext)
+
+  useEffect(() => {
+    if (isMobile && toc) {
+      // toggling the main menu kills it for now...
+      document.documentElement.style.setProperty('--root-z', '2') // to float toc and toc toggle button over site footer
+    }
+  }, [isMobile, toc])
 
   const onImgLoaded = useCallback(() => {
     setTimeout(() => setImgLoaded(true), 200)
