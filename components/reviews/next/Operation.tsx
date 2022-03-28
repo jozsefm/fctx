@@ -2,7 +2,7 @@ import {  ListItem, Flex, UnorderedList, Image as ChakraImage } from '@chakra-ui
 import { Paragraph} from 'components/blog/PostElements'
 import Image from 'next/image'
 import { stage9score } from 'constants/scores/remix'
-import { Code, ExternalLink, ImageContribution, ImageWrapper, SubScore, ulMr } from '../common'
+import { Code, ExternalLink, ImageContribution, ImageWrapper, SubScore, ulMr } from 'components/reviews/common'
 
 export default function Operation() {
   return (

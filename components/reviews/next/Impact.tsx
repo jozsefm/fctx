@@ -2,7 +2,7 @@ import { Flex, Text } from '@chakra-ui/react'
 import { Paragraph, Quote } from 'components/blog/PostElements'
 import { finalRemixStats } from 'constants/scores/remix'
 import { useCallback, useEffect, useState } from 'react'
-import { InternalLink } from '../common'
+import { InternalLink } from 'components/reviews/common'
 import Script from 'next/script'
 
 const chartOverflowY: any = {

@@ -1,6 +1,6 @@
 import { ListItem, Flex, Text, UnorderedList } from '@chakra-ui/react'
 import { Paragraph } from 'components/blog/PostElements'
-import { Code, ExternalLink, ulMr } from '../common'
+import { Code, ExternalLink, ulMr } from 'components/reviews/common'
 
 export default function Framework() {
   return (
