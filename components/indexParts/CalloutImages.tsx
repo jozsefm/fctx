@@ -68,12 +68,12 @@ const getImageTransform = (current, active, isMobile, isBase) => {
     }
     if (active === 1) {
       return isMobile
-        ? `scale(${!isBase ? 0.93 : 1.1}) translate(0, -100px)`
+        ? `scale(${!isBase ? 0.93 : 1.15}) translate(10px, -100px)`
         : `scale(1)`
     }
     if (active === 2) {
       return isMobile
-        ? `scale(${!isBase ? 0.93 : 1.1}) translate(0, 100px)`
+        ? `scale(${!isBase ? 0.93 : 1.15}) translate(10px, 100px)`
         : `scale(1) translate(-40px, 0px)`
     }
   }
