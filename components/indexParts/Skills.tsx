@@ -10,10 +10,11 @@ const bluText = { color: '#5686ff' }
 const unlikeStyle = { ...bluText, textShadow: `0 0 3px ${bluText.color}` }
 const fontSizes = ['2.7rem', '2.9rem', '65px', '65px']
 const headingLh = ['2.8rem', '3.1rem', '68px', '68px']
-const secondaryFs = ['2.7rem', '2.9rem', '65px', '2.5rem']
-const secondaryAltFs = ['2.2rem', '2.9rem', '65px', '2.5rem']
+const secondaryFs = ['2.7rem', '2.7rem', '2.5rem', '2.5rem']
+const secondaryAltFs = ['2.2rem', '2.7rem', '2.5rem', '2.5rem']
 const secondaryLh = ['3.2rem', '3.1rem', '68px', '2.9rem']
-const secondaryAltLh = ['2.8rem', '3.1rem', '68px', '2.9rem']
+const secondaryAltLh = ['2.8rem', '3.1rem', '3rem', '2.9rem']
+const secondaryMaxW = { base: '100%', md: '780px', lg: '1000px'}
 const benefitListFs = { base: '1.4rem', md: '28px' }
 const benefitListMW = { base: '570px', md: '900px' }
 
@@ -240,7 +241,7 @@ export default function BelowFold2() {
         </Flex>
         <Flex w='100%' maxW='1200px' direction='column' justify='center' align='center'>
           <Heading
-            maxW='1000px'
+            maxW={secondaryMaxW}
             as='h3'
             mt={equippedTextMt}
             mb={equippedTextMb}
@@ -365,14 +366,14 @@ export default function BelowFold2() {
             bg='#3ec348'
             border='none'
             w='auto'
-            minW='185px'
+            minW='175px'
             _hover={AlternateStartStyle}
             _focus={AlternateStartStyle}
             leftIcon={<Icon as={IoBookOutline} fontSize='1.8rem' />}
           >
             <Link href='/book' as={NextLink} passHref><Text as='a' h='100%' w='100%' pl='30px !important' fontSize='md'>Free Chapters</Text></Link>
           </LinkButton>
-          <Text textAlign='center' fontSize='1.1rem' color='#000000' lineHeight='40px' w='100%' maxW='68px'>
+          <Text textAlign='center' fontSize='1.1rem' color='#000000' lineHeight='40px' w='100%' minW='24px'>
             &nbsp;
           </Text>
           <LinkButton
@@ -387,7 +388,7 @@ export default function BelowFold2() {
             fontWeight='500'
             fontSize={checkToCFs}
             w='auto'
-            minW='155px'
+            minW='175px'
             _hover={AlternateCheckStyle}
             _focus={AlternateCheckStyle}
             _active={AlternateActiveStyle}
