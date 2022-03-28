@@ -9,7 +9,7 @@ import { MobileContext } from 'contexts/MobileProvider'
 const featuresMaxW = { base: '100%', lg: '1200px' }
 const featuresMb = { base: '-60px', md: '260px' }
 const subHeadFs = { base: '18px', md: '24px' }
-const subHeadMb = { base: '70px', md: '170px' }
+const subHeadMb = { base: '130px', md: '170px' }
 const mainHeadMb = { base: '50px', md: '200px' }
 const mainHeadFs = { base: '2.5rem', md: '60px' }
 const mainHeadLh = { base: '2.7rem', md: '68px' }
@@ -68,12 +68,12 @@ const getImageTransform = (current, active, isMobile, isBase) => {
     }
     if (active === 1) {
       return isMobile
-        ? `scale(${!isBase ? 0.93 : 1.15}) translate(10px, -100px)`
+        ? `scale(${!isBase ? 0.93 : 1.15}) translate(0px, -100px)`
         : `scale(1)`
     }
     if (active === 2) {
       return isMobile
-        ? `scale(${!isBase ? 0.93 : 1.15}) translate(10px, 100px)`
+        ? `scale(${!isBase ? 0.93 : 1.15}) translate(0px, 100px)`
         : `scale(1) translate(-40px, 0px)`
     }
   }

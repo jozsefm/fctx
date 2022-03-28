@@ -55,7 +55,7 @@ const carouselBgLeft = { base: '-20px', lg: '-46px' }
 const carouselImgLeft = { base: 'calc(50% - 52.5px)', lg: '-85px' }
 const carouselImgTop = { base: '-125px', lg: '-105px' }
 const introWrapW = { base: '100%', md: '80%' }
-const introWrapM = { base: '0 auto 60px auto', md: '0 auto 80px auto' }
+const introWrapM = { base: '0 auto 140px auto', md: '0 auto 80px auto' }
 
 const carouselStyle = {
   '.fader': {
