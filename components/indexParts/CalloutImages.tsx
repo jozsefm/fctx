@@ -20,6 +20,7 @@ const imgDescTextBottom = { base: '0%', md: '0%' }
 const imgDescTextW = { base: '95%', md: '88%', lg: '83%' }
 const imgDescTextH = { base: '45%', md: '48%', lg: '38%' }
 const imgDescTextFs = { base: '1rem', md: '0.6rem', lg: '0.625rem', xl: '0.65rem' }
+const imgMinH = { base: '100%', md: '265px' }
 
 const img1DescBgH = { base: '53%', lg: '42%' }
 const img1DescTextBottom = { base: '4%', md: '0%' }
@@ -54,6 +55,7 @@ const atroposContainer: any = {
   },
   '.atropos': {
     position: 'relative',
+    display: 'flex'
   }
 }
 
@@ -173,7 +175,7 @@ export default function HelpToImages() {
           <Flex order={isMobile ? 2 : 1} as='button' className='animation-content' transition='max-height 0.4s ease-out' zIndex={activeImage === 0 ? 2 : isMobile ? 1 : 0} onClick={clickHandler[0]} onMouseOver={clickHandler[0]} maxH={isMobile ? activeImage === 0 ? '400px' : '220px' : null}>
             <Flex sx={atroposContainer} transition='transform 0.4s ease-out, min-height 0.4s ease-out, width 0.4s ease-out' transform={getImageTransform(0, activeImage, isMobile, isBase)} filter={activeImage === 0 ? 'none' : isMobile? 'saturate(0.3) blur(2px)' : 'grayscale(0.2)'} w={isMobile ? activeImage === 0 ? '95%' : '80%' : null} h={isMobile ? '100%' : null} m={isMobile ? '0 auto' : null} minH={isMobile ? activeImage === 0 ? '400px' : null : null} maxW={isMobile ? '450px' : null}>
               <ImageWrapper className="atropos" justify='center'>
-                <Image w='100%' h='auto' src='/img/marketing/break-sm.jpg' borderRadius='3xl' boxShadow='2xl' objectFit='cover' minH='265px' data-atropos-offset="-5" />
+                <Image w='100%' h='auto' src='/img/marketing/break-sm.jpg' borderRadius='3xl' boxShadow='2xl' objectFit='cover' minH={imgMinH} data-atropos-offset="-5" />
                 <Text textAlign='center' w='100%' pos='absolute' top={activeImage === 0 ? '10%' : '40%'} transition='top 0.2s ease-out' zIndex='1' color='white' fontWeight='bold' fontSize={calloutFs} data-atropos-offset="0" textShadow='0 0 8px #000' px='20px'>Break through the career wall</Text>
                 {activeImage === 0
                   ? <>
@@ -192,7 +194,7 @@ export default function HelpToImages() {
           <Flex order={isMobile ? 1 : 2} as='button' className='animation-content' transition='max-height 0.4s ease-out' zIndex={activeImage === 1 ? 2 : 0} onClick={clickHandler[1]} onMouseOver={clickHandler[1]} maxH={isMobile ? activeImage === 1 ? '400px' : '220px' : null}>
             <Flex sx={atroposContainer} transition='transform 0.4s ease-out, min-height 0.4s ease-out, width 0.4s ease-out' transform={getImageTransform(1, activeImage, isMobile, isBase)} filter={activeImage === 1 ? 'none' : isMobile? 'saturate(0.3) blur(2px)' : 'grayscale(0.2)'} w={isMobile ? activeImage === 1 ? '95%' : '80%' : null} h={isMobile ? '100%' : null} m={isMobile ? '0 auto' : null} minH={isMobile ? activeImage === 1 ? '400px' : null : null} maxW={isMobile ? '450px' : null}>
               <ImageWrapper className="atropos" justify='center'>
-                <Image w='100%' h='auto' src='/img/marketing/decide-sm.jpg' borderRadius='3xl' boxShadow='2xl' objectFit='cover' minH='265px' data-atropos-offset="-5"/>
+                <Image w='100%' h='auto' src='/img/marketing/decide-sm.jpg' borderRadius='3xl' boxShadow='2xl' objectFit='cover' minH={imgMinH} data-atropos-offset="-5"/>
                 <Text pos='absolute' top={activeImage === 1 ? '8%' : '40%'} transition='top 0.2s ease-out' zIndex='1' color='white' fontWeight='bold' fontSize={calloutFs} data-atropos-offset="0" textShadow='0 0 8px #000' px='20px'>Master the highest-level of technical decision making</Text>
                 {activeImage === 1
                   ? <>
@@ -211,7 +213,7 @@ export default function HelpToImages() {
           <Flex order={3} as='button' className='animation-content' transition='max-height 0.4s ease-out' zIndex={activeImage === 2 ? 2 : 0} onClick={clickHandler[2]} onMouseOver={clickHandler[2]} maxH={isMobile ? activeImage === 2 ? '400px' : '220px' : null}>
             <Flex sx={atroposContainer} transition='transform 0.4s ease-out, min-height 0.4s ease-out, width 0.4s ease-out' transform={getImageTransform(2, activeImage, isMobile, isBase)} filter={activeImage === 2 ? 'none' : isMobile? 'saturate(0.3) blur(2px)' : 'grayscale(0.2)'} w={isMobile ? activeImage === 2 ? '95%' : '80%' : null} h={isMobile ? '100%' : null} m={isMobile ? '0 auto' : null} minH={isMobile ? activeImage === 2 ? '400px' : null : null} maxW={isMobile ? '450px' : null}>
               <ImageWrapper className="atropos" justify='center'>
-                <Image w='100%' h='auto' src='/img/marketing/worlds-sm.jpg' borderRadius='3xl' boxShadow='2xl' objectFit='cover' minH='265px' data-atropos-offset="-5" />
+                <Image w='100%' h='auto' src='/img/marketing/worlds-sm.jpg' borderRadius='3xl' boxShadow='2xl' objectFit='cover' minH={imgMinH} data-atropos-offset="-5" />
                 <Text textAlign='center' w='100%' pos='absolute' top={activeImage === 2 ? '10%' : '40%'} transition='top 0.2s ease-out' zIndex='1' color='white' fontWeight='bold' fontSize={calloutFs} data-atropos-offset="0" textShadow='0 0 8px #000' px='20px'>Make worlds collide</Text>
                 {activeImage === 2
                   ? <>
