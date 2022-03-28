@@ -1,11 +1,17 @@
-import { Flex, Text, Icon, Collapse, useDisclosure, Box, Image as ChakraImage, SkeletonText, Checkbox } from '@chakra-ui/react'
+import { Flex, Text, Icon, Collapse, useDisclosure, Box, Image as ChakraImage, SkeletonText, Checkbox, Textarea } from '@chakra-ui/react'
 import { ImageContribution, ImageWrapper } from 'components/reviews/common'
 import { NextSeo } from 'next-seo'
-import { BsInfoCircle } from 'react-icons/bs'
+import { BsCheck2Square, BsInfoCircle, BsListCheck } from 'react-icons/bs'
 import Image from 'next/image'
 import { PostHeading } from 'components/blog/PostElements'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
+import { VscNote } from 'react-icons/vsc'
+import { FiCheckSquare, FiMinimize2 } from 'react-icons/fi'
+import { FaExpandAlt } from 'react-icons/fa'
+import { IoIosArrowDown, IoIosArrowUp } from 'react-icons/io'
+import { IoCheckboxOutline } from 'react-icons/io5'
+import { MdOutlineLibraryAddCheck } from 'react-icons/md'
 
 const roadmapSEO = {
   title: "Code To Money Roadmap Checklist • Full Context Development",
@@ -48,7 +54,7 @@ const layoutM: any = {
   md: '0 auto',
 }
 const titleFs = { base: '1.5rem', md: '1.8rem' }
-const sloganFs = { base: '1rem', md: '1rem' }
+const sloganFs = { base: '0.9rem', md: '0.9rem' }
 const instructionsMt = { base: '50px' }
 
 const tracksMt = {
@@ -64,7 +70,7 @@ const stageMt = {
 }
 
 const checkListSx = {
-  'chakra-checkbox': {
+  '.chakra-checkbox': {
     alignItems: 'flex-start'
   },
   '.chakra-checkbox__control': {
@@ -76,7 +82,42 @@ const checkListSx = {
   }
 }
 
-const infoIcon = () => <Icon as={BsInfoCircle} mr='10px' color='#50a35e'/>
+const infoIcon = () => <Icon as={BsInfoCircle} mr='10px' color='#50a35e' />
+
+const mapToCheckList = (Point, i, arr) => {
+  const [show, setShow] = useState(false)
+  const chkRef = useRef(null)
+  
+  const onClick = useCallback(({ target }) => {
+    console.log(target.checked)
+    setShow(target.checked)
+  }, [])
+
+  return <Flex mb={i !== arr.length -1 ? '20px' : null} direction='column' w={'100%'} key={i}>
+    <Checkbox size='lg' ref={chkRef} onChange={onClick}>
+      <Point />
+    </Checkbox>
+    <Collapse  in={show} animateOpacity>
+      <Flex
+        w='100%'
+        pl='28px'
+        direction='column'
+        align='flex-start'
+        mt='15px'
+      >
+        <Text display='flex' alignItems='center' fontSize='0.7rem' pos='relative' left='-1px' mb='5px'><Icon fontSize='1.1rem' as={VscNote} mr='5px' />DESCRIPTION:</Text>
+        <Textarea bg='white' />
+      </Flex>
+    </Collapse >
+  </Flex>
+}
+
+const businessIdeaPoints = [
+  () => <>What is the business problem the product/feature aims to solve? <br /> Describe it without mentioning anything - <i>or as little as possible</i> - about software.</>,
+  () => <>Identify the necessary fundamental programming tools and technologies to implement a solution.</>,
+  () => <>Identify which software quality attributes influence the efficiency and effectiveness of the solution from the users' perspective.</>,
+  () => <>Define the necessary skills, tools and infrastructure to deliver such a solution. Ensure you have them or change the idea to match your capabilities.</>,
+]
 
 export default function CodeToMoneyTool() {
   const [ Strategy, setStrategy ] = useState(null)
@@ -221,7 +262,7 @@ export default function CodeToMoneyTool() {
             fontSize={titleFs}
             color='black'
             lineHeight='1.2'
-            mb={'30px'}
+            mb={'20px'}
             w='100%'
             minW='270px'
             textTransform='uppercase'
@@ -237,15 +278,15 @@ export default function CodeToMoneyTool() {
             lineHeight='1.5'
             m={'0'}
             w='100%'
-            minW='270px'
+            maxW='387px'
             textTransform='uppercase'
             letterSpacing='0rem'
             textShadow='0px 0px 6px #00000038'
             fontStyle='italic'
           >
-            The programmer's checklist to make technical decisions with business results in mind
+            The programmer's checklist for making technical decisions that maximizes revenue and minimizes costs
           </Text>
-          <InfoBox infoBoxHeader="What's this and why should you use it?" icon={infoIcon} mt={instructionsMt} maxW='100%' w='720px' minor>
+          <InfoBox infoBoxHeader="INSTRUCTIONS: What's this and how should you use it?" icon={infoIcon} mt={instructionsMt} maxW='100%' w='720px' minor textToggle bg='#ecefff' border={'1px solid #bdc7ff'}>
             <Text>A jkaskjahs kjhd kajhsd kajshd kajsd</Text>
           </InfoBox>
           <Flex pos='relative' minH='100%' minW='100%' mt={tracksMt} pt='160px'>
@@ -263,23 +304,9 @@ export default function CodeToMoneyTool() {
                 </Flex>
               </ImageWrapper>
               <ImageContribution>Photo by <a href="https://unsplash.com/@flo_?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Floriane Vita</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
-              <InfoBox infoBoxHeader='Checklist' expanded border='1px solid #e8e8e8' borderRadius='xl'>
+              <InfoBox infoBoxHeader='Checklist' expanded border='1px solid #e8e8e8' borderRadius='xl' bg={'#e8e8e859'} icon={BsCheck2Square}>
                 <Flex minW='100%' direction='column' align='flex-start' justify='center' sx={checkListSx}>
-                  <Flex mb='10px'>
-                    <Checkbox size='lg'>
-                      What is the business problem you are going to solve? <br /> Descibe it without mentioning anything - <i>or as little as possible</i> - about software.
-                    </Checkbox>
-                  </Flex>
-                  <Flex mb='10px'>
-                    <Checkbox size='lg'>
-                      Checkbox
-                    </Checkbox>
-                  </Flex>
-                  <Flex>
-                    <Checkbox size='lg'>
-                      Checkbox
-                    </Checkbox>
-                  </Flex>
+                  {businessIdeaPoints.map(mapToCheckList)}
                 </Flex>
               </InfoBox>
               <PostHeading id='strategy' mt={stageMt}>
@@ -333,7 +360,7 @@ const trackTypeFs = {
 const Track = ({ type, textMl='120px', lineW = '100px', offset = 0 , color }) => {
   return <Flex pos='absolute' top={20 + (offset * 30) + 'px'} left={-200 + (offset * 30) + 'px'} direction='row-reverse' h='100%' zIndex='-1'>
     <Text ml={textMl} pos='relative' top='-14px' color={color} fontWeight='600' fontSize={trackTypeFs} fontFamily='cursive'>
-      {type} Track
+      {type} Factors
     </Text>
     <Flex h='30px' w={lineW} borderTop={`4px solid ${color}`} borderTopLeftRadius='8px' pos='absolute' left='0' top='0'/>
     <Flex minH='100%' w={'8px'} borderLeft={`4px solid ${color}`} borderTopLeftRadius='8px' pos='absolute' left='0' top='0'/>
@@ -351,9 +378,12 @@ const majorIbFs = {
 const ibMoreFs = {
   base: '0.8rem'
 }
+const ibToggleIconFs = {
+  base: '1.3rem'
+}
 
 const ibContentP = {
-  base: '10px 20px'
+  base: '10px 25px 20px 25px'
 }
 
 const infoBoxSx = {
@@ -362,7 +392,7 @@ const infoBoxSx = {
   }
 }
 
-export const InfoBox = ({ children, infoBoxHeader, icon: CustomIcon = null, border = '1px solid #cdcdcd', expanded = false, minor = false, ...rest }) => {
+export const InfoBox = ({ children, infoBoxHeader, icon: CustomIcon = null, border = '1px solid #cdcdcd', expanded = false, minor = false, textToggle = false, ...rest }) => {
   const [ initialCollapsed, setInitialCollapsed ] = useState(false)
   const { isOpen, onToggle } = useDisclosure()
 
@@ -379,11 +409,12 @@ export const InfoBox = ({ children, infoBoxHeader, icon: CustomIcon = null, bord
     }
   }, [expanded, initialCollapsed])
 
-  return <Flex borderRadius='lg' border={border} direction='column' align='center' justify='flex-start' sx={infoBoxSx} my={chListMb} boxShadow='xl' {...rest}>
+  return <Flex borderRadius='lg' border={border} direction='column' align='center' justify='flex-start' sx={infoBoxSx} my={chListMb} boxShadow={minor ? null : 'xl'} {...rest}>
     <Text fontSize={minor ? ibFs : majorIbFs} as='button' onClick={onToggleClick} display='flex' alignItems='center' justifyContent={minor ? 'flex-start' : 'center'} w='100%' px='10px' py='3px' pos='relative' fontWeight='500'>
-      {CustomIcon ? <CustomIcon /> : null}
+      {CustomIcon ? <Flex mr='10px'><CustomIcon /> </Flex>: null}
       {infoBoxHeader}
-      <Text fontSize={ibMoreFs} fontStyle='italic' display='inlin-block' ml='10px' pos='absolute' right='10px'>Click to {isOpen || (expanded && !initialCollapsed) ? 'hide' : 'see'} the details</Text>
+      {textToggle ? <Text fontSize={ibMoreFs} fontStyle='italic' display='inlin-block' ml='10px' pos='absolute' right='10px'>Click to {isOpen || (expanded && !initialCollapsed) ? 'hide' : 'see'} the details</Text> : null}
+      {!textToggle ? <Text fontSize={ibToggleIconFs} fontStyle='italic' display='inlin-block' ml='10px' pos='absolute' right='20px' top='15px'>{isOpen || (expanded && !initialCollapsed) ? <Icon as={IoIosArrowUp} /> : <Icon as={IoIosArrowDown} />}</Text> : null}
     </Text>
     <Collapse in={isOpen || (expanded && !initialCollapsed)} animateOpacity>
       <Box p={ibContentP} w='100%'>
