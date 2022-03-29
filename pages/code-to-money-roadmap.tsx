@@ -61,8 +61,8 @@ const tracksMt = {
   base: '50px'
 }
 
-const chListMb = {
-  base: '50px'
+const chListM = {
+  base: '50px 0 25px 0'
 }
 
 const stageMt = {
@@ -82,6 +82,11 @@ const checkListSx = {
   }
 }
 
+const evalDir: any = {
+  base: 'column',
+  md: 'row'
+}
+
 const infoIcon = () => <Icon as={BsInfoCircle} mr='10px' color='#50a35e' />
 
 const mapToCheckList = (Point, i, arr) => {
@@ -93,7 +98,7 @@ const mapToCheckList = (Point, i, arr) => {
     setShow(target.checked)
   }, [])
 
-  return <Flex mb={i !== arr.length -1 ? '20px' : null} direction='column' w={'100%'} key={i}>
+  return <Flex mb={i !== arr.length -1 ? '40px' : null} direction='column' w={'100%'} key={i}>
     <Checkbox size='lg' ref={chkRef} onChange={onClick}>
       <Point />
     </Checkbox>
@@ -103,20 +108,21 @@ const mapToCheckList = (Point, i, arr) => {
         pl='28px'
         direction='column'
         align='flex-start'
-        mt='15px'
+        mt='10px'
       >
-        <Text display='flex' alignItems='center' fontSize='0.7rem' pos='relative' left='-1px' mb='5px'><Icon fontSize='1.1rem' as={VscNote} mr='5px' />DESCRIPTION:</Text>
-        <Textarea bg='white' />
+        <Text display='flex' alignItems='center' fontSize='0.7rem' pos='relative' left='-1px' mb='10px'><Icon fontSize='1.1rem' as={VscNote} mr='5px' />DESCRIPTION:</Text>
+        <Textarea bg='white' fontStyle='italic' />
+        <Flex pb='40px' w='100%' borderBottom={i !== arr.length -1 ? '1px solid #bbbbbb' : null} />
       </Flex>
     </Collapse >
   </Flex>
 }
 
 const businessIdeaPoints = [
-  () => <>What is the business problem the product/feature aims to solve? <br /> Describe it without mentioning anything - <i>or as little as possible</i> - about software.</>,
-  () => <>Identify the necessary fundamental programming tools and technologies to implement a solution.</>,
-  () => <>Identify which software quality attributes influence the efficiency and effectiveness of the solution from the users' perspective.</>,
-  () => <>Define the necessary skills, tools and infrastructure to deliver such a solution. Ensure you have them or change the idea to match your capabilities.</>,
+  () => <>What is the business problem the product/feature/improvement aims to solve? <br /> Describe it without mentioning anything - <i>or as little as possible</i> - about software.</>,
+  () => <>Identify what constitutes a high quality - <i>or a good enough</i> - solution to the problem from the users' perspective. Focus on the most cruical factors.</>,
+  () => <>Identify the necessary fundamental programming tools and technologies to implement such a solution. Keep it hight-level, don't go into the details here.</>,
+  () => <>Define the required skills, software and infrastructure to use those tools and technologies. Ensure you have them or change the idea to match your capabilities.</>,
 ]
 
 export default function CodeToMoneyTool() {
@@ -290,9 +296,9 @@ export default function CodeToMoneyTool() {
             <Text>A jkaskjahs kjhd kajhsd kajshd kajsd</Text>
           </InfoBox>
           <Flex pos='relative' minH='100%' minW='100%' mt={tracksMt} pt='160px'>
-            <Track type='Revenue' color='#839cd1' textMl={'300px'} lineW={'280px'}/>
-            <Track type='Costs' color='#d18383' offset={1} textMl={'296px'} lineW={'276px'}/>
-            <Track type='Customer Experience' offset={2} color='#d1bf83'/>
+            <Track type='Revenue' color='#bfdcf3' textColor='#839cd1' textMl={'300px'} lineW={'280px'}/>
+            <Track type='Costs' color='#ffd6d6' textColor='#d18383' offset={1} textMl={'296px'} lineW={'276px'}/>
+            <Track type='Customer Experience' offset={2} color='#fff5d2' textColor='#d1bf83'/>
             <Flex w='100%' direction='column'>
             <PostHeading id='idea'>
               Stage 1: Business Idea
@@ -304,9 +310,15 @@ export default function CodeToMoneyTool() {
                 </Flex>
               </ImageWrapper>
               <ImageContribution>Photo by <a href="https://unsplash.com/@flo_?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Floriane Vita</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
-              <InfoBox infoBoxHeader='Checklist' expanded border='1px solid #e8e8e8' borderRadius='xl' bg={'#e8e8e859'} icon={BsCheck2Square}>
+              <InfoBox infoBoxHeader='Checklist' expanded border='1px solid #e8e8e8' borderRadius='xl' bg={'#e8e8e859'} icon={BsCheck2Square} boxShadow={'xl'} >
                 <Flex minW='100%' direction='column' align='flex-start' justify='center' sx={checkListSx}>
                   {businessIdeaPoints.map(mapToCheckList)}
+                </Flex>
+              </InfoBox>
+              <InfoBox infoBoxHeader='Evaluation' expanded border='3px solid #e8e8e8' borderRadius='xl' bg={'#e8e8e859'}>
+                <Flex minW='100%' direction={evalDir} align='flex-start' justify='center'>
+                  <Flex></Flex>
+                  <Flex></Flex>
                 </Flex>
               </InfoBox>
               <PostHeading id='strategy' mt={stageMt}>
@@ -357,9 +369,9 @@ const trackTypeFs = {
   base: '1.2rem'
 }
 
-const Track = ({ type, textMl='120px', lineW = '100px', offset = 0 , color }) => {
+const Track = ({ type, textMl='120px', lineW = '100px', offset = 0 , color, textColor }) => {
   return <Flex pos='absolute' top={20 + (offset * 30) + 'px'} left={-200 + (offset * 30) + 'px'} direction='row-reverse' h='100%' zIndex='-1'>
-    <Text ml={textMl} pos='relative' top='-14px' color={color} fontWeight='600' fontSize={trackTypeFs} fontFamily='cursive'>
+    <Text ml={textMl} pos='relative' top='-14px' color={textColor} fontWeight='600' fontSize={trackTypeFs} fontFamily='cursive'>
       {type} Factors
     </Text>
     <Flex h='30px' w={lineW} borderTop={`4px solid ${color}`} borderTopLeftRadius='8px' pos='absolute' left='0' top='0'/>
@@ -372,7 +384,7 @@ const ibFs = {
 }
 
 const majorIbFs = {
-  base: '2rem'
+  base: '1.75rem'
 }
 
 const ibMoreFs = {
@@ -409,8 +421,8 @@ export const InfoBox = ({ children, infoBoxHeader, icon: CustomIcon = null, bord
     }
   }, [expanded, initialCollapsed])
 
-  return <Flex borderRadius='lg' border={border} direction='column' align='center' justify='flex-start' sx={infoBoxSx} my={chListMb} boxShadow={minor ? null : 'xl'} {...rest}>
-    <Text fontSize={minor ? ibFs : majorIbFs} as='button' onClick={onToggleClick} display='flex' alignItems='center' justifyContent={minor ? 'flex-start' : 'center'} w='100%' px='10px' py='3px' pos='relative' fontWeight='500'>
+  return <Flex borderRadius='lg' border={border} direction='column' align='center' justify='flex-start' sx={infoBoxSx} m={chListM} {...rest}>
+    <Text fontSize={minor ? ibFs : majorIbFs} as='button' onClick={onToggleClick} display='flex' alignItems='center' justifyContent={minor ? 'flex-start' : 'center'} w='100%' px='10px' py='3px' pos='relative'>
       {CustomIcon ? <Flex mr='10px'><CustomIcon /> </Flex>: null}
       {infoBoxHeader}
       {textToggle ? <Text fontSize={ibMoreFs} fontStyle='italic' display='inlin-block' ml='10px' pos='absolute' right='10px'>Click to {isOpen || (expanded && !initialCollapsed) ? 'hide' : 'see'} the details</Text> : null}
