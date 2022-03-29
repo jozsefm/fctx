@@ -1,17 +1,20 @@
-import { Flex, Text, Icon, Collapse, useDisclosure, Box, Image as ChakraImage, SkeletonText, Checkbox, Textarea } from '@chakra-ui/react'
+import { Flex, Text, Icon, Collapse, useDisclosure, Box, Image as ChakraImage, SkeletonText, Checkbox, Textarea, Input, Button, ButtonGroup, IconButton, UnorderedList, ListItem } from '@chakra-ui/react'
 import { ImageContribution, ImageWrapper } from 'components/reviews/common'
 import { NextSeo } from 'next-seo'
 import { BsCheck2Square, BsInfoCircle, BsListCheck } from 'react-icons/bs'
 import Image from 'next/image'
 import { PostHeading } from 'components/blog/PostElements'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
-import { VscNote } from 'react-icons/vsc'
-import { FiCheckSquare, FiMinimize2 } from 'react-icons/fi'
-import { FaExpandAlt } from 'react-icons/fa'
+import { VscAdd, VscCheck, VscNote, VscTrash } from 'react-icons/vsc'
 import { IoIosArrowDown, IoIosArrowUp } from 'react-icons/io'
-import { IoCheckboxOutline } from 'react-icons/io5'
-import { MdOutlineLibraryAddCheck } from 'react-icons/md'
+import { FiCheckCircle, FiEdit } from 'react-icons/fi'
+import { FaGraduationCap } from 'react-icons/fa'
+import { AiOutlineCode } from 'react-icons/ai'
+import { CgCloseO, CgComponents } from 'react-icons/cg'
+import { BiMinus, BiPlus } from 'react-icons/bi'
+import Scrollbars from 'rc-scrollbars'
+
 
 const roadmapSEO = {
   title: "Code To Money Roadmap Checklist • Full Context Development",
@@ -61,15 +64,11 @@ const tracksMt = {
   base: '50px'
 }
 
-const chListM = {
-  base: '50px 0 25px 0'
-}
-
 const stageMt = {
   base: '100px'
 }
 
-const checkListSx = {
+export const checkListSx = {
   '.chakra-checkbox': {
     alignItems: 'flex-start'
   },
@@ -82,19 +81,18 @@ const checkListSx = {
   }
 }
 
-const evalDir: any = {
+export const evalDir: any = {
   base: 'column',
   md: 'row'
 }
 
 const infoIcon = () => <Icon as={BsInfoCircle} mr='10px' color='#50a35e' />
 
-const mapToCheckList = (Point, i, arr) => {
+export const mapToCheckList = (Point, i, arr) => {
   const [show, setShow] = useState(false)
   const chkRef = useRef(null)
   
   const onClick = useCallback(({ target }) => {
-    console.log(target.checked)
     setShow(target.checked)
   }, [])
 
@@ -120,8 +118,10 @@ const mapToCheckList = (Point, i, arr) => {
 
 const businessIdeaPoints = [
   () => <>What is the business problem the product/feature/improvement aims to solve? <br /> Describe it without mentioning anything - <i>or as little as possible</i> - about software.</>,
-  () => <>Identify what constitutes a high quality - <i>or a good enough</i> - solution to the problem from the users' perspective. Focus on the most cruical factors.</>,
-  () => <>Identify the necessary fundamental programming tools and technologies to implement such a solution. Keep it hight-level, don't go into the details here.</>,
+  () => <>Identify what constitutes a high quality - <i>or a good enough</i> - solution to the problem from the customer's perspective, in real-life terms. Focus on the most cruical factors.</>,
+  () => <>Translate those factors into software quality attributes.</>,
+  () => <>Identify the fundamental system components to implement such a solution. Keep it high-level, don't go into the details here.</>,
+  () => <>Identify the basic programming tools and technologies needed to create such a system.</>,
   () => <>Define the required skills, software and infrastructure to use those tools and technologies. Ensure you have them or change the idea to match your capabilities.</>,
 ]
 
@@ -271,11 +271,10 @@ export default function CodeToMoneyTool() {
             mb={'20px'}
             w='100%'
             minW='270px'
-            textTransform='uppercase'
             letterSpacing='0.08rem'
             textShadow='0px 0px 6px #00000038'
           >
-            Code to Money Roadmap
+            CODE TO MONEY ROADMAP 
           </Text>
           <Text
             textAlign={'center'}
@@ -290,7 +289,7 @@ export default function CodeToMoneyTool() {
             textShadow='0px 0px 6px #00000038'
             fontStyle='italic'
           >
-            The programmer's checklist for making technical decisions that maximizes revenue and minimizes costs
+            The programmer's checklist for making technical decisions that maximize revenue and minimize costs
           </Text>
           <InfoBox infoBoxHeader="INSTRUCTIONS: What's this and how should you use it?" icon={infoIcon} mt={instructionsMt} maxW='100%' w='720px' minor textToggle bg='#ecefff' border={'1px solid #bdc7ff'}>
             <Text>A jkaskjahs kjhd kajhsd kajshd kajsd</Text>
@@ -310,15 +309,80 @@ export default function CodeToMoneyTool() {
                 </Flex>
               </ImageWrapper>
               <ImageContribution>Photo by <a href="https://unsplash.com/@flo_?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Floriane Vita</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
-              <InfoBox infoBoxHeader='Checklist' expanded border='1px solid #e8e8e8' borderRadius='xl' bg={'#e8e8e859'} icon={BsCheck2Square} boxShadow={'xl'} >
+              <InfoBox infoBoxHeader='Checklist' expanded border='1px solid #e8e8e8' borderRadius='xl' bg={'#e8e8e859'} icon={BsCheck2Square} boxShadow={'xl'} m={'50px 0 50px 0'}>
                 <Flex minW='100%' direction='column' align='flex-start' justify='center' sx={checkListSx}>
                   {businessIdeaPoints.map(mapToCheckList)}
                 </Flex>
               </InfoBox>
-              <InfoBox infoBoxHeader='Evaluation' expanded border='3px solid #e8e8e8' borderRadius='xl' bg={'#e8e8e859'}>
-                <Flex minW='100%' direction={evalDir} align='flex-start' justify='center'>
-                  <Flex></Flex>
-                  <Flex></Flex>
+              <InfoBox infoBoxHeader='Tech evaluation' border='3px solid #e8e8e8' borderRadius='xl' bg={'#e8e8e859'} icon={BsListCheck} mb={'20px'}>
+                <Flex minW='100%' direction={evalDir} align='flex-start' justify='space-between'>
+                  <QaList types={['SQAs', 'Capabilities']} />
+                  <CurrencyList type='Business Opportunity' code='bo' />
+                </Flex>
+              </InfoBox>
+              <InfoBox infoBoxHeader='Components of a business idea' border='3px solid #98a4f5' borderRadius='xl' bg={'#f2f3ff'} color={'#485bdb'} icon={CgComponents} mb={'20px'}>
+                <Flex minW='100%' direction='column'>
+                  <UnorderedList>
+                    <ListItem>
+                      <Text>An unfilled user or organizational need or a significant improvement over an existing solution</Text>
+                    </ListItem>
+                    <ListItem>
+                      <Text>A profitable and sustainable way to monetize the solution to that problem</Text>
+                    </ListItem>
+                    <ListItem>
+                      <Text>A viable method to build, market, maintain and iterate on the solution</Text>
+                    </ListItem>
+                    <ListItem>
+                      <Text>Validation of the above points</Text>
+                    </ListItem>
+                  </UnorderedList>
+                  <Text mt='20px' fontWeight='bold'>SUMMARY:</Text>
+                  <Text mt='10px'>This is the foundation of any product, feature or other business improvements.
+                    In the end, it will turn into a set of functional and non-functional requirements
+                    and at least a vague plan about every other stage that follows.
+                  </Text>
+                </Flex>
+              </InfoBox>
+              <InfoBox infoBoxHeader='The required knowledge' border='3px solid #a7e5b7' borderRadius='xl' bg={'#f2fff4'} color={'#4bbb2f'} icon={FaGraduationCap}  mb={'20px'}>
+                <Flex minW='100%'>
+                  <UnorderedList>
+                    <ListItem>
+                      <Text>DOMAIN SPECIFIC: The customers' problems, needs and goals</Text>
+                    </ListItem>
+                    <ListItem>
+                      <Text>DOMAIN SPECIFIC: How to solve their problems, the way to serve their needs and the means to help them reach their goals, in real-life terms</Text>
+                    </ListItem>
+                    <ListItem>
+                      <Text>DOMAIN SPECIFIC: The market conditions &amp; trends the product is/would be competing on</Text>
+                    </ListItem>
+                    <ListItem>
+                      <Text>GENERIC AND SPECIFIC: How to promote and sell the software product to the target audience</Text>
+                    </ListItem>
+                    <ListItem>
+                      <Text>GENERIC AND SPECIFIC: The technical knowledge needed to create a software solution</Text>
+                    </ListItem>
+                  </UnorderedList>
+                </Flex>
+              </InfoBox>
+              <InfoBox infoBoxHeader="The developer perspective" border='3px solid #f59898' borderRadius='xl' bg={'#fff2f2'} color={'#c12020'} icon={AiOutlineCode} mb={'20px'}>
+                <Flex minW='100%' direction='column'>
+                  <Text>
+                    The business domain and the current market trends will decide much of which SQAs are needed in order to create a successful product.
+                  </Text>
+                  <Text mt='15px'>
+                    A nuclear power plant control system needs real-time processing, verifiable
+                    correctness and extreme fault-tolerance but for example startup or update
+                    times can be as long as necessary.
+                  </Text>
+                  <Text mt='15px'>
+                    A high-traffic webshop however needs close to instant loading time and a
+                    fast deployment process but nowhere near the verifiable correctness of such a critical
+                    system.
+                  </Text>
+                  <Text mt='15px'>
+                    These already filter out which tools and what kind of system architectures
+                    are feasible for a given product type.
+                  </Text>
                 </Flex>
               </InfoBox>
               <PostHeading id='strategy' mt={stageMt}>
@@ -421,7 +485,7 @@ export const InfoBox = ({ children, infoBoxHeader, icon: CustomIcon = null, bord
     }
   }, [expanded, initialCollapsed])
 
-  return <Flex borderRadius='lg' border={border} direction='column' align='center' justify='flex-start' sx={infoBoxSx} m={chListM} {...rest}>
+  return <Flex borderRadius='lg' border={border} direction='column' align='center' justify='flex-start' sx={infoBoxSx} {...rest}>
     <Text fontSize={minor ? ibFs : majorIbFs} as='button' onClick={onToggleClick} display='flex' alignItems='center' justifyContent={minor ? 'flex-start' : 'center'} w='100%' px='10px' py='3px' pos='relative'>
       {CustomIcon ? <Flex mr='10px'><CustomIcon /> </Flex>: null}
       {infoBoxHeader}
@@ -433,5 +497,295 @@ export const InfoBox = ({ children, infoBoxHeader, icon: CustomIcon = null, bord
         {children}
       </Box>
     </Collapse>
+  </Flex>
+}
+
+const btnHoverStyle = {
+  cursor: 'pointer'
+}
+
+const typeHoverStyle = {
+  bg: '#eeeeee'
+}
+
+export const QaList = ({ types }) => {
+  const [ lists, setLists ] = useState(types.reduce((acc, curr) => {
+    acc[curr] = []
+    return acc
+  }, {}))
+  const [ activeType, setActiveType ] = useState(types[0])
+  const inputRefs = types.reduce((acc, type) => {
+    acc[type] = useRef(null)
+    return acc
+  }, {})
+
+
+  const onAdds = useMemo(() => {
+    const addHandlers = {}
+    types.forEach(type => {
+      addHandlers[type] = () => {
+        const text = inputRefs[type].current.value
+        if (text) {
+          setLists({
+            ...lists,
+            [type]: [...lists[type], text]
+          })
+          inputRefs[type].current.value = ''
+        }
+      }
+    })
+    return addHandlers
+  }, [types, lists])
+
+  const onEnters = useMemo(() => {
+    const enterHandlers = {}
+    types.forEach(type => {
+      enterHandlers[type] = (event) => {
+        const key = event.keyCode ? event.keyCode : event.which
+        if (key === 13) {
+          const text = inputRefs[type].current.value
+          if (text) {
+            setLists({
+              ...lists,
+              [type]: [...lists[type], text]
+            })
+            inputRefs[type].current.value = ''
+          }
+        }
+      }
+    })
+    return enterHandlers
+  }, [types, lists])
+
+  const setTypers = useMemo(() => {
+    return types.map(type => () => setActiveType(type))
+  }, [types])
+
+  useEffect(() => {})
+
+  return <Flex direction='column' align='flex-start' justify='center' bg='white' p='5px 20px 20px 20px' border='1px solid #e8e8e8' borderRadius='md' w='calc(43% - 20px)' minH='125px'>
+    <Scrollbars autoHeight autoHide>
+      <Flex w='100%'>
+        {types.map((type, i, arr) => {
+          return <Text
+            key={type}
+            as='button'
+            mb='10px'
+            mt='6px'
+            fontWeight='600'
+            fontSize='1.1rem'
+            lineHeight='40px'
+            mr={i < arr.length - 1 ? '5px' : null}
+            border={activeType === type ? '1px solid #cfcfcf' : '1px solid white'}
+            px='10px'
+            borderRadius='lg'
+            _hover={typeHoverStyle}
+            onClick={setTypers[i]}
+          >
+            {type}
+          </Text>
+        })}
+      </Flex>
+    </Scrollbars>
+    {types.map(type => {
+      return (<Flex key={type} w='100%' direction='column' display={type === activeType? 'flex' : 'none'}>
+        <Flex mt='10px' mb='10px' minW='100%'>
+          <Input placeholder={`Add the involved ${type}`} size='sm' ref={inputRefs[type]} onKeyDown={onEnters[type]} textOverflow='ellipsis' />
+          <Button size='sm' p='10px' as={VscAdd} ml='20px' onClick={onAdds[type]} _hover={btnHoverStyle}></Button>
+        </Flex>
+        {lists[type].map((text) => {
+          return <QaItem text={text} onRemove={() => {
+            const ii = lists[type].findIndex((item) => item === text)
+            setLists({
+              ...lists,
+              [type]: [...lists[type].slice(0, ii), ...lists[type].slice(ii +1)]
+            })
+          }}/>
+        })}
+      </Flex>)
+    })}
+  </Flex>
+}
+
+const QaItem = ({ text, onRemove }) => {
+  const [ ownText, setOwnText ] = useState(text)
+  const [ editing, setEditing ] = useState(false)
+  const [ toggleCheck, setToggleCheck ] = useState(false)
+  const inputRef = useRef(null)
+  
+  useEffect(() => {
+    if (inputRef.current) {
+      inputRef.current.value = text
+    }
+  }, [text])
+
+  const onEdit = useCallback(() => {
+    setEditing(!editing)
+  }, [editing])
+
+  const onEnter = useCallback((event) => {
+    const key = event.keyCode ? event.keyCode : event.which
+    if (key === 13) {
+      const text = inputRef.current.value
+      setOwnText(text)
+      setEditing(false)
+    }
+  }, [])
+
+  const onAdd = useCallback(() => {
+    const text = inputRef.current.value
+    if (text) {
+      setOwnText(text)
+      setEditing(false)
+    }
+  }, [])
+
+  const onToggleCheck = useCallback(() => {
+    setToggleCheck(!toggleCheck)
+  }, [toggleCheck])
+
+  return <Flex align='center' justify='space-between' bg='white' mt='10px' w='100%' minW='100%' fontSize='0.8rem'>
+    <Flex display={editing ? 'flex' : 'none'} w='100%'>
+      <Input w='calc(100% - 84px)' size='sm' ref={inputRef} onKeyDown={onEnter} />
+      <Flex w='84px'>
+        <Button size='sm' p='8px' as={VscCheck} ml='10px' onClick={onAdd} _hover={btnHoverStyle}></Button>
+        <Button size='sm' p='8px' as={VscTrash} ml='10px' onClick={onRemove} _hover={btnHoverStyle}></Button>
+      </Flex>
+    </Flex>
+    <Flex display={!editing ? 'flex' : 'none'} w='100%'>
+      <Text minW='calc(100% - 84px)' display='flex' alignItems='center' textOverflow='ellipsis'>
+        <Flex as='button' mr={!toggleCheck ? '10px' : '8.5px'} onClick={onToggleCheck}>
+          <Icon as={!toggleCheck ? FiCheckCircle : CgCloseO} fontSize={!toggleCheck ? '1rem' : '1.1rem'} />
+        </Flex>
+        {ownText}
+      </Text>
+      <Flex w='84px'>
+        <Button size='sm' p='8px' as={FiEdit} ml='10px' onClick={onEdit} _hover={btnHoverStyle}></Button>
+        <Button size='sm' p='8px' as={VscTrash} ml='10px' onClick={onRemove} _hover={btnHoverStyle}></Button>
+      </Flex>
+    </Flex>
+  </Flex>
+}
+
+const ImpactScore = ({ total, setTotal, ...rest }) => {
+  const handleImpactChange = useCallback((change) => {
+    setTotal(total + change)
+  }, [total])
+
+  const impactChangers = useMemo(() => {
+    return [-1, 1, -10, 10, -100, 100, -1000, 1000].map((change) => () => handleImpactChange(change))
+  }, [handleImpactChange])
+
+  return <ButtonGroup size='xs' isAttached variant='outline' {...rest}>
+    <Button mr='-px' onClick={impactChangers[1]}>1</Button>
+    <IconButton aria-label='Increase by 1' icon={<Icon as={BiPlus}/>} onClick={impactChangers[1]}/>
+    <IconButton aria-label='Decrease by 1' icon={<Icon as={BiMinus}/>} onClick={impactChangers[0]}/>
+    <Button mr='-px'onClick={impactChangers[3]}>10</Button>
+    <IconButton aria-label='Increase by 10' icon={<Icon as={BiPlus}/>} onClick={impactChangers[3]}/>
+    <IconButton aria-label='Decrease by 10' icon={<Icon as={BiMinus}/>} onClick={impactChangers[2]}/>
+    <Button mr='-px' onClick={impactChangers[5]}>100</Button>
+    <IconButton aria-label='Increase by 100' icon={<Icon as={BiPlus}/>} onClick={impactChangers[5]}/>
+    <IconButton aria-label='Decrease by 100' icon={<Icon as={BiMinus}/>} onClick={impactChangers[4]}/>
+    <Button mr='-px' onClick={impactChangers[7]}>1000</Button>
+    <IconButton aria-label='Increase by 1000' icon={<Icon as={BiPlus}/>} onClick={impactChangers[7]}/>
+    <IconButton aria-label='Decrease by 1000' icon={<Icon as={BiMinus}/>} onClick={impactChangers[6]}/>
+  </ButtonGroup>
+}
+
+export const CurrencyList = ({ type, code }) => {
+  const inputRef = useRef(null)
+  const [list, setList] = useState([])
+  const [total, setTotal] = useState(0)
+
+  const onAdd = useCallback(() => {
+    const text = inputRef.current.value
+    if (text && total !== 0) {
+      setList([...list, {text, total}])
+      inputRef.current.value = ''
+      setTotal(0)
+    }
+  }, [list, total])
+
+  return <Flex direction='column' align='flex-start' justify='center' bg='white' p='10px 20px 20px 20px' border='1px solid #e8e8e8' borderRadius='md' w='calc(57% - 20px)' minH='125px'>
+    <Text mb='10px' fontWeight='600' fontSize='1.1rem' display='flex' alignItems='center' color='#14b7b7'><ChakraImage w='40px' h='40px' src={`/img/blog/review/${code}-currency.svg`} mr='10px'/>{type}</Text>
+    <Flex mb='10px' minW='100%' direction='column' align='flex-start'>
+      <Flex direction='column' w='100%'>
+        <Textarea placeholder='Describe how it creates a business opportunity' minH='60px' size='sm' ref={inputRef} />
+        <Text mt='8px' fontSize='0.85rem'>Impact points:</Text>
+        <ImpactScore total={total} setTotal={setTotal}  mt='8px' />
+      </Flex>
+      <Flex w='100%' justify='space-between' mt='29px'>
+        <Text fontWeight='800' pl='1px'>{total} IP</Text>
+        <Button size='sm' p='10px' ml='20px' onClick={onAdd} _hover={btnHoverStyle}><Icon as={VscAdd} />Add</Button>
+      </Flex>
+    </Flex>
+    {list.map(({ text, total}) => {
+      return <CurrencyItem text={text} total={total} onRemove={() => {
+        const ii = list.findIndex(({text: itemText}) => itemText === text)
+        setList([...list.slice(0, ii), ...list.slice(ii +1)])
+      }}/>
+    })}
+  </Flex>
+}
+
+const CurrencyItem = ({ text, total, onRemove }) => {
+  const [ ownText, setOwnText ] = useState(text)
+  const [ ownTotal, setOwnTotal ] = useState(total)
+  const [ editing, setEditing ] = useState(false)
+  const inputRef = useRef(null)
+  
+  useEffect(() => {
+    if (inputRef.current) {
+      inputRef.current.value = text
+    }
+  }, [text])
+
+  const onEdit = useCallback(() => {
+    setEditing(!editing)
+  }, [editing])
+
+  const onEnter = useCallback((event) => {
+    const key = event.keyCode ? event.keyCode : event.which
+    if (key === 13) {
+      const text = inputRef.current.value
+      setOwnText(text)
+      setEditing(false)
+    }
+  }, [])
+
+  const onAdd = useCallback(() => {
+    const text = inputRef.current.value
+    if (text) {
+      setOwnText(text)
+      setEditing(false)
+    }
+  }, [])
+
+  return <Flex align='center' justify='space-between' bg='white' mt='10px' w='100%' minW='100%' fontSize='0.8rem' direction='column'>
+    <Flex display={editing ? 'flex' : 'none'} w='100%'>
+      <Input w='calc(100% - 84px)' size='sm' ref={inputRef} onKeyDown={onEnter} />
+      <Flex w='84px'>
+        <Button size='sm' p='8px' as={VscCheck} ml='10px' onClick={onAdd} _hover={btnHoverStyle}></Button>
+        <Button size='sm' p='8px' as={VscTrash} ml='10px' onClick={onRemove} _hover={btnHoverStyle}></Button>
+      </Flex>
+    </Flex>
+    <Flex display={editing ? 'flex' : 'none'} w='100%' mt='10px' direction='column'>
+      <ImpactScore total={ownTotal} setTotal={setOwnTotal} mt='10px' />
+      <Text minW='35px' display='flex' alignItems='center' fontWeight='bold' mt='10px'>
+        Impact: {ownTotal}
+      </Text>
+    </Flex>
+    <Flex display={!editing ? 'flex' : 'none'} w='100%'>
+      <Text minW='35px' display='flex' alignItems='center' mr='5px' fontWeight='bold' wordBreak='break-all'>
+        {ownTotal}
+      </Text>
+      <Text minW='calc(100% - (35px + 5px + 84px))' display='flex' alignItems='center'>
+        {ownText}
+      </Text>
+      <Flex w='84px'>
+        <Button size='sm' p='8px' as={FiEdit} ml='10px' onClick={onEdit} _hover={btnHoverStyle}></Button>
+        <Button size='sm' p='8px' as={VscTrash} ml='10px' onClick={onRemove} _hover={btnHoverStyle}></Button>
+      </Flex>
+    </Flex>
   </Flex>
 }
