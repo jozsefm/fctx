@@ -179,7 +179,7 @@ const BusinessImpact = () => {
   </Flex>)
 }
 
-export default function Impact() {
+export default function Impact({ updateScore = null}) {
   const [loadSecondBatch, setLoadSecondBatch] = useState(false)
   const startLoadingSecondBatch = useCallback(() => {
     setLoadSecondBatch(true)

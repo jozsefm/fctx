@@ -1,19 +1,20 @@
-import { Flex, Text, Icon, Collapse, useDisclosure, Box, Image as ChakraImage, SkeletonText, Checkbox, Textarea, Input, Button, ButtonGroup, IconButton, UnorderedList, ListItem } from '@chakra-ui/react'
-import { ImageContribution, ImageWrapper } from 'components/reviews/common'
+import { Flex, Text, Icon, Collapse, useDisclosure, Box, Image as ChakraImage, SkeletonText, Checkbox, Textarea, Input, Button, ButtonGroup, IconButton, UnorderedList, ListItem, chakra } from '@chakra-ui/react'
+import { ExternalLink, ImageContribution, ImageWrapper, InternalLink } from 'components/reviews/common'
 import { NextSeo } from 'next-seo'
 import { BsCheck2Square, BsInfoCircle, BsListCheck } from 'react-icons/bs'
 import Image from 'next/image'
-import { PostHeading } from 'components/blog/PostElements'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { PostHeading, Quote } from 'components/blog/PostElements'
+import { cloneElement, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { VscAdd, VscCheck, VscNote, VscTrash } from 'react-icons/vsc'
 import { IoIosArrowDown, IoIosArrowUp } from 'react-icons/io'
 import { FiCheckCircle, FiEdit } from 'react-icons/fi'
 import { FaGraduationCap } from 'react-icons/fa'
 import { AiOutlineCode } from 'react-icons/ai'
-import { CgCloseO, CgComponents } from 'react-icons/cg'
+import { CgChevronDoubleDownR, CgChevronDoubleUpR, CgCloseO, CgComponents } from 'react-icons/cg'
 import { BiMinus, BiPlus } from 'react-icons/bi'
 import Scrollbars from 'rc-scrollbars'
+import { GiChart } from 'react-icons/gi'
 
 
 const roadmapSEO = {
@@ -96,7 +97,7 @@ export const mapToCheckList = (Point, i, arr) => {
     setShow(target.checked)
   }, [])
 
-  return <Flex mb={i !== arr.length -1 ? '40px' : null} direction='column' w={'100%'} key={i}>
+  return <Flex mb={i !== arr.length -1 ? '10px' : null} direction='column' w={'100%'} key={i}>
     <Checkbox size='lg' ref={chkRef} onChange={onClick}>
       <Point />
     </Checkbox>
@@ -110,11 +111,13 @@ export const mapToCheckList = (Point, i, arr) => {
       >
         <Text display='flex' alignItems='center' fontSize='0.7rem' pos='relative' left='-1px' mb='10px'><Icon fontSize='1.1rem' as={VscNote} mr='5px' />DESCRIPTION:</Text>
         <Textarea bg='white' fontStyle='italic' />
-        <Flex pb='40px' w='100%' borderBottom={i !== arr.length -1 ? '1px solid #bbbbbb' : null} />
+        <Flex pb='30px' mb='20px' w='100%' borderBottom={i !== arr.length -1 ? '1px solid #bbbbbb' : null} />
       </Flex>
     </Collapse >
   </Flex>
 }
+
+const currencyTypes = [{ type: 'Business Opportunity', code: 'bo', color: '#14b7b7'}]
 
 const businessIdeaPoints = [
   () => <>What is the business problem the product/feature/improvement aims to solve? <br /> Describe it without mentioning anything - <i>or as little as possible</i> - about software.</>,
@@ -125,8 +128,10 @@ const businessIdeaPoints = [
   () => <>Define the required skills, software and infrastructure to use those tools and technologies. Ensure you have them or change the idea to match your capabilities.</>,
 ]
 
+const getTypeIndex = (code) => code === 'bo' ? 0 : code === 'cx' ? 1 : code === 'pr' ? 2 : code === 'ut' ? 3 : 4 
+
 export default function CodeToMoneyTool() {
-  const [ Strategy, setStrategy ] = useState(null)
+  const [ Strategy, setStrategy ] = useState(null) 
   const [ OrgProc, setOrgProc ] = useState(null)
   const [ Product, setProduct ] = useState(null)
   const [ Design, setDesign ] = useState(null)
@@ -136,6 +141,25 @@ export default function CodeToMoneyTool() {
   const [ Operation, setOperation ] = useState(null)
   const [ Feedback, setFeedback ] = useState(null)
   const [ Impact, setImpact ] = useState(null)
+  const [ totalScore, setTotalScore ] = useState({
+    total: 0,
+    types: [
+      { name: 'Business Opportunity', code: 'bo', score: 0 },
+      { name: 'Customer Experience', code: 'cx', score: 0 },
+      { name: 'Productivity', code: 'pr', score: 0 },
+      { name: 'Utilization', code: 'ut', score: 0 },
+      { name: 'Costs', code: 'co', score: 0 },
+    ]
+  })
+
+  const updateScore = useCallback(({ code, value }) => {
+    const types = [...totalScore.types]
+    types[getTypeIndex(code)].score = types[getTypeIndex(code)].score + value
+    setTotalScore({
+      total: totalScore.total + value,
+      types
+    })
+  }, [totalScore])
   
   useEffect(() => {
     const Impact = dynamic(
@@ -158,7 +182,7 @@ export default function CodeToMoneyTool() {
       },
     )
 
-    setStrategy(() => <Strategy />)
+    setStrategy(({...props}) => <Strategy {...props}/>)
 
     const OrgProc = dynamic(
       () => import('../components/codetomoney/OrgProc'),
@@ -249,6 +273,46 @@ export default function CodeToMoneyTool() {
     setFeedback(() => <Feedback />)
   }, [])
 
+  const strategyWithScoreUpdater = useMemo(() => {
+    return !Strategy ? null : cloneElement(Strategy, { updateScore })
+  }, [Strategy, updateScore])
+
+  const orgProcWithScoreUpdater = useMemo(() => {
+    return !OrgProc ? null : cloneElement(OrgProc, { updateScore })
+  }, [OrgProc, updateScore])
+
+  const productWithScoreUpdater = useMemo(() => {
+    return !Product ? null : cloneElement(Product, { updateScore })
+  }, [Product, updateScore])
+
+  const designWithScoreUpdater = useMemo(() => {
+    return !Design ? null : cloneElement(Design, { updateScore })
+  }, [Design, updateScore])
+
+  const softwareWithScoreUpdater = useMemo(() => {
+    return !Software ? null : cloneElement(Software, { updateScore })
+  }, [Software, updateScore])
+
+  const implementationWithScoreUpdater = useMemo(() => {
+    return !Implementation ? null : cloneElement(Implementation, { updateScore })
+  }, [Implementation, updateScore])
+
+  const deliveryWithScoreUpdater = useMemo(() => {
+    return !Delivery ? null : cloneElement(Delivery, { updateScore })
+  }, [Delivery, updateScore])
+
+  const operationWithScoreUpdater = useMemo(() => {
+    return !Operation ? null : cloneElement(Operation, { updateScore })
+  }, [Operation, updateScore])
+
+  const feedbackWithScoreUpdater = useMemo(() => {
+    return !Feedback ? null : cloneElement(Feedback, { updateScore })
+  }, [Feedback, updateScore])
+
+  const impactWithScoreUpdater = useMemo(() => {
+    return !Impact ? null : cloneElement(Impact, { updateScore })
+  }, [Impact, updateScore])
+
   return (
     <>
       <NextSeo {...roadmapSEO} />
@@ -291,17 +355,54 @@ export default function CodeToMoneyTool() {
           >
             The programmer's checklist for making technical decisions that maximize revenue and minimize costs
           </Text>
-          <InfoBox infoBoxHeader="INSTRUCTIONS: What's this and how should you use it?" icon={infoIcon} mt={instructionsMt} maxW='100%' w='720px' minor textToggle bg='#ecefff' border={'1px solid #bdc7ff'}>
-            <Text>A jkaskjahs kjhd kajhsd kajshd kajsd</Text>
+          <InfoBox infoBoxHeader="READ FIRST: What's this why and how should you use it?" icon={infoIcon} mt={instructionsMt} maxW='100%' w='790px' minor textToggle bg='#ecefff' border={'1px solid #bdc7ff'}>
+            <Text mt='20px' fontWeight='800'>
+              WHAT'S THIS?
+            </Text>
+            <Text mt='10px'>
+              This is an interactive tool to help software engineers in identifying and estimating the financial consequences of their technical decisions.
+            </Text>
+            <Text>
+              It's also an educational material detailing how the creation and delivery of software products create revenue and costs, in detail, from the ground up.
+            </Text>
+            <Text mt='20px' fontWeight='800'>
+              WHY SHOULD YOU USE IT?
+            </Text>
+            <Text mt='10px'>
+              As Patrick McKenzie (<ExternalLink href='https://twitter.com/patio11'>@patio11</ExternalLink>) famously <ExternalLink href='https://www.kalzumeus.com/2011/10/28/dont-call-yourself-a-programmer/'>said</ExternalLink>:
+            </Text>
+            <Quote>
+              Engineers are hired to create business value, not to program things: ...
+              Producing beautiful software is not a goal.
+              Solving complex technical problems is not a goal.
+              Writing bug-free code is not a goal.
+              Using sexy programming languages is not a goal.
+              Add revenue.
+              Reduce costs.
+              Those are your only goals.
+            </Quote>
+            <Text>
+              Not started out becuse of this quote but I spent my last 2 years with identifying the exact ways how we can do just that.
+              I wanted to share the gist of it with everyone for free. This <b>"Code To Money Roadmap"</b> contains the essence of my book <InternalLink newTab href='/'>Full Context Software Development</InternalLink> to
+              help every software engineer with:
+              <chakra.ul pl='20px' my='15px'>
+                <li>understanding exactly how our work influences revenue and costs</li>
+                <li>evaluating our technical decision in the light of their financial consequences</li>
+              </chakra.ul>
+              I believe a programmer-focused, practical and complete overview of this topic has never been done before. An now I get it...
+              To make programming decisions that *<i>really</i>* take everything that matters into account from the revenue/cost perspective, is ... insanely complex.
+              It involves a huge number of concerns from the fields of other professions and different specializations within programming.
+              I hope that, with this roadmap you can gain an overview of the complete picture and the way it boils down to practical development actions.
+            </Text>
+            <Text>
+              
+            </Text>
           </InfoBox>
-          <Flex pos='relative' minH='100%' minW='100%' mt={tracksMt} pt='160px'>
-            <Track type='Revenue' color='#bfdcf3' textColor='#839cd1' textMl={'300px'} lineW={'280px'}/>
-            <Track type='Costs' color='#ffd6d6' textColor='#d18383' offset={1} textMl={'296px'} lineW={'276px'}/>
-            <Track type='Customer Experience' offset={2} color='#fff5d2' textColor='#d1bf83'/>
+          <Flex pos='relative' minH='100%' minW='100%' maxW={layoutMW}  mt={tracksMt}>
             <Flex w='100%' direction='column'>
-            <PostHeading id='idea'>
-              Stage 1: Business Idea
-            </PostHeading>
+              <PostHeading id='idea'>
+                Stage 1: Business Idea
+              </PostHeading>
               <ImageWrapper>
                 <Image priority layout='fill' src='/img/blog/remix/idea2.jpg' objectFit='cover' objectPosition='0 57%'/>
                 <Flex pos='relative' zIndex='2' margin='0 auto' align='center'>
@@ -317,10 +418,10 @@ export default function CodeToMoneyTool() {
               <InfoBox infoBoxHeader='Tech evaluation' border='3px solid #e8e8e8' borderRadius='xl' bg={'#e8e8e859'} icon={BsListCheck} mb={'20px'}>
                 <Flex minW='100%' direction={evalDir} align='flex-start' justify='space-between'>
                   <QaList types={['SQAs', 'Capabilities']} />
-                  <CurrencyList type='Business Opportunity' code='bo' />
+                  <CurrencyList types={currencyTypes} updateScore={updateScore}/>
                 </Flex>
               </InfoBox>
-              <InfoBox infoBoxHeader='Components of a business idea' border='3px solid #98a4f5' borderRadius='xl' bg={'#f2f3ff'} color={'#485bdb'} icon={CgComponents} mb={'20px'}>
+              <InfoBox infoBoxHeader='The building blocks of a business idea' border='3px solid #98a4f5' borderRadius='xl' bg={'#f2f3ff'} color={'#485bdb'} icon={CgComponents} mb={'20px'}>
                 <Flex minW='100%' direction='column'>
                   <UnorderedList>
                     <ListItem>
@@ -385,62 +486,79 @@ export default function CodeToMoneyTool() {
                   </Text>
                 </Flex>
               </InfoBox>
+              <InfoBox infoBoxHeader="Revenue and cost factors" border='3px solid #f9c16c' borderRadius='xl' bg={'#fffdf2'} color={'#87550b'} icon={GiChart} mb={'20px'}>
+                <Flex minW='100%' direction={evalDir} justify='space-between'>
+                  <Flex direction='column' w='calc(50% - 10px)' justify='flex-start'>
+                    <Text fontWeight='bold'>Revenue</Text>
+                    <Text>
+                      Who are your users?<br />
+                      What do they want?<br />
+                      How can you help them?
+                    </Text>
+                  </Flex>
+                  <Flex direction='column' w='calc(50% - 10px)' justify='flex-start'>
+                    <Text fontWeight='bold'>Costs</Text>
+                    <Text>
+                    What are roughly the costs of the needed software development capabilities? <br />
+                    What's the expected ROI on the project?
+                    </Text>
+                  </Flex>
+                </Flex>
+              </InfoBox>
               <PostHeading id='strategy' mt={stageMt}>
                 Stage 2: Business Vision & Mission & Strategy
               </PostHeading>
-              {Strategy}
-              <PostHeading id='orgproc' mt={stageMt}>
-                Stage 3: Organization & Processes
-              </PostHeading>
-              {OrgProc}
+              {strategyWithScoreUpdater}
               <PostHeading id='product' mt={stageMt}>
-                Stage 4: Product Strategy & Roadmap
+                Stage 3: Product Strategy & Roadmap
               </PostHeading>
-              {Product}
+              {productWithScoreUpdater}
+              <PostHeading id='orgproc' mt={stageMt}>
+                Stage 4: Organization & Processes
+              </PostHeading>
+              {orgProcWithScoreUpdater}
               <PostHeading id='design' mt={stageMt}>
                 Stage 5: Product Design
               </PostHeading>
-              {Design}
+              {designWithScoreUpdater}
               <PostHeading id='software' mt={stageMt}>
                 Stage 6: Sofware Design
               </PostHeading>
-              {Software}
+              {softwareWithScoreUpdater}
               <PostHeading id='implementation' mt={stageMt}>
                 Stage 7: Implementation & QA
               </PostHeading>
-              {Implementation}
+              {implementationWithScoreUpdater}
               <PostHeading id='delivery' mt={stageMt}>
                 Stage 8: Delivery
               </PostHeading>
-              {Delivery}
+              {deliveryWithScoreUpdater}
               <PostHeading id='operation' mt={stageMt}>
                 Stage 9: Operation
               </PostHeading>
-              {Operation}
+              {operationWithScoreUpdater}
               <PostHeading id='feedback' mt={stageMt}>
                 Stage 10: Feedback
               </PostHeading>
-              {Feedback}
+              {feedbackWithScoreUpdater}
             </Flex>
           </Flex>
         </Flex>
+        <TotalScore
+          position='fixed'
+          bottom='0'
+          scores={totalScore}
+          p='12px 20px 8px 20px'
+          bg='#3a3a4c'
+          color='white'
+          zIndex='2'
+          borderTopLeftRadius='8px'
+          borderTopRightRadius='8px'
+          boxShadow='4px 7px 10px #0000009e'
+        />
       </Flex>
     </>
   )
-}
-
-const trackTypeFs = {
-  base: '1.2rem'
-}
-
-const Track = ({ type, textMl='120px', lineW = '100px', offset = 0 , color, textColor }) => {
-  return <Flex pos='absolute' top={20 + (offset * 30) + 'px'} left={-200 + (offset * 30) + 'px'} direction='row-reverse' h='100%' zIndex='-1'>
-    <Text ml={textMl} pos='relative' top='-14px' color={textColor} fontWeight='600' fontSize={trackTypeFs} fontFamily='cursive'>
-      {type} Factors
-    </Text>
-    <Flex h='30px' w={lineW} borderTop={`4px solid ${color}`} borderTopLeftRadius='8px' pos='absolute' left='0' top='0'/>
-    <Flex minH='100%' w={'8px'} borderLeft={`4px solid ${color}`} borderTopLeftRadius='8px' pos='absolute' left='0' top='0'/>
-  </Flex>
 }
 
 const ibFs = {
@@ -448,7 +566,7 @@ const ibFs = {
 }
 
 const majorIbFs = {
-  base: '1.75rem'
+  base: '1.35rem'
 }
 
 const ibMoreFs = {
@@ -486,11 +604,11 @@ export const InfoBox = ({ children, infoBoxHeader, icon: CustomIcon = null, bord
   }, [expanded, initialCollapsed])
 
   return <Flex borderRadius='lg' border={border} direction='column' align='center' justify='flex-start' sx={infoBoxSx} {...rest}>
-    <Text fontSize={minor ? ibFs : majorIbFs} as='button' onClick={onToggleClick} display='flex' alignItems='center' justifyContent={minor ? 'flex-start' : 'center'} w='100%' px='10px' py='3px' pos='relative'>
-      {CustomIcon ? <Flex mr='10px'><CustomIcon /> </Flex>: null}
+    <Text fontSize={minor ? ibFs : majorIbFs} as='button' onClick={onToggleClick} display='flex' alignItems='center' justifyContent={minor ? 'flex-start' : 'flex=start'} w='100%' px='10px' py='3px' pos='relative'>
+      {CustomIcon ? <Flex mr='10px' ml='14px'><CustomIcon /> </Flex>: null}
       {infoBoxHeader}
       {textToggle ? <Text fontSize={ibMoreFs} fontStyle='italic' display='inlin-block' ml='10px' pos='absolute' right='10px'>Click to {isOpen || (expanded && !initialCollapsed) ? 'hide' : 'see'} the details</Text> : null}
-      {!textToggle ? <Text fontSize={ibToggleIconFs} fontStyle='italic' display='inlin-block' ml='10px' pos='absolute' right='20px' top='15px'>{isOpen || (expanded && !initialCollapsed) ? <Icon as={IoIosArrowUp} /> : <Icon as={IoIosArrowDown} />}</Text> : null}
+      {!textToggle ? <Text fontSize={ibToggleIconFs} fontStyle='italic' display='inlin-block' ml='10px' pos='absolute' right='20px' top='7px'>{isOpen || (expanded && !initialCollapsed) ? <Icon as={IoIosArrowUp} /> : <Icon as={IoIosArrowDown} />}</Text> : null}
     </Text>
     <Collapse in={isOpen || (expanded && !initialCollapsed)} animateOpacity>
       <Box p={ibContentP} w='100%'>
@@ -508,17 +626,21 @@ const typeHoverStyle = {
   bg: '#eeeeee'
 }
 
+const currencyHoverStyle = {
+  transform: 'scale(1.05)'
+}
+
 export const QaList = ({ types }) => {
   const [ lists, setLists ] = useState(types.reduce((acc, curr) => {
     acc[curr] = []
     return acc
   }, {}))
-  const [ activeType, setActiveType ] = useState(types[0])
+  const [activeType, setActiveType] = useState(types[0])
+  
   const inputRefs = types.reduce((acc, type) => {
     acc[type] = useRef(null)
     return acc
   }, {})
-
 
   const onAdds = useMemo(() => {
     const addHandlers = {}
@@ -561,13 +683,12 @@ export const QaList = ({ types }) => {
     return types.map(type => () => setActiveType(type))
   }, [types])
 
-  useEffect(() => {})
-
   return <Flex direction='column' align='flex-start' justify='center' bg='white' p='5px 20px 20px 20px' border='1px solid #e8e8e8' borderRadius='md' w='calc(43% - 20px)' minH='125px'>
     <Scrollbars autoHeight autoHide>
       <Flex w='100%'>
         {types.map((type, i, arr) => {
           return <Text
+            userSelect='none'
             key={type}
             as='button'
             mb='10px'
@@ -594,7 +715,7 @@ export const QaList = ({ types }) => {
           <Button size='sm' p='10px' as={VscAdd} ml='20px' onClick={onAdds[type]} _hover={btnHoverStyle}></Button>
         </Flex>
         {lists[type].map((text) => {
-          return <QaItem text={text} onRemove={() => {
+          return <QaItem key={text} text={text} onRemove={() => {
             const ii = lists[type].findIndex((item) => item === text)
             setLists({
               ...lists,
@@ -667,10 +788,13 @@ const QaItem = ({ text, onRemove }) => {
   </Flex>
 }
 
-const ImpactScore = ({ total, setTotal, ...rest }) => {
+const ImpactScore = ({ totals, setTotals, type, ...rest }) => {
   const handleImpactChange = useCallback((change) => {
-    setTotal(total + change)
-  }, [total])
+    setTotals({
+      ...totals,
+      [type]: totals[type] + change
+    })
+  }, [totals])
 
   const impactChangers = useMemo(() => {
     return [-1, 1, -10, 10, -100, 100, -1000, 1000].map((change) => () => handleImpactChange(change))
@@ -692,45 +816,121 @@ const ImpactScore = ({ total, setTotal, ...rest }) => {
   </ButtonGroup>
 }
 
-export const CurrencyList = ({ type, code }) => {
-  const inputRef = useRef(null)
-  const [list, setList] = useState([])
-  const [total, setTotal] = useState(0)
+export const CurrencyList = ({ types, updateScore = null }) => {
+  const [activeType, setActiveType] = useState(types[0].type)
+  
+  const [ lists, setLists ] = useState(types.reduce((acc, curr) => {
+    acc[curr.type] = []
+    return acc
+  }, {}))
 
-  const onAdd = useCallback(() => {
-    const text = inputRef.current.value
-    if (text && total !== 0) {
-      setList([...list, {text, total}])
-      inputRef.current.value = ''
-      setTotal(0)
-    }
-  }, [list, total])
+  const [ totals, setTotals ] = useState(types.reduce((acc, curr) => {
+    acc[curr.type] = 0
+    return acc
+  }, {}))
+
+  const [ labelStates, setLabelStates ] = useState(types.reduce((acc, curr) => {
+    acc[curr.type] = false
+    return acc
+  }, {}))
+  
+  const inputRefs = types.reduce((acc, curr) => {
+    acc[curr.type] = useRef(null)
+    return acc
+  }, {})
+
+  const onAdds = useMemo(() => {
+    const addHandlers = {}
+    types.forEach(({type, code}) => {
+      addHandlers[type] = () => {
+        const text = inputRefs[type].current.value
+        if (text) {
+          setLists({
+            ...lists,
+            [type]: [...lists[type], { text, total: totals[type] }]
+          })
+          updateScore({code, value: totals[type]})
+          inputRefs[type].current.value = ''
+          setTotals({
+            ...totals,
+            [type]: 0
+          })
+        }
+      }
+    })
+    return addHandlers
+  }, [types, lists, totals, updateScore])
+
+  const setTypers = useMemo(() => {
+    return types.map(({ type }) => () => {
+      if (activeType === type) {
+        setLabelStates({
+          ...labelStates,
+          [type]: !labelStates[type]
+        })
+      } else {
+        setActiveType(type)
+        setLabelStates({
+          ...labelStates,
+          [activeType]: false
+        })
+      }
+    })
+  }, [types, activeType, labelStates])
 
   return <Flex direction='column' align='flex-start' justify='center' bg='white' p='10px 20px 20px 20px' border='1px solid #e8e8e8' borderRadius='md' w='calc(57% - 20px)' minH='125px'>
-    <Text mb='10px' fontWeight='600' fontSize='1.1rem' display='flex' alignItems='center' color='#14b7b7'><ChakraImage w='40px' h='40px' src={`/img/blog/review/${code}-currency.svg`} mr='10px'/>{type}</Text>
-    <Flex mb='10px' minW='100%' direction='column' align='flex-start'>
-      <Flex direction='column' w='100%'>
-        <Textarea placeholder='Describe how it creates a business opportunity' minH='60px' size='sm' ref={inputRef} />
-        <Text mt='8px' fontSize='0.85rem'>Impact points:</Text>
-        <ImpactScore total={total} setTotal={setTotal}  mt='8px' />
+    <Scrollbars autoHeight autoHide>
+      <Flex w='auto' userSelect='none'>
+        {types.map(({ type, code, color }, i, arr) => {
+          return <Text
+            as='button'
+            mb='10px'
+            fontWeight='600'
+            fontSize='1.1rem'
+            display='flex'
+            alignItems='center'
+            color={color}
+            mr={i < arr.length - 1 ? '14px' : null}
+            _hover={activeType === type ? null : currencyHoverStyle}
+            onClick={setTypers[i]}
+            minW={labelStates[type] || activeType !== type ? '45px' : code === 'bo'|| code === 'cx' ? '250px' : '160px' }
+          >
+            <ChakraImage w={activeType === type ? '40px' : '24px'} h={activeType === type ? '40px' : '24px'} src={`/img/blog/review/${code}-currency.svg`} mr='10px' />
+            <Text overflow='hidden' h={labelStates[type] ? '27px' : 'auto' } width={labelStates[type] ? '0' : 'auto' }>{activeType === type ? type : null}</Text>
+          </Text>
+        })}
       </Flex>
-      <Flex w='100%' justify='space-between' mt='29px'>
-        <Text fontWeight='800' pl='1px'>{total} IP</Text>
-        <Button size='sm' p='10px' ml='20px' onClick={onAdd} _hover={btnHoverStyle}><Icon as={VscAdd} />Add</Button>
-      </Flex>
-    </Flex>
-    {list.map(({ text, total}) => {
-      return <CurrencyItem text={text} total={total} onRemove={() => {
-        const ii = list.findIndex(({text: itemText}) => itemText === text)
-        setList([...list.slice(0, ii), ...list.slice(ii +1)])
-      }}/>
+    </Scrollbars>
+    {types.map(({ type }) => {
+      return (<Flex key={type} w='100%' direction='column' display={type === activeType? 'flex' : 'none'}>
+        <Flex mb='10px' minW='100%' direction='column' align='flex-start'>
+          <Flex direction='column' w='100%'>
+            <Textarea placeholder={`Describe how it influences ${type}`} minH='60px' size='sm' ref={inputRefs[type]} />
+            <Text mt='8px' fontSize='0.85rem'>Impact points:</Text>
+            <ImpactScore totals={totals} setTotals={setTotals} type={type}  mt='8px' />
+          </Flex>
+          <Flex w='100%' justify='space-between' mt='29px'>
+            <Text fontWeight='800' pl='1px'>{totals[type]} IP</Text>
+            <Button size='sm' p='10px' ml='20px' onClick={onAdds[type]} _hover={btnHoverStyle}><Icon as={VscAdd} />Add</Button>
+          </Flex>
+        </Flex>
+        {lists[type].map(({ text, total }) => {
+          return <CurrencyItem key={text} text={text} total={total} onRemove={() => {
+            const ii = lists[type].findIndex((item) => item === text)
+            setLists({
+              ...lists,
+              [type]: [...lists[type].slice(0, ii), ...lists[type].slice(ii +1)]
+            })
+          }}/>
+        })}
+      </Flex>)
     })}
   </Flex>
 }
 
 const CurrencyItem = ({ text, total, onRemove }) => {
   const [ ownText, setOwnText ] = useState(text)
-  const [ ownTotal, setOwnTotal ] = useState(total)
+  const [ ownTotal, setOwnTotal ] = useState({ own: total})
   const [ editing, setEditing ] = useState(false)
   const inputRef = useRef(null)
   
@@ -770,21 +970,97 @@ const CurrencyItem = ({ text, total, onRemove }) => {
       </Flex>
     </Flex>
     <Flex display={editing ? 'flex' : 'none'} w='100%' mt='10px' direction='column'>
-      <ImpactScore total={ownTotal} setTotal={setOwnTotal} mt='10px' />
+      <ImpactScore totals={ownTotal} setTotals={setOwnTotal} type='own' mt='10px' />
       <Text minW='35px' display='flex' alignItems='center' fontWeight='bold' mt='10px'>
-        Impact: {ownTotal}
+        Impact: {ownTotal.own}
       </Text>
     </Flex>
     <Flex display={!editing ? 'flex' : 'none'} w='100%'>
-      <Text minW='35px' display='flex' alignItems='center' mr='5px' fontWeight='bold' wordBreak='break-all'>
-        {ownTotal}
+      <Text minW='45px' display='flex' alignItems='center' mr='5px' fontWeight='bold' wordBreak='break-all'>
+        {ownTotal.own}
       </Text>
-      <Text minW='calc(100% - (35px + 5px + 84px))' display='flex' alignItems='center'>
+      <Text minW='calc(100% - (45px + 5px + 84px))' display='flex' alignItems='center'>
         {ownText}
       </Text>
       <Flex w='84px'>
         <Button size='sm' p='8px' as={FiEdit} ml='10px' onClick={onEdit} _hover={btnHoverStyle}></Button>
         <Button size='sm' p='8px' as={VscTrash} ml='10px' onClick={onRemove} _hover={btnHoverStyle}></Button>
+      </Flex>
+    </Flex>
+  </Flex>
+}
+
+const toggleTotalHover = {
+  color: '#fff'
+}
+
+const totalHover = {
+  transform: 'translateY(0)',
+  borderTopColor: 'transparent'
+}
+
+const TotalScore = ({ scores, ...rest }) => {
+  const [expanded, setExpanded] = useState(false)
+  const [triggered, setTriggered] = useState(false)
+
+  const onToggle = useCallback(() => {
+    setExpanded(!expanded)
+    setTriggered(false)
+  }, [expanded])
+
+  const onTrigger = useCallback(() => {
+    setTriggered(true)
+  }, [])
+
+  return <Flex
+    as={expanded ? 'div' : 'button'}
+    onClick={!expanded? onTrigger : null}
+    direction='column'
+    justify='center'
+    align='center'
+    transition='transform 0.3s ease-out, border-top-color 0.3s ease-out'
+    borderTop='2px solid'
+    borderTopColor={!expanded ? '#06c200' : 'transparent'}
+    borderTopRadius='8px'
+    transform={!expanded && !triggered ? 'translateY(24px)' : 'translateY(0)'}
+    _hover={totalHover}
+    {...rest}
+  >
+    <Flex>
+      <Collapse in={expanded}>
+        <Flex w='420px' maxW='80%' direction='column' m='10px auto 20px auto'>
+          {scores.types.map(({code, name, score}, i, arr) => {
+            return <Flex w='100%' key={code} maxHeight='40px' mb={i !== arr.lenght -1 ? '15px' : null}>
+              <Flex w='20%'>
+                <ChakraImage src={`/img/blog/review/${code}-currency.svg`} />
+              </Flex>
+              <Flex w='50%' justify='flex-start' aling='center'>
+                <Text display='flex' alignItems='center'>{name}</Text>
+              </Flex>
+              <Flex w='30%' justify='flex-end' aling='center'>
+                <Text display='flex' alignItems='center'>{score}</Text>
+              </Flex>
+            </Flex>
+          })}
+        </Flex>
+      </Collapse>
+    </Flex>
+    <Flex w='100%' align='center' justify='center'>
+      <Text fontWeight='bold'>Total Impact:</Text>
+      <Text ml='10px'>{`${scores.total}`}</Text>
+      <Flex
+        as='button'
+        align='center'
+        justify='center'
+        h='100%'
+        ml='20px'
+        transition='color 0.2s linear'
+        _hover={toggleTotalHover}
+        color='#c9c9c9'
+        borderRadius='4px'
+        onClick={onToggle}
+      >
+        <Icon fontSize='1.6rem' as={expanded? CgChevronDoubleDownR : CgChevronDoubleUpR}/>
       </Flex>
     </Flex>
   </Flex>

@@ -1,4 +1,4 @@
-import { Flex, Text, Image as ChakraImage, UnorderedList, ListItem } from '@chakra-ui/react'
+import { Flex, Text, Image as ChakraImage, UnorderedList, ListItem, chakra } from '@chakra-ui/react'
 import { BsCheck2Square, BsListCheck } from 'react-icons/bs'
 import Image from 'next/image'
 import { FaGraduationCap } from 'react-icons/fa'
@@ -6,16 +6,34 @@ import { AiOutlineCode } from 'react-icons/ai'
 import { CgComponents } from 'react-icons/cg'
 import { ImageContribution, ImageWrapper } from 'components/reviews/common'
 import { checkListSx, CurrencyList, evalDir, InfoBox, mapToCheckList, QaList } from 'pages/code-to-money-roadmap'
+import { GiChart } from 'react-icons/gi'
 
-const businessIdeaPoints = [
-  () => <>What are the sustainable competitive advantages of the product?</>,
+const qas = ['SQAs', 'TQAs', 'CQAs', 'Capabilities']
+
+const currencyTypes = [
+  { type: 'Business Opportunity', code: 'bo', color: '#14b7b7' },
+  { type: 'Customer Experience', code: 'cx', color: '#f5bc5b' },
+  { type: 'Productivity', code: 'pr', color: '#64c769' },
+  { type: 'Utilization', code: 'ut', color: '#53329c' },
+  { type: 'Costs', code: 'co', color: '#e75559' },
+]
+
+const strategyPoints = [
+  () => <>Identify the sustainable competitive advantages of the product. <i>Why is it the "best"?</i></>,
   () => <>What are the essential system components to deliver, support and improve them?</>,
   () => <>Which are the critical software quality attributes in delivering and keeping them?</>,
   () => <>Who are the targets of the current strategic goals?</>,
-  () => <>What are the required technical capabilities to reach them? <br /> Define it regarding: resource usage, language support, presence on target platforms, legal and standards compliance</>,
+  () => <>What are the required technical capabilities to reach them? Define it regarding:
+    <chakra.ul pl='20px'>
+      <li>scale of workload and the necessary system resources to meet it</li>
+      <li>language and payment support</li>
+      <li>requirements to be present on the target platforms</li>
+      <li>technical factors of legal and standards compliance</li>
+    </chakra.ul>
+  </>,
 ]
 
-export default function Strategy() {
+export default function Strategy({ updateScore = null}) {
   return (
     <>
       <ImageWrapper>
@@ -27,16 +45,16 @@ export default function Strategy() {
       <ImageContribution><a href='https://www.freepik.com/photos/people' target='_blank'>People photo created by tirachardz - www.freepik.com</a></ImageContribution>
       <InfoBox infoBoxHeader='Checklist' expanded border='1px solid #e8e8e8' borderRadius='xl' bg={'#e8e8e859'} icon={BsCheck2Square} boxShadow={'xl'} m={'50px 0 50px 0'}>
         <Flex minW='100%' direction='column' align='flex-start' justify='center' sx={checkListSx}>
-          {businessIdeaPoints.map(mapToCheckList)}
+          {strategyPoints.map(mapToCheckList)}
         </Flex>
       </InfoBox>
       <InfoBox infoBoxHeader='Tech evaluation' border='3px solid #e8e8e8' borderRadius='xl' bg={'#e8e8e859'} icon={BsListCheck} mb={'20px'}>
         <Flex minW='100%' direction={evalDir} align='flex-start' justify='space-between'>
-          <QaList types={['SQAs', 'Capabilities']} />
-          <CurrencyList type='Business Opportunity' code='bo' />
+          <QaList types={qas} />
+          <CurrencyList types={currencyTypes} updateScore={updateScore}/>
         </Flex>
       </InfoBox>
-      <InfoBox infoBoxHeader='Components of a business strategy' border='3px solid #98a4f5' borderRadius='xl' bg={'#f2f3ff'} color={'#485bdb'} icon={CgComponents} mb={'20px'}>
+      <InfoBox infoBoxHeader='The building blocks of a business plan' border='3px solid #98a4f5' borderRadius='xl' bg={'#f2f3ff'} color={'#485bdb'} icon={CgComponents} mb={'20px'}>
         <Flex minW='100%' direction='column'>
           <Text fontWeight='bold'>DESCRIPTION: <Text fontWeight='400' as='span'>The defined scope, values and aims of the organization for a given time period, regarding the outcomes over the following:</Text></Text>
           <UnorderedList mt='20px'>
@@ -82,18 +100,40 @@ export default function Strategy() {
             concerns but if your IT skills and capabilities are limited in any way you might
             have to align your goals with them.
           </Text>
-          <Text mt='15px'>
+          <Text mt='10px'>
             If a scientific project you want to develop requires a supercomputer but you 
             can't get access to one you need to rethink your goals/product ideas. 
             (or work on getting founding, networking, etc... to alleviate the issue)
           </Text>
-          <Text mt='15px'>
+          <Text mt='10px'>
             On the other hand, the targeted people and scope of operation determines
             many quality attributes about the software the codebase and the processes
             alike. Technically these can be inferred: Scale of workload,
             Language support, Platform support, Law and standards compliance
             even some of the Functionality. 
           </Text>
+        </Flex>
+      </InfoBox>
+      <InfoBox infoBoxHeader="Revenue and cost factors" border='3px solid #f9c16c' borderRadius='xl' bg={'#fffdf2'} color={'#87550b'} icon={GiChart} mb={'20px'}>
+        <Flex minW='100%' direction={evalDir} justify='space-between'>
+          <Flex direction='column' w='calc(50% - 10px)' justify='flex-start'>
+            <Text fontWeight='bold'>Revenue</Text>
+            <Text>
+              Why do the users love the product?<br />
+              Why do they prefer it over the competition?<br />
+              How will you keep them happy long term?
+            </Text>
+          </Flex>
+          <Flex direction='column' w='calc(50% - 10px)' justify='flex-start'>
+            <Text fontWeight='bold'>Costs</Text>
+            <Text>
+              What's the budget for realizing the strategy?<br />
+              Identify the cost factors in implementing the strategy
+              and make sure to understand their contribution
+              to the revenue made by the product. If needed
+              balance them using these two factors.
+            </Text>
+          </Flex>
         </Flex>
       </InfoBox>
     </>
