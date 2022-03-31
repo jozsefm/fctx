@@ -25,7 +25,7 @@ const SEO = {
         url: 'https://www.fullcontextdevelopment.com/img/hotlink-ok/share.png',
         width: 1600,
         height: 900,
-        alt: 'Full Contest Software Development',
+        alt: 'Full Context Software Development',
         type: 'image/png',
       },
     ],

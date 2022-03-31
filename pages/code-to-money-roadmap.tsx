@@ -31,11 +31,11 @@ const roadmapSEO = {
     type: 'article',
     images: [
       {
-        url: 'https://www.fullcontextdevelopment.com/img/hotlink-ok/cmr-share.jpg',
+        url: 'https://www.fullcontextdevelopment.com/img/hotlink-ok/cmrShare.png',
         width: 1600,
         height: 900,
         alt: "Code to Money Roadmap - The programmers' interactive guide to maximize revenue and minimize costs",
-        type: 'image/jpeg',
+        type: 'image/png',
       },
     ],
   }
