@@ -99,8 +99,8 @@ export default function RemixVsNext() {
           Hi there,
         </PostHeading>
         <Paragraph>
-          You seems to found an article just in the making! I hope you were eagerly looking around and stumbled into it.
-          I'm working hard to get this out soon! Consider subscribing to the newletter to avoid missing it out!
+          I see what you did there! You found an article just in the making. I know many people are looking forward to it.
+          I'm working hard to get this out soon! Consider subscribing to the newsletter to get notified when it's ready!
         </Paragraph>
         <PostFooter />
       </>
