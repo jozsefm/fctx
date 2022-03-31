@@ -24,9 +24,7 @@ const implPoints = [
   () => <>How easy is it to define and enforce common coding and formatting conventions on your project? How do the ecosystem of the tech stack you use support these?</>,
   () => <>How's the documentation? Both for 3rd party and for your internal tools. What's their quality?</>,
   () => <>Is there support to automate the documentation and report generation for newly created code? Document what enables it.</>,
-  () => <>Identify the level of community support for the common issues you can face while working with the tools. Include the quality of the available training material when relevant.</>,
-  () => <>How will your design decisions affect the different workflows? Will it change how you do implementation, QA, releasing or operation?</>,
-  () => <>If yes, identify how will they infuelnce the performance of these processes. What can you do to avoid degradation or even to create improvements?</>,
+  () => <>Identify the level of community support for the common issues you can face while working with the tools. Include the quality of the available training material when relevant.</>
 ]
 
 export default function Implementation({ updateScore = null}) {

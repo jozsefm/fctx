@@ -24,11 +24,11 @@ const strategyPoints = [
   () => <>Which are the critical software quality attributes in delivering and keeping them?</>,
   () => <>Who are the targets of the current strategic goals?</>,
   () => <>What are the required technical capabilities to reach them? Define it regarding:
-    <chakra.ul pl='20px'>
-      <li>scale of workload and the necessary system resources to meet it</li>
-      <li>language and payment support</li>
-      <li>requirements to be present on the target platforms</li>
-      <li>technical factors of legal and standards compliance</li>
+    <chakra.ul pl='20px' mt='10px'>
+      <li>Scale of the workload and the necessary system resources to meet it</li>
+      <li>Language and payment support</li>
+      <li>Requirements to be present on the target platforms</li>
+      <li>Technical factors of legal and standards compliance</li>
     </chakra.ul>
   </>,
 ]

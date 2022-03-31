@@ -24,12 +24,13 @@ const prodPoints = [
   () => <>Consider the whole lifetime of the project. How will the tech stack and system design keep up those quality attributes over time?</>,
   () => <>What external dependencies do you have? (3rd party solutions, APIs provided by other teams, SaaS, etc...)</>,
   () => <>How do these affect the quality attributes of the software you create? What can you do to improve them?</>,
-  () => <>Identify the possible design limitations imposed by the current system.</>,
+  () => <>Identify the possible architectural design limitations imposed by the current system.</>,
   () => <>Can you efficiently implement the planned features and non-functional requirements with the current setup? If not how can you improve the situation? Think about extendibility and maintainability.</>,
   () => <>How easy it is to understand your existing codebase? How will the current changes affect it? Is it worth it?</>,
   () => <>How easy it is to modify and extend your codebase? How will the current changes affect it? Is it worth it?</>,
   () => <>How will your design decisions affect the different workflows? Will it change how you do implementation, QA, releasing or operation?</>,
   () => <>If yes, identify how will they infuelnce the performance of these processes. What can you do to avoid degradation or even to create improvements?</>,
+  () => <>How uniform is your development process? Are there differences or redundancies between the different units of the organization working on similar goal? How will the change affect this?</>,
 ]
 
 export default function Design({ updateScore = null}) {

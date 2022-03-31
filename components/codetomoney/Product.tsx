@@ -18,7 +18,8 @@ const currencyTypes = [
 ]
 
 const prodPoints = [
-  () => <>Identify the limitations of what's possible or efficient to design with the used/planned tech stack? Find what's quick and easy to implement and what's hard. The most common bottlenecks are data access and the contents of the UI libraries/design systems.</>,
+  () => <>Identify the limitations of what's possible or efficient to design with the used/planned tech stack.</>,
+  () => <>Find what's quick and easy to implement and what's hard. The most common bottlenecks are data access and the contents of the UI libraries/design systems.</>,
   () => <>Who should know about these limitation from the decision makers of this stage? Share this knowledge with them.</>,
   () => <>Based on the specific feature ideas and user characteristics defined at this stage, identify what further software and technology quality attributes our solutions should deliver.</>,
 ]

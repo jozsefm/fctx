@@ -18,11 +18,11 @@ const currencyTypes = [
 ]
 
 const orgPoints = [
-  () => <>Identify the technical aspects of your company- and engineering cultures.</>,
-  () => <>How do they support the delivery of successful products?</>,
-  () => <>How does your established/planned development process influence those aspects?</>,
-  () => <>Identify the key technical components of the project and the development process that influence employee engagement. How will the change affect them?</>,
-  () => <>How experienced are the developers in working with the current/planned tools and techniques? How will the changes affect them?</>,
+  () => <>Identify the technical elements of your company- and engineering cultures. (What are the tools or work methodologies that the developers love to use, etc...)</>,
+  () => <>Are these aligned with the delivery of successful products?</>,
+  () => <>How does your established/planned development process influence those elements?</>,
+  () => <>Identify the key technical components of the tech stack and the development process that influence employee engagement on your project.</>,
+  () => <>How experienced are the developers in working with the current/planned tools and techniques?</>,
   () => <>How do the used/planned tools and technologies affect the utilization of the workforce?</>,
   () => <>Identify if there are technology specific dependencies of the integrations between task management tools and the build/delivery toolchain.</>,
   () => <>Identify if there are dependencies between your technology stack and the effectiveness of other organizational processe. (HR, hiring, financial decision making, etc...)</>,

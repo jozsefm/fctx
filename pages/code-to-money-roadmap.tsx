@@ -17,6 +17,7 @@ import Scrollbars from 'rc-scrollbars'
 import { GiChart } from 'react-icons/gi'
 import Zoom from 'react-medium-image-zoom'
 import 'react-medium-image-zoom/dist/styles.css'
+import Exchange from 'components/codetomoney/Exchange'
 
 const roadmapSEO = {
   title: "Code To Money Roadmap Guide • Full Context Development",
@@ -97,7 +98,7 @@ export const evalDir: any = {
 
 const featureImgW: any = {
   base: '100%',
-  md: '32%'
+  md: '49%'
 }
 
 const desktopDisplay: any = {
@@ -419,12 +420,12 @@ export default function CodeToMoneyTool() {
               This is an interactive tool to help software engineers in identifying and estimating the financial consequences of their technical decisions.
             </Text>
             <Text mt='10px'>
-              It's also an educational material detailing how the creation and delivery of software products create revenue and costs, in detail, from the ground up.
+              It's also an educational material detailing how the creation and delivery of a software product generates revenue and costs, in detail, from the ground up.
             </Text>
             <Text mt='10px'>
-              <b><i>Please keep in mind this is also pretty much a work-in-progress.</i></b> What you currently see is more like a prototype than a finished product.
+              <b><i>Please keep in mind this is also a work-in-progress.</i></b> What you currently see is more like a prototype than a finished product.
             </Text>
-            <Text mt='20px' fontWeight='800'>
+            <Text mt='30px' fontWeight='800'>
               WHY SHOULD YOU USE IT?
             </Text>
             <Text mt='10px'>
@@ -441,7 +442,7 @@ export default function CodeToMoneyTool() {
               Those are your only goals.
             </Quote>
             <Text>
-              Not started out becuse of this quote but I spent my last 2 years with identifying the exact ways how we can do just that.
+              I spent my last 2 years with identifying the exact ways how we can do just that. (Insipred by other reasons.)
               I wanted to share the gist of it with everyone for free. This <b>"Code To Money Roadmap"</b> contains the essence of my book <InternalLink newTab href='/'>Full Context Software Development</InternalLink> to
               help every software engineer with:
               <chakra.ul pl='20px' my='15px'>
@@ -450,20 +451,30 @@ export default function CodeToMoneyTool() {
               </chakra.ul>
               I believe a programmer-focused, practical and complete overview of this topic has never been done before.
             </Text>
-            <Text mt='20px' fontWeight='800'>
+            <Text mt='30px' fontWeight='800'>
               HOW DOES IT WORK?
             </Text>
             <Text mt='10px'>
+              <b>Usage</b>: The main purpose of this tool is to help you with making tech-decisions. The first step is to identify how things work in your given situation.
+              The chekclists help with doing that without missing anything. Fill out what's relevant for the thing you are evaluating. Second is to identify the impact of the change.
+              The evaluation tool gives structured guidance in how to do that at each stage. Identify the influence of the change over the elements in the checklist with that.
+            </Text>
+            <Text mt='20px'>
               <b>Disclaimer</b>: If you are like me, a lot of these things will feel boring, especially the first 5 stages, you are free to skip any parts. Even
               when you are using it seriously, most of the stuff won't be relevant, so don't bother with completing everything.
             </Text>
             <Text mt='10px'>
-              We will follow how money turns into code and then how code turns into money. There are two components of the process that need some introduction.
+              We will follow how money turns into code and then how code turns into money through the extended software development lifecycle.
+              There are two components of the process that need some introduction.
             </Text>
-            <Text mt='10px'>
+            <Text mt='20px'>
               <b>1. The structure of the application</b>: It's very basic stuff. The main components are the following:
             </Text>
-            <Flex mt='10px' direction={evalDir}>
+            <Text mt='10px'>
+              You will find 4 different types of explanations at each stage. They describe what is the function of the current step and what are
+              the connection points between it, the financial results and the developers' responsibilities. 
+            </Text>
+            <Flex mt='10px' direction={evalDir} wrap='wrap'>
               <Flex direction='column' w={featureImgW}>
                 <Flex p='20px 0' minH='159px' display={mobileDisplay}>
                   <Zoom zoomMargin={10}>
@@ -487,14 +498,14 @@ export default function CodeToMoneyTool() {
                 </Flex>
                 <Flex fontSize='0.9rem'>
                   <Text pl='10px'>
-                    <b>The checklist</b>: The factors that have any kind of influence over the
-                    financial performance and technical considerations. Define them to see the full impact
+                    <b>The checklist</b>: The practical factors from the given stage that have influence over
+                    financial performance and also the technical considerations. Define them to see the full impact
                     of the ideas you are evaluating.
                   </Text>
                 </Flex>
               </Flex>
               <Flex direction='column' w={featureImgW}>
-              <Flex p='20px 0' minH='159px' display={mobileDisplay}>
+                <Flex p='20px 0' minH='159px' display={mobileDisplay}>
                   <Zoom zoomMargin={10}>
                     <Img
                       borderRadius='lg'
@@ -522,7 +533,7 @@ export default function CodeToMoneyTool() {
                 </Flex>
               </Flex>
               <Flex direction='column' w={featureImgW}>
-              <Flex p='20px 0' minH='159px' display={mobileDisplay}>
+                <Flex p='20px 0' minH='159px' display={mobileDisplay}>
                   <Zoom zoomMargin={10}>
                     <Img
                       borderRadius='lg'
@@ -545,19 +556,43 @@ export default function CodeToMoneyTool() {
                 <Flex fontSize='0.9rem'>
                   <Text pl='10px'>
                     <b>The business impact graph</b>: The somewhat simplified, visual representation of how the currencies turn into financial results.
-                    It's live updated with the point you assign.
+                    It's live updated with the points you assign.
+                  </Text>
+                </Flex>
+              </Flex>
+              <Flex direction='column' w={featureImgW}>
+                <Flex p='20px 0' minH='182px' display={mobileDisplay}>
+                  <Zoom zoomMargin={10}>
+                    <Img
+                      borderRadius='lg'
+                      alt=""
+                      src="/img/roadmap/totals.png"
+                      width="250px"
+                    />
+                  </Zoom>
+                </Flex>
+                <Flex p='20px' maxH='182px' display={desktopDisplay}>
+                  <Zoom zoomMargin={100}>
+                    <Img
+                      borderRadius='lg'
+                      alt=""
+                      src="/img/roadmap/totals.png"
+                      width="159px"
+                    />
+                  </Zoom>
+                </Flex>
+                <Flex fontSize='0.9rem'>
+                  <Text pl='10px'>
+                    <b>The total score</b>: As you go around and gather currencies you will be able to see a summary of the total score here.
+                    Toggle it by hovering/tapping on the small bar at the bottom of the screen then on the up/down arrow.
                   </Text>
                 </Flex>
               </Flex>
             </Flex>
-            <Text mt='10px'>
-              You will also find 4 different types of explanations at each stage. They descibe what is the function of the current step and what are
-              the connection points between it, the financial results and the developers responsibilities. 
-            </Text>
             <Text mt='20px'>
               <b>2. The basics of the full context framework</b>: On the highest level it's only concerned with 5 things.
-              In the book I call them the <ExternalLink href='/book/chapter-2#658c459131154aa682fa637120e0db8f'>Financial API</ExternalLink> but
-              in terms of this roadmap these are the "5 currencies".
+              In the book I call them the <ExternalLink href='/book/chapter-2#658c459131154aa682fa637120e0db8f'>Financial API</ExternalLink>,
+              here I use the name: the "5 currencies".
               These are the factors we are trying to "collect" as we walk the code-to-money road that we can "exchange" for inceased revenue and reduced costs.
               This is an all encompassing set, every financial consequence of our actions can be derived from them.
             </Text>
@@ -813,6 +848,37 @@ export default function CodeToMoneyTool() {
                 Stage 5: Product Design
               </PostHeading>
               {designWithScoreUpdater}
+              <Exchange title='Money to Code Exchange' color='#affdaf' borderColor={'#20e920'} textColor={'#0d6b0d'} image='/img/roadmap/money.svg'>
+                <>
+                  <Text w='100%' textAlign='center' fontWeight='500'>The following currencies are convertible at the next 2 steps:</Text>
+                  <Flex w='100%' justify='center' mt='20px'>
+                    <ChakraImage w='50px' mr='50px' h='auto' src={`/img/blog/review/pr-currency.svg`}/>
+                    <ChakraImage w='50px' mr='50px' h='auto' src={`/img/blog/review/ut-currency.svg`}/>
+                    <ChakraImage w='50px' h='auto' src={`/img/blog/review/co-currency.svg`}/>
+                  </Flex>
+                  <Text w='100%' mt='20px' fontWeight='500'>
+                    You can improve the financial results by minimizing the money
+                    needed to produce the software without compromising on 
+                    functionality, quality, speed of delivery or in general the profit.
+                  </Text>
+                  <Text w='100%' mt='20px' fontWeight='500'>
+                    That includes using the right the programming tools, system 
+                    architecture and infrastructure so you can deliver an experience
+                    providing customer satisfaction in the most efficient and 
+                    cost effective manner.
+                  </Text>
+                  <Text w='100%' mt='20px' fontWeight='500'>
+                    Everything up till implementation is about identifying what are the
+                    required quality attributes to satisfy the customers and finding the
+                    tools that deliver them with the lowest cost.
+                  </Text>
+                  <Text w='100%' fontWeight='500'>
+                    This also involves setting up the work processes in a way that
+                    enables shipping the software with minimal wage and operational
+                    costs.
+                  </Text>
+                </>
+              </Exchange>
               <PostHeading id='software' mt={stageMt} maximalW>
                 Stage 6: Sofware Design
               </PostHeading>
@@ -821,6 +887,34 @@ export default function CodeToMoneyTool() {
                 Stage 7: Implementation & QA
               </PostHeading>
               {implementationWithScoreUpdater}
+              <Exchange title='Code to Money Exchange' color='#afd7fd' borderColor={'#207ee9'} textColor={'#165b9b'} image='/img/roadmap/code.svg'>
+                <>
+                  <Text w='100%' textAlign='center' fontWeight='500'>The following currencies are convertible at the next 3 steps:</Text>
+                  <Flex w='100%' justify='center' mt='20px'>
+                    <ChakraImage w='50px' mr='50px' h='auto' src={`/img/blog/review/bo-currency.svg`}/>
+                    <ChakraImage w='50px' h='auto' src={`/img/blog/review/cx-currency.svg`}/>
+                  </Flex>
+                  <Text w='100%' mt='20px' fontWeight='500'>
+                    The code should be written in a way that supports the following
+                    points through implementing the right quality attributes:
+                  </Text>
+                  <Text w='100%' mt='20px' fontWeight='500'>
+                    <chakra.ul pl='20px'>
+                      <li>The product is aligned with the user needs and preferences.</li>
+                      <li>It's engaging and useful.</li>
+                      <li>Focused and polished, attention to details.</li>
+                      <li>Development priorities are aligned with the product's focus and main values</li>
+                      <li>It's stable, performant, has minimal blocking time, in general usage is undisturbed.</li>
+                      <li>It's released at a rate that is preferred by the customers.</li>
+                      <li>It reacts quickly to the changing market and user needs.</li>
+                      <li>That's why we need to see usage trends and insights, and be able to rapidly develop and ship high quality software.</li>
+                      <li>Consistently offers a better solution than the competition.</li>
+                      <li>Has a great community and encourages interaction and participation.</li>
+                      <li>It's accompanied by stellar support enhanced by collecting internal (logging) and user feedback as much as possible. (hopefully ethically)</li>
+                    </chakra.ul>
+                  </Text>
+                </>
+              </Exchange>
               <PostHeading id='delivery' mt={stageMt} maximalW>
                 Stage 8: Delivery
               </PostHeading>
@@ -1145,6 +1239,17 @@ const QaItem = ({ text, onRemove }) => {
   </Flex>
 }
 
+const scoreSx = {
+  '.chakra-button': {
+    fontSize: '0.55rem !important'
+  },
+  '@media screen and (min-width: 48em)': {
+    '.chakra-button': {
+      fontSize: '0.75rem !important'
+    },
+  }
+}
+
 const ImpactScore = ({ totals, setTotals, type, ...rest }) => {
   const handleImpactChange = useCallback((change) => {
     setTotals({
@@ -1158,7 +1263,7 @@ const ImpactScore = ({ totals, setTotals, type, ...rest }) => {
     return [-1, 1, -10, 10, -100, 100, -1000, 1000].map((change) => () => handleImpactChange(change))
   }, [handleImpactChange])
 
-  return <ButtonGroup size='xs' isAttached variant='outline' {...rest}>
+  return <ButtonGroup size='xs' isAttached variant='outline' sx={scoreSx} {...rest}>
     <Button mr='-px' onClick={impactChangers[1]}>1</Button>
     <IconButton aria-label='Increase by 1' icon={<Icon as={BiPlus}/>} onClick={impactChangers[1]}/>
     <IconButton aria-label='Decrease by 1' icon={<Icon as={BiMinus}/>} onClick={impactChangers[0]}/>
@@ -1247,6 +1352,7 @@ export const CurrencyList = ({ types, updateScore = null }) => {
       <Flex w='auto' userSelect='none'>
         {types.map(({ type, code, color }, i, arr) => {
           return <Text
+            key={type + i}
             as='button'
             mb='10px'
             fontWeight='600'
@@ -1265,8 +1371,8 @@ export const CurrencyList = ({ types, updateScore = null }) => {
         })}
       </Flex>
     </Scrollbars>
-    {types.map(({ type }) => {
-      return (<Flex key={type} w='100%' direction='column' display={type === activeType? 'flex' : 'none'}>
+    {types.map(({ type }, i) => {
+      return (<Flex key={type + i} w='100%' direction='column' display={type === activeType? 'flex' : 'none'}>
         <Flex mb='10px' minW='100%' direction='column' align='flex-start'>
           <Flex direction='column' w='100%'>
             <Textarea placeholder={`Describe how it influences ${type}`} minH='60px' size='sm' ref={inputRefs[type]} />
@@ -1278,8 +1384,8 @@ export const CurrencyList = ({ types, updateScore = null }) => {
             <Button size='sm' p='10px' ml='20px' onClick={onAdds[type]} _hover={btnHoverStyle}><Icon as={VscAdd} />Add</Button>
           </Flex>
         </Flex>
-        {lists[type].map(({ text, total }) => {
-          return <CurrencyItem key={text} text={text} total={total} onRemove={() => {
+        {lists[type].map(({ text, total }, i) => {
+          return <CurrencyItem key={text + i} text={text} total={total} onRemove={() => {
             const ii = lists[type].findIndex((item) => item.text === text)
             console.log(lists[type][ii])
             updateScore({ code: getTypeCode(type), value: -1 * lists[type][ii].total })

@@ -4,7 +4,7 @@ import { heartbeat } from 'lib/services/sessionClientService'
 import { useRouter } from 'next/router'
 import { useContext, useEffect } from 'react' 
 
-const skipPath = ['/roadmap', '/legal', '/blog', '/faq', '/support', '/signup', '/pricing', '/access-link', '/limit']
+const skipPath = ['/code-to-money-roadmap', '/legal', '/blog', '/faq', '/support', '/signup', '/pricing', '/access-link', '/limit']
 
 export default function LocalSession({ children }) {
   const { setLoggedIn, setLoggedOut } = useContext(UserContext)

@@ -18,7 +18,7 @@ const currencyTypes = [
 ]
 
 const prodPoints = [
-  () => <>Identify the existing/possible integrations between the tech stack and the design tools to help increase the efficiency of the process.</>,
+  () => <>Identify the existing/possible integrations between the tech stack and the design tools that help to increase the efficiency of the process.</>,
   () => <>Are there related organizational units where similar work is done? Can you reuse or integrate their components? Are the tech stacks compatible to allow it? If not would it be worth the effort to align them?</>,
   () => <>Build vs buy. Identify the cases when it's better to simply use/buy a premade component library, design system, template or a visual design. It's a collaborative question for development and design.</>,
 ]
