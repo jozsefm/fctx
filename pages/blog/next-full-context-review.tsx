@@ -71,6 +71,10 @@ const nextToCItems = [
     href: '#about',
     name: 'What else is left to be written about Next.js?'
   },
+  {
+    href: '#core-design',
+    name: 'The core design of Next.js'
+  },
 ]
 
 export default function RemixReview() {
@@ -347,14 +351,32 @@ export default function RemixReview() {
             It's like a meta-review where I document the most important concerns you have to keep in mind while working with a given tool.
           </Text>
           <Text mt='15px'>
-            <b>So what about this article?</b> You will learn all the nitty-gritty, technical details of Next.js
-            that will influence the financial performance of your project short-, mid- and long-term.
-            And we will identify the characteristics of the cases where this framework is not your best option.
+            <b>So what about this article?</b> Besides all of the above, you will learn every nitty-gritty, technical detail of Next.js
+            that will influence the financial performance of your projects, short-, mid- and long-term.
+            These are the factors you should get right on a Next.js project in order to maximize profits. <br/>
+            // TODO<br/>
+            // Detail how to save costs on Vercel! <br/>
+            I will put the influence of Next into numbers and show you the exact business metrics and mechanism how it leads to
+            increased revenue and reduced costs.
           </Text>
         </Paragraph>
+        <PostHeading id='core-design'>
+          The core design of Next.js
+        </PostHeading>
         <Paragraph minorNext>
-          And I do mean it. If you can find an article that's better in these regards, published before this post goes online,
-          I will take down this review and instead put a link to that material in here and to your personal site/profile. Let me know!
+          <b>What I'm not going to do</b>: is a boring introduction to the basics of Next. Here we only care about the core technical
+          design of the framework. I will discuss the building blocks that are relevant in identifying its <b>influence</b> over the real-life outcomes of using it.
+          Right after a very short look back on why does is exist in the first place. <i>(it's relevant)</i>
+          <Text mt='15px'>
+            <b>How it all started</b>: Do you remember the days (OK, years...) around 2015 when JavaScript fatigue was in full swing? New frameworks and build tooling were
+            constantly popping into existence. People memed about choosing a project setup taking a full month. That was the environment where Next.js was born as an answer to these problems. 
+          </Text>
+          <Text mt='15px'>
+            And to one more fundamental issue.
+            People realized that SPAs are not great for SEO but still wanted to use them for many valid reasons.
+            SSR was "invented" to save the day (in the context of SPAs), but it was extremly difficulty to
+            set it up on a React project. Not to mention in combination with the myriad other necessary tools. <i>(Looking at you CSS-in-JS)</i>
+          </Text>
         </Paragraph>
         {Meme}
         {/* <PostHeading id='remix'>
