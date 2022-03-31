@@ -931,7 +931,7 @@ const textToggleMw = {
 
 const textToggleMh = {
   base: '90px',
-  md: 'none'
+  md: '0'
 }
 const textToggleRight = {
   base: '0',

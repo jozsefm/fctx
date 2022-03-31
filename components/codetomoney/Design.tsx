@@ -8,7 +8,7 @@ import { ImageContribution, ImageWrapper } from 'components/reviews/common'
 import { checkListSx, CurrencyList, evalDir, InfoBox, mapToCheckList, QaList, revCostLineW, revCostMb } from 'pages/code-to-money-roadmap'
 import { GiChart } from 'react-icons/gi'
 
-const qas = ['SQAs', 'TQAs', 'CQAs', 'CAPs']
+const qas = ['SQAs', 'TQAs', 'CQAs', 'PQAs', 'CAPs']
 
 const currencyTypes = [
   { type: 'Customer Experience', code: 'cx', color: '#f5bc5b' },
