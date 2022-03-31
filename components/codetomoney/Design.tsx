@@ -5,10 +5,10 @@ import { FaGraduationCap } from 'react-icons/fa'
 import { AiOutlineCode } from 'react-icons/ai'
 import { CgComponents } from 'react-icons/cg'
 import { ImageContribution, ImageWrapper } from 'components/reviews/common'
-import { checkListSx, CurrencyList, evalDir, InfoBox, mapToCheckList, QaList } from 'pages/code-to-money-roadmap'
+import { checkListSx, CurrencyList, evalDir, InfoBox, mapToCheckList, QaList, revCostLineW, revCostMb } from 'pages/code-to-money-roadmap'
 import { GiChart } from 'react-icons/gi'
 
-const qas = ['SQAs', 'TQAs', 'CQAs', 'Capabilities']
+const qas = ['SQAs', 'TQAs', 'CQAs', 'CAPs']
 
 const currencyTypes = [
   { type: 'Customer Experience', code: 'cx', color: '#f5bc5b' },
@@ -26,7 +26,7 @@ const prodPoints = [
 export default function Design({ updateScore = null}) {
   return (
     <>
-      <ImageWrapper overlay='#00000066'>
+      <ImageWrapper overlay='#00000066' maximalW>
         <Image priority layout='fill' src='/img/blog/remix/design2.jpg' objectFit='cover' objectPosition='0 0'/>
         <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px' align='center'>
           <ChakraImage className='svg' width='90px' height='90px' src='/img/blog/remix/design.svg' />
@@ -38,7 +38,7 @@ export default function Design({ updateScore = null}) {
           {prodPoints.map(mapToCheckList)}
         </Flex>
       </InfoBox>
-      <InfoBox infoBoxHeader='Tech evaluation' border='3px solid #e8e8e8' borderRadius='xl' bg={'#e8e8e859'} icon={BsListCheck} mb={'20px'}>
+      <InfoBox infoBoxHeader='Tech evaluation' expanded border='3px solid #e8e8e8' borderRadius='xl' bg={'#e8e8e859'} icon={BsListCheck} mb={'20px'}>
         <Flex minW='100%' direction={evalDir} align='flex-start' justify='space-between'>
           <QaList types={qas} />
           <CurrencyList types={currencyTypes} updateScore={updateScore}/>
@@ -90,14 +90,14 @@ export default function Design({ updateScore = null}) {
       </InfoBox>
       <InfoBox infoBoxHeader="Revenue and cost factors" border='3px solid #f9c16c' borderRadius='xl' bg={'#fffdf2'} color={'#87550b'} icon={GiChart} mb={'20px'}>
         <Flex minW='100%' direction={evalDir} justify='space-between'>
-          <Flex direction='column' w='calc(50% - 10px)' justify='flex-start'>
+          <Flex direction='column' w={revCostLineW} justify='flex-start' mb={revCostMb}>
             <Text fontWeight='bold'>Revenue</Text>
             <Text>
               What are the preferences of your users about the look & feel of the product?<br />
               How can you WOW them? (exceed their expectations)
             </Text>
           </Flex>
-          <Flex direction='column' w='calc(50% - 10px)' justify='flex-start'>
+          <Flex direction='column' w={revCostLineW} justify='flex-start'>
             <Text fontWeight='bold'>Costs</Text>
             <Text>
               Shoul we build a custom design system or buy premade designs?<br />

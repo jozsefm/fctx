@@ -1,4 +1,4 @@
-import { Flex, Text, Icon, Collapse, useDisclosure, Box, Image as ChakraImage, SkeletonText, Checkbox, Textarea, Input, Button, ButtonGroup, IconButton, UnorderedList, ListItem, chakra } from '@chakra-ui/react'
+import { Flex, Text, Icon, Collapse, useDisclosure, Box, Img, Image as ChakraImage, SkeletonText, Checkbox, Textarea, Input, Button, ButtonGroup, IconButton, UnorderedList, ListItem, chakra, Heading } from '@chakra-ui/react'
 import { ExternalLink, ImageContribution, ImageWrapper, InternalLink } from 'components/reviews/common'
 import { NextSeo } from 'next-seo'
 import { BsCheck2Square, BsInfoCircle, BsListCheck } from 'react-icons/bs'
@@ -15,24 +15,25 @@ import { CgChevronDoubleDownR, CgChevronDoubleUpR, CgCloseO, CgComponents } from
 import { BiMinus, BiPlus } from 'react-icons/bi'
 import Scrollbars from 'rc-scrollbars'
 import { GiChart } from 'react-icons/gi'
-
+import Zoom from 'react-medium-image-zoom'
+import 'react-medium-image-zoom/dist/styles.css'
 
 const roadmapSEO = {
-  title: "Code To Money Roadmap Checklist • Full Context Development",
-  description: "",
+  title: "Code To Money Roadmap Guide • Full Context Development",
+  description: "The programmers' interactive guide to making tech decisions that maximize revenue and minimize costs",
   canonical: 'https://www.fullcontextdevelopment.com/code-to-money',
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com/code-to-money',
-    title: '',
-    description: "",
-    site_name: 'Code To Money Roadmap Checklist • Full Context Development',
+    title: 'Code To Money Roadmap Guide',
+    description: "The programmers' interactive guide to making tech decisions that maximize revenue and minimize costs",
+    site_name: 'Full Context Development',
     type: 'article',
     images: [
       {
-        url: '',
+        url: 'https://www.fullcontextdevelopment.com/img/hotlink-ok/cmr-share.jpg',
         width: 1600,
         height: 900,
-        alt: '',
+        alt: "Code to Money Roadmap - The programmers' interactive guide to maximize revenue and minimize costs",
         type: 'image/jpeg',
       },
     ],
@@ -45,18 +46,25 @@ const marginTop = {
 const marginBottom = {
   base: '100px'
 }
-const paddingTops = ['176px !important', '120px !important', '82px !important', '91px !important']
+const paddingTops = ['65px !important', '65px !important', '91px !important', '91px !important']
 const layoutMW: any = {
   base: '100%',
-  md: '790px',
+  md: '760px',
+  lg: '790px',
 }
 const layoutW: any = {
   base: '100%'
 }
 const layoutM: any = {
-  base: '0 20px',
+  base: '0',
   md: '0 auto',
 }
+
+const layoutP: any = {
+  base: '0 5%',
+  md: '0',
+}
+
 const titleFs = { base: '1.5rem', md: '1.8rem' }
 const sloganFs = { base: '0.9rem', md: '0.9rem' }
 const instructionsMt = { base: '50px' }
@@ -85,6 +93,37 @@ export const checkListSx = {
 export const evalDir: any = {
   base: 'column',
   md: 'row'
+}
+
+const featureImgW: any = {
+  base: '100%',
+  md: '32%'
+}
+
+const desktopDisplay: any = {
+  base: 'none',
+  md: 'inline-flex'
+}
+
+const mobileDisplay: any = {
+  base: 'inline-flex',
+  md: 'none',
+}
+
+const secondaryAltFs = ['2.2rem', '2.7rem', '2.5rem', '2.5rem']
+const secondaryAltLh = ['2.8rem', '3.1rem', '3rem', '2.9rem']
+
+const calloutFs = ['2rem', '2.5rem', '2.2rem', '2.2rem']
+const calloutLh = ['2.6rem', '2.9rem', '2.7rem', '2.7rem']
+
+export const revCostLineW: any = {
+  base: '100%',
+  md: 'calc(50% - 10px)',
+}
+
+export const revCostMb: any = {
+  base: '20px',
+  md: '0',
 }
 
 const infoIcon = () => <Icon as={BsInfoCircle} mr='10px' color='#50a35e' />
@@ -129,6 +168,7 @@ const businessIdeaPoints = [
 ]
 
 const getTypeIndex = (code) => code === 'bo' ? 0 : code === 'cx' ? 1 : code === 'pr' ? 2 : code === 'ut' ? 3 : 4 
+const getTypeCode = (type) => type === 'Business Opportunity' ? 'bo' : type === 'Customer Experience' ? 'cx' : type === 'Productivity' ? 'pr' : type === 'Utilization' ? 'ut' : 'co'
 
 export default function CodeToMoneyTool() {
   const [ Strategy, setStrategy ] = useState(null) 
@@ -141,6 +181,8 @@ export default function CodeToMoneyTool() {
   const [ Operation, setOperation ] = useState(null)
   const [ Feedback, setFeedback ] = useState(null)
   const [ Impact, setImpact ] = useState(null)
+  const [ scoreUpdate, setScoreUpdate ] = useState(null)
+  const [ finishedInternalUpdate, setFinishedInternalUpdate ] = useState(false)
   const [ totalScore, setTotalScore ] = useState({
     total: 0,
     types: [
@@ -152,14 +194,28 @@ export default function CodeToMoneyTool() {
     ]
   })
 
-  const updateScore = useCallback(({ code, value }) => {
-    const types = [...totalScore.types]
-    types[getTypeIndex(code)].score = types[getTypeIndex(code)].score + value
-    setTotalScore({
-      total: totalScore.total + value,
-      types
-    })
-  }, [totalScore])
+  // the useEffect extra step is there to remove the direct dependency between this
+  // callback and all the dynamic Stage components so they won't rerender on each update
+  // of any impact score everywhere.
+  const updateScore = useCallback((update) => {
+    setFinishedInternalUpdate(false)
+    setScoreUpdate(update)
+  }, [])
+
+  useEffect(() => {
+    if (scoreUpdate && !finishedInternalUpdate) {
+      const { code, value } = scoreUpdate
+      const types = [...totalScore.types]
+      types[getTypeIndex(code)].score = types[getTypeIndex(code)].score + value
+      setTotalScore({
+        total: totalScore.total + value,
+        types
+      })
+      setFinishedInternalUpdate(true)
+      setScoreUpdate(null)
+    }
+  }, [scoreUpdate, totalScore, finishedInternalUpdate])
+
   
   useEffect(() => {
     const Impact = dynamic(
@@ -171,7 +227,7 @@ export default function CodeToMoneyTool() {
       },
     )
 
-    setImpact(() => <Impact />)
+    setImpact(({...props}) => <Impact {...props} />)
 
     const Strategy = dynamic(
       () => import('../components/codetomoney/Strategy'),
@@ -309,9 +365,9 @@ export default function CodeToMoneyTool() {
     return !Feedback ? null : cloneElement(Feedback, { updateScore })
   }, [Feedback, updateScore])
 
-  const impactWithScoreUpdater = useMemo(() => {
-    return !Impact ? null : cloneElement(Impact, { updateScore })
-  }, [Impact, updateScore])
+  const impactWithScore = useMemo(() => {
+    return !Impact ? null : cloneElement(Impact, { scores: totalScore })
+  }, [Impact, totalScore])
 
   return (
     <>
@@ -326,7 +382,7 @@ export default function CodeToMoneyTool() {
         mb={marginBottom}
         pt={paddingTops}
       >
-        <Flex maxW={layoutMW} w={layoutW} m={layoutM} minH='calc(100vh - 91px)' align='center' justify='flex-start' direction='column' pos='relative'>
+        <Flex maxW={layoutMW} p={layoutP} w={layoutW} m={layoutM} minH='calc(100vh - 91px)' align='center' justify='flex-start' direction='column' pos='relative'>
           <Text
             textAlign={'center'}
             fontSize={titleFs}
@@ -362,8 +418,11 @@ export default function CodeToMoneyTool() {
             <Text mt='10px'>
               This is an interactive tool to help software engineers in identifying and estimating the financial consequences of their technical decisions.
             </Text>
-            <Text>
+            <Text mt='10px'>
               It's also an educational material detailing how the creation and delivery of software products create revenue and costs, in detail, from the ground up.
+            </Text>
+            <Text mt='10px'>
+              <b><i>Please keep in mind this is also pretty much a work-in-progress.</i></b> What you currently see is more like a prototype than a finished product.
             </Text>
             <Text mt='20px' fontWeight='800'>
               WHY SHOULD YOU USE IT?
@@ -389,21 +448,254 @@ export default function CodeToMoneyTool() {
                 <li>understanding exactly how our work influences revenue and costs</li>
                 <li>evaluating our technical decision in the light of their financial consequences</li>
               </chakra.ul>
-              I believe a programmer-focused, practical and complete overview of this topic has never been done before. An now I get it...
-              To make programming decisions that *<i>really</i>* take everything that matters into account from the revenue/cost perspective, is ... insanely complex.
-              It involves a huge number of concerns from the fields of other professions and different specializations within programming.
-              I hope that, with this roadmap you can gain an overview of the complete picture and the way it boils down to practical development actions.
+              I believe a programmer-focused, practical and complete overview of this topic has never been done before.
             </Text>
-            <Text>
-              
+            <Text mt='20px' fontWeight='800'>
+              HOW DOES IT WORK?
+            </Text>
+            <Text mt='10px'>
+              <b>Disclaimer</b>: If you are like me, a lot of these things will feel boring, especially the first 5 stages, you are free to skip any parts. Even
+              when you are using it seriously, most of the stuff won't be relevant, so don't bother with completing everything.
+            </Text>
+            <Text mt='10px'>
+              We will follow how money turns into code and then how code turns into money. There are two components of the process that need some introduction.
+            </Text>
+            <Text mt='10px'>
+              <b>1. The structure of the application</b>: It's very basic stuff. The main components are the following:
+            </Text>
+            <Flex mt='10px' direction={evalDir}>
+              <Flex direction='column' w={featureImgW}>
+                <Flex p='20px 0' minH='159px' display={mobileDisplay}>
+                  <Zoom zoomMargin={10}>
+                    <Img
+                      borderRadius='lg'
+                      alt=""
+                      src="/img/roadmap/checklist.png"
+                      width="250px"
+                    />
+                  </Zoom>
+                </Flex>
+                <Flex p='20px' minH='159px' display={desktopDisplay}>
+                  <Zoom zoomMargin={100}>
+                    <Img
+                      borderRadius='lg'
+                      alt=""
+                      src="/img/roadmap/checklist.png"
+                      width="250px"
+                    />
+                  </Zoom>
+                </Flex>
+                <Flex fontSize='0.9rem'>
+                  <Text pl='10px'>
+                    <b>The checklist</b>: The factors that have any kind of influence over the
+                    financial performance and technical considerations. Define them to see the full impact
+                    of the ideas you are evaluating.
+                  </Text>
+                </Flex>
+              </Flex>
+              <Flex direction='column' w={featureImgW}>
+              <Flex p='20px 0' minH='159px' display={mobileDisplay}>
+                  <Zoom zoomMargin={10}>
+                    <Img
+                      borderRadius='lg'
+                      alt=""
+                      src="/img/roadmap/eval.png"
+                      width="250px"
+                    />
+                  </Zoom>
+                </Flex>
+                <Flex p='20px' minH='159px' display={desktopDisplay}>
+                  <Zoom zoomMargin={100}>
+                    <Img
+                      borderRadius='lg'
+                      alt=""
+                      src="/img/roadmap/eval.png"
+                      width="250px"
+                    />
+                  </Zoom>
+                </Flex>
+                <Flex fontSize='0.9rem'>
+                  <Text pl='10px'>
+                    <b>The evaluation tool</b>: Its 2 parts should be used separately. Identify the involved <b>TIPs</b> and the <b>currencies</b>.
+                    It's a good idea to include the explanation of how/why they are relevant.
+                  </Text>
+                </Flex>
+              </Flex>
+              <Flex direction='column' w={featureImgW}>
+              <Flex p='20px 0' minH='159px' display={mobileDisplay}>
+                  <Zoom zoomMargin={10}>
+                    <Img
+                      borderRadius='lg'
+                      alt=""
+                      src="/img/roadmap/graph.png"
+                      width="250px"
+                    />
+                  </Zoom>
+                </Flex>
+                <Flex p='20px' minH='159px' display={desktopDisplay}>
+                  <Zoom zoomMargin={100}>
+                    <Img
+                      borderRadius='lg'
+                      alt=""
+                      src="/img/roadmap/graph.png"
+                      width="250px"
+                    />
+                  </Zoom>
+                </Flex>
+                <Flex fontSize='0.9rem'>
+                  <Text pl='10px'>
+                    <b>The business impact graph</b>: The somewhat simplified, visual representation of how the currencies turn into financial results.
+                    It's live updated with the point you assign.
+                  </Text>
+                </Flex>
+              </Flex>
+            </Flex>
+            <Text mt='10px'>
+              You will also find 4 different types of explanations at each stage. They descibe what is the function of the current step and what are
+              the connection points between it, the financial results and the developers responsibilities. 
+            </Text>
+            <Text mt='20px'>
+              <b>2. The basics of the full context framework</b>: On the highest level it's only concerned with 5 things.
+              In the book I call them the <ExternalLink href='/book/chapter-2#658c459131154aa682fa637120e0db8f'>Financial API</ExternalLink> but
+              in terms of this roadmap these are the "5 currencies".
+              These are the factors we are trying to "collect" as we walk the code-to-money road that we can "exchange" for inceased revenue and reduced costs.
+              This is an all encompassing set, every financial consequence of our actions can be derived from them.
+            </Text>
+            <Flex w='100%' mt='10px' ml='20px' direction='column'>
+              <Flex w='100%' mb='10px' direction='row'>
+                <Flex w='40px'>
+                  <ChakraImage src={`/img/blog/review/bo-currency.svg`} />
+                </Flex>
+                <Flex ml='20px' w='calc(100% - 40px)'>
+                  <Text><b>Business Opportunity</b>: Anything that has influence over the capability of developing a product or feature that enables the company to do business.</Text>
+                </Flex>
+              </Flex>
+              <Flex w='100%' mb='10px' direction='row'>
+                <Flex w='40px'>
+                  <ChakraImage src={`/img/blog/review/cx-currency.svg`} />
+                </Flex>
+                <Flex ml='20px' w='calc(100% - 40px)'>
+                  <Text><b>Customer Experience</b>: Anything that will improve the experience of the users at any stage of the customer lifecycle.</Text>
+                </Flex>
+              </Flex>
+              <Flex w='100%' mb='10px' direction='row'>
+                <Flex w='40px'>
+                  <ChakraImage src={`/img/blog/review/pr-currency.svg`} />
+                </Flex>
+                <Flex ml='20px' w='calc(100% - 40px)'>
+                  <Text><b>Productivity</b>: The efficiency of working which can translate to reduced costs and through faster delivery to improved customer experience and higher revenue.</Text>
+                </Flex>
+              </Flex>
+              <Flex w='100%' mb='10px' direction='row'>
+                <Flex w='40px'>
+                  <ChakraImage src={`/img/blog/review/ut-currency.svg`} />
+                </Flex>
+                <Flex ml='20px' w='calc(100% - 40px)'>
+                  <Text><b>Utilization</b>: The utilization of all available resources including manpower but also the owned infrastructure, budged and intellectual property.</Text>
+                </Flex>
+              </Flex>
+              <Flex w='100%' direction='row'>
+                <Flex w='40px'>
+                  <ChakraImage src={`/img/blog/review/co-currency.svg`} />
+                </Flex>
+                <Flex ml='20px' w='calc(100% - 40px)' align='center'>
+                  <Text><b>Costs</b>: Directly affected costs like service fees or purchase of tools, licenses, etc...</Text>
+                </Flex>
+              </Flex>
+            </Flex>
+            <Text mt='20px'>
+              <b>TIPs</b>: Or technical impact points. The exact technical factors that will influence the 5 currencies 
+            </Text>
+            <Flex w='100%' mt='10px' ml='20px' direction='column'>
+              <Flex w='100%' mb='10px' direction='row'>
+                <Flex w='40px'>
+                  <Text fontWeight='bold'>SQA</Text>
+                </Flex>
+                <Flex ml='20px' w='calc(100% - 40px)'>
+                  <Text><b>Software Quality Attributes</b>: Properties exclusive to software that will affect how much the users are satisfied with the product.</Text>
+                </Flex>
+              </Flex>
+              <Flex w='100%' mb='10px' direction='row'>
+                <Flex w='40px'>
+                  <Text fontWeight='bold'>TQA</Text>
+                </Flex>
+                <Flex ml='20px' w='calc(100% - 40px)'>
+                  <Text><b>Tech(nology) Quality Attributes</b>: Properties exclusive to the programming tools we use that will affect how much the users are satisfied with the product.</Text>
+                </Flex>
+              </Flex>
+              <Flex w='100%' mb='10px' direction='row'>
+                <Flex w='40px'>
+                  <Text fontWeight='bold'>CQA</Text>
+                </Flex>
+                <Flex ml='20px' w='calc(100% - 40px)'>
+                  <Text><b>Code Quality Attributes</b>: Properties of the codebase we write that will affect how much the users are satisfied with the product.</Text>
+                </Flex>
+              </Flex>
+              <Flex w='100%' mb='10px' direction='row'>
+                <Flex w='40px'>
+                  <Text fontWeight='bold'>PQA</Text>
+                </Flex>
+                <Flex ml='20px' w='calc(100% - 40px)'>
+                  <Text><b>Process Quality Attributes</b>: The factors that determine how efficient and effective is our work and consequently the speed and quality of software delivery.</Text>
+                </Flex>
+              </Flex>
+              <Flex w='100%' direction='row'>
+                <Flex w='40px'>
+                  <Text fontWeight='bold'>CAPs</Text>
+                </Flex>
+                <Flex ml='20px' w='calc(100% - 40px)'>
+                  <Text><b>Capabilities</b>: The development skills, know-how, software tools and infrastructure necessary to create and operate the product.</Text>
+                </Flex>
+              </Flex>
+            </Flex>
+            <Text mt='20px'>
+              <b>Impact Points</b>: An exponential scale of 1, 10, 100, 1000 that signifies the relative impact of some technical property over the elements
+              of the Financial API. Here is the baseline for each value:
+            </Text>
+            <Flex w='100%' mt='10px' ml='20px' direction='column'>
+              <Flex w='100%' mb='10px' direction='row'>
+                <Flex w='40px'>
+                  <Text fontWeight='bold'>1</Text>
+                </Flex>
+                <Flex ml='20px' w='calc(100% - 40px)'>
+                  <Text>The most minuscule effect possible, localized to an atomic unit of the domain like a single UI element, a one off anonymous function or a single tasks of a single person. Examples: Changing the color of a button, a minor change in the runtime of a step in an automated process.</Text>
+                </Flex>
+              </Flex>
+              <Flex w='100%' mb='10px' direction='row'>
+                <Flex w='40px'>
+                  <Text fontWeight='bold'>10</Text>
+                </Flex>
+                <Flex ml='20px' w='calc(100% - 40px)'>
+                  <Text>This is the kind of impact we start to notice in real life. It affects multiple occurrences of an atomic unit, like a reusable UI component, a single class in an OOP codebase or the regular work of an individual. Examples: An improvement to the UX of every Sign Up button in an application, refactoring a method in a frequently used class for better maintainability and understandability, or improving the happiness and motivation of a team member.</Text>
+                </Flex>
+              </Flex>
+              <Flex w='100%' mb='10px' direction='row'>
+                <Flex w='40px'>
+                  <Text fontWeight='bold'>100</Text>
+                </Flex>
+                <Flex ml='20px' w='calc(100% - 40px)'>
+                  <Text>An impact of this size is something multiple people will recognize and appreciate. We usually strive to create this kind of improvements in our work. It might mean improvements in application wide concerns (speed, security) in one or a few parts of a larger system. In different domains it can affect a substantial group of the complete user base or the performance of a single or a few teams in a large organization. Examples: Subsystem scale refactoring, team level adoption of new technologies or best practices, improving accessibility or offering the service in a new country.</Text>
+                </Flex>
+              </Flex>
+              <Flex w='100%' mb='10px' direction='row'>
+                <Flex w='40px'>
+                  <Text fontWeight='bold'>1000</Text>
+                </Flex>
+                <Flex ml='20px' w='calc(100% - 40px)'>
+                  <Text>This type of impact operates on the highest level of the domain. The whole codebase, the whole user base or the entire organization. Creating this kind of change is a major undertaking and can deliver business results completely changing the course of a company (or a quarterly result). Examples: A complete UI overhaul or other UX improvement affecting every customer. A major restructuring of an organizational level process for improved efficiency. Moving a whole system from a legacy platform to the cloud.</Text>
+                </Flex>
+              </Flex>
+            </Flex>
+            <Text mt='20px'>
+              If you want to learn more details check out the <InternalLink href='/'>book</InternalLink> or some of my <InternalLink href='/blog'>tech reviews</InternalLink> where I use this approach in practice.
             </Text>
           </InfoBox>
-          <Flex pos='relative' minH='100%' minW='100%' maxW={layoutMW}  mt={tracksMt}>
+          <Flex pos='relative' minH='100%' minW='100%' maxW={layoutMW} mt={tracksMt}>
             <Flex w='100%' direction='column'>
-              <PostHeading id='idea'>
+              <PostHeading id='idea' maximalW>
                 Stage 1: Business Idea
               </PostHeading>
-              <ImageWrapper>
+              <ImageWrapper maximalW>
                 <Image priority layout='fill' src='/img/blog/remix/idea2.jpg' objectFit='cover' objectPosition='0 57%'/>
                 <Flex pos='relative' zIndex='2' margin='0 auto' align='center'>
                   <ChakraImage className='svg' width='90px' height='90px' src='/img/blog/remix/idea.svg' />
@@ -415,9 +707,9 @@ export default function CodeToMoneyTool() {
                   {businessIdeaPoints.map(mapToCheckList)}
                 </Flex>
               </InfoBox>
-              <InfoBox infoBoxHeader='Tech evaluation' border='3px solid #e8e8e8' borderRadius='xl' bg={'#e8e8e859'} icon={BsListCheck} mb={'20px'}>
+              <InfoBox infoBoxHeader='Tech evaluation' expanded border='3px solid #e8e8e8' borderRadius='xl' bg={'#e8e8e859'} icon={BsListCheck} mb={'20px'}>
                 <Flex minW='100%' direction={evalDir} align='flex-start' justify='space-between'>
-                  <QaList types={['SQAs', 'Capabilities']} />
+                  <QaList types={['SQAs', 'CAPs']} />
                   <CurrencyList types={currencyTypes} updateScore={updateScore}/>
                 </Flex>
               </InfoBox>
@@ -488,7 +780,7 @@ export default function CodeToMoneyTool() {
               </InfoBox>
               <InfoBox infoBoxHeader="Revenue and cost factors" border='3px solid #f9c16c' borderRadius='xl' bg={'#fffdf2'} color={'#87550b'} icon={GiChart} mb={'20px'}>
                 <Flex minW='100%' direction={evalDir} justify='space-between'>
-                  <Flex direction='column' w='calc(50% - 10px)' justify='flex-start'>
+                  <Flex direction='column' w={revCostLineW} justify='flex-start' mb={revCostMb}>
                     <Text fontWeight='bold'>Revenue</Text>
                     <Text>
                       Who are your users?<br />
@@ -496,7 +788,7 @@ export default function CodeToMoneyTool() {
                       How can you help them?
                     </Text>
                   </Flex>
-                  <Flex direction='column' w='calc(50% - 10px)' justify='flex-start'>
+                  <Flex direction='column' w={revCostLineW} justify='flex-start'>
                     <Text fontWeight='bold'>Costs</Text>
                     <Text>
                     What are roughly the costs of the needed software development capabilities? <br />
@@ -505,42 +797,72 @@ export default function CodeToMoneyTool() {
                   </Flex>
                 </Flex>
               </InfoBox>
-              <PostHeading id='strategy' mt={stageMt}>
+              <PostHeading id='strategy' mt={stageMt} maximalW>
                 Stage 2: Business Vision & Mission & Strategy
               </PostHeading>
               {strategyWithScoreUpdater}
-              <PostHeading id='product' mt={stageMt}>
+              <PostHeading id='product' mt={stageMt} maximalW>
                 Stage 3: Product Strategy & Roadmap
               </PostHeading>
               {productWithScoreUpdater}
-              <PostHeading id='orgproc' mt={stageMt}>
+              <PostHeading id='orgproc' mt={stageMt} maximalW>
                 Stage 4: Organization & Processes
               </PostHeading>
               {orgProcWithScoreUpdater}
-              <PostHeading id='design' mt={stageMt}>
+              <PostHeading id='design' mt={stageMt} maximalW>
                 Stage 5: Product Design
               </PostHeading>
               {designWithScoreUpdater}
-              <PostHeading id='software' mt={stageMt}>
+              <PostHeading id='software' mt={stageMt} maximalW>
                 Stage 6: Sofware Design
               </PostHeading>
               {softwareWithScoreUpdater}
-              <PostHeading id='implementation' mt={stageMt}>
+              <PostHeading id='implementation' mt={stageMt} maximalW>
                 Stage 7: Implementation & QA
               </PostHeading>
               {implementationWithScoreUpdater}
-              <PostHeading id='delivery' mt={stageMt}>
+              <PostHeading id='delivery' mt={stageMt} maximalW>
                 Stage 8: Delivery
               </PostHeading>
               {deliveryWithScoreUpdater}
-              <PostHeading id='operation' mt={stageMt}>
+              <PostHeading id='operation' mt={stageMt} maximalW>
                 Stage 9: Operation
               </PostHeading>
               {operationWithScoreUpdater}
-              <PostHeading id='feedback' mt={stageMt}>
+              <PostHeading id='feedback' mt={stageMt} maximalW>
                 Stage 10: Feedback
               </PostHeading>
               {feedbackWithScoreUpdater}
+              {impactWithScore}
+              <Heading
+                maxW='1000px'
+                as='h3'
+                mt='120px'
+                mb='20px'
+                textAlign='center'
+                letterSpacing='-1px'
+                lineHeight={secondaryAltLh}
+                fontSize={secondaryAltFs}
+                fontWeight='700'
+                p='0 20px 20px 20px'
+              >
+                Do you want to master the highest-level of technical decisions making?
+              </Heading>
+              <ChakraImage src='/img/showcase.png' w='100%' m='50px auto 0 auto' />
+              <Heading
+                maxW='1000px'
+                as='h3'
+                mt='120px'
+                mb='20px'
+                textAlign='center'
+                letterSpacing='-1px'
+                lineHeight={calloutLh}
+                fontSize={calloutFs}
+                fontWeight='700'
+                p='0 20px 20px 20px'
+              >
+                Then check out the<br /><InternalLink href='/'>Full Context Software Development</InternalLink><br />online book!
+              </Heading>
             </Flex>
           </Flex>
         </Flex>
@@ -566,7 +888,8 @@ const ibFs = {
 }
 
 const majorIbFs = {
-  base: '1.35rem'
+  base: '1rem',
+  md: '1.35rem'
 }
 
 const ibMoreFs = {
@@ -586,6 +909,35 @@ const infoBoxSx = {
   }
 }
 
+const infoBoxPx = {
+  base: '0',
+  md: '10px'
+}
+
+const infoBoxPr = {
+  base: '45px',
+  md: '0'
+}
+
+const infoBoxTxtPr = {
+  base: '80px',
+  md: '0'
+}
+
+const textToggleMw = {
+  base: '70px',
+  md: '100%'
+}
+
+const textToggleMh = {
+  base: '90px',
+  md: 'none'
+}
+const textToggleRight = {
+  base: '0',
+  md: '10px'
+}
+
 export const InfoBox = ({ children, infoBoxHeader, icon: CustomIcon = null, border = '1px solid #cdcdcd', expanded = false, minor = false, textToggle = false, ...rest }) => {
   const [ initialCollapsed, setInitialCollapsed ] = useState(false)
   const { isOpen, onToggle } = useDisclosure()
@@ -603,11 +955,11 @@ export const InfoBox = ({ children, infoBoxHeader, icon: CustomIcon = null, bord
     }
   }, [expanded, initialCollapsed])
 
-  return <Flex borderRadius='lg' border={border} direction='column' align='center' justify='flex-start' sx={infoBoxSx} {...rest}>
-    <Text fontSize={minor ? ibFs : majorIbFs} as='button' onClick={onToggleClick} display='flex' alignItems='center' justifyContent={minor ? 'flex-start' : 'flex=start'} w='100%' px='10px' py='3px' pos='relative'>
+  return <Flex borderRadius='lg' border={border} direction='column' align='center' justify='flex-start' sx={infoBoxSx}{...rest}>
+    <Text fontSize={minor ? ibFs : majorIbFs} as='button' onClick={onToggleClick} display='flex' alignItems='center' justifyContent={minor ? 'flex-start' : 'flex-start'} minH={minor ? textToggleMh : null} w='100%' px={infoBoxPx} pr={minor ? infoBoxTxtPr : infoBoxPr} py='3px' pos='relative' textAlign='start'>
       {CustomIcon ? <Flex mr='10px' ml='14px'><CustomIcon /> </Flex>: null}
       {infoBoxHeader}
-      {textToggle ? <Text fontSize={ibMoreFs} fontStyle='italic' display='inlin-block' ml='10px' pos='absolute' right='10px'>Click to {isOpen || (expanded && !initialCollapsed) ? 'hide' : 'see'} the details</Text> : null}
+      {textToggle ? <Text fontSize={ibMoreFs} fontStyle='italic' display='inlin-block' ml='10px' pos='absolute' right={textToggleRight} maxW={textToggleMw}>Click to {isOpen || (expanded && !initialCollapsed) ? 'hide' : 'see'} the details</Text> : null}
       {!textToggle ? <Text fontSize={ibToggleIconFs} fontStyle='italic' display='inlin-block' ml='10px' pos='absolute' right='20px' top='7px'>{isOpen || (expanded && !initialCollapsed) ? <Icon as={IoIosArrowUp} /> : <Icon as={IoIosArrowDown} />}</Text> : null}
     </Text>
     <Collapse in={isOpen || (expanded && !initialCollapsed)} animateOpacity>
@@ -628,6 +980,11 @@ const typeHoverStyle = {
 
 const currencyHoverStyle = {
   transform: 'scale(1.05)'
+}
+
+const qaListW = {
+  base: '100%',
+  md: 'calc(43% - 20px)'
 }
 
 export const QaList = ({ types }) => {
@@ -683,7 +1040,7 @@ export const QaList = ({ types }) => {
     return types.map(type => () => setActiveType(type))
   }, [types])
 
-  return <Flex direction='column' align='flex-start' justify='center' bg='white' p='5px 20px 20px 20px' border='1px solid #e8e8e8' borderRadius='md' w='calc(43% - 20px)' minH='125px'>
+  return <Flex direction='column' align='flex-start' justify='center' bg='white' p='5px 20px 20px 20px' border='1px solid #e8e8e8' borderRadius='md' w={qaListW} minH='125px' mb='20px'>
     <Scrollbars autoHeight autoHide>
       <Flex w='100%'>
         {types.map((type, i, arr) => {
@@ -792,7 +1149,8 @@ const ImpactScore = ({ totals, setTotals, type, ...rest }) => {
   const handleImpactChange = useCallback((change) => {
     setTotals({
       ...totals,
-      [type]: totals[type] + change
+      [type]: totals[type] + change,
+      change
     })
   }, [totals])
 
@@ -815,6 +1173,12 @@ const ImpactScore = ({ totals, setTotals, type, ...rest }) => {
     <IconButton aria-label='Decrease by 1000' icon={<Icon as={BiMinus}/>} onClick={impactChangers[6]}/>
   </ButtonGroup>
 }
+
+const currListW = {
+  base: '100%',
+  md: 'calc(57% - 20px)'
+}
+
 
 export const CurrencyList = ({ types, updateScore = null }) => {
   const [activeType, setActiveType] = useState(types[0].type)
@@ -878,7 +1242,7 @@ export const CurrencyList = ({ types, updateScore = null }) => {
     })
   }, [types, activeType, labelStates])
 
-  return <Flex direction='column' align='flex-start' justify='center' bg='white' p='10px 20px 20px 20px' border='1px solid #e8e8e8' borderRadius='md' w='calc(57% - 20px)' minH='125px'>
+  return <Flex direction='column' align='flex-start' justify='center' bg='white' p='10px 20px 20px 20px' border='1px solid #e8e8e8' borderRadius='md' w={currListW} minH='125px'>
     <Scrollbars autoHeight autoHide>
       <Flex w='auto' userSelect='none'>
         {types.map(({ type, code, color }, i, arr) => {
@@ -916,19 +1280,21 @@ export const CurrencyList = ({ types, updateScore = null }) => {
         </Flex>
         {lists[type].map(({ text, total }) => {
           return <CurrencyItem key={text} text={text} total={total} onRemove={() => {
-            const ii = lists[type].findIndex((item) => item === text)
+            const ii = lists[type].findIndex((item) => item.text === text)
+            console.log(lists[type][ii])
+            updateScore({ code: getTypeCode(type), value: -1 * lists[type][ii].total })
             setLists({
               ...lists,
               [type]: [...lists[type].slice(0, ii), ...lists[type].slice(ii +1)]
             })
-          }}/>
+          }} updateScore={updateScore} type={type}/>
         })}
       </Flex>)
     })}
   </Flex>
 }
 
-const CurrencyItem = ({ text, total, onRemove }) => {
+const CurrencyItem = ({ text, total, onRemove, updateScore, type }) => {
   const [ ownText, setOwnText ] = useState(text)
   const [ ownTotal, setOwnTotal ] = useState({ own: total})
   const [ editing, setEditing ] = useState(false)
@@ -961,6 +1327,12 @@ const CurrencyItem = ({ text, total, onRemove }) => {
     }
   }, [])
 
+  const updateOwnTotal = useCallback((value) => {
+    setOwnTotal(value)
+    const {change} = value
+    updateScore({ code: getTypeCode(type), value: change})
+  }, [updateScore, type])
+
   return <Flex align='center' justify='space-between' bg='white' mt='10px' w='100%' minW='100%' fontSize='0.8rem' direction='column'>
     <Flex display={editing ? 'flex' : 'none'} w='100%'>
       <Input w='calc(100% - 84px)' size='sm' ref={inputRef} onKeyDown={onEnter} />
@@ -970,7 +1342,7 @@ const CurrencyItem = ({ text, total, onRemove }) => {
       </Flex>
     </Flex>
     <Flex display={editing ? 'flex' : 'none'} w='100%' mt='10px' direction='column'>
-      <ImpactScore totals={ownTotal} setTotals={setOwnTotal} type='own' mt='10px' />
+      <ImpactScore totals={ownTotal} setTotals={updateOwnTotal} type='own' mt='10px' />
       <Text minW='35px' display='flex' alignItems='center' fontWeight='bold' mt='10px'>
         Impact: {ownTotal.own}
       </Text>

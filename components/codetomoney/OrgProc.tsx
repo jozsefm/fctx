@@ -1,14 +1,14 @@
-import { Flex, Text, Image as ChakraImage, UnorderedList, ListItem, chakra } from '@chakra-ui/react'
+import { Flex, Text, Image as ChakraImage, UnorderedList, ListItem } from '@chakra-ui/react'
 import { BsCheck2Square, BsListCheck } from 'react-icons/bs'
 import Image from 'next/image'
 import { FaGraduationCap } from 'react-icons/fa'
 import { AiOutlineCode } from 'react-icons/ai'
 import { CgComponents } from 'react-icons/cg'
 import { ImageContribution, ImageWrapper } from 'components/reviews/common'
-import { checkListSx, CurrencyList, evalDir, InfoBox, mapToCheckList, QaList } from 'pages/code-to-money-roadmap'
+import { checkListSx, CurrencyList, evalDir, InfoBox, mapToCheckList, QaList, revCostLineW, revCostMb } from 'pages/code-to-money-roadmap'
 import { GiChart } from 'react-icons/gi'
 
-const qas = ['SQAs', 'TQAs', 'CQAs', 'Capabilities']
+const qas = ['SQAs', 'TQAs', 'CQAs', 'CAPs']
 
 const currencyTypes = [
   { type: 'Customer Experience', code: 'cx', color: '#f5bc5b' },
@@ -21,7 +21,7 @@ const orgPoints = [
   () => <>Identify the technical aspects of your company- and engineering cultures.</>,
   () => <>How do they support the delivery of successful products?</>,
   () => <>How does your established/planned development process influence those aspects?</>,
-  () => <>Identify the key technical components of the project and development process that influence employee engagement. How will the changes affect them?</>,
+  () => <>Identify the key technical components of the project and the development process that influence employee engagement. How will the change affect them?</>,
   () => <>How experienced are the developers in working with the current/planned tools and techniques? How will the changes affect them?</>,
   () => <>How do the used/planned tools and technologies affect the utilization of the workforce?</>,
   () => <>Identify if there are technology specific dependencies of the integrations between task management tools and the build/delivery toolchain.</>,
@@ -31,7 +31,7 @@ const orgPoints = [
 export default function OrgProc({ updateScore = null}) {
   return (
     <>
-      <ImageWrapper>
+      <ImageWrapper maximalW>
         <Image priority layout='fill' src='/img/blog/remix/org1.jpg' objectFit='cover' objectPosition='0 57%'/>   
         <Flex pos='relative' zIndex='2' margin='0 auto' align='center'>
           <ChakraImage className='svg' width='90px' height='90px' src='/img/blog/remix/org.svg' />
@@ -43,7 +43,7 @@ export default function OrgProc({ updateScore = null}) {
           {orgPoints.map(mapToCheckList)}
         </Flex>
       </InfoBox>
-      <InfoBox infoBoxHeader='Tech evaluation' border='3px solid #e8e8e8' borderRadius='xl' bg={'#e8e8e859'} icon={BsListCheck} mb={'20px'}>
+      <InfoBox infoBoxHeader='Tech evaluation' expanded border='3px solid #e8e8e8' borderRadius='xl' bg={'#e8e8e859'} icon={BsListCheck} mb={'20px'}>
         <Flex minW='100%' direction={evalDir} align='flex-start' justify='space-between'>
           <QaList types={qas} />
           <CurrencyList types={currencyTypes} updateScore={updateScore}/>
@@ -103,13 +103,13 @@ export default function OrgProc({ updateScore = null}) {
       </InfoBox>
       <InfoBox infoBoxHeader="Revenue and cost factors" border='3px solid #f9c16c' borderRadius='xl' bg={'#fffdf2'} color={'#87550b'} icon={GiChart} mb={'20px'}>
         <Flex minW='100%' direction={evalDir} justify='space-between'>
-          <Flex direction='column' w='calc(50% - 10px)' justify='flex-start'>
+          <Flex direction='column' w={revCostLineW} justify='flex-start'  mb={revCostMb}>
             <Text fontWeight='bold'>Revenue</Text>
             <Text>
               How to set up the development and other processes so that you can offer a competitive product? (price, time-to-market)
             </Text>
           </Flex>
-          <Flex direction='column' w='calc(50% - 10px)' justify='flex-start'>
+          <Flex direction='column' w={revCostLineW} justify='flex-start'>
             <Text fontWeight='bold'>Costs</Text>
             <Text>
               How does the team and department setup affect the costs of software development?<br />

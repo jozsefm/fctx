@@ -5,10 +5,10 @@ import { FaGraduationCap } from 'react-icons/fa'
 import { AiOutlineCode } from 'react-icons/ai'
 import { CgComponents } from 'react-icons/cg'
 import { ImageContribution, ImageWrapper } from 'components/reviews/common'
-import { checkListSx, CurrencyList, evalDir, InfoBox, mapToCheckList, QaList } from 'pages/code-to-money-roadmap'
+import { checkListSx, CurrencyList, evalDir, InfoBox, mapToCheckList, QaList, revCostLineW, revCostMb } from 'pages/code-to-money-roadmap'
 import { GiChart } from 'react-icons/gi'
 
-const qas = ['SQAs', 'TQAs', 'CQAs', 'Capabilities']
+const qas = ['SQAs', 'TQAs', 'CQAs', 'CAPs']
 
 const currencyTypes = [
   { type: 'Customer Experience', code: 'cx', color: '#f5bc5b' },
@@ -32,7 +32,7 @@ const implPoints = [
 export default function Delivery({ updateScore = null}) {
   return (
     <>
-      <ImageWrapper lessBlur>
+      <ImageWrapper lessBlur maximalW>
         <Image priority layout='fill' src='/img/blog/remix/dv18.jpg' objectFit='cover' objectPosition='0 35%'/>
         <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px' align='center'>
           <ChakraImage className='svg' width='90px' height='90px' src='/img/blog/remix/delivery.svg' />
@@ -44,7 +44,7 @@ export default function Delivery({ updateScore = null}) {
           {implPoints.map(mapToCheckList)}
         </Flex>
       </InfoBox>
-      <InfoBox infoBoxHeader='Tech evaluation' border='3px solid #e8e8e8' borderRadius='xl' bg={'#e8e8e859'} icon={BsListCheck} mb={'20px'}>
+      <InfoBox infoBoxHeader='Tech evaluation' expanded border='3px solid #e8e8e8' borderRadius='xl' bg={'#e8e8e859'} icon={BsListCheck} mb={'20px'}>
         <Flex minW='100%' direction={evalDir} align='flex-start' justify='space-between'>
           <QaList types={qas} />
           <CurrencyList types={currencyTypes} updateScore={updateScore}/>
@@ -110,14 +110,14 @@ export default function Delivery({ updateScore = null}) {
       </InfoBox>
       <InfoBox infoBoxHeader="Revenue and cost factors" border='3px solid #f9c16c' borderRadius='xl' bg={'#fffdf2'} color={'#87550b'} icon={GiChart} mb={'20px'}>
         <Flex minW='100%' direction={evalDir} justify='space-between'>
-          <Flex direction='column' w='calc(50% - 10px)' justify='flex-start'>
+          <Flex direction='column' w={revCostLineW} justify='flex-start' mb={revCostMb}>
             <Text fontWeight='bold'>Revenue</Text>
             <Text>
               Communicate the release of the software to the users.<br />
               Minimize the disruption caused by an update.
             </Text>
           </Flex>
-          <Flex direction='column' w='calc(50% - 10px)' justify='flex-start'>
+          <Flex direction='column' w={revCostLineW} justify='flex-start'>
             <Text fontWeight='bold'>Costs</Text>
             <Text>
               The goal is to automate most of the work possible to reduce the costs of manual work and reduce the chance of human error.<br />

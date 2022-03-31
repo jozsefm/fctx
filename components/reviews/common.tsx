@@ -61,8 +61,8 @@ const imgWrpMl = {
   md: '0'
 }
 
-export const ImageWrapper = ({ children, overlay = '#00000038', lessBlur = false }) => (
-  <Flex w={imgWrpW} ml={imgWrpMl} h='170px' pos='relative' mt='5px' borderRadius='md' sx={{ span: { 'borderRadius': '0.375rem' }, 'img:not(.svg)': { filter: lessBlur ? 'blur(1px)' : 'blur(2px)' } }}>
+export const ImageWrapper = ({ children, overlay = '#00000038', lessBlur = false, maximalW = false }) => (
+  <Flex w={maximalW ? '100%' : imgWrpW} ml={maximalW ? '0' : imgWrpMl} h='170px' pos='relative' mt='5px' borderRadius='md' sx={{ span: { 'borderRadius': '0.375rem' }, 'img:not(.svg)': { filter: lessBlur ? 'blur(1px)' : 'blur(2px)' } }}>
     {children}
     <Flex pos='absolute' top='0' bottom='0' left='0' right='0' bg={overlay} zIndex='1' borderRadius='md' />
   </Flex>

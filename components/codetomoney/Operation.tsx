@@ -5,10 +5,10 @@ import { FaGraduationCap } from 'react-icons/fa'
 import { AiOutlineCode } from 'react-icons/ai'
 import { CgComponents } from 'react-icons/cg'
 import { ImageContribution, ImageWrapper } from 'components/reviews/common'
-import { checkListSx, CurrencyList, evalDir, InfoBox, mapToCheckList, QaList } from 'pages/code-to-money-roadmap'
+import { checkListSx, CurrencyList, evalDir, InfoBox, mapToCheckList, QaList, revCostLineW, revCostMb } from 'pages/code-to-money-roadmap'
 import { GiChart } from 'react-icons/gi'
 
-const qas = ['SQAs', 'TQAs', 'CQAs', 'Capabilities']
+const qas = ['SQAs', 'TQAs', 'CQAs', 'CAPs']
 
 const currencyTypes = [
   { type: 'Customer Experience', code: 'cx', color: '#f5bc5b' },
@@ -33,7 +33,7 @@ const implPoints = [
 export default function Operation({ updateScore = null}) {
   return (
     <>
-      <ImageWrapper >
+      <ImageWrapper maximalW>
         <Image priority layout='fill' src='/img/blog/remix/operation2.jpg' objectFit='cover' objectPosition='0 65%'/>
         <Flex pos='relative' zIndex='2' margin='0 auto' right='-12px' align='center'>
           <ChakraImage className='svg' width='90px' height='90px' src='/img/blog/remix/operation.svg' />
@@ -45,7 +45,7 @@ export default function Operation({ updateScore = null}) {
           {implPoints.map(mapToCheckList)}
         </Flex>
       </InfoBox>
-      <InfoBox infoBoxHeader='Tech evaluation' border='3px solid #e8e8e8' borderRadius='xl' bg={'#e8e8e859'} icon={BsListCheck} mb={'20px'}>
+      <InfoBox infoBoxHeader='Tech evaluation' expanded border='3px solid #e8e8e8' borderRadius='xl' bg={'#e8e8e859'} icon={BsListCheck} mb={'20px'}>
         <Flex minW='100%' direction={evalDir} align='flex-start' justify='space-between'>
           <QaList types={qas} />
           <CurrencyList types={currencyTypes} updateScore={updateScore}/>
@@ -113,7 +113,7 @@ export default function Operation({ updateScore = null}) {
       </InfoBox>
       <InfoBox infoBoxHeader="Revenue and cost factors" border='3px solid #f9c16c' borderRadius='xl' bg={'#fffdf2'} color={'#87550b'} icon={GiChart} mb={'20px'}>
         <Flex minW='100%' direction={evalDir} justify='space-between'>
-          <Flex direction='column' w='calc(50% - 10px)' justify='flex-start'>
+          <Flex direction='column' w={revCostLineW} justify='flex-start'  mb={revCostMb}>
             <Text fontWeight='bold'>Revenue</Text>
             <Text>
               It's simple. Keep the product working flawlessly as much as possible.
@@ -123,7 +123,7 @@ export default function Operation({ updateScore = null}) {
               The ability to understand the inner workings of the system helps with that.
             </Text>
           </Flex>
-          <Flex direction='column' w='calc(50% - 10px)' justify='flex-start'>
+          <Flex direction='column' w={revCostLineW} justify='flex-start'>
             <Text fontWeight='bold'>Costs</Text>
             <Text>
               There's a cost of observability unique to the product that has to be balanced with the costs of not-detecting issues or not detecting them early in addition to the costs of not gaining new insights into the usage patterns of software.

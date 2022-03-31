@@ -148,7 +148,7 @@ const SignInButtonScrolledHoverStyles = {
 
 type ModalViewValues = keyof typeof ModalViews
 
-const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, bookView, isBlog}) => (
+const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, bookView, isCheckBookPath}) => (
   <>
     {isMobile && (<>
       <Flex fontSize='0.9rem' align='center' mb='1' wrap='wrap' color='#adb7bb'>
@@ -179,7 +179,7 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, bookView, isBlog
           Log In <Icon as={BsPersonCircle} w={isMobile ? '1.4rem' : '1.2rem'} h={isMobile ? '1.4rem' : '1.2rem'} ml='5px' />
         </Button>
       </HeaderMenuItem>
-      <HeaderMenuItem to={isBlog ? '/' : '/signup'} isLast>
+      <HeaderMenuItem to={isCheckBookPath ? '/' : '/signup'} isLast>
         <Button
           fontSize={menuTextFontSizes}
           size={isMobile ? 'md' : 'sm'}
@@ -189,7 +189,7 @@ const MenuWithoutSession = ({onOpen, isMobile, atTop, showMenu, bookView, isBlog
           colorScheme='blue'
           bg='rgb(86, 134, 255)'
         >
-          {isBlog ? 'Check the book' : 'Buy the book'}
+          {isCheckBookPath ? 'Check the book' : 'Buy the book'}
         </Button>
       </HeaderMenuItem>
     </>)}
@@ -312,8 +312,8 @@ const Header = (props) => {
     return router.pathname === '/' || router.pathname === '/home'
   }, [router.pathname])
 
-  const isBlog = useMemo(() => {
-    return router.pathname.startsWith('/blog')
+  const isCheckBookPath = useMemo(() => {
+    return router.pathname.startsWith('/blog') || router.pathname.startsWith('/code-to-money-roadmap')
   }, [router.pathname])
   
   
@@ -497,7 +497,7 @@ const Header = (props) => {
               fontWeight='400'
             >
               {!user.loggedIn
-                ? <MenuWithoutSession onOpen={onOpen} isMobile={isMobile} atTop={atTop} showMenu={showMenu} bookView={bookView} isBlog={isBlog}/>
+                ? <MenuWithoutSession onOpen={onOpen} isMobile={isMobile} atTop={atTop} showMenu={showMenu} bookView={bookView} isCheckBookPath={isCheckBookPath}/>
                 : <MenuWithSession onLogout={onLogout} user={user} isMobile={isMobile} atTop={atTop} showMenu={showMenu} bookView={bookView} isOnStickyPage={isOnStickyPage}/>
               }
             </MenuFlexContainer>
