@@ -22,9 +22,9 @@ import Exchange from 'components/codetomoney/Exchange'
 const roadmapSEO = {
   title: "Code To Money Roadmap Guide • Full Context Development",
   description: "The programmers' interactive guide to making tech decisions that maximize revenue and minimize costs",
-  canonical: 'https://www.fullcontextdevelopment.com/code-to-money',
+  canonical: 'https://www.fullcontextdevelopment.com/code-to-money-roadmap',
   openGraph: {
-    url: 'https://www.fullcontextdevelopment.com/code-to-money',
+    url: 'https://www.fullcontextdevelopment.com/code-to-money-roadmap',
     title: 'Code To Money Roadmap Guide',
     description: "The programmers' interactive guide to making tech decisions that maximize revenue and minimize costs",
     site_name: 'Full Context Development',
