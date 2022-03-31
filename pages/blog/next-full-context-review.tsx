@@ -317,118 +317,6 @@ export default function RemixReview() {
   const toggelOnNav = toggleMobileMenuOnTocNavigation
 
   return (
-    // <PostLayout
-    //   title='Next.js - Full Context Review'
-    //   tags={POST_TAGS.remix}
-    //   svg={svg}
-    //   imgAlt={IMG_DATA.next.article.alt}
-    //   imgSrc={IMG_DATA.next.article.src}
-    //   publishDate={POST_DATES.next.published}
-    //   updateDate={POST_DATES.next.lastUpdated}
-    //   views={POST_VIEWS.remix}
-    //   emphasis
-    //   toc
-    // >
-    //   {rerender ? <Box pos='absolute' w='0' h='0' bg='transparent' top='-1px' left='-1px'></Box>: null}
-    //   <NextSeo {...postSEO} />
-    //   <>
-    //     <BlogToC tocTarget={tocTarget} toggelOnNav={toggelOnNav} tocItems={nextToCItems} />
-    //     {/* <RemixAtAGlance scores={remixScores} total={finalRemixStats} /> */}
-    //     <PostHeading id='about'>
-    //       What else is left to be written about Next.js?
-    //     </PostHeading>
-    //     <Paragraph minorNext>
-    //       If you are thinking along that line you are up-to-date in the frontend world! Next is so popular and honestly speaking so over-covered
-    //       by the community that it's the natural reaction to think this is yet another one of the countless introductory posts seeking for attention.
-    //       It's very likely you would be right at any other place, but not here. At the Full Context Development blog, I go from <b>technical</b> details,
-    //       to <b>real-life</b> outcomes and discover <b>insights</b> you have never seen elsewhere!
-    //       These reviews give you the <b>tools</b> that you need for serious technology evaluation even in a corporate setting.
-    //     </Paragraph>
-    //     <Paragraph minorNext>
-    //       <Quote smallM>
-    //         <>
-    //           <b>What about Next.js?</b> You will learn exactly how well can it serve your project needs, be it developer productivity, customer satisfaction or
-    //           financial results, short-, mid- or long-term. I got you covered! After exploring its strengths and weaknesses I will give pratcical suggestion
-    //           about when to use it and when go with some other tool.
-    //         </>
-    //       </Quote>
-    //     </Paragraph>
-    //     <Paragraph minorNext>
-    //       And I do mean it. If you can find an article that's better in these regards, published before this post goes online,
-    //       I will take down this review and instead put a link to that material in here and to your personal site/profile. Let me know!
-    //     </Paragraph>
-    //     {Meme}
-    //     {/* <PostHeading id='remix'>
-    //       What is Remix Run?
-    //     </PostHeading>
-    //     {RemixRun}
-    //     <PostHeading id='framework'>
-    //       The core framework design
-    //     </PostHeading>
-    //     {Framework}
-    //     <PostHeading id='review'>
-    //       The review method
-    //     </PostHeading>
-    //     {ReviewMethod}
-    //     <PostHeading id='idea'>
-    //       Stage 1: Business Idea
-    //     </PostHeading>
-    //     {BusinessIdea}
-    //     <PostHeading id='strategy'>
-    //       Stage 2: Business Vision & Mission & Strategy
-    //     </PostHeading>
-    //     {Strategy}
-    //     <PostHeading id='orgproc'>
-    //       Stage 3: Organization & Processes
-    //     </PostHeading>
-    //     {OrgProc}
-    //     <PostHeading id='product'>
-    //       Stage 4: Product Strategy & Roadmap
-    //     </PostHeading>
-    //     {Product}
-    //     <PostHeading id='design'>
-    //       Stage 5: Product Design
-    //     </PostHeading>
-    //     {Design}
-    //     <PostHeading id='software'>
-    //       Stage 6: Sofware Design
-    //     </PostHeading>
-    //     {Software}
-    //     <PostHeading id='implementation'>
-    //       Stage 7: Implementation & QA
-    //     </PostHeading>
-    //     {Implementation}
-    //     <PostHeading id='delivery'>
-    //       Stage 8: Delivery
-    //     </PostHeading>
-    //     {Delivery}
-    //     <PostHeading id='operation'>
-    //       Stage 9: Operation
-    //     </PostHeading>
-    //     {Operation}
-    //     <PostHeading id='feedback'>
-    //       Stage 10: Feedback
-    //     </PostHeading>
-    //     {Feedback}
-    //     <PostHeading id='procon'>
-    //       Pros &amp; Cons
-    //     </PostHeading>
-    //     {ProCon}
-    //     <PostHeading id='score'>
-    //       Final Score
-    //     </PostHeading>
-    //     {Final}
-    //     <PostHeading id='impact'>
-    //       Business Impact
-    //     </PostHeading> */}
-    //     {/* {Impact} */}
-    //     {/* <PostHeading id='conclusions' mt='20px'>
-    //       Conclusions
-    //     </PostHeading>
-    //     {Conclusions} */}
-    //     <PostFooter />
-    //   </>
-    // </PostLayout>
     <PostLayout
       title='Next.js - Full Context Review'
       tags={POST_TAGS.remix}
@@ -444,13 +332,99 @@ export default function RemixReview() {
       {rerender ? <Box pos='absolute' w='0' h='0' bg='transparent' top='-1px' left='-1px'></Box>: null}
       <NextSeo {...postSEO} />
       <>
+        <BlogToC tocTarget={tocTarget} toggelOnNav={toggelOnNav} tocItems={nextToCItems} />
+        {/* <RemixAtAGlance scores={remixScores} total={finalRemixStats} /> */}
         <PostHeading id='about'>
-          Hi there
+          What else is left to be written about Next.js?
         </PostHeading>
-        <Paragraph>
-          I see what you did there! You found an article just in the making. I know many people are looking forward to it.
-          I'm working hard to get this out soon! Consider subscribing to the newsletter to get notified when it's ready!
+        <Paragraph minorNext>
+          If you are thinking along that line you are up-to-date in the frontend world! Next is so popular and honestly speaking so over-covered
+          by the community that it's the natural reaction to think this is yet another one of the countless shallow introductory posts seeking for attention.
+          It's very likely you would be right at any other place, but not here.
+          <Text mt='15px'>
+            At the Full Context Development blog, I go from <b>technical</b> details,
+            to <b>real-life</b> outcomes and give you a in-depth, practical overview of the discussed technologies.
+            It's like a meta-review where I document the most important concerns you have to keep in mind while working with a given tool.
+          </Text>
+          <Text mt='15px'>
+            <b>So what about this article?</b> You will learn all the nitty-gritty, technical details of Next.js
+            that will influence the financial performance of your project short-, mid- and long-term.
+            And we will identify the characteristics of the cases where this framework is not your best option.
+          </Text>
         </Paragraph>
+        <Paragraph minorNext>
+          And I do mean it. If you can find an article that's better in these regards, published before this post goes online,
+          I will take down this review and instead put a link to that material in here and to your personal site/profile. Let me know!
+        </Paragraph>
+        {Meme}
+        {/* <PostHeading id='remix'>
+          What is Remix Run?
+        </PostHeading>
+        {RemixRun}
+        <PostHeading id='framework'>
+          The core framework design
+        </PostHeading>
+        {Framework}
+        <PostHeading id='review'>
+          The review method
+        </PostHeading>
+        {ReviewMethod}
+        <PostHeading id='idea'>
+          Stage 1: Business Idea
+        </PostHeading>
+        {BusinessIdea}
+        <PostHeading id='strategy'>
+          Stage 2: Business Vision & Mission & Strategy
+        </PostHeading>
+        {Strategy}
+        <PostHeading id='orgproc'>
+          Stage 3: Organization & Processes
+        </PostHeading>
+        {OrgProc}
+        <PostHeading id='product'>
+          Stage 4: Product Strategy & Roadmap
+        </PostHeading>
+        {Product}
+        <PostHeading id='design'>
+          Stage 5: Product Design
+        </PostHeading>
+        {Design}
+        <PostHeading id='software'>
+          Stage 6: Sofware Design
+        </PostHeading>
+        {Software}
+        <PostHeading id='implementation'>
+          Stage 7: Implementation & QA
+        </PostHeading>
+        {Implementation}
+        <PostHeading id='delivery'>
+          Stage 8: Delivery
+        </PostHeading>
+        {Delivery}
+        <PostHeading id='operation'>
+          Stage 9: Operation
+        </PostHeading>
+        {Operation}
+        <PostHeading id='feedback'>
+          Stage 10: Feedback
+        </PostHeading>
+        {Feedback}
+        <PostHeading id='procon'>
+          Pros &amp; Cons
+        </PostHeading>
+        {ProCon}
+        <PostHeading id='score'>
+          Final Score
+        </PostHeading>
+        {Final}
+        <PostHeading id='impact'>
+          Business Impact
+        </PostHeading> */}
+        {/* {Impact} */}
+        {/* <PostHeading id='conclusions' mt='20px'>
+          Conclusions
+        </PostHeading>
+        {Conclusions} */}
         <PostFooter />
       </>
     </PostLayout>
