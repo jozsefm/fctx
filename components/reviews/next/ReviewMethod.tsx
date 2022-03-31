@@ -1,7 +1,7 @@
 import { ListItem, Flex, Text, UnorderedList} from '@chakra-ui/react'
 import { Paragraph, Quote } from 'components/blog/PostElements'
 
-import { ulMr } from '../common'
+import { ulMr } from 'components/reviews/common'
 
 export default function ReviewMethod() {
   return (

@@ -1,5 +1,5 @@
 import { Paragraph, Quote } from 'components/blog/PostElements'
-import { ExternalLink } from '../common'
+import { ExternalLink } from 'components/reviews/common'
 
 export default function RemixRun() {
   return (

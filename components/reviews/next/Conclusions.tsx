@@ -1,6 +1,6 @@
 import { ListItem, Flex, Text, Img, Button, UnorderedList, Icon } from '@chakra-ui/react'
 import { Paragraph, Quote } from 'components/blog/PostElements'
-import { ExternalLink, ulMr } from '../common'
+import { ExternalLink, ulMr } from 'components/reviews/common'
 import Zoom from 'react-medium-image-zoom'
 import 'react-medium-image-zoom/dist/styles.css'
 import { HiOutlineChevronDoubleDown } from 'react-icons/hi'

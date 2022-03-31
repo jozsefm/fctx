@@ -407,7 +407,7 @@ const RemixReview = () => {
           <Paragraph>
             This is an in-depth analysis, intended to help technical decision makers in evaluating how well Remix can
             serve their project needs. It introduces the framework, then takes a deep dive into its technical capabilities and unique
-            architectural choices while walking through the <InternalLink href='/roadmap' newTab>Code to Money Roadmap</InternalLink> to
+            architectural choices while walking through the <InternalLink href='/code-to-money-roadmap' newTab>Code to Money Roadmap</InternalLink> to
             identify the business impact of Remix over every aspect of the software development process. <Text as='span' fontFamily='Roboto' fontStyle='italic'>
               (If you are not familiar with the Roadmap, don't worry. I will briefly explain every
               relevant idea as we go.)

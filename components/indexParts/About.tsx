@@ -117,7 +117,7 @@ export default function BelowFold6() {
             About Early Access
           </Text>
           <Text textAlign='start' fontSize={introTextFs} lineHeight='22px' mb='15px' w={introDetailW} maxW={earlyTextMaxW} minW='292px' p='0 20px' >
-            I'm not done yet. The material is roughly 60% ready and I'm still constantly rethinking parts of it.
+            I'm not done yet. The material is roughly 60% ready and I'm still rethinking parts of it.
             The detailed progress is shown on the Book Overview page.
             Every major idea is included and the whole system of Full Context Development is built up in the version accessible today.
             What's missing is filling in a varying number of holes in the covered topics, or polishing some rough edges.

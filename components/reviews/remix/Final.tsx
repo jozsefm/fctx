@@ -1,6 +1,6 @@
 import { Paragraph } from 'components/blog/PostElements'
 import { finalRemixStats } from 'constants/scores/remix'
-import { FinalScore, InternalLink } from '../common'
+import { FinalScore, InternalLink } from 'components/reviews/common'
 
 export default function Final() {
   return (

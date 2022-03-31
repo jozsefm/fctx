@@ -2,7 +2,7 @@ import { ListItem, Flex, Text, UnorderedList, Image as ChakraImage } from '@chak
 import { Paragraph, PostList } from 'components/blog/PostElements'
 import Image from 'next/image'
 import { stage8score } from 'constants/scores/remix'
-import { ExternalLink, ImageContribution, ImageWrapper, SubScore, ulMr } from '../common'
+import { ExternalLink, ImageContribution, ImageWrapper, SubScore, ulMr } from 'components/reviews/common'
 
 export default function Delivery() {
   return (

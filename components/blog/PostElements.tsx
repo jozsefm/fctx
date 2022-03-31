@@ -104,19 +104,19 @@ const getUpdate = (update) => {
   return updateMap[update]
 }
 
-export const Paragraph = ({children, display = null, postStarter, minorNext, update = null, id = null, ...rest}: {children: any, display?: any, postStarter?: boolean, minorNext?: boolean, update?: string } & TextProps) => {
+export const Paragraph = ({children, display = null, maximalW, minorNext, update = null, id = null, ...rest}: {children: any, display?: any, maximalW?: boolean, minorNext?: boolean, update?: string } & TextProps) => {
   return (
     <FixCssBug display={display} update={update}>
       {id ? <Box id={id} position='relative' top='-90px'/> : null}
-      <Text textAlign='start' fontSize={paragraphFs} color='rgb(18, 18, 18)' lineHeight={paragraphLh} mb={update ? '8px': minorNext ? '40px' : '48px'} w={postStarter ? starterTextW : textW90} p={textP20} mx='auto' mt={update ? '8px' : null} _before={update ? getUpdate(update) : null} position={update ? 'relative' : null} {...rest}>{children}</Text>
+      <Text textAlign='start' fontSize={paragraphFs} color='rgb(18, 18, 18)' lineHeight={paragraphLh} mb={update ? '8px': minorNext ? '40px' : '48px'} w={maximalW ? '100%' : textW90} p={textP20} mx='auto' mt={update ? '8px' : null} _before={update ? getUpdate(update) : null} position={update ? 'relative' : null} {...rest}>{children}</Text>
     </FixCssBug>
   )
 }
 
-export const PostHeading = ({children, as = 'h2', display = null, id = null, postStarter, ...rest}: {children: any, as?: any, display?: any, id?: any, postStarter?: boolean} & TextProps) => {
+export const PostHeading = ({children, as = 'h2', display = null, id = null, maximalW, ...rest}: {children: any, as?: any, display?: any, id?: any, maximalW?: boolean} & TextProps) => {
   return (
-    <Text {...rest} textAlign='start' fontSize={postHeadingFs} fontWeight='700' lineHeight='1.05' mb='15px' w={postStarter ? starterTextW : '100%'} as={id ? 'a' : as} display={display ? display : postStarter ? 'block' : id ? 'block' : null} pl={headingPl} pr={headingPr} href={id? `#${id}` : null} sx={hashHover}>
-      {id && !postStarter ? <Box display={hashtagDisplay} className='hash' w='0' h='0' pos='relative' color='#8181818f'>
+    <Text {...rest} textAlign='start' fontSize={postHeadingFs} fontWeight='700' lineHeight='1.05' mb='15px' w={'100%'} as={id ? 'a' : as} display={display ? display : id ? 'block' : null} pl={maximalW ? null : headingPl} pr={maximalW ? null : headingPr} href={id? `#${id}` : null} sx={hashHover}>
+      {id ? <Box display={hashtagDisplay} className='hash' w='0' h='0' pos='relative' color='#8181818f'>
         <Icon fontSize='1.1rem' position='absolute' left='-25px' top='8px' as={FaHashtag}/>
       </Box> : null}
       {id ? <Box id={id} position='relative' top='-90px'/> : null}
