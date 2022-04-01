@@ -365,7 +365,7 @@ export default function RemixReview() {
         </PostHeading>
         <Paragraph minorNext>
           <b>What I'm not going to do</b>: is a boring introduction to the basics of Next. Here we only care about the core technical
-          design of the framework. I will discuss the building blocks that are relevant in identifying its <b>influence</b> over the real-life outcomes of using it.
+          design of the framework, especially the building blocks that are relevant in identifying its <b>influence</b> over the real-life outcomes of using it.
           Right after a very short look back on why does is exist in the first place. <i>(it's relevant)</i>
           <Text mt='15px'>
             <b>How it all started</b>: Do you remember the days (OK, years...) around 2015 when JavaScript fatigue was in full swing? New frameworks and build tooling were
