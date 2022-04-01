@@ -1,7 +1,7 @@
 import { OrderedList, ListItem, Flex, Text, Box, SkeletonText, ListIcon, UnorderedList } from '@chakra-ui/react'
 import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts'
 import { PostLayout } from 'components/blog/PostLayout'
-import { BlogToC, Paragraph, PostFooter, PostHeading, Quote } from 'components/blog/PostElements'
+import { BlogToC, Paragraph, PostFooter, PostHeading, PostList, Quote } from 'components/blog/PostElements'
 import { NextSeo } from 'next-seo'
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -10,7 +10,7 @@ import { MobileContext } from 'contexts/MobileProvider'
 import RemixAtAGlance from 'components/summaries/RemixSummary'
 import { finalRemixStats, remixScores } from 'constants/scores/remix'
 import dynamic from 'next/dynamic'
-import { InternalLink } from 'components/reviews/common'
+import { ExternalLink, InternalLink } from 'components/reviews/common'
 import { BlogTOCContext } from 'contexts/BlogTOCProvider'
 import { BiSubdirectoryRight } from 'react-icons/bi'
 import Scrollbars from 'rc-scrollbars'
@@ -342,41 +342,74 @@ export default function RemixReview() {
           What else is left to be written about Next.js?
         </PostHeading>
         <Paragraph minorNext>
-          If you are thinking along that line you are up-to-date in the frontend world! Next is so popular and honestly speaking so over-covered
-          by the community that it's the natural reaction to think this is yet another one of the countless shallow introductory posts seeking for attention.
-          It's very likely you would be right at any other place, but not here.
-          <Text mt='15px'>
-            At the Full Context Development blog, I go from <b>technical</b> details,
+          In 2022 that's a valid question! With the ammount of post, videos, tutorials, crash courses, even books out there about it, you might wonder,
+          is there anything left that's worth covering? The obvious anwer is yes, there is. You are not going to read another one of the
+          shallow introductory posts seeking for attention. Here at the Full Context Development blog, I do something different.
+          <Text mt='25px'>
+            Following a well defined evaluation method, I go from <b>technical</b> details,
             to <b>real-life</b> outcomes and give you a in-depth, practical overview of the discussed technologies.
-            It's like a meta-review where I document the most important concerns you have to keep in mind while working with a given tool.
+            It's also like a meta-review, I process what's out there and document the most important concerns you have to keep in mind while working with a given tool.
           </Text>
-          <Text mt='15px'>
+          <Text mt='25px'>
             <b>So what about this article?</b> Besides all of the above, you will learn every nitty-gritty, technical detail of Next.js
-            that will influence the financial performance of your projects, short-, mid- and long-term.
-            These are the factors you should get right on a Next.js project in order to maximize profits. <br/>
+            that will influence the financial performance of your software, short-, mid- and long-term.
+            These are the factors you should get right on a Next.js project in order to maximize profits.
+            I will put the influence of Next over this area into numbers and show you the exact business metrics and mechanism how it leads to
+            increased revenue and reduced costs. Which are the real goals of software developers, as Patrick McKenzie <ExternalLink href='https://twitter.com/patio11'>
+              @patio11
+            </ExternalLink> once famously <ExternalLink href='https://www.kalzumeus.com/2011/10/28/dont-call-yourself-a-programmer/'>
+              said
+            </ExternalLink>.<br />
             // TODO<br/>
             // Detail how to save costs on Vercel! <br/>
-            I will put the influence of Next into numbers and show you the exact business metrics and mechanism how it leads to
-            increased revenue and reduced costs.
           </Text>
         </Paragraph>
         <PostHeading id='core-design'>
           The core design of Next.js
         </PostHeading>
         <Paragraph minorNext>
-          <b>What I'm not going to do</b>: is a boring introduction to the basics of Next. Here we only care about the core technical
+          <b>What I'm not going to do</b>: is a boring introduction to the basics of Next.js. Here we only care about the core technical
           design of the framework, especially the building blocks that are relevant in identifying its <b>influence</b> over the real-life outcomes of using it.
-          Right after a very short look back on why does is exist in the first place. <i>(it's relevant)</i>
-          <Text mt='15px'>
+          Right after a very short look back on why does it exist in the first place. <i>(it's relevant)</i>
+          <Text mt='25px'>
             <b>How it all started</b>: Do you remember the days (OK, years...) around 2015 when JavaScript fatigue was in full swing? New frameworks and build tooling were
-            constantly popping into existence. People memed about choosing a project setup taking a full month. That was the environment where Next.js was born as an answer to these problems. 
+            constantly popping into existence. People memed about choosing a project setup taking a full month.
+            That was the environment where Next.js was born as an answer to these problems.
           </Text>
-          <Text mt='15px'>
+          <Text mt='25px'>
             And to one more fundamental issue.
             People realized that SPAs are not great for SEO but still wanted to use them for many valid reasons.
-            SSR was "invented" to save the day (in the context of SPAs), but it was extremly difficulty to
+            SSR was "invented" to save the day, but it was extremly difficulty to
             set it up on a React project. Not to mention in combination with the myriad other necessary tools. <i>(Looking at you CSS-in-JS)</i>
           </Text>
+          <Text mt='25px'>
+            So let's see the full set of what Next.js <i>is</i> and how it solves these problems and much more.
+          </Text>
+          <PostList minor>
+            <>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>Web server</Text>: A Node.js server to do the SSR magic and serve your custom APIs,
+                now the <ExternalLink href='https://nextjs.org/docs/middleware'>middleware</ExternalLink> functions as well.
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>Compiler/build tool</Text>: It used to use Webpack and Babel under the hood, preconfigured
+                to hide away all the complexity from the devs. With version 12 they migrated to the Rust based
+                 compiler <ExternalLink href='https://swc.rs/'>SWC</ExternalLink> for
+                increased build performance and a smaller selection of extensions. If you have a custom Babel configuration it still
+                falls back to use these earlier tools. (They are
+                also <ExternalLink href='https://github.com/vercel/next.js/discussions/30174'>collecting feedback</ExternalLink> about
+                what transformation should they port to enable wider adoption the new tool.)
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>Static site generator</Text>: It's part of the previous point but worth pointing out
+                separately as it's an important feature as you will see later.
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>React metaframework</Text>: It's built on top of React to gain every single advantage the library
+                and its ecosystem delivers and to offer them to us developers. 😉
+              </ListItem>
+            </>
+          </PostList>
         </Paragraph>
         {Meme}
         {/* <PostHeading id='remix'>
@@ -443,7 +476,7 @@ export default function RemixReview() {
           Business Impact
         </PostHeading> */}
         {/* {Impact} */}
-        {/* <PostHeading id='conclusions' mt='20px'>
+        {/* <PostHeading id='conclusions' mt='25px'>
           Conclusions
         </PostHeading>
         {Conclusions} */}
