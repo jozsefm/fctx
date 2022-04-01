@@ -394,7 +394,7 @@ export default function BelowFold2() {
             _active={AlternateActiveStyle}
             leftIcon={<Icon as={IoMapOutline} fontSize='1.8rem' />}
           >
-            <Link href='/roadmap' as={NextLink} passHref><Text as='a' h='100%' w='100%' pl='30px !important' fontSize='md'>Roadmap</Text></Link>
+            <Link href='/code-to-money-roadmap' as={NextLink} passHref><Text as='a' h='100%' w='100%' pl='30px !important' fontSize='md'>Roadmap</Text></Link>
           </LinkButton>
         </Flex>
         <Flex w='100%' maxW='1200px' direction='column' mt='' justify='center' align='center' mb='110px'>
