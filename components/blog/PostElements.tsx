@@ -185,14 +185,14 @@ const ToC = ({ children, target }) => {
 }
 
 const ToCItem = ({children, href, subItems = null, onClick}) => {
-  return <ListItem sx={tocItemHoverStyle} w='calc(100% - 20px)' lineHeight='1.4' letterSpacing='-0.2px'>
+  return <ListItem sx={tocItemHoverStyle} w='100%' lineHeight='1.4' letterSpacing='-0.6px'>
     <a onClick={onClick} href={href}>{children}</a>
     {subItems
       ? <UnorderedList mt='2px' spacing='1.1'>
           {subItems.map(({name, href}) => {
             return (
-              <ListItem key={name} fontSize='0.7rem' listStyleType='none' ml='-12px'>
-                <ListIcon as={BiSubdirectoryRight} />
+              <ListItem key={name} fontSize='0.7rem' listStyleType='none' ml='-12px' letterSpacing='0px'>
+                <ListIcon as={BiSubdirectoryRight}/>
                 <a onClick={onClick} href={href}>{name}</a>
               </ListItem>
             )

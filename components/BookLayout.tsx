@@ -41,6 +41,7 @@ import { ErrorBoundary } from 'components/ErrorBoundary'
 import { Feedback } from './Feedback'
 import { sendAnswer } from 'lib/services/feedbackClientService'
 import { MdOutlineFormatSize, MdOutlineRestartAlt } from 'react-icons/md'
+import Head from 'next/head'
 
 let lastScroll = Date.now()
 let manualContentNavigation = false
@@ -714,6 +715,9 @@ export default function BookLayout({children}) {
     <ErrorBoundary>
       <Global styles={globalCss} />
       <Header background='rgb(34, 40, 45)' padding='14px' fontStyles={headingFontStyles} bookView />
+      <Head>
+        <link rel="canonical" href={`https://www.fullcontextdevelopment.com${router.asPath}`} />
+      </Head>
       <Flex
         direction='row'
         align='center'

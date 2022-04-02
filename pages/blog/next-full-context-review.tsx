@@ -10,7 +10,7 @@ import { MobileContext } from 'contexts/MobileProvider'
 import RemixAtAGlance from 'components/summaries/RemixSummary'
 import { finalRemixStats, remixScores } from 'constants/scores/remix'
 import dynamic from 'next/dynamic'
-import { ExternalLink, InternalLink } from 'components/reviews/common'
+import { Code, ExternalLink, InternalLink } from 'components/reviews/common'
 import { BlogTOCContext } from 'contexts/BlogTOCProvider'
 import { BiSubdirectoryRight } from 'react-icons/bi'
 import Scrollbars from 'rc-scrollbars'
@@ -343,8 +343,8 @@ export default function RemixReview() {
         </PostHeading>
         <Paragraph minorNext>
           In 2022 that's a valid question! With the ammount of post, videos, tutorials, crash courses, even books out there about it, you might wonder,
-          is there anything left that's worth covering? The obvious anwer is yes, there is. You are not going to read another one of the
-          shallow introductory posts seeking for attention. Here at the Full Context Development blog, I do something different.
+          is there anything left that's worth covering? The obvious anwer is yes, there is. You are not reading another one of those
+          shallow introductory posts. Here at the Full Context Development blog, I deliver something different.
           <Text mt='25px'>
             Following a well defined evaluation method, I go from <b>technical</b> details,
             to <b>real-life</b> outcomes and give you a in-depth, practical overview of the discussed technologies.
@@ -368,7 +368,7 @@ export default function RemixReview() {
           The core design of Next.js
         </PostHeading>
         <Paragraph minorNext>
-          <b>What I'm not going to do</b>: is a boring introduction to the basics of Next.js. Here we only care about the core technical
+          <b>What I'm not going to do</b>: is a boring introduction to how to use Next.js. Instead, I will analyse the core technical
           design of the framework, especially the building blocks that are relevant in identifying its <b>influence</b> over the real-life outcomes of using it.
           Right after a very short look back on why does it exist in the first place. <i>(it's relevant)</i>
           <Text mt='25px'>
@@ -388,25 +388,32 @@ export default function RemixReview() {
           <PostList minor>
             <>
               <ListItem>
-                <Text as='span' fontWeight='bold'>Web server</Text>: A Node.js server to do the SSR magic and serve your custom APIs,
-                now the <ExternalLink href='https://nextjs.org/docs/middleware'>middleware</ExternalLink> functions as well.
+                <Text as='span' fontWeight='bold'>Web server</Text>: A Node.js backend to server your assets, do the SSR magic and host your custom APIs,
+                now the <ExternalLink href='https://nextjs.org/docs/middleware'>middleware</ExternalLink> functions too.
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'>Compiler/build tool</Text>: It used to use Webpack and Babel under the hood, preconfigured
                 to hide away all the complexity from the devs. With version 12 they migrated to the Rust based
                  compiler <ExternalLink href='https://swc.rs/'>SWC</ExternalLink> for
-                increased build performance and a smaller selection of extensions. If you have a custom Babel configuration it still
-                falls back to use these earlier tools. (They are
+                increased build performance and a smaller selection of extensions. If you have a custom Babel configuration it will
+                fall back to use these earlier tools. (They are
                 also <ExternalLink href='https://github.com/vercel/next.js/discussions/30174'>collecting feedback</ExternalLink> about
-                what transformation should they port to enable wider adoption the new tool.)
+                what transformations should they port to enable wider adoption of the new tool.)
+                And these are used to do a lot of additional optimizations we will get into later.
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'>Static site generator</Text>: It's part of the previous point but worth pointing out
+                <Text as='span' fontWeight='bold'>Static site generator</Text>: It's part of the previous item but worths pointing out
                 separately as it's an important feature as you will see later.
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'>React metaframework</Text>: It's built on top of React to gain every single advantage the library
-                and its ecosystem delivers and to offer them to us developers. 😉
+                and its ecosystem has to offer and to relay them to us developers. 😉
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>CLI</Text>: Not Next.js itself, but their official <Code>create-next-app</Code> tool to
+                speed up your initial project setup. Did you know that it can also initialize any project from their
+                extensive <ExternalLink href='https://github.com/vercel/next.js/tree/canary/examples'>example collection</ExternalLink> with
+                the <Code>--e</Code> option?
               </ListItem>
             </>
           </PostList>
