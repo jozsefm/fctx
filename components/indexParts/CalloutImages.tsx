@@ -200,7 +200,7 @@ export default function HelpToImages() {
                   ? <>
                     <Flex mb='20px' pos='absolute' bottom={imgDescBgBottom} w={imgDescBgW} h={imgDescBgH} bg='#06060663' borderRadius='8px' backdropFilter='blur(3px)' data-atropos-offset="0"/>
                     <Text mb='20px' pos='absolute' bottom={imgDescTextBottom} w={imgDescTextW} h={imgDescTextH} pt='12px' pl='12px' pr='8px' color='white' data-atropos-offset="0" fontSize={imgDescTextFs} textAlign='start' textShadow='0 0 3px #5686ff'>
-                      After learning how to design scalable and maintable code the next step is to make sure
+                      After learning how to design scalable and maintainable code the next step is to make sure
                       that our decisions are in-line with the <b>real</b> needs of our projects. You will learn to identify those needs and to choose
                       tech stacks and software architecture that <b>satisfy</b> both the customers and the stakeholders.
                     </Text>
