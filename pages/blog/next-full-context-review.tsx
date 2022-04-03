@@ -1,4 +1,4 @@
-import { OrderedList, ListItem, Flex, Text, Box, SkeletonText, ListIcon, UnorderedList } from '@chakra-ui/react'
+import { OrderedList, ListItem, Flex, Text, Box, SkeletonText, ListIcon, UnorderedList, Img } from '@chakra-ui/react'
 import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts'
 import { PostLayout } from 'components/blog/PostLayout'
 import { BlogToC, Paragraph, PostFooter, PostHeading, PostList, Quote } from 'components/blog/PostElements'
@@ -14,6 +14,7 @@ import { Code, ExternalLink, InternalLink } from 'components/reviews/common'
 import { BlogTOCContext } from 'contexts/BlogTOCProvider'
 import { BiSubdirectoryRight } from 'react-icons/bi'
 import Scrollbars from 'rc-scrollbars'
+import Zoom from 'react-medium-image-zoom'
 
 const postSEO = {
   title: "Next.js - Full Context Review",
@@ -385,35 +386,61 @@ export default function RemixReview() {
           <Text mt='25px'>
             So let's see the full set of what Next.js <i>is</i> and how it solves these problems and much more.
           </Text>
+          <Flex w='100%' justify='center' mt='25px' mb='10px'>
+            <Zoom>
+              <Img
+                borderRadius='lg'
+                alt="Rocket tagged 'Remix' flying up high, pulling 3 office workers, representing developers, with itself. Image caption: Remix is an insanely powerful productivity booster."
+                src="/img/blog/next/what-is-next-black.png"
+                width="600px"
+              />
+            </Zoom>
+          </Flex>
           <PostList minor>
             <>
               <ListItem>
-                <Text as='span' fontWeight='bold'>Web server</Text>: A Node.js backend to server your assets, do the SSR magic and host your custom APIs,
+                <Text as='span' fontWeight='bold'>Server</Text>: A production ready, preconfigured Node.js backend <i>(or serverless functions on some hosting providers)</i> to
+                server your assets, do the SSR magic and host your custom APIs,
                 now the <ExternalLink href='https://nextjs.org/docs/middleware'>middleware</ExternalLink> functions too.
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'>Compiler/build tool</Text>: It used to use Webpack and Babel under the hood, preconfigured
+                <Text as='span' fontWeight='bold'>Compiler</Text>: It used to use Webpack and Babel under the hood, preconfigured
                 to hide away all the complexity from the devs. With version 12 they migrated to the Rust based
                  compiler <ExternalLink href='https://swc.rs/'>SWC</ExternalLink> for
                 increased build performance and a smaller selection of extensions. If you have a custom Babel configuration it will
                 fall back to use these earlier tools. (They are
                 also <ExternalLink href='https://github.com/vercel/next.js/discussions/30174'>collecting feedback</ExternalLink> about
                 what transformations should they port to enable wider adoption of the new tool.)
-                And these are used to do a lot of additional optimizations we will get into later.
+                The compiler also does a lot of additional optimizations we will get into later.
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'>Static site generator</Text>: It's part of the previous item but worths pointing out
-                separately as it's an important feature as you will see later.
-              </ListItem>
-              <ListItem>
-                <Text as='span' fontWeight='bold'>React metaframework</Text>: It's built on top of React to gain every single advantage the library
-                and its ecosystem has to offer and to relay them to us developers. 😉
-              </ListItem>
-              <ListItem>
-                <Text as='span' fontWeight='bold'>CLI</Text>: Not Next.js itself, but their official <Code>create-next-app</Code> tool to
-                speed up your initial project setup. Did you know that it can also initialize any project from their
+                <Text as='span' fontWeight='bold'>CLI</Text>: There's the <Code>next</Code> tool to start, build, and export your app
+                and another package called <Code>create-next-app</Code> to speed up your initial project setup.
+                Did you know that it can <ExternalLink href='https://nextjs.org/docs/api-reference/create-next-app#options'>initialize</ExternalLink> a
+                new project based on any item from their
                 extensive <ExternalLink href='https://github.com/vercel/next.js/tree/canary/examples'>example collection</ExternalLink> with
-                the <Code>--e</Code> option?
+                the <Code>--e [name]|[github-url]</Code> option?
+              </ListItem>
+            </>
+          </PostList>
+          <Text>
+            Then continue with the main <i>structure</i> of a Next.js application.
+          </Text>
+          <PostList minor>
+            <>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>Pages</Text>: The elementary building blocks of a Next project. There are 3 kinds of it: static-, server rendered-
+                and incrementally generated static pages.
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>Router</Text>: Filesystem based routing that navigates between those pages, which is one of the main limiting factors of Next.
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>APIs</Text>: A very efficient way to create HTTP event handlers in your backend / serverless provider.
+              </ListItem>
+              <ListItem>
+                <Text as='span' fontWeight='bold'>Middleware</Text>: Functions executed before handling API calls on a given route.
+                You might be familiar with similar concepts such as HTTP interceptor, proxy or edge handler.
               </ListItem>
             </>
           </PostList>
