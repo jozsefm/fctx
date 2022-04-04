@@ -1,8 +1,8 @@
 import { Flex, Image as ChakraImage } from '@chakra-ui/react'
-import { Paragraph } from 'components/blog/PostElements'
+import { DescToggle, Paragraph } from 'components/blog/PostElements'
 import Image from 'next/image'
 import { stage1score } from 'constants/scores/remix'
-import { ExternalLink, ImageContribution, ImageWrapper, SubScore } from 'components/reviews/common'
+import { BusinessIdeaDescription, ExternalLink, ImageContribution, ImageWrapper, SubScore } from 'components/reviews/common'
 
 
 export default function BusinessIdea() {
@@ -15,12 +15,7 @@ export default function BusinessIdea() {
         </Flex>
       </ImageWrapper>
       <ImageContribution>Photo by <a href="https://unsplash.com/@flo_?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Floriane Vita</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
-      <Paragraph minorNext>
-        <b>Short description</b>: The main delivery goal of the project. On the most fundamental level, it's a product idea,
-        a solution to a real-world problem. In an established project, it means new features and improvements.
-        The most relevant technical question is: What are the software qualities our product should have to create
-        the best solution out there? (Problem focus) And how well can the tech we use deliver them?
-      </Paragraph>
+      <BusinessIdeaDescription />
       <Paragraph minorNext>
         <b>Remix</b>: By now, you all know that Remix is a tool to deliver
         full-stack web-based software (apps or sites). You could definitely use it as "only" a server

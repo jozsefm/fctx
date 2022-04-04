@@ -1,4 +1,5 @@
 import { Flex, Text, Box, Link, Image as ChakraImage } from '@chakra-ui/react'
+import { DescToggle, Paragraph } from 'components/blog/PostElements'
 import NextLink from 'next/link'
 
 const linkHoverStyle = {
@@ -21,7 +22,7 @@ export const Code = ({children}) => {
   </Box>
 }
 
-export const InternalLink = ({children, href, newTab = false}) => {
+export const InternalLink = ({children, href, newTab = false, color='#000'}) => {
   return <Link
     href={href}
     as={NextLink}
@@ -29,7 +30,7 @@ export const InternalLink = ({children, href, newTab = false}) => {
   ><Text
       as='a'
       target={newTab ? '_blank' : null}
-      color='#000'
+      color={color}
       textDecor='underline'
       _hover={linkHoverStyle}
       transition={linkTransition}
@@ -297,5 +298,19 @@ export const FinalScore = ({ data }) => {
       <ScoreSection data={data.CO} type='CO' />
       <Summary />
     </Flex>
+  )
+}
+
+export const BusinessIdeaDescription = () => {
+  return (
+    <DescToggle mb='10px' pos='relative' left='-5px'>
+      <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
+        The main delivery goal of the project. On the most fundamental level, it's a product idea,
+        a solution to a real-world problem. In an established project, it means new features and improvements.
+        The most relevant factos that have technical consequences at this stage:
+        What are the necessary features and software qualities our product should have, in order to deliver
+        the best solution out there? <i>(Problem focus.)</i> How well can the tech we analyse support them?
+      </Paragraph>
+  </DescToggle>
   )
 }

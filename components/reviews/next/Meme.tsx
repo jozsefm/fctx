@@ -7,7 +7,7 @@ const memeW: any = {
 
 const memeM: any = {
   base: '0 16px 35px 16px',
-  md: '0 0 35px 0'
+  md: '0 0 40px 0'
 }
 
 export default function Meme() {

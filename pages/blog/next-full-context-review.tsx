@@ -13,8 +13,8 @@ import dynamic from 'next/dynamic'
 import { Code, ExternalLink, InternalLink } from 'components/reviews/common'
 import { BlogTOCContext } from 'contexts/BlogTOCProvider'
 import { BiSubdirectoryRight } from 'react-icons/bi'
-import Scrollbars from 'rc-scrollbars'
 import Zoom from 'react-medium-image-zoom'
+import 'react-medium-image-zoom/dist/styles.css'
 
 const postSEO = {
   title: "Next.js - Full Context Review",
@@ -75,6 +75,10 @@ const nextToCItems = [
   {
     href: '#core-design',
     name: 'The core design of Next.js'
+  },
+  {
+    href: '#review',
+    name: "What's a Full Context review?"
   },
 ]
 
@@ -348,7 +352,7 @@ export default function RemixReview() {
           shallow introductory posts. Here at the Full Context Development blog, I deliver something different.
           <Text mt='25px'>
             Following a well defined evaluation method, I go from <b>technical</b> details,
-            to <b>real-life</b> outcomes and give you a in-depth, practical overview of the discussed technologies.
+            to <b>real-life</b> outcomes and give you a in-depth, practical overview of how to create the most value with a given technology.
             It's also like a meta-review, I process what's out there and document the most important concerns you have to keep in mind while working with a given tool.
           </Text>
           <Text mt='25px'>
@@ -369,9 +373,12 @@ export default function RemixReview() {
           The core design of Next.js
         </PostHeading>
         <Paragraph minorNext>
-          <b>What I'm not going to do</b>: is a boring introduction to how to use Next.js. Instead, I will analyse the core technical
+          <b>What I'm not going to do</b>: is intoducing how work with Next.js. Instead, I will analyse the core technical
           design of the framework, especially the building blocks that are relevant in identifying its <b>influence</b> over the real-life outcomes of using it.
           Right after a very short look back on why does it exist in the first place. <i>(it's relevant)</i>
+          <Quote>While this review is not an introduction I will still name the basic elements of the framework just to be clear what I will talk about later.
+            This next secion might be boring if you are familiar with Next. I tried to add in useful information here and there but feel free to skip forward in this case.
+          </Quote>
           <Text mt='25px'>
             <b>How it all started</b>: Do you remember the days (OK, years...) around 2015 when JavaScript fatigue was in full swing? New frameworks and build tooling were
             constantly popping into existence. People memed about choosing a project setup taking a full month.
@@ -399,7 +406,7 @@ export default function RemixReview() {
           <PostList minor>
             <>
               <ListItem>
-                <Text as='span' fontWeight='bold'>Server</Text>: A production ready, preconfigured Node.js backend <i>(or serverless functions on some hosting providers)</i> to
+                <Text as='span' fontWeight='bold'>Server</Text>: A production ready, preconfigured Node.js backend <i>(or serverless functions on some providers)</i> to
                 server your assets, do the SSR magic and host your custom APIs,
                 now the <ExternalLink href='https://nextjs.org/docs/middleware'>middleware</ExternalLink> functions too.
               </ListItem>
@@ -411,7 +418,7 @@ export default function RemixReview() {
                 fall back to use these earlier tools. (They are
                 also <ExternalLink href='https://github.com/vercel/next.js/discussions/30174'>collecting feedback</ExternalLink> about
                 what transformations should they port to enable wider adoption of the new tool.)
-                The compiler also does a lot of additional optimizations we will get into later.
+                The compiler also does a lot of additional optimizations we will get to later.
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'>CLI</Text>: There's the <Code>next</Code> tool to start, build, and export your app
@@ -424,28 +431,43 @@ export default function RemixReview() {
             </>
           </PostList>
           <Text>
-            Then continue with the main <i>structure</i> of a Next.js application.
+            Then continue with the <i>main</i> structure of a Next.js application. The details will be discussed later at places where their influence is most relevant.
           </Text>
-          <PostList minor>
+          <PostList minor noMb>
             <>
               <ListItem>
-                <Text as='span' fontWeight='bold'>Pages</Text>: The elementary building blocks of a Next project. There are 3 kinds of it: static-, server rendered-
+                <Text as='span' fontWeight='bold'>Pages</Text>: The elementary building blocks of a Next project. There are 3 flavors: static-, server rendered-
                 and incrementally generated static pages.
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'>Router</Text>: Filesystem based routing that navigates between those pages, which is one of the main limiting factors of Next.
+                <Text as='span' fontWeight='bold'>Router</Text>: Declarative, file-system based routing to navigate between those pages. This is one of the main limiting factors of Next.
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'>APIs</Text>: A very efficient way to create HTTP event handlers in your backend / serverless provider.
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'>Middleware</Text>: Functions executed before handling API calls on a given route.
-                You might be familiar with similar concepts such as HTTP interceptor, proxy or edge handler.
+                <Text as='span' fontWeight='bold'>Middleware</Text>: Functions executed before handling requests to pages / APIs.
+                These are running in a standard Web API based <ExternalLink href='https://nextjs.org/docs/api-reference/edge-runtime'>Edge Runtime</ExternalLink>.
+                You can find a really nice collection of examples about what's possible with
+                them <ExternalLink href='https://github.com/vercel/examples/tree/main/edge-functions'>here</ExternalLink>.
               </ListItem>
             </>
           </PostList>
         </Paragraph>
+        <Paragraph minorNext>
+          This structure and feature set increased developer productivity so much that most metaframeworks created later adopted
+          the same or a very similar approach, often declaring that they are <i>inspired by Next.js</i>. This trend led to the state
+          where we are now in the front-end community:
+        </Paragraph>
         {Meme}
+        <PostHeading id='review'>
+          What's a Full Context review?
+        </PostHeading>
+        {ReviewMethod}
+        <PostHeading id='idea' mt='60px'>
+          Stage 1: Business Idea
+        </PostHeading>
+        {BusinessIdea}
         {/* <PostHeading id='remix'>
           What is Remix Run?
         </PostHeading>

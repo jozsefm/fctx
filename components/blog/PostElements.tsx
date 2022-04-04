@@ -1,6 +1,6 @@
 import { Text, Box, Flex, Icon, UnorderedList, useDisclosure, Button, Collapse, ListItem, ListIcon, OrderedList, TextProps } from '@chakra-ui/react'
 import styled from '@emotion/styled'
-import React from 'react'
+import React, { useCallback, useState } from 'react'
 import { FaHashtag } from 'react-icons/fa'
 import { ulMr } from 'components/reviews/common'
 import { NewsletterSubscribe } from 'components/NewsletterSubscribe'
@@ -8,6 +8,8 @@ import { ChatIcon } from '@chakra-ui/icons'
 import { createPortal } from 'react-dom'
 import Scrollbars from 'rc-scrollbars'
 import { BiSubdirectoryRight } from 'react-icons/bi'
+import { IoIosArrowDown, IoIosArrowUp } from 'react-icons/io'
+import { HiEye, HiEyeOff } from 'react-icons/hi'
 
 const starterTextW = {base: '95%', md: '100%'}
 const textW90 = {base: '95%', md: '100%'}
@@ -141,10 +143,10 @@ const postListMl: any = {
   md: '30px'
 }
 
-export const PostList = ({ children, minor = false, noMb = false }) => {
+export const PostList = ({ children, minor = false, noMb = false, ...rest }) => {
   return (
     <Flex justify='flex-start'>
-      <UnorderedList pl='10px' ml={postListMl} mr={ulMr} my={!noMb ? minor ? '25px': '50px' : null} mb={noMb? '0' : null} mt={noMb? minor ? '25px': '50px' : null} spacing={4} lineHeight={1.5}>
+      <UnorderedList pl='10px' ml={postListMl} mr={ulMr} my={!noMb ? minor ? '25px': '50px' : null} mb={noMb? '0' : null} mt={noMb? minor ? '25px': '50px' : null} spacing={4} lineHeight={1.5} {...rest}>
         { children }
       </UnorderedList>
     </Flex>
@@ -210,9 +212,9 @@ const tocFs: any = {
 export const BlogToC = ({ tocTarget, toggelOnNav, tocItems }) => {
   return (
     <ToC target={tocTarget}>
-      <Text textAlign='start' fontSize='1.2rem' ml='12px' mb='15px'>TABLE OF CONTENTS</Text>
+      <Text textAlign='start' fontSize='1.2rem' ml='38px' mb='15px'>TABLE OF CONTENTS</Text>
       <Scrollbars universal autoHide hideTracksWhenNotNeeded>
-        <OrderedList fontSize={tocFs} textTransform='uppercase' spacing={2} color='#000' overflowY='hidden' p='18px 25px' w='83%' listStyleType='none'>
+        <OrderedList fontSize={tocFs} textTransform='uppercase' spacing={2} color='#000' overflowY='hidden' p='18px 25px' w='83%' listStyleType='none' border='1px solid #e0e0e0' borderRadius='md'>
           {tocItems ? tocItems.map(( { href, name, subItems = null }) => {
             return <ToCItem href={href} onClick={toggelOnNav} subItems={subItems} key={href}>{name}</ToCItem>
           }) : null}
@@ -220,4 +222,22 @@ export const BlogToC = ({ tocTarget, toggelOnNav, tocItems }) => {
       </Scrollbars>
     </ToC>
   )
+}
+
+export const DescToggle = ({ children, ...rest }) => {
+  const { isOpen, onToggle } = useDisclosure()
+
+  return <Flex borderRadius='lg' direction='column' align='center' justify='flex-start' {...rest}>
+    <Text as='button' onClick={onToggle} w='100%'>
+      <Text fontSize={'0.85rem'} display='flex' alignItems='center' justifyContent={'flex-start'} w='150px' textAlign='start' pl='5px' pr='25px' py='1px' bg='#ddd' borderRadius='lg' pos='relative'>
+        <b>Short description</b>
+        <Text fontSize='1rem' fontStyle='italic' display='inlin-block' pos='absolute' right='6px' top='2px'>{isOpen  ? <Icon as={HiEyeOff} /> : <Icon as={HiEye} />}</Text>
+      </Text>
+    </Text>
+    <Collapse in={isOpen} animateOpacity>
+      <Box w='100%'>
+        {children}
+      </Box>
+    </Collapse>
+  </Flex>
 }
