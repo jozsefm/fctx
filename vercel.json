@@ -39,6 +39,9 @@
     { "source": "/scripts/js/ps.js", "destination": "https://plausible.io/js/plausible.js" },
     { "source": "/scripts/api/event", "destination": "https://plausible.io/api/event" }
   ],
+	"redirects": [
+    { "source": "/roadmap", "destination": "/code-to-money-roadmap" }
+  ],
   "functions": {
 		"pages/api/account/*.ts": {
 			"memory": 256
