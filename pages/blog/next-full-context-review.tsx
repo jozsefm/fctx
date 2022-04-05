@@ -364,7 +364,7 @@ export default function NextReview() {
           shallow introductory posts. Here at the Full Context Development blog, I deliver something different.
           <Text mt='25px'>
             Following a well defined evaluation method, I go from <b>technical</b> details,
-            to <b>real-life</b> outcomes and give you a in-depth, practical overview of how to create the most value with a given technology.
+            to <b>real-life</b> outcomes and give you an in-depth, practical overview of how to create the most value with a given technology.
             It's also like a meta-review, I process what's out there and document the most important concerns you have to keep in mind while working with a given tool.
           </Text>
           <Text mt='25px'>

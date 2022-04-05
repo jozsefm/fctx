@@ -29,8 +29,13 @@ export const stage1score = {
           own: true,
           desc: 'Not a tool to be used by the top 0.01% of products'
         },
+        {
+          value: 100,
+          own: true,
+          desc: 'Super capable of delivering on SEO'
+        },
       ],
-      total: 1700
+      total: 1800
     }
   ]
 }

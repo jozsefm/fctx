@@ -32,10 +32,15 @@ export const stage1score = {
         {
           value: 100,
           own: true,
+          desc: 'Super capable of delivering on SEO'
+        },
+        {
+          value: 100,
+          own: true,
           desc: 'Specific match for privacy focused sites'
         },
       ],
-      total: 500
+      total: 600
     }
   ]
 }
