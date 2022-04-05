@@ -15,14 +15,19 @@ export const stage1score = {
           desc: 'Optimal for working with highly dynamic or frequently updated content'
         },
         {
-          value: -500,
+          value: -400,
           own: true,
           desc: 'Not ideal for static sites or infrequently updated content'
         },
         {
-          value: 100,
+          value: -500,
           own: true,
-          desc: 'Good match for behind-authentication apps'
+          desc: 'Does not support delivering real SPAs'
+        },
+        {
+          value: -200,
+          own: true,
+          desc: 'Not a tool to be used by the top 0.01% of products'
         },
         {
           value: 100,
@@ -30,7 +35,7 @@ export const stage1score = {
           desc: 'Specific match for privacy focused sites'
         },
       ],
-      total: 1200
+      total: 500
     }
   ]
 }

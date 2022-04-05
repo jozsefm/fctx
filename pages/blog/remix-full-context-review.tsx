@@ -35,22 +35,22 @@ const postSEO = {
 
 const sfItems = [{name: 'Migration', href: '#migration'}]
 const implItems = [
-  { name: 'documentation', href: '#documentation' },
-  { name: 'community', href: '#community' },
-  { name: 'framework features', href: '#framework-features' },
-  { name: 'styling', href: '#styling' },
-  { name: 'error handling', href: '#error-handling' },
-  { name: 'local development', href: '#local-development' },
-  { name: 'productivity', href: '#productivity' },
-  { name: 'code-quality', href: '#code-quality' },
+  { name: 'Documentation', href: '#documentation' },
+  { name: 'Community', href: '#community' },
+  { name: 'Framework Features', href: '#framework-features' },
+  { name: 'Styling', href: '#styling' },
+  { name: 'Error Handling', href: '#error-handling' },
+  { name: 'Local Development', href: '#local-development' },
+  { name: 'Productivity', href: '#productivity' },
+  { name: 'Code Quality', href: '#code-quality' },
 ]
 const oplItems = [
-  { name: 'observability', href: '#observability' },
+  { name: 'Observability', href: '#observability' },
   { name: 'Maintenance', href: '#maintenance' },
-  { name: 'Customer support', href: '#customer-support' },
+  { name: 'Customer Support', href: '#customer-support' },
 ]
 const fblItems = [
-  { name: 'User feedback', href: '#user-feedback' },
+  { name: 'User Feedback', href: '#user-feedback' },
   { name: 'Analytics', href: '#analytics' },
   { name: 'User Insights', href: '#user-insights' },
 ]
@@ -62,11 +62,11 @@ const nextToCItems = [
   },
   {
     href: '#glance',
-    name: 'Remix in numbers'
+    name: 'Remix in Numbers'
   },
   {
     href: '#fullcontext',
-    name: "What's this Full Context stuff?"
+    name: "What's This Full Context Stuff?"
   },
   {
     href: '#remix',
@@ -74,11 +74,11 @@ const nextToCItems = [
   },
   {
     href: '#framework',
-    name: 'The core framework design'
+    name: 'The Core Framework Design'
   },
   {
     href: '#review',
-    name: 'The review method'
+    name: 'The Review Method'
   },
   {
     href: '#idea',

@@ -45,7 +45,14 @@ const tocItemHoverStyle = {
   }
 }
 
-const sfItems = [{name: 'Migration', href: '#migration'}]
+const busOpSubs = [
+  {
+    name: 'The Complexity Scale', href: '#web-complexity'
+  },
+  {
+    name: 'Capability Range', href: '#capability'
+  },
+]
 const implItems = [
   { name: 'documentation', href: '#documentation' },
   { name: 'community', href: '#community' },
@@ -70,19 +77,20 @@ const fblItems = [
 const nextToCItems = [
   {
     href: '#about',
-    name: 'What else is left to be written about Next.js?'
+    name: 'What Else Is Left To Be Written About Next.js?'
   },
   {
     href: '#core-design',
-    name: 'The core design of Next.js'
+    name: 'The Core Design of Next.js'
   },
   {
     href: '#review',
-    name: "What's a Full Context review?"
+    name: "What's a Full Context Review?"
   },
   {
     href: '#idea',
-    name: "Stage 1: Business Idea"
+    name: "Stage 1: Business Idea",
+    subItems: busOpSubs
   },
 ]
 

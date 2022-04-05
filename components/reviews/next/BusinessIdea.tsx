@@ -1,9 +1,16 @@
-import { Flex, Image as ChakraImage } from '@chakra-ui/react'
+import { Flex, Image as ChakraImage, Img, chakra, Link, Text } from '@chakra-ui/react'
 import { DescToggle, Paragraph } from 'components/blog/PostElements'
 import Image from 'next/image'
-import { stage1score } from 'constants/scores/remix'
-import { BusinessIdeaDescription, ExternalLink, ImageContribution, ImageWrapper, SubScore } from 'components/reviews/common'
+import { stage1score } from 'constants/scores/next'
+import { BusinessIdeaDescription, Code, ExternalLink, ImageContribution, ImageWrapper, InternalLink, SubScore } from 'components/reviews/common'
+import Zoom from 'react-medium-image-zoom'
+import 'react-medium-image-zoom/dist/styles.css'
 
+const linkHoverStyle = {
+  color: 'rgb(86, 134, 255)',
+  cursor: 'pointer',
+}
+const linkTransition = 'color 0.2s ease-out'
 
 export default function BusinessIdea() {
   return (
@@ -17,44 +24,96 @@ export default function BusinessIdea() {
       <ImageContribution>Photo by <a href="https://unsplash.com/@flo_?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Floriane Vita</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
       <BusinessIdeaDescription />
       <Paragraph minorNext>
-        By now, you all know that Remix is a tool to deliver
-        full-stack web-based software (apps or sites). You could definitely use it as "only" a server
-        and there are some <ExternalLink href='https://remix.run/docs/en/v1/guides/resource-routes'>documented uses</ExternalLink> for
-        that, but it's not the point of the framework. So stating the obvious, it's made to create online products.
-        The interesting part is to find out which are the business cases Remix is most suited for. We will identify them
-        as we walk down the road.
+        This stage is more of a formalty than useful information as Next.js is a well known technology.
+        The capabilities to meet the requirements of this phase however are major contributors in a tool's final score,
+        so let's get over this quickly and dive into the more interesting parts.
       </Paragraph>
       <Paragraph minorNext>
-        From the point of view of this stage, Remix is capable of providing the basic business opportunity for any web-based project.
-        On a side-note, this means it will be used for any kind of web-based project, even those it's not the best match for.
-        This is not necessarily a bad thing, <i>(for the community)</i> often this leads to innovation within an ecosystem.
+        Next.js is a React metaframework used to deliver full-stack web- apps or sites.
+        You could definitely use it as an "API only" server but it's not made for that use-case.
+        It's capable of providing the basic business opportunity for any web-based project.
       </Paragraph>
       <Paragraph minorNext>
-        Where Remix doesn't give you any specialized help are projects that focus on more than HTML content.
+        Where it doesn't give you any specialized help are projects that focus on more than HTML content.
         Think in-browser games, data visualization or applications with lots of client-side logic like spreadsheet or rich text editors.
         Another out-of-focus area is purely backend products. Good examples are API-as-a-service businesses like Stripe, Cloudinary, etc... 
-        This is not a criticism of the framework, it's just defining its scope. Plus, this is in line with the standard
+        This is not a criticism of the framework, it's just defining its scope. Plus, this is in-line with the standard
         feature set of the frameworks in its category.
       </Paragraph>
       <Paragraph minorNext>
-        Thanks to fully supporting edge infrastructure and operating as a server, it's a powerful tool to serve
+        Thanks to the options to host it on IaaS / Serverless providers it's a powerful tool to deliver
         highly dynamic content to the users. This strength comes in handy for projects that do a lot of
         location-based customization like A/B testing, serving personalized ads or simply internationalization,
-        even if otherwise all the site is a landing page. It's architecture is also a good fit for apps mostly
-        behind authentication where you have to ensure each page view is done by a logged in user.
+        even if otherwise all the site is a landing page.
       </Paragraph>
       <Paragraph minorNext>
-        But this approach makes Remix a not particularly good fit for public, mostly static and rarely updated content. <i>
-          (Rare means, the frequency of deployments doesn't lead to costs comparable to operating a Remix based project.)
-        </i> It can serve these as well with no problem, and because Remix is marketed for developers it will surely be used for these
-        kinds of projects, but its strengths can't really shine there. <i>
-          (More on that later.)
-        </i> I will suggest some alternative solutions that can offset the
-        downsides of Remix at the end.
+        It's architecture is also a good fit for apps mostly behind authentication where you have to ensure each
+        page view is done by a logged in user. As Next.js offers you full control over the <Code>&lt;head&gt;</Code> tag
+        and can generate static pages, you are all set to deliver SEO optimized products with it.
       </Paragraph>
-      <Paragraph>
-        As a minor plus for business opportunities, its capability to work without JS can make it desirable in
-        the narrow domain of online privacy centric products where your users are more likely to visit you with JS disabled.
+      <Paragraph minorNext>
+        The SSG capability makes it a particularly good fit for public, mostly static and rarely updated content as well.
+      </Paragraph>
+      <Paragraph minorNext id='web-complexity'>
+        <b>The complexity scale</b>: This is the list I use to define what type of web projects
+        are out there and what a given technology can support. It's quite big in size so
+        consider <Link
+          href='/img/blog/review/web-complexity-scale.png'
+          download='web-complexity-scale.png'
+          aria-label='Directly download the web project complexity image'
+          textDecor='underline'
+          _hover={linkHoverStyle}
+          transition={linkTransition}
+        >
+          downloading
+        </Link> to
+        have the best viewing experience. (<i>You are free to use it however you like respecting the CC license below.</i>)
+      </Paragraph>
+      <Flex w='100%' justify='center' mb='40px'>
+        <chakra.figure display='flex' alignItems='center' flexDirection='column'>
+          <Zoom>
+            <Img
+              borderRadius='lg'
+              alt="The standard scale of fronten project complexity. It defines 4 levels: 1 - static content, such as a simple blog. 2 - dynamic content, such as a webshop or news site. 3 - web applications like Discord, Skype or MS Excel Online. 4 - global platforms like Google, Amazon, Youtube and Facebook."
+              src="/img/blog/review/web-complexity-scale.png"
+              width="600px"
+            />
+          </Zoom>
+          <chakra.figcaption display='flex' flexWrap='wrap' fontSize='0.7rem' mt='15px' color='#666'>
+            <Link rel="license" target='_blank' href="http://creativecommons.org/licenses/by-sa/4.0/">
+              <Img alt="Creative Commons License" borderWidth='0' src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png" />
+            </Link>
+            <Text mx='5px'>This work is licensed under a</Text>
+            <Link rel="license" target='_blank' href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</Link>.
+          </chakra.figcaption>
+        </chakra.figure>
+      </Flex>
+      <Paragraph minorNext id='capability'>
+        <b>The capability range of Next.js</b>: This is how I see the match of Next.js for the whole range of possible projects. <i>(Explanations are below the image)</i>
+      </Paragraph>
+      <Flex w='100%' justify='center' mb='40px'>
+        <Zoom>
+          <Img
+            borderRadius='lg'
+            alt="How good fit is Next.js for the different parts of the complexity scale: Level 1 - good enough for singe page static sites, ideal for multi page static sites. Level 2 - ideal for every type of dynamic website. Level 3 - good enough for basic S.P.A.s, possible to use but great for complex client side apps. Level 4 - Not possible."
+            src="/img/blog/next/next-complexity-range.png"
+            width="600px"
+          />
+        </Zoom>
+      </Flex>
+      <Paragraph minorNext>
+        The real questions you might have are about Level 3 and Level 4. Or am I wrong? Let me know.
+        Level 3 is mostly gray not because it's impossible to write MS Office and Slack using Next.js but simply
+        because the SSR, SSG and the numberous optimizations done by the framework are not really solving the main problems
+        that make developing heavy SPAs hard. Also there are other frameworks that can create smaller bundles
+        and have better performance than what React delivers. <i>(cough... cough... Svelte... cough...)</i>
+      </Paragraph>
+      <Paragraph minorNext >
+        Level 4 is less of a surprise I guess, the main problem here is that Next.js takes on too much responsibility and hides them away from the developers.
+        For world-class products you need <Text as='span' fontWeight='bold'>total control</Text> over every aspect of your work.
+        It's no wonder that Big Tech companies buy and operate their own infrastructure, develop their own programming languages and frameworks
+        even their CI/CD pipelines.
+        They need to be able to tweak every aspect of the development, delivery and the final product, which is not possible with these kinds of frameworks.
       </Paragraph>
       <SubScore data={stage1score}/>
     </>
