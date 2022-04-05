@@ -17,7 +17,7 @@ export default function BusinessIdea() {
       <ImageContribution>Photo by <a href="https://unsplash.com/@flo_?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Floriane Vita</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
       <BusinessIdeaDescription />
       <Paragraph minorNext>
-        <b>Remix</b>: By now, you all know that Remix is a tool to deliver
+        By now, you all know that Remix is a tool to deliver
         full-stack web-based software (apps or sites). You could definitely use it as "only" a server
         and there are some <ExternalLink href='https://remix.run/docs/en/v1/guides/resource-routes'>documented uses</ExternalLink> for
         that, but it's not the point of the framework. So stating the obvious, it's made to create online products.

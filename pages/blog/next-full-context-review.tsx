@@ -80,9 +80,13 @@ const nextToCItems = [
     href: '#review',
     name: "What's a Full Context review?"
   },
+  {
+    href: '#idea',
+    name: "Stage 1: Business Idea"
+  },
 ]
 
-export default function RemixReview() {
+export default function NextReview() {
   const [ rerender, forceRerender ] = useState(false)
   const { isMobile } = useContext(MobileContext)
   const desktopToc = useRef()
