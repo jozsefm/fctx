@@ -2,23 +2,17 @@ import { Flex, Image as ChakraImage, Img, chakra, Link, Text } from '@chakra-ui/
 import { DescToggle, Paragraph } from 'components/blog/PostElements'
 import Image from 'next/image'
 import { stage1score } from 'constants/scores/next'
-import { BusinessIdeaDescription, Code, ExternalLink, ImageContribution, ImageWrapper, InternalLink, SubScore } from 'components/reviews/common'
+import { BusinessIdeaDescription, Code, ExternalLink, ImageContribution, ImageWrapper, InternalLink, linkHoverStyle, linkTransition, SubScore } from 'components/reviews/common'
 import Zoom from 'react-medium-image-zoom'
 import 'react-medium-image-zoom/dist/styles.css'
-
-const linkHoverStyle = {
-  color: 'rgb(86, 134, 255)',
-  cursor: 'pointer',
-}
-const linkTransition = 'color 0.2s ease-out'
 
 export default function BusinessIdea() {
   return (
     <>
       <ImageWrapper>
-        <Image priority layout='fill' src='/img/blog/remix/idea2.jpg' objectFit='cover' objectPosition='0 57%'/>
+        <Image priority layout='fill' src='/img/blog/remix/idea2.jpg' objectFit='cover' objectPosition='0 57%' alt='Blurred out image of glass-front skyscrapers towering over the viewer'/>
         <Flex pos='relative' zIndex='2' margin='0 auto' align='center'>
-          <ChakraImage className='svg' width='90px' height='90px' src='/img/blog/remix/idea.svg' />
+          <ChakraImage className='svg' width='90px' height='90px' src='/img/blog/remix/idea.svg' alt='Drawing of a man in business suite with a lightbulb over the head to represent a business idea.' />
         </Flex>
       </ImageWrapper>
       <ImageContribution>Photo by <a href="https://unsplash.com/@flo_?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Floriane Vita</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
@@ -41,8 +35,8 @@ export default function BusinessIdea() {
         feature set of the frameworks in its category.
       </Paragraph>
       <Paragraph minorNext>
-        Thanks to the options to host it on IaaS / Serverless providers it's a powerful tool to deliver
-        highly dynamic content to the users. This strength comes in handy for projects that do a lot of
+        Next is a powerful tool to deliver highly dynamic content to the users because it's a server side technology and
+        can be hosted across a wide range of providers. This strength comes in handy for projects that do a lot of
         location-based customization like A/B testing, serving personalized ads or simply internationalization,
         even if otherwise all the site is a landing page.
       </Paragraph>
@@ -52,11 +46,12 @@ export default function BusinessIdea() {
         and can generate static pages, you are all set to deliver SEO optimized products with it.
       </Paragraph>
       <Paragraph minorNext>
-        The SSG capability makes it a particularly good fit for public, mostly static and rarely updated content as well.
+        The SSG capability makes it a particularly good fit for public, mostly static or rarely updated content as well.
+        Next also supports delivering AMP pages out-of-the-box, with the <Code>next/amp</Code> module.
       </Paragraph>
       <Paragraph minorNext id='web-complexity'>
-        <b>The complexity scale</b>: This is the list I use to define what type of web projects
-        are out there and what a given technology can support. It's quite big in size so
+        <b>The complexity scale</b>: This is my list to define and categorize the different types of
+        web projects and describe what a given technology can support. It's quite big in size so
         consider <Link
           href='/img/blog/review/web-complexity-scale.png'
           download='web-complexity-scale.png'
@@ -74,7 +69,7 @@ export default function BusinessIdea() {
           <Zoom>
             <Img
               borderRadius='lg'
-              alt="The standard scale of fronten project complexity. It defines 4 levels: 1 - static content, such as a simple blog. 2 - dynamic content, such as a webshop or news site. 3 - web applications like Discord, Skype or MS Excel Online. 4 - global platforms like Google, Amazon, Youtube and Facebook."
+              alt="The standard scale of frontend project complexity. It defines 4 levels: 1 - static content, such as a simple blog. 2 - dynamic content, such as a webshop or news site. 3 - web applications like Discord, Skype or MS Excel Online. 4 - global platforms like Google, Amazon, Youtube and Facebook."
               src="/img/blog/review/web-complexity-scale.png"
               width="600px"
             />
@@ -109,11 +104,11 @@ export default function BusinessIdea() {
         and have better performance than what React delivers. <i>(cough... cough... Svelte... cough...)</i>
       </Paragraph>
       <Paragraph minorNext >
-        Level 4 is less of a surprise I guess, the main problem here is that Next.js takes on too much responsibility and hides them away from the developers.
+        Level 4 is less of a surprise I guess, the main problem here is that Next.js takes on too much responsibility and hides away those concerns from the developers.
         For world-class products you need <Text as='span' fontWeight='bold'>total control</Text> over every aspect of your work.
-        It's no wonder that Big Tech companies buy and operate their own infrastructure, develop their own programming languages and frameworks
-        even their CI/CD pipelines.
-        They need to be able to tweak every aspect of the development, delivery and the final product, which is not possible with these kinds of frameworks.
+        It's no wonder that Big Tech companies buy and operate their own infrastructure, develop their own programming languages, frameworks
+        and even their CI/CD pipelines.
+        They need to be able to tweak every aspect of the final product including the development and delivery processes, which is not possible with these kinds of frameworks.
       </Paragraph>
       <SubScore data={stage1score}/>
     </>

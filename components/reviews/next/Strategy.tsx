@@ -1,8 +1,10 @@
-import { Flex, Image as ChakraImage } from '@chakra-ui/react'
-import { Paragraph } from 'components/blog/PostElements'
+import { Flex, Image as ChakraImage, Link, Text, Img, ListItem, chakra } from '@chakra-ui/react'
+import { Paragraph, PostList, Quote } from 'components/blog/PostElements'
 import Image from 'next/image'
 import {  stage2score } from 'constants/scores/remix'
-import { ImageContribution, ImageWrapper, SubScore } from 'components/reviews/common'
+import { ExternalLink, ImageContribution, ImageWrapper, linkHoverStyle, linkTransition, StrategyDescription, SubScore } from 'components/reviews/common'
+import Zoom from 'react-medium-image-zoom'
+import 'react-medium-image-zoom/dist/styles.css'
 
 export default function Strategy() {
   return (
@@ -14,34 +16,127 @@ export default function Strategy() {
         </Flex>
       </ImageWrapper>
       <ImageContribution><a href='https://www.freepik.com/photos/people' target='_blank'>People photo created by tirachardz - www.freepik.com</a></ImageContribution>
+      <StrategyDescription />
       <Paragraph minorNext>
-        <b>Short description</b>: The long and middle-term goals of the company. Our interest is at the strategy level. The most important
-        factors we should gather here are: The specific user types/groups we are targeting right now and what makes each of them happy?
-        We should then further infer the necessary technical properties to reach and satisfy them. (Customer satisfaction focus)
-        The other, usual components of IT strategy are the specific goals to increase revenue or decrease costs.
-        We should understand the high-level technical factors that play into each.
+        The relevant characteristics of Next.js in this regard are that it's built to run as a standalone Node.js server
+        but it's possible to turn on "serverless mode" when deployed on <ExternalLink href='https://vercel.com/solutions/nextjs'>
+          Vercel
+        </ExternalLink>, on <ExternalLink href='https://www.netlify.com/with/nextjs/'>
+          Netlify
+        </ExternalLink> thanks to the default <ExternalLink href='https://github.com/netlify/netlify-plugin-nextjs'>
+          build plugin
+        </ExternalLink> or
+        with a bit more effort through <ExternalLink href='https://github.com/serverless-nextjs/serverless-next.js'>Serverless Next</ExternalLink> running
+        directly on AWS. (<i>Read their architectural introduction in the repo readme.</i>)
+        <Text mt='25px'>
+          The other 3 are its maturity and the laser-focus on improving site performance and developer experience. Why? Beacuse these are the main contributors
+          to the influence of the framework over the cost and revenue factors.
+        </Text>
       </Paragraph>
-      <Paragraph minorNext>
-        <b>Remix</b>: The relevant characteristics of Remix in this regard are that it's built to leverage edge technology,
-        and its focus on providing as-fast-as-possible loading speeds. Why?
-        Because your strategic goals should be able to benefit from these to realize the most significant benefits of using Remix. 
+      <Paragraph minorNext id='userbase-scale'>
+        <b>The userbase scale</b>: This is how I categorize the distinct scales of userbase-size, relevant to which business cases are supported
+        by a technology. The categories are more malleable than in the case of complexity. It's more like a generic outline, but I'm sure
+        you won't have problems placing your project on it.
+        (<i>Again you are free to <Link
+          href='/img/blog/review/userbase-scale.png'
+          download='userbase-scale.png'
+          aria-label='Directly download the web project complexity image'
+          textDecor='underline'
+          _hover={linkHoverStyle}
+          transition={linkTransition}
+        >
+          download
+        </Link> and use it however you like respecting the CC license below.</i>)
       </Paragraph>
-      <Paragraph minorNext>
-        If your customer base is strictly located in a geographical region that one or two data centers can typically cover,
-        it doesn't make any sense to deploy your site around the world. This includes projects for any kind of local businesses and
-        organizations, or even national corporations and governments in smaller countries, but also company internal tools.
+      <Flex w='100%' justify='center' mb='40px'>
+        <chakra.figure display='flex' alignItems='center' flexDirection='column'>
+          <Zoom>
+            <Img
+              borderRadius='lg'
+              alt="The standard scale of frontend project complexity. It defines 4 levels: 1 - static content, such as a simple blog. 2 - dynamic content, such as a webshop or news site. 3 - web applications like Discord, Skype or MS Excel Online. 4 - global platforms like Google, Amazon, Youtube and Facebook."
+              src="/img/blog/review/userbase-scale.png"
+              width="600px"
+            />
+          </Zoom>
+          <chakra.figcaption display='flex' flexWrap='wrap' fontSize='0.7rem' mt='15px' color='#666'>
+            <Link rel="license" target='_blank' href="http://creativecommons.org/licenses/by-sa/4.0/">
+              <Img alt="Creative Commons License" borderWidth='0' src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png" />
+            </Link>
+            <Text mx='5px'>This work is licensed under a</Text>
+            <Link rel="license" target='_blank' href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</Link>.
+          </chakra.figcaption>
+        </chakra.figure>
+      </Flex>
+      <Paragraph minorNext id='userbase-reach'>
+        <b>The userbase reach of Next.js</b>: How does the capabilities of a Next.js project match up with the different userbase-size categories. <i>(Explanations are below the image)</i>
       </Paragraph>
+      <Flex w='100%' justify='center' mb='40px'>
+        <Zoom>
+          <Img
+            borderRadius='lg'
+            alt="How good fit is Next.js for the different parts of the complexity scale: Level 1 - good enough for singe page static sites, ideal for multi page static sites. Level 2 - ideal for every type of dynamic website. Level 3 - good enough for basic S.P.A.s, possible to use but great for complex client side apps. Level 4 - Not possible."
+            src="/img/blog/next/next-userbase-coverage.png"
+            width="600px"
+          />
+        </Zoom>
+      </Flex>
       <Paragraph minorNext>
-        So Remix really shines on projects that serve a geographically large area, the best if it's a global product.
-        Ideally, your business should be able to benefit financially from the fast loading speed of your site.
-        While it's generally a good thing for any web product, there are businesses especially sensitive in this regard.
-        Good examples are global e-commerce sites, primarily engagement based products (offering valuable information to
-        the visitors while operating from ad-based revenue: news, social-media, blogs, reviews, etc...)
-        or really any world-class brand that can't afford to lose face with a poor user experience.
+        Thanks to the standalone Node.js server, you can easily deploy your application to a cheap hosting provider to support
+        the small, local business use-case. Containerizing enables you to scale your application to meet higher demands and the
+        serverless options help you in reaching even a global audience while keeping the operational burden low.
+        <Text mt='25px'>
+          When you don't need SSR/ISG or custom APIs your can simply statically pregenerate your site and deploy it to a CDN or any other
+          kind of hosting that matches your project needs. In this situation Next covers every category of the userbase-size.
+        </Text>
+        <Text mt='25px'>
+          I don't consider Level 4 optimal however as you have better tools for generating optimized SSG content like <ExternalLink href='https://astro.build/'>Astro</ExternalLink> or
+          simply beacuse, as in the case of complexity, you might need more control over your application architecture
+          when delivering to such a huge audience. It can nonetheless do it but not on the quality level required by global platform-scale apps.
+          <i>(But honestly, that's not such big of a deal, what are the chances of our projects turning into the next TikTok or Twitter anyway?)</i> In
+          summary:
+        </Text>
+        <Quote noMb>
+          Next.js can scale your project from a single person to the whole world if needed.
+        </Quote>
       </Paragraph>
-      <Paragraph minorNext>
-        If some of your user base will be located in 3rd world countries or in general somewhere with low-quality internet access,
-        the reduced network payload and reduced latency provided by Remix at the edge will support your customers very well.
+      <Paragraph minorNext id='revenue-factors'>
+        <b>Revenue generating factors</b>: As with any software Next generates revenue by solving the problem of the users / helping
+        them getting their tasks done. There's a single involved property: <b>Customer Experience</b>. Let's see how Next.js improves it:
+        <PostList minor noMb>
+          <>
+            <ListItem>
+              <Text as='span' fontWeight='bold'>High site performance</Text>: Built in application and code level optimizations
+              that improve user experience along the support for deployment on top-notch infrastructure enables meeting the high expectations
+              of today's customers.
+            </ListItem>
+            <ListItem>
+              <Text as='span' fontWeight='bold'>High delivery performance</Text>: Out-of-the box support for common
+              optimizations that takes a lot of programmer effort, a quick development feedback loop, standardized way of structuring your application
+              and the high level of community support leads to
+              fast time to market that enables fast reaction to changing customer needs and improved product market fit.
+            </ListItem>
+          </>
+        </PostList>
+      </Paragraph>
+      <Paragraph minorNext id='cost-factors'>
+        <b>Cost generating factors</b>: This is also general, the 2 sources of costs for any software project <i>(related
+        to our role)</i> are:
+        <PostList minor noMb>
+          <>
+            <ListItem>
+              <Text as='span' fontWeight='bold'>Development</Text>: Local development is efficient thanks to the best-in-class dev tooling,
+              there are premade UI resources available to speed up product delivery, however you don't have tools that enable
+              clients to make modification to a delivered project like an online sitebuilder <i>(WiX)</i> or in-app drag and drop editor/plugin system <i>(Wordpress)</i> so
+              everything has to be custom-built.
+            </ListItem>
+            <ListItem>
+              <Text as='span' fontWeight='bold'>Operations</Text>: You have a wide selection of hosting providers and architectural setups available
+              when working with Next.js so you can fine-tune the operational costs to match your project needs. You can go from a free static site on
+              GitHub Pages to a SaaS that burns cash like Google does. Also there are platforms with specific integrations for Next to increase the
+              efficiency of DevOps tasks.
+            </ListItem>
+          </>
+        </PostList>
       </Paragraph>
       <Paragraph minorNext>
         When the stategy involves improving revenue through customer experience, user engagement, or similar fine-grained metrics like

@@ -110,7 +110,7 @@ export const Paragraph = ({children, display = null, maximalW, minorNext, update
   return (
     <FixCssBug display={display} update={update}>
       {id ? <Box id={id} position='relative' top='-90px'/> : null}
-      <Text textAlign='start' fontSize={paragraphFs} color='rgb(18, 18, 18)' lineHeight={paragraphLh} mb={update ? '8px': minorNext ? '40px' : '48px'} w={maximalW ? '100%' : textW90} p={textP20} mx='auto' mt={update ? '8px' : null} _before={update ? getUpdate(update) : null} position={update ? 'relative' : null} {...rest}>{children}</Text>
+      <Text textAlign='start' fontSize={paragraphFs} color='#111' lineHeight={paragraphLh} mb={update ? '8px': minorNext ? '40px' : '48px'} w={maximalW ? '100%' : textW90} p={textP20} mx='auto' mt={update ? '8px' : null} _before={update ? getUpdate(update) : null} position={update ? 'relative' : null} {...rest}>{children}</Text>
     </FixCssBug>
   )
 }
@@ -206,7 +206,6 @@ const ToCItem = ({children, href, subItems = null, onClick}) => {
 
 const tocFs: any = {
   base: '0.9rem',
-  md: '1rem'
 }
 
 export const BlogToC = ({ tocTarget, toggelOnNav, tocItems }) => {

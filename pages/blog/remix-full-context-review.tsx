@@ -37,22 +37,22 @@ const sfItems = [{name: 'Migration', href: '#migration'}]
 const implItems = [
   { name: 'Documentation', href: '#documentation' },
   { name: 'Community', href: '#community' },
-  { name: 'Framework Features', href: '#framework-features' },
+  { name: 'Framework features', href: '#framework-features' },
   { name: 'Styling', href: '#styling' },
-  { name: 'Error Handling', href: '#error-handling' },
-  { name: 'Local Development', href: '#local-development' },
+  { name: 'Error handling', href: '#error-handling' },
+  { name: 'Local development', href: '#local-development' },
   { name: 'Productivity', href: '#productivity' },
-  { name: 'Code Quality', href: '#code-quality' },
+  { name: 'Code quality', href: '#code-quality' },
 ]
 const oplItems = [
   { name: 'Observability', href: '#observability' },
   { name: 'Maintenance', href: '#maintenance' },
-  { name: 'Customer Support', href: '#customer-support' },
+  { name: 'Customer support', href: '#customer-support' },
 ]
 const fblItems = [
-  { name: 'User Feedback', href: '#user-feedback' },
+  { name: 'User feedback', href: '#user-feedback' },
   { name: 'Analytics', href: '#analytics' },
-  { name: 'User Insights', href: '#user-insights' },
+  { name: 'User insights', href: '#user-insights' },
 ]
 
 const nextToCItems = [
@@ -89,12 +89,12 @@ const nextToCItems = [
     name: 'Stage 2: Business Strategy'
   },
   {
-    href: '#orgproc',
-    name: 'Stage 3: Organization & Processes'
+    href: '#product',
+    name: 'Stage 3: Product Strategy'
   },
   {
-    href: '#product',
-    name: 'Stage 4: Product Strategy'
+    href: '#orgproc',
+    name: 'Stage 4: Organization & Processes'
   },
   {
     href: '#design',
@@ -467,14 +467,14 @@ const RemixReview = () => {
           Stage 2: Business Vision & Mission & Strategy
         </PostHeading>
         {Strategy}
-        <PostHeading id='orgproc'>
-          Stage 3: Organization & Processes
-        </PostHeading>
-        {OrgProc}
         <PostHeading id='product'>
-          Stage 4: Product Strategy & Roadmap
+          Stage 3: Product Strategy & Roadmap
         </PostHeading>
         {Product}
+        <PostHeading id='orgproc'>
+          Stage 4: Organization & Processes
+        </PostHeading>
+        {OrgProc}
         <PostHeading id='design'>
           Stage 5: Product Design
         </PostHeading>

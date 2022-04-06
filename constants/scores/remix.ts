@@ -7,12 +7,7 @@ export const stage1score = {
         {
           value: 1000,
           own: true,
-          desc: 'Supporting any kind of web project'
-        },
-        {
-          value: 500,
-          own: true,
-          desc: 'Optimal for working with highly dynamic or frequently updated content'
+          desc: 'Basic support for any kind of web project'
         },
         {
           value: -400,
@@ -20,12 +15,17 @@ export const stage1score = {
           desc: 'Not ideal for static sites or infrequently updated content'
         },
         {
+          value: 500,
+          own: true,
+          desc: 'Optimal for working with highly dynamic or frequently updated content'
+        },
+        {
           value: -500,
           own: true,
           desc: 'Does not support delivering real SPAs'
         },
         {
-          value: -200,
+          value: -100,
           own: true,
           desc: 'Not a tool to be used by the top 0.01% of products'
         },
@@ -40,7 +40,7 @@ export const stage1score = {
           desc: 'Specific match for privacy focused sites'
         },
       ],
-      total: 600
+      total: 700
     }
   ]
 }
@@ -104,8 +104,8 @@ export const stage2score = {
   ]
 }
 
-export const stage3score = {
-  stage: 3,
+export const stage4score = {
+  stage: 4,
   results: [
     {
       type: 'PR',
@@ -147,8 +147,8 @@ export const stage3score = {
   ]
 }
 
-export const stage4score = {
-  stage: 4,
+export const stage3score = {
+  stage: 3,
   results: [
     {
       type: 'PR',

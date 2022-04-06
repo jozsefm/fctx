@@ -1,7 +1,7 @@
 import { Flex, Image as ChakraImage } from '@chakra-ui/react'
 import { Paragraph, Quote } from 'components/blog/PostElements'
 import Image from 'next/image'
-import { stage4score} from 'constants/scores/remix'
+import { stage3score} from 'constants/scores/remix'
 import { Code, ExternalLink, ImageContribution, ImageWrapper, SubScore } from 'components/reviews/common'
 
 export default function Product() {
@@ -55,7 +55,7 @@ export default function Product() {
         which might make it really awkward or even impossible to use the framework provided loaders/actions from Redux action creators/middleware
         or anything that lives outside of the component world.
       </Paragraph>
-      <SubScore data={stage4score}/>
+      <SubScore data={stage3score}/>
     </>
   )
 }

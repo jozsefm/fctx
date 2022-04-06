@@ -7,12 +7,12 @@ export const stage1score = {
         {
           value: 1000,
           own: true,
-          desc: 'Supporting any kind of web project'
+          desc: 'Basic support for any kind of web project'
         },
         {
           value: 300,
           own: true,
-          desc: 'Good for working with static sites, best for multi page ones'
+          desc: 'Good for working with static sites, best for multi-page ones'
         },
         {
           value: 500,
@@ -25,7 +25,7 @@ export const stage1score = {
           desc: 'Can be used to deliver even complex SPAs'
         },
         {
-          value: -200,
+          value: -100,
           own: true,
           desc: 'Not a tool to be used by the top 0.01% of products'
         },
@@ -34,8 +34,13 @@ export const stage1score = {
           own: true,
           desc: 'Super capable of delivering on SEO'
         },
+        {
+          value: 100,
+          own: true,
+          desc: 'Supports the creation of AMP pages'
+        },
       ],
-      total: 1800
+      total: 2000
     }
   ]
 }

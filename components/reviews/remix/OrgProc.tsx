@@ -1,7 +1,7 @@
 import { Flex, Image as ChakraImage } from '@chakra-ui/react'
 import { Paragraph } from 'components/blog/PostElements'
 import Image from 'next/image'
-import { stage3score } from 'constants/scores/remix'
+import { stage4score } from 'constants/scores/remix'
 import { ExternalLink, ImageContribution, ImageWrapper, SubScore } from 'components/reviews/common'
 
 export default function OrgProc() {
@@ -46,7 +46,7 @@ export default function OrgProc() {
         It might be just the right step from an organizational perspective to keep employees engaged and loyal
         or to balance some power struggles.
       </Paragraph>
-      <SubScore data={stage3score}/>
+      <SubScore data={stage4score}/>
     </>
   )
 }

@@ -43,7 +43,7 @@ const ArticleList = ({ encodedSvgs }) => {
         attribution={null}
         title='Remix vs Next - Who Is The King Of React Frameworks?'
         description="
-          The only Remix vs Next article you ever needed. Let see how does the battle for the throne of React metaframeworks
+          The only Remix vs Next comparison you ever needed. Let see how does the battle for the throne of React metaframeworks
           plays out from a Full Context perspective? Will Remix defeat the current champion?
           "
         link='/blog/remix-vs-next-full-context-comparison'
@@ -60,7 +60,7 @@ const ArticleList = ({ encodedSvgs }) => {
         title='Next.js - Full Context Review'
         description="
           The highly requested review of Next.js, the currently reigning king of React metaframeworks. Let's see
-          why is it the rightful holder if this title and find out when and why you might actually not want to use it.
+          why it is the rightful holder if this title and find out when and why you might actually not want to use it.
           "
         link='/blog/next-full-context-review'
         tags={POST_TAGS.next}

@@ -47,10 +47,25 @@ const tocItemHoverStyle = {
 
 const busOpSubs = [
   {
-    name: 'The Complexity Scale', href: '#web-complexity'
+    name: 'The complexity scale', href: '#web-complexity'
   },
   {
-    name: 'Capability Range', href: '#capability'
+    name: 'Capability range', href: '#capability'
+  },
+]
+
+const strategySubs = [
+  {
+    name: 'The userbase-size scale', href: '#userbase-scale'
+  },
+  {
+    name: 'Userbase reach', href: '#userbase-reach'
+  },
+  {
+    name: 'Revenue generating factors', href: '#revenue-factors'
+  },
+  {
+    name: 'Cost generating factors', href: '#cost-factors'
   },
 ]
 const implItems = [
@@ -91,6 +106,43 @@ const nextToCItems = [
     href: '#idea',
     name: "Stage 1: Business Idea",
     subItems: busOpSubs
+  },
+  {
+    href: '#strategy',
+    name: 'Stage 2: Business Strategy',
+    subItems: strategySubs
+  },
+  {
+    href: '#product',
+    name: 'Stage 3: Product Strategy'
+  },
+  {
+    href: '#orgproc',
+    name: 'Stage 4: Organization & Processes'
+  },
+  {
+    href: '#design',
+    name: 'Stage 5: Product Design'
+  },
+  {
+    href: '#software',
+    name: 'Stage 6: Software Design'
+  },
+  {
+    href: '#implementation',
+    name: 'Stage 7: Implementation'
+  },
+  {
+    href: '#delivery',
+    name: 'Stage 8: Delivery'
+  },
+  {
+    href: '#operation',
+    name: 'Stage 9: Operation'
+  },
+  {
+    href: '#feedback',
+    name: 'Stage 10: Feedback'
   },
 ]
 
@@ -385,7 +437,7 @@ export default function NextReview() {
           The core design of Next.js
         </PostHeading>
         <Paragraph minorNext>
-          <b>What I'm not going to do</b>: is intoducing how work with Next.js. Instead, I will analyse the core technical
+          <b>What I'm not going to do</b>: is introducing how to work with Next.js. Instead, I will analyse the core technical
           design of the framework, especially the building blocks that are relevant in identifying its <b>influence</b> over the real-life outcomes of using it.
           Right after a very short look back on why does it exist in the first place. <i>(it's relevant)</i>
           <Quote>While this review is not an introduction I will still name the basic elements of the framework just to be clear what I will talk about later.
@@ -452,7 +504,8 @@ export default function NextReview() {
                 and incrementally generated static pages.
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'>Router</Text>: Declarative, file-system based routing to navigate between those pages. This is one of the main limiting factors of Next.
+                <Text as='span' fontWeight='bold'>Router</Text>: Declarative, file-system based routing to navigate between those pages.
+                This is one of the main limiting factors of Next.
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'>APIs</Text>: A very efficient way to create HTTP event handlers in your backend / serverless provider.
@@ -480,26 +533,11 @@ export default function NextReview() {
           Stage 1: Business Idea
         </PostHeading>
         {BusinessIdea}
-        {/* <PostHeading id='remix'>
-          What is Remix Run?
-        </PostHeading>
-        {RemixRun}
-        <PostHeading id='framework'>
-          The core framework design
-        </PostHeading>
-        {Framework}
-        <PostHeading id='review'>
-          The review method
-        </PostHeading>
-        {ReviewMethod}
-        <PostHeading id='idea'>
-          Stage 1: Business Idea
-        </PostHeading>
-        {BusinessIdea}
         <PostHeading id='strategy'>
           Stage 2: Business Vision & Mission & Strategy
         </PostHeading>
         {Strategy}
+        {/*
         <PostHeading id='orgproc'>
           Stage 3: Organization & Processes
         </PostHeading>

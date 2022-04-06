@@ -2,10 +2,12 @@ import { Flex, Text, Box, Link, Image as ChakraImage } from '@chakra-ui/react'
 import { DescToggle, Paragraph } from 'components/blog/PostElements'
 import NextLink from 'next/link'
 
-const linkHoverStyle = {
+export const linkHoverStyle = {
   color: 'rgb(86, 134, 255)',
   cursor: 'pointer',
 }
+
+export const linkTransition = 'color 0.2s ease-out'
 
 const colGap: any = {
   columnGap: '10px'
@@ -49,8 +51,6 @@ export const ExternalLink = ({ children, href }) => {
     transition={linkTransition}
   >{children}</Link>
 }
-
-const linkTransition = 'color 0.2s ease-out'
 
 const imgWrpW = {
   base: '96%',
@@ -310,7 +310,27 @@ export const BusinessIdeaDescription = () => {
         The most relevant factos that have technical consequences at this stage:
         What are the necessary features and software qualities our product should have, in order to deliver
         the best solution out there? <i>(Problem focus.)</i> How well can the tech we analyse support them?
+        <Text fontSize='0.9rem' fontStyle='italic'>
+          Learn more details here: <InternalLink href='/code-to-money-roadmap#idea' newTab>Code to Money Roadmap - Stage 1</InternalLink>
+        </Text>
       </Paragraph>
   </DescToggle>
+  )
+}
+
+export const StrategyDescription = () => {
+  return (
+    <DescToggle mb='10px' pos='relative' left='-5px'>
+      <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
+        The middle to long-term goals of the company. We can gain the technically most relevant insights from the strategy level.
+        The interesting factors included there are: The specific user types/groups we are targeting and what makes each of them happy.
+        We can infer the necessary technical properties to reach and satisfy them. <i>(Customer satisfaction focus.)</i> Other,
+        usual components of IT strategy are specific goals to increase revenue or decrease costs.
+        We are looking for the high-level technical factors that can influence all these.
+        <Text fontSize='0.9rem' fontStyle='italic'>
+          Learn more details here: <InternalLink href='/code-to-money-roadmap#strategy' newTab>Code to Money Roadmap - Stage 2</InternalLink>
+        </Text>
+      </Paragraph>
+    </DescToggle>
   )
 }
