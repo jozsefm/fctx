@@ -1,4 +1,4 @@
-import { ListItem, Flex, UnorderedList, Image as ChakraImage } from '@chakra-ui/react'
+import { ListItem, Flex, UnorderedList, Image as ChakraImage, Text } from '@chakra-ui/react'
 import { Paragraph } from 'components/blog/PostElements'
 import Image from 'next/image'
 import { stage6score } from 'constants/scores/remix'
@@ -20,6 +20,31 @@ export default function Software() {
         planning the system design, software architecture, project structure, often including the tools
         used for testing, CI/CD and observability. Our primary interest is to find how the different tools influence the efficiency of planning
         and working with the code base long-term.
+      </Paragraph>
+      <Paragraph minorNext>
+        your existing web architecture. Let's dive into the details.
+        <Text mt='25px'>
+          The existing website architecture is limiting in a more special way. Dhanraj Padmashali <ExternalLink href='https://twitter.com/psygik'>
+            @psygik
+          </ExternalLink> wrote about it in
+          detail <ExternalLink href='https://dhanrajsp.me/blog/the-troubles-with-nextjs#_next-and-cdn'>
+          here
+          </ExternalLink>.
+          In summary it's currently <s>not possible</s> <i>hacky</i> to run multiple Next.js app under the same domain if their url paths contain
+          a language code prefix <i>(read: starts with site.com/en)</i>.
+        </Text>
+        <Text mt='25px'>
+          The community created some workarounds to get around this limitation but you need to be mindful to
+          either <ExternalLink href='https://github.com/vercel/next.js/discussions/25681#discussioncomment-2026813'
+          >monkey patch
+          </ExternalLink> the <Code>next/router</Code> or
+          add an <ExternalLink href='https://github.com/vercel/next.js/discussions/25883#discussioncomment-2155780'>
+            app wide middleware
+          </ExternalLink> to rewrite the url or use
+          even more <ExternalLink href='https://github.com/vercel/next.js/discussions/17078#discussioncomment-387358'>
+            drastic measures
+          </ExternalLink>.
+        </Text>
       </Paragraph>
       <Paragraph minorNext>
         <b>Remix</b>: Remix has made some innovative architectural decisions we have already covered at the beginning.

@@ -52,14 +52,24 @@ export const stage2score = {
       type: 'BO',
       scores: [
         {
-          value: 500,
+          value: -100,
           own: true,
-          desc: 'Optimal for global or large-scale operations'
+          desc: "Can't shine on projects targeting local business"
         },
         {
-          value: -500,
+          value: 200,
           own: true,
-          desc: "Can't shine on internal tools and local / small nation projects"
+          desc: "OK for national level projects"
+        },
+        {
+          value: 500,
+          own: true,
+          desc: "Optimal for large-scale, multi-national projects"
+        },
+        {
+          value: 200,
+          own: true,
+          desc: "OK for global products"
         },
         {
           value: 100,
@@ -72,7 +82,7 @@ export const stage2score = {
           desc: 'Optimal in low connection quality areas'
         },
       ],
-      total: 200
+      total: 1000
     },
     {
       type: 'CX',
@@ -85,7 +95,7 @@ export const stage2score = {
         {
           value: 1000,
           own: true,
-          desc: 'Improved Usability thanks to fast loading and update speeds'
+          desc: 'Great UX thanks to fast loading and update speeds'
         },
       ],
       total: 1200

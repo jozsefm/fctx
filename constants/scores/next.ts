@@ -54,58 +54,76 @@ export const stage2score = {
         {
           value: 500,
           own: true,
-          desc: 'Optimal for global or large-scale operations'
+          desc: 'Optimal for Level 1 - local userbase'
         },
         {
-          value: -500,
+          value: 500,
           own: true,
-          desc: "Can't shine on internal tools and local / small nation projects"
+          desc: "Optimal for Level 2 - natonal userbase"
         },
         {
-          value: 100,
+          value: 500,
           own: true,
-          desc: 'Optimal for loading speed sensitive products'
+          desc: 'Optimal for Level 3 - multi-national userbase'
         },
         {
-          value: 100,
+          value: 200,
           own: true,
-          desc: 'Optimal in low connection quality areas'
+          desc: 'OK for Level 4 - global userbase'
         },
       ],
-      total: 200
+      total: 1700
     },
     {
       type: 'CX',
       scores: [
         {
-          value: 200,
-          own: true,
-          desc: 'Big plus for Usability on bad network connections'
-        },
-        {
           value: 1000,
           own: true,
-          desc: 'Improved Usability thanks to fast loading and update speeds'
+          desc: 'Can deliver the user experience expected of todays top web-sites and applications.'
         },
       ],
-      total: 1200
+      total: 1000
     },
     {
       type: 'CO',
       scores: [
         {
-          value: -200,
+          value: 200,
           own: true,
-          desc: 'Early adoption is risky for projects looking for long-term cost reductions'
+          desc: "It's a safe bet for projects looking for long-term cost reductions"
+        },
+        {
+          value: 200,
+          own: true,
+          desc: "It's relatively easy to hire for"
         },
       ],
-      total: -200
+      total: 400
     }
   ]
 }
 
 export const stage3score = {
   stage: 3,
+  results: [
+    {
+      type: 'CO',
+      scores: [
+        {
+          value: -100,
+          own: true,
+          desc: 'All SSG, ISR and SSR can eat into your budget on large projects if not careful'
+        },
+        
+      ],
+      total: -100
+    }
+  ],
+}
+
+export const stage4score = {
+  stage: 4,
   results: [
     {
       type: 'PR',
@@ -144,28 +162,6 @@ export const stage3score = {
       ],
       total: 1500
     },
-  ]
-}
-
-export const stage4score = {
-  stage: 4,
-  results: [
-    {
-      type: 'PR',
-      scores: [
-        {
-          value: 300,
-          own: true,
-          desc: 'Offers efficient tools and convention to work with primarily backend/DB data'
-        },
-        {
-          value: -200,
-          own: true,
-          desc: 'Troublesome to integrate with complex, client-side only data processing'
-        },
-      ],
-      total: 100
-    }
   ]
 }
 

@@ -50,7 +50,10 @@ const busOpSubs = [
     name: 'The complexity scale', href: '#web-complexity'
   },
   {
-    name: 'Capability range', href: '#capability'
+    name: 'The complexity distribution', href: '#complexity-distribution'
+  },
+  {
+    name: 'Next on the scale', href: '#capability'
   },
 ]
 
@@ -537,15 +540,16 @@ export default function NextReview() {
           Stage 2: Business Vision & Mission & Strategy
         </PostHeading>
         {Strategy}
+        <PostHeading id='product'>
+          Stage 3: Product Strategy & Roadmap
+        </PostHeading>
+        {Product}
         {/*
         <PostHeading id='orgproc'>
           Stage 3: Organization & Processes
         </PostHeading>
         {OrgProc}
-        <PostHeading id='product'>
-          Stage 4: Product Strategy & Roadmap
-        </PostHeading>
-        {Product}
+
         <PostHeading id='design'>
           Stage 5: Product Design
         </PostHeading>

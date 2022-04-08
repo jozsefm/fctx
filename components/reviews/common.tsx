@@ -334,3 +334,18 @@ export const StrategyDescription = () => {
     </DescToggle>
   )
 }
+
+export const ProductDescription = () => {
+  return (
+    <DescToggle mb='10px' pos='relative' left='-5px'>
+      <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
+        Researching and defining the high-level goals of product development and the strategic/feature roadmap.
+        From the developer perspective, we are interested in finding the technology properties that might constraint what kind of features
+        are efficient to implement. On a project, we also want to make sure the roadmap takes these into account.
+        <Text fontSize='0.9rem' fontStyle='italic'>
+          Learn more details here: <InternalLink href='/code-to-money-roadmap#product' newTab>Code to Money Roadmap - Stage 3</InternalLink>
+        </Text>
+      </Paragraph>
+    </DescToggle>
+  )
+}

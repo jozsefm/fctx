@@ -1,7 +1,7 @@
 import { Flex, Image as ChakraImage, Link, Text, Img, ListItem, chakra } from '@chakra-ui/react'
 import { Paragraph, PostList, Quote } from 'components/blog/PostElements'
 import Image from 'next/image'
-import {  stage2score } from 'constants/scores/remix'
+import {  stage2score } from 'constants/scores/next'
 import { ExternalLink, ImageContribution, ImageWrapper, linkHoverStyle, linkTransition, StrategyDescription, SubScore } from 'components/reviews/common'
 import Zoom from 'react-medium-image-zoom'
 import 'react-medium-image-zoom/dist/styles.css'
@@ -85,7 +85,7 @@ export default function Strategy() {
         the small, local business use-case. Containerizing enables you to scale your application to meet higher demands and the
         serverless options help you in reaching even a global audience while keeping the operational burden low.
         <Text mt='25px'>
-          When you don't need SSR/ISG or custom APIs your can simply statically pregenerate your site and deploy it to a CDN or any other
+          When you don't need SSR/ISR or custom APIs your can simply statically pregenerate your site and deploy it to a CDN or any other
           kind of hosting that matches your project needs. In this situation Next covers every category of the userbase-size.
         </Text>
         <Text mt='25px'>
@@ -127,25 +127,31 @@ export default function Strategy() {
               <Text as='span' fontWeight='bold'>Development</Text>: Local development is efficient thanks to the best-in-class dev tooling,
               there are premade UI resources available to speed up product delivery, however you don't have tools that enable
               clients to make modification to a delivered project like an online sitebuilder <i>(WiX)</i> or in-app drag and drop editor/plugin system <i>(Wordpress)</i> so
-              everything has to be custom-built.
+              everything has to be custom-built. When it comes to hiring your chances are great with Next.js thanks to its popularity,
+              so this cost factor is also quite well optimized.
             </ListItem>
             <ListItem>
               <Text as='span' fontWeight='bold'>Operations</Text>: You have a wide selection of hosting providers and architectural setups available
               when working with Next.js so you can fine-tune the operational costs to match your project needs. You can go from a free static site on
               GitHub Pages to a SaaS that burns cash like Google does. Also there are platforms with specific integrations for Next to increase the
-              efficiency of DevOps tasks.
+              efficiency of DevOps tasks. Maintainability is quite high as Next provides sane defaults for your project structure, further lowering long-term costs.
+              Also you can bet on the longevity of official support, the company behind the framework, Vercel, is best-in-class in this regards.
             </ListItem>
           </>
         </PostList>
       </Paragraph>
       <Paragraph minorNext>
-        When the stategy involves improving revenue through customer experience, user engagement, or similar fine-grained metrics like
-        conversion-rate, products can usually benefit from the snappy loading or optimistic UI updates Remix can help you deliver. 
+        When the strategic goals involve improving revenue through customer satisfaction, user engagement, or similar fine-grained metrics like
+        conversion-rate, products can usually benefit from the optimizations Next.js delivers out-of-the-box, the adaptible rendering strategy
+        and the high-performance hosting options.
       </Paragraph>
       <Paragraph minorNext>
-        On the other hand, when the strategic goals include optimizing production costs, Remix, simply because it's relatively
-        new, is a risky choice. We have no examples of how it works out at scale in large organizations. However, by the end of the review,
-        you will have a general sense about the likely outcomes.
+        Next.js is also a low-risk bet for companies of any size as it has industry wide adoption
+        including <ExternalLink href='https://nextjs.org/case-studies/hulu'>
+          HULU
+        </ExternalLink>, Marvel, Twitch, Binance, IGN, Audible, Auth0
+        and <ExternalLink href='https://nextjs.org/showcase'>many more</ExternalLink>. It's supported by teams at React and Google,
+        so long-term outlooks are as good as it gets.
       </Paragraph>
       <SubScore data={stage2score}/>
     </>

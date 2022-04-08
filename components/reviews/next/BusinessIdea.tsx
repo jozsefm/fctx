@@ -51,8 +51,8 @@ export default function BusinessIdea() {
       </Paragraph>
       <Paragraph minorNext id='web-complexity'>
         <b>The complexity scale</b>: This is my list to define and categorize the different types of
-        web projects and describe what a given technology can support. It's quite big in size so
-        consider <Link
+        web projects and describe what a given technology can support. We will map the capabilities of Next.js on it soon.
+        It's quite big in size so consider <Link
           href='/img/blog/review/web-complexity-scale.png'
           download='web-complexity-scale.png'
           aria-label='Directly download the web project complexity image'
@@ -83,8 +83,42 @@ export default function BusinessIdea() {
           </chakra.figcaption>
         </chakra.figure>
       </Flex>
+      <Paragraph minorNext id='complexity-distribution'>
+        <b>The web complexity distribution</b>: I don't have hard facts to back this up but
+        I'm quite sure the real proportions are not far off. This is helful to understand not just the type
+        but the ammount of projects that are supported by a technology
+        You can download it <Link
+          href='/img/blog/review/distribution.png'
+          download='distribution.png'
+          aria-label='Directly download the distribution of webapps by complexity image'
+          textDecor='underline'
+          _hover={linkHoverStyle}
+          transition={linkTransition}
+        >
+          here
+        </Link>. (<i>This is also free to use.</i>)
+      </Paragraph>
+      <Flex w='100%' justify='center' mb='40px'>
+        <chakra.figure display='flex' alignItems='center' flexDirection='column'>
+          <Zoom>
+            <Img
+              borderRadius='lg'
+              alt="The distribution of complexity categories on a bell curve: roughly 25% for Stage 1, 50% for Stage 2, 25% for Stage 3 and 0.01% for Stage 4."
+              src="/img/blog/review/distribution.png"
+              width="600px"
+            />
+          </Zoom>
+          <chakra.figcaption display='flex' flexWrap='wrap' fontSize='0.7rem' mt='15px' color='#666'>
+            <Link rel="license" target='_blank' href="http://creativecommons.org/licenses/by-sa/4.0/">
+              <Img alt="Creative Commons License" borderWidth='0' src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png" />
+            </Link>
+            <Text mx='5px'>This work is licensed under a</Text>
+            <Link rel="license" target='_blank' href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</Link>.
+          </chakra.figcaption>
+        </chakra.figure>
+      </Flex>
       <Paragraph minorNext id='capability'>
-        <b>The capability range of Next.js</b>: This is how I see the match of Next.js for the whole range of possible projects. <i>(Explanations are below the image)</i>
+        <b>Next.js on the scale</b>: This is how I see the match of the framework for the whole range of possible projects. <i>(Explanations are below the image)</i>
       </Paragraph>
       <Flex w='100%' justify='center' mb='40px'>
         <Zoom>
