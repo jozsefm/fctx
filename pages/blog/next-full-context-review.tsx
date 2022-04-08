@@ -95,15 +95,15 @@ const fblItems = [
 const nextToCItems = [
   {
     href: '#about',
-    name: 'What Else Is Left To Be Written About Next.js?'
+    name: 'What else Is left to be written about Next.js?'
   },
   {
     href: '#core-design',
-    name: 'The Core Design of Next.js'
+    name: 'The core design of Next.js'
   },
   {
     href: '#review',
-    name: "What's a Full Context Review?"
+    name: "What's a Full Context review?"
   },
   {
     href: '#idea',
@@ -544,12 +544,11 @@ export default function NextReview() {
           Stage 3: Product Strategy & Roadmap
         </PostHeading>
         {Product}
-        {/*
         <PostHeading id='orgproc'>
-          Stage 3: Organization & Processes
+          Stage 4: Organization & Processes
         </PostHeading>
         {OrgProc}
-
+        {/*
         <PostHeading id='design'>
           Stage 5: Product Design
         </PostHeading>

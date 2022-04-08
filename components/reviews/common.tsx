@@ -349,3 +349,20 @@ export const ProductDescription = () => {
     </DescToggle>
   )
 }
+
+export const OrganizationDescription = () => {
+  return (
+    <DescToggle mb='10px' pos='relative' left='-5px'>
+      <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
+        This stage is concerned with the setup of roles and responsibilities inside the company/department/project
+        and the breakdown and scheduling of tasks. It's also about the effectiveness and efficiency of the work processes.
+        Our technical interest is to find the properties of the tools that influence these functions. (Process focus)
+        There are 2 main components of process performance, the achievable level of control and the amount of generated wastes.
+        All of this will turn into improved productivity and utilization and increased profits and reduced costs in the end.
+        <Text fontSize='0.9rem' fontStyle='italic'>
+          Learn more details here: <InternalLink href='/code-to-money-roadmap#orgproc' newTab>Code to Money Roadmap - Stage 4</InternalLink>
+        </Text>
+      </Paragraph>
+    </DescToggle>
+  )
+}

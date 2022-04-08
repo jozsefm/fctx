@@ -108,12 +108,24 @@ export const stage3score = {
   stage: 3,
   results: [
     {
+      type: 'BO',
+      scores: [
+        {
+          value: -200,
+          own: true,
+          desc: 'The need to custom build your app can rule out Next for low-complexity projects where time-to-market is top priority'
+        },
+        
+      ],
+      total: -200
+    },
+    {
       type: 'CO',
       scores: [
         {
           value: -100,
           own: true,
-          desc: 'All SSG, ISR and SSR can eat into your budget on large projects if not careful'
+          desc: "All SSG, ISR and SSR can eat into the budget on large projects if you are not careful"
         },
         
       ],

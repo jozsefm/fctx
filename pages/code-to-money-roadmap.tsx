@@ -862,10 +862,9 @@ export default function CodeToMoneyTool() {
                     functionality, quality, speed of delivery or in general the profit.
                   </Text>
                   <Text w='100%' mt='20px' fontWeight='500'>
-                    That includes using the right the programming tools, system 
-                    architecture and infrastructure so you can deliver an experience
-                    providing customer satisfaction in the most efficient and 
-                    cost effective manner.
+                    That includes using the right programming tools, system 
+                    architecture and infrastructure so you can achieve
+                    customer satisfaction in the most efficient and cost effective manner.
                   </Text>
                   <Text w='100%' mt='20px' fontWeight='500'>
                     Everything up till implementation is about identifying what are the

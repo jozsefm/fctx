@@ -125,7 +125,7 @@ export default function Strategy() {
           <>
             <ListItem>
               <Text as='span' fontWeight='bold'>Development</Text>: Local development is efficient thanks to the best-in-class dev tooling,
-              there are premade UI resources available to speed up product delivery, however you don't have tools that enable
+              there are 3rd party, premade UI resources available to speed up product delivery, however you don't have tools that enable
               clients to make modification to a delivered project like an online sitebuilder <i>(WiX)</i> or in-app drag and drop editor/plugin system <i>(Wordpress)</i> so
               everything has to be custom-built. When it comes to hiring your chances are great with Next.js thanks to its popularity,
               so this cost factor is also quite well optimized.

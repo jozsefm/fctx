@@ -16,13 +16,19 @@ export default function Product() {
       <ImageContribution><a href='https://www.freepik.com/vectors/infographic' target='_blank'>Infographic vector created by freepik - www.freepik.com</a></ImageContribution>
       <ProductDescription />
       <Paragraph minorNext>
-        The's only a single factor that can limit your procuct/feature options when working on a Next.js project, which is the combination of the number of pages
+        There's only a single factor that can limit your product/feature options when working on a Next.js project, which is the combination of the number of pages
         and the rendering strategy with costs.
         <Text mt='25px'>
-          You can hit a build-time or even cost wall if you go with SSG on a large-enough project with frequently updated
+          You can hit a build -time or even -cost wall if you go with SSG on a large-enough project with frequently updated
           content. <i>(page numbers are in the thousands.)</i> ISR
           is there to the rescue but then you have to count with the server costs of regeneration (especially on serverless providers),
           just as in the case of SSR. You need to balance these factors based on your budget to ensure the feasability of the product.
+        </Text>
+        <Text mt='25px'>
+          As for the roadmap part, the fact that you have to custom build your whole product can rule out Next.js in a few cases when time-to-market is
+          the top priority.
+          Quick prototyping, MVP development up to Level 2 complexity and simple static sites (like company landing pages)
+          can often be much more effectively delivered with purpose made tools. 
         </Text>
       </Paragraph>
       <SubScore data={stage3score}/>
