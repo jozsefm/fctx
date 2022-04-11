@@ -1,5 +1,5 @@
-import { Flex, Image as ChakraImage, Text } from '@chakra-ui/react'
-import { Paragraph, Quote } from 'components/blog/PostElements'
+import { Flex, Image as ChakraImage, Text, ListItem } from '@chakra-ui/react'
+import { Paragraph, PostList } from 'components/blog/PostElements'
 import Image from 'next/image'
 import { stage3score } from 'constants/scores/next'
 import { Code, ExternalLink, ImageContribution, ImageWrapper, ProductDescription, SubScore } from 'components/reviews/common'
@@ -16,24 +16,47 @@ export default function Product() {
       <ImageContribution><a href='https://www.freepik.com/vectors/infographic' target='_blank'>Infographic vector created by freepik - www.freepik.com</a></ImageContribution>
       <ProductDescription />
       <Paragraph minorNext>
-        There's only a single factor that can limit your product/feature options when working on a Next.js project, which is the combination of the number of pages
-        and the rendering strategy with costs.
-        <Text mt='25px'>
-          You can hit a build -time or even -cost wall if you go with SSG on a large-enough project with frequently updated
+        There are only two factors that can limit your product/feature options when working on a Next.js project are:
+      </Paragraph>
+      <Paragraph minorNext id='build-time-cost'>
+        <b>Build -time and -costs</b>: You can hit a build -time or even -cost wall if you go with SSG on a large-enough project with frequently updated
           content. <i>(page numbers are in the thousands.)</i> ISR
-          is there to the rescue but then you have to count with the server costs of regeneration (especially on serverless providers),
-          just as in the case of SSR. You need to balance these factors based on your budget to ensure the feasability of the product.
-        </Text>
+          is there to the rescue but then you have to count with the resource usage costs of regeneration (especially on serverless providers),
+          and the same goes for SSR. You need to balance these factors based on your budget to ensure the feasability of the product.
+      </Paragraph>
+      <Paragraph minorNext id='router-limitations'>
+        <b>Router limitations</b>: This is a technical detail which can only become a show-stopper in very few cases, nonetheless it might affect you.
+        The built-in, file-based router is not capable of providing "real" client-side dynamic navigation. If your application *really* needs that,
+        then your should look elsewhere.
         <Text mt='25px'>
-          As for the roadmap part, the fact that you have to custom build your product can rule out Next.js in a few cases when time-to-market is
-          the top priority.
-          Quick prototyping, MVP development up to Level 2 complexity and simple static sites (like company landing pages)
-          can often be much more effectively delivered with purpose made tools. 
+          What does this mean?
+          Next.js either creates the pre-built HTML for a page (SSG) or uses server-side rendering to deliver it. The second option supports
+          dynamic runtime path parameters, while the first works only with known paths even if those are fetched dynamically during the build step.
+          This way you can't deliver "truly" SPA style, dynamic, client-side transitions, only if you use query parameters instead of the URL path, like this:
         </Text>
+          <PostList minor noMb listStyleType='none' mt='40px'>
+            <>
+              <ListItem>
+                ❌ <Code>/product-category/shoes/1</Code> =&gt; ONLY SSG OR SSR
+              </ListItem>
+              <ListItem>
+                ✅ <Code>/product-category?category=shoes&page=1</Code> =&gt; YOU IMPLEMENT CSR
+              </ListItem>
+            </>
+          </PostList>
+      </Paragraph>
+      <Paragraph minorNext>
+        As for the roadmap part, the fact that you have to custom build your product can rule out Next.js in a few cases when time-to-market is
+        the top priority.
+        Quick prototyping, MVP development up to Level 2 complexity and simple static sites (like company landing pages)
+        can often be much more effectively delivered with purpose made tools. 
         <Text mt='25px'>
-          However Next is not completley without merit in this regard. There are community developed packages
-          to help in increasing productivity by a huge margin so your roadmap can be more tight than with a <i>truly</i> custom built
-          application. <i>(No framework involved)</i>
+          However Next.js is not completley without merit in this regard. There are community developed packages
+          to help you increase productivity by a huge margin so your roadmap can be more tight than with a <i>truly</i> custom built
+          application. <i>(No framework involved.)</i> Here's a curated list of such
+          resources: <ExternalLink href='https://github.com/unicodeveloper/awesome-nextjs'>
+            Awesome Next.js
+          </ExternalLink>
         </Text>
       </Paragraph>
       <SubScore data={stage3score}/>

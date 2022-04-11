@@ -71,6 +71,24 @@ const strategySubs = [
     name: 'Cost generating factors', href: '#cost-factors'
   },
 ]
+
+const prodSubs = [
+  {
+    name: 'Build limitations', href: '#build-time-cost'
+  },
+  {
+    name: 'Router limitations', href: '#router-limitations'
+  },
+]
+
+const orgSubs = [
+  {
+    name: 'Full stack development', href: '#full-stack-support'
+  },
+  {
+    name: 'Organizational scalability', href: '#organizational-scalability'
+  },
+]
 const implItems = [
   { name: 'documentation', href: '#documentation' },
   { name: 'community', href: '#community' },
@@ -117,11 +135,13 @@ const nextToCItems = [
   },
   {
     href: '#product',
-    name: 'Stage 3: Product Strategy'
+    name: 'Stage 3: Product Strategy',
+    subItems: prodSubs
   },
   {
     href: '#orgproc',
-    name: 'Stage 4: Organization & Processes'
+    name: 'Stage 4: Organization & Processes',
+    subItems: orgSubs
   },
   {
     href: '#design',

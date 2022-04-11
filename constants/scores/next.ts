@@ -111,13 +111,18 @@ export const stage3score = {
       type: 'BO',
       scores: [
         {
+          value: -50,
+          own: true,
+          desc: "Impossible to create real, SPA style, dynamic, client-side navigaton with the built-in router"
+        },
+        {
           value: -200,
           own: true,
           desc: 'The need to custom build your app can rule out Next for low-complexity projects where time-to-market is top priority'
         },
         
       ],
-      total: -200
+      total: -250
     },
     {
       type: 'PR',
@@ -125,11 +130,11 @@ export const stage3score = {
         {
           value: 100,
           own: true,
-          desc: 'A number of community packages helps with faster development speed'
+          desc: 'A number of community packages help with faster development speed'
         },
         
       ],
-      total: 500
+      total: 100
     },
     {
       type: 'CO',
@@ -155,36 +160,36 @@ export const stage4score = {
         {
           value: 500,
           own: true,
-          desc: 'The variety of deployment targets offers an option for most projects that can fit into their processes'
+          desc: 'Thanks to the variety of deployment targets most projects can find an option that can fit into their processes'
         },
         {
-          value: 50,
+          value: 400,
           own: true,
-          desc: 'A fresh start levels the playing field and opens up opportunities to keep more employees happy'
-        },
-        {
-          value: -100,
-          own: true,
-          desc: "If you struggle with process quality, don't adopt a tool that has no battle tested best practices"
+          desc: "Good support for efficient fullstack development => improved developer productivity"
         },
         {
           value: 500,
           own: true,
-          desc: "A match made in heaven for efficient fullstack development => improved developer productivity"
+          desc: "Many best practices are built-in or enforced leading to great organizational scalability"
         },
       ],
-      total: 950
+      total: 1400
     },
     {
       type: 'UT',
       scores: [
         {
-          value: 1500,
+          value: 1000,
           own: true,
-          desc: 'A match made in heaven for efficient fullstack development => high utilization of developers'
+          desc: 'Good support for efficient fullstack development => high utilization of developers'
+        },
+        {
+          value: 100,
+          own: true,
+          desc: "Many best practices are built-in or enforced leading shorter rampup times for internal project switching"
         },
       ],
-      total: 1500
+      total: 1100
     },
   ]
 }
