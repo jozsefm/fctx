@@ -134,7 +134,9 @@ export default function BusinessIdea() {
         The real questions you might have are about Level 3 and Level 4. Or am I wrong? Let me know.
         Level 3 is mostly gray not because it's impossible to write MS Office and Slack using Next.js but simply
         because the SSR, SSG and the numberous optimizations done by the framework are not really solving the main problems
-        that make developing heavy SPAs hard. Also there are other frameworks that can create smaller bundles
+        that make developing heavy SPAs
+        hard. <i>(Here's an examples from <ExternalLink href='https://www.singlestore.com/blog/moving-from-next-js/'>SingleStore</ExternalLink>.)</i> Also
+        there are other frameworks that can create smaller bundles
         and have better performance than what React delivers. <i>(cough... cough... Svelte... cough...)</i>
       </Paragraph>
       <Paragraph minorNext >

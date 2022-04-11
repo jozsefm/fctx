@@ -25,10 +25,15 @@ export default function Product() {
           just as in the case of SSR. You need to balance these factors based on your budget to ensure the feasability of the product.
         </Text>
         <Text mt='25px'>
-          As for the roadmap part, the fact that you have to custom build your whole product can rule out Next.js in a few cases when time-to-market is
+          As for the roadmap part, the fact that you have to custom build your product can rule out Next.js in a few cases when time-to-market is
           the top priority.
           Quick prototyping, MVP development up to Level 2 complexity and simple static sites (like company landing pages)
           can often be much more effectively delivered with purpose made tools. 
+        </Text>
+        <Text mt='25px'>
+          However Next is not completley without merit in this regard. There are community developed packages
+          to help in increasing productivity by a huge margin so your roadmap can be more tight than with a <i>truly</i> custom built
+          application. <i>(No framework involved)</i>
         </Text>
       </Paragraph>
       <SubScore data={stage3score}/>

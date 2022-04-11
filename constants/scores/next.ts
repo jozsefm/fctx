@@ -120,6 +120,18 @@ export const stage3score = {
       total: -200
     },
     {
+      type: 'PR',
+      scores: [
+        {
+          value: 100,
+          own: true,
+          desc: 'A number of community packages helps with faster development speed'
+        },
+        
+      ],
+      total: 500
+    },
+    {
       type: 'CO',
       scores: [
         {
