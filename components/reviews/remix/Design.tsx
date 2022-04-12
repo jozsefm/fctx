@@ -27,7 +27,9 @@ export default function Design() {
         That is an absolute beast from both the integrations and build vs buy options.
         To enable rapidly iterating with designs, there are <ExternalLink href='https://builderx.io/'>specialized</ExternalLink> <ExternalLink href='https://reactstudio.com/'>React</ExternalLink> <ExternalLink href='http://reactide.io/'>IDEs</ExternalLink> for
         integrating UI design and code development, tools to export <ExternalLink href='https://www.figma.com/community/plugin/959795830541939498/Figma-to-React-Component'>Figma</ExternalLink> <ExternalLink href='https://www.figmachine.com/'>designs</ExternalLink> as
-        React components and <ExternalLink href='https://react-figma.dev/'>vice versa</ExternalLink>. Similar
+        React components, even in <ExternalLink href='https://www.figma.com/community/plugin/1087200717679287673/FireJet---React-%2B-TypeScript-Export'>
+          TypeScript
+        </ExternalLink> or <ExternalLink href='https://react-figma.dev/'>vice versa</ExternalLink>. Similar
         tools exist for <ExternalLink href='https://sketch2react.io/'>Sketch</ExternalLink> and <ExternalLink href='https://www.animaapp.com/features/code'>Adobe XD</ExternalLink>.
       </Paragraph>
       <Paragraph minorNext>
@@ -41,7 +43,7 @@ export default function Design() {
         styling solution for Remix.)</i>
       </Paragraph>
       <Paragraph>
-        So a Remix project can benefit from a vast ecosystem of tools to help you improve the efficiency of designing and delivering web sites and application.
+        So a Remix project can benefit from a vast ecosystem of tools to help improve the efficiency of designing and delivering web sites and application.
         The only trouble you might face is with site templates that are set up to use other metaframeworks such as Next.js and Gatsby or simply CRA
         and tools that require <ExternalLink href='https://remix.run/docs/en/v1/guides/styling#css-ecosystem-and-performance'>bundler integration</ExternalLink>.
       </Paragraph>

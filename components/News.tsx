@@ -110,7 +110,7 @@ export function News() {
                 The message I try to convey is not focused enough on the benefits. So I will
                 try to take a new approach to presenting the material, starting on the landing page
                 with this update. If successful, this will find its way to the book very soon too.
-                I really want to find how to make my message cristal cear and engaging.
+                I really want to find how to make my message crystal clear and engaging.
                 It might take a lot of work and learning, but I will get there eventually.
               </Text>
               <Text lineHeight='2rem'>

@@ -32,7 +32,7 @@ export default function OrgProc() {
               <b>Data loading convention</b>: <Code>getStaticProps</Code>, <Code>getServerSideProps</Code> and the kind-of-deprecated <Code>getInitialProps</Code>
             </ListItem>
             <ListItem>
-              <b>Rapid API development capability</b>: You know, anything inside: <Code>/pages/api/</Code>
+              <b>Rapid API development capability</b>: You know, with API routes inside: <Code>/pages/api/</Code>
             </ListItem>
             <ListItem>
               <b>Serverless deployment support</b>: As mentioned earlier: zero maintenance, infinte scale <i>(and budget required...)</i>
@@ -50,7 +50,7 @@ export default function OrgProc() {
       </Paragraph>
       <Paragraph minorNext id='organizational-scalability'>
         <b>Organizational scalability</b>: The framework itself provides a good default application structure and there are plenty of books and tutorials listed in
-        the Awesome Next.js repo that deal with setting up enterprise-grade projects. Their new "feature" from version 11
+        the Awesome Next.js repo that deal with setting up enterprise-grade projects. A new "feature" from version 11
         called <ExternalLink href='https://nextjs.org/blog/next-11#conformance'>Conformance</ExternalLink> gives
         very valuable, further guidance to follow a high-quality
         project standards. <i>(Here's a nice <ExternalLink href='https://blog.kieranroberts.dev/what-the-hell-is-conformance-highlighted-in-nextjs-11'>

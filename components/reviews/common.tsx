@@ -1,9 +1,10 @@
-import { Flex, Text, Box, Link, Image as ChakraImage } from '@chakra-ui/react'
+import { Flex, Text, Box, Link, Image as ChakraImage, Icon } from '@chakra-ui/react'
 import { DescToggle, Paragraph } from 'components/blog/PostElements'
 import NextLink from 'next/link'
+import { BiLinkExternal } from 'react-icons/bi'
 
 export const linkHoverStyle = {
-  color: 'rgb(86, 134, 255)',
+  textDecoration: 'underline',
   cursor: 'pointer',
 }
 
@@ -19,12 +20,12 @@ export const ulMr: any = {
 }
 
 export const Code = ({children}) => {
-  return <Box display='inline-block' bg='#ebebeb' color='#e30000' px='0.3rem' borderRadius='md'>
+  return <Box display='inline-block' bg='#ebebeb' color='#e30000' px='0.3rem' borderRadius='md' border='1px solid rgba(212,212,212,1)'>
     <code>{children}</code>
   </Box>
 }
 
-export const InternalLink = ({children, href, newTab = false, color='#000'}) => {
+export const InternalLink = ({children, href, newTab = false, color='rgb(86, 134, 255)'}) => {
   return <Link
     href={href}
     as={NextLink}
@@ -33,9 +34,9 @@ export const InternalLink = ({children, href, newTab = false, color='#000'}) => 
       as='a'
       target={newTab ? '_blank' : null}
       color={color}
-      textDecor='underline'
       _hover={linkHoverStyle}
       transition={linkTransition}
+      fontWeight='500'
     >{children}
     </Text>
   </Link>
@@ -45,11 +46,12 @@ export const ExternalLink = ({ children, href }) => {
   return <Link
     href={href}
     target='_blank'
-    color='#000'
-    textDecor='underline'
+    color='rgb(86, 134, 255)'
     _hover={linkHoverStyle}
     transition={linkTransition}
-  >{children}</Link>
+    fontWeight='500'
+    whiteSpace='nowrap'
+  >{children}<Icon as={BiLinkExternal} ml='2px' fontWeight='500' fontSize='0.9rem' pos='relative' top='2px' /></Link>
 }
 
 const imgWrpW = {
@@ -361,6 +363,38 @@ export const OrganizationDescription = () => {
         All of this will turn into improved productivity and utilization and increased profits and reduced costs in the end.
         <Text fontSize='0.9rem' fontStyle='italic'>
           Learn more details here: <InternalLink href='/code-to-money-roadmap#orgproc' newTab>Code to Money Roadmap - Stage 4</InternalLink>
+        </Text>
+      </Paragraph>
+    </DescToggle>
+  )
+}
+
+export const DesignDescription = () => {
+  return (
+    <DescToggle mb='10px' pos='relative' left='-5px'>
+      <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
+        This stage is about well... designing the look & feel of the product from every relevant aspect.
+        The output of this step can include: UI / Visual design, Interaction design, Information architecture and more.
+        There really are just 2 related technical concerns of software development. First is tech stack integration with the design tools.
+        Second is options to buy vs. build.
+        <Text fontSize='0.9rem' fontStyle='italic'>
+          Learn more details here: <InternalLink href='/code-to-money-roadmap#design' newTab>Code to Money Roadmap - Stage 5</InternalLink>
+        </Text>
+      </Paragraph>
+    </DescToggle>
+  )
+}
+
+export const SoftwareDescription = () => {
+  return (
+    <DescToggle mb='10px' pos='relative' left='-5px'>
+      <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
+        This is the first step where the technical software engineering concerns are on the table.
+        Here we are defining the system design, software architecture, project structure, including the tools
+        used for testing, CI/CD and observability. We are primarily interested in finding the influence of a technology over the efficiency of designing
+        and working with the code base.
+        <Text fontSize='0.9rem' fontStyle='italic'>
+          Learn more details here: <InternalLink href='/code-to-money-roadmap#software' newTab>Code to Money Roadmap - Stage 6</InternalLink>
         </Text>
       </Paragraph>
     </DescToggle>

@@ -187,7 +187,7 @@ export const stage5score = {
       scores: [
         {
           value: 800,
-          desc: 'pre-made UI resources are available for most common project needs'
+          desc: 'Pre-made UI resources are available for most common project needs'
         },
         {
           value: 200,

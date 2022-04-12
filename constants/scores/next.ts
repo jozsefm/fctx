@@ -201,8 +201,8 @@ export const stage5score = {
       type: 'PR',
       scores: [
         {
-          value: 800,
-          desc: 'pre-made UI resources are available for most common project needs'
+          value: 1000,
+          desc: 'Pre-made UI resources are available for most common project needs'
         },
         {
           value: 200,
@@ -211,14 +211,9 @@ export const stage5score = {
         {
           value: 200,
           desc: 'Dedicated tooling for fast UI design & development'
-        },
-        {
-          value: 50,
-          own: true,
-          desc: 'Remix 💗 Tailwind'
-        },
+        }
       ],
-      total: 1250
+      total: 1400
     },
     {
       type: 'UT',

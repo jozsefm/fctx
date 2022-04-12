@@ -20,13 +20,14 @@ export default function Product() {
       </Paragraph>
       <Paragraph minorNext id='build-time-cost'>
         <b>Build -time and -costs</b>: You can hit a build -time or even -cost wall if you go with SSG on a large-enough project with frequently updated
-          content. <i>(page numbers are in the thousands.)</i> ISR
-          is there to the rescue but then you have to count with the resource usage costs of regeneration (especially on serverless providers),
-          and the same goes for SSR. You need to balance these factors based on your budget to ensure the feasability of the product.
+        content. <i>(page numbers are in the thousands.)</i> ISR
+        is there to the rescue but then you have to count with the resource usage costs of regeneration (especially on serverless providers),
+        and the same goes for SSR. <i>Josip <ExternalLink href='https://josipmisko.com/next-js#nextjs-disadvantages'>testifies</ExternalLink>.</i> You
+        need to balance these factors based on your budget to ensure the feasability of the product.
       </Paragraph>
       <Paragraph minorNext id='router-limitations'>
         <b>Router limitations</b>: This is a technical detail which can only become a show-stopper in very few cases, nonetheless it might affect you.
-        The built-in, file-based router is not capable of providing "real" client-side dynamic navigation. If your application *really* needs that,
+        The built-in, file-based router is not capable of providing "real" client-side dynamic navigation. If your application <b>*really*</b> needs that,
         then your should look elsewhere.
         <Text mt='25px'>
           What does this mean?
@@ -45,8 +46,8 @@ export default function Product() {
             </>
           </PostList>
       </Paragraph>
-      <Paragraph minorNext>
-        As for the roadmap part, the fact that you have to custom build your product can rule out Next.js in a few cases when time-to-market is
+      <Paragraph minorNext id='delivery-speed'>
+        <b>Delivery speed</b>: As for the roadmap part, the fact that you have to custom build your product can rule out Next.js in a few cases when time-to-market is
         the top priority.
         Quick prototyping, MVP development up to Level 2 complexity and simple static sites (like company landing pages)
         can often be much more effectively delivered with purpose made tools. 

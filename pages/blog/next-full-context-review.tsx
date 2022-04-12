@@ -79,6 +79,9 @@ const prodSubs = [
   {
     name: 'Router limitations', href: '#router-limitations'
   },
+  {
+    name: 'Delivery speed', href: '#delivery-speed'
+  },
 ]
 
 const orgSubs = [
@@ -89,6 +92,28 @@ const orgSubs = [
     name: 'Organizational scalability', href: '#organizational-scalability'
   },
 ]
+
+const designSubs = [
+  {
+    name: 'Design tool integrations', href: '#design-tool-integration'
+  },
+  {
+    name: 'Component driven development', href: '#component-driven-development'
+  },
+  {
+    name: 'Premade components', href: '#premade-components'
+  },
+]
+
+const softwareSubs = [
+  {
+    name: 'Architectural concerns', href: '#architectural-concerns'
+  },
+  {
+    name: 'Scaling concerns', href: '#scaling-concerns'
+  },
+]
+
 const implItems = [
   { name: 'documentation', href: '#documentation' },
   { name: 'community', href: '#community' },
@@ -145,11 +170,13 @@ const nextToCItems = [
   },
   {
     href: '#design',
-    name: 'Stage 5: Product Design'
+    name: 'Stage 5: Product Design',
+    subItems: designSubs
   },
   {
     href: '#software',
-    name: 'Stage 6: Software Design'
+    name: 'Stage 6: Software Design',
+    subItems: softwareSubs
   },
   {
     href: '#implementation',
@@ -449,7 +476,7 @@ export default function NextReview() {
             I will put the influence of Next over this area into numbers and show you the exact business metrics and mechanism how it leads to
             increased revenue and reduced costs. Which are the real goals of software developers, as Patrick McKenzie <ExternalLink href='https://twitter.com/patio11'>
               @patio11
-            </ExternalLink> once famously <ExternalLink href='https://www.kalzumeus.com/2011/10/28/dont-call-yourself-a-programmer/'>
+            </ExternalLink> famously <ExternalLink href='https://www.kalzumeus.com/2011/10/28/dont-call-yourself-a-programmer/'>
               said
             </ExternalLink>.<br />
             // TODO<br/>
@@ -568,7 +595,6 @@ export default function NextReview() {
           Stage 4: Organization & Processes
         </PostHeading>
         {OrgProc}
-        {/*
         <PostHeading id='design'>
           Stage 5: Product Design
         </PostHeading>
@@ -577,6 +603,7 @@ export default function NextReview() {
           Stage 6: Sofware Design
         </PostHeading>
         {Software}
+        {/*
         <PostHeading id='implementation'>
           Stage 7: Implementation & QA
         </PostHeading>
