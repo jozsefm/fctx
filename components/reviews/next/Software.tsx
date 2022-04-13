@@ -1,9 +1,10 @@
-import { ListItem, Flex, UnorderedList, Image as ChakraImage, Text } from '@chakra-ui/react'
-import { Paragraph } from 'components/blog/PostElements'
+import { ListItem, Flex, UnorderedList, Image as ChakraImage, Text, Img } from '@chakra-ui/react'
+import { Paragraph, PostList } from 'components/blog/PostElements'
 import Image from 'next/image'
 import { stage6score } from 'constants/scores/remix'
 import { Code, ExternalLink, ImageContribution, ImageWrapper, SoftwareDescription, SubScore, ulMr } from 'components/reviews/common'
-import { remixUpdates } from './updates'
+import Zoom from 'react-medium-image-zoom'
+import 'react-medium-image-zoom/dist/styles.css'
 
 export default function Software() {
   return (
@@ -21,14 +22,14 @@ export default function Software() {
         If you work on a large-scale project, chances are you run multiple applications from the same top-level domain and you need to
         support i18n. Well, that's a hard situation for Next.js!
         <Text mt='25px'>
-          The first culprit is the router again, Dhanraj Padmashali <ExternalLink href='https://twitter.com/psygik'>
+          The culprit is the router again, Dhanraj Padmashali <ExternalLink href='https://twitter.com/psygik'>
             @psygik
           </ExternalLink> wrote about it in
           detail <ExternalLink href='https://dhanrajsp.me/blog/the-troubles-with-nextjs#_next-and-cdn'>
           here
           </ExternalLink>.
-          In summary it's currently <s>not possible</s> <i>hacky</i> to run multiple Next.js apps under the same domain if their url paths contain
-          a language code prefix <i>(read: starts with site.com/en)</i>.
+          To sum it up it's currently <s>not possible</s> <i>hacky</i> to run multiple Next.js apps under the same domain if their url paths contain
+          a language code prefix. For example: <Code>site.com/en/app</Code> or in general: <Code>{`site.com/{:langCode}/{:subApp}`}</Code>.
         </Text>
         <Text mt='25px'>
           The community created some workarounds to escape this limitation but you need to be mindful to
@@ -45,7 +46,7 @@ export default function Software() {
         <Text mt='25px'>
           Dhanraj also points out that if your whole application lives under a path of a larger site
           eg: <Code>site.com/cool-apps/next-app</Code> that gets internally proxied to another URL and the app uses dynamic route parameters for SSR'd pages
-          eg: <Code>/next-app/users/beastmaster64</Code> it will die on <Code>_next/data</Code> requests as that folder
+          eg: <Code>/next-app/users/beastmaster64</Code> it will die on the interal <Code>_next/data</Code> requests for the json page data because that folder
           doesn't respect the <Code>assetPrefix</Code> nor the <Code>basePath</Code> values. Yes, complicated but not uncommon.
           There's a workaround in the linked article, but it's again, rather <i>hacky</i>. Keep this in mind while planning your architecture.
         </Text>
@@ -56,22 +57,95 @@ export default function Software() {
         is not using <ExternalLink href='https://www.imperva.com/learn/availability/sticky-session-persistence-and-cookies/'>
           sticky sessions
         </ExternalLink> that means trouble. Depending on the status of the regenration process on each node the visitor can be served
-        both stale and up-to-date content during the same sessions. Auch, that can lead to catastrophic user experiences.
+        both stale and up-to-date content during the same sessions. That's bad, like <i>really</i> bad from the user experience point of view.
+        <Flex w='100%' justify='center' my='40px'>
+          <Zoom>
+            <Img
+              borderRadius='lg'
+              alt="User flow diagram representing the problem described above."
+              src="/img/blog/next/isr-problem-landscape.png"
+              width="600px"
+            />
+          </Zoom>
+        </Flex>
         <Text mt='25px'>
           The <ExternalLink href='https://nextjs.org/blog/next-12-1#on-demand-incremental-static-regeneration-beta'>
             on-demand ISR
-          </ExternalLink> that just got released in beta can help in minimizing this risk, but complicates both your codebase and your operational
-          processes quite a lot.
-          <br />
-          <br />
-          <b>TODO</b>: Describe Next Boost and how it can help if your cache to a common Redis instance. 
+          </ExternalLink> that just got released in beta with Next.js version 12.1 can help in minimizing this risk, but
+          can't fully eliminate it while also complicating both your codebase and your operational
+          processes quite a lot. That's far from ideal.
+        </Text>
+        <Text mt='25px'>
+          There are three solutions to this problem. First is to avoid it completely by replacing ISR with SSR. Not a what you would prefer right?
+          Second is using <ExternalLink href='https://www.vercel.com'>Vercel</ExternalLink> to host your project and let them scale your application.
+          Not an option either?
+          Then enter <ExternalLink href='https://github.com/next-boost/next-boost'>Next Boost</ExternalLink> a community library
+          to <i>boost</i> your backend rendering performance by orders of magnitude.
+        </Text>
+        <Text mt='25px'>
+          It works as a cache in front of SSR-ed pages, like a custom
+          implementation of ISR but here you can <i>configure</i> where to store the results
+          and their <ExternalLink href='https://github.com/next-boost/redis-cache'>redis-cache</ExternalLink> option is ideal to be used
+          with a cluster of Next.js servers. It will be a single-source-of-pages for all the nodes.
+        </Text>
+        <Text mt='25px'>
+          Sadly this solution is not without downsides either.
+          The maintainer doesn't seem to be very active so you might need to fork and customize the package if the current capabilities doesn't suit your project.
         </Text>
       </Paragraph>
-      
-
-      <Paragraph update={remixUpdates[1]} minorNext>
-        <b>Migration</b>: Describe how to do migartion to Next.js
-        
+      <Paragraph minorNext id='project-standards'>
+        <b>Project standards</b>: Next.js is opinionated in a few things like the usage of <i>eslint</i>, the file-based router conventions,
+        the special folders: <Code>/pages</Code>, <Code>/public</Code> and <Code>/api</Code> or the placement of <Code>_middleware.js</Code> files
+        but in general it's just a standard React project. You can structure it freely to your liking and there are great resources
+        teaching how to do that. The details are out of the scope of this review but here are some resources that I can recommend:
+        <PostList minor noMb mt='40px'>
+          <>
+            <ListItem>
+              <ExternalLink href='https://dev.to/alexeagleson/how-to-build-scalable-architecture-for-your-nextjs-project-2pb7'>
+                How to Build Scalable Architecture for your Next.js Project
+              </ExternalLink> a detailed post from <i>dev.to</i> also available in video format. It helps in setting up
+              the complete arsenal of development tooling that's needed on a high-quality projects.
+            </ListItem>
+            <ListItem>
+              <ExternalLink href='https://wityan.medium.com/next-js-project-structure-1531610bed71'>
+                Next.js Project Structure
+              </ExternalLink> from <i>medium.com</i>, mainly focusing on folder structure.
+            </ListItem>
+            <ListItem>
+              <ExternalLink href='https://www.simform.com/blog/react-architecture-best-practices/'>
+                React Architecture Best Practices and Tips from Community Experts
+              </ExternalLink> a great blog post from <i>simform.com</i> about generic best practices for any React project.
+            </ListItem>
+            <ListItem>
+              <ExternalLink href='https://www.joshwcomeau.com/react/file-structure/'>
+                Delightful React File/Directory Structure
+              </ExternalLink> a guide from <i>Josh W. Comeau</i> to a little bit unconventional, but highly efficent React folder structure.
+            </ListItem>
+            <ListItem>
+              <ExternalLink href='https://epicreact.dev/'>
+                Confidently Ship Well-Architected Production Ready React Apps Like a Pro
+              </ExternalLink> if money is not a concern for you then the <i><u>Epic React Training</u> by Kent C. Dodds</i> is
+              a highly regarded course that will help you master writing React apps from all aspects.
+            </ListItem>
+          </>
+        </PostList>
+      </Paragraph>
+      <Paragraph minorNext id='rendering-mode'>
+        <b>Choosing a rendering mode</b>: <ExternalLink href='https://theodorusclarence.com/blog/nextjs-fetch-usecase'>
+          Choosing between CRS, SSR, SSG and ISR
+        </ExternalLink> and <ExternalLink href='https://www.youtube.com/watch?v=ZGAR8RdBdok'>
+          Next.js Architecture for Common Solutions
+        </ExternalLink>
+      </Paragraph>
+      <Paragraph minorNext id='shared-layout'>
+        <b>Persistent shared layouts</b>: <ExternalLink href='https://adamwathan.me/2019/10/17/persistent-layout-patterns-in-nextjs/'>
+          Persistent Layout Patterns in Next.js
+        </ExternalLink>
+      </Paragraph>
+      <Paragraph minorNext id='migration'>
+        <b>Migration to Next.js</b>: <ExternalLink href='https://nextjs.org/docs/migrating/incremental-adoption'>
+          Official guides
+        </ExternalLink>
       </Paragraph>
       <SubScore data={stage6score}/>
     </>

@@ -112,6 +112,18 @@ const softwareSubs = [
   {
     name: 'Scaling concerns', href: '#scaling-concerns'
   },
+  {
+    name: 'Project standards', href: '#project-standards'
+  },
+  {
+    name: 'Choosing a rendering mode', href: '#rendering-mode'
+  },
+  {
+    name: 'Persistent shared layouts', href: '#shared-layout'
+  },
+  {
+    name: 'Migration to Next.js', href: '#migration'
+  },
 ]
 
 const implItems = [

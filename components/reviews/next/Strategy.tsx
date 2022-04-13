@@ -53,7 +53,7 @@ export default function Strategy() {
           <Zoom>
             <Img
               borderRadius='lg'
-              alt="The standard scale of frontend project complexity. It defines 4 levels: 1 - static content, such as a simple blog. 2 - dynamic content, such as a webshop or news site. 3 - web applications like Discord, Skype or MS Excel Online. 4 - global platforms like Google, Amazon, Youtube and Facebook."
+              alt="The standard scale of userbase size. It defines 4 levels: 1 - local - between 0 and 1 million users. 2 - national - between 1 and 10 million users. 3 - multi national - between 10 and 100 million users. 4 - global - a 100 plus users."
               src="/img/blog/review/userbase-scale.png"
               width="600px"
             />
@@ -74,7 +74,7 @@ export default function Strategy() {
         <Zoom>
           <Img
             borderRadius='lg'
-            alt="How good fit is Next.js for the different parts of the complexity scale: Level 1 - good enough for singe page static sites, ideal for multi page static sites. Level 2 - ideal for every type of dynamic website. Level 3 - good enough for basic S.P.A.s, possible to use but great for complex client side apps. Level 4 - Not possible."
+            alt="How good fit is Next.js for the different parts of the userbase size scale: Level 1 - optimal. Level 2 - optimal. Level 3 - optimal. Level 4 - good enugh."
             src="/img/blog/next/next-userbase-coverage.png"
             width="600px"
           />
