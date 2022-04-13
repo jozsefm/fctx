@@ -131,7 +131,9 @@ export default function Software() {
         </PostList>
       </Paragraph>
       <Paragraph minorNext id='rendering-mode'>
-        <b>Choosing a rendering mode</b>: <ExternalLink href='https://theodorusclarence.com/blog/nextjs-fetch-usecase'>
+        <b>Choosing a rendering mode</b>: One of the main questions that frequently comes up when working with Next.js is the
+        decision about which rendering strategy to use for a page.
+        <ExternalLink href='https://theodorusclarence.com/blog/nextjs-fetch-usecase'>
           Choosing between CRS, SSR, SSG and ISR
         </ExternalLink> and <ExternalLink href='https://www.youtube.com/watch?v=ZGAR8RdBdok'>
           Next.js Architecture for Common Solutions

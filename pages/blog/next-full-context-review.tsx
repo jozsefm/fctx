@@ -612,7 +612,7 @@ export default function NextReview() {
         </PostHeading>
         {Design}
         <PostHeading id='software'>
-          Stage 6: Sofware Design
+          Stage 6: Software Design
         </PostHeading>
         {Software}
         {/*
