@@ -213,7 +213,7 @@ export const BlogToC = ({ tocTarget, toggelOnNav, tocItems }) => {
     <ToC target={tocTarget}>
       <Text textAlign='start' fontSize='1.2rem' ml='28px' mb='15px' w='85%'>TABLE OF CONTENTS</Text>
       <Flex directon='column' overflowY='hidden' overflowX='hidden' p='25px 15px' w='85%' border='1px solid #e0e0e0' borderRadius='md' minH='82vh'>
-        <Scrollbars universal autoHide hideTracksWhenNotNeeded>
+        <Scrollbars universal autoHide>
           <OrderedList fontSize={tocFs} spacing={3} color='#000' w='95%' listStyleType='none'>
             {tocItems ? tocItems.map(( { href, name, subItems = null }) => {
               return <ToCItem href={href} onClick={toggelOnNav} subItems={subItems} key={href}>{name}</ToCItem>

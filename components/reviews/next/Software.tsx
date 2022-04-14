@@ -1,8 +1,8 @@
-import { ListItem, Flex, UnorderedList, Image as ChakraImage, Text, Img } from '@chakra-ui/react'
+import { ListItem, Flex, UnorderedList, Image as ChakraImage, Text, Img, chakra, Link } from '@chakra-ui/react'
 import { Paragraph, PostList } from 'components/blog/PostElements'
 import Image from 'next/image'
 import { stage6score } from 'constants/scores/remix'
-import { Code, ExternalLink, ImageContribution, ImageWrapper, SoftwareDescription, SubScore, ulMr } from 'components/reviews/common'
+import { Code, ExternalLink, ImageContribution, ImageWrapper, linkHoverStyle, linkTransition, SoftwareDescription, SubScore, ulMr } from 'components/reviews/common'
 import Zoom from 'react-medium-image-zoom'
 import 'react-medium-image-zoom/dist/styles.css'
 
@@ -97,14 +97,14 @@ export default function Software() {
         <b>Project standards</b>: Next.js is opinionated in a few things like the usage of <i>eslint</i>, the file-based router conventions,
         the special folders: <Code>/pages</Code>, <Code>/public</Code> and <Code>/api</Code> or the placement of <Code>_middleware.js</Code> files
         but in general it's just a standard React project. You can structure it freely to your liking and there are great resources
-        teaching how to do that. The details are out of the scope of this review but here are some resources that I can recommend:
+        teaching how to do that efficiently. The details are out of the scope of this review but here are some resources that I can recommend:
         <PostList minor noMb mt='40px'>
           <>
             <ListItem>
               <ExternalLink href='https://dev.to/alexeagleson/how-to-build-scalable-architecture-for-your-nextjs-project-2pb7'>
                 How to Build Scalable Architecture for your Next.js Project
               </ExternalLink> a detailed post from <i>dev.to</i> also available in video format. It helps in setting up
-              the complete arsenal of development tooling that's needed on a high-quality projects.
+              the complete arsenal of development tooling that's needed on high-quality projects.
             </ListItem>
             <ListItem>
               <ExternalLink href='https://wityan.medium.com/next-js-project-structure-1531610bed71'>
@@ -124,7 +124,7 @@ export default function Software() {
             <ListItem>
               <ExternalLink href='https://epicreact.dev/'>
                 Confidently Ship Well-Architected Production Ready React Apps Like a Pro
-              </ExternalLink> if money is not a concern for you then the <i><u>Epic React Training</u> by Kent C. Dodds</i> is
+              </ExternalLink> if money is not a concern for you then the <i>Epic React Training by Kent C. Dodds</i> is
               a highly regarded course that will help you master writing React apps from all aspects.
             </ListItem>
           </>
@@ -132,12 +132,40 @@ export default function Software() {
       </Paragraph>
       <Paragraph minorNext id='rendering-mode'>
         <b>Choosing a rendering mode</b>: One of the main questions that frequently comes up when working with Next.js is the
-        decision about which rendering strategy to use for a page.
-        <ExternalLink href='https://theodorusclarence.com/blog/nextjs-fetch-usecase'>
-          Choosing between CRS, SSR, SSG and ISR
-        </ExternalLink> and <ExternalLink href='https://www.youtube.com/watch?v=ZGAR8RdBdok'>
-          Next.js Architecture for Common Solutions
-        </ExternalLink>
+        decision about which rendering strategy to use for a page. I found two <ExternalLink href='https://theodorusclarence.com/blog/nextjs-fetch-usecase'>
+          insightful
+        </ExternalLink> <ExternalLink href='https://www.youtube.com/watch?v=ZGAR8RdBdok'>
+          sources
+        </ExternalLink> and summed up my conclusions in the image below. <i>(You are free to <Link
+          href='/img/blog/next/choose-rendering-method.png'
+          download='choose-a-nextjs-rendering-method.png'
+          aria-label='Directly download the web project complexity image'
+          textDecor='underline'
+          _hover={linkHoverStyle}
+          transition={linkTransition}
+        >
+          download
+        </Link> and share it while respecting the CC license.)</i> The page number is only relevant for dynamic URLS and the change visibility
+        means how frequently you want the users to see updates on a given page.
+        <Flex w='100%' justify='center' mt='40px'>
+          <chakra.figure display='flex' alignItems='center' flexDirection='column'>
+            <Zoom>
+              <Img
+                borderRadius='lg'
+                alt="Huge table containing advice of when to use which rendering method (CSR, SSG, ISR, ISRod, SSG)"
+                src="/img/blog/next/choose-rendering-method.png"
+                width="600px"
+              />
+            </Zoom>
+            <chakra.figcaption display='flex' alignItems='center' flexWrap='wrap' fontSize='0.7rem' mt='15px' color='#666'>
+              <Link rel="license" target='_blank' href="http://creativecommons.org/licenses/by-sa/4.0/">
+                <Img alt="Creative Commons License" borderWidth='0' src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png" />
+              </Link>
+              <Text mx='5px'>This work is licensed under a</Text>
+              <Link rel="license" target='_blank' href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</Link>.
+            </chakra.figcaption>
+          </chakra.figure>
+        </Flex>
       </Paragraph>
       <Paragraph minorNext id='shared-layout'>
         <b>Persistent shared layouts</b>: <ExternalLink href='https://adamwathan.me/2019/10/17/persistent-layout-patterns-in-nextjs/'>
