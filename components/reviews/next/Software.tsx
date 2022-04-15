@@ -145,7 +145,7 @@ export default function Software() {
           transition={linkTransition}
         >
           download
-        </Link> and share it while respecting the CC license.)</i> The page number is only relevant for dynamic URLS and the change visibility
+        </Link> and use it while respecting the CC license.)</i> The page number is only relevant for dynamic URLS and the change visibility
         means how frequently you want the users to see updates on a given page.
         <Flex w='100%' justify='center' mt='40px'>
           <chakra.figure display='flex' alignItems='center' flexDirection='column'>
@@ -168,14 +168,66 @@ export default function Software() {
         </Flex>
       </Paragraph>
       <Paragraph minorNext id='shared-layout'>
-        <b>Persistent shared layouts</b>: <ExternalLink href='https://adamwathan.me/2019/10/17/persistent-layout-patterns-in-nextjs/'>
-          Persistent Layout Patterns in Next.js
-        </ExternalLink>
+        <b>Persistent shared layouts</b>: For years it was an undocumented area in the official docs.
+        As you navigate around your pages, by default, Next.js re-renders the whole UI regardless if there
+        are shared layout elements on them <i>(eg: header, footer, sidebar, etc...)</i>. This was a step back from
+        the classic SPA experience and you would most likely <i><b>want to prevent</b></i> this from happening in your application.
+        <Text mt='25px'>
+          As far as I know Adam Wathan was the first to tackle this publicly through an
+          article describing 4 solutions: <ExternalLink href='https://adamwathan.me/2019/10/17/persistent-layout-patterns-in-nextjs/'>
+            Persistent Layout Patterns in Next.js
+          </ExternalLink> since then the official docs also inclues <ExternalLink href='https://nextjs.org/docs/basic-features/layouts#single-shared-layout-with-custom-app'>
+            solution #4
+          </ExternalLink>. It's a best practice when designing a Next.js application to identify the layout components shared between
+          different pages and implement this pattern.
+        </Text>
       </Paragraph>
       <Paragraph minorNext id='migration'>
-        <b>Migration to Next.js</b>: <ExternalLink href='https://nextjs.org/docs/migrating/incremental-adoption'>
-          Official guides
-        </ExternalLink>
+        <b>Migration to Next.js</b>: I'm sure that a significant number Next.js codebases are long-lived projects
+        which transitioned to Next.js over a period of time. This is a common scenario to keep up with the changing user and market needs.
+        If that's your situation, you have to carefully consider how to approach the process.
+        Conveniently Next has official guides that help with this task. There are 4 covered cases: - <ExternalLink href='https://nextjs.org/docs/migrating/incremental-adoption'>
+          Generic adoption
+        </ExternalLink>, - <ExternalLink href='https://nextjs.org/docs/migrating/from-create-react-app'>
+          Create React App
+        </ExternalLink>, - <ExternalLink href='https://nextjs.org/docs/migrating/from-gatsby'>
+          Gatsby.js
+        </ExternalLink> and <ExternalLink href='https://nextjs.org/docs/migrating/from-react-router'>
+          React Router
+        </ExternalLink>. Here are the most useful additional community resources I found:
+        <Text mt='25px'>
+          <PostList minor noMb mt='0px'>
+            <>
+              <ListItem>
+                <ExternalLink href='https://www.smashingmagazine.com/2021/07/migrate-jquery-nextjs/'>
+                  How To Migrate From jQuery To Next.js
+                </ExternalLink>
+              </ListItem>
+              <ListItem>
+                <ExternalLink href='https://blog.isquaredsoftware.com/2021/12/codebase-conversion-mean-react-next-ts/'>
+                  Migrating a MEAN AngularJS app to React, Next.js, and TypeScript
+                </ExternalLink>
+              </ListItem>
+              <ListItem>
+                <ExternalLink href='https://hasura.io/blog/moving-from-django-to-hasura-and-next-js/'>
+                  Moving From Django to Hasura and Next.js
+                </ExternalLink>
+              </ListItem>
+              <ListItem>
+                <ExternalLink href='https://hoangvvo.com/blog/migrate-expressjs-to-nextjs'>
+                  Express.js to Next.js API Routes Migration
+                </ExternalLink>
+              </ListItem>
+              <ListItem>
+                <ExternalLink href='https://dev.to/rinatrezyapov/my-experience-migrating-projects-to-next-js-2hld'>
+                  My experience migrating projects to Next.js
+                </ExternalLink> which contains practical tips about things not covered in the official guides like:
+                how to handle components that deeply integrate with Web APIs, pages that expect to be opened as redirect targets,
+                handling Docker memory limits, when it's possible to replace Nginx with Next.js and authentication.
+              </ListItem>
+            </>
+          </PostList>
+        </Text>
       </Paragraph>
       <SubScore data={stage6score}/>
     </>
