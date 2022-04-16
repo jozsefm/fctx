@@ -25,7 +25,7 @@ export const Code = ({children}) => {
   </Box>
 }
 
-export const InternalLink = ({children, href, newTab = false, color='rgb(86, 134, 255)'}) => {
+export const InternalLink = ({children, href, newTab = false, color='rgb(86, 134, 255)', ...rest}) => {
   return <Link
     href={href}
     as={NextLink}
@@ -37,6 +37,7 @@ export const InternalLink = ({children, href, newTab = false, color='rgb(86, 134
       _hover={linkHoverStyle}
       transition={linkTransition}
       fontWeight='500'
+      {...rest}
     >{children}
     </Text>
   </Link>

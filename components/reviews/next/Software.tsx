@@ -1,5 +1,5 @@
 import { ListItem, Flex, UnorderedList, Image as ChakraImage, Text, Img, chakra, Link } from '@chakra-ui/react'
-import { Paragraph, PostList } from 'components/blog/PostElements'
+import { Paragraph, PostList, Quote } from 'components/blog/PostElements'
 import Image from 'next/image'
 import { stage6score } from 'constants/scores/remix'
 import { Code, ExternalLink, ImageContribution, ImageWrapper, linkHoverStyle, linkTransition, SoftwareDescription, SubScore, ulMr } from 'components/reviews/common'
@@ -98,7 +98,7 @@ export default function Software() {
         the special folders: <Code>/pages</Code>, <Code>/public</Code> and <Code>/api</Code> or the placement of <Code>_middleware.js</Code> files
         but in general it's just a standard React project. You can structure it freely to your liking and there are great resources
         teaching how to do that efficiently. The details are out of the scope of this review but here are some resources that I can recommend:
-        <PostList minor noMb mt='40px'>
+        <PostList minor noMb mt='35px'>
           <>
             <ListItem>
               <ExternalLink href='https://dev.to/alexeagleson/how-to-build-scalable-architecture-for-your-nextjs-project-2pb7'>
@@ -223,11 +223,41 @@ export default function Software() {
                   My experience migrating projects to Next.js
                 </ExternalLink> which contains practical tips about things not covered in the official guides like:
                 how to handle components that deeply integrate with Web APIs, pages that expect to be opened as redirect targets,
-                handling Docker memory limits, when it's possible to replace Nginx with Next.js and authentication.
+                handling Docker memory limits, when it's possible to replace Nginx with Next.js and possible complications with authentication.
               </ListItem>
             </>
           </PostList>
         </Text>
+      </Paragraph>
+      <Paragraph minorNext id='design-checklist'>
+        <b>Design checklist</b>: As a summary of this stage here's a checklist of the things to keep in mind when designing Next.js web- sites or apps:
+        <Quote>
+          <>
+            <PostList minor noMb mt='0px'>
+              <>
+                <ListItem>
+                  Set up the project standards and tooling to ensure long-term maintainability
+                </ListItem>
+                <ListItem>
+                  Identify the best rendering strategy for each page (category)
+                </ListItem>
+                <ListItem>
+                  Investigate if your application can handle the scale of the expected workload within budget, especially
+                  the costs of: SSG, ISR (build costs), SSR (runtime costs)
+                </ListItem>
+                <ListItem>
+                  Ensure you can deliver the expected i18n URL structure of the app with the router limitations/workarounds
+                </ListItem>
+                <ListItem>
+                  Validate if there will be redirecting from a public to an internal URL that it won't lead to complications
+                </ListItem>
+                <ListItem>
+                  Identify and extract the shared layout components to persist them during navigation
+                </ListItem>
+              </>
+            </PostList> 
+          </>
+        </Quote>
       </Paragraph>
       <SubScore data={stage6score}/>
     </>

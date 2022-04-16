@@ -211,9 +211,14 @@ export const stage5score = {
         {
           value: 200,
           desc: 'Dedicated tooling for fast UI design & development'
+        },
+        {
+          value: 100,
+          own: true,
+          desc: 'Framer Handshake & URL Imports'
         }
       ],
-      total: 1400
+      total: 1500
     },
     {
       type: 'UT',
@@ -222,8 +227,13 @@ export const stage5score = {
           value: 500,
           desc: 'With the right skills and processes, some tools can enable your designers to contribute to development'
         },
+        {
+          value: 100,
+          own: true,
+          desc: 'Framer Handshake & URL Imports'
+        }
       ],
-      total: 500
+      total: 600
     },
     {
       type: 'CO',

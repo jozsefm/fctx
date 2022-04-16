@@ -1,9 +1,8 @@
-import { Flex, Image as ChakraImage } from '@chakra-ui/react'
+import { Flex, Image as ChakraImage, Text } from '@chakra-ui/react'
 import { Paragraph, Quote } from 'components/blog/PostElements'
 import Image from 'next/image'
 import { stage5score } from 'constants/scores/next'
 import { DesignDescription, ExternalLink, ImageContribution, ImageWrapper, SubScore } from 'components/reviews/common'
-import { remixUpdates } from './updates'
 
 export default function Design() {
   return (
@@ -30,6 +29,18 @@ export default function Design() {
         tools exist for <ExternalLink href='https://sketch2react.io/'>Sketch</ExternalLink> and <ExternalLink href='https://www.animaapp.com/features/code'>Adobe XD</ExternalLink>.
         There's a visual page & component builder called <ExternalLink href='https://docs.plasmic.app/learn/nextjs-quickstart'>Plasmic</ExternalLink> that
         has dedicated Next.js integration.
+        <Text mt='25px'>
+          Next.js can stand out from the generic React ecosystem thanks to a very powerful integration option
+          enabled by the experimental feature <ExternalLink href='https://nextjs.org/docs/api-reference/next.config.js/url-imports'>
+            URL Imports
+          </ExternalLink> and a beta functionality of <ExternalLink href='https://www.framer.com/'>
+            Framer
+          </ExternalLink> called <ExternalLink href='https://www.framer.com/docs/guides/handshake/'>
+            Handshake
+          </ExternalLink>. This thing has huge potential in my opinion. Framer generates React code automatically from your design
+          and exposes and URL that you can use to directly import that code to your Next.js app. For the right type of components this can be a huge
+          productivity and utilization booster.
+        </Text>
       </Paragraph>
       <Paragraph minorNext id='component-driven-development'>
         <b>Component driven development</b>: You have support for <ExternalLink href='https://react-proto.github.io/react-proto/'>quick prototyping</ExternalLink> and there are also tools like <ExternalLink href='https://storybook.js.org/'>Storybook</ExternalLink> and <ExternalLink href='https://bit.dev/'>Bit</ExternalLink> that

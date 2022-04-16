@@ -1,18 +1,15 @@
-import { OrderedList, ListItem, Flex, Text, Box, SkeletonText, ListIcon, UnorderedList, Img } from '@chakra-ui/react'
+import { ListItem, Flex, Text, Box, SkeletonText, Img } from '@chakra-ui/react'
 import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts'
 import { PostLayout } from 'components/blog/PostLayout'
 import { BlogToC, Paragraph, PostFooter, PostHeading, PostList, Quote } from 'components/blog/PostElements'
 import { NextSeo } from 'next-seo'
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
-import Script from 'next/script'
 import { MobileContext } from 'contexts/MobileProvider'
 import RemixAtAGlance from 'components/summaries/RemixSummary'
 import { finalRemixStats, remixScores } from 'constants/scores/remix'
 import dynamic from 'next/dynamic'
-import { Code, ExternalLink, InternalLink } from 'components/reviews/common'
+import { Code, ExternalLink } from 'components/reviews/common'
 import { BlogTOCContext } from 'contexts/BlogTOCProvider'
-import { BiSubdirectoryRight } from 'react-icons/bi'
 import Zoom from 'react-medium-image-zoom'
 import 'react-medium-image-zoom/dist/styles.css'
 
@@ -35,13 +32,6 @@ const postSEO = {
         type: 'image/png',
       },
     ],
-  }
-}
-
-const tocItemHoverStyle = {
-  '& a:hover': {
-    color: 'rgb(86, 134, 255)',
-    fontWeight: '500'
   }
 }
 
@@ -123,6 +113,9 @@ const softwareSubs = [
   },
   {
     name: 'Migration to Next.js', href: '#migration'
+  },
+  {
+    name: 'Design checklist', href: '#design-checklist'
   },
 ]
 

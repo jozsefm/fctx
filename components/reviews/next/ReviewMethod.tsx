@@ -195,7 +195,7 @@ export default function ReviewMethod() {
                   ml='0px'
                 >
                   Are you interested in learning how to use this system for everyday development work?
-                  Then check out the: <InternalLink href='/' newTab color='#0936a7'>Full Context Sofware Development</InternalLink> online book.
+                  Then check out the: <InternalLink href='/' newTab color='#29946f' fontWeight='800'>Full Context Sofware Development</InternalLink> online book.
                 </Text>
               </Flex>
             </Flex>
