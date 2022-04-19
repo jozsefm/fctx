@@ -256,44 +256,35 @@ export const stage6score = {
       scores: [
         {
           value: 500,
-          desc: 'Remix can utilize the maturity of React + Serverless to follow scalable and maintainable architectural practices'
-        },
-        {
-          value: 100,
           own: true,
-          desc: 'The Remix abstractions simplify designing API endpoints and HTTP communication for common use cases'
-        },
-        {
-          value: 500,
-          desc: 'Gradual migration to the framework is possible to do through the standard methods'
+          desc: 'Next.js has many established best practices and can utilize the maturity of React + (Node / Serverless) to set up scalable and maintainable projects'
         },
         {
           value: -100,
-          desc: 'But each migration method has its drawbacks'
+          own: true,
+          desc: 'The router limitations however can bite you in the back in certain setups'
         },
         {
           value: -50,
           own: true,
-          desc: 'Developers need to get used to handle API calls as form submissions with custom form field to encode data'
+          desc: 'Scaling self-hosted Next apps that use ISR pages can be complicated or require to use SSR instead'
         },
         {
-          value: -50,
+          value: 200,
           own: true,
-          desc: "It's not yet clear how will the Remix route/loader convention scale up with UI complexity and traffic"
+          desc: "There's a rendering mode available for every use-case out there"
+        },
+        {
+          value: 500,
+          own: true,
+          desc: 'Gradual migration to the framework is possible through well documented methods'
+        },
+        {
+          value: -100,
+          desc: 'But incremental adoption can also create extra complexity'
         },
       ],
-      total: 900
-    },
-    {
-      type: 'CO',
-      scores: [
-        {
-          value: -50,
-          own: true,
-          desc: 'Interaction heavy apps should think carefully about route/loader composiion to keep operational costs down'
-        },
-      ],
-      total: -50
+      total: 950
     },
   ]
 }
@@ -309,6 +300,11 @@ export const stage7score = {
           value: 300,
           own: true,
           desc: "The used architecture and conventions greatly reduce the required development effort to deliver performant web applications on typical enterprise projects"
+        },
+        {
+          value: 100,
+          own: true,
+          desc: 'API routes simplify designing API endpoints and speed up delivery'
         },
         {
           value: 200,

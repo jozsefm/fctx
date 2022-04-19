@@ -1,8 +1,8 @@
-import { ListItem, Flex, UnorderedList, Image as ChakraImage } from '@chakra-ui/react'
+import { ListItem, Flex, UnorderedList, Image as ChakraImage, Text } from '@chakra-ui/react'
 import { Paragraph } from 'components/blog/PostElements'
 import Image from 'next/image'
 import { stage7score } from 'constants/scores/remix'
-import { Code, ExternalLink, ImageContribution, ImageWrapper, SubScore, ulMr } from 'components/reviews/common'
+import { Code, ExternalLink, ImageContribution, ImageWrapper, ImplementationDescription, SubScore, ulMr } from 'components/reviews/common'
 import { remixUpdates } from './updates'
 
 export default function Implementation() {
@@ -15,35 +15,57 @@ export default function Implementation() {
         </Flex>
       </ImageWrapper>
       <ImageContribution>Photo by <a href="https://unsplash.com/@israelandrxde?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Israel Andrade</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
+      <ImplementationDescription />
       <Paragraph minorNext>
-        <b>Short description</b>: This stage is about writing and testing our solution. We are interested in the efficiency of working with a given tool.
+        Next.js is the staple of an established frontend framework with huge focus on DX. It offers best-in-class support
+        for nearly every aspect of software development. Let's see the details.
       </Paragraph>
-      <Paragraph minorNext>
-        <b>Remix</b>: There are still parts of the framework we didn't cover and I have to mention how it benefits from the React ecosystem at this step, too.
+      <Paragraph minorNext id='documentation'>
+        <b>Documentation</b>: The <ExternalLink href='https://nextjs.org/docs/getting-started'>docs</ExternalLink> are very high quality.
+        The information is categorized by features but also available in the form of API references.
+        There's a standalone <ExternalLink href='https://nextjs.org/learn/foundations/about-nextjs'>tutorial</ExternalLink> section
+        on their site that teaches using Next.js from the ground up.
+        I really like this separation as when you become experienced and start to use the docs to simply look up how to do something
+        the tutorial parts become "noise".
+        <Text mt='25px'>
+          There are less central topics covered in detail such as: migration, SEO, deployment, testing, security, internationalization, debugging,
+          performance measurement, upgrade guides and a lot more. <i>(Many of these are available under the <ExternalLink href='https://nextjs.org/docs/advanced-features/compiler'>
+            Advanced Features
+          </ExternalLink> menu point.)</i>
+        </Text>
+        <Text mt='25px'>
+          A very handy functionality of their site is on the <ExternalLink href='https://nextjs.org/examples'>
+            Examples
+          </ExternalLink> page, where you can find official starter templates and exactly 301 example repositories showcasing how
+          to integrate Next.js with most of the popular <i>(and many smaller)</i> tools and technologies used in JS/TS development.
+          You can also browse them directly in their <ExternalLink href='https://github.com/vercel/next.js/tree/canary/examples'>
+            repository
+          </ExternalLink>.
+        </Text>
       </Paragraph>
-      <Paragraph minorNext>
-        <b>Documentation</b>: First things first, the <ExternalLink href='https://remix.run/docs/'>docs</ExternalLink> are nicely done. You get solid tutorials for starting out,
-        the API part covers every building block of the framework and there are feature specific guides for the common responsibilities of a meta-framework.
-        Everything is demonstrated with code examples. All in all, this is a nice foundation for working with Remix effectively.
-        There's also a very handy folder showing how to handle common tooling setups and tasks in their <ExternalLink href='https://github.com/remix-run/remix/tree/main/examples'>GitHub Repo</ExternalLink>.
-      </Paragraph>
-      <Paragraph minorNext>
-        Because the project is young, the docs are missing less central topics like testing, SEO, AMP support, migration guides, internationalization, etc...
-        I'm sure these will be covered as the community develops best practices.
-      </Paragraph>
-      <Paragraph minorNext>
-        <b>Community</b>: Speaking of the community, Remix started out well in this area too. Their <ExternalLink href='https://discord.com/invite/remix'>Discord</ExternalLink> is going strong,
-        and there's already a unofficial <ExternalLink href='https://remix.guide/'>news aggregator</ExternalLink>, <ExternalLink href='https://readmoulton.com/'>newsletter</ExternalLink> and
-        the mandatory <ExternalLink href='https://www.youtube.com/c/Remix-Run'>Ýoutube channel</ExternalLink>. On Stackoverflow the <ExternalLink href='https://stackoverflow.com/questions/tagged/remix.run'>[remix.run]</ExternalLink> tag
-        seems to be the most relevant for the framework. <i>(Simple [remix] is already associated with an IDE for Ethereum contract development.)</i> These
-        all can become valuable sources of help.
+      <Paragraph minorNext id='community'>
+        <b>Community</b>: You often need to find help for things not covered in the docs,
+        or might want to learn from real life experience you don't yet have.
+        This is the time to enter an online community.
+        The best place to find other Next.js developers is either the
+        official <ExternalLink href='https://github.com/vercel/next.js/discussions'>
+          GitHub Discussions
+        </ExternalLink> or the <ExternalLink href='http://nextjs.org/discord'>Discord channel</ExternalLink>.
+        Both are packed with active and friendly people.
+        <Text mt='25px'>
+          As usual, StackOverflow has tons of questions tagged
+          with <ExternalLink href='https://stackoverflow.com/questions/tagged/next.js'>[next.js]</ExternalLink>.
+          The Reddit community over <ExternalLink href='https://www.reddit.com/r/nextjs'>r/nextjs</ExternalLink> is
+          also a good place for finding information and news. Another great source of practical insights is
+          the #nextjs <ExternalLink href='https://dev.to/t/nextjs'>dev.to topic</ExternalLink>.
+        </Text>
       </Paragraph>
       <Paragraph minorNext>
         Without picking on any given community project, if you search for '<code>remix starter kit</code>' or '<code>remix boilerplate</code>' you will find repos on GitHub
         but many have broken demo sites or they are very basic or using a very specific tech stack. I can't recommend any for general use, but they might be nonetheless useful
         examples of setting up some integrations. Maybe <ExternalLink href='https://github.com/one-aalam/remix-starter-kit'>this one</ExternalLink> is the most established.
       </Paragraph>
-      <Paragraph minorNext>
+      <Paragraph minorNext id='framework-features'>
         <b>Framework features</b>: On the framework side you get out-of-the-box support for <ExternalLink href='https://remix.run/docs/en/v1/api/remix#cookies'>cookie handling</ExternalLink>, <ExternalLink href='https://remix.run/docs/en/v1/api/remix#sessions'>session handling</ExternalLink>, <ExternalLink href='https://remix.run/docs/en/v1/api/remix#scrollrestoration'>scroll restoration</ExternalLink> and <ExternalLink href='https://remix.run/docs/en/v1/api/remix#link'>page preloading</ExternalLink> before
         navigation. These all are common features that most web apps can benefit from using. Having them pre-made will speed up development.
       </Paragraph>
@@ -51,10 +73,10 @@ export default function Implementation() {
         Implementing a fast user experience by default is supported by <ExternalLink href='https://remix.run/blog/react-server-components#obsessed-with-ux'>eliminating</ExternalLink> the
         render-fetch waterfalls that permeates other strategies used in the React ecosystem for loading and rendering data.
       </Paragraph>
-      <Paragraph minorNext>
+      <Paragraph minorNext id='styling'>
         <b>Styling</b>: The recommended way of <ExternalLink href='https://remix.run/docs/en/v1/guides/styling#styling'>route based styling</ExternalLink> boils
         down to "managed" <Code>{'<link />'}</Code> tags generated by the route handler.
-        This approach is a bit more tedious than the automatic CSS extractionand code-splitting some other frameworks provide
+        This approach is a bit more tedious than the automatic CSS extraction and code-splitting some other frameworks provide
         but it still is a nice way to scope down your CSS to the minimum required for each view of your app. You also have greater control over the process.
         It's also in line with the web standards based design philosophy of Remix and has many technical benefits for site performance:
         <Flex justify='flex-start' my='10px'>
@@ -79,7 +101,7 @@ export default function Implementation() {
         of handling <ExternalLink href='https://remix.run/docs/en/v1/guides/styling#surfacing-styles'>shared styles</ExternalLink>, but has many benefits for the users.
         As Remix only supports native CSS in the framework, from a maintainability perspective, you are better off setting up a precompiler like Sass.
       </Paragraph>
-      <Paragraph minorNext>
+      <Paragraph minorNext id='error-handling'>
         <b>Error handling</b>: The built-in support for <ExternalLink href='https://remix.run/docs/en/v1/guides/errors'>error handling</ExternalLink> makes it
         super easy to deal with both uncaught exceptions and expected errors.
         Remix automatically catches runtime exceptions for you on the server and in the browser and propagates them to the
@@ -90,7 +112,7 @@ export default function Implementation() {
         to the closest component that exported a Boundary. This is a great implementation of graceful degradation and helps
         to offer a better user experience with low development effort.
       </Paragraph>
-      <Paragraph minorNext>
+      <Paragraph minorNext id='local-development'>
         <b>Local development</b>: Remix itself provides an efficient feedback loop with live-reloading both the server and client bundles
         but it comes with a few <ExternalLink href='https://remix.run/docs/en/v1/other-api/serve'>inconveniences</ExternalLink>, specifically
         about module-side effects remaining in place on the server after file changes. You might have to roll your own dev setup to restart the whole server
@@ -102,7 +124,7 @@ export default function Implementation() {
         Based on the deployment target, however, your development experience can change considerably as you will depend on
         the quality of the tools they provide.
       </Paragraph>
-      <Paragraph minorNext>
+      <Paragraph minorNext id='productivity'>
         <b>Productivity</b>: The much loved productivity booster TypeScript is also supported, but you need to <ExternalLink href='https://remix.run/docs/en/v1/guides/typescript'>manually</ExternalLink> add
         and run a type check step in your build process.
       </Paragraph>
@@ -130,7 +152,7 @@ export default function Implementation() {
         platform capabilities, like serverless functions to simplify BE code, highly automated CI/CD to remove the need of manual plumbing
         or automatic resource scaling according to traffic which is not cheap nor easy to implement, and the list goes on.
       </Paragraph>
-      <Paragraph minorNext>
+      <Paragraph minorNext id='code-quality'>
         <b>Code quality</b>: Finally, from the code quality perspective, Remix only has minor but positive influence over a project thanks to its handling of
         code colocation across the client/server boundary. That makes it easier to see how the different parts of your app are connected and used.
       </Paragraph>

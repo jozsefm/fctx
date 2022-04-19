@@ -17,7 +17,7 @@ export default function Design() {
       <DesignDescription />
       <Quote smallM ><>Honest Disclaimer: I <s>sadly</s> have no affiliate relationship with- or any other financial benefit from the products I'm going to mention in the review.</></Quote>
       <Paragraph minorNext>
-        Next.js is nothing special in this regard, however, it has the whole React ecosystem at its fingertip.
+        Next.js is not too special in this regard, however, it has the whole React ecosystem at its fingertip.
         That is an absolute beast from both the integrations and build vs buy options.
       </Paragraph>
       <Paragraph minorNext id='design-tool-integration'>
@@ -26,7 +26,9 @@ export default function Design() {
         React components, even in <ExternalLink href='https://www.figma.com/community/plugin/1087200717679287673/FireJet---React-%2B-TypeScript-Export'>
           TypeScript
         </ExternalLink> or <ExternalLink href='https://react-figma.dev/'>vice versa</ExternalLink>. Similar
-        tools exist for <ExternalLink href='https://sketch2react.io/'>Sketch</ExternalLink> and <ExternalLink href='https://www.animaapp.com/features/code'>Adobe XD</ExternalLink>.
+        tools exist <ExternalLink href='https://www.overlay-tech.com/'>for</ExternalLink> <ExternalLink href='https://sketch2react.io/'>
+          Sketch
+        </ExternalLink> and <ExternalLink href='https://www.animaapp.com/features/code'>Adobe XD</ExternalLink>.
         There's a visual page & component builder called <ExternalLink href='https://docs.plasmic.app/learn/nextjs-quickstart'>Plasmic</ExternalLink> that
         has dedicated Next.js integration.
         <Text mt='25px'>
@@ -38,8 +40,10 @@ export default function Design() {
           </ExternalLink> called <ExternalLink href='https://www.framer.com/docs/guides/handshake/'>
             Handshake
           </ExternalLink>. This thing has huge potential in my opinion. Framer generates React code automatically from your design
-          and exposes and URL that you can use to directly import that code to your Next.js app. For the right type of components this can be a huge
-          productivity and utilization booster.
+          and exposes a versioned ESM module through a URL that you can use to directly import the component to your Next.js app.
+          Here's an <ExternalLink href='https://github.com/framer/next.js'>example project</ExternalLink> if you are interested in
+          how does it work at the code level.
+          For the right type of components this can be a huge productivity and utilization booster.
         </Text>
       </Paragraph>
       <Paragraph minorNext id='component-driven-development'>
@@ -50,7 +54,7 @@ export default function Design() {
       <Paragraph minorNext id='premade-components'>
         <b>Premade components</b>: The options to buy - or simply use - pre-made templates, themes and component frameworks are best in class too.
         There are tons of top-notch <ExternalLink href='https://github.com/brillout/awesome-react-components#ui-frameworks'>UI libraries</ExternalLink> and <ExternalLink href='https://themeforest.net/search/react?sort=sales'>Site templates</ExternalLink> available
-        to choose from. And of course you can use <ExternalLink href='https://tailwindui.com/'>Tailwind</ExternalLink> too.
+        to choose from. Including <ExternalLink href='https://tailwindui.com/'>Tailwind</ExternalLink>.
       </Paragraph>
       <Paragraph>
         So a Next.js project can benefit from a vast ecosystem of tools to help improve the efficiency of designing and delivering web sites and application.

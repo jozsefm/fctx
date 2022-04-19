@@ -401,3 +401,18 @@ export const SoftwareDescription = () => {
     </DescToggle>
   )
 }
+
+export const ImplementationDescription = () => {
+  return (
+    <DescToggle mb='10px' pos='relative' left='-5px'>
+      <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
+        This is the stage programmers are the most familiar with, it is about writing and testing the software solution.
+        We are interested in how the different aspects of working with a tool influence the overall
+        development efficiency.
+        <Text fontSize='0.9rem' fontStyle='italic'>
+          Learn more details here: <InternalLink href='/code-to-money-roadmap#implementation' newTab>Code to Money Roadmap - Stage 7</InternalLink>
+        </Text>
+      </Paragraph>
+    </DescToggle>
+  )
+}

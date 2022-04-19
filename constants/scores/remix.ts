@@ -244,7 +244,7 @@ export const stage6score = {
           desc: 'The Remix abstractions simplify designing API endpoints and HTTP communication for common use cases'
         },
         {
-          value: 500,
+          value: 400,
           desc: 'Gradual migration to the framework is possible to do through the standard methods'
         },
         {
@@ -262,7 +262,7 @@ export const stage6score = {
           desc: "It's not yet clear how will the Remix route/loader convention scale up with UI complexity and traffic"
         },
       ],
-      total: 900
+      total: 800
     },
     {
       type: 'CO',

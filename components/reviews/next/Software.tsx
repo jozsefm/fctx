@@ -1,7 +1,7 @@
 import { ListItem, Flex, UnorderedList, Image as ChakraImage, Text, Img, chakra, Link } from '@chakra-ui/react'
 import { Paragraph, PostList, Quote } from 'components/blog/PostElements'
 import Image from 'next/image'
-import { stage6score } from 'constants/scores/remix'
+import { stage6score } from 'constants/scores/next'
 import { Code, ExternalLink, ImageContribution, ImageWrapper, linkHoverStyle, linkTransition, SoftwareDescription, SubScore, ulMr } from 'components/reviews/common'
 import Zoom from 'react-medium-image-zoom'
 import 'react-medium-image-zoom/dist/styles.css'
@@ -91,6 +91,10 @@ export default function Software() {
         <Text mt='25px'>
           Sadly this solution is not without downsides either.
           The maintainer doesn't seem to be very active so you might need to fork and customize the package if the current capabilities doesn't suit your project.
+        </Text>
+        <Text mt='25px'>
+          <ExternalLink href='https://github.com/dunglas/react-esi'>React ESI</ExternalLink> (standing for Edge Side Includes)
+          could also be a solution but it's practically abandoned. That's such a shame I think this approach had great potential.
         </Text>
       </Paragraph>
       <Paragraph minorNext id='project-standards'>
@@ -194,7 +198,7 @@ export default function Software() {
           Gatsby.js
         </ExternalLink> and <ExternalLink href='https://nextjs.org/docs/migrating/from-react-router'>
           React Router
-        </ExternalLink>. Here are the most useful additional community resources I found:
+        </ExternalLink>. And here are the most useful community resources I found:
         <Text mt='25px'>
           <PostList minor noMb mt='0px'>
             <>
@@ -223,11 +227,39 @@ export default function Software() {
                   My experience migrating projects to Next.js
                 </ExternalLink> which contains practical tips about things not covered in the official guides like:
                 how to handle components that deeply integrate with Web APIs, pages that expect to be opened as redirect targets,
-                handling Docker memory limits, when it's possible to replace Nginx with Next.js and possible complications with authentication.
+                handling Docker memory limits, when it's possible to replace Nginx with Next.js and potential complications with authentication.
               </ListItem>
             </>
           </PostList>
         </Text>
+        <Text mt='25px'>
+          In case of incremental adoption you will most likely go on a page by page basis.
+          This means you will have to deliver a complete view of the application
+          with each step. Then it's necessary to recreate the shared layout components in Next.js like a topbar or footer.
+          Thing can get complicated here.
+        </Text>
+        <Text mt='25px'>
+          If you have state in these components that were updated client side it can't be done that way anymore.
+          As the users navigate between the legacy and the rewritten parts of the applications both need to have access to that data.
+          If it can be moved server side and fetched on render things are easy.
+          However if it's truly client side state, then <i>"there are a few ways we can do this, and the choice is yours"</i>
+        </Text>
+        <PostList minor>
+          <>
+            <ListItem>
+              Use a persistent state management library,
+              like Rexud with <ExternalLink href='https://github.com/rt2zz/redux-persist'>redux-persist</ExternalLink>
+            </ListItem>
+            <ListItem>
+              Sync through localStorage manually on component mount
+            </ListItem>
+            <ListItem>
+              Sync through a ServiceWorker on the same way
+            </ListItem>
+          </>
+        </PostList>
+        In case you are planning a migration to Next.js investigate if you would face this kind of situation and identify the
+        most fitting solution for your project architecture and organization.
       </Paragraph>
       <Paragraph minorNext id='design-checklist'>
         <b>Design checklist</b>: As a summary of this stage here's a checklist of the things to keep in mind when designing Next.js web- sites or apps:
@@ -253,6 +285,10 @@ export default function Software() {
                 </ListItem>
                 <ListItem>
                   Identify and extract the shared layout components to persist them during navigation
+                </ListItem>
+                <ListItem>
+                  When doing incremental adoption look for client side state living in shared layout components and
+                  pland how to keep them in sync
                 </ListItem>
               </>
             </PostList> 

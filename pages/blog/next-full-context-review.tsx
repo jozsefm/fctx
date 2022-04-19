@@ -119,15 +119,15 @@ const softwareSubs = [
   },
 ]
 
-const implItems = [
-  { name: 'documentation', href: '#documentation' },
-  { name: 'community', href: '#community' },
-  { name: 'framework features', href: '#framework-features' },
-  { name: 'styling', href: '#styling' },
-  { name: 'error handling', href: '#error-handling' },
-  { name: 'local development', href: '#local-development' },
-  { name: 'productivity', href: '#productivity' },
-  { name: 'code-quality', href: '#code-quality' },
+const implementationSubs = [
+  { name: 'Documentation', href: '#documentation' },
+  { name: 'Community', href: '#community' },
+  { name: 'Framework features', href: '#framework-features' },
+  { name: 'Styling', href: '#styling' },
+  { name: 'Error handling', href: '#error-handling' },
+  { name: 'Local development', href: '#local-development' },
+  { name: 'Productivity', href: '#productivity' },
+  { name: 'Code quality', href: '#code-quality' },
 ]
 const oplItems = [
   { name: 'observability', href: '#observability' },
@@ -185,7 +185,8 @@ const nextToCItems = [
   },
   {
     href: '#implementation',
-    name: 'Stage 7: Implementation'
+    name: 'Stage 7: Implementation',
+    subItems: implementationSubs
   },
   {
     href: '#delivery',
@@ -610,11 +611,11 @@ export default function NextReview() {
           Stage 6: Software Design
         </PostHeading>
         {Software}
-        {/*
         <PostHeading id='implementation'>
           Stage 7: Implementation & QA
         </PostHeading>
         {Implementation}
+        {/*
         <PostHeading id='delivery'>
           Stage 8: Delivery
         </PostHeading>
