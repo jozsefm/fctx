@@ -29,7 +29,7 @@ export default function Strategy() {
         with a bit more effort through <ExternalLink href='https://github.com/serverless-nextjs/serverless-next.js'>Serverless Next</ExternalLink> running
         directly on AWS. (<i>Read their architectural introduction in the repo readme.</i>)
         <Text mt='25px'>
-          The other 3 are its maturity and the laser-focus on improving site performance and developer experience. Why? Beacuse these are the main contributors
+          The other 3 are its maturity, the laser-focus on improving site performance and developer experience. Why? Beacuse these are the main contributors
           to the influence of the framework over the cost and revenue factors.
         </Text>
       </Paragraph>

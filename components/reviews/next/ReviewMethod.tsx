@@ -52,7 +52,7 @@ export default function ReviewMethod() {
               </Text>
               <Text w='100%' textAlign='start' fontSize={'1rem'} mt='15px' px='10px'>
                 At times, this leads to uncovering exciting information you won't even find in the official docs.
-                Other times, it will go on and on about things not relevant or interesting to you.
+                Other times, the review will go on and on about things not relevant or interesting to you.
               </Text>
               <Text w='100%' textAlign='start' fontSize={'1rem'} mt='15px' px='10px'>
                 If your goal is to get structured, objective insights that you can take with yourself into any serious discussion,

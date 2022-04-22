@@ -43,8 +43,8 @@ export default function Implementation() {
         but many have broken demo sites or they are very basic or using a very specific tech stack. I can't recommend any for general use, but they might be nonetheless useful
         examples of setting up some integrations. Maybe <ExternalLink href='https://github.com/one-aalam/remix-starter-kit'>this one</ExternalLink> is the most established.
       </Paragraph>
-      <Paragraph minorNext id='framework-features'>
-        <b>Framework features</b>: On the framework side you get out-of-the-box support for <ExternalLink href='https://remix.run/docs/en/v1/api/remix#cookies'>cookie handling</ExternalLink>, <ExternalLink href='https://remix.run/docs/en/v1/api/remix#sessions'>session handling</ExternalLink>, <ExternalLink href='https://remix.run/docs/en/v1/api/remix#scrollrestoration'>scroll restoration</ExternalLink> and <ExternalLink href='https://remix.run/docs/en/v1/api/remix#link'>page preloading</ExternalLink> before
+      <Paragraph minorNext id='builtin-features'>
+        <b>Built-in features</b>: On the framework side you get out-of-the-box support for <ExternalLink href='https://remix.run/docs/en/v1/api/remix#cookies'>cookie handling</ExternalLink>, <ExternalLink href='https://remix.run/docs/en/v1/api/remix#sessions'>session handling</ExternalLink>, <ExternalLink href='https://remix.run/docs/en/v1/api/remix#scrollrestoration'>scroll restoration</ExternalLink> and <ExternalLink href='https://remix.run/docs/en/v1/api/remix#link'>page preloading</ExternalLink> before
         navigation. These all are common features that most web apps can benefit from using. Having them pre-made will speed up development.
       </Paragraph>
       <Paragraph minorNext>

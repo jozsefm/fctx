@@ -16,7 +16,7 @@ export default function Product() {
       <ImageContribution><a href='https://www.freepik.com/vectors/infographic' target='_blank'>Infographic vector created by freepik - www.freepik.com</a></ImageContribution>
       <ProductDescription />
       <Paragraph minorNext>
-        There are only two factors that can limit your product/feature options when working on a Next.js project are:
+        There are only two technical factors that can limit your product/feature options when working on a Next.js project are:
       </Paragraph>
       <Paragraph minorNext id='build-time-cost'>
         <b>Build -time and -costs</b>: You can hit a build -time or even -cost wall if you go with SSG on a large-enough project with frequently updated

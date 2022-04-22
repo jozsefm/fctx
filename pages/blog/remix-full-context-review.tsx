@@ -37,7 +37,7 @@ const sfItems = [{name: 'Migration', href: '#migration'}]
 const implItems = [
   { name: 'Documentation', href: '#documentation' },
   { name: 'Community', href: '#community' },
-  { name: 'Framework features', href: '#framework-features' },
+  { name: 'Built-in features', href: '#builtin-features' },
   { name: 'Styling', href: '#styling' },
   { name: 'Error handling', href: '#error-handling' },
   { name: 'Local development', href: '#local-development' },

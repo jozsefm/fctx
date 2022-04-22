@@ -122,7 +122,8 @@ const softwareSubs = [
 const implementationSubs = [
   { name: 'Documentation', href: '#documentation' },
   { name: 'Community', href: '#community' },
-  { name: 'Framework features', href: '#framework-features' },
+  { name: 'Learning material', href: '#learning' },
+  { name: 'Built-in features', href: '#builtin-features' },
   { name: 'Styling', href: '#styling' },
   { name: 'Error handling', href: '#error-handling' },
   { name: 'Local development', href: '#local-development' },
@@ -533,13 +534,13 @@ export default function NextReview() {
                 now the <ExternalLink href='https://nextjs.org/docs/middleware'>middleware</ExternalLink> functions too.
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'>Compiler</Text>: It used to use Webpack and Babel under the hood, preconfigured
-                to hide away all the complexity from the devs. With version 12 they migrated to the Rust based
+                <Text as='span' fontWeight='bold'>Compiler</Text>: It uses Webpack and Babel under the hood, preconfigured
+                to hide away all the complexity from the devs. To be more precise in version 12 they replaced Babel with the Rust based
                  compiler <ExternalLink href='https://swc.rs/'>SWC</ExternalLink> for
-                increased build performance and a smaller selection of extensions. If you have a custom Babel configuration it will
-                fall back to use these earlier tools. (They are
-                also <ExternalLink href='https://github.com/vercel/next.js/discussions/30174'>collecting feedback</ExternalLink> about
-                what transformations should they port to enable wider adoption of the new tool.)
+                increased build and fast refresh performance but also for a smaller selection of available extensions. If you have a custom Babel configuration it will
+                fall back to use the earlier tool. (They are
+                also collecting <ExternalLink href='https://github.com/vercel/next.js/discussions/30174'>feedback</ExternalLink> about
+                which transformations should they port to enable wider adoption of SWC.)
                 The compiler also does a lot of additional optimizations we will get to later.
               </ListItem>
               <ListItem>

@@ -248,13 +248,14 @@ export default function Software() {
           <>
             <ListItem>
               Use a persistent state management library,
-              like Rexud with <ExternalLink href='https://github.com/rt2zz/redux-persist'>redux-persist</ExternalLink>
+              like Rexud with <ExternalLink href='https://github.com/rt2zz/redux-persist'>redux-persist</ExternalLink> or
+              Zustand with this <ExternalLink href='https://blog.devgenius.io/managing-persistent-states-in-nextjs-with-zustand-e6feea1a2d36'>technique</ExternalLink>.
             </ListItem>
             <ListItem>
               Sync through localStorage manually on component mount
             </ListItem>
             <ListItem>
-              Sync through a ServiceWorker on the same way
+              Sync through a ServiceWorker
             </ListItem>
           </>
         </PostList>
