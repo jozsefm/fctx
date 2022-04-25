@@ -16,7 +16,6 @@ import Script from 'next/script'
 import { DefaultSeo } from 'next-seo'
 import 'styles/global.css'
 import 'styles/notion.css'
-import 'react-notion-x/src/styles.css'
 
 const SEO = {
   openGraph: {

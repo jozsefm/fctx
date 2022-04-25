@@ -3,6 +3,7 @@ import { NotionPage } from 'components/notion/NotionPage'
 import withSession, { SSRHandlerWithSession } from 'lib/server/withSession'
 import { pageIds, footerConfig, freeUrls } from 'constants/pageIds'
 import { getSession } from 'lib/db/getSession'
+import 'react-notion-x/src/styles.css'
 
 export const getServerSideProps = withSession(async function (props) {
   const { req, res } = props

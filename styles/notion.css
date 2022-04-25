@@ -185,16 +185,6 @@
   filter: brightness(120%);
 }
 
-/* only target safari */
-@media screen and (-webkit-min-device-pixel-ratio: 0) {
-  _::-webkit-full-page-media,
-  _:future,
-  :root,
-  #page-wrapper .notion-collection-card-cover {
-    transition: none 0ms linear;
-  }
-}
-
 #page-wrapper .notion-quote {
   padding: 0.2em 0.75em;
   font-size: calc(1.1em * var(--font-scale));

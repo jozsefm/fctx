@@ -112,6 +112,9 @@ const softwareSubs = [
     name: 'Persistent shared layouts', href: '#shared-layout'
   },
   {
+    name: 'Frontend performance optimization', href: '#frontend-performance'
+  },
+  {
     name: 'Migration to Next.js', href: '#migration'
   },
   {
@@ -129,6 +132,7 @@ const implementationSubs = [
   { name: 'Local development', href: '#local-development' },
   { name: 'Productivity', href: '#productivity' },
   { name: 'Code quality', href: '#code-quality' },
+  { name: 'IDE support', href: '#ide' },
 ]
 const oplItems = [
   { name: 'observability', href: '#observability' },

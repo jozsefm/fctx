@@ -1,4 +1,4 @@
-import { ListItem, Flex, UnorderedList, Image as ChakraImage, Text, Img, chakra, Link } from '@chakra-ui/react'
+import { ListItem, Flex, Image as ChakraImage, Text, Img, chakra, Link } from '@chakra-ui/react'
 import { Paragraph, PostList, Quote } from 'components/blog/PostElements'
 import Image from 'next/image'
 import { stage6score } from 'constants/scores/next'
@@ -186,6 +186,11 @@ export default function Software() {
           different pages and implement this pattern.
         </Text>
       </Paragraph>
+      <Paragraph minorNext id='frontend-performance'>
+        <b>Frontend performance optimization</b>: Two <ExternalLink href='https://papyrus.so/@PapyrusBlog/posts/how-we-reduced-next.js-page-size-by-3.5x-and-achieved-a-98-lighthouse-score'>
+          good
+        </ExternalLink> <ExternalLink href='https://medium.com/ne-digital/how-to-reduce-next-js-bundle-size-68f7ac70c375'>sources</ExternalLink>.
+      </Paragraph>
       <Paragraph minorNext id='migration'>
         <b>Migration to Next.js</b>: I'm sure that a significant number Next.js codebases are long-lived projects
         which transitioned to Next.js over a period of time. This is a common scenario to keep up with the changing user and market needs.
@@ -223,9 +228,17 @@ export default function Software() {
                 </ExternalLink>
               </ListItem>
               <ListItem>
+                <ExternalLink href='https://doordash.engineering/2022/03/29/improving-web-page-performance-at-doordash-throughserver-side-rendering-with-next-js/'>
+                  Improving Web Page Performance at DoorDash Through Server-Side Rendering with Next.JS 
+                </ExternalLink> Documentary of a highly professional, incremental migration from CRA to Next.js without downtime.
+                The approach is interesting with coexisting codebases in the same
+                monorepo for avoid the need to develop new features in both the old and the new versions.
+                It describes how they use different design and architectural-patterns to increase the efficiency of the process.
+              </ListItem>
+              <ListItem>
                 <ExternalLink href='https://dev.to/rinatrezyapov/my-experience-migrating-projects-to-next-js-2hld'>
                   My experience migrating projects to Next.js
-                </ExternalLink> which contains practical tips about things not covered in the official guides like:
+                </ExternalLink> Which contains practical tips about things not covered in the official guides like:
                 how to handle components that deeply integrate with Web APIs, pages that expect to be opened as redirect targets,
                 handling Docker memory limits, when it's possible to replace Nginx with Next.js and potential complications with authentication.
               </ListItem>
@@ -255,11 +268,11 @@ export default function Software() {
               Sync through localStorage manually on component mount
             </ListItem>
             <ListItem>
-              Sync through a ServiceWorker
+              Sync through a ServiceWorker cache
             </ListItem>
           </>
         </PostList>
-        In case you are planning a migration to Next.js investigate if you would face this kind of situation and identify the
+        When you are planning a migration to Next.js investigate if you would face this kind of situation and identify the
         most fitting solution for your project architecture and organization.
       </Paragraph>
       <Paragraph minorNext id='design-checklist'>

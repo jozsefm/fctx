@@ -1,6 +1,6 @@
 import { Text, Box, Flex, Icon, UnorderedList, useDisclosure, Button, Collapse, ListItem, ListIcon, OrderedList, TextProps } from '@chakra-ui/react'
 import styled from '@emotion/styled'
-import React, { useCallback, useState } from 'react'
+import React from 'react'
 import { FaHashtag } from 'react-icons/fa'
 import { ulMr } from 'components/reviews/common'
 import { NewsletterSubscribe } from 'components/NewsletterSubscribe'
@@ -8,10 +8,8 @@ import { ChatIcon } from '@chakra-ui/icons'
 import { createPortal } from 'react-dom'
 import Scrollbars from 'rc-scrollbars'
 import { BiSubdirectoryRight } from 'react-icons/bi'
-import { IoIosArrowDown, IoIosArrowUp } from 'react-icons/io'
 import { HiEye, HiEyeOff } from 'react-icons/hi'
 
-const starterTextW = {base: '95%', md: '100%'}
 const textW90 = {base: '95%', md: '100%'}
 const textP20 = {base: '0 15px', md: '0'}
 const postHeadingFs = {base: '2rem'}

@@ -19,8 +19,8 @@ export const ulMr: any = {
   md: '30px'
 }
 
-export const Code = ({children}) => {
-  return <Box display='inline-block' bg='#ebebeb' color='#e30000' px='0.3rem' borderRadius='md' border='1px solid rgba(212,212,212,1)'>
+export const Code = ({children, ...rest}) => {
+  return <Box display='inline-block' bg='#ebebeb' color='#e30000' px='0.3rem' borderRadius='md' border='1px solid rgba(212,212,212,1)' {...rest}>
     <code>{children}</code>
   </Box>
 }
@@ -43,6 +43,11 @@ export const InternalLink = ({children, href, newTab = false, color='rgb(86, 134
   </Link>
 }
 
+const whiteSpaceType: any = {
+  base: 'auto',
+  xl: 'nowrap'
+}
+
 export const ExternalLink = ({ children, href }) => {
   return <Link
     href={href}
@@ -51,7 +56,7 @@ export const ExternalLink = ({ children, href }) => {
     _hover={linkHoverStyle}
     transition={linkTransition}
     fontWeight='500'
-    whiteSpace='nowrap'
+    whiteSpace={whiteSpaceType}
   >{children}<Icon as={BiLinkExternal} ml='2px' fontWeight='500' fontSize='0.9rem' pos='relative' top='2px' /></Link>
 }
 
