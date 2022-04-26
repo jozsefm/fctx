@@ -155,18 +155,38 @@ export default function Implementation() {
       </Paragraph>
       <Paragraph minorNext id='styling'>
         <b>Styling</b>: For styling Next.js uses <ExternalLink href='https://nextjs.org/docs/advanced-features/customizing-postcss-config'>PostCSS</ExternalLink> behind
-        the scenes. It means out-of-the-box support for global CSS sylesheets in <Code>pages/_app.js</Code>, component-level CSS modules, Sass and any CSS-in-JS solution.
+        the scenes. It means out-of-the-box support for global CSS sylesheets in <Code>pages/_app.js</Code>, component-level CSS modules, Sass
+        and <ExternalLink href='https://nextjs.org/docs/basic-features/built-in-css-support#css-in-js'>
+          any
+        </ExternalLink> CSS-in-JS solution.
+          There's also an in-house <i>(or in framework?)</i> styling tool offered by the developers called <ExternalLink href='https://github.com/vercel/styled-jsx'>
+          styled-jsx
+        </ExternalLink> but to be honest, I don't see it having great appeal even though its usage is steadily <ExternalLink href='https://www.npmtrends.com/styled-jsx'>
+          growing
+        </ExternalLink>.
+        <Text mt='25px'>
+          If you use CSS modules, one of the really powerful features of Next.js is its style optimization that you get for free. <i>
+            (While obviously losing a huge degree of control over this aspect.)
+          </i> Let's quote the <ExternalLink href='https://nextjs.org/docs/basic-features/built-in-css-support#adding-component-level-css'>docs</ExternalLink>:
+          <Quote>
+            In production, all CSS Module files will be automatically concatenated into many minified and code-split .css files.
+            These .css files represent hot execution paths in your application, ensuring the minimal amount of CSS is loaded for your application to paint.
+          </Quote>
+        </Text>
         For a long time it was not possible to freely import CSS from <Code>node_modules</Code> but since v. 9.5.4 it's also supported.
         PostCSS comes with a few preconfigured plugins like Autoprefixer and its output is compatible
-        with broswer dating back to IE11. <i>(Except CSS Grid and Custom Properties but the former is configurable.)</i> In
-        this regard Next.js has near perfect support but as with any large project it has a number
+        with broswers dating back to IE11. <i>(Except CSS Grid and Custom Properties but the former
+          is <ExternalLink href='https://nextjs.org/docs/advanced-features/customizing-postcss-config#default-behavior'>
+            configurable
+          </ExternalLink>.)</i> In
+        conclusion, Next.js has near perfect support for all your styling needs but as with any large project it also has a number
         of <ExternalLink href='https://github.com/vercel/next.js/issues?q=is%3Aissue+is%3Aopen+CSS+sort%3Acomments-desc'>
         open issues</ExternalLink> <i>(exactly 147 atm)</i> related to CSS.
       </Paragraph>
       <Paragraph minorNext id='error-handling'>
         <b>Error handling</b>: There's one neat feature of Next.js that offers some extra help to handle errors during development.
-        It's the <i>overlay</i> that most developers who are working with the framework know too well. Here's a quote from
-        their <ExternalLink href='https://nextjs.org/blog/next-9-4#fast-refresh'>blog</ExternalLink> about its features:
+        It's the <i>overlay</i> that most developers who are working with the framework know too well. This list is a direct quote from
+        an official <ExternalLink href='https://nextjs.org/blog/next-9-4#fast-refresh'>blog post</ExternalLink> about its features:
         <PostList minor>
           <>
             <ListItem>
@@ -200,7 +220,7 @@ export default function Implementation() {
         </ExternalLink>. It's less flaky, and even faster to give us a near-instant feedback cycle as long as we play by
         its <ExternalLink href='https://nextjs.org/docs/basic-features/fast-refresh#limitations'>
           rules
-        </ExternalLink>. To reap the maximal benefits is provides avoid Class based components, do not export other values from the component files than React components,
+        </ExternalLink>. To reap the maximal benefits it provides, avoid Class based components, do not export other values from the component files than React components,
         never use anonymus arrow functions as default exports and keep in mind that every hook will rerun on every refresh.
         <Quote  >
           <>
@@ -209,7 +229,10 @@ export default function Implementation() {
           </>
         </Quote>
         The other main components of the local dev experience are the CLI tools that come with the framework. They are already covered so to only mention
-        what's relevan here, they help with standard npm tasks and initial project setup quite nicely.
+        what's relevan here, they help with standard npm tasks, initial project setup and bundle size analysis quite nicely.
+      </Paragraph>
+      <Paragraph minorNext id='testing'>
+        <b>Testing</b>:
       </Paragraph>
       <Paragraph minorNext id='productivity'>
         <b>Productivity</b>: The much loved productivity booster TypeScript is also supported, but you need to <ExternalLink href='https://remix.run/docs/en/v1/guides/typescript'>manually</ExternalLink> add

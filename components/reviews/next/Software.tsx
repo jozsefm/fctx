@@ -86,11 +86,13 @@ export default function Software() {
           It works as a cache in front of SSR-ed pages, like a custom
           implementation of ISR but here you can <i>configure</i> where to store the results
           and their <ExternalLink href='https://github.com/next-boost/redis-cache'>redis-cache</ExternalLink> option is ideal to be used
-          with a cluster of Next.js servers. It will be a single-source-of-pages for all the nodes.
+          with a cluster of Next.js servers. It will be a single-source-of-pages for all the nodes. 
         </Text>
         <Text mt='25px'>
-          Sadly this solution is not without downsides either.
-          The maintainer doesn't seem to be very active so you might need to fork and customize the package if the current capabilities doesn't suit your project.
+          Sadly this solution is not without downsides either. It complicates your tech stack
+          and adds a new operational and maintenance cost factor.
+          More importantly, the maintainer doesn't seem to be very active so you might need to fork and customize the package
+          if its current capabilities doesn't suit your project.
         </Text>
         <Text mt='25px'>
           <ExternalLink href='https://github.com/dunglas/react-esi'>React ESI</ExternalLink> (standing for Edge Side Includes)
@@ -187,13 +189,113 @@ export default function Software() {
         </Text>
       </Paragraph>
       <Paragraph minorNext id='frontend-performance'>
-        <b>Frontend performance optimization</b>: Two <ExternalLink href='https://papyrus.so/@PapyrusBlog/posts/how-we-reduced-next.js-page-size-by-3.5x-and-achieved-a-98-lighthouse-score'>
-          good
-        </ExternalLink> <ExternalLink href='https://medium.com/ne-digital/how-to-reduce-next-js-bundle-size-68f7ac70c375'>sources</ExternalLink>.
+        <b>Frontend performance optimization</b>: I found two <ExternalLink href='https://papyrus.so/@PapyrusBlog/posts/how-we-reduced-next.js-page-size-by-3.5x-and-achieved-a-98-lighthouse-score'>
+          hands-down
+        </ExternalLink> <ExternalLink href='https://medium.com/ne-digital/how-to-reduce-next-js-bundle-size-68f7ac70c375'>
+          articles
+        </ExternalLink> discussing how to improve the frontend performance of a Next.js application. Very little is specific to the framework though.
+        All of the optimizations are revolving around minimizing the bundle size. I recommend reading the posts for the details.
+        I will only sum up the tools and methods that you can apply. Let's start with the tools:
+        <PostList minor>
+          <>
+            <ListItem>
+              <ExternalLink href='https://nextjs.org/docs/api-reference/cli#build'>
+                Next.js CLI
+              </ExternalLink> - First of all, the official CLI will raise your attention to the size of your page bundles after a production build,
+              which is both really pleasant and useful.
+            </ListItem>
+            <ListItem>
+              <ExternalLink href='https://github.com/vercel/next.js/tree/canary/packages/next-bundle-analyzer'>
+                @next/bundle-analyzer
+              </ExternalLink> - The second and last Next.js specific tool. It will produce an interactive, visual representation of the
+              composition of the different modules used in your final bundles weighed by their size. You can find out what made it
+              into the production build and take action if there's something unexpected.
+            </ListItem>
+            <ListItem>
+              <ExternalLink href='https://github.com/danvk/source-map-explorer#readme'>
+                source-map-explorer
+              </ExternalLink> - This creates a similar visualization but works on a per-bundle basis.
+            </ListItem>
+            <ListItem>
+              <ExternalLink href='https://github.com/aholachek/bundle-wizard#readme'>
+                bundle-wizard
+              </ExternalLink> - A nifty little 🧙‍♂️ to visualize how much code from a module is actually used during rendering (called coverage).
+              It offers a Regex based filtering tool to narrow the map to only the packages you are interested in.
+              It also offers and interactive mode where you can manually control a live browser environment to get to the app state that you want to analyze.
+              Very handy for apps behind authentication for example.
+            </ListItem>
+            <ListItem>
+              <ExternalLink href='https://medium.com/ne-digital/how-to-reduce-next-js-bundle-size-68f7ac70c375#c926'>
+                Chrome DevTools Coverage
+              </ExternalLink> - Can do the same coverage analysis. Less fancy but can display the source files with per-line usage stats.
+            </ListItem>
+            <ListItem>
+              To help yourself being mindful about the consequences of your actions over bundles size you can
+              check <ExternalLink href='https://bundlephobia.com/'>BundlePhobia</ExternalLink> befor adding a new dependency
+              and install the Import Cost Extension that displays the size of an imported module inline, available for
+              both <ExternalLink href='https://marketplace.visualstudio.com/items?itemName=wix.vscode-import-cost'>
+                VSCode
+              </ExternalLink> and <ExternalLink href='https://packagecontrol.io/packages/Import%20Cost'>
+                Sublime Text
+              </ExternalLink>.
+            </ListItem>
+          </>
+        </PostList>
+        OK, these are useful to analyze the potential sources of redundant code in the bundles. Now how do we remove them? Here is a list of methods:
+        <PostList minor noMb>
+          <>
+            <ListItem>
+              Deal with duplicated packages by using a <ExternalLink href='https://www.npmjs.com/package/duplicate-package-checker-webpack-plugin'>
+                webpack plugin
+              </ExternalLink> but make sure to read the <ExternalLink href='https://medium.com/ne-digital/how-to-reduce-next-js-bundle-size-68f7ac70c375#b5be'>
+              instructions
+              </ExternalLink>, it's not a straightforward optimization. 
+            </ListItem>
+            <ListItem>
+              Rely on the automatic polyfills instead of your own. Read the <ExternalLink href='https://nextjs.org/blog/next-9-3#32-kb-smaller-runtime-15-kb-gzip'>
+                explanation
+              </ExternalLink>.
+            </ListItem>
+            <ListItem>
+              Similarly, utilize the built-in <ExternalLink href='https://nextjs.org/docs/basic-features/image-optimization'>
+                image optimization
+              </ExternalLink> tools to minimize asset sizes. 
+            </ListItem>
+            <ListItem>
+              Use the <ExternalLink href='https://nextjs.org/docs/advanced-features/dynamic-import'>
+                dynamic import
+              </ExternalLink> feature of the framework to code split your app around the fold to recude the size of the initial payload. 
+            </ListItem>
+            <ListItem>
+              Disable <ExternalLink href='https://papyrus.so/@PapyrusBlog/posts/how-we-reduced-next.js-page-size-by-3.5x-and-achieved-a-98-lighthouse-score#:~:text=Disable%20Prefetching'>
+                link prefetching
+              </ExternalLink> under some circumstances. This won't affect the bundle size itself but can bump up Lighthouse scores.
+            </ListItem>
+            <ListItem>
+              Further minimize the bundle size by using library specific <ExternalLink href='https://github.com/GoogleChromeLabs/webpack-libs-optimizations'>
+                webpack optimizations
+              </ExternalLink>. This is provided by GoogleChromLabs but relies heavily on specific <i>babel</i> plugins which
+              is a problem after the upgrade to SWC. Depending on the importance of performance optimization for your
+              project you might still want consider applying these by falling back to babel exclusively for the production build.
+            </ListItem>
+          </>
+        </PostList>
+        <Text mt='25px'>
+          Another nice trick is to <ExternalLink href='https://www.learnnext.blog/blogs/using-preact-with-nextjs-application'>
+            swap out
+          </ExternalLink> React with Preact at build time. If you don't utilize the unsupported features of React this method
+          can give you massive size and performance gains.
+        </Text>
+        <Text mt='25px'>
+          Having great web performance is crucial for many products so optimizing bundle sizes can be a great way to improve the customer experience
+          and achieve higher conversion rates and increased revenue. Next.js along with Webpack, the JS ecosystem and the native web platform offers best-in-class
+          support for doing that.
+        </Text>
       </Paragraph>
       <Paragraph minorNext id='migration'>
-        <b>Migration to Next.js</b>: I'm sure that a significant number Next.js codebases are long-lived projects
-        which transitioned to Next.js over a period of time. This is a common scenario to keep up with the changing user and market needs.
+        <b>Migration to Next.js</b>: A significant number of Next.js codebases are long-living projects
+        which transitioned to the framework over a period of time. These kinds of migrations are common
+        because products need to keep up with the changing user and market needs.
         If that's your situation, you have to carefully consider how to approach the process.
         Conveniently Next has official guides that help with this task. There are 4 covered cases: - <ExternalLink href='https://nextjs.org/docs/migrating/incremental-adoption'>
           Generic adoption
@@ -238,7 +340,7 @@ export default function Software() {
               <ListItem>
                 <ExternalLink href='https://dev.to/rinatrezyapov/my-experience-migrating-projects-to-next-js-2hld'>
                   My experience migrating projects to Next.js
-                </ExternalLink> Which contains practical tips about things not covered in the official guides like:
+                </ExternalLink> It contains practical tips about things not covered in the official guides like:
                 how to handle components that deeply integrate with Web APIs, pages that expect to be opened as redirect targets,
                 handling Docker memory limits, when it's possible to replace Nginx with Next.js and potential complications with authentication.
               </ListItem>
@@ -249,7 +351,7 @@ export default function Software() {
           In case of incremental adoption you will most likely go on a page by page basis.
           This means you will have to deliver a complete view of the application
           with each step. Then it's necessary to recreate the shared layout components in Next.js like a topbar or footer.
-          Thing can get complicated here.
+          Things can get complicated here.
         </Text>
         <Text mt='25px'>
           If you have state in these components that were updated client side it can't be done that way anymore.
@@ -296,6 +398,9 @@ export default function Software() {
                 </ListItem>
                 <ListItem>
                   Validate if there will be redirecting from a public to an internal URL that it won't lead to complications
+                </ListItem>
+                <ListItem>
+                  Be mindful of bundle sizes and optimize them when its important for your business case
                 </ListItem>
                 <ListItem>
                   Identify and extract the shared layout components to persist them during navigation

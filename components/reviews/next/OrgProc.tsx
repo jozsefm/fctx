@@ -33,7 +33,7 @@ export default function OrgProc() {
             </ListItem>
             <ListItem>
               <b>Rapid API development capability</b>: You know, with API routes inside: <Code>/pages/api/</Code> or
-              with better code colocation by using <ExternalLink href='https://next-runtime.meijer.ws/getting-started/1-introduction'>
+              with better code colocation through using <ExternalLink href='https://next-runtime.meijer.ws/getting-started/1-introduction'>
                 next-runtime
               </ExternalLink>
             </ListItem>

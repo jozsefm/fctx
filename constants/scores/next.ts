@@ -272,6 +272,11 @@ export const stage6score = {
         {
           value: 200,
           own: true,
+          desc: "Optimizing frontend performance is very well supported by Next and the wider ecosystem"
+        },
+        {
+          value: 200,
+          own: true,
           desc: "There's a rendering mode available for every use-case out there"
         },
         {
@@ -284,7 +289,28 @@ export const stage6score = {
           desc: 'But incremental adoption can also create extra complexity'
         },
       ],
-      total: 950
+      total: 1150
+    },
+    {
+      type: 'CX',
+      scores: [
+        {
+          value: 100,
+          own: true,
+          desc: 'Persistent shared layouts and link prefetching gives back some from the nice UX of client side navigation'
+        },
+        {
+          value: 100,
+          own: true,
+          desc: "Using the right rendering strategy can improve the percieved performance of the sites improving UX"
+        },
+        {
+          value: 500,
+          own: true,
+          desc: "By automatic paged based code splitting and all the available manual tools, we can create top performing experiences for our customers"
+        },
+      ],
+      total: 700
     },
   ]
 }

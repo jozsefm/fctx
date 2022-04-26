@@ -130,6 +130,7 @@ const implementationSubs = [
   { name: 'Styling', href: '#styling' },
   { name: 'Error handling', href: '#error-handling' },
   { name: 'Local development', href: '#local-development' },
+  { name: 'Testing', href: '#testing' },
   { name: 'Productivity', href: '#productivity' },
   { name: 'Code quality', href: '#code-quality' },
   { name: 'IDE support', href: '#ide' },
