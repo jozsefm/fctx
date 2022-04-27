@@ -231,14 +231,38 @@ export default function Implementation() {
         what's relevan here, they help with standard npm tasks, initial project setup and bundle size analysis quite nicely.
       </Paragraph>
       <Paragraph minorNext id='testing'>
-        <b>Testing</b>:
+        <b>Testing</b>: I only found 2 substantial community posts about testing.
+        One from LogRocket showing a real <ExternalLink href='https://blog.logrocket.com/testing-next-js-apps-jest/'>
+          example
+        </ExternalLink> of using Jest, and another <ExternalLink href='https://spacejelly.dev/posts/how-to-test-serverless-functions-with-jest-next-js-api-routes/'>
+          guide
+        </ExternalLink> about testing serverless functions aka API Routes. I also noticed an interesting trend.
+        Some articles, which I'm not going to point out, are straight up rip-offs of the official testing docs. What a cheap move guys...
+        Instead of pretending I cooked up some exciting new content, I will simply refer you to the resources made by the framework creators:
+        <Text mt='25px'>
+          The whole spectrum of testing is well supported from <ExternalLink href='https://nextjs.org/docs/testing#jest-and-react-testing-library'>
+            unit testing
+          </ExternalLink> with Jest and React Testing Library, to end-to-end (E2E) and integration testing with <ExternalLink href='https://nextjs.org/docs/testing#cypress'>
+            Cypress
+          </ExternalLink> and <ExternalLink href='https://nextjs.org/docs/testing#playwright'>
+            Playwright
+          </ExternalLink>. There are <ExternalLink href='https://nextjs.org/docs/testing#community-packages-and-examples'>
+            community resources
+          </ExternalLink> linked in the docs covering DOM integration testing, mocking <Code>next/router</Code> and
+          more.
+        </Text>
+        <Text mt='25px'>
+          Establishing good - <i>and meaningful</i> - test coverage of a project is a cruical factor in ensuring positive,
+          medium to long-term business outcomes for all but the simplest of products. Next.js offers excellent setup instructions and integration support 
+          in this area as well.
+        </Text>
       </Paragraph>
       <Paragraph minorNext id='productivity'>
-        <b>Productivity</b>: Here I will cover <i>miscellaneous</i> factors that help in improving development efficiency.
-        Starting with the much loved TypeScript which is <ExternalLink href='https://nextjs.org/docs/basic-features/typescript'>
+        <b>Productivity</b>: Here I will cover <i>miscellaneous</i> factors that help in improving development efficiency,
+        starting with the much loved TypeScript. It's <ExternalLink href='https://nextjs.org/docs/basic-features/typescript'>
           supported
         </ExternalLink> out-of-the-box, without any hurdles. Just use the <Code>--ts</Code> flag at project initialization or
-        create a <Code>tsconfig.js</Code> file in thge project root and the framework will handle the rest.
+        create a <Code>tsconfig.js</Code> file in the project root and the framework will handle the rest.
         Since v12.0.0 SWC is used to compile <Code>.ts</Code> and <Code>.tsx</Code> files,
         however, if your project uses a <Code>.babelrc</Code> config TypeScript compilation will be done by Babel
         which has many known <ExternalLink href='https://babeljs.io/docs/en/babel-plugin-transform-typescript#caveats'>
@@ -258,13 +282,14 @@ export default function Implementation() {
           </>
         </Quote>
         <Text mt='25px'>
-          Even more component driven development <ExternalLink href='https://reactcosmos.org/'>tools</ExternalLink> are here to help boosting development efficiency at this stage as well.
+          Even more component driven development <ExternalLink href='https://reactcosmos.org/'>tools</ExternalLink> are here
+          to help boosting the software engineers' performance at this stage as well.
           Any serious project benefits from documenting the codebase, React <ExternalLink href='https://www.docz.site/docs/introduction'>has</ExternalLink> <ExternalLink href='https://github.com/reactjs/react-docgen'>you</ExternalLink> <ExternalLink href='https://react-styleguidist.js.org/docs/documenting/'>covered</ExternalLink> with
           great tools to automate and organize this task.
           To enforce project standards, you can use the baked-in <ExternalLink href='https://eslint.org/'>ESLint</ExternalLink>, add <ExternalLink href='https://prettier.io/'>Prettier</ExternalLink> or
           any other tool from the React ecosystem. Here's a <ExternalLink href='https://gourav.io/blog/nextjs-cheatsheet#add-eslint-to-nextjs-typescript-project'>
             guide
-          </ExternalLink> to properly config ESLint for a TypeScript Next project.
+          </ExternalLink> to properly config ESLint for a TypeScript Next project and another one for <ExternalLink href='https://gourav.io/blog/nextjs-cheatsheet#add-support-for-prettier-in-nextjs-project-with-eslint'>Prettier</ExternalLink>.
         </Text>
       </Paragraph>
       <Paragraph minorNext>
@@ -273,8 +298,12 @@ export default function Implementation() {
         or automatic resource scaling according to traffic which is not cheap nor easy to implement, but I will cover these at their appropriate stages.
       </Paragraph>
       <Paragraph minorNext id='ide'>
-        <b>IDE support</b>: Finally, from the code quality perspective, Remix only has minor but positive influence over a project thanks to its handling of
-        code colocation across the client/server boundary. That makes it easier to see how the different parts of your app are connected and used.
+        <b>IDE support</b>: Finally, to speed up our everyday coding tasks and increase our productivity we can use a range of
+        IDE plugins. Here's a list for <ExternalLink href='https://marketplace.visualstudio.com/search?term=next.js&target=VSCode&category=All%20categories&sortBy=Installs'>
+          VSCode
+        </ExternalLink>, the situation is not so bright at the IntelliJ side with a single available <ExternalLink href='https://plugins.jetbrains.com/plugin/18604-next-js'>
+          plugin
+        </ExternalLink> and even worse for Sublime Text with 0. So to maximize effectiveness we are inclined to use VSCode <i>(not surprisingly)</i>.
       </Paragraph>
       <SubScore data={stage7score}/>
     </>
