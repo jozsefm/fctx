@@ -132,7 +132,6 @@ const implementationSubs = [
   { name: 'Local development', href: '#local-development' },
   { name: 'Testing', href: '#testing' },
   { name: 'Productivity', href: '#productivity' },
-  { name: 'Code quality', href: '#code-quality' },
   { name: 'IDE support', href: '#ide' },
 ]
 const oplItems = [
@@ -490,11 +489,9 @@ export default function NextReview() {
             I will put the influence of Next over this area into numbers and show you the exact business metrics and mechanism how it leads to
             increased revenue and reduced costs. Which are the real goals of software developers, as Patrick McKenzie <ExternalLink href='https://twitter.com/patio11'>
               @patio11
-            </ExternalLink> famously <ExternalLink href='https://www.kalzumeus.com/2011/10/28/dont-call-yourself-a-programmer/'>
+            </ExternalLink> famously <ExternalLink href='https://www.kalzumeus.com/2011/10/28/dont-call-yourself-a-programmer#:~:text=Engineers%20are%20hired%20to%20create%20business%20value%2C%20not%20to%20program%20things'>
               said
-            </ExternalLink>.<br />
-            // TODO<br/>
-            // Detail how to save costs on Vercel! <br/>
+            </ExternalLink>.
           </Text>
         </Paragraph>
         <PostHeading id='core-design'>

@@ -1,9 +1,8 @@
 import { ListItem, Flex, Image as ChakraImage, Text } from '@chakra-ui/react'
 import { Paragraph, PostList, Quote } from 'components/blog/PostElements'
 import Image from 'next/image'
-import { stage7score } from 'constants/scores/remix'
-import { Code, ExternalLink, ImageContribution, ImageWrapper, ImplementationDescription, SubScore, ulMr } from 'components/reviews/common'
-import { remixUpdates } from './updates'
+import { stage7score } from 'constants/scores/next'
+import { Code, ExternalLink, ImageContribution, ImageWrapper, ImplementationDescription, SubScore } from 'components/reviews/common'
 
 export default function Implementation() {
   return (
@@ -235,36 +234,43 @@ export default function Implementation() {
         <b>Testing</b>:
       </Paragraph>
       <Paragraph minorNext id='productivity'>
-        <b>Productivity</b>: The much loved productivity booster TypeScript is also supported, but you need to <ExternalLink href='https://remix.run/docs/en/v1/guides/typescript'>manually</ExternalLink> add
-        and run a type check step in your build process.
-      </Paragraph>
-      <Paragraph>
-        Developer productivity will be initially set back thanks to the inevitable learning curve of a new framework,
-        but for experienced React developers it will be quite minimal. There's a unique appeal of Remix for the non-react or even to
-        non-js software engineers as it's usage and support of web standards makes it a <i>(somewhat)</i> easier switch than other SPA metaframeworks.
-      </Paragraph>
-      <Paragraph update={remixUpdates[2]}>
-        Since publishing the article the development team released <ExternalLink href='https://remix.run/docs/en/v1/pages/stacks'>Remix Stacks</ExternalLink> a
-        new feature of their CLI to automatically set up complete application stacks. It helps you get started super quick with new projects, saving time and effort
-        on a usually boring and often error prone task. It's customizable to your own needs so the community will definitely put together many stacks, using popular tools.
+        <b>Productivity</b>: Here I will cover <i>miscellaneous</i> factors that help in improving development efficiency.
+        Starting with the much loved TypeScript which is <ExternalLink href='https://nextjs.org/docs/basic-features/typescript'>
+          supported
+        </ExternalLink> out-of-the-box, without any hurdles. Just use the <Code>--ts</Code> flag at project initialization or
+        create a <Code>tsconfig.js</Code> file in thge project root and the framework will handle the rest.
+        Since v12.0.0 SWC is used to compile <Code>.ts</Code> and <Code>.tsx</Code> files,
+        however, if your project uses a <Code>.babelrc</Code> config TypeScript compilation will be done by Babel
+        which has many known <ExternalLink href='https://babeljs.io/docs/en/babel-plugin-transform-typescript#caveats'>
+          caveats
+        </ExternalLink>.
       </Paragraph>
       <Paragraph minorNext>
-        As a member of the React family, Remix gains a lot of productivity improvements for free.
-        JSX, the nice declarative programming model for UI development, the out of the box performance of React.js and a rich ecosystem of complementary technologies
-        such as the top-notch <ExternalLink href='https://github.com/facebook/react/tree/main/packages/react-devtools'>DevTools</ExternalLink>, excellent <ExternalLink href='https://reactjs.org/docs/test-utils.html'>unit testing</ExternalLink> support with Jest and React Testing Library (and more), <ExternalLink href='https://reactjs.org/docs/optimizing-performance.html#profiling-components-with-the-devtools-profiler'>performance profiler</ExternalLink> and <ExternalLink href='https://www.reactsight.com/'>UI composition visualization</ExternalLink>.
-        The <ExternalLink href='https://reactcosmos.org/'>component driven development</ExternalLink> tools help to boost development efficiency at this stage as well.
-        Any serious project benefits from documenting the codebase, React <ExternalLink href='https://www.docz.site/docs/introduction'>has</ExternalLink> <ExternalLink href='https://github.com/reactjs/react-docgen'>you</ExternalLink> <ExternalLink href='https://react-styleguidist.js.org/docs/documenting/'>covered</ExternalLink>.
-        To enforce project standards, you can use the well established <ExternalLink href='https://eslint.org/'>ESLint</ExternalLink> and <ExternalLink href='https://prettier.io/'>Prettier</ExternalLink> or
-        any solution compatible with your tooling.
+        As a member of the React family, Next.js gains a lot of productivity improvements for free.
+        JSX, the nice declarative programming model for UI development, the optimized performance of React.js and a rich ecosystem of complementary technologies
+        such as the top-notch <ExternalLink href='https://github.com/facebook/react/tree/main/packages/react-devtools'>DevTools</ExternalLink>, <ExternalLink href='https://reactjs.org/docs/optimizing-performance.html#profiling-components-with-the-devtools-profiler'>performance profiler</ExternalLink> and <ExternalLink href='https://www.reactsight.com/'>UI composition visualization</ExternalLink>.
+        <Quote>
+          <>
+            There's a Next.js specific component tree visualizer called <ExternalLink href='https://nexus-js.com'>
+              Nexus
+            </ExternalLink> that also displays prop drill down and the used rendering method.
+            
+          </>
+        </Quote>
+        <Text mt='25px'>
+          Even more component driven development <ExternalLink href='https://reactcosmos.org/'>tools</ExternalLink> are here to help boosting development efficiency at this stage as well.
+          Any serious project benefits from documenting the codebase, React <ExternalLink href='https://www.docz.site/docs/introduction'>has</ExternalLink> <ExternalLink href='https://github.com/reactjs/react-docgen'>you</ExternalLink> <ExternalLink href='https://react-styleguidist.js.org/docs/documenting/'>covered</ExternalLink> with
+          great tools to automate and organize this task.
+          To enforce project standards, you can use the baked-in <ExternalLink href='https://eslint.org/'>ESLint</ExternalLink>, add <ExternalLink href='https://prettier.io/'>Prettier</ExternalLink> or
+          any other tool from the React ecosystem. Here's a <ExternalLink href='https://gourav.io/blog/nextjs-cheatsheet#add-eslint-to-nextjs-typescript-project'>
+            guide
+          </ExternalLink> to properly config ESLint for a TypeScript Next project.
+        </Text>
       </Paragraph>
       <Paragraph minorNext>
         Depending on your choice of deployment infrastructure, the project can save a lot of development time utilizing the
         platform capabilities, like serverless functions to simplify BE code, highly automated CI/CD to remove the need of manual plumbing
-        or automatic resource scaling according to traffic which is not cheap nor easy to implement, and the list goes on.
-      </Paragraph>
-      <Paragraph minorNext id='code-quality'>
-        <b>Code quality</b>: Finally, from the code quality perspective, Remix only has minor but positive influence over a project thanks to its handling of
-        code colocation across the client/server boundary. That makes it easier to see how the different parts of your app are connected and used.
+        or automatic resource scaling according to traffic which is not cheap nor easy to implement, but I will cover these at their appropriate stages.
       </Paragraph>
       <Paragraph minorNext id='ide'>
         <b>IDE support</b>: Finally, from the code quality perspective, Remix only has minor but positive influence over a project thanks to its handling of

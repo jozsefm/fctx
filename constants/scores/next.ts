@@ -265,9 +265,9 @@ export const stage6score = {
           desc: 'The router limitations however can bite you in the back in certain setups'
         },
         {
-          value: -50,
+          value: -100,
           own: true,
-          desc: 'Scaling self-hosted Next apps that use ISR pages can be complicated or require to use SSR instead'
+          desc: 'Scaling self-hosted Next apps that use ISR pages can be complicated or even force you to use SSR instead'
         },
         {
           value: 200,
@@ -289,7 +289,7 @@ export const stage6score = {
           desc: 'But incremental adoption can also create extra complexity'
         },
       ],
-      total: 1150
+      total: 1100
     },
     {
       type: 'CX',
@@ -297,17 +297,17 @@ export const stage6score = {
         {
           value: 100,
           own: true,
-          desc: 'Persistent shared layouts and link prefetching gives back some from the nice UX of client side navigation'
+          desc: 'Persistent shared layouts and link prefetching gives back some of the nice UX enabled by SPA style, true client-side navigation'
         },
         {
           value: 100,
           own: true,
-          desc: "Using the right rendering strategy can improve the percieved performance of the sites improving UX"
+          desc: "Using the right rendering strategy can improve the percieved performance of the sites that in turn stimulates user engagement"
         },
         {
           value: 500,
           own: true,
-          desc: "By automatic paged based code splitting and all the available manual tools, we can create top performing experiences for our customers"
+          desc: "By automatic paged-based code splitting and all the available manual tools, we can deliver top site performance and UX for our customers"
         },
       ],
       total: 700

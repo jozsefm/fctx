@@ -264,7 +264,14 @@ export default function Software() {
             <ListItem>
               Use the <ExternalLink href='https://nextjs.org/docs/advanced-features/dynamic-import'>
                 dynamic import
-              </ExternalLink> feature of the framework to code split your app around the fold to recude the size of the initial payload. 
+              </ExternalLink> and <Code>next/dynamic</Code> features of the framework to code split your app around the fold to reduce the size of the initial payload. 
+            </ListItem>
+            <ListItem>
+              Another use-case for dynamic imports is to <ExternalLink href='https://vercel.com/blog/upgrading-nextjs-for-instant-performance-improvements#import-on-interaction'>
+                defer loading
+              </ExternalLink> third party <ExternalLink href='https://medium.com/ne-digital/how-to-reduce-next-js-bundle-size-68f7ac70c375#9330'>
+                libraries
+              </ExternalLink> or even your own components until the user actually tries to use them.
             </ListItem>
             <ListItem>
               Disable <ExternalLink href='https://papyrus.so/@PapyrusBlog/posts/how-we-reduced-next.js-page-size-by-3.5x-and-achieved-a-98-lighthouse-score#:~:text=Disable%20Prefetching'>
@@ -293,7 +300,7 @@ export default function Software() {
         </Text>
       </Paragraph>
       <Paragraph minorNext id='migration'>
-        <b>Migration to Next.js</b>: A significant number of Next.js codebases are long-living projects
+        <b>Migration to Next.js</b>: A significant number of Next.js codebases are long-lived projects
         which transitioned to the framework over a period of time. These kinds of migrations are common
         because products need to keep up with the changing user and market needs.
         If that's your situation, you have to carefully consider how to approach the process.
