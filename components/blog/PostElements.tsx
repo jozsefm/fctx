@@ -9,6 +9,7 @@ import { createPortal } from 'react-dom'
 import Scrollbars from 'rc-scrollbars'
 import { BiSubdirectoryRight } from 'react-icons/bi'
 import { HiEye, HiEyeOff } from 'react-icons/hi'
+import Script from 'next/script'
 
 const textW90 = {base: '95%', md: '100%'}
 const textP20 = {base: '0 15px', md: '0'}
@@ -156,16 +157,27 @@ export const PostFooter = () => {
   return (
     <>
       <Box w='100%' direction='column' align='center' mt='20px' p={footerP}>
+        <Script
+          src="https://giscus.app/client.js"
+          data-repo="jozsefm/fullcontextdevelopment-blog-comments"
+          data-repo-id="R_kgDOHPsPsw"
+          data-category="Announcements"
+          data-category-id="DIC_kwDOHPsPs84COztP"
+          data-mapping="title"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="light"
+          data-lang="en"
+          crossOrigin="anonymous"
+          async
+        />
         <Text fontFamily='Gerogia, serif' fontStyle='italic' mb='60px' fontSize='1.4rem' textAlign='center'>If you want to get notified when similar content is coming out</Text>
         <NewsletterSubscribe />
-        <Button onClick={onToggle} mt='50px' leftIcon={<ChatIcon />}>Show Comments</Button>
+        <Button onClick={onToggle} mt='50px' leftIcon={<ChatIcon />} id='comment-section'>Show Comments</Button>
         <CommentWrapper>
           <Collapse in={isOpen} animateOpacity className='comment-collapse'>
-            <Box
-              minW='100%'
-            >
-              <Box className="commentbox" maxW='900px' w={commentW} m='0 auto 100px auto'/>
-            </Box>
+            <Box className="giscus" minW='100%' maxW='900px' w={commentW} m='25px auto 100px auto'/>
           </Collapse>
         </CommentWrapper>
       </Box>

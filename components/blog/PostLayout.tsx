@@ -3,7 +3,6 @@ import { useCallback, useContext, useEffect, useState } from 'react'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { BlogTags } from 'components/blog/BlogTags'
 import { LatestPosts } from 'components/blog/LatestPosts'
-import commentBox from 'commentbox.io'
 import { IoMdEye } from 'react-icons/io'
 import { BlogTOCContext } from 'contexts/BlogTOCProvider'
 import { MobileMenuButton } from './MobileMenu'
@@ -73,17 +72,9 @@ export const PostLayout = ({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt,
 
   useEffect(() => {
     setBgView('blogPost')
-    let removeComments = () => { }
     
-    try {
-      removeComments = commentBox(process.env.NEXT_PUBLIC_COMMENT_BOX_KEY)
-    } catch (error) { // worng projectId throws an app crushing runtime exception, how nice of them...
-      console.error(error)
-    }
-
     return () => {
       setBgView('generic')
-      removeComments()
       closeMobileMenu()
     }
   }, []) 
