@@ -36,7 +36,7 @@ export default function Meme() {
     //     </figcaption>
     //   </figure>
     // </Link>
-    <Link href="https://imgflip.com/i/6auwux4" m={memeM} textAlign='center' w={memeW} display='flex' justifyContent='center'>
+    <Link href="https://imgflip.com/i/6auwux" m={memeM} textAlign='center' w={memeW} display='flex' justifyContent='center'>
       <figure>
         <img src="https://i.imgflip.com/6auwux.jpg" title="One does not simply write React apps anymore"/>
         <figcaption>

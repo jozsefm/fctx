@@ -147,9 +147,39 @@ export default function Implementation() {
             sitemap generation
           </ExternalLink> for maximal SEO power. For your convenience there's support for universal <ExternalLink href='https://github.com/matthewmueller/next-cookies'>
             cookie handling
-          </ExternalLink>, colocating your server side code with your UI similar to Remix.run with <ExternalLink href='https://next-runtime.meijer.ws/getting-started/1-introduction'>
+          </ExternalLink> and you can up your <Code>next.config.js</Code> game
+          when the config gets complex by using the <ExternalLink href='https://github.com/cyrilwanner/next-compose-plugins'>
+            next-compose-plugins
+          </ExternalLink> package to clean it up and the list could go on.
+        </Text>
+      </Paragraph>
+      <Paragraph minorNext id='api'>
+        <b>API development</b>: The API routes feature can make our lives significantly easier out-of-the-box but we can do even better! It's possible to apply
+        Connect compatible middlewares by implementing a custom pattern <ExternalLink href='https://nextjs.org/docs/api-routes/api-middlewares#connectexpress-middleware-support'>
+          documented
+        </ExternalLink> in the official docs. However, the community had problems with it. I completily agree that this is a huge step backwards compared to
+        how things work in Express.js and other node servers. This approach is not clean, composable or easy to reuse. So a couple of different solutions emerged.
+        <Text mt='25px'>
+          One slighlty better pattern is to implement middleware piping as demonstrated in <ExternalLink href='https://giancarlobuomprisco.com/next/middleware-pipes-nextjs'>
+            this
+          </ExternalLink> article. The real deal are the packages developed by the community. The most established one is <ExternalLink href='https://github.com/hoangvvo/next-connect'>
+            next-connect
+          </ExternalLink> but <ExternalLink href='https://github.com/neg4n/next-api-compose'>
+            there
+          </ExternalLink> <ExternalLink href='https://github.com/htunnicliff/next-api-middleware'>
+            are
+          </ExternalLink> <ExternalLink href='https://github.com/BenjaminWFox/nextjs-middleware-chain'>
+            more
+          </ExternalLink>.
+        </Text>
+        <Text mt='25px'>
+          I have to mention a very interesting library, <ExternalLink href='https://next-runtime.meijer.ws/getting-started/1-introduction'>
             next-runtime
-          </ExternalLink> by hijacking <Code>getServerSideProps</Code> and the list could go on.
+          </ExternalLink> that tries to bring some of the goodness from Remix.run to the Next.js folks by hijacking <Code>getServerSideProps</Code> to
+          offer the benefits of code colocation similar to the <Code>loaders</Code> of that framework.
+          I want to point out that some parts of this <ExternalLink href='https://github.com/hoangvvo/next-connect#handlerrunreq-res'>
+            can be done
+          </ExternalLink> with <i>next-connect</i> as well.
         </Text>
       </Paragraph>
       <Paragraph minorNext id='styling'>
@@ -209,6 +239,14 @@ export default function Implementation() {
         to <ExternalLink href='https://nextjs.org/docs/advanced-features/custom-error-page#reusing-the-built-in-error-page'>
           customize
         </ExternalLink> the default error pages <i>(404, 500)</i> or even reuse the built-in <Code>Error</Code> component.
+        <Text mt='25px'>
+          I found a really helpful, community developed pattern for server-side error handling: applying a middleware
+          to your API endpoints <ExternalLink href='https://giancarlobuomprisco.com/next/handling-api-errors-in-nextjs'>
+            manually
+          </ExternalLink>, or by using a middleware <ExternalLink href='https://github.com/htunnicliff/next-api-middleware#quick-start'>
+            library
+          </ExternalLink> to deal with all the runtime errors.
+        </Text>
       </Paragraph>
       <Paragraph minorNext id='local-development'>
         <b>Local development</b>: One key focus area of Next.js <i>(and Vercel)</i> is DX. Providing a seamless local development
@@ -277,8 +315,7 @@ export default function Implementation() {
           <>
             There's a Next.js specific component tree visualizer called <ExternalLink href='https://nexus-js.com'>
               Nexus
-            </ExternalLink> that also displays prop drill down and the used rendering method.
-            
+            </ExternalLink> that also displays prop drill down and the used rendering mode.
           </>
         </Quote>
         <Text mt='25px'>
@@ -304,6 +341,15 @@ export default function Implementation() {
         </ExternalLink>, the situation is not so bright at the IntelliJ side with a single available <ExternalLink href='https://plugins.jetbrains.com/plugin/18604-next-js'>
           plugin
         </ExternalLink> and even worse for Sublime Text with 0. So to maximize effectiveness we are inclined to use VSCode <i>(not surprisingly)</i>.
+        <Quote noMb>
+          <>
+            Don't take my word for it as I didn't use these extensions but <ExternalLink href='https://marketplace.visualstudio.com/items?itemName=iJS.reactnextjssnippets'>
+              Next.js React Snippet
+            </ExternalLink> and <ExternalLink href='https://marketplace.visualstudio.com/items?itemName=PulkitGangwar.next-js-react-storybook-commands'>
+              Next.js/React/Storybook Commands
+            </ExternalLink> seems to be the most useful.
+          </>
+        </Quote>
       </Paragraph>
       <SubScore data={stage7score}/>
     </>

@@ -118,6 +118,13 @@ export default function Software() {
               </ExternalLink> from <i>medium.com</i>, mainly focusing on folder structure.
             </ListItem>
             <ListItem>
+              <ExternalLink href='https://giancarlobuomprisco.com/next/a-scalable-nextjs-project-structure'>
+                A Scalable Project Structure for Next.js
+              </ExternalLink> the only source that tries to apply the <ExternalLink href='https://medium.com/ssense-tech/hexagonal-architecture-there-are-always-two-sides-to-every-story-bc0780ed7d9c'>
+                Hexagonal Architecture
+              </ExternalLink> also known as Ports and Adapters <i>(which I really like)</i> in the context of a Next.js project.
+            </ListItem>
+            <ListItem>
               <ExternalLink href='https://www.simform.com/blog/react-architecture-best-practices/'>
                 React Architecture Best Practices and Tips from Community Experts
               </ExternalLink> a great blog post from <i>simform.com</i> about generic best practices for any React project.

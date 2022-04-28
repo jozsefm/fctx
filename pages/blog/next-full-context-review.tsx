@@ -127,6 +127,7 @@ const implementationSubs = [
   { name: 'Community', href: '#community' },
   { name: 'Learning material', href: '#learning' },
   { name: 'Built-in features', href: '#builtin-features' },
+  { name: 'API development', href: '#api' },
   { name: 'Styling', href: '#styling' },
   { name: 'Error handling', href: '#error-handling' },
   { name: 'Local development', href: '#local-development' },
@@ -480,18 +481,18 @@ export default function NextReview() {
             to <b>real-life</b> outcomes and give you an in-depth, practical overview of how to create the most value with a given technology.
             It's also like a meta-review, I process the official and community coverage of the tools
             and document the most important concerns you have to keep in mind while working with them.
-            Like a one-stop guide to best practices and things to keep in mind.
+            Like a one-stop guide to best practices and handling common challanges.
           </Text>
           <Text mt='25px'>
             <b>So what about this article?</b> Besides all of the above, you will learn every nitty-gritty, technical detail of Next.js
             that will influence the financial performance of your software, short-, mid- and long-term.
             These are the factors you should get right on a Next.js project in order to maximize profits.
             I will put the influence of Next over this area into numbers and show you the exact business metrics and mechanism how it leads to
-            increased revenue and reduced costs. Which are the real goals of software developers, as Patrick McKenzie <ExternalLink href='https://twitter.com/patio11'>
+            increased revenue and reduced costs. As Patrick McKenzie <ExternalLink href='https://twitter.com/patio11'>
               @patio11
             </ExternalLink> famously <ExternalLink href='https://www.kalzumeus.com/2011/10/28/dont-call-yourself-a-programmer#:~:text=Engineers%20are%20hired%20to%20create%20business%20value%2C%20not%20to%20program%20things'>
               said
-            </ExternalLink>.
+            </ExternalLink> there are the real goals of sofware engineers.
           </Text>
         </Paragraph>
         <PostHeading id='core-design'>
