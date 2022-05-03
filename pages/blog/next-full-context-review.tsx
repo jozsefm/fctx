@@ -132,7 +132,7 @@ const implementationSubs = [
   { name: 'Error handling', href: '#error-handling' },
   { name: 'Local development', href: '#local-development' },
   { name: 'Testing', href: '#testing' },
-  { name: 'Productivity', href: '#productivity' },
+  { name: 'Development tools', href: '#dev-tools' },
   { name: 'IDE support', href: '#ide' },
 ]
 const oplItems = [
@@ -619,11 +619,11 @@ export default function NextReview() {
           Stage 7: Implementation & QA
         </PostHeading>
         {Implementation}
-        {/*
         <PostHeading id='delivery'>
           Stage 8: Delivery
         </PostHeading>
         {Delivery}
+        {/*
         <PostHeading id='operation'>
           Stage 9: Operation
         </PostHeading>

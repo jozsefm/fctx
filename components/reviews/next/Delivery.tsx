@@ -1,8 +1,8 @@
 import { ListItem, Flex, Text, UnorderedList, Image as ChakraImage } from '@chakra-ui/react'
-import { Paragraph } from 'components/blog/PostElements'
+import { Paragraph, PostList } from 'components/blog/PostElements'
 import Image from 'next/image'
 import { stage8score } from 'constants/scores/remix'
-import { ExternalLink, ImageContribution, ImageWrapper, SubScore, ulMr } from 'components/reviews/common'
+import { DeliveryDescription, ExternalLink, ImageContribution, ImageWrapper, SubScore, ulMr } from 'components/reviews/common'
 
 export default function Delivery() {
   return (
@@ -14,52 +14,49 @@ export default function Delivery() {
         </Flex>
       </ImageWrapper>
       <ImageContribution><a href='https://pixabay.com/illustrations/monitor-binary-binary-system-1307227/' target='_blank'>Binary System image from pixabay.com</a></ImageContribution>
+      <DeliveryDescription />
       <Paragraph minorNext>
-        <b>Short description</b>: This is when the implemented code turns into a usable product, accessible to the end users.
-        The result can take many shapes, a new boxed software, updates on servers, a physical product (both hardware and software)
-        or digital product (accessible through app or web-stores). For evaluation, we are interested in any technical property
-        that can influence the quality of the release process, meaning its speed, failure-rate and how easy it is to recover from a
-        failure.
-      </Paragraph>
-      <Paragraph minorNext>
-        <b>Remix</b>: The framework itself has no direct influence over this stage, however the deployment targets it supports have, a lot.
-        In the end, Remix delivery is simply uploading the new backend and frontend code to the production environment. Let's take a <i>(somewhat shallow)</i> look
-        at the currently supported options:
+        The framework itself has very little direct influence over the performance of this stage, however the deployment targets it supports have, a lot.
+        Let's take a look at the options:
       </Paragraph>
       <Paragraph>
-        Based on the <ExternalLink href='https://remix.run/docs/en/v1/other-api/adapter'>docs</ExternalLink>, Remix has official adapters for the following environments:
-        <Flex justify='flex-start' mt='10px'>
-          <UnorderedList pl='0px' ml='30px' mr={ulMr}  spacing={2} lineHeight={1.3} >
+        Next.js by itself supports 3 delivery methods. Static export, using the built-in, or a custom Node.js server. Then there are also specialized
+        hosting providers that take a poor, helpless Next app, splice it open and rearrange its internals to make it work as a serverless application.
+        <PostList minor noMb>
+          <>
             <ListItem>
-              <Text as='span' fontWeight='bold'><ExternalLink href='https://expressjs.com/'>Express</ExternalLink></Text>: The industry standard Node.js server.
-              Good for standalone deployments, running in container services like Docker and any kind of host that supports it.
-              Offers the highest level of control over where and how you deploy it, but the least Edge-y solution. 😆 
+              <b>Static content</b>: If you can statically export your complete project then your hosting options are nearly unlimited.
+              Check this <ExternalLink href='https://www.tnd.dev/tools/hosting-deployment/'>
+                collection
+              </ExternalLink> of JAMStack hosting providers by The New Dynamic if you need some ideas.
+              This option has the lowest operational and maintenance costs, as well as the highest default security thanks to the
+              low number of dynamic parts. However it simply can't fit every business case.
             </ListItem>
             <ListItem>
-              <Text as='span' fontWeight='bold'><ExternalLink href='https://arc.codes/'>Architect</ExternalLink></Text>: An IaC <i>(infrastructure as code)</i> tool
-              to deploy cloud-function based web apps to AWS.
-              A good choice if you are already on AWS or want to have the full power of CloudFormation at your fingertips, but with a fast, simplified development
-              and deployment workflow.
+              <b>Node.js server</b>: You can use the production ready, official server that comes with the framework
+              to server your app with the full feature set of Next.js. This is a safe approach considering long-time maintainability.
+              You can also customize it and use your own Node.js backend framework which gives you more control over this part but also
+              puts extra maintenance responsibility on you.
+              
+              <Text mt='10px'>
+                Hosting them works the same and can be done as with any other Node.js server.
+                Here are <ExternalLink href='https://www.codeinwp.com/blog/best-nodejs-hosting/'>
+                  two
+                </ExternalLink> <ExternalLink href='https://codeless.co/best-nodejs-hosting/'>
+                  lists
+                </ExternalLink> of providers, but you can always just containerize it using Docker and deploy to
+                the <ExternalLink href='https://digital.com/best-web-hosting/docker/'>
+                  countless
+                </ExternalLink> and <ExternalLink href='https://dockerize.io/'>cheap</ExternalLink> services supporting that.
+              </Text>
             </ListItem>
             <ListItem>
-              <Text as='span' fontWeight='bold'><ExternalLink href='https://vercel.com'>Vercel</ExternalLink></Text>: Integrated serverless infrastructure,
-              CDN, build & deployment tool from the creators of Next.js.
-              Generally, an excellent service for most projects that are frontend heavy or can benefit from the globally distributed CDN, serverless and edge network
-              Vercel provides. It's also very low maintenance and has a wide variety of integrations with 3rd party services.
+              <b>Serverless options</b>: This is the most interesting of all the possibilities. You can have "infinite" scalability and
+              "zero" maintenance <i>(sometimes along with a large bill)</i> with this approach.
+              These are huge benefits and with the right providers Next.js can give you just that. I will discuss them separately.
             </ListItem>
-            <ListItem>
-              <Text as='span' fontWeight='bold'><ExternalLink href='https://netlify.com'>Netlify</ExternalLink></Text>: The same type of Jamstack focused
-              integrated service as Vercel. From a benefits point of view Netlify and Vercel
-              are <ExternalLink href='https://bejamas.io/compare/netlify-vs-vercel/'>roughly equal</ExternalLink>, with some minor feature differences
-              that might make one suit your project needs more than the other.
-            </ListItem>
-            <ListItem>
-              <Text as='span' fontWeight='bold'><ExternalLink href='https://workers.cloudflare.com/'>Cloudflare Workers</ExternalLink></Text>: Lightweight,
-              low-cost but powerful serverless infrastructure built on top of the V8 engine. Paired with their other edge solutions, it's exceptionally capable of
-              serving static sites and enhance them with dynamic features while offering very high performance, availability, scalability and security.
-            </ListItem>
-          </UnorderedList>
-        </Flex>
+          </>
+        </PostList>
       </Paragraph>
       <Paragraph>
         Besides these, the official <ExternalLink href='https://github.com/remix-run/remix/tree/main/packages/create-remix/templates'>CLI</ExternalLink> offers

@@ -248,7 +248,8 @@ export default function Software() {
             </ListItem>
           </>
         </PostList>
-        OK, these are useful to analyze the potential sources of redundant code in the bundles. Now how do we remove them? Here is a list of methods:
+        OK, these are useful to analyze the potential sources of redundant code in the bundles. Now how do we remove them? Here's the list, extended with
+        further optimization methods:
         <PostList minor noMb>
           <>
             <ListItem>
@@ -275,15 +276,20 @@ export default function Software() {
             </ListItem>
             <ListItem>
               Another use-case for dynamic imports is to <ExternalLink href='https://vercel.com/blog/upgrading-nextjs-for-instant-performance-improvements#import-on-interaction'>
-                defer loading
-              </ExternalLink> third party <ExternalLink href='https://medium.com/ne-digital/how-to-reduce-next-js-bundle-size-68f7ac70c375#9330'>
-                libraries
-              </ExternalLink> or even your own components until the user actually tries to use them.
+                defer
+              </ExternalLink> <ExternalLink href='https://medium.com/ne-digital/how-to-reduce-next-js-bundle-size-68f7ac70c375#9330'>
+                loading
+              </ExternalLink> third party libraries - or even your own components - until the user actually tries to use them.
             </ListItem>
             <ListItem>
-              Disable <ExternalLink href='https://papyrus.so/@PapyrusBlog/posts/how-we-reduced-next.js-page-size-by-3.5x-and-achieved-a-98-lighthouse-score#:~:text=Disable%20Prefetching'>
-                link prefetching
-              </ExternalLink> under some circumstances. This won't affect the bundle size itself but can bump up Lighthouse scores.
+              Similarly you can utilize <Code>next/script</Code> to <ExternalLink href='https://calibreapp.com/blog/nextjs-performance#defer-loading-non-essential-scripts-until-the-page-is-idle'>
+                de-prioritize
+              </ExternalLink> the loading of non-critical 3rd party libraries or tracking scripts until the browser becomes idle.
+            </ListItem>
+            <ListItem>
+              Disable link prefetching under <ExternalLink href='https://papyrus.so/@PapyrusBlog/posts/how-we-reduced-next.js-page-size-by-3.5x-and-achieved-a-98-lighthouse-score#:~:text=Disable%20Prefetching'>
+                special circumstances
+              </ExternalLink>. This won't affect the bundle size itself but can bump up Lighthouse scores.
             </ListItem>
             <ListItem>
               Further minimize the bundle size by using library specific <ExternalLink href='https://github.com/GoogleChromeLabs/webpack-libs-optimizations'>

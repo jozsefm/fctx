@@ -421,3 +421,20 @@ export const ImplementationDescription = () => {
     </DescToggle>
   )
 }
+
+export const DeliveryDescription = () => {
+  return (
+    <DescToggle mb='10px' pos='relative' left='-5px'>
+      <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
+        At this step the implemented code turns into a usable product, accessible to the end users.
+        The result can take many shapes: a new boxed software, an update on a server, a physical product (both hardware and software)
+        or digital product (accessible through app or web-stores) and the list goes on. For evaluation, we are interested in any technical property
+        that can influence the quality of the release process, meaning its speed, failure-rate and how easy it is to recover from a
+        failure.
+        <Text fontSize='0.9rem' fontStyle='italic'>
+          Learn more details here: <InternalLink href='/code-to-money-roadmap#delivery' newTab>Code to Money Roadmap - Stage 8</InternalLink>
+        </Text>
+      </Paragraph>
+    </DescToggle>
+  )
+}

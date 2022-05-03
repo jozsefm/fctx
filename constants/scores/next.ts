@@ -323,70 +323,78 @@ export const stage7score = {
       fullW: true,
       scores: [
         {
+          value: 1000,
+          desc: "Next.js can utilize the full ecosystem of React development and testing tools"
+        },
+        {
+          value: 1000,
+          desc: "Choosing the right deployment target can remove a lot of the development work"
+        },
+        {
           value: 300,
           own: true,
-          desc: "The used architecture and conventions greatly reduce the required development effort to deliver performant web applications on typical enterprise projects"
+          desc: 'Top-quality official docs to learn from and use as the go-to reference'
         },
         {
           value: 100,
+          desc: 'Plenty of community created, free and paid learning materials to lower the learning-curve'
+        },
+        {
+          value: 400,
+          own: true,
+          desc: 'One of the best online communities out there in the JS world to get help and guidance from'
+        },
+        {
+          value: 400,
+          own: true,
+          desc: 'Tons of built-in features help to speed up regular development tasks'
+        },
+        {
+          value: 100,
+          desc: 'The community built tools to handling concerns like SEO (and more...) help doing the same, too'
+        },
+        {
+          value: 200,
           own: true,
           desc: 'API routes simplify designing API endpoints and speed up delivery'
         },
         {
-          value: 200,
+          value: 100,
           own: true,
-          desc: 'High-quality official docs to learn from'
-        },
-        {
-          value: -50,
-          own: true,
-          desc: "Missing coverage of some usual but less-central topics"
-        },
-        {
-          value: 200,
-          own: true,
-          desc: 'Developing community around the project to get help and guidance from'
+          desc: 'The new _middleware allow efficient handling of cross-cutting concerns in an integrated way'
         },
         {
           value: 50,
           own: true,
-          desc: "Easy exception handling with the provided error boundary functionality"
+          desc: "Superb zero-config suppot for all styling approaches and tools"
         },
         {
-          value: -50,
+          value: 50,
           own: true,
-          desc: "The best official way of handling CSS can result in lots of boilerplate code"
+          desc: "PostCSS preconfigured and polyfills handled out of the box"
+        },
+        {
+          value: 50,
+          own: true,
+          desc: "Debug overlay with rich contextual information to speed up handling issues"
+        },
+        {
+          value: 50,
+          own: true,
+          desc: "Easy exception handling with the documented patterns"
+        },
+        {
+          value: 200,
+          own: true,
+          desc: "Local development has one of the quickest feedback loops in the JS ecosystem"
         },
         {
           value: 100,
           own: true,
-          desc: "Local development has a quick feedback loop in most cases out of the box"
-        },
-        {
-          value: -50,
-          own: true,
-          desc: "Some tooling requires manual setup: TypeScript, CSS pre/post compilers even server hot-reload in a few cases"
-        },
-        {
-          value: 10,
-          own: true,
-          desc: "Easier to navigate your codebase thanks to colocation across the client/server boundary"
-        },
-        {
-          value: 100,
-          own: true,
-          desc: 'The "Stacks" functionality of the CLI can automatically set up complex application stacks which removes a lot of initial complexity from projects'
-        },
-        {
-          value: 1000,
-          desc: "Using the right deployment targets can remove a lot of the otherwise necessary development work"
-        },
-        {
-          value: 1000,
-          desc: "Can utilize the full ecosystem of React development and testing tools"
-        },
+          desc: "There are some useful VSCode plugins to speed up common coding tasks"
+        }
       ],
-      total: 2710
+      total: 4100
     },
     {
       type: 'CX',
@@ -394,25 +402,10 @@ export const stage7score = {
         {
           value: 200,
           own: true,
-          desc: 'The built-in implementation of common web-app functionalities help new projects to lower time-to-market'
-        },
-        {
-          value: 200,
-          own: true,
-          desc: "Similarly the efficient API creation and built-in data handling solution speeds up delivery"
-        },
-        {
-          value: 50,
-          own: true,
-          desc: "Easy to implement optimistic UI updates improve UX directly and also through better DX"
-        },
-        {
-          value: 50,
-          own: true,
-          desc: "Gracefully handling errors on the UI leads to a better user experience"
+          desc: 'The offical and community implementation of common web-app functionalities help to lower time to market and incease customer engagement'
         },
       ],
-      total: 500
+      total: 200
     },
     {
       type: 'UT',
@@ -420,15 +413,10 @@ export const stage7score = {
         {
           value: 100,
           own: true,
-          desc: 'Experienced React developers will spend more time developing and less time learning as Remix is easy to pick up for them'
-        },
-        {
-          value: 50,
-          own: true,
-          desc: "The focus on web standards makes it an easier switch target for non-js backend developers than most SPA metaframeworks"
-        },
+          desc: 'Developers will spend less time picking up Next.js and more time shipping with it as it has some of the best training materials'
+        }
       ],
-      total: 150
+      total: 100
     },
   ]
 }

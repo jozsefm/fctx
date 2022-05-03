@@ -306,7 +306,7 @@ export const stage7score = {
           desc: 'Developing community around the project to get help and guidance from'
         },
         {
-          value: 50,
+          value: 100,
           own: true,
           desc: "Easy exception handling with the provided error boundary functionality"
         },
@@ -326,7 +326,7 @@ export const stage7score = {
           desc: "Some tooling requires manual setup: TypeScript, CSS pre/post compilers even server hot-reload in a few cases"
         },
         {
-          value: 10,
+          value: 50,
           own: true,
           desc: "Easier to navigate your codebase thanks to colocation across the client/server boundary"
         },
@@ -344,7 +344,7 @@ export const stage7score = {
           desc: "Can utilize the full ecosystem of React development and testing tools"
         },
       ],
-      total: 2710
+      total: 2800
     },
     {
       type: 'CX',

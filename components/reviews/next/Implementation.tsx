@@ -2,7 +2,7 @@ import { ListItem, Flex, Image as ChakraImage, Text } from '@chakra-ui/react'
 import { Paragraph, PostList, Quote } from 'components/blog/PostElements'
 import Image from 'next/image'
 import { stage7score } from 'constants/scores/next'
-import { Code, ExternalLink, ImageContribution, ImageWrapper, ImplementationDescription, SubScore } from 'components/reviews/common'
+import { Code, ExternalLink, ImageContribution, ImageWrapper, ImplementationDescription, InternalLink, SubScore } from 'components/reviews/common'
 
 export default function Implementation() {
   return (
@@ -158,28 +158,40 @@ export default function Implementation() {
         Connect compatible middlewares by implementing a custom pattern <ExternalLink href='https://nextjs.org/docs/api-routes/api-middlewares#connectexpress-middleware-support'>
           documented
         </ExternalLink> in the official docs. However, the community had problems with it. I completily agree that this is a huge step backwards compared to
-        how things work in Express.js and other node servers. This approach is not clean, composable or easy to reuse. So a couple of different solutions emerged.
+        how things work in Express.js and other node servers. The approach is not clean, composable or easy to reuse. So a couple of different solutions emerged.
         <Text mt='25px'>
           One slighlty better pattern is to implement middleware piping as demonstrated in <ExternalLink href='https://giancarlobuomprisco.com/next/middleware-pipes-nextjs'>
             this
-          </ExternalLink> article. The real deal are the packages developed by the community. The most established one is <ExternalLink href='https://github.com/hoangvvo/next-connect'>
+          </ExternalLink> article. The real deal however, are the packages developed by the community. The most established one is <ExternalLink href='https://github.com/hoangvvo/next-connect'>
             next-connect
           </ExternalLink> but <ExternalLink href='https://github.com/neg4n/next-api-compose'>
             there
           </ExternalLink> <ExternalLink href='https://github.com/htunnicliff/next-api-middleware'>
             are
           </ExternalLink> <ExternalLink href='https://github.com/BenjaminWFox/nextjs-middleware-chain'>
-            more
+            alternatives
           </ExternalLink>.
         </Text>
         <Text mt='25px'>
           I have to mention a very interesting library, <ExternalLink href='https://next-runtime.meijer.ws/getting-started/1-introduction'>
             next-runtime
-          </ExternalLink> that tries to bring some of the goodness from Remix.run to the Next.js folks by hijacking <Code>getServerSideProps</Code> to
+          </ExternalLink> that tries to bring some of the goodness from Remix.run to the Next.js world by hijacking <Code>getServerSideProps</Code> to
           offer the benefits of code colocation similar to the <Code>loaders</Code> of that framework.
           I want to point out that some parts of this <ExternalLink href='https://github.com/hoangvvo/next-connect#handlerrunreq-res'>
             can be done
           </ExternalLink> with <i>next-connect</i> as well.
+        </Text>
+        <Text mt='25px'>
+          And we will add the final ingredient to the mix: middleware. I know what you might think, but this is different,
+          it's <Code>_middleware.ts</Code>, <ExternalLink href='https://nextjs.org/docs/advanced-features/middleware'>this</ExternalLink> bad boy.
+          I was really looking forward for this feature to be supported by Next.js. It opens up new possibilities - or at least makes our
+          life much easier - because now we can do request inspection and manipulation with an integrated tool.
+        </Text>
+        <Text mt='25px'>
+          It's also a new possibility for open source authors.
+          We can reinvent middleware-composition but for the native Web API this time.
+          New npm packages might emerge. <i>(next-edge-connect ???)</i> Jokes aside,
+          this is a nice and effective way to handle the usual cross-cutting concerns of web applications. <i>(I already linked the examples in the <InternalLink href='#core-design'>core design</InternalLink> part.)</i>
         </Text>
       </Paragraph>
       <Paragraph minorNext id='styling'>
@@ -269,8 +281,8 @@ export default function Implementation() {
         what's relevan here, they help with standard npm tasks, initial project setup and bundle size analysis quite nicely.
       </Paragraph>
       <Paragraph minorNext id='testing'>
-        <b>Testing</b>: I only found 2 substantial community posts about testing.
-        One from LogRocket showing a real <ExternalLink href='https://blog.logrocket.com/testing-next-js-apps-jest/'>
+        <b>Testing</b>: I could only find 2 posts with some real value about testing.
+        One is from LogRocket, showing a real <ExternalLink href='https://blog.logrocket.com/testing-next-js-apps-jest/'>
           example
         </ExternalLink> of using Jest, and another <ExternalLink href='https://spacejelly.dev/posts/how-to-test-serverless-functions-with-jest-next-js-api-routes/'>
           guide
@@ -295,8 +307,8 @@ export default function Implementation() {
           in this area as well.
         </Text>
       </Paragraph>
-      <Paragraph minorNext id='productivity'>
-        <b>Productivity</b>: Here I will cover <i>miscellaneous</i> factors that help in improving development efficiency,
+      <Paragraph minorNext id='dev-tools'>
+        <b>Development tools</b>: Here I will cover the tools that help in improving development efficiency,
         starting with the much loved TypeScript. It's <ExternalLink href='https://nextjs.org/docs/basic-features/typescript'>
           supported
         </ExternalLink> out-of-the-box, without any hurdles. Just use the <Code>--ts</Code> flag at project initialization or
