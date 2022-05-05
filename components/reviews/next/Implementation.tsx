@@ -185,13 +185,24 @@ export default function Implementation() {
           And we will add the final ingredient to the mix: middleware. I know what you might think, but this is different,
           it's <Code>_middleware.ts</Code>, <ExternalLink href='https://nextjs.org/docs/advanced-features/middleware'>this</ExternalLink> bad boy.
           I was really looking forward for this feature to be supported by Next.js. It opens up new possibilities - or at least makes our
-          life much easier - because now we can do request inspection and manipulation with an integrated tool.
+          life much easier - now we can do request inspection and manipulation with an integrated tool.
         </Text>
         <Text mt='25px'>
           It's also a new possibility for open source authors.
           We can reinvent middleware-composition but for the native Web API this time.
           New npm packages might emerge. <i>(next-edge-connect ???)</i> Jokes aside,
-          this is a nice and effective way to handle the usual cross-cutting concerns of web applications. <i>(I already linked the examples in the <InternalLink href='#core-design'>core design</InternalLink> part.)</i>
+          this is a nice and effective way to handle the usual, cross-cutting concerns of web applications. <i>(I already linked examples in the <InternalLink href='#core-design'>core design</InternalLink> part.)</i>
+        </Text>
+        <Text mt='25px'>
+          As a bonus before we move on, here are more awesome resources I couldn't go past by: A <ExternalLink href='https://giancarlobuomprisco.com/next/protect-next-api-zod'>
+            guide
+          </ExternalLink> to protecting your Next.js APIs with Zod. <ExternalLink href='https://chadalen.com/blog/how-to-use-a-multipart-form-in-nextjs-using-api-routes'>
+            Another one
+          </ExternalLink> about handling multipart forms with API routes. <i>(next-runtime can do the same.)</i> And the official <ExternalLink href='https://vercel.com/docs/concepts/solutions/cron-jobs'>
+            recommendations
+          </ExternalLink> about handling CRON jobs on Vercel. I want to extend that list with <ExternalLink href='https://tryslater.com/#'>
+            Slater
+          </ExternalLink> an upcoming service for doing the same.
         </Text>
       </Paragraph>
       <Paragraph minorNext id='styling'>
@@ -271,7 +282,7 @@ export default function Implementation() {
           rules
         </ExternalLink>. To reap the maximal benefits it provides, avoid Class based components, do not export other values from the component files than React components,
         never use anonymus arrow functions as default exports and keep in mind that every hook will rerun on every refresh.
-        <Quote  >
+        <Quote>
           <>
             Did you know that you can force Fast Refresh to remount components defined in a file by putting the <Code fontSize='1rem'>// @refresh reset</Code> comment
             anywhere inside it? It's super helpful to test onMount animations for example.  
@@ -328,11 +339,15 @@ export default function Implementation() {
             There's a Next.js specific component tree visualizer called <ExternalLink href='https://nexus-js.com'>
               Nexus
             </ExternalLink> that also displays prop drill down and the used rendering mode.
+            Another fantastic tool built for Next.js is <ExternalLink href='https://www.vantagenext.com/'>
+              Vantage
+            </ExternalLink> that integrates Lighthouse performance monitoring into your local development workflow.
           </>
         </Quote>
         <Text mt='25px'>
-          Even more component driven development <ExternalLink href='https://reactcosmos.org/'>tools</ExternalLink> are here
-          to help boosting the software engineers' performance at this stage as well.
+          Even more component driven development tools are here
+          to help boosting the software engineers' performance at this stage,
+          for example: <ExternalLink href='https://reactcosmos.org/'>React Cosmos</ExternalLink> or <ExternalLink href='https://previewjs.com/'>Preview.js</ExternalLink>.
           Any serious project benefits from documenting the codebase, React <ExternalLink href='https://www.docz.site/docs/introduction'>has</ExternalLink> <ExternalLink href='https://github.com/reactjs/react-docgen'>you</ExternalLink> <ExternalLink href='https://react-styleguidist.js.org/docs/documenting/'>covered</ExternalLink> with
           great tools to automate and organize this task.
           To enforce project standards, you can use the baked-in <ExternalLink href='https://eslint.org/'>ESLint</ExternalLink>, add <ExternalLink href='https://prettier.io/'>Prettier</ExternalLink> or

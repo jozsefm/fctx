@@ -1,4 +1,4 @@
-import { ListItem, Flex, Text, UnorderedList, Image as ChakraImage } from '@chakra-ui/react'
+import { ListItem, Flex, Text, UnorderedList, Image as ChakraImage, Box } from '@chakra-ui/react'
 import { Paragraph, PostList } from 'components/blog/PostElements'
 import Image from 'next/image'
 import { stage8score } from 'constants/scores/remix'
@@ -19,25 +19,27 @@ export default function Delivery() {
         The framework itself has very little direct influence over the performance of this stage, however the deployment targets it supports have, a lot.
         Let's take a look at the options:
       </Paragraph>
-      <Paragraph>
-        Next.js by itself supports 3 delivery methods. Static export, using the built-in, or a custom Node.js server. Then there are also specialized
+      <Paragraph minorNext id='delivery-methods'>
+        <b>Delivery methods</b>: Next.js by itself supports 3 way of going to production.
+        Static export, using the built-in, or a custom Node.js server. Then there are also specialized
         hosting providers that take a poor, helpless Next app, splice it open and rearrange its internals to make it work as a serverless application.
         <PostList minor noMb>
           <>
             <ListItem>
+              <Box id='static' position='relative' top='-90px'/>
               <b>Static content</b>: If you can statically export your complete project then your hosting options are nearly unlimited.
               Check this <ExternalLink href='https://www.tnd.dev/tools/hosting-deployment/'>
                 collection
               </ExternalLink> of JAMStack hosting providers by The New Dynamic if you need some ideas.
-              This option has the lowest operational and maintenance costs, as well as the highest default security thanks to the
+              This method has the lowest operational and maintenance costs, as well as the highest default security thanks to the
               low number of dynamic parts. However it simply can't fit every business case.
             </ListItem>
             <ListItem>
+              <Box id='node' position='relative' top='-90px'/>
               <b>Node.js server</b>: You can use the production ready, official server that comes with the framework
               to server your app with the full feature set of Next.js. This is a safe approach considering long-time maintainability.
               You can also customize it and use your own Node.js backend framework which gives you more control over this part but also
               puts extra maintenance responsibility on you.
-              
               <Text mt='10px'>
                 Hosting them works the same and can be done as with any other Node.js server.
                 Here are <ExternalLink href='https://www.codeinwp.com/blog/best-nodejs-hosting/'>
@@ -51,91 +53,54 @@ export default function Delivery() {
               </Text>
             </ListItem>
             <ListItem>
-              <b>Serverless options</b>: This is the most interesting of all the possibilities. You can have "infinite" scalability and
-              "zero" maintenance <i>(sometimes along with a large bill)</i> with this approach.
-              These are huge benefits and with the right providers Next.js can give you just that. I will discuss them separately.
+              <Box id='serverless' position='relative' top='-90px'/>
+              <b>Serverless</b>: This is the most interesting of all the possibilities. You can have "infinite" scalability and
+              "zero" maintenance <i>(sometimes along with a large bill)</i> when adopting this approach.
+              These are huge benefits and with the right providers Next.js can give you just that. We will dive deeper into the pros and cons
+              of each option so let's do this a new paragraph.
             </ListItem>
           </>
         </PostList>
       </Paragraph>
-      <Paragraph>
-        Besides these, the official <ExternalLink href='https://github.com/remix-run/remix/tree/main/packages/create-remix/templates'>CLI</ExternalLink> offers
-        starter templates for:
-        <Flex justify='flex-start' mt='10px'>
-          <UnorderedList pl='0px' ml='30px' mr={ulMr}  spacing={2} lineHeight={1.3} >
+      <Paragraph id='serverless-providers'>
+        <b>Serverless providers</b>: There are 3 main contenders for hosting a Next.js app on a serverless way. Choosing between them
+        is not necessarily easy so I will discuss what kinds of projects works best with each.
+        <PostList minor noMb>
+          <>
             <ListItem>
-              <Text as='span' fontWeight='bold'><ExternalLink href='https://deno.com/deploy'>Deno</ExternalLink></Text>: Famous for its native support for TypeScript
-              and http ES module imports, it's a fast V8 based global serverless deployment target. Its business value is a bit unclear
-              but the high performance it offers, currently for free and some of its technical capabilities can make it a lucrative offering for some projects.
-              <br /> <Text fontSize='0.9rem'>Guides: <ExternalLink href='https://github.com/leon/blog-remix-deno'>1</ExternalLink>, <ExternalLink href='https://github.com/jacob-ebey/deno-remix'>2</ExternalLink></Text>
+              <Box id='vercel' position='relative' top='-90px'/>
+              <ExternalLink href='https://vercel.com/'>Vercel</ExternalLink>:
+              If you can statically export your complete project then your hosting options are nearly unlimited.
+              Check this <ExternalLink href='https://www.tnd.dev/tools/hosting-deployment/'>
+                collection
+              </ExternalLink> of JAMStack hosting providers by The New Dynamic if you need some ideas.
+              This method has the lowest operational and maintenance costs, as well as the highest default security thanks to the
+              low number of dynamic parts. However it simply can't fit every business case.
             </ListItem>
             <ListItem>
-              <Text as='span' fontWeight='bold'><ExternalLink href='https://fly.io/'>Fly</ExternalLink></Text>: Global
-              server deployment for running full stack apps and databases close to the users.
-              Offers greater customization but requires more manual setup and has fewer data centers than many serverless alternatives.
-              <br /> <Text fontSize='0.9rem'>Guides: <ExternalLink href='https://fly.io/docs/getting-started/remix/'>1</ExternalLink>, <ExternalLink href='https://github.com/kentcdodds/kentcdodds.com'>2</ExternalLink></Text>
+              <Box id='netlify' position='relative' top='-90px'/>
+              <ExternalLink href='https://netlify.com/'>Netlify</ExternalLink>:
+              If you can statically export your complete project then your hosting options are nearly unlimited.
+              Check this <ExternalLink href='https://www.tnd.dev/tools/hosting-deployment/'>
+                collection
+              </ExternalLink> of JAMStack hosting providers by The New Dynamic if you need some ideas.
+              This method has the lowest operational and maintenance costs, as well as the highest default security thanks to the
+              low number of dynamic parts. However it simply can't fit every business case.
             </ListItem>
             <ListItem>
-              <Text as='span' fontWeight='bold'><ExternalLink href='https://pages.cloudflare.com/'>Cloudflare Pages:</ExternalLink></Text>: A
-              more streamlined deployment experience for JAMStack projects. It integrates with standard Cloudflare Workers to enable usage of the same serverless powers.
-              If the Cloudflare ecosystem is your thing <i>(Why wouldn't it be? They are great!)</i> this option makes your life easier.
-              <br /> <Text fontSize='0.9rem'>Guides: <ExternalLink href='https://developers.cloudflare.com/pages/framework-guides/remix'>1</ExternalLink></Text>
+              <Box id='aws' position='relative' top='-90px'/>
+              <ExternalLink href='https://aws.amazon.com/'>AWS</ExternalLink>:
+              If you can statically export your complete project then your hosting options are nearly unlimited.
+              Check this <ExternalLink href='https://www.tnd.dev/tools/hosting-deployment/'>
+                collection
+              </ExternalLink> of JAMStack hosting providers by The New Dynamic if you need some ideas.
+              This method has the lowest operational and maintenance costs, as well as the highest default security thanks to the
+              low number of dynamic parts. However it simply can't fit every business case.
             </ListItem>
-          </UnorderedList>
-        </Flex>
+          </>
+        </PostList>
       </Paragraph>
-      <Paragraph minorNext>
-        Through the community Discord, there's support for deploying to:
-        <Flex justify='flex-start' mt='10px'>
-          <UnorderedList pl='0px' ml='30px' mr={ulMr}  spacing={2} lineHeight={1.3} >
-            <ListItem>
-              <Text as='span' fontWeight='bold'><ExternalLink href='https://aws.amazon.com/'>AWS</ExternalLink></Text>: The whole toolset for cloud infrastructure offered by Amazon.
-              As AWS is the de-facto king of IaaS/PaaS I don't have many things to say here. It's likely that this will be one of the most used
-              delivery options for big companies adopting Remix.
-              <br /> <Text fontSize='0.9rem'>Community guides: <ExternalLink href='https://github.com/leifdalan/starter-express/tree/cloudfront-lambda-edge-pulumi/infra'>1</ExternalLink>, <ExternalLink href='https://github.com/m14t/remix-run-apigateway'>2</ExternalLink>, <ExternalLink href='https://github.com/hsiaoa/remix-stackery-starter'>3</ExternalLink>, <ExternalLink href='https://github.com/florianwiech/remix-aws-cdk-example'>4</ExternalLink></Text>
-            </ListItem>
-            <ListItem>
-              <Text as='span' fontWeight='bold'><ExternalLink href='https://azure.microsoft.com/en-us/'>Azure</ExternalLink></Text>: The whole toolset for cloud infrastructure offered by Microsoft.
-              This is the second largest IaaS/PaaS provider after AWS with the main difference being AWS is more open source centric compared to Azure as it has more focus on supporting
-              integration with Microsoft product.
-              <br /> <Text fontSize='0.9rem'>Community guides: <ExternalLink href='https://github.com/mcansh/remix-on-azure'>1</ExternalLink>, <ExternalLink href='https://github.com/garand/remix-azure-docker'>2</ExternalLink>, <ExternalLink href='https://github.com/danielgary/remix-azure-template'>3</ExternalLink></Text>
-            </ListItem>
-            <ListItem>
-              <Text as='span' fontWeight='bold'><ExternalLink href='https://www.electronjs.org/'>Electron</ExternalLink></Text>: The web technology based, cross platform desktop application development framework.
-              If you want to, now you can colocate your Electron main process code with its browser counterpart thanks to the Remix architecture. 
-              <br /> <Text fontSize='0.9rem'>Community guides: <ExternalLink href='https://github.com/itsMapleLeaf/remix-electron'>1</ExternalLink></Text>
-            </ListItem>
-            <ListItem>
-              <Text as='span' fontWeight='bold'><ExternalLink href='https://www.fastly.com/'>Fastly</ExternalLink></Text>: The <i>(very fast)</i> edge computing and content delivery platform.
-              Fastly powers so many major websites it's impossible to cram all in here. If their performance, security and simple pricing model got them
-              adopted at GitHub, Shopify, Stripe, Wired and more, then it might be interesting to most projects.
-              <br /> <Text fontSize='0.9rem'>Community guides: <ExternalLink href='https://github.com/miekapage/remix-with-fastly'>1</ExternalLink>, <ExternalLink href='https://github.com/lorenries/remix-adapter-fastly/'>2</ExternalLink></Text>
-            </ListItem>
-            <ListItem>
-              <Text as='span' fontWeight='bold'><ExternalLink href='https://www.fastify.io/'>Fastify</ExternalLink></Text>: High performance, low overhead Node.js server framework.
-              Well, it's so high performance that it's one of the fastest Node.js servers out there. If speed is your thing, and you need complete control over deployment and infrastructure,
-              this is a good option.
-              <br /> <Text fontSize='0.9rem'>Community guides: <ExternalLink href='https://github.com/kiliman/remix-fastify-app'>1</ExternalLink></Text>
-            </ListItem>
-            <ListItem>
-              <Text as='span' fontWeight='bold'><ExternalLink href='https://firebase.google.com/'>Firebase</ExternalLink></Text>: Google's productivity focused app development and deliver platform.
-              If you want high development speed this Backend as a Service provider got you covered with its integrated solution. However as your business scales it can become costly and hard to migrate from.
-              <br /> <Text fontSize='0.9rem'>Community guides: <ExternalLink href='https://github.com/dbanisimov/remix-firebase-hosted-bundle'>1</ExternalLink>, <ExternalLink href='https://github.com/dbanisimov/remix-firebase-express'>2</ExternalLink>, <ExternalLink href='https://github.com/Matthew-Mallimo/remix-firebase-auth-provider-example'>3</ExternalLink>, <ExternalLink href='https://gist.github.com/TheRealFlyingCoder/80556cb29463ae3d2b424f61e8e5830d'>4</ExternalLink>, <ExternalLink href='https://youtu.be/Kwijy7beeJ0?t=2611'>5</ExternalLink>, <ExternalLink href='https://github.com/ruarfff/spodcast'>6</ExternalLink></Text>
-            </ListItem>
-            <ListItem>
-              <Text as='span' fontWeight='bold'><ExternalLink href='https://cloud.google.com/'>GCP</ExternalLink></Text>: Google Cloud Platform - Your piece of Google's own infrastructure
-              that lets you build, deploy and scale applications, websites and more. If you want a mature solution, or you already invested in the platform, it's a brilliant choice.
-              <br /> <Text fontSize='0.9rem'>Community guides: <ExternalLink href='https://gist.github.com/TheRealFlyingCoder/773bf60f433ccbdbad8c296a99fb3738'>1</ExternalLink></Text>
-            </ListItem>
-            <ListItem>
-              <Text as='span' fontWeight='bold'><ExternalLink href='https://render.com/'>Render</ExternalLink></Text>: A cloud provider similar to Vercel and Netlify but with support for
-              more runtimes and more services like Docker, background workers, CRON jobs and databases. If you want a more integrated solution around your Remix project, this can be
-              what you are looking for.
-              <br /> <Text fontSize='0.9rem'>No extra resources available</Text>
-            </ListItem>
-          </UnorderedList>
-        </Flex>
-      </Paragraph>
+      
       <Paragraph minorNext>
         Just looking at the list proves it without a shadow of a doubt that any project can find its ideal deployment target and -workflow
         when using Remix. This is great for the framework as it boosts adoption, which is great for the developers as it leads to

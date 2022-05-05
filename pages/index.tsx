@@ -38,7 +38,7 @@ const PageWrapper = styled(Flex)`
 
 const indexSEO = {
   title: "Full Context Development - The Next Level of Programming",
-  description: `Master the highest-level of technical decision making. A practical guide to hack profits as a sofware engineer.`,
+  description: `Master the highest-level of technical decision making. A practical guide to hack profits as a software engineer.`,
   canonical: 'https://www.fullcontextdevelopment.com',
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com',

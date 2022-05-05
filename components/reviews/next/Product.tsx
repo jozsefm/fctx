@@ -28,10 +28,13 @@ export default function Product() {
       <Paragraph minorNext id='router-limitations'>
         <b>Router limitations</b>: This is a technical detail which can only become a show-stopper in very few cases, nonetheless it might affect you.
         The built-in, file-based router is not capable of providing "real" client-side dynamic navigation. If your application <b>*really*</b> needs that,
-        then your should look elsewhere.
+        then take a look at <ExternalLink href='https://colinhacks.com/essays/building-a-spa-with-nextjs'>
+          this guide
+        </ExternalLink> showing how to integrate <Code>react-router</Code> with Next.js.
+        If that still doesn't meet your needs, <i>(lack of initial SSR)</i> than it's sadly time to say goodbye to this framework.
         <Text mt='25px'>
-          What does this mean?
-          Next.js either creates the pre-built HTML for a page (SSG) or uses server-side rendering to deliver it. The second option supports
+          What do I mean by the router not supporting SPA navigation?
+          Next.js either creates the pre-built HTML for a page (SSG) or uses server-side rendering to deliver it. The second option can use
           dynamic runtime path parameters, while the first works only with known paths even if those are fetched dynamically during the build step.
           This way you can't deliver "truly" SPA style, dynamic, client-side transitions, only if you use query parameters instead of the URL path, like this:
         </Text>

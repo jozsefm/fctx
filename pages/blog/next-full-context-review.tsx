@@ -135,6 +135,18 @@ const implementationSubs = [
   { name: 'Development tools', href: '#dev-tools' },
   { name: 'IDE support', href: '#ide' },
 ]
+
+const deliverySubs = [
+  { name: 'Methods', href: '#delivery-methods' },
+  { name: 'Static export', href: '#static' },
+  { name: 'Node.js server', href: '#node' },
+  { name: 'Serverless', href: '#serverless' },
+  { name: 'Providers', href: '#serverless-providers' },
+  { name: 'Vercel', href: '#vercel' },
+  { name: 'Netlify', href: '#netlify' },
+  { name: 'AWS', href: '#aws' },
+]
+
 const oplItems = [
   { name: 'observability', href: '#observability' },
   { name: 'Maintenance', href: '#maintenance' },
@@ -196,7 +208,8 @@ const nextToCItems = [
   },
   {
     href: '#delivery',
-    name: 'Stage 8: Delivery'
+    name: 'Stage 8: Delivery',
+    subItems: deliverySubs
   },
   {
     href: '#operation',
@@ -492,7 +505,7 @@ export default function NextReview() {
               @patio11
             </ExternalLink> famously <ExternalLink href='https://www.kalzumeus.com/2011/10/28/dont-call-yourself-a-programmer#:~:text=Engineers%20are%20hired%20to%20create%20business%20value%2C%20not%20to%20program%20things'>
               said
-            </ExternalLink> there are the real goals of sofware engineers.
+            </ExternalLink>, these are the real problems, sofware engineers should ultimately try to solve.
           </Text>
         </Paragraph>
         <PostHeading id='core-design'>
