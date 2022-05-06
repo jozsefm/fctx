@@ -49,7 +49,26 @@ export default function Delivery() {
                 </ExternalLink> of providers, but you can always just containerize it using Docker and deploy to
                 the <ExternalLink href='https://digital.com/best-web-hosting/docker/'>
                   countless
-                </ExternalLink> and <ExternalLink href='https://dockerize.io/'>cheap</ExternalLink> services supporting that.
+                </ExternalLink> services supporting that. I want to highlight two really cheap but high quality
+                options: <ExternalLink href='https://dockerize.io/'>Dockerize</ExternalLink> which claims to be half the price of AWS while offering
+                much faster deplyoment times and <ExternalLink href='https://dokku.com/'>Dokku</ExternalLink> your own, self hostable Heroku powered by Docker.
+              </Text>
+              <Text mt='10px'>
+                There's a special case I really like, deploying on Render the zero DevOps cloud, CDN, CI/CD kind of beast <ExternalLink href='https://render.com/docs/deploy-nextjs-app'>
+                  as a WebService
+                </ExternalLink> that will host your Next.js app on the Node server way but with lots and lots of <ExternalLink href='https://render.com/docs/web-services'>
+                  additional benefits
+                </ExternalLink>.
+              </Text>
+              <Text mt='10px'>
+                <i>Community guides</i>: I found quite a few insightful tutorials about deploying Next.js apps using Docker. If you are looking
+                for help with that, or want to optimize your image I can recommend these articles: A <ExternalLink href='https://itnext.io/frontend-dockerized-build-artifacts-with-nextjs-9463f3da3362'>
+                  basic tutorial
+                </ExternalLink>, another with <ExternalLink href='https://blog.zack.computer/docker-containers-nodejs-nextjs#optimized'>
+                  optimization techniques
+                </ExternalLink> and finally one that also shows how to <ExternalLink href='https://steveholgado.com/nginx-for-nextjs/#nginx'>
+                  set up NGINX
+                </ExternalLink>.
               </Text>
             </ListItem>
             <ListItem>
@@ -70,12 +89,11 @@ export default function Delivery() {
             <ListItem>
               <Box id='vercel' position='relative' top='-90px'/>
               <ExternalLink href='https://vercel.com/'>Vercel</ExternalLink>:
-              If you can statically export your complete project then your hosting options are nearly unlimited.
-              Check this <ExternalLink href='https://www.tnd.dev/tools/hosting-deployment/'>
-                collection
-              </ExternalLink> of JAMStack hosting providers by The New Dynamic if you need some ideas.
-              This method has the lowest operational and maintenance costs, as well as the highest default security thanks to the
-              low number of dynamic parts. However it simply can't fit every business case.
+              The integrated service of the creators of Next.js to build, deploy and operate your web applications with first-class support for this framework.
+              The strength of this platform is the tight integration of the whole CI/CD pipeline with hosting, scaling, serverless compute and CDN services.
+              <Text mt='10px'>
+                Using it with Next.js is frictionless, their CLI even integrates with local development to emulate some of their features on your machine.
+              </Text>
             </ListItem>
             <ListItem>
               <Box id='netlify' position='relative' top='-90px'/>
