@@ -1,16 +1,22 @@
 import {
   Box,
-  Heading,
-  Link,
-  Image,
-  Text,
-  useColorModeValue,
-  LinkBox,
-  LinkOverlay,
+  Heading, Image, Link, LinkBox,
+  LinkOverlay, Text,
+  useColorModeValue
 } from '@chakra-ui/react'
-import { BlogTags } from 'components/blog/BlogTags'
+import styled from '@emotion/styled'
 import { BlogAuthor } from 'components/blog/BlogAuthor'
+import { BlogTags } from 'components/blog/BlogTags'
 import { useCallback, useState } from 'react'
+
+const StyledBox = styled(Box)`
+  &:first-of-type {
+    margin-top: 0;
+  }
+  &:last-of-type {
+    margin-bottom: 100px;
+  }
+`
 
 export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, title, link, date, svg, authorSvg, views, imgBorder = null }) => {
   const imgDataUri = `data:image/svg+xml;base64,${svg}`
@@ -20,7 +26,7 @@ export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, t
   }, [])
 
   return (
-    <Box
+    <StyledBox
       marginTop={{ base: '5', sm: '8' }}
       display='flex'
       flexDirection={{ base: 'column', sm: 'row' }}
@@ -94,6 +100,6 @@ export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, t
         </Text>
         <BlogAuthor name='Joe' date={date} svg={authorSvg} views={views}/>
       </LinkBox >
-    </Box>
+    </StyledBox>
   )
 }

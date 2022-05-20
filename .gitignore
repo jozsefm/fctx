@@ -5,4 +5,4 @@ node_modules/*
 .vscode
 /email/temp.html
 tsconfig.tsbuildinfo
->>>>>>> preview
+yarn-error.log

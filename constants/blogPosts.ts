@@ -1,5 +1,5 @@
 export const POST_TAGS = {
-  launch: ['#personal', '#technical', '#product development'],
+  launch: ['#personal', '#behindthescenes', '#product development'],
   why: ['#full context development', '#software engineering', '#introduction'],
   notCode: ['#full context development', '#technical', '#coding'],
   remix: ['#full context review', '#remix', '#frontend'],
