@@ -4,7 +4,8 @@ import {
   Heading
 } from '@chakra-ui/react'
 import { BlogPost } from 'components/blog/BlogPost'
-import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts'
+import { QuickBit } from 'components/blog/QuickBit'
+import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS, QUICK_BIT_DATES } from 'constants/blogPosts'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 import fs from 'fs'
 import { getBase64Svg } from 'lib/server/getBase64Svg'
@@ -44,8 +45,8 @@ const ArticleList = ({ encodedSvgs }) => {
   return (
     <Flex flexDirection={layoutDir} wrap='wrap' w='100%'>
       <Flex w='100%' mt={marginTops} h='100px' align='center'>
-        <Heading as='h1' w='100%' m='0 0 0 4%' display='flex' alignItems='center' pl='1.4rem'>Full Context Development Blog</Heading>
-        <Heading as='h1' w='35%' maxW='500px' display='flex' alignItems='center' justifyContent='center'>Quick Bits</Heading>
+        <Heading as='h1' w='100%' minW='max(65%, calc(100% - 500px))' maxW='60ch' display='flex' alignItems='center' pl='5.5%'>Full Context Development Blog</Heading>
+        <Heading as='h1' w='100%' maxW='500px' display='flex' alignItems='center' justifyContent='center'>Quick Bits</Heading>
       </Flex>
       <Flex w='100%'>
         <Container w='100%' minW='max(65%, calc(100% - 500px))' minH='100vh' m='0' p='0 4% 0 4%'>
@@ -177,7 +178,14 @@ const ArticleList = ({ encodedSvgs }) => {
             views={POST_VIEWS.launch}
           />
         </Container>
-        <Flex w='35%' maxW='500px' flexDirection={quickBitDir}></Flex>
+        <Flex w='35%' maxW='500px' flexDirection={quickBitDir} align='center'>
+          <QuickBit
+            date={QUICK_BIT_DATES.eastToWest}
+            description='My experience applying to western European software companies as a Hungarian'
+            link='/quick-bits/from-east-to-west-software-engineer'
+            title='From eastern Europe to the West as a Software Engineer'
+          />
+        </Flex>
       </Flex>
     </Flex>
   )

@@ -16,6 +16,11 @@ export const POST_VIEWS = {
   remixVsNext: 0,
 }
 
+export const QUICK_BIT_DATES = {
+  eastToWest: new Date('2022-05-26T00:01:01Z'),
+  endOfInternet: new Date('2022-05-26T00:01:01Z'),
+}
+
 export const POST_DATES = {
   launch: { published: new Date('2021-12-09T00:01:01Z'), lastUpdated: new Date('2022-03-16T00:01:01Z')},
   why: { published: new Date('2021-12-09T00:01:01Z'), lastUpdated: null},

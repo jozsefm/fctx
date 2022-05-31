@@ -307,7 +307,7 @@ export const stage6score = {
         {
           value: 500,
           own: true,
-          desc: "By automatic paged-based code splitting and all the available manual tools, we can deliver top site performance and UX for our customers"
+          desc: "With the automatic paged-based code splitting and all the available manual tools, we can deliver top site performance and UX for our customers"
         },
       ],
       total: 700

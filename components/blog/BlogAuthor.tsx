@@ -1,8 +1,7 @@
 import {
-  Image,
-  Text,
   HStack,
-  Icon,
+  Icon, Image,
+  Text
 } from '@chakra-ui/react';
 import { IoMdEye } from 'react-icons/io';
 
