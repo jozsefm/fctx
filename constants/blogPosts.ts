@@ -19,6 +19,9 @@ export const POST_VIEWS = {
 export const QUICK_BIT_DATES = {
   eastToWest: new Date('2022-05-26T00:01:01Z'),
   endOfInternet: new Date('2022-05-26T00:01:01Z'),
+  taboo: new Date('2022-05-26T00:01:01Z'),
+  remixDirtySecret: new Date('2022-05-26T00:01:01Z'),
+  future: new Date('2022-05-26T00:01:01Z'),
 }
 
 export const POST_DATES = {

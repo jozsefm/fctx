@@ -1,8 +1,8 @@
-import { ListItem, Flex, Image as ChakraImage, Text, Img, chakra, Link } from '@chakra-ui/react'
+import { chakra, Flex, Image as ChakraImage, Img, Link, ListItem, Text } from '@chakra-ui/react'
 import { Paragraph, PostList, Quote } from 'components/blog/PostElements'
-import Image from 'next/image'
+import { Code, ExternalLink, ImageContribution, ImageWrapper, linkHoverStyle, linkTransition, SoftwareDescription, SubScore } from 'components/reviews/common'
 import { stage6score } from 'constants/scores/next'
-import { Code, ExternalLink, ImageContribution, ImageWrapper, linkHoverStyle, linkTransition, SoftwareDescription, SubScore, ulMr } from 'components/reviews/common'
+import Image from 'next/image'
 import Zoom from 'react-medium-image-zoom'
 import 'react-medium-image-zoom/dist/styles.css'
 
@@ -268,6 +268,11 @@ export default function Software() {
               Similarly, utilize the built-in <ExternalLink href='https://nextjs.org/docs/basic-features/image-optimization'>
                 image optimization
               </ExternalLink> tools to minimize asset sizes. 
+            </ListItem>
+            <ListItem>
+              Even the official PageSpeed Insights tool recommends using <ExternalLink href='https://purgecss.com/guides/next.html'>
+                Purge CSS
+              </ExternalLink> for Next.js projects to reduce the size of the delivered stylesheets. 
             </ListItem>
             <ListItem>
               Use the <ExternalLink href='https://nextjs.org/docs/advanced-features/dynamic-import'>

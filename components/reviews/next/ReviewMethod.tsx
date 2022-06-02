@@ -1,10 +1,10 @@
-import { ListItem, Flex, Text, Image } from '@chakra-ui/react'
-import { Paragraph, PostList, Quote } from 'components/blog/PostElements'
-import { Swiper, SwiperSlide } from 'swiper/react'
+import { Flex, Image, ListItem, Text } from '@chakra-ui/react'
+import { Paragraph, PostList } from 'components/blog/PostElements'
 import { Navigation } from 'swiper'
 import 'swiper/css'
 import 'swiper/css/bundle'
 import 'swiper/css/navigation'
+import { Swiper, SwiperSlide } from 'swiper/react'
 import { InternalLink } from '../common'
 
 const swiperModules = [Navigation]
@@ -20,9 +20,9 @@ export default function ReviewMethod() {
   return (
     <>
       <Paragraph minorNext>
-        Long-time, returning readers of the blog <i>(I only publish since a month...)</i> might be bored to read another intro to my method so I decided to
+        Long-time, returning readers of the blog <i>(I only published one review so far...)</i> might be bored to read another intro to my method so I decided to
         pack it up into a more compact format and also leave out the explanations from the rest of the article. Instead I put the descriptions behind
-        toggles, so newcomers can find them while not getting in the way of the OG followers.
+        toggles, so newcomers can find them while not getting in the way of the followers.
       </Paragraph>
       <Flex w='calc(100% - 60px)' mx='30px' sx={sliderWrapSx} boxShadow='xl' border='1px solid #e0e0e0' borderRadius='md' bg={'#f9f9f9'}>
         <Swiper
@@ -101,7 +101,7 @@ export default function ReviewMethod() {
                     is used.
                   </ListItem>
                   <ListItem>
-                    <Text as='span' fontWeight='bold'>Costs</Text>: Costs directly related to technologies/tools like any kind of service or licence fees.
+                    <Text as='span' fontWeight='bold'>Direct Costs</Text>: Costs directly related to technologies/tools like any kind of service or licence fees.
                     There are cost factors in the other elements too, but those are handled separately.
                   </ListItem>
                 </>

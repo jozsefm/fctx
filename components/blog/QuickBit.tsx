@@ -5,11 +5,8 @@ import {
 import styled from '@emotion/styled'
 
 const StyledBox = styled(Box)`
-  &:first-of-type {
-    margin-top: 0;
-  }
-  &:last-of-type {
-    margin-bottom: 100px;
+  &:not(:first-of-type) {
+    margin-top: 25px;
   }
 `
 
@@ -29,7 +26,7 @@ const linkHoverStyle = { textDecoration: 'none' }
 
 export const QuickBit = ({ description, title, link, date }) => {
   return (
-    <>
+    <StyledBox>
       <LinkBox 
         display='flex'
         flexDirection='column'
@@ -63,6 +60,6 @@ export const QuickBit = ({ description, title, link, date }) => {
           On: {date.toLocaleDateString()}
         </Text>
       </LinkBox >
-    </>
+    </StyledBox>
   )
 }

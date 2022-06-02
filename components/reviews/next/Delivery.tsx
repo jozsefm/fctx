@@ -1,8 +1,8 @@
-import { ListItem, Flex, Text, UnorderedList, Image as ChakraImage, Box } from '@chakra-ui/react'
+import { Box, Flex, Image as ChakraImage, ListItem, Text } from '@chakra-ui/react'
 import { Paragraph, PostList } from 'components/blog/PostElements'
-import Image from 'next/image'
+import { DeliveryDescription, ExternalLink, ImageContribution, ImageWrapper, SubScore } from 'components/reviews/common'
 import { stage8score } from 'constants/scores/remix'
-import { DeliveryDescription, ExternalLink, ImageContribution, ImageWrapper, SubScore, ulMr } from 'components/reviews/common'
+import Image from 'next/image'
 
 export default function Delivery() {
   return (
@@ -93,6 +93,26 @@ export default function Delivery() {
               The strength of this platform is the tight integration of the whole CI/CD pipeline with hosting, scaling, serverless compute and CDN services.
               <Text mt='10px'>
                 Using it with Next.js is frictionless, their CLI even integrates with local development to emulate some of their features on your machine.
+              </Text>
+              <Text mt='10px'>
+                <Box id='save-money-on-vercel' position='relative' top='-90px'/>
+                <b>Here are a few tips for fellow Vercel users to reduce usage costs by nearly 10x:</b> Let's start with minimizing the costs of the API handler serverless functions.
+                First of all what influences their bill? It's measured in gigabyte-hours so obviusly 2 things. The running time of the handler and the memory it used. The first part is
+                not something I can give general advice on but the second is a configuration away. The default memory allocated of every handler is 1024mb but you can change it!
+                Use <ExternalLink href='https://vercel.com/docs/concepts/limits/overview#serverless-function-memory'>this</ExternalLink> config parameter to adjust it to a lower value,
+                that will immediately cut back your bills. Be careful tough, the performance of the function is tied to the memory size. What I did to prevent issues was adding
+                the Sematext Logs <ExternalLink href='https://vercel.com/integrations/sematext-logs'>integration</ExternalLink> and checking how much memory the functions really used.
+                Then I also checked to see how do the different memory sizes affected their running times but I didn't see any difference in my case even for the size of 192mb.
+              </Text>
+              <Text mt='10px'>
+                The Next step I took is something not recommended by Vercel. <i>(Even the previous step is not recommended if I remember correctly...)</i>
+                I <ExternalLink href='https://ahmadawais.com/vercel-cloudflare-domain-setup/'>added CloudFlare</ExternalLink> in front of them.
+                For me, the need to manually purge CloudFlare cache after a release is not a problem, but even if it is for you, the ammount of traffic you can save
+                from counting towards your bandwith bill is tremendous. In my case the traffic to origin was cut by 2/3! There goes 2/3 of your traffic expense for free!
+                That's something worth of considering. An especially useful piece of advice I found
+                is <ExternalLink href='https://st4ng.medium.com/how-to-use-next-js-image-optimization-with-cloudflare-569da7b3ddc6'>
+                  Caching webp images with a fallback
+                </ExternalLink>. This article shows you how to cache the auto-generated, otimized images of Next.js in CloudFlare, but still enable a fallback when the cached image formats are not supported by the connecting client.
               </Text>
             </ListItem>
             <ListItem>

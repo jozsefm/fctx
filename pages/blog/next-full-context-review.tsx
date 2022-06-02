@@ -1,15 +1,13 @@
-import { ListItem, Flex, Text, Box, SkeletonText, Img } from '@chakra-ui/react'
-import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts'
-import { PostLayout } from 'components/blog/PostLayout'
+import { Box, Flex, Img, ListItem, SkeletonText, Text } from '@chakra-ui/react'
 import { BlogToC, Paragraph, PostFooter, PostHeading, PostList, Quote } from 'components/blog/PostElements'
-import { NextSeo } from 'next-seo'
-import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { MobileContext } from 'contexts/MobileProvider'
-import RemixAtAGlance from 'components/summaries/RemixSummary'
-import { finalRemixStats, remixScores } from 'constants/scores/remix'
-import dynamic from 'next/dynamic'
+import { PostLayout } from 'components/blog/PostLayout'
 import { Code, ExternalLink } from 'components/reviews/common'
+import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts'
 import { BlogTOCContext } from 'contexts/BlogTOCProvider'
+import { MobileContext } from 'contexts/MobileProvider'
+import { NextSeo } from 'next-seo'
+import dynamic from 'next/dynamic'
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import Zoom from 'react-medium-image-zoom'
 import 'react-medium-image-zoom/dist/styles.css'
 
@@ -143,6 +141,7 @@ const deliverySubs = [
   { name: 'Serverless', href: '#serverless' },
   { name: 'Providers', href: '#serverless-providers' },
   { name: 'Vercel', href: '#vercel' },
+  { name: 'Saving money on Vercel', href: '#save-money-on-vercel' },
   { name: 'Netlify', href: '#netlify' },
   { name: 'AWS', href: '#aws' },
 ]
@@ -487,7 +486,7 @@ export default function NextReview() {
         </PostHeading>
         <Paragraph minorNext>
           In 2022 that's a valid question! With the ammount of post, videos, tutorials, crash courses, even books out there about it, you might wonder,
-          is there anything left that's worth covering? The obvious anwer is yes, there is. You are not reading another one of those
+          is there anything left that's worth covering? The obvious answer is yes, there is. You are not reading another one of those
           shallow introductory posts. Here at the Full Context Development blog, I deliver something different.
           <Text mt='25px'>
             Following a well defined evaluation method, I go from <b>technical</b> details,

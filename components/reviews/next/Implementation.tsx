@@ -1,8 +1,8 @@
-import { ListItem, Flex, Image as ChakraImage, Text } from '@chakra-ui/react'
+import { Flex, Image as ChakraImage, ListItem, Text } from '@chakra-ui/react'
 import { Paragraph, PostList, Quote } from 'components/blog/PostElements'
-import Image from 'next/image'
-import { stage7score } from 'constants/scores/next'
 import { Code, ExternalLink, ImageContribution, ImageWrapper, ImplementationDescription, InternalLink, SubScore } from 'components/reviews/common'
+import { stage7score } from 'constants/scores/next'
+import Image from 'next/image'
 
 export default function Implementation() {
   return (
@@ -183,9 +183,9 @@ export default function Implementation() {
         </Text>
         <Text mt='25px'>
           And we will add the final ingredient to the mix: middleware. I know what you might think, but this is different,
-          it's <Code>_middleware.ts</Code>, <ExternalLink href='https://nextjs.org/docs/advanced-features/middleware'>this</ExternalLink> bad boy.
+          it's <Code>_middleware</Code>, <ExternalLink href='https://nextjs.org/docs/advanced-features/middleware'>this</ExternalLink> bad boy.
           I was really looking forward for this feature to be supported by Next.js. It opens up new possibilities - or at least makes our
-          life much easier - now we can do request inspection and manipulation with an integrated tool.
+          life much easier - now that we can do request inspection and manipulation with an integrated tool.
         </Text>
         <Text mt='25px'>
           It's also a new possibility for open source authors.
