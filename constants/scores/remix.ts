@@ -414,7 +414,7 @@ export const stage8score = {
       type: 'CO',
       scores: [
         {
-          value: 100,
+          value: 500,
           own: true,
           desc: 'Building and deploying a site or app is usually not free. With Remix, you have many options to find a setup that works for you financially'
         },
@@ -424,7 +424,7 @@ export const stage8score = {
           desc: "You don't have to worry about vendor lock-in and excessivly high costs resulting from it - unless you adopt too many host specific features"
         },
       ],
-      total: 200
+      total: 600
     },
   ]
 }

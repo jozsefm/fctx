@@ -1,4 +1,4 @@
-import { Flex, Text, Box, Link, Image as ChakraImage, Icon } from '@chakra-ui/react'
+import { Box, Flex, Icon, Image as ChakraImage, Link, Text } from '@chakra-ui/react'
 import { DescToggle, Paragraph } from 'components/blog/PostElements'
 import NextLink from 'next/link'
 import { BiLinkExternal } from 'react-icons/bi'
@@ -45,7 +45,7 @@ export const InternalLink = ({children, href, newTab = false, color='rgb(86, 134
 
 const whiteSpaceType: any = {
   base: 'auto',
-  xl: 'nowrap'
+  xl: 'auto'
 }
 
 export const ExternalLink = ({ children, href }) => {

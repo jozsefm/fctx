@@ -1,23 +1,23 @@
-import { Flex, Text, Icon, Collapse, useDisclosure, Box, Img, Image as ChakraImage, SkeletonText, Checkbox, Textarea, Input, Button, ButtonGroup, IconButton, UnorderedList, ListItem, chakra, Heading } from '@chakra-ui/react'
+import { Box, Button, ButtonGroup, chakra, Checkbox, Collapse, Flex, Heading, Icon, IconButton, Image as ChakraImage, Img, Input, ListItem, SkeletonText, Text, Textarea, UnorderedList, useDisclosure } from '@chakra-ui/react'
+import { PostHeading, Quote } from 'components/blog/PostElements'
+import Exchange from 'components/codetomoney/Exchange'
 import { ExternalLink, ImageContribution, ImageWrapper, InternalLink } from 'components/reviews/common'
 import { NextSeo } from 'next-seo'
-import { BsCheck2Square, BsInfoCircle, BsListCheck } from 'react-icons/bs'
-import Image from 'next/image'
-import { PostHeading, Quote } from 'components/blog/PostElements'
-import { cloneElement, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
-import { VscAdd, VscCheck, VscNote, VscTrash } from 'react-icons/vsc'
-import { IoIosArrowDown, IoIosArrowUp } from 'react-icons/io'
-import { FiCheckCircle, FiEdit } from 'react-icons/fi'
-import { FaGraduationCap } from 'react-icons/fa'
-import { AiOutlineCode } from 'react-icons/ai'
-import { CgChevronDoubleDownR, CgChevronDoubleUpR, CgCloseO, CgComponents } from 'react-icons/cg'
-import { BiMinus, BiPlus } from 'react-icons/bi'
+import Image from 'next/image'
 import Scrollbars from 'rc-scrollbars'
+import { cloneElement, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { AiOutlineCode } from 'react-icons/ai'
+import { BiMinus, BiPlus } from 'react-icons/bi'
+import { BsCheck2Square, BsInfoCircle, BsListCheck } from 'react-icons/bs'
+import { CgChevronDoubleDownR, CgChevronDoubleUpR, CgCloseO, CgComponents } from 'react-icons/cg'
+import { FaGraduationCap } from 'react-icons/fa'
+import { FiCheckCircle, FiEdit } from 'react-icons/fi'
 import { GiChart } from 'react-icons/gi'
+import { IoIosArrowDown, IoIosArrowUp } from 'react-icons/io'
+import { VscAdd, VscCheck, VscNote, VscTrash } from 'react-icons/vsc'
 import Zoom from 'react-medium-image-zoom'
 import 'react-medium-image-zoom/dist/styles.css'
-import Exchange from 'components/codetomoney/Exchange'
 
 const roadmapSEO = {
   title: "Code To Money Roadmap Guide • Full Context Development",
@@ -634,7 +634,7 @@ export default function CodeToMoneyTool() {
                   <ChakraImage src={`/img/blog/review/co-currency.svg`} />
                 </Flex>
                 <Flex ml='20px' w='calc(100% - 40px)' align='center'>
-                  <Text><b>Costs</b>: Directly affected costs like service fees or purchase of tools, licenses, etc...</Text>
+                  <Text><b>Direct Costs</b>: Directly affected costs like service fees or purchase of tools, licenses, etc...</Text>
                 </Flex>
               </Flex>
             </Flex>

@@ -55,7 +55,7 @@ const ArticleList = ({ encodedSvgs }) => {
             attribution={null}
             title='Remix vs Next - Who Is The King Of React Frameworks?'
             description="
-              The only Remix vs Next comparison you ever needed. Let see how does the battle for the throne of React metaframeworks
+              The only Remix vs Next comparison you ever needed. Let's see how does the battle for the throne of React metaframeworks
               plays out from a Full Context perspective? Will Remix defeat the current champion?
               "
             link='/blog/remix-vs-next-full-context-comparison'
@@ -181,27 +181,27 @@ const ArticleList = ({ encodedSvgs }) => {
         <Flex w='35%' maxW='500px' flexDirection={quickBitDir} align='center'>
           <QuickBit
             date={QUICK_BIT_DATES.taboo}
-            description='I have done a month of full time interviewing and came to an interesting conclusion'
-            link='/quick-bits/software-engineering-interview-taboo'
             title='Breaking a Taboo: Sofware Engineering Interviews Are Only Good For...'
-          />
-          <QuickBit
-            date={QUICK_BIT_DATES.future}
-            description="Lots of things changed during the last few months, here's how they affect the coming year"
-            link='/quick-bits/the-future-of-full-context-software-development-2022'
-            title='The Future of Full Context Sofware Development in 2022'
+            description='I have done a month of full time interviewing and came to an interesting realization'
+            link='/quick-bits/software-engineering-interview-taboo'
           />
           <QuickBit
             date={QUICK_BIT_DATES.eastToWest}
+            title='From Eastern Europe to The West as a Software Engineer'
             description='My experience applying to western European software companies as a Hungarian and a little bit of my life story'
             link='/quick-bits/applying-to-western-european-software-companies-from-eastern-europe'
-            title='From Eastern Europe to The West as a Software Engineer'
+          />
+          <QuickBit
+            date={QUICK_BIT_DATES.future}
+            title='The Future of Full Context Sofware Development in 2022'
+            description="Lots of things changed during the last few months, here's how they affect the future of the product"
+            link='/quick-bits/the-future-of-full-context-software-development-2022'
           />
           <QuickBit
             date={QUICK_BIT_DATES.remixDirtySecret}
-            description="I realized while working on my review that there's something the authors are trying to hide from you"
-            link='/quick-bits/remix-cant-spa'
             title='The Dirty Little Secret Of Remix Run'
+            description="While working on my review I realized there's something the authors are trying to hide from you"
+            link='/quick-bits/remix-cant-spa'
           />
         </Flex>
       </Flex>

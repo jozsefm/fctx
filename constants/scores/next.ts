@@ -428,33 +428,33 @@ export const stage8score = {
       type: 'PR',
       scores: [
         {
-          value: 500,
+          value: 300,
           own: true,
-          desc: 'Existing projects or developers heavily invested in certain cloud providers can most likely integrate Remix into their platform of choice without problems'
+          desc: 'Existing projects can most likely integrate Next.js into their platform of choice easily, with a few major exceptions'
         },
         {
-          value: 500,
+          value: 300,
           own: true,
-          desc: 'New projects can choose from nearly the full range of modern deployment infrastructure to create their most effective setup'
+          desc: 'New projects can choose from a wide range of modern deployment infrastructure to create their most effective setup'
         },
       ],
-      total: 1000
+      total: 600
     },
     {
       type: 'CO',
       scores: [
         {
-          value: 100,
+          value: 500,
           own: true,
-          desc: 'Building and deploying a site or app is usually not free. With Remix, you have many options to find a setup that works for you financially'
+          desc: 'Building and deploying a site or app is usually not free. With Next.js, you have many options to find a setup that works for you financially'
         },
         {
-          value: 100,
+          value: 50,
           own: true,
-          desc: "You don't have to worry about vendor lock-in and excessivly high costs resulting from it - unless you adopt too many host specific features"
+          desc: "You don't have to worry too much about vendor lock-in and excessivly high costs resulting from it - if you go with AWS"
         },
       ],
-      total: 200
+      total: 550
     },
   ]
 }

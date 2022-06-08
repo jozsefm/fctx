@@ -1,11 +1,11 @@
-import { Flex, Text, Image as ChakraImage, UnorderedList, ListItem } from '@chakra-ui/react'
-import { BsCheck2Square, BsListCheck } from 'react-icons/bs'
-import Image from 'next/image'
-import { FaGraduationCap } from 'react-icons/fa'
-import { AiOutlineCode } from 'react-icons/ai'
-import { CgComponents } from 'react-icons/cg'
+import { Flex, Image as ChakraImage, ListItem, Text, UnorderedList } from '@chakra-ui/react'
 import { ImageContribution, ImageWrapper } from 'components/reviews/common'
+import Image from 'next/image'
 import { checkListSx, CurrencyList, evalDir, InfoBox, mapToCheckList, QaList, revCostLineW, revCostMb } from 'pages/code-to-money-roadmap'
+import { AiOutlineCode } from 'react-icons/ai'
+import { BsCheck2Square, BsListCheck } from 'react-icons/bs'
+import { CgComponents } from 'react-icons/cg'
+import { FaGraduationCap } from 'react-icons/fa'
 import { GiChart } from 'react-icons/gi'
 
 const qas = ['SQAs', 'TQAs', 'CQAs', 'PQAs', 'CAPs']
@@ -14,7 +14,7 @@ const currencyTypes = [
   { type: 'Customer Experience', code: 'cx', color: '#f5bc5b' },
   { type: 'Productivity', code: 'pr', color: '#64c769' },
   { type: 'Utilization', code: 'ut', color: '#53329c' },
-  { type: 'Costs', code: 'co', color: '#e75559' },
+  { type: 'Direct Costs', code: 'co', color: '#e75559' },
 ]
 
 const implPoints = [
