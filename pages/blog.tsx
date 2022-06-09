@@ -182,25 +182,25 @@ const ArticleList = ({ encodedSvgs }) => {
           <QuickBit
             date={QUICK_BIT_DATES.taboo}
             title='Breaking a Taboo: Sofware Engineering Interviews Are Only Good For...'
-            description='I have done a month of full time interviewing and came to an interesting realization'
+            description='I have done a month of full time interviewing and came to an interesting realization.'
             link='/quick-bits/software-engineering-interview-taboo'
           />
           <QuickBit
             date={QUICK_BIT_DATES.eastToWest}
             title='From Eastern Europe to The West as a Software Engineer'
-            description='My experience applying to western European software companies as a Hungarian and a little bit of my life story'
+            description='Cultural differences I noticed as a Hungarian while applying to western jobs, including a little bit of my life story.'
             link='/quick-bits/applying-to-western-european-software-companies-from-eastern-europe'
           />
           <QuickBit
             date={QUICK_BIT_DATES.future}
             title='The Future of Full Context Sofware Development in 2022'
-            description="Lots of things changed during the last few months, here's how they affect the future of the product"
+            description="Lots of things changed during the last few months, here's how they affect the future of the product."
             link='/quick-bits/the-future-of-full-context-software-development-2022'
           />
           <QuickBit
             date={QUICK_BIT_DATES.remixDirtySecret}
             title='The Dirty Little Secret Of Remix Run'
-            description="While working on my review I realized there's something the authors are trying to hide from you"
+            description="While working on my review I realized there's something the authors are trying to hide from you."
             link='/quick-bits/remix-cant-spa'
           />
         </Flex>

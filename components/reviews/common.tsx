@@ -82,7 +82,7 @@ export const ImageContribution = ({ children }) => <Text w='100%' mb='5px' mt='8
 export const stageNameMap = {
   BO: 'BUSINESS OPPORTUNITY',
   CX: 'CUSTOMER EXPERIENCE',
-  CO: 'COSTS',
+  CO: 'DIRECT COSTS',
   PR: 'PRODUCTIVITY',
   UT: 'UTILIZATION',
 }
@@ -433,6 +433,36 @@ export const DeliveryDescription = () => {
         failure.
         <Text fontSize='0.9rem' fontStyle='italic'>
           Learn more details here: <InternalLink href='/code-to-money-roadmap#delivery' newTab>Code to Money Roadmap - Stage 8</InternalLink>
+        </Text>
+      </Paragraph>
+    </DescToggle>
+  )
+}
+
+export const OperationDescription = () => {
+  return (
+    <DescToggle mb='10px' pos='relative' left='-5px'>
+      <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
+        This stage is about keeping the product functional for the end users, monitoring its characteristics,
+        detecting and reacting to issues, and offering customer support. We are interested in finding any technical property
+        that influences how well you can perform these activities.
+        <Text fontSize='0.9rem' fontStyle='italic'>
+          Learn more details here: <InternalLink href='/code-to-money-roadmap#operation' newTab>Code to Money Roadmap - Stage 9</InternalLink>
+        </Text>
+      </Paragraph>
+    </DescToggle>
+  )
+}
+
+export const FeedbackDescription = () => {
+  return (
+    <DescToggle mb='10px' pos='relative' left='-5px'>
+      <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
+        The final phase is about collecting technical and user feedback about the usage of the product.
+        The goal is to turn these into actionable insights, learning the best ways to extend or improve the solution.
+        The developer concerns are about how well can we collect and process these data.
+        <Text fontSize='0.9rem' fontStyle='italic'>
+          Learn more details here: <InternalLink href='/code-to-money-roadmap#feedback' newTab>Code to Money Roadmap - Stage 10</InternalLink>
         </Text>
       </Paragraph>
     </DescToggle>

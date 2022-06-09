@@ -146,12 +146,12 @@ const deliverySubs = [
   { name: 'AWS', href: '#aws' },
 ]
 
-const oplItems = [
-  { name: 'observability', href: '#observability' },
+const operationSubs = [
+  { name: 'Observability', href: '#observability' },
   { name: 'Maintenance', href: '#maintenance' },
   { name: 'Customer support', href: '#customer-support' },
 ]
-const fblItems = [
+const feedbackSubs = [
   { name: 'User feedback', href: '#user-feedback' },
   { name: 'Analytics', href: '#analytics' },
   { name: 'User Insights', href: '#user-insights' },
@@ -212,11 +212,13 @@ const nextToCItems = [
   },
   {
     href: '#operation',
-    name: 'Stage 9: Operation'
+    name: 'Stage 9: Operation',
+    subItems: operationSubs
   },
   {
     href: '#feedback',
-    name: 'Stage 10: Feedback'
+    name: 'Stage 10: Feedback',
+    subItems: feedbackSubs
   },
 ]
 
@@ -635,7 +637,6 @@ export default function NextReview() {
           Stage 8: Delivery
         </PostHeading>
         {Delivery}
-        {/*
         <PostHeading id='operation'>
           Stage 9: Operation
         </PostHeading>
@@ -644,6 +645,7 @@ export default function NextReview() {
           Stage 10: Feedback
         </PostHeading>
         {Feedback}
+        {/*
         <PostHeading id='procon'>
           Pros &amp; Cons
         </PostHeading>

@@ -361,7 +361,7 @@ export const stage7score = {
         {
           value: 100,
           own: true,
-          desc: 'The new _middleware allow efficient handling of cross-cutting concerns in an integrated way'
+          desc: 'The new _middleware allows efficient handling of cross-cutting concerns in an integrated way'
         },
         {
           value: 50,
@@ -451,7 +451,7 @@ export const stage8score = {
         {
           value: 50,
           own: true,
-          desc: "You don't have to worry too much about vendor lock-in and excessivly high costs resulting from it - if you go with AWS"
+          desc: "You don't have to worry too much about vendor lock-in and excessivly high costs resulting from it - if you go with a static export, use Node or AWS"
         },
       ],
       total: 550
@@ -467,7 +467,7 @@ export const stage9score = {
       scores: [
         {
           value: 2000,
-          desc: 'You can choose basically any setup or provider to operate and monitor your Remix project. Some can offer tremendous savings on the required dev/ops effort'
+          desc: 'You can choose basically any setup or provider to operate and monitor your Next.js project. Some can offer tremendous savings on the required dev/ops effort'
         },
         {
           value: 500,
@@ -490,11 +490,11 @@ export const stage9score = {
       type: 'CO',
       scores: [
         {
-          value: 500,
+          value: 400,
           desc: 'The wide range of supported ops, maintenance and customer support tools and providers enable you to handpick a setup that fits your budget'
         },
       ],
-      total: 500
+      total: 400
     },
   ]
 }

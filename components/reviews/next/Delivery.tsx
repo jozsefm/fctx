@@ -58,15 +58,19 @@ export default function Delivery() {
                   as a WebService
                 </ExternalLink> that will host your Next.js app on the Node server way but with lots and lots of <ExternalLink href='https://render.com/docs/web-services'>
                   additional benefits
-                </ExternalLink>.
+                </ExternalLink>. I also want to mention a similar platform called <ExternalLink href='https://fly.io/docs/getting-started/node/'>
+                  Fly
+                </ExternalLink> that can effortlessly deploy, <ExternalLink href='https://fly.io/docs/reference/scaling/#autoscaling'>
+                  scale
+                </ExternalLink> and load-balance application servers around the globe, close to the users.
               </Text>
               <Text mt='10px'>
-                <i>Community guides</i>: I found quite a few insightful tutorials about deploying Next.js apps using Docker. If you are looking
+                <b>Docker</b>: I found quite a few insightful tutorials about deploying Next.js apps using Docker. If you are looking
                 for help with that, or want to optimize your image I can recommend these articles: A <ExternalLink href='https://itnext.io/frontend-dockerized-build-artifacts-with-nextjs-9463f3da3362'>
                   basic tutorial
                 </ExternalLink>, another with <ExternalLink href='https://blog.zack.computer/docker-containers-nodejs-nextjs#optimized'>
                   optimization techniques
-                </ExternalLink> and finally one that also shows how to <ExternalLink href='https://steveholgado.com/nginx-for-nextjs/#nginx'>
+                </ExternalLink> and finally one that also shows you how to <ExternalLink href='https://steveholgado.com/nginx-for-nextjs/#nginx'>
                   set up NGINX
                 </ExternalLink>.
               </Text>
@@ -120,7 +124,7 @@ export default function Delivery() {
               </Text>
               <Quote smallM>
                 <>
-                  <b>When to choose Vercel:</b> If you are a huge enterprise where the high costs are acceptable for the level of first-class framework support
+                  <b>When to choose Vercel:</b> If you are a huge enterprise where the high costs are acceptable for the first-class, up-to-date framework support
                   or if you are small enough to fit into the free / pro tier fair use limits.
                 </>
               </Quote>
@@ -210,7 +214,7 @@ export default function Delivery() {
       </Paragraph>
       
       <Paragraph minorNext>
-        In summary, Next.js supports a wide variety of deployment types and it's more than likely that you can find something that's
+        In summary, Next.js supports a wide variety of deployment types and it's more than likely that you can find
         a good match for your project/business needs. However it's a shame there's no support for running it in a serverless way through other
         cloud providers. That's definitely an area with potential for increasing adoption.
         A more in-depth look on the specific business implications of each platform is simply beyond the scope of this review. <i>

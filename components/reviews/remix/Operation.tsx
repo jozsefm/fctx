@@ -1,8 +1,8 @@
-import {  ListItem, Flex, UnorderedList, Image as ChakraImage } from '@chakra-ui/react'
-import { Paragraph} from 'components/blog/PostElements'
-import Image from 'next/image'
-import { stage9score } from 'constants/scores/remix'
+import { Flex, Image as ChakraImage, ListItem, UnorderedList } from '@chakra-ui/react'
+import { Paragraph } from 'components/blog/PostElements'
 import { Code, ExternalLink, ImageContribution, ImageWrapper, SubScore, ulMr } from 'components/reviews/common'
+import { stage9score } from 'constants/scores/remix'
+import Image from 'next/image'
 
 export default function Operation() {
   return (
@@ -115,7 +115,7 @@ export default function Operation() {
               A ton of 1 click integrations with popular 3rd party services
             </ListItem>
             <ListItem>
-              Team management and role base access management
+              Team management and role based access management
             </ListItem>
             <ListItem>
               API protection

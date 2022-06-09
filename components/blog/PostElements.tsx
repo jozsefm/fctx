@@ -1,15 +1,15 @@
-import { Text, Box, Flex, Icon, UnorderedList, useDisclosure, Button, Collapse, ListItem, ListIcon, OrderedList, TextProps } from '@chakra-ui/react'
-import styled from '@emotion/styled'
-import React from 'react'
-import { FaHashtag } from 'react-icons/fa'
-import { ulMr } from 'components/reviews/common'
-import { NewsletterSubscribe } from 'components/NewsletterSubscribe'
 import { ChatIcon } from '@chakra-ui/icons'
-import { createPortal } from 'react-dom'
-import Scrollbars from 'rc-scrollbars'
-import { BiSubdirectoryRight } from 'react-icons/bi'
-import { HiEye, HiEyeOff } from 'react-icons/hi'
+import { Box, Button, Collapse, Flex, Icon, ListIcon, ListItem, OrderedList, Text, TextProps, UnorderedList, useDisclosure } from '@chakra-ui/react'
+import styled from '@emotion/styled'
+import { NewsletterSubscribe } from 'components/NewsletterSubscribe'
+import { ulMr } from 'components/reviews/common'
 import Script from 'next/script'
+import Scrollbars from 'rc-scrollbars'
+import React from 'react'
+import { createPortal } from 'react-dom'
+import { BiSubdirectoryRight } from 'react-icons/bi'
+import { FaHashtag } from 'react-icons/fa'
+import { HiEye, HiEyeOff } from 'react-icons/hi'
 
 const textW90 = {base: '95%', md: '100%'}
 const textP20 = {base: '0 15px', md: '0'}
@@ -109,7 +109,7 @@ export const Paragraph = ({children, display = null, maximalW, minorNext, update
   return (
     <FixCssBug display={display} update={update}>
       {id ? <Box id={id} position='relative' top='-90px'/> : null}
-      <Text textAlign='start' fontSize={paragraphFs} color='#111' lineHeight={paragraphLh} mb={update ? '8px': minorNext ? '40px' : '48px'} w={maximalW ? '100%' : textW90} p={textP20} mx='auto' mt={update ? '8px' : null} _before={update ? getUpdate(update) : null} position={update ? 'relative' : null} {...rest}>{children}</Text>
+      <Text textAlign='start' fontSize={paragraphFs} color='#111' lineHeight={paragraphLh} mb={update ? '8px': minorNext ? '32px' : '48px'} w={maximalW ? '100%' : textW90} p={textP20} mx='auto' mt={update ? '8px' : null} _before={update ? getUpdate(update) : null} position={update ? 'relative' : null} {...rest}>{children}</Text>
     </FixCssBug>
   )
 }

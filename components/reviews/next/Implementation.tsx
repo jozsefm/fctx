@@ -202,7 +202,7 @@ export default function Implementation() {
             recommendations
           </ExternalLink> about handling CRON jobs on Vercel. I want to extend that list with <ExternalLink href='https://tryslater.com/#'>
             Slater
-          </ExternalLink> an upcoming service for doing the same.
+          </ExternalLink> an recently released service for doing the same.
         </Text>
       </Paragraph>
       <Paragraph minorNext id='styling'>
