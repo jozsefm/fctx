@@ -309,9 +309,14 @@ export const FinalScore = ({ data }) => {
   )
 }
 
+const toggleLeft: any = {
+  base: 'calc(15px + 2.5%)',
+  md: '-5px'
+}
+
 export const BusinessIdeaDescription = () => {
   return (
-    <DescToggle mb='10px' pos='relative' left='-5px'>
+    <DescToggle mb='10px' pos='relative' left={toggleLeft}>
       <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
         The main delivery goal of the project. On the most fundamental level, it's a product idea,
         a solution to a real-world problem. In an established project, it means new features and improvements.
@@ -328,7 +333,7 @@ export const BusinessIdeaDescription = () => {
 
 export const StrategyDescription = () => {
   return (
-    <DescToggle mb='10px' pos='relative' left='-5px'>
+    <DescToggle mb='10px' pos='relative' left={toggleLeft}>
       <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
         The middle to long-term goals of the company. We can gain the technically most relevant insights from the strategy level.
         The interesting factors included there are: The specific user types/groups we are targeting and what makes each of them happy.
@@ -345,7 +350,7 @@ export const StrategyDescription = () => {
 
 export const ProductDescription = () => {
   return (
-    <DescToggle mb='10px' pos='relative' left='-5px'>
+    <DescToggle mb='10px' pos='relative' left={toggleLeft}>
       <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
         Researching and defining the high-level goals of product development and the strategic/feature roadmap.
         From the developer perspective, we are interested in finding the technology properties that might constraint what kind of features
@@ -360,7 +365,7 @@ export const ProductDescription = () => {
 
 export const OrganizationDescription = () => {
   return (
-    <DescToggle mb='10px' pos='relative' left='-5px'>
+    <DescToggle mb='10px' pos='relative' left={toggleLeft}>
       <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
         This stage is concerned with the setup of roles and responsibilities inside the company/department/project
         and the breakdown and scheduling of tasks. It's also about the effectiveness and efficiency of the work processes.
@@ -377,9 +382,9 @@ export const OrganizationDescription = () => {
 
 export const DesignDescription = () => {
   return (
-    <DescToggle mb='10px' pos='relative' left='-5px'>
+    <DescToggle mb='10px' pos='relative' left={toggleLeft}>
       <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
-        This stage is about well... designing the look & feel of the product from every relevant aspect.
+        To no surprise, this stage is about designing the look & feel of the product from every relevant aspect.
         The output of this step can include: UI / Visual design, Interaction design, Information architecture and more.
         There really are just 2 related technical concerns of software development. First is tech stack integration with the design tools.
         Second is options to buy vs. build.
@@ -393,7 +398,7 @@ export const DesignDescription = () => {
 
 export const SoftwareDescription = () => {
   return (
-    <DescToggle mb='10px' pos='relative' left='-5px'>
+    <DescToggle mb='10px' pos='relative' left={toggleLeft}>
       <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
         This is the first step where the technical software engineering concerns are on the table.
         Here we are defining the system design, software architecture, project structure, including the tools
@@ -409,7 +414,7 @@ export const SoftwareDescription = () => {
 
 export const ImplementationDescription = () => {
   return (
-    <DescToggle mb='10px' pos='relative' left='-5px'>
+    <DescToggle mb='10px' pos='relative' left={toggleLeft}>
       <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
         This is the stage programmers are the most familiar with, it is about writing and testing the software solution.
         We are interested in how the different aspects of working with a tool influence the overall
@@ -424,7 +429,7 @@ export const ImplementationDescription = () => {
 
 export const DeliveryDescription = () => {
   return (
-    <DescToggle mb='10px' pos='relative' left='-5px'>
+    <DescToggle mb='10px' pos='relative' left={toggleLeft}>
       <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
         At this step the implemented code turns into a usable product, accessible to the end users.
         The result can take many shapes: a new boxed software, an update on a server, a physical product (both hardware and software)
@@ -441,7 +446,7 @@ export const DeliveryDescription = () => {
 
 export const OperationDescription = () => {
   return (
-    <DescToggle mb='10px' pos='relative' left='-5px'>
+    <DescToggle mb='10px' pos='relative' left={toggleLeft}>
       <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
         This stage is about keeping the product functional for the end users, monitoring its characteristics,
         detecting and reacting to issues, and offering customer support. We are interested in finding any technical property
@@ -456,7 +461,7 @@ export const OperationDescription = () => {
 
 export const FeedbackDescription = () => {
   return (
-    <DescToggle mb='10px' pos='relative' left='-5px'>
+    <DescToggle mb='10px' pos='relative' left={toggleLeft}>
       <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
         The final phase is about collecting technical and user feedback about the usage of the product.
         The goal is to turn these into actionable insights, learning the best ways to extend or improve the solution.

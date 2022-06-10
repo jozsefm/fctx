@@ -16,15 +16,49 @@ const sliderWrapSx = {
   '--swiper-navigation-color': 'ínherit'
 }
 
+const sliderWrapW: any = {
+  base: 'calc(100% - 40px)',
+  md: 'calc(100% - 60px)'
+}
+const sliderWrapMx: any = {
+  base: '20px',
+  md: '30px'
+}
+
+const sliderInnerWrapP: any = {
+  base: '15px',
+  md: '30px'
+}
+
+const marketingDir: any = {
+  base: 'column',
+  md: 'row'
+}
+
+const bookImgWidth: any = {
+  base: '100%',
+  md: '40%'
+}
+
+const marketingTextMargin: any = {
+  base: '20px 0 0 0',
+  md: '0 10px 0 0'
+}
+
+const marketingTextW: any = {
+  base: '85%',
+  md: '60%'
+}
+
 export default function ReviewMethod() {
   return (
-    <>
+    <Flex direction='column' w='100%'>
       <Paragraph minorNext>
         Long-time, returning readers of the blog <i>(I only published one review so far...)</i> might be bored to read another intro to my method so I decided to
         pack it up into a more compact format and also leave out the explanations from the rest of the article. Instead I put the descriptions behind
         toggles, so newcomers can find them while not getting in the way of the followers.
       </Paragraph>
-      <Flex w='calc(100% - 60px)' mx='30px' sx={sliderWrapSx} boxShadow='xl' border='1px solid #e0e0e0' borderRadius='md' bg={'#f9f9f9'}>
+      <Flex w={sliderWrapW} mx={sliderWrapMx} sx={sliderWrapSx} boxShadow='xl' border='1px solid #e0e0e0' borderRadius='md' bg={'#f9f9f9'}>
         <Swiper
           className='swiper-wrap'
           navigation={true}
@@ -32,7 +66,7 @@ export default function ReviewMethod() {
           grabCursor={true}
         >
           <SwiperSlide>
-            <Flex direction='column' w='100%' h='auto' p='30px' pb='30px'>
+            <Flex direction='column' w='100%' h='auto' p={sliderInnerWrapP}>
               <Text w='100%' textAlign='center' fontSize={'1.75rem'} fontWeight='500'>
                 The Full Context System
                 <Text as='span' fontSize='1rem' fontWeight='400' ml='10px' pos='relative' top='-2px'>(1/4)</Text>
@@ -182,17 +216,17 @@ export default function ReviewMethod() {
                 align='center'
                 borderRadius='md'
                 border='2px solid #5e7ec7'
+                direction={marketingDir}
               >
-                <Image src='/img/showcase.png' w='40%' ml='25px'/>
+                <Image src='/img/showcase.png' w={bookImgWidth} ml='25px'/>
                 <Text
-                  w='60%'
+                  w={marketingTextW}
                   textAlign='start'
                   color='#0936a7'
                   fontSize={'1rem'}
                   fontWeight='600'
                   fontStyle='italic'
-                  mr='10px'
-                  ml='0px'
+                  m={marketingTextMargin}
                 >
                   Are you interested in learning how to use this system for everyday development work?
                   Then check out the: <InternalLink href='/' newTab color='#29946f' fontWeight='800'>Full Context Sofware Development</InternalLink> online book.
@@ -203,6 +237,6 @@ export default function ReviewMethod() {
 
         </Swiper>
       </Flex>
-    </>
+    </Flex>
   )
 }

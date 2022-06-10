@@ -1,12 +1,12 @@
-import { Flex, Text, Heading, Image, Icon } from '@chakra-ui/react'
-import { useCallback, useContext, useEffect, useState } from 'react'
-import { BackgroundContext } from 'contexts/BackgroundProvider'
+import { Flex, Heading, Icon, Image, Text } from '@chakra-ui/react'
 import { BlogTags } from 'components/blog/BlogTags'
 import { LatestPosts } from 'components/blog/LatestPosts'
-import { IoMdEye } from 'react-icons/io'
+import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { BlogTOCContext } from 'contexts/BlogTOCProvider'
-import { MobileMenuButton } from './MobileMenu'
 import { MobileContext } from 'contexts/MobileProvider'
+import { useCallback, useContext, useEffect, useState } from 'react'
+import { IoMdEye } from 'react-icons/io'
+import { MobileMenuButton } from './MobileMenu'
 
 const contentMt = { base: '0', md: '-30vh', lg: '-30vh' }
 const contentP = { base: 0, md: 12 }
@@ -48,8 +48,15 @@ const contentBorder = {
   base: '6px solid #32b997',
   md: '0'
 }
+
 const contentJustify: any = {
-  base: 'space-evenly', '2xl': 'flex-start'
+  base: 'space-evenly',
+  '2xl': 'flex-start'
+}
+
+const contentMaxW: any = {
+  base: '100%',
+  md: '720px'
 }
 
 export const PostLayout = ({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt, publishDate, updateDate = null, children, emphasis = false, views = null, toc = false }) => {
@@ -209,7 +216,7 @@ export const PostLayout = ({ title, tags, svg, imgSrc, imgSrcSet = null, imgAlt,
                 </> : null}
               </Flex>
             </Flex>
-            <Flex maxW='720px' direction='column' align='flex-start'>
+            <Flex maxW={contentMaxW} direction='column' align='flex-start'>
               {children}
             </Flex>
           </Flex>
