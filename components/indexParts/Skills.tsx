@@ -1,9 +1,9 @@
-import { Flex, Text, Image, Heading, Icon, Link } from '@chakra-ui/react'
+import { Flex, Heading, Icon, Image, Link, Text } from '@chakra-ui/react'
+import { darkTextColorAlpha } from 'constants/styles/commonStyles'
 import { LinkButton } from 'elements/Button'
 import NextLink from 'next/link'
-import { IoBookOutline, IoMapOutline } from 'react-icons/io5'
-import { darkTextColorAlpha } from 'constants/styles/commonStyles'
 import { HiOutlineChevronDoubleDown } from 'react-icons/hi'
+import { IoBookOutline, IoMapOutline } from 'react-icons/io5'
 
 const sloganFontSize = { base: '1.7rem', md: '34px' }
 const bluText = { color: '#5686ff' }
@@ -187,7 +187,7 @@ export default function BelowFold2() {
             lineHeight='1.2'
             letterSpacing='-1px'
           >
-            I will take you to a roundtrip from code to money and teach you <span style={unlikeStyle}>timeless</span> and <span style={unlikeStyle}>technology independent</span> skills
+            I will show you how code turns into money and teach you <span style={unlikeStyle}>timeless</span> and <span style={unlikeStyle}>technology independent</span> skills
             that will stay relevant until the day you retire
           </Text>
         </Flex>
@@ -204,7 +204,7 @@ export default function BelowFold2() {
             </Flex>
           </Flex>
           <Flex w={textW} mt={textMt} mb={textMb} textAlign={textTextA}>
-            <Text color={bluText.color} fontWeight='700' fontSize='1.2rem' ml={textMl} mr={textMr}>How a language, framework, architectural style, coding convention or anything in between will influence the profit made by your project</Text>
+            <Text color={bluText.color} fontWeight='700' fontSize='1.2rem' ml={textMl} mr={textMr}>How a language, framework, architectural style, coding convention or anything in between will influence the profits made by your project</Text>
           </Flex>
         </Flex>
         <Flex w='100%' maxW='1200px' direction={colDir} justify='space-between' align='center' mb='60px'>
@@ -220,7 +220,7 @@ export default function BelowFold2() {
             </Flex>
           </Flex>
           <Flex w={textW} mt={textMt} mb={textMb} textAlign={textTextA}>
-            <Text color={bluText.color} fontWeight='700' fontSize='1.2rem' ml={textMl} mr={textMr}>If changing the tech stack, optimizing application performance, refactoring the codebase or merging the latest pull request is the right thing to do from all perspectives</Text>
+            <Text color={bluText.color} fontWeight='700' fontSize='1.2rem' ml={textMl} mr={textMr}>If changing the tech stack, optimizing application performance, refactoring the codebase or merging the latest pull request will create the type and level of impact you want</Text>
           </Flex>
         </Flex>
         <Flex w='100%' maxW='1200px' direction={colDir} justify='space-between' align='center'>
@@ -269,7 +269,7 @@ export default function BelowFold2() {
             alignItems='center'
           >
             <Image w='40px' h='40px' src={`/img/blog/remix/final/check.svg`} mr='20px' display='inline-block'/>
-            Start greenfield projects with confidence
+            Identify what real value is on all types of projects and deliver it
           </Text>
           <Text
             mt='50px'
@@ -295,13 +295,28 @@ export default function BelowFold2() {
             color='white'
             lineHeight='1.2'
             letterSpacing='-1px'
+            pl='60px'
+            pos='relative'
+          >
+            <Image w='40px' h='40px' src={`/img/blog/remix/final/check.svg`} mr='20px' pos='absolute' left='0px' top='10px'/>
+            Gather the achievements required to proceed in your career
+          </Text>
+          <Text
+            mt='50px'
+            mx={subHMx}
+            textAlign='start'
+            fontSize={benefitListFs}
+            fontWeight='700'
+            color='white'
+            lineHeight='1.2'
+            letterSpacing='-1px'
             display='flex'
             alignItems='center'
             pl='60px'
             pos='relative'
           >
             <Image w='40px' h='40px' src={`/img/blog/remix/final/check.svg`} mr='20px' pos='absolute' left='0px' top='10px'/>
-            See through the hype of the newest trending technologies
+            Understand the impact of your work over the life of users and team mates
           </Text>
           <Text
             mt='50px'
@@ -316,22 +331,7 @@ export default function BelowFold2() {
             pos='relative'
           >
             <Image w='40px' h='40px' src={`/img/blog/remix/final/check.svg`} mr='20px' pos='absolute' left='0px' top='10px'/>
-            Identify the productivity impact of your engineering choices
-          </Text>
-          <Text
-            mt='50px'
-            mx={subHMx}
-            textAlign='start'
-            fontSize={benefitListFs}
-            fontWeight='700'
-            color='white'
-            lineHeight='1.2'
-            letterSpacing='-1px'
-            pl='60px'
-            pos='relative'
-          >
-            <Image w='40px' h='40px' src={`/img/blog/remix/final/check.svg`} mr='20px' pos='absolute' left='0px' top='10px'/>
-            Give more precise and valuable technical advice to friends & family... or your clients
+            Give more precise and valuable technical advice to colleagues or your clients
           </Text>
         </Flex>
         <Flex w='100%' maxW='1200px' direction='column' justify='center' align='center'>

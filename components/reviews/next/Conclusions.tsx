@@ -1,9 +1,6 @@
-import { ListItem, Flex, Text, Img, Button, UnorderedList, Icon } from '@chakra-ui/react'
-import { Paragraph, Quote } from 'components/blog/PostElements'
-import { ExternalLink, ulMr } from 'components/reviews/common'
-import Zoom from 'react-medium-image-zoom'
+import { Paragraph } from 'components/blog/PostElements'
 import 'react-medium-image-zoom/dist/styles.css'
-import { HiOutlineChevronDoubleDown } from 'react-icons/hi'
+import { ExternalLink } from '../common'
 
 const endMb = {
   base: '25px',
@@ -14,62 +11,27 @@ export default function Conclusions() {
   return (
     <>
       <Paragraph minorNext>
-        In summary, Remix is the perfect productivity and customer experience booster for applications targeting a global audience
-        where site loading speeds are business critical and the user interactions involve data directly
-        represented in a database or ephemeral in nature.
-        <Quote>
-          <>
-            Hereby I declare Remix the new "King of CRUD UI". All hail the king!
-            <Text fontStyle='normal' display='inline-block' ml='5px'>🤴</Text>
-          </>
-        </Quote>
-        I would recommend using alternatives for the following cases:
-        <Flex justify='flex-start'>
-          <UnorderedList pl='10px' ml='30px' mr={ulMr} my='15px' spacing={2} lineHeight={1.4}>
-            <ListItem>
-              Fully static sites: <ExternalLink href='https://astro.build'>Astro</ExternalLink> or
-              anything from this <ExternalLink href='https://jamstack.org/generators/'>list</ExternalLink>.
-            </ListItem>
-            <ListItem>
-              The need to utilize client side state management libraries: <ExternalLink href='https://nextjs.org/'>Next.js</ExternalLink> paired
-              with this <ExternalLink href='https://github.com/kirill-konshin/next-redux-wrapper'>library</ExternalLink> in case you also want SSR.
-            </ListItem>
-            <ListItem>
-              Targeting a geographically small location: your choice of FE technologies, standard hosting with Docker support
-              and <ExternalLink href='https://appwrite.io/'>AppWrite</ExternalLink>.
-            </ListItem>s
-          </UnorderedList>
-        </Flex>
+        In summary, Next.js is a buletproof choice for all web projects. It's hard to find any meaningful criticism of it. Of course
+        it won't help with things it was not meant to do like data visualization, animation or other highly interactive stuff. It provides limited help
+        on the backend side. Frameworks such as <ExternalLink href='https://blitzjs.com/'>Blitz.js</ExternalLink> offer way more tools to
+        ease everyday development tasks of that part.
+        It also has <ExternalLink href='https://github.com/vercel/next.js/issues?q=is%3Aissue+is%3Aopen+sort%3Acomments-desc'>
+          more than 1k
+        </ExternalLink> open issues on GitHub but that's a standard ammount for these type of tools. Finally there are certain limitations to its
+        router that can only be solved by using SSR, as you might have learned from the SingleStore post in the Business Opportunity section,
+        combine it with no real need for the rendering modes Next provides you might end up in a similar situation and decide against it.
+        Besides these, I have no other complaints. Contrast it with the
+        best-of-class support by Vercel and the wider community <i>(collaboration with teams at Google and Facebook...)</i>,
+        constant innovation driving state-of-the-art frontend development practices and all the benefits we covered in the review and I believe my conclusion is clearly justified.
+        It makes a lot of financial sense to use it for all but the smallest of projects.
+        It's greatest strength is the level of developer productivity it provides together with significant customer experience improvements.
+        If your product plans for the long run and will <i>(or already had)</i> scale<i>(d)</i> up organization wise it's one of the top frameworks to choose today.
       </Paragraph>
       <Paragraph>
-        With this I conclude the first full context review! How was it? Let me know in the comments! I appreciate any and all feedback as I plan
+        With this I conclude the second ever full context review! How was it? Let me know in the comments! I appreciate any and all feedback as I plan
         to improve the review format for delivering more insights in a more engaging way.
         If you would like to read a similar review of some other technology, let me know that as well. Thanks and keep safe Everyone!
       </Paragraph>
-      <Flex minW='100%' w='100%' p='0 30px' justify='center' direction='column' align='center' mb={endMb}>
-        <Zoom>
-          <Img
-            borderRadius='lg'
-            alt="Agressive muscular Egyptian slave driver tagged Remix is whipping a skinny guy tagged Developers with the quote over the image: Remix is an insanely powerful productivity booster"
-            src="/img/blog/remix/remix-meme.jpg"
-            width="500px"
-          />
-        </Zoom>
-        <Flex w='100%' maxW='500px' justify='flex-end' mt='10px'>
-          <Button
-            bg='transparent'
-            as='a'
-            href='https://twitter.com/intent/tweet?text=pic.twitter.com%2FnD0loS6y26%20%23fullctxdev'
-            target='_blank'
-          >
-            <Img w='auto' h='30px' src='/img/twitter-button.png' />
-            <Text ml='5px' fontSize='0.9rem'>Tweet it</Text>
-          </Button>
-        </Flex>
-        <Flex w='100%' maxW='500px' justify='center'>
-          <Icon color='#4c5e82' fontSize='1.5rem' as={HiOutlineChevronDoubleDown} />
-        </Flex>
-      </Flex>
     </>
   )
 }

@@ -210,7 +210,7 @@ const summaryMinW = {
   lg: '0'
 }
 
-export const Summary = () => {
+export const Summary = ({ recoms }) => {
   return (
     <Flex w={summaryW} minW={summaryMinW} mt='15px'>
       <Flex mr='15px'>
@@ -224,29 +224,29 @@ export const Summary = () => {
             </Flex>
             <Flex W='100%' align='center' mt='15px' justify='space-between'>
               <Flex w='100%' align='center'>
-                <ChakraImage w='40px' h='40px' src={`/img/blog/remix/final/global3.svg`} mr='10px'/>
-                <Text fontWeight='600' fontSize='.8rem'>GLOBAL USER BASE</Text>
+                <ChakraImage w='40px' h='40px' src={recoms[0].src} mr='10px'/>
+                <Text fontWeight='600' fontSize='.8rem'>{recoms[0].desc()}</Text>
               </Flex>
               <ChakraImage w='25px' h='25px' src={`/img/blog/remix/final/check.svg`} ml='15px' />
             </Flex>
             <Flex W='100%' align='center' mt='15px' justify='space-between'>
               <Flex w='100%' align='center'>
-                <ChakraImage w='40px' h='40px' src={`/img/blog/remix/final/server2.svg`} mr='10px'/>
-                <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>DISPLAYED DATA <br /> LIVES ON THE <br /> BACKEND</Text>
+                <ChakraImage w='40px' h='40px' src={recoms[1].src} mr='10px'/>
+                <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>{recoms[1].desc()}</Text>
               </Flex>
               <ChakraImage w='25px' h='25px' src={`/img/blog/remix/final/check.svg`} ml='15px' />
             </Flex>
             <Flex W='100%' align='center' mt='15px' justify='space-between'>
               <Flex w='100%' align='center'>
-                <ChakraImage w='40px' h='40px' src={`/img/blog/remix/final/speed3.svg`} mr='10px'/>
-                <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>PERFORMANCE IS <br /> BUSINESS CRITICAL</Text>
+                <ChakraImage w='40px' h='40px' src={recoms[2].src} mr='10px'/>
+                <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>{recoms[2].desc()}</Text>
               </Flex>
               <ChakraImage w='25px' h='25px' src={`/img/blog/remix/final/check.svg`} ml='15px' />
             </Flex>
             <Flex W='100%' align='center' mt='15px' justify='space-between'>
               <Flex w='100%' align='center'>    
-                <ChakraImage w='40px' h='40px' src={`/img/blog/remix/final/targeted1.svg`} mr='10px'/>
-                <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>DYNAMIC / <br /> PERSONALIZED <br /> CONTENT</Text>
+                <ChakraImage w='40px' h='40px' src={recoms[3].src} mr='10px'/>
+                <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>{recoms[3].desc()}</Text>
               </Flex>
               <ChakraImage w='25px' h='25px' src={`/img/blog/remix/final/check.svg`} ml='15px' />
             </Flex>
@@ -284,10 +284,10 @@ const finScoreDir: any = {
 
 const finScoreP: any = {
   base: '60px 40px 0 10px',
-  sm: '60px 40px 0 40px'
+  sm: '60px 40px 30px 40px'
 }
 
-export const FinalScore = ({ data }) => {
+export const FinalScore = ({ data, recoms }) => {
   return (
     <Flex direction={finScoreDir} fontFamily='Inter,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif' mb='80px' mt='10px' w={scoreW} p={finScoreP} pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' justify='space-between' sx={colGap} mx='auto'>
       <Flex direction={finScoreDir} pos='absolute' pl='70px' top='0' left='0' right='0' bg='#fff4cb' justify='space-between' minH='55px'>
@@ -304,7 +304,7 @@ export const FinalScore = ({ data }) => {
       <ScoreSection data={data.PR} type='PR'/>
       <ScoreSection data={data.UT} type='UT'/>
       <ScoreSection data={data.CO} type='CO' />
-      <Summary />
+      <Summary recoms={recoms}/>
     </Flex>
   )
 }

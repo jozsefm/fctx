@@ -52,7 +52,7 @@ export default function Operation() {
               DDoS protection
             </ListItem>
             <ListItem>
-              CDN
+              CDN (one of the biggest in the world)
             </ListItem>
             <ListItem>
               Built-in Analytics
@@ -112,7 +112,7 @@ export default function Operation() {
       </Paragraph>
       <Paragraph minorNext>
         The high-end setup uses an integrated CI/CD, cloud hosting and compute platform. The serverless providers covered earlier all fit the bill.
-        In general the more you pay for them the less operational effort they require, so this is clear trade-off situation. Where Vercel and Netlify have
+        In general the more you pay for them the less operational effort they require, so this is a clear trade-off situation. Where Vercel and Netlify have
         and edge over AWS from the perspective of this stage is their support for immutable deployments. Those can help a lot
         when you need to roll back changes as something goes wrong eventually.
         In summary, it's highly likely that you can meet all your operational preferences when using Next.js.

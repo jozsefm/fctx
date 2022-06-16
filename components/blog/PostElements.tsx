@@ -240,8 +240,8 @@ export const DescToggle = ({ children, ...rest }) => {
 
   return <Flex borderRadius='lg' direction='column' align='center' justify='flex-start' {...rest}>
     <Text as='button' onClick={onToggle} w='100%'>
-      <Text fontSize={'0.85rem'} display='flex' alignItems='center' justifyContent={'flex-start'} w='150px' textAlign='start' pl='5px' pr='25px' py='1px' bg='#ddd' borderRadius='lg' pos='relative'>
-        <b>Short description</b>
+      <Text fontSize={'0.85rem'} display='flex' alignItems='center' justifyContent={'flex-start'} w='195px' textAlign='start' pl='5px' pr='25px' py='1px' bg='#ddd' borderRadius='lg' pos='relative'>
+        <b>Toggle short description</b>
         <Text fontSize='1rem' fontStyle='italic' display='inlin-block' pos='absolute' right='6px' top='2px'>{isOpen  ? <Icon as={HiEyeOff} /> : <Icon as={HiEye} />}</Text>
       </Text>
     </Text>

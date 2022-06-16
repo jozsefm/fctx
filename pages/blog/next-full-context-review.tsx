@@ -2,7 +2,9 @@ import { Box, Flex, Img, ListItem, SkeletonText, Text } from '@chakra-ui/react'
 import { BlogToC, Paragraph, PostFooter, PostHeading, PostList, Quote } from 'components/blog/PostElements'
 import { PostLayout } from 'components/blog/PostLayout'
 import { Code, ExternalLink } from 'components/reviews/common'
+import NextjsAtAGlance from 'components/summaries/NextjsSummary'
 import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts'
+import { finalNextJsStats, nextjsScores } from 'constants/scores/next'
 import { BlogTOCContext } from 'contexts/BlogTOCProvider'
 import { MobileContext } from 'contexts/MobileProvider'
 import { NextSeo } from 'next-seo'
@@ -220,6 +222,18 @@ const nextToCItems = [
     name: 'Stage 10: Feedback',
     subItems: feedbackSubs
   },
+  {
+    href: '#score',
+    name: 'Final Score'
+  },
+  {
+    href: '#impact',
+    name: 'Business Impact'
+  },
+  {
+    href: '#conclusions',
+    name: 'Conclusions'
+  },
 ]
 
 export default function NextReview() {
@@ -228,8 +242,6 @@ export default function NextReview() {
   const desktopToc = useRef()
   const mobileToc = useRef()
   const [ Meme, setMeme ] = useState(null)
-  const [ RemixRun, setRemixRun ] = useState(null)
-  const [ Framework, setFramework ] = useState(null)
   const [ ReviewMethod, setReviewMethod ] = useState(null)
   const [ BusinessIdea, setBusinessIdea ] = useState(null)
   const [ Strategy, setStrategy ] = useState(null)
@@ -241,7 +253,6 @@ export default function NextReview() {
   const [ Delivery, setDelivery ] = useState(null)
   const [ Operation, setOperation ] = useState(null)
   const [ Feedback, setFeedback ] = useState(null)
-  const [ ProCon, setProCon ] = useState(null)
   const [ Final, setFinal ] = useState(null)
   const [ Impact, setImpact ] = useState(null)
   const [ Conclusions, setConclusions] = useState(null)
@@ -268,28 +279,6 @@ export default function NextReview() {
     )
 
     setMeme(() => <Meme />)
-    
-    const RemixRun = dynamic(
-      () => import('../../components/reviews/next/RemixRun'),
-      { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
-          <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
-        </Flex>,
-        ssr: false
-      },
-    )
-
-    setRemixRun(() => <RemixRun />)
-
-    const Framework = dynamic(
-      () => import('../../components/reviews/next/Framework'),
-      { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
-          <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
-        </Flex>,
-        ssr: false
-      },
-    )
-
-    setFramework(() => <Framework />)
 
     const ReviewMethod = dynamic(
       () => import('../../components/reviews/next/ReviewMethod'),
@@ -423,17 +412,6 @@ export default function NextReview() {
 
     setFeedback(() => <Feedback />)
 
-    const ProCon = dynamic(
-      () => import('../../components/reviews/next/ProCon'),
-      { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
-          <SkeletonText mt='4' noOfLines={4} spacing='4' width='35%' />
-        </Flex>,
-        ssr: false
-      },
-    )
-
-    setProCon(() => <ProCon />)
-
     const Final = dynamic(
       () => import('../../components/reviews/next/Final'),
       { loading: () => <Flex w='100%' align='center' justify='center' mb='100px'>
@@ -502,14 +480,15 @@ export default function NextReview() {
             that will influence the financial performance of your software, short-, mid- and long-term.
             These are the factors you should get right on a Next.js project in order to maximize profits.
             I will put the influence of Next over this area into numbers and show you the exact business metrics and mechanism how it leads to
-            increased revenue and reduced costs. As Patrick McKenzie <ExternalLink href='https://twitter.com/patio11'>
+            increased revenue and reduced costs. Why? As Patrick McKenzie <ExternalLink href='https://twitter.com/patio11'>
               @patio11
             </ExternalLink> famously <ExternalLink href='https://www.kalzumeus.com/2011/10/28/dont-call-yourself-a-programmer#:~:text=Engineers%20are%20hired%20to%20create%20business%20value%2C%20not%20to%20program%20things'>
               said
             </ExternalLink>, these are the real problems, sofware engineers should ultimately try to solve.
           </Text>
         </Paragraph>
-        <PostHeading id='core-design'>
+        <NextjsAtAGlance scores={nextjsScores} total={finalNextJsStats} />
+        <PostHeading id='core-design' mt='45px'>
           The core design of Next.js
         </PostHeading>
         <Paragraph minorNext>
@@ -645,23 +624,19 @@ export default function NextReview() {
           Stage 10: Feedback
         </PostHeading>
         {Feedback}
-        {/*
-        <PostHeading id='procon'>
-          Pros &amp; Cons
-        </PostHeading>
-        {ProCon}
         <PostHeading id='score'>
           Final Score
         </PostHeading>
         {Final}
+        
         <PostHeading id='impact'>
           Business Impact
-        </PostHeading> */}
-        {/* {Impact} */}
-        {/* <PostHeading id='conclusions' mt='25px'>
+        </PostHeading>
+        {Impact}
+        <PostHeading id='conclusions' mt='25px'>
           Conclusions
         </PostHeading>
-        {Conclusions} */}
+        {Conclusions}
         <PostFooter />
       </>
     </PostLayout>

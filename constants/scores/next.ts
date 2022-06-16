@@ -558,9 +558,9 @@ const baseStat = {
   ownCount: 0,
 }
 
-export const remixScores = [stage1score, stage2score, stage3score, stage4score, stage5score, stage6score, stage7score, stage8score, stage9score, stage10score]
+export const nextjsScores = [stage1score, stage2score, stage3score, stage4score, stage5score, stage6score, stage7score, stage8score, stage9score, stage10score]
 
-export const finalRemixStats = remixScores.reduce((totalStats, stageScores) => {
+export const finalNextJsStats = nextjsScores.reduce((totalStats, stageScores) => {
   const combinedStats = stageScores.results
     .reduce((currentStats, result, i) => {
 

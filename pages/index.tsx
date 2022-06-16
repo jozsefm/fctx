@@ -1,20 +1,20 @@
-import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { Flex, Heading, Text, Box, SkeletonText, Image } from '@chakra-ui/react'
+import { Box, Flex, Heading, Image, SkeletonText, Text } from '@chakra-ui/react'
 import styled from '@emotion/styled'
-import { UserContext } from 'contexts/UserProvider'
-import { BackgroundContext } from 'contexts/BackgroundProvider'
-import { Fade } from 'react-awesome-reveal'
-import { NextSeo } from 'next-seo'
 import TopBackground from 'components/TopBackground'
-import { useRouter } from 'next/router'
-import dynamic from 'next/dynamic'
-import { carouselText, sloganFontSize } from 'constants/styles/indexStyles'
 import { darkTextColor } from 'constants/styles/commonStyles'
-import { Swiper, SwiperSlide } from 'swiper/react'
+import { carouselText, sloganFontSize } from 'constants/styles/indexStyles'
+import { BackgroundContext } from 'contexts/BackgroundProvider'
+import { UserContext } from 'contexts/UserProvider'
+import { NextSeo } from 'next-seo'
+import dynamic from 'next/dynamic'
+import { useRouter } from 'next/router'
+import { useCallback, useContext, useEffect, useState } from 'react'
+import { Fade } from 'react-awesome-reveal'
 import { Autoplay, Navigation } from 'swiper'
 import 'swiper/css'
 import 'swiper/css/bundle'
 import 'swiper/css/navigation'
+import { Swiper, SwiperSlide } from 'swiper/react'
 
 const fontSizes = ['2.7rem', '2.9rem', '65px', '80px']
 const headingLh = ['2.8rem', '3.1rem', '68px', '83px']
@@ -217,7 +217,7 @@ export default function Index() {
               as='h2'
               letterSpacing='-0.5px'
             >
-              Here developers 👨‍💻 can master essential skills to boost 🚀 their programming career that's not covered anywhere else. 💯 <br /> Learn to:
+              You mastered coding, landed the dream job, but to proceed further you are expected to <u>deliver <b>value</b> and create <b>impact</b></u>. <br /> Nobody taught you how to do that. <br /> Until now! Learn to:
             </Text>
             <Fade direction='left' delay={100} triggerOnce className='fader'>
               <Flex w='100%' mb='50px' pos='relative'>
@@ -260,7 +260,7 @@ export default function Index() {
                   </SwiperSlide>
                   <SwiperSlide>
                     <SliderText>
-                     <><span style={carouselText}>Design software</span> like a <span style={carouselText}>Tech Lead</span> at a Fortune 1000 company</>
+                     <><span style={carouselText}>Design software</span> like a <span style={carouselText}>Tech Lead</span> at a Fortune 500 company</>
                     </SliderText>
                   </SwiperSlide>
                 </Swiper>

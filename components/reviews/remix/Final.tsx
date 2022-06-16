@@ -1,6 +1,25 @@
 import { Paragraph } from 'components/blog/PostElements'
-import { finalRemixStats } from 'constants/scores/remix'
 import { FinalScore, InternalLink } from 'components/reviews/common'
+import { finalRemixStats } from 'constants/scores/remix'
+
+const remixRecommendations = [
+  {
+    src: '/img/blog/remix/final/global3.svg',
+    desc: () => 'GLOBAL USER BASE'
+  },
+  {
+    src: '/img/blog/remix/final/server2.svg',
+    desc: () => <>DISPLAYED DATA <br /> LIVES ON THE <br /> BACKEND</>,
+  },
+  {
+    src: '/img/blog/remix/final/speed3.svg',
+    desc: () => <>PERFORMANCE IS <br /> BUSINESS CRITICAL</>
+  },
+  {
+    src: '/img/blog/remix/final/targeted1.svg',
+    desc: () => <>DYNAMIC / <br /> PERSONALIZED <br /> CONTENT</>
+  },
+]
 
 export default function Final() {
   return (
@@ -12,7 +31,7 @@ export default function Final() {
         and platform benefits are excluded from this value. There are some basic statistics
         for every element of the Financial API to offer more context and clarify how Remix does in each area.
       </Paragraph>
-      <FinalScore data={finalRemixStats} />
+      <FinalScore data={finalRemixStats} recoms={remixRecommendations}/>
       <Paragraph minorNext>
         <b>Interpretation</b>: So what's the meaning of all this? The higher total impact a tool has, the more business / financial
         benefits it delivers. Separating the own score of a technology is useful for comparison between tools. The
