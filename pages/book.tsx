@@ -1,10 +1,10 @@
-import { useContext, useMemo } from 'react'
 import { Flex, Heading, Text } from '@chakra-ui/react'
-import { UserContext } from 'contexts/UserProvider'
+import { ChapterOverview } from 'components/book/ChapterOverview'
 import { FlexGrid } from 'components/FlexGrid'
 import { navConfig } from 'constants/pageIds'
-import { ChapterOverview } from 'components/book/ChapterOverview'
+import { UserContext } from 'contexts/UserProvider'
 import { NextSeo } from 'next-seo'
+import { useContext, useMemo } from 'react'
       
 const bookSEO = {
   title: "Book Overview • Full Context Development",
@@ -64,7 +64,7 @@ export default function BookOverview() {
         mb='15px'
         mt='15px'
       >
-        Full Context Sofware Development Book
+        Full Context Software Development Book
       </Heading>
       <Text
         fontSize={sloganFs}

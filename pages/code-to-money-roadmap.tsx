@@ -879,7 +879,7 @@ export default function CodeToMoneyTool() {
                 </>
               </Exchange>
               <PostHeading id='software' mt={stageMt} maximalW>
-                Stage 6: Sofware Design
+                Stage 6: Software Design
               </PostHeading>
               {softwareWithScoreUpdater}
               <PostHeading id='implementation' mt={stageMt} maximalW>

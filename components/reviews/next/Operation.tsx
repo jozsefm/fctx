@@ -44,7 +44,7 @@ export default function Operation() {
         The least-effort-necessary case is deploying a Next.js project as static files. You can check all the options linked in the <InternalLink href='#static'>
           operation stage
         </InternalLink>. Many of them offer tools for common maintenance needs. I also want to highlight what I consider the best of the bunch: <ExternalLink href='https://pages.cloudflare.com/'>
-          Cludflare Pages
+          Cloudflare Pages
         </ExternalLink>, the value that the whole set of Cloudflare services provide are simply unmatched. To back my words, here's a list of my favourite features:
         <Flex justify='flex-start' mt='32px'>
           <UnorderedList pl='0px' ml='30px' mr={ulMr} spacing={2} lineHeight={1.3} >

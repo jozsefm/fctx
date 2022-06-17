@@ -1,8 +1,8 @@
-import { Flex, Image as ChakraImage, Img, chakra, Link, Text } from '@chakra-ui/react'
-import { DescToggle, Paragraph } from 'components/blog/PostElements'
-import Image from 'next/image'
+import { chakra, Flex, Image as ChakraImage, Img, Link, Text } from '@chakra-ui/react'
+import { Paragraph } from 'components/blog/PostElements'
+import { BusinessIdeaDescription, Code, ExternalLink, ImageContribution, ImageWrapper, linkHoverStyle, linkTransition, SubScore } from 'components/reviews/common'
 import { stage1score } from 'constants/scores/next'
-import { BusinessIdeaDescription, Code, ExternalLink, ImageContribution, ImageWrapper, InternalLink, linkHoverStyle, linkTransition, SubScore } from 'components/reviews/common'
+import Image from 'next/image'
 import Zoom from 'react-medium-image-zoom'
 import 'react-medium-image-zoom/dist/styles.css'
 
@@ -18,20 +18,20 @@ export default function BusinessIdea() {
       <ImageContribution>Photo by <a href="https://unsplash.com/@flo_?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Floriane Vita</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
       <BusinessIdeaDescription />
       <Paragraph minorNext>
-        This stage is more of a formalty than useful information as Next.js is a well known technology.
-        The capabilities to meet the requirements of this phase however are major contributors in a tool's final score,
+        This stage is more of a formality than useful information as Next.js is a well-known technology.
+        The capabilities to meet the requirements of this phase, however, are major contributors in a tool's final score,
         so let's get over this quickly and dive into the more interesting parts.
       </Paragraph>
       <Paragraph minorNext>
         Next.js is a React metaframework used to deliver full-stack web- apps or sites.
-        You could definitely use it as an "API only" server but it's not made for that use-case.
+        You could, in-theory, use it as an "API only" server, but it's not made for that use-case.
         It's capable of providing the basic business opportunity for any web-based project.
       </Paragraph>
       <Paragraph minorNext>
         Where it doesn't give you any specialized help are projects that focus on more than HTML content.
         Think in-browser games, data visualization or applications with lots of client-side logic like spreadsheet or rich text editors.
         Another out-of-focus area is purely backend products. Good examples are API-as-a-service businesses like Stripe, Cloudinary, etc... 
-        This is not a criticism of the framework, it's just defining its scope. Plus, this is in-line with the standard
+        This is not a criticism of the framework, it's just defining its scope. Plus, this is in line with the standard
         feature set of the frameworks in its category.
       </Paragraph>
       <Paragraph minorNext>
@@ -41,7 +41,7 @@ export default function BusinessIdea() {
         even if otherwise all the site is a landing page.
       </Paragraph>
       <Paragraph minorNext>
-        It's architecture is also a good fit for apps mostly behind authentication where you have to ensure each
+        Its architecture is also a good fit for apps mostly behind authentication where you have to ensure each
         page view is done by a logged in user. As Next.js offers you full control over the <Code>&lt;head&gt;</Code> tag
         and can generate static pages, you are all set to deliver SEO optimized products with it.
       </Paragraph>
@@ -52,7 +52,7 @@ export default function BusinessIdea() {
       <Paragraph minorNext id='web-complexity'>
         <b>The complexity scale</b>: This is my list to define and categorize the different types of
         web projects and describe what a given technology can support. We will map the capabilities of Next.js on it soon.
-        It's quite big in size so consider <Link
+        It's quite big in size, so consider <Link
           href='/img/blog/review/web-complexity-scale.png'
           download='web-complexity-scale.png'
           aria-label='Directly download the web project complexity image'
@@ -84,9 +84,9 @@ export default function BusinessIdea() {
         </chakra.figure>
       </Flex>
       <Paragraph minorNext id='complexity-distribution'>
-        <b>The web complexity distribution</b>: I don't have hard facts to back this up but
-        I'm quite sure the real proportions are not far off. This is helful to understand not just the type
-        but the ammount of projects that are supported by a technology
+        <b>The web complexity distribution</b>: I don't have hard facts to back this up, but
+        I'm quite sure the real proportions are not far off. This is helpful to understand not just the type
+        but the amount of projects that are supported by a technology.
         You can download it <Link
           href='/img/blog/review/distribution.png'
           download='distribution.png'
@@ -118,7 +118,7 @@ export default function BusinessIdea() {
         </chakra.figure>
       </Flex>
       <Paragraph minorNext id='capability'>
-        <b>Next.js on the scale</b>: This is how I see the match of the framework for the whole range of possible projects. <i>(Explanations are below the image)</i>
+        <b>Next.js on the scale</b>: This is how I see the match of the framework for the whole range of possible projects. <i>(Reasoning comes after the image)</i>
       </Paragraph>
       <Flex w='100%' justify='center' mb='40px'>
         <Zoom>
@@ -133,18 +133,18 @@ export default function BusinessIdea() {
       <Paragraph minorNext>
         The real questions you might have are about Level 3 and Level 4. Or am I wrong? Let me know.
         Level 3 is mostly gray not because it's impossible to write MS Office and Slack using Next.js but simply
-        because the SSR, SSG and the numberous optimizations done by the framework are not really solving the main problems
+        because the SSR, SSG and the numerous optimizations done by the framework are not really solving the fundamental problems
         that make developing heavy SPAs
-        hard. <i>(Here's an examples from <ExternalLink href='https://www.singlestore.com/blog/moving-from-next-js/'>SingleStore</ExternalLink>.)</i> Also
+        hard. <i>(Here's an example from <ExternalLink href='https://www.singlestore.com/blog/moving-from-next-js/'>SingleStore</ExternalLink>.)</i> Also,
         there are other frameworks that can create smaller bundles
         and have better performance than what React delivers. <i>(cough... cough... Svelte... cough...)</i>
       </Paragraph>
       <Paragraph minorNext >
-        Level 4 is less of a surprise I guess, the main problem here is that Next.js takes on too much responsibility and hides away those concerns from the developers.
-        For world-class products you need <Text as='span' fontWeight='bold'>total control</Text> over every aspect of your work.
+        Level 4 is less of a surprise, I guess. The key problem here is that Next.js takes on too much responsibility and hides away those concerns from the developers.
+        For world-class products, you need <Text as='span' fontWeight='bold'>total control</Text> over every aspect of your work.
         It's no wonder that Big Tech companies buy and operate their own infrastructure, develop their own programming languages, frameworks
         and even their CI/CD pipelines.
-        They need to be able to tweak every aspect of the final product including the development and delivery processes, which is not possible with these kinds of frameworks.
+        They need to be able to tweak every aspect of the final product, including the development and delivery processes, which is not possible with these kinds of frameworks.
       </Paragraph>
       <SubScore data={stage1score}/>
     </>

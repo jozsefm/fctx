@@ -20,7 +20,7 @@ const currencyTypes = [
 const prodPoints = [
   () => <>Identify the existing/possible integrations between the tech stack and the design tools that help to increase the efficiency of the process.</>,
   () => <>Are there related organizational units where similar work is done? Can you reuse or integrate their components? Are the tech stacks compatible to allow it? If not would it be worth the effort to align them?</>,
-  () => <>Build vs buy. Identify the cases when it's better to simply use/buy a premade component library, design system, template or a visual design. It's a collaborative question for development and design.</>,
+  () => <>Build vs buy. Identify the cases when it's better to simply use/buy a pre-made component library, design system, template or a visual design. It's a collaborative question for development and design.</>,
 ]
 
 export default function Design({ updateScore = null}) {
@@ -100,7 +100,7 @@ export default function Design({ updateScore = null}) {
           <Flex direction='column' w={revCostLineW} justify='flex-start'>
             <Text fontWeight='bold'>Costs</Text>
             <Text>
-              Shoul we build a custom design system or buy premade designs?<br />
+              Shoul we build a custom design system or buy pre-made designs?<br />
               Your insights are needed to do the cost/benefit evaluation as a developer
               can offer alternative technical solutions based on the tech-stack or system capabilities to reduce costs.
             </Text>

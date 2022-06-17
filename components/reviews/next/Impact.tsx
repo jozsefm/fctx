@@ -149,7 +149,7 @@ const setupChart = (charter, total = 0) => {
 
     charter.chart.titles.template.fontSize = 18;
     charter.chart.titles.template.paddingBottom = 10;
-    charter.chart.titles.create().text = "Remix: Business Impact Analysis";
+    charter.chart.titles.create().text = "Next.js: Business Impact Analysis";
 
     charter.chart.nodes.template.cursorOverStyle = am4core.MouseCursorStyle.pointer;
     charter.chart.nodes.template.readerTitle = "Click to show/hide or drag to rearrange";
@@ -201,7 +201,7 @@ export default function Impact() {
       <Paragraph minorNext>
         <b>How does this work?</b> The graph is weighted. It starts by dividing the total score of each type by the number of
         second-level factors they are connected to and propagates the resulting value until reaching the last elements where they accumulate.
-        This shows the generally expected financial impact of Remix. There are checks at each new connection to cap the passed on
+        This shows the generally expected financial impact of Next.js. There are checks at each new connection to cap the passed on
         value based on the real world impact of the next step. This ensures that the final values are realistic.
       </Paragraph>
       <Paragraph>

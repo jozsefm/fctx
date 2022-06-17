@@ -18,7 +18,7 @@ export default function Implementation() {
       <Paragraph minorNext>
         Next.js is the staple of an established frontend framework with huge focus on DX. It offers best-in-class support
         for nearly every aspect of software development. Why do these factors matter
-        in judging the business effects of Next.js? Each of them influences the development speed, either for a limited ammount of time /
+        in judging the business effects of Next.js? Each of them influences the development speed, either for a limited amount of time /
         under some special circumstances or in general. That in turin will influence project costs, customer satisfaction, possibly
         product market fit and more metrics highlighted at the end of the review. Stive to use as much of the
         resources provided for the framework as possible to maximize your productivity. Let's see the details.
@@ -69,7 +69,7 @@ export default function Implementation() {
         </Text>
       </Paragraph>
       <Paragraph minorNext id='learning'>
-        <b>Learning material</b>: You have access to an enormous ammount of free and paid training material. For starters
+        <b>Learning material</b>: You have access to an enormous amount of free and paid training material. For starters
         there are <ExternalLink href='https://www.youtube.com/results?search_query=nextjs&sp=CAM%253D'>
           YouTube series
         </ExternalLink> and standalone videos covering everything Next.js.
@@ -290,6 +290,15 @@ export default function Implementation() {
         </Quote>
         The other main components of the local dev experience are the CLI tools that come with the framework. They are already covered so to only mention
         what's relevan here, they help with standard npm tasks, initial project setup and bundle size analysis quite nicely.
+        <Text mt='25px'>
+          The last relevant feature of Next.js is the <ExternalLink href='https://nextjs.org/docs/advanced-features/preview-mode'>
+            preview mode
+          </ExternalLink>, which helps you speed up working with SSG pages that are based on dynamic content from a CMS by completely bypassing the static generation.
+          Of course its goal <i>(as the name says)</i> is to make checking draft content faster so it's not necessarily helping with dev work, but it depends on
+          the role and tasks, so I wanted to mention it here.
+
+        </Text>
+
       </Paragraph>
       <Paragraph minorNext id='testing'>
         <b>Testing</b>: I could only find 2 posts with some real value about testing.
@@ -299,7 +308,7 @@ export default function Implementation() {
           guide
         </ExternalLink> about testing serverless functions aka API Routes. I also noticed an interesting trend.
         Some articles, which I'm not going to point out, are straight up rip-offs of the official testing docs. What a cheap move guys...
-        Instead of pretending I cooked up some exciting new content, I will simply refer you to the resources made by the framework creators:
+        So instead of pretending I cooked up some exciting new content, I will simply refer you to the resources made by the framework creators:
         <Text mt='25px'>
           The whole spectrum of testing is well supported from <ExternalLink href='https://nextjs.org/docs/testing#jest-and-react-testing-library'>
             unit testing

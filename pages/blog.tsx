@@ -181,7 +181,7 @@ const ArticleList = ({ encodedSvgs }) => {
         <Flex w='35%' maxW='500px' flexDirection={quickBitDir} align='center'>
           <QuickBit
             date={QUICK_BIT_DATES.taboo}
-            title='Breaking a Taboo: Sofware Engineering Interviews Are Only Good For...'
+            title='Breaking a Taboo: Software Engineering Interviews Are Only Good For...'
             description='I have done a month of full time interviewing and came to an interesting realization.'
             link='/quick-bits/software-engineering-interview-taboo'
           />
@@ -193,7 +193,7 @@ const ArticleList = ({ encodedSvgs }) => {
           />
           <QuickBit
             date={QUICK_BIT_DATES.future}
-            title='The Future of Full Context Sofware Development in 2022'
+            title='The Future of Full Context Software Development in 2022'
             description="Lots of things changed during the last few months, here's how they affect the future of the product."
             link='/quick-bits/the-future-of-full-context-software-development-2022'
           />

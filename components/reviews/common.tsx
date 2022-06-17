@@ -318,11 +318,12 @@ export const BusinessIdeaDescription = () => {
   return (
     <DescToggle mb='10px' pos='relative' left={toggleLeft}>
       <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
-        The main delivery goal of the project. On the most fundamental level, it's a product idea,
+        The "Business Idea" is the main delivery goal of the project. At the most fundamental level, it's a product idea,
         a solution to a real-world problem. In an established project, it means new features and improvements.
-        The most relevant factos that have technical consequences at this stage:
-        What are the necessary features and software qualities our product should have, in order to deliver
+        To find the relevant factors of a technology that have consequences at this stage, we should answer two questions:
+        What are the necessary features and software qualities our product should have in order to deliver
         the best solution out there? <i>(Problem focus.)</i> How well can the tech we analyse support them?
+        We will identify the technical capabilities of the tools that determine their general fit for purpose.
         <Text fontSize='0.9rem' fontStyle='italic'>
           Learn more details here: <InternalLink href='/code-to-money-roadmap#idea' newTab>Code to Money Roadmap - Stage 1</InternalLink>
         </Text>
@@ -335,11 +336,12 @@ export const StrategyDescription = () => {
   return (
     <DescToggle mb='10px' pos='relative' left={toggleLeft}>
       <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
-        The middle to long-term goals of the company. We can gain the technically most relevant insights from the strategy level.
-        The interesting factors included there are: The specific user types/groups we are targeting and what makes each of them happy.
-        We can infer the necessary technical properties to reach and satisfy them. <i>(Customer satisfaction focus.)</i> Other,
+        The "Business Vision &amp; Mission &amp; Strategy" means the middle to long-term goals of the company.
+        Strategy is the most relevant level for extracting technical insights.
+        The important factors included there are: The specific user types/groups we are targeting and what makes each of them happy.
+        Knowing that we can infer the necessary technical properties to reach and satisfy them. <i>(Customer satisfaction focus.)</i> Other
         usual components of IT strategy are specific goals to increase revenue or decrease costs.
-        We are looking for the high-level technical factors that can influence all these.
+        Here, we are looking for the high-level technical factors that can influence all of these.
         <Text fontSize='0.9rem' fontStyle='italic'>
           Learn more details here: <InternalLink href='/code-to-money-roadmap#strategy' newTab>Code to Money Roadmap - Stage 2</InternalLink>
         </Text>
@@ -352,7 +354,7 @@ export const ProductDescription = () => {
   return (
     <DescToggle mb='10px' pos='relative' left={toggleLeft}>
       <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
-        Researching and defining the high-level goals of product development and the strategic/feature roadmap.
+        This stage is about researching and defining the high-level goals of product development and the strategic/feature roadmap.
         From the developer perspective, we are interested in finding the technology properties that might constraint what kind of features
         are efficient to implement. On a project, we also want to make sure the roadmap takes these into account.
         <Text fontSize='0.9rem' fontStyle='italic'>
@@ -369,8 +371,8 @@ export const OrganizationDescription = () => {
       <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
         This stage is concerned with the setup of roles and responsibilities inside the company/department/project
         and the breakdown and scheduling of tasks. It's also about the effectiveness and efficiency of the work processes.
-        Our technical interest is to find the properties of the tools that influence these functions. (Process focus)
-        There are 2 main components of process performance, the achievable level of control and the amount of generated wastes.
+        Our technical interest is to find the properties of the tools that influence these functions. <i>(Process focus)</i> There
+        are 2 main components of process performance, the achievable level of control and the amount of generated wastes.
         All of this will turn into improved productivity and utilization and increased profits and reduced costs in the end.
         <Text fontSize='0.9rem' fontStyle='italic'>
           Learn more details here: <InternalLink href='/code-to-money-roadmap#orgproc' newTab>Code to Money Roadmap - Stage 4</InternalLink>

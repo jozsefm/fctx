@@ -1,8 +1,8 @@
-import { Flex, Image as ChakraImage, Text, ListItem } from '@chakra-ui/react'
+import { Flex, Image as ChakraImage, ListItem, Text } from '@chakra-ui/react'
 import { Paragraph, PostList } from 'components/blog/PostElements'
-import Image from 'next/image'
-import { stage3score } from 'constants/scores/next'
 import { Code, ExternalLink, ImageContribution, ImageWrapper, ProductDescription, SubScore } from 'components/reviews/common'
+import { stage3score } from 'constants/scores/next'
+import Image from 'next/image'
 
 export default function Product() {
   return (
@@ -21,17 +21,17 @@ export default function Product() {
       <Paragraph minorNext id='build-time-cost'>
         <b>Build -time and -costs</b>: You can hit a build -time or even -cost wall if you go with SSG on a large-enough project with frequently updated
         content. <i>(page numbers are in the thousands.)</i> ISR
-        is there to the rescue but then you have to count with the resource usage costs of regeneration (especially on serverless providers),
+        is there to the rescue, but then you have to count with the resource usage costs of regeneration (especially on serverless providers),
         and the same goes for SSR. <i>Josip <ExternalLink href='https://josipmisko.com/next-js#nextjs-disadvantages'>testifies</ExternalLink>.</i> You
-        need to balance these factors based on your budget to ensure the feasability of the product.
+        need to balance these factors based on your budget to ensure the feasibility of the product.
       </Paragraph>
       <Paragraph minorNext id='router-limitations'>
-        <b>Router limitations</b>: This is a technical detail which can only become a show-stopper in very few cases, nonetheless it might affect you.
-        The built-in, file-based router is not capable of providing "real" client-side dynamic navigation. If your application <b>*really*</b> needs that,
+        <b>Router limitations</b>: This is a technical detail which can only become a show-stopper in very few cases, nonetheless, it might affect you.
+        The built-in, file-based router cannot provide "real" client-side dynamic navigation. If your application <b>*really*</b> needs that,
         then take a look at <ExternalLink href='https://colinhacks.com/essays/building-a-spa-with-nextjs'>
           this guide
         </ExternalLink> showing how to integrate <Code>react-router</Code> with Next.js.
-        If that still doesn't meet your needs, <i>(lack of initial SSR)</i> than it's sadly time to say goodbye to this framework.
+        If that still doesn't meet your needs <i>(main drawback: lack of initial SSR)</i> than it's sadly time to say goodbye to this framework.
         <Text mt='25px'>
           What do I mean by the router not supporting SPA navigation?
           Next.js either creates the pre-built HTML for a page (SSG) or uses server-side rendering to deliver it. The second option can use
@@ -55,8 +55,8 @@ export default function Product() {
         Quick prototyping, MVP development up to Level 2 complexity and simple static sites (like company landing pages)
         can often be much more effectively delivered with purpose made tools. 
         <Text mt='25px'>
-          However Next.js is not completley without merit in this regard. There are community developed packages
-          to help you increase productivity by a huge margin so your roadmap can be more tight than with a <i>truly</i> custom built
+          However, Next.js is not completely without merit in this regard. There are community developed packages
+          to help you increase productivity by a huge margin, so your roadmap can be more tight than with a <i>truly</i> custom built
           application. <i>(No framework involved.)</i> Here's a curated list of such
           resources: <ExternalLink href='https://github.com/unicodeveloper/awesome-nextjs'>
             Awesome Next.js

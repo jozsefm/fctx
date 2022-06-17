@@ -1,8 +1,8 @@
 import { Flex, Image as ChakraImage, ListItem, Text } from '@chakra-ui/react'
 import { Paragraph, PostList } from 'components/blog/PostElements'
-import Image from 'next/image'
-import { stage4score } from 'constants/scores/next'
 import { Code, ExternalLink, ImageContribution, ImageWrapper, OrganizationDescription, SubScore } from 'components/reviews/common'
+import { stage4score } from 'constants/scores/next'
+import Image from 'next/image'
 
 export default function OrgProc() {
   return (
@@ -19,7 +19,7 @@ export default function OrgProc() {
         Many process related aspects of full stack frontend frameworks are dependent on the deployment target and the workflows it supports.
         The real goal is to choose the infrastructure and work processes that minimize
         wastes like overdelivering, waiting or inventory. In practice, this means that you should
-        not set up a complex system if the project needs don't justify it. I will go into more the technical details at Stage 8.
+        not set up a complex system if the project needs don't justify it. I will go into more technical details at Stage 8.
       </Paragraph>
       <Paragraph minorNext id='full-stack-support'>
         <b>Full stack development</b>: An impactful feature of Next.js in this area is that it supports efficient full stack development through its:

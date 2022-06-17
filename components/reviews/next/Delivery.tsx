@@ -114,7 +114,7 @@ export default function Delivery() {
                   )</i> I <ExternalLink href='https://ahmadawais.com/vercel-cloudflare-domain-setup/'>
                   added CloudFlare
                 </ExternalLink> in front of them.
-                For me, the need to manually purge CloudFlare cache after a release is not a problem, but even if it is for you, the ammount of traffic you can save
+                For me, the need to manually purge CloudFlare cache after a release is not a problem, but even if it is for you, the amount of traffic you can save
                 from counting towards your bandwith bill is tremendous. In my case the traffic to origin was cut by 2/3! There goes 2/3 of your traffic expense for free!
                 That's something worthy of consideration. An especially useful piece of advice I found
                 is <ExternalLink href='https://st4ng.medium.com/how-to-use-next-js-image-optimization-with-cloudflare-569da7b3ddc6'>

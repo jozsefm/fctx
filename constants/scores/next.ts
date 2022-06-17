@@ -59,7 +59,7 @@ export const stage2score = {
         {
           value: 500,
           own: true,
-          desc: "Optimal for Level 2 - natonal userbase"
+          desc: "Optimal for Level 2 - national userbase"
         },
         {
           value: 500,
@@ -80,7 +80,7 @@ export const stage2score = {
         {
           value: 1000,
           own: true,
-          desc: 'Can deliver the user experience expected of todays top web-sites and applications.'
+          desc: "Can deliver the user experience expected of today's top web-sites and applications."
         },
       ],
       total: 1000
@@ -113,7 +113,7 @@ export const stage3score = {
         {
           value: -50,
           own: true,
-          desc: "Impossible to create real, SPA style, dynamic, client-side navigaton with the built-in router"
+          desc: "Impossible to create real, SPA style, dynamic, client-side navigation with the built-in router"
         },
         {
           value: -200,
@@ -347,7 +347,7 @@ export const stage7score = {
         {
           value: 400,
           own: true,
-          desc: 'Tons of built-in features help to speed up regular development tasks'
+          desc: 'Tons of built-in features help to speed up regular development tasks (including the preview mode)'
         },
         {
           value: 100,

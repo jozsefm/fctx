@@ -1,7 +1,7 @@
 import { Box, Flex, Img, ListItem, SkeletonText, Text } from '@chakra-ui/react'
 import { BlogToC, Paragraph, PostFooter, PostHeading, PostList, Quote } from 'components/blog/PostElements'
 import { PostLayout } from 'components/blog/PostLayout'
-import { Code, ExternalLink } from 'components/reviews/common'
+import { Code, ExternalLink, InternalLink } from 'components/reviews/common'
 import NextjsAtAGlance from 'components/summaries/NextjsSummary'
 import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts'
 import { finalNextJsStats, nextjsScores } from 'constants/scores/next'
@@ -446,13 +446,13 @@ export default function NextReview() {
   return (
     <PostLayout
       title='Next.js - Full Context Review'
-      tags={POST_TAGS.remix}
+      tags={POST_TAGS.next}
       svg={svg}
       imgAlt={IMG_DATA.next.article.alt}
       imgSrc={IMG_DATA.next.article.src}
       publishDate={POST_DATES.next.published}
       updateDate={POST_DATES.next.lastUpdated}
-      views={POST_VIEWS.remix}
+      views={POST_VIEWS.next}
       emphasis
       toc
     >
@@ -465,38 +465,53 @@ export default function NextReview() {
           What else is left to be written about Next.js?
         </PostHeading>
         <Paragraph minorNext>
-          In 2022 that's a valid question! With the ammount of post, videos, tutorials, crash courses, even books out there about it, you might wonder,
+          In 2022, that's a valid question! With the amount of post, videos, tutorials, crash courses, even books out there about it, you might wonder,
           is there anything left that's worth covering? The obvious answer is yes, there is. You are not reading another one of those
           shallow introductory posts. Here at the Full Context Development blog, I deliver something different.
           <Text mt='25px'>
-            Following a well defined evaluation method, I go from <b>technical</b> details,
+            Following a well-defined evaluation method, I go from <b>technical</b> details
             to <b>real-life</b> outcomes and give you an in-depth, practical overview of how to create the most value with a given technology.
-            It's also like a meta-review, I process the official and community coverage of the tools
+            It's also like a meta-review. I process the official and community coverage of the tools
             and document the most important concerns you have to keep in mind while working with them.
-            Like a one-stop guide to best practices and handling common challanges.
+            Like a one-stop guide to best practices and handling common challenges.
           </Text>
           <Text mt='25px'>
-            <b>So what about this article?</b> Besides all of the above, you will learn every nitty-gritty, technical detail of Next.js
+            <b>So what about this article?</b> Besides all the above, you will learn every nitty-gritty, technical detail of Next.js
             that will influence the financial performance of your software, short-, mid- and long-term.
             These are the factors you should get right on a Next.js project in order to maximize profits.
-            I will put the influence of Next over this area into numbers and show you the exact business metrics and mechanism how it leads to
+            I will put the influence of Next over this area into numbers and show you the exact business metrics and mechanism of how it leads to
             increased revenue and reduced costs. Why? As Patrick McKenzie <ExternalLink href='https://twitter.com/patio11'>
               @patio11
             </ExternalLink> famously <ExternalLink href='https://www.kalzumeus.com/2011/10/28/dont-call-yourself-a-programmer#:~:text=Engineers%20are%20hired%20to%20create%20business%20value%2C%20not%20to%20program%20things'>
               said
-            </ExternalLink>, these are the real problems, sofware engineers should ultimately try to solve.
+            </ExternalLink>, these are the real problems, sofware engineers are ultimately hired to solve.
+            Here are the main stats right off the bat:
           </Text>
         </Paragraph>
         <NextjsAtAGlance scores={nextjsScores} total={finalNextJsStats} />
-        <PostHeading id='core-design' mt='45px'>
+        <Paragraph minorNext mt='10px' fontSize='14px' textAlign='center' fullSize>
+           <i>(Don't worry if it makes little sense now, there are instructions just a bit further down)</i>
+        </Paragraph>
+        <Paragraph minorNext updateStyle>
+          <b>Before you dive in</b>, make sure to take a look at the Table of Contents <i>(yes, it's scrollable)</i> to check the outline and find the most interesting
+          parts you don't want to miss. There are a lot of gems ahead. Some of my favourites are: <InternalLink href='#api'>next-runtime</InternalLink>, a library
+          to hack <Code>getServerSideProps</Code> to bring some of the goodies from Remix.run to Next.js.
+          The very exciting <InternalLink href='#design-tool-integration'>instant integration</InternalLink> with Framer through URL imports and Handshake.
+          A <InternalLink href='#design-checklist'>design checklist</InternalLink> to help you bring out the most from Next.js projects.
+          A guide to <InternalLink href='#rendering-mode'>choosing</InternalLink> a rendering mode.
+          Practical tips on how to <InternalLink href='#save-money-on-vercel'>save money</InternalLink> on Vercel hosting,
+          and some ideas about choosing a <InternalLink href='#serverless'>serverless provider</InternalLink> among a lot more,
+           valuable and interesting facts related to the framework. But of course, the main aspect is doing a full context review. Let's get it on!
+        </Paragraph>
+        <PostHeading id='core-design'>
           The core design of Next.js
         </PostHeading>
         <Paragraph minorNext>
-          <b>What I'm not going to do</b>: is introducing how to work with Next.js. Instead, I will analyse the core technical
+          <b>What I'm not going to do</b>: is introducing how to work with Next.js from the ground up. Instead, I will analyse the core technical
           design of the framework, especially the building blocks that are relevant in identifying its <b>influence</b> over the real-life outcomes of using it.
-          Right after a very short look back on why does it exist in the first place. <i>(it's relevant)</i>
-          <Quote>While this review is not an introduction I will still name the basic elements of the framework just to be clear what I will talk about later.
-            This next secion might be boring if you are familiar with Next. I tried to add in useful information here and there but feel free to skip forward in this case.
+          Right after a quick look back on why does it exist in the first place. <i>(it's relevant)</i>
+          <Quote>While this review is not an introduction, I will still name the basic elements of the framework just to be clear about what we will discuss.
+            This next section might be boring if you are familiar with Next. I tried to add in useful information here and there but feel free to skip forward in this case.
           </Quote>
           <Text mt='25px'>
             <b>How it all started</b>: Do you remember the days (OK, years...) around 2015 when JavaScript fatigue was in full swing? New frameworks and build tooling were
@@ -505,9 +520,9 @@ export default function NextReview() {
           </Text>
           <Text mt='25px'>
             And to one more fundamental issue.
-            People realized that SPAs are not great for SEO but still wanted to use them for many valid reasons.
-            SSR was "invented" to save the day, but it was extremly difficulty to
-            set it up on a React project. Not to mention in combination with the myriad other necessary tools. <i>(Looking at you CSS-in-JS)</i>
+            People realized SPAs are not great for SEO, but still wanted to use them for many valid reasons.
+            SSR was "invented" to save the day, but it was extremely difficult to
+            set it up on a React project. Not to mention in combination with the myriad of other necessary tools. <i>(Looking at you CSS-in-JS)</i>
           </Text>
           <Text mt='25px'>
             So let's see the full set of what Next.js <i>is</i> and how it solves these problems and much more.
@@ -525,15 +540,15 @@ export default function NextReview() {
           <PostList minor>
             <>
               <ListItem>
-                <Text as='span' fontWeight='bold'>Server</Text>: A production ready, preconfigured Node.js backend <i>(or serverless functions on some providers)</i> to
+                <Text as='span' fontWeight='bold'>Server</Text>: A production ready, pre-configured Node.js backend <i>(or serverless functions on some providers)</i> to
                 server your assets, do the SSR magic and host your custom APIs,
                 now the <ExternalLink href='https://nextjs.org/docs/middleware'>middleware</ExternalLink> functions too.
               </ListItem>
               <ListItem>
-                <Text as='span' fontWeight='bold'>Compiler</Text>: It uses Webpack and Babel under the hood, preconfigured
-                to hide away all the complexity from the devs. To be more precise in version 12 they replaced Babel with the Rust based
+                <Text as='span' fontWeight='bold'>Compiler</Text>: It uses Webpack and Babel under the hood, pre-configured
+                to hide away all the complexity from the devs. To be more precise, in version 12 they replaced Babel with the Rust based
                  compiler <ExternalLink href='https://swc.rs/'>SWC</ExternalLink> for
-                increased build and fast refresh performance but also for a smaller selection of available extensions. If you have a custom Babel configuration it will
+                increased build and fast refresh performance but also for a smaller selection of available extensions. If you have a custom Babel configuration, it will
                 fall back to use the earlier tool. (They are
                 also collecting <ExternalLink href='https://github.com/vercel/next.js/discussions/30174'>feedback</ExternalLink> about
                 which transformations should they port to enable wider adoption of SWC.)
@@ -542,7 +557,7 @@ export default function NextReview() {
               <ListItem>
                 <Text as='span' fontWeight='bold'>CLI</Text>: There's the <Code>next</Code> tool to start, build, and export your app
                 and another package called <Code>create-next-app</Code> to speed up your initial project setup.
-                Did you know that it can <ExternalLink href='https://nextjs.org/docs/api-reference/create-next-app#options'>initialize</ExternalLink> a
+                Did you know it can <ExternalLink href='https://nextjs.org/docs/api-reference/create-next-app#options'>initialize</ExternalLink> a
                 new project based on any item from their
                 extensive <ExternalLink href='https://github.com/vercel/next.js/tree/canary/examples'>example collection</ExternalLink> with
                 the <Code>--e [name]|[github-url]</Code> option?
@@ -560,7 +575,7 @@ export default function NextReview() {
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'>Router</Text>: Declarative, file-system based routing to navigate between those pages.
-                This is one of the main limiting factors of Next.
+                This is one of the major limiting factors of Next.
               </ListItem>
               <ListItem>
                 <Text as='span' fontWeight='bold'>APIs</Text>: A very efficient way to create HTTP event handlers in your backend / serverless provider.

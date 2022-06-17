@@ -54,9 +54,9 @@ export default function ReviewMethod() {
   return (
     <Flex direction='column' w='100%'>
       <Paragraph minorNext>
-        Long-time, returning readers of the blog <i>(I only published one review so far...)</i> might be bored to read another intro to my method so I decided to
-        pack it up into a more compact format and also leave out the explanations from the rest of the article. Instead I put the descriptions behind
-        toggles, so newcomers can find them while not getting in the way of the followers.
+        Long-time, returning readers of the blog <i>(I only published one review so far...)</i> might be bored to read another intro to my method so I
+        packed it up into a more compact format and also leave out the explanations from the rest of the article. Instead, I put the descriptions behind
+        toggles, so newcomers can find them while not getting in the way of the returning readers.
       </Paragraph>
       <Flex w={sliderWrapW} mx={sliderWrapMx} sx={sliderWrapSx} boxShadow='xl' border='1px solid #e0e0e0' borderRadius='md' bg={'#f9f9f9'}>
         <Swiper
@@ -73,7 +73,8 @@ export default function ReviewMethod() {
               </Text>
               <Text w='100%' textAlign='center' fontSize={'1rem'} mt='10px' fontWeight='500'>WHAT'S THIS?</Text>
               <Text w='100%' textAlign='center' fontSize={'1rem'} mt='20px' px='10px' fontWeight='800' >
-                The Full Context method is a well-defined system for analyzing programming tools and technologies.
+                The Full Context system is a mental framework for analyzing the real-life impact of programming tools and technologies
+                in a structured way.
               </Text>
               <Text w='100%' textAlign='start' fontSize={'1rem'} mt='15px' px='10px'>
                 It covers each and every technical factor that contributes into the financial performance of your software product:
@@ -91,7 +92,7 @@ export default function ReviewMethod() {
               <Text w='100%' textAlign='start' fontSize={'1rem'} mt='15px' px='10px'>
                 If your goal is to get structured, objective insights that you can take with yourself into any serious discussion,
                 this is the material you are looking for.
-                Otherwise you can 20/80 these reviews by reading only the Stage Scores and the Summary at the end.
+                Otherwise you can 20/80 these reviews by reading only the Stage Scores and the Final Score at the end.
                 It will be worth it either way.
               </Text>
               <Text w='100%' textAlign='start' fontSize={'1rem'} mt='15px' px='10px'>
@@ -160,7 +161,7 @@ export default function ReviewMethod() {
                   <>
                     <ListItem>
                       <b>1</b>: The most minuscule effect possible, localized to an atomic unit of the domain like a single UI element,
-                      a one off anonymous function or a single tasks of a single person.
+                      a one off anonymous function or a single task of a single person.
                       Examples: Changing the color of a button, a minor change in the runtime of a step in an automated process.
                     </ListItem>
                     <ListItem>
@@ -173,7 +174,7 @@ export default function ReviewMethod() {
                     <ListItem>
                       <b>100</b>: An impact of this size is something multiple people will recognize and appreciate. We usually strive to create this
                       kind of improvements in our work. It might mean improvements in application wide concerns (speed, security) in one
-                      or a few parts of a larger system. In different domains it can affect a substantial group of the complete user base
+                      or a few parts of a larger system. In different domains, it can affect a substantial group of the complete user base
                       or the performance of a single or a few teams in a large organization.
                       Examples: Subsystem scale refactoring, team level adoption of new technologies or best practices, improving accessibility or offering the service
                       in a new country.
@@ -194,7 +195,7 @@ export default function ReviewMethod() {
                 <PostList noMb mt='15px' pl='0'>
                   <>
                     <ListItem>
-                      <b>1000</b>: This type of impact operates on the highest level of the domain. The whole codebase, the whole user base or the entire organization.
+                      <b>1000</b>: This type of impact operates at the highest level of the domain. The whole codebase, the whole user base, or the entire organization.
                       Creating this kind of change is a major undertaking and can deliver business results completely changing the course of a company (or a quarterly result).
                       Examples: A complete UI overhaul or other UX improvement affecting every customer.
                       A major restructuring of an organizational level process for improved efficiency.
@@ -229,7 +230,7 @@ export default function ReviewMethod() {
                   m={marketingTextMargin}
                 >
                   Are you interested in learning how to use this system for everyday development work?
-                  Then check out the: <InternalLink href='/' newTab color='#29946f' fontWeight='800'>Full Context Sofware Development</InternalLink> online book.
+                  Then check out the: <InternalLink href='/' newTab color='#29946f' fontWeight='800'>Full Context Software Development</InternalLink> online book.
                 </Text>
               </Flex>
             </Flex>

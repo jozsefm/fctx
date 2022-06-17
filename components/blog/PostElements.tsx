@@ -37,6 +37,9 @@ const hashtagDisplay = {base: 'none', md: 'block'}
 // for some freakin' reason the normal, generated emotion css class randomly doesn't appear on some of these paragraps
 // whatever I do, even though it's the exact same component as the others. This is workaround to apply the margin  
 const FixCssBug: any = styled.section`
+  ${({fullSize} : any) => {
+    return fullSize ? 'min-width: 100%;' : null
+  }};
   display: ${({display} : any) => {
     return display ? display : 'flex' 
   }};
@@ -105,11 +108,11 @@ const getUpdate = (update) => {
   return updateMap[update]
 }
 
-export const Paragraph = ({children, display = null, maximalW, minorNext, update = null, id = null, ...rest}: {children: any, display?: any, maximalW?: boolean, minorNext?: boolean, update?: string } & TextProps) => {
+export const Paragraph = ({children, display = null, maximalW, minorNext, fullSize, updateStyle, update = null, id = null, ...rest}: {children: any, display?: any, maximalW?: boolean, fullSize?: boolean, minorNext?: boolean, updateStyle?: boolean, update?: string } & TextProps) => {
   return (
-    <FixCssBug display={display} update={update}>
+    <FixCssBug display={display} update={update || updateStyle} fullSize={fullSize}>
       {id ? <Box id={id} position='relative' top='-90px'/> : null}
-      <Text textAlign='start' fontSize={paragraphFs} color='#111' lineHeight={paragraphLh} mb={update ? '8px': minorNext ? '32px' : '48px'} w={maximalW ? '100%' : textW90} p={textP20} mx='auto' mt={update ? '8px' : null} _before={update ? getUpdate(update) : null} position={update ? 'relative' : null} {...rest}>{children}</Text>
+      <Text textAlign='start' fontSize={paragraphFs} color='#111' lineHeight={paragraphLh} mb={update || updateStyle ? '8px': minorNext ? '32px' : '48px'} w={maximalW ? '100%' : textW90} p={textP20} mx='auto' mt={update || updateStyle ? '8px' : null} _before={update ? getUpdate(update) : null} position={update || updateStyle ? 'relative' : null} {...rest}>{children}</Text>
     </FixCssBug>
   )
 }
@@ -218,11 +221,21 @@ const tocFs: any = {
   base: '0.9rem',
 }
 
+const tocW: any = {
+  base: '100%',
+  md: '85%',
+}
+
+const tocBorder: any = {
+  base: 'none',
+  md: '1px solid #e0e0e0',
+}
+
 export const BlogToC = ({ tocTarget, toggelOnNav, tocItems }) => {
   return (
     <ToC target={tocTarget}>
       <Text textAlign='start' fontSize='1.2rem' ml='28px' mb='15px' w='85%'>TABLE OF CONTENTS</Text>
-      <Flex directon='column' overflowY='hidden' overflowX='hidden' p='25px 15px' w='85%' border='1px solid #e0e0e0' borderRadius='md' minH='82vh'>
+      <Flex directon='column' overflowY='hidden' overflowX='hidden' p='25px 15px' w={tocW} border={tocBorder} borderRadius='md' minH='82vh'>
         <Scrollbars universal autoHide>
           <OrderedList fontSize={tocFs} spacing={3} color='#000' w='95%' listStyleType='none'>
             {tocItems ? tocItems.map(( { href, name, subItems = null }) => {

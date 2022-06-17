@@ -195,7 +195,13 @@ export default function Software() {
           different pages and implement this pattern.
         </Text>
       </Paragraph>
-      <Paragraph minorNext id='frontend-performance'>
+      <Paragraph updateStyle>
+        <b>Note</b>: There's a mindblowing update coming to Next.js introduced in the <ExternalLink href='https://nextjs.org/blog/layouts-rfc'>
+          Layouts RFC
+        </ExternalLink> that will drastically reimagine how a Next application is structured including the layout parts. I will be updating this post
+        to incorporate these changes but as of now, this section containst the up-to-date methods.
+      </Paragraph>
+      <Paragraph minorNext id='frontend-performance' mt='20px'>
         <b>Frontend performance optimization</b>: I found two <ExternalLink href='https://papyrus.so/@PapyrusBlog/posts/how-we-reduced-next.js-page-size-by-3.5x-and-achieved-a-98-lighthouse-score'>
           hands-down
         </ExternalLink> <ExternalLink href='https://medium.com/ne-digital/how-to-reduce-next-js-bundle-size-68f7ac70c375'>
