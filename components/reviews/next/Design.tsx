@@ -1,8 +1,8 @@
 import { Flex, Image as ChakraImage, Text } from '@chakra-ui/react'
 import { Paragraph, Quote } from 'components/blog/PostElements'
-import Image from 'next/image'
-import { stage5score } from 'constants/scores/next'
 import { DesignDescription, ExternalLink, ImageContribution, ImageWrapper, SubScore } from 'components/reviews/common'
+import { stage5score } from 'constants/scores/next'
+import Image from 'next/image'
 
 export default function Design() {
   return (
@@ -39,11 +39,11 @@ export default function Design() {
             Framer
           </ExternalLink> called <ExternalLink href='https://www.framer.com/docs/guides/handshake/'>
             Handshake
-          </ExternalLink>. This thing has huge potential in my opinion. Framer generates React code automatically from your design
-          and exposes a versioned ESM module through a URL that you can use to directly import the component to your Next.js app.
+          </ExternalLink>. This thing has huge potential, in my opinion. Framer generates React code automatically from your design
+          and exposes a versioned ESM module through a URL that you can use to import the component directly to your Next.js app.
           Here's an <ExternalLink href='https://github.com/framer/next.js'>example project</ExternalLink> if you are interested in
           how does it work at the code level.
-          For the right type of components this can be a huge productivity and utilization booster.
+          For the right type of components, this can be a huge productivity and utilization booster.
         </Text>
       </Paragraph>
       <Paragraph minorNext id='component-driven-development'>
@@ -52,7 +52,7 @@ export default function Design() {
         Next gen tooling also started to appear in this space like <ExternalLink href='https://www.ladle.dev/'>Laddle</ExternalLink> that uses Vite and esbuild internally.
       </Paragraph>
       <Paragraph minorNext id='premade-components'>
-        <b>Premade components</b>: The options to buy - or simply use - pre-made templates, themes and component frameworks are best in class too.
+        <b>Pre-made components</b>: The options to buy - or simply use - pre-made templates, themes and component frameworks are best in class too.
         There are tons of top-notch <ExternalLink href='https://github.com/brillout/awesome-react-components#ui-frameworks'>UI libraries</ExternalLink> and <ExternalLink href='https://themeforest.net/search/react?sort=sales'>Site templates</ExternalLink> available
         to choose from. Including <ExternalLink href='https://tailwindui.com/'>Tailwind</ExternalLink>.
       </Paragraph>

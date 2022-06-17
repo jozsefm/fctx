@@ -418,7 +418,7 @@ export const ImplementationDescription = () => {
   return (
     <DescToggle mb='10px' pos='relative' left={toggleLeft}>
       <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
-        This is the stage programmers are the most familiar with, it is about writing and testing the software solution.
+        This is the stage programmers are the most familiar with. It is about writing and testing the software solution.
         We are interested in how the different aspects of working with a tool influence the overall
         development efficiency.
         <Text fontSize='0.9rem' fontStyle='italic'>
@@ -433,7 +433,7 @@ export const DeliveryDescription = () => {
   return (
     <DescToggle mb='10px' pos='relative' left={toggleLeft}>
       <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
-        At this step the implemented code turns into a usable product, accessible to the end users.
+        At this step, the implemented code turns into a usable product, accessible to the end users.
         The result can take many shapes: a new boxed software, an update on a server, a physical product (both hardware and software)
         or digital product (accessible through app or web-stores) and the list goes on. For evaluation, we are interested in any technical property
         that can influence the quality of the release process, meaning its speed, failure-rate and how easy it is to recover from a

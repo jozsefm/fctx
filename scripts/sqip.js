@@ -4,8 +4,8 @@ const { resolve } = require('path')
 ;(async () => {
   try {
     await sqip({
-      input: resolve(__dirname, '../public/new'),
-      output: resolve(__dirname, '../preview/blog'),
+      input: resolve(__dirname, '../public/new/nextPreview.jpg'),
+      output: resolve(__dirname, '../preview/blog/'),
       plugins: [
         {
           name: 'sqip-plugin-primitive',

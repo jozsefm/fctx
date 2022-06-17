@@ -16,7 +16,7 @@ export default function Feedback() {
       <ImageContribution><a href='https://www.freepik.com/vectors/label' target='_blank'>Label vector created by freepik - www.freepik.com</a></ImageContribution>
       <FeedbackDescription />
       <Paragraph minorNext>
-        Strictly speaking, the last stage is also outside of the responsibility of these types of frameworks. However
+        Strictly speaking, the last stage is also outside of the responsibility of these types of frameworks. However,
         you can integrate everything that the native web platform offers, so let's take a quick look at the options.
       </Paragraph>
       <Paragraph minorNext id='user-feedback'>
@@ -75,7 +75,7 @@ export default function Feedback() {
       </Paragraph>
       <Paragraph minorNext>
         All in all, the availability of the tools built for the web is an awesome, but very much expected, standard property
-        of these metaframeworks. It's only worth mentioning, as your options could be more restricted if Next.js was targeting a different platform alltogether. <i>
+        of these metaframeworks. It's only worth mentioning, as your options could be more restricted if Next.js was targeting a different platform altogether. <i>
           (eg. Linux desktop)
         </i>
       </Paragraph>

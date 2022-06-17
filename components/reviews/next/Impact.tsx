@@ -206,8 +206,8 @@ export default function Impact() {
       </Paragraph>
       <Paragraph>
         <b>Remarks</b>: The impact of the improvements in customer experience might seem minuscule, but in reality they
-        are substantial, it's just that the insane productivity boost scales it down drastically in comparison. Another important
-        point to keep in mind is that productivity indirectly improves customer experience. It's represented on the chart, and discussed
+        are substantial. It's just that the insane productivity boost scales it down drastically in comparison. Another important
+        point to keep in mind is that productivity indirectly improves customer experience. It's represented on the chart and discussed
         in much more detail in the book.
       </Paragraph>
       <BusinessImpact />

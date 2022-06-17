@@ -160,7 +160,7 @@ export const stage4score = {
         {
           value: 500,
           own: true,
-          desc: 'Thanks to the variety of deployment targets most projects can find an option that can fit into their processes'
+          desc: 'Thanks to the variety of deployment targets, most projects can find an option that can fit into their processes'
         },
         {
           value: 400,
@@ -186,7 +186,7 @@ export const stage4score = {
         {
           value: 100,
           own: true,
-          desc: "Many best practices are built-in or enforced leading shorter rampup times for internal project switching"
+          desc: "Many best practices are built-in or enforced, leading to shorter ramp-up times for internal project switching"
         },
       ],
       total: 1100
@@ -262,7 +262,7 @@ export const stage6score = {
         {
           value: -100,
           own: true,
-          desc: 'The router limitations however can bite you in the back in certain setups'
+          desc: 'The router limitations, however, can bite you in the back in certain setups'
         },
         {
           value: -100,
@@ -282,7 +282,7 @@ export const stage6score = {
         {
           value: 500,
           own: true,
-          desc: 'Gradual migration to the framework is possible through well documented methods'
+          desc: 'Gradual migration to the framework is possible through well-documented methods'
         },
         {
           value: -100,
@@ -302,7 +302,7 @@ export const stage6score = {
         {
           value: 100,
           own: true,
-          desc: "Using the right rendering strategy can improve the percieved performance of the sites that in turn stimulates user engagement"
+          desc: "Using the right rendering strategy can improve the perceived performance of the sites that in turn stimulates user engagement"
         },
         {
           value: 500,
@@ -351,7 +351,7 @@ export const stage7score = {
         },
         {
           value: 100,
-          desc: 'The community built tools to handling concerns like SEO (and more...) help doing the same, too'
+          desc: 'The community built tools for handling concerns like SEO (and more...) help in doing the same, too'
         },
         {
           value: 200,
@@ -366,7 +366,7 @@ export const stage7score = {
         {
           value: 50,
           own: true,
-          desc: "Superb zero-config suppot for all styling approaches and tools"
+          desc: "Superb zero-config support for all styling approaches and tools"
         },
         {
           value: 50,
@@ -402,7 +402,7 @@ export const stage7score = {
         {
           value: 200,
           own: true,
-          desc: 'The offical and community implementation of common web-app functionalities help to lower time to market and incease customer engagement'
+          desc: 'The official and community implementation of common web-app functionalities help to lower time to market and incease customer engagement'
         },
       ],
       total: 200
@@ -451,7 +451,7 @@ export const stage8score = {
         {
           value: 50,
           own: true,
-          desc: "You don't have to worry too much about vendor lock-in and excessivly high costs resulting from it - if you go with a static export, use Node or AWS"
+          desc: "You don't have to worry too much about vendor lock-in and excessively high costs resulting from it - if you go with a static export, use Node or AWS"
         },
       ],
       total: 550

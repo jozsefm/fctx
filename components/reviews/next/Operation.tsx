@@ -100,7 +100,7 @@ export default function Operation() {
           classic
         </ExternalLink> <ExternalLink href='https://medium.com/iquii/good-practices-for-high-performance-and-scalable-node-js-applications-part-1-3-bb06b6204197'>
           way
-        </ExternalLink> of DIY. This option has the highest upfront cost and highest risk but comes with the lowest monthly oprations
+        </ExternalLink> of DIY. This option has the highest upfront cost and highest risk but comes with the lowest monthly operations
         bill <i>(when you get it right)</i>.
       </Paragraph>
       <Paragraph minorNext>

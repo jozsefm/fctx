@@ -26,13 +26,34 @@ const blogSEO = {
 }
 
 const marginTops = ['64px !important', '64px !important', '100px !important', '91px !important']
+
 const layoutDir: any = {
-  base: 'column',
+  base: 'column-reverse',
   lg: 'row'
 }
 const quickBitDir: any = {
   base: 'row',
   lg: 'column'
+}
+
+const quickBitW: any = {
+  base: '100%',
+  lg: '35%'
+}
+
+const quickBitMaxW: any = {
+  base: '100%',
+  lg: '500px'
+}
+
+const qbMx: any = {
+  base: '40px',
+  lg: '0'
+}
+
+const contentMinW: any = {
+  base: '100%',
+  lg: 'max(65%, calc(100% - 500px))'
 }
 
 const ArticleList = ({ encodedSvgs }) => {
@@ -43,15 +64,15 @@ const ArticleList = ({ encodedSvgs }) => {
   }, [])
 
   return (
-    <Flex flexDirection={layoutDir} wrap='wrap' w='100%'>
-      <Flex w='100%' mt={marginTops} h='100px' align='center'>
+    <Flex  wrap='wrap' w='100%'>
+      <Flex flexDirection={layoutDir} w='100%' mt={marginTops} h='100px' align='center'>
         <Heading as='h1' w='100%' minW='max(65%, calc(100% - 500px))' maxW='60ch' display='flex' alignItems='center' pl='5.5%'>Full Context Development Blog</Heading>
         <Heading as='h1' w='100%' maxW='500px' display='flex' alignItems='center' justifyContent='center'>Quick Bits</Heading>
       </Flex>
-      <Flex w='100%'>
-        <Container w='100%' minW='max(65%, calc(100% - 500px))' minH='100vh' m='0' p='0 4% 0 4%'>
+      <Flex flexDirection={layoutDir} w='100%'>
+        <Container w='100%' minW={contentMinW} minH='100vh' m='0' p='0 4% 0 4%'>
           <NextSeo {...blogSEO} />
-          <BlogPost
+          {/* <BlogPost
             attribution={null}
             title='Remix vs Next - Who Is The King Of React Frameworks?'
             description="
@@ -66,7 +87,7 @@ const ArticleList = ({ encodedSvgs }) => {
             authorSvg={encodedSvgs.author}
             date={POST_DATES.remixVsNext.published}
             views={POST_VIEWS.remixVsNext}
-          />
+          /> */}
           <BlogPost
             attribution={null}
             title='Next.js - Full Context Review'
@@ -78,7 +99,7 @@ const ArticleList = ({ encodedSvgs }) => {
             tags={POST_TAGS.next}
             imageSrc={IMG_DATA.next.preview.src}
             imageAlt={IMG_DATA.next.preview.alt}
-            svg={encodedSvgs.remixReview}
+            svg={encodedSvgs.nextReview}
             authorSvg={encodedSvgs.author}
             date={POST_DATES.next.published}
             views={POST_VIEWS.next}
@@ -178,7 +199,7 @@ const ArticleList = ({ encodedSvgs }) => {
             views={POST_VIEWS.launch}
           />
         </Container>
-        <Flex w='35%' maxW='500px' flexDirection={quickBitDir} align='center'>
+        <Flex w={quickBitW} my={qbMx} maxW={quickBitMaxW} flexDirection={quickBitDir} align='center' overflow='scroll'>
           <QuickBit
             date={QUICK_BIT_DATES.taboo}
             title='Breaking a Taboo: Software Engineering Interviews Are Only Good For...'

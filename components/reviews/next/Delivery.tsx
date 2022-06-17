@@ -20,24 +20,24 @@ export default function Delivery() {
         Let's take a look at the options:
       </Paragraph>
       <Paragraph minorNext id='delivery-methods'>
-        <b>Delivery methods</b>: Next.js by itself supports 3 way of going to production.
+        <b>Delivery methods</b>: Next.js by itself supports 3 ways of going to production.
         Static export, using the built-in, or a custom Node.js server. Then there are also specialized
         hosting providers that take a poor, helpless Next app, splice it open and rearrange its internals to make it work as a serverless application.
         <PostList minor noMb>
           <>
             <ListItem>
               <Box id='static' position='relative' top='-90px'/>
-              <b>Static content</b>: If you can statically export your complete project then your hosting options are nearly unlimited.
+              <b>Static content</b>: If you can statically export your complete project, then your hosting options are nearly unlimited.
               Check this <ExternalLink href='https://www.tnd.dev/tools/hosting-deployment/'>
                 collection
               </ExternalLink> of JAMStack hosting providers by The New Dynamic if you need some ideas.
-              This method has the lowest operational and maintenance costs, as well as the highest default security thanks to the
-              low number of dynamic parts. However it simply can't fit every business case.
+              This method has the lowest operational and maintenance costs, as well as the highest default security, thanks to the
+              low number of dynamic parts. However, it simply can't fit every business case.
             </ListItem>
             <ListItem>
               <Box id='node' position='relative' top='-90px'/>
               <b>Node.js server</b>: You can use the production ready, official server that comes with the framework
-              to server your app with the full feature set of Next.js. This is a safe approach considering long-time maintainability.
+              to server your app with the full feature set of Next.js. This is a safe approach, considering long-time maintainability.
               You can also customize it and use your own Node.js backend framework which gives you more control over this part but also
               puts extra maintenance responsibility on you.
               <Text mt='10px'>
@@ -49,9 +49,9 @@ export default function Delivery() {
                 </ExternalLink> of providers, but you can always just containerize it using Docker and deploy to
                 the <ExternalLink href='https://digital.com/best-web-hosting/docker/'>
                   countless
-                </ExternalLink> services supporting that. I want to highlight two really cheap but high quality
+                </ExternalLink> services supporting that. I want to highlight two really cheap but high-quality
                 options: <ExternalLink href='https://dockerize.io/'>Dockerize</ExternalLink> which claims to be half the price of AWS while offering
-                much faster deplyoment times and <ExternalLink href='https://dokku.com/'>Dokku</ExternalLink> your own, self hostable Heroku powered by Docker.
+                much faster deployment times and <ExternalLink href='https://dokku.com/'>Dokku</ExternalLink> your own, self-hostable Heroku powered by Docker.
               </Text>
               <Text mt='10px'>
                 There's a special case I really like, deploying on Render the zero DevOps cloud, CDN, CI/CD kind of beast <ExternalLink href='https://render.com/docs/deploy-nextjs-app'>
@@ -66,7 +66,7 @@ export default function Delivery() {
               </Text>
               <Text mt='10px'>
                 <b>Docker</b>: I found quite a few insightful tutorials about deploying Next.js apps using Docker. If you are looking
-                for help with that, or want to optimize your image I can recommend these articles: A <ExternalLink href='https://itnext.io/frontend-dockerized-build-artifacts-with-nextjs-9463f3da3362'>
+                for help with that, or want to optimize your image, I can recommend these articles: A <ExternalLink href='https://itnext.io/frontend-dockerized-build-artifacts-with-nextjs-9463f3da3362'>
                   basic tutorial
                 </ExternalLink>, another with <ExternalLink href='https://blog.zack.computer/docker-containers-nodejs-nextjs#optimized'>
                   optimization techniques
@@ -80,14 +80,14 @@ export default function Delivery() {
               <b>Serverless</b>: This is the most interesting of all the possibilities. You can have "infinite" scalability and
               "zero" maintenance <i>(sometimes along with a large bill)</i> when adopting this approach.
               These are huge benefits and with the right providers Next.js can give you just that. We will dive deeper into the pros and cons
-              of each option so let's do this in a new paragraph.
+              of each option, so let's do this in a new paragraph.
             </ListItem>
           </>
         </PostList>
       </Paragraph>
       <Paragraph minorNext id='serverless-providers'>
         <b>Serverless providers</b>: There are 3 main contenders for hosting a Next.js app on a serverless way. Choosing between them
-        is not necessarily easy so I will discuss what kinds of projects works best with each.
+        is not necessarily easy, so I will discuss what kinds of projects work best with each.
         <PostList minor noMb>
           <>
             <ListItem>
@@ -101,10 +101,10 @@ export default function Delivery() {
               <Text mt='10px'>
                 <Box id='save-money-on-vercel' position='relative' top='-90px'/>
                 <b>Here are a few tips for fellow Vercel users to reduce usage costs by nearly 10x:</b> Let's start with minimizing the costs of the API handler serverless functions.
-                First of all what are the factors influencing their bill? Its usage is measured in gigabyte-hours so obviusly 2 things. The running time of the handler and the memory it used. The first part is
-                not something I can give general advice on but the second is a configuration away. The default memory allocated of every handler is 1024mb but you can change it!
+                First of all what are the factors influencing their bill? Its usage is measured in gigabyte-hours so obviously 2 things. The running time of the handler and the memory it used. The first part is
+                not something I can give general advice on, but the second is a configuration away. The default memory allocated to every handler is 1024mb but you can change it!
                 Use <ExternalLink href='https://vercel.com/docs/concepts/limits/overview#serverless-function-memory'>this</ExternalLink> config parameter to adjust it to a lower value,
-                that will immediately cut back your bills. Be careful tough, the performance of the function is tied to the memory size. What I did to prevent issues was adding
+                that will immediately cut back your bills. Be careful, tough, the performance of the function is tied to the memory size. What I did to prevent issues was adding
                 the Sematext Logs <ExternalLink href='https://vercel.com/integrations/sematext-logs'>integration</ExternalLink> and checking how much memory the functions really used.
                 Then I also checked to see how do the different memory sizes affected their running times but I didn't see any difference in my case even for the size of 192mb.
               </Text>
@@ -115,11 +115,11 @@ export default function Delivery() {
                   added CloudFlare
                 </ExternalLink> in front of them.
                 For me, the need to manually purge CloudFlare cache after a release is not a problem, but even if it is for you, the amount of traffic you can save
-                from counting towards your bandwith bill is tremendous. In my case the traffic to origin was cut by 2/3! There goes 2/3 of your traffic expense for free!
+                from counting towards your bandwidth bill is tremendous. In my case the traffic to origin was cut by 2/3! There goes 2/3 of your traffic expense for free!
                 That's something worthy of consideration. An especially useful piece of advice I found
                 is <ExternalLink href='https://st4ng.medium.com/how-to-use-next-js-image-optimization-with-cloudflare-569da7b3ddc6'>
                   Caching webp images with a fallback
-                </ExternalLink>. This article shows you how to cache the auto-generated, otimized images of Next.js in CloudFlare,
+                </ExternalLink>. This article shows you how to cache the auto-generated, optimized images of Next.js in CloudFlare,
                 but still enable a fallback when the cached image formats are not supported by the connecting client.
               </Text>
               <Quote smallM>
@@ -136,7 +136,7 @@ export default function Delivery() {
               integrated service as Vercel. From a benefits point of view Netlify and Vercel
               are <ExternalLink href='https://bejamas.io/compare/netlify-vs-vercel/'>roughly equal</ExternalLink>, with some minor feature differences
               that might make one suit your project needs more than the other. 
-              In terms of Next.js specific features, Netliy is pretty much <ExternalLink href='https://docs.netlify.com/integrations/frameworks/next-js/'>
+              In terms of Next.js specific features, Netlify is pretty much <ExternalLink href='https://docs.netlify.com/integrations/frameworks/next-js/'>
                 on pair
               </ExternalLink> with Vercel nowadays, supporting ISR, middleware and image optimization and all basic features. There are some minor limitations
               however, outlined in the linked post.
@@ -151,14 +151,14 @@ export default function Delivery() {
             <ListItem mb='0'>
               <Box id='aws' position='relative' top='-90px'/>
               <ExternalLink href='https://aws.amazon.com/'>AWS</ExternalLink>:
-              The whole toolset for cloud infrastructure offered by Amazon. As AWS is the de-facto king of IaaS/PaaS
+              The whole toolset for cloud infrastructure offered by Amazon. As AWS is the de facto king of IaaS/PaaS,
               I don't think I have to <i>(or in-fact, could...)</i> explain it in detail. What I will explain are
               the ways you can host your Next.js project here and why would you do that. Let's start with the why.
               <Text mt='10px'>
                 The answer is simple: <b>money</b>. Both Vercel and Netlify can quickly become costly for larger workloads.
                 The only way to save big is to go custom in this situation. There are official, community <i>(and some paid...)</i> tools
                 to help you do that with AWS <i>(and only AWS as far as I know...)</i>.
-                Most of them have some drawbacks but are also constantly updated so if you are
+                Most of them have some drawbacks but are also constantly updated, so if you are
                 seriously considering this option, make sure to check their latest versions.
               </Text>
               <Text mt='10px'>
@@ -168,7 +168,7 @@ export default function Delivery() {
                   official
                 </ExternalLink> <ExternalLink href='https://docs.amplify.aws/guides/hosting/nextjs/q/platform/js/'>
                   guides
-                </ExternalLink>. All you have to do is submitting your project to a supported Git provider: AWS CodeCommit, GitHub, Bitbucket, or GitLab
+                </ExternalLink>. All you have to do is submit your project to a supported Git provider: AWS CodeCommit, GitHub, Bitbucket, or GitLab
                 and register it in your Amplify Console. The main benefits are the zero config CI/CD deployments and all the Amplify Hosting capabilities.
                 What you are going to miss right now from the Next.js features are:
                 internationalization support, middleware and the modern formats for automatic image optimization.
@@ -185,7 +185,7 @@ export default function Delivery() {
                   Serverless Cloud
                 </ExternalLink>: the paid product of the developers working on the serverless component that
                 abstracts away AWS from your life. <i>(it has a free tier btw)</i> This is
-                the only option that offers full feature parity with the lates version of Next.js.
+                the only option that offers full feature parity with the latest version of Next.js.
               </Text>
               <Text mt='10px'>
                 To add to the already confusing names, there's also the <ExternalLink href='https://serverless-stack.com/examples/how-to-create-a-nextjs-app-with-serverless.html'>
@@ -198,7 +198,7 @@ export default function Delivery() {
                   Terraform Next.js module for AWS
                 </ExternalLink> <i>(860 GitHub stars)</i>. Here's the official <ExternalLink href='https://milli.is/blog/why-we-self-host-our-serverless-next-js-site-on-aws-with-terraform'>
                   introduction post
-                </ExternalLink> from its creators if you want to know the details. In summary this a great way to minimize the risk of vendor lock-in
+                </ExternalLink> from its creators if you want to know the details. In summary, this a great way to minimize the risk of vendor lock-in
                 while having the benefits of a zero-config deployment setup and the rest of the serverless goodies.
               </Text>
               <Quote smallM>
@@ -215,8 +215,8 @@ export default function Delivery() {
       
       <Paragraph minorNext>
         In summary, Next.js supports a wide variety of deployment types and it's more than likely that you can find
-        a good match for your project/business needs. However it's a shame there's no support for running it in a serverless way through other
-        cloud providers. That's definitely an area with potential for increasing adoption.
+        a good match for your project/business needs. However, it's a shame there's no support for running it in a serverless way through other
+        cloud providers. That's definitely an area with the potential to further increase adoption.
         A more in-depth look on the specific business implications of each platform is simply beyond the scope of this review. <i>
           (However, if you are interested in reading one let me know in the comments!)
         </i> 

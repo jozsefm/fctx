@@ -16,7 +16,7 @@ export default function OrgProc() {
       <ImageContribution>Photo by <a href="https://unsplash.com/@hugorrocha?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Hugo Rocha</a> on <a href="https://unsplash.com/s/photos/sticky?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
       <OrganizationDescription />
       <Paragraph minorNext>
-        Many process related aspects of full stack frontend frameworks are dependent on the deployment target and the workflows it supports.
+        Many process related aspects of full stack frontend frameworks depend on the deployment target and the workflows it supports.
         The real goal is to choose the infrastructure and work processes that minimize
         wastes like overdelivering, waiting or inventory. In practice, this means that you should
         not set up a complex system if the project needs don't justify it. I will go into more technical details at Stage 8.
@@ -38,7 +38,7 @@ export default function OrgProc() {
               </ExternalLink>
             </ListItem>
             <ListItem>
-              <b>Serverless deployment support</b>: As mentioned earlier: zero maintenance, infinte scale <i>(and budget required...)</i>
+              <b>Serverless deployment support</b>: As mentioned earlier: zero maintenance, infinite scale <i>(and budget required...)</i>
             </ListItem>
             <ListItem>
               <b>Integrations</b>: with modern tools like <ExternalLink href='https://www.prisma.io/nextjs'>

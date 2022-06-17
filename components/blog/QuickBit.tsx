@@ -5,8 +5,19 @@ import {
 import styled from '@emotion/styled'
 
 const StyledBox = styled(Box)`
-  &:not(:first-of-type) {
-    margin-top: 25px;
+  @media screen and (min-width: 1em) and (max-width: 62em) {
+    margin-top: 0;
+    min-width: 350px;
+    margin-left: 25px;
+    &:last-of-type {
+      margin-right: 25px;
+    }
+  }
+  
+  @media screen and (min-width: 63em) {
+    &:not(:first-of-type) {
+      margin-top: 25px;
+    }
   }
 `
 

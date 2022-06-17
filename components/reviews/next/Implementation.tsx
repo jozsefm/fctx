@@ -19,7 +19,7 @@ export default function Implementation() {
         Next.js is the staple of an established frontend framework with huge focus on DX. It offers best-in-class support
         for nearly every aspect of software development. Why do these factors matter
         in judging the business effects of Next.js? Each of them influences the development speed, either for a limited amount of time /
-        under some special circumstances or in general. That in turin will influence project costs, customer satisfaction, possibly
+        under some special circumstances or in general. That in turn will influence project costs, customer satisfaction, possibly
         product market fit and more metrics highlighted at the end of the review. Stive to use as much of the
         resources provided for the framework as possible to maximize your productivity. Let's see the details.
       </Paragraph>
@@ -31,7 +31,7 @@ export default function Implementation() {
         I really like this separation as when you become experienced and start to use the docs to simply look up how to do something
         the tutorial parts become "noise".
         <Text mt='25px'>
-          There are less central topics covered in detail such as: migration, SEO, deployment, testing, security, internationalization, debugging,
+          There are less central topics covered in detail, such as: migration, SEO, deployment, testing, security, internationalization, debugging,
           performance measurement, <ExternalLink href='https://nextjs.org/docs/going-to-production'>
             going to production
           </ExternalLink>, upgrade guides and a lot more. <i>(Many of these are available under the <ExternalLink href='https://nextjs.org/docs/advanced-features/compiler'>
@@ -73,7 +73,7 @@ export default function Implementation() {
         there are <ExternalLink href='https://www.youtube.com/results?search_query=nextjs&sp=CAM%253D'>
           YouTube series
         </ExternalLink> and standalone videos covering everything Next.js.
-        Unsurprisingly Udemy is packed with <ExternalLink href='https://www.udemy.com/courses/search/?src=ukw&q=Next.js'>Next.js courses</ExternalLink> and
+        Unsurprisingly, Udemy is packed with <ExternalLink href='https://www.udemy.com/courses/search/?src=ukw&q=Next.js'>Next.js courses</ExternalLink> and
         if you prefer books <ExternalLink href='https://www.amazon.com/Next-js-Quick-Start-Guide-Server-side/dp/1788993667'>
           there
         </ExternalLink> <ExternalLink href='https://www.amazon.com/Real-World-Next-js-high-performance-applications-production/dp/180107349X'>
@@ -94,8 +94,8 @@ export default function Implementation() {
       </Paragraph>
       <Paragraph minorNext id='builtin-features'>
         <b>Built-in features</b>: What kind of pre-made functionalities does Next.js provide to help speeding up development?
-        On the framework level you have support for optimizing image delivery
-        with <ExternalLink href='https://nextjs.org/docs/api-reference/next/image'>next/imgage</ExternalLink> and for optimizing
+        On the framework level, you have support for optimizing image delivery
+        with <ExternalLink href='https://nextjs.org/docs/api-reference/next/image'>next/image</ExternalLink> and for optimizing
         script loading behavior through <ExternalLink href='https://nextjs.org/docs/api-reference/next/script'>next/script</ExternalLink>.
         We already mentioned that you can easily build AMP pages
         using the <ExternalLink href='https://nextjs.org/docs/advanced-features/amp-support/introduction'>next/amp</ExternalLink> module.
@@ -118,7 +118,7 @@ export default function Implementation() {
             environment variables
           </ExternalLink>, injecting standard <ExternalLink href='https://nextjs.org/docs/basic-features/supported-browsers-features'>
             polyfills
-          </ExternalLink>, page based <ExternalLink href='https://nextjs.org/docs/migrating/from-react-router#code-splitting'>
+          </ExternalLink>, page-based <ExternalLink href='https://nextjs.org/docs/migrating/from-react-router#code-splitting'>
             code splitting
           </ExternalLink>, automatic <ExternalLink href='https://nextjs.org/docs/api-reference/next/link#disable-scrolling-to-the-top-of-the-page'>
             scroll restoration
@@ -135,17 +135,17 @@ export default function Implementation() {
           </ExternalLink>.
         </Text>
         <Text mt='25px'>
-          I don't exclude community provided features, they are there, waiting to be used, some even documented in the official docs,
+          I don't exclude community provided features. They are there, waiting to be used, some even documented in the official docs,
           so they qualify to increase the impact of Next.js. There's a whole set
           of <ExternalLink href='https://nextjs.org/docs/authentication#authentication-providers'>
             authentication
-          </ExternalLink> providers, a zero-congifuration plugin for turning any Next.js app into a <ExternalLink href='https://github.com/shadowwalker/next-pwa'>
+          </ExternalLink> providers, a zero-configuration plugin for turning any Next.js app into a <ExternalLink href='https://github.com/shadowwalker/next-pwa'>
             PWA
           </ExternalLink>. I found the <ExternalLink href='https://github.com/garmeeh/next-seo'>
             next/seo
           </ExternalLink> package extremely valuable and there are many libraries to help with <ExternalLink href='https://openbase.com/categories/js/best-next-js-sitemap-libraries'>
             sitemap generation
-          </ExternalLink> for maximal SEO power. For your convenience there's support for universal <ExternalLink href='https://github.com/matthewmueller/next-cookies'>
+          </ExternalLink> for maximal SEO power. For your convenience, there's support for universal <ExternalLink href='https://github.com/matthewmueller/next-cookies'>
             cookie handling
           </ExternalLink> and you can up your <Code>next.config.js</Code> game
           when the config gets complex by using the <ExternalLink href='https://github.com/cyrilwanner/next-compose-plugins'>
@@ -157,10 +157,10 @@ export default function Implementation() {
         <b>API development</b>: The API routes feature can make our lives significantly easier out-of-the-box but we can do even better! It's possible to apply
         Connect compatible middlewares by implementing a custom pattern <ExternalLink href='https://nextjs.org/docs/api-routes/api-middlewares#connectexpress-middleware-support'>
           documented
-        </ExternalLink> in the official docs. However, the community had problems with it. I completily agree that this is a huge step backwards compared to
+        </ExternalLink> in the official docs. However, the community had problems with it. I completely agree that this is a huge step backwards compared to
         how things work in Express.js and other node servers. The approach is not clean, composable or easy to reuse. So a couple of different solutions emerged.
         <Text mt='25px'>
-          One slighlty better pattern is to implement middleware piping as demonstrated in <ExternalLink href='https://giancarlobuomprisco.com/next/middleware-pipes-nextjs'>
+          One slightly better pattern is to implement middleware piping, as demonstrated in <ExternalLink href='https://giancarlobuomprisco.com/next/middleware-pipes-nextjs'>
             this
           </ExternalLink> article. The real deal however, are the packages developed by the community. The most established one is <ExternalLink href='https://github.com/hoangvvo/next-connect'>
             next-connect
@@ -225,9 +225,9 @@ export default function Implementation() {
             These .css files represent hot execution paths in your application, ensuring the minimal amount of CSS is loaded for your application to paint.
           </Quote>
         </Text>
-        For a long time it was not possible to freely import CSS from <Code>node_modules</Code> but since v. 9.5.4 it's also supported.
+        For a long time, it was not possible to freely import CSS from <Code>node_modules</Code> but since v. 9.5.4 it's also supported.
         PostCSS comes with a few preconfigured plugins like Autoprefixer and its output is compatible
-        with broswers dating back to IE11. <i>(Except CSS Grid and Custom Properties but the former
+        with browsers dating back to IE11. <i>(Except CSS Grid and Custom Properties, but the former
           is <ExternalLink href='https://nextjs.org/docs/advanced-features/customizing-postcss-config#default-behavior'>
             configurable
           </ExternalLink>.)</i> In
@@ -255,8 +255,8 @@ export default function Implementation() {
             </ListItem>
           </>
         </PostList>
-        Besides that their docs
-        has some <ExternalLink href='https://nextjs.org/docs/advanced-features/error-handling'>
+        Besides that, their docs
+        have some <ExternalLink href='https://nextjs.org/docs/advanced-features/error-handling'>
           nice introduction
         </ExternalLink> how to handle errors on the standard Node.js + React way and how
         to <ExternalLink href='https://nextjs.org/docs/advanced-features/custom-error-page#reusing-the-built-in-error-page'>
@@ -281,7 +281,7 @@ export default function Implementation() {
         its <ExternalLink href='https://nextjs.org/docs/basic-features/fast-refresh#limitations'>
           rules
         </ExternalLink>. To reap the maximal benefits it provides, avoid Class based components, do not export other values from the component files than React components,
-        never use anonymus arrow functions as default exports and keep in mind that every hook will rerun on every refresh.
+        never use anonymous arrow functions as default exports and keep in mind that every hook will rerun on every refresh.
         <Quote>
           <>
             Did you know that you can force Fast Refresh to remount components defined in a file by putting the <Code fontSize='1rem'>// @refresh reset</Code> comment
@@ -289,12 +289,12 @@ export default function Implementation() {
           </>
         </Quote>
         The other main components of the local dev experience are the CLI tools that come with the framework. They are already covered so to only mention
-        what's relevan here, they help with standard npm tasks, initial project setup and bundle size analysis quite nicely.
+        what's relevant here, they help with standard npm tasks, initial project setup and bundle size analysis quite nicely.
         <Text mt='25px'>
           The last relevant feature of Next.js is the <ExternalLink href='https://nextjs.org/docs/advanced-features/preview-mode'>
             preview mode
           </ExternalLink>, which helps you speed up working with SSG pages that are based on dynamic content from a CMS by completely bypassing the static generation.
-          Of course its goal <i>(as the name says)</i> is to make checking draft content faster so it's not necessarily helping with dev work, but it depends on
+          Of course its goal <i>(as the name says)</i> is to make checking draft content faster. It's not necessarily helping with dev work per se, but it depends on
           the role and tasks, so I wanted to mention it here.
 
         </Text>
@@ -322,7 +322,7 @@ export default function Implementation() {
           more.
         </Text>
         <Text mt='25px'>
-          Establishing good - <i>and meaningful</i> - test coverage of a project is a cruical factor in ensuring positive,
+          Establishing good - <i>and meaningful</i> - test coverage of a project is a crucial factor in ensuring positive,
           medium to long-term business outcomes for all but the simplest of products. Next.js offers excellent setup instructions and integration support 
           in this area as well.
         </Text>
@@ -357,7 +357,7 @@ export default function Implementation() {
           Even more component driven development tools are here
           to help boosting the software engineers' performance at this stage,
           for example: <ExternalLink href='https://reactcosmos.org/'>React Cosmos</ExternalLink> or <ExternalLink href='https://previewjs.com/'>Preview.js</ExternalLink>.
-          Any serious project benefits from documenting the codebase, React <ExternalLink href='https://www.docz.site/docs/introduction'>has</ExternalLink> <ExternalLink href='https://github.com/reactjs/react-docgen'>you</ExternalLink> <ExternalLink href='https://react-styleguidist.js.org/docs/documenting/'>covered</ExternalLink> with
+          Any serious project benefits from documenting the codebase. React <ExternalLink href='https://www.docz.site/docs/introduction'>has</ExternalLink> <ExternalLink href='https://github.com/reactjs/react-docgen'>you</ExternalLink> <ExternalLink href='https://react-styleguidist.js.org/docs/documenting/'>covered</ExternalLink> with
           great tools to automate and organize this task.
           To enforce project standards, you can use the baked-in <ExternalLink href='https://eslint.org/'>ESLint</ExternalLink>, add <ExternalLink href='https://prettier.io/'>Prettier</ExternalLink> or
           any other tool from the React ecosystem. Here's a <ExternalLink href='https://gourav.io/blog/nextjs-cheatsheet#add-eslint-to-nextjs-typescript-project'>
@@ -379,7 +379,7 @@ export default function Implementation() {
         </ExternalLink> and even worse for Sublime Text with 0. So to maximize effectiveness we are inclined to use VSCode <i>(not surprisingly)</i>.
         <Quote noMb>
           <>
-            Don't take my word for it as I didn't use these extensions but <ExternalLink href='https://marketplace.visualstudio.com/items?itemName=iJS.reactnextjssnippets'>
+            Don't take my word for it as I didn't use these extensions, but <ExternalLink href='https://marketplace.visualstudio.com/items?itemName=iJS.reactnextjssnippets'>
               Next.js React Snippet
             </ExternalLink> and <ExternalLink href='https://marketplace.visualstudio.com/items?itemName=PulkitGangwar.next-js-react-storybook-commands'>
               Next.js/React/Storybook Commands

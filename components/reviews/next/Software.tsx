@@ -28,11 +28,11 @@ export default function Software() {
           detail <ExternalLink href='https://dhanrajsp.me/blog/the-troubles-with-nextjs#_next-and-cdn'>
           here
           </ExternalLink>.
-          To sum it up it's currently <s>not possible</s> <i>hacky</i> to run multiple Next.js apps under the same domain if their url paths contain
+          To sum it up, it's currently <s>not possible</s> <i>hacky</i> to run multiple Next.js apps under the same domain if their url paths contain
           a language code prefix. For example: <Code>site.com/en/app</Code> or in general: <Code>{`site.com/{:langCode}/{:subApp}`}</Code>.
         </Text>
         <Text mt='25px'>
-          The community created some workarounds to escape this limitation but you need to be mindful to
+          The community created some workarounds to escape this limitation, but you need to be mindful to
           either <ExternalLink href='https://github.com/vercel/next.js/discussions/25681#discussioncomment-2026813'
           >monkey patch
           </ExternalLink> the <Code>next/router</Code> or
@@ -44,10 +44,10 @@ export default function Software() {
           </ExternalLink>.
         </Text>
         <Text mt='25px'>
-          Dhanraj also points out that if your whole application lives under a path of a larger site
-          eg: <Code>site.com/cool-apps/next-app</Code> that gets internally proxied to another URL and the app uses dynamic route parameters for SSR'd pages
-          eg: <Code>/next-app/users/beastmaster64</Code> it will die on the interal <Code>_next/data</Code> requests for the json page data because that folder
-          doesn't respect the <Code>assetPrefix</Code> nor the <Code>basePath</Code> values. Yes, complicated but not uncommon.
+          Dhanraj also points out that if your whole application lives under a path of a larger site,
+          e.g.: <Code>site.com/cool-apps/next-app</Code> that gets internally proxied to another URL and the app uses dynamic route parameters for SSR'd pages
+          eg: <Code>/next-app/users/beastmaster64</Code> it will die on the internal <Code>_next/data</Code> requests for the json page data because that folder
+          doesn't respect the <Code>assetPrefix</Code> nor the <Code>basePath</Code> values. Yes, complicated, but not uncommon.
           There's a workaround in the linked article, but it's again, rather <i>hacky</i>. Keep this in mind while planning your architecture.
         </Text>
       </Paragraph>
@@ -56,7 +56,7 @@ export default function Software() {
         your best friend. Each instance will have its own cache for the generated pages. If your load-balancer
         is not using <ExternalLink href='https://www.imperva.com/learn/availability/sticky-session-persistence-and-cookies/'>
           sticky sessions
-        </ExternalLink> that means trouble. Depending on the status of the regenration process on each node the visitor can be served
+        </ExternalLink>, that means trouble. Depending on the status of the regeneration process on each node, the visitor can be served
         both stale and up-to-date content during the same sessions. That's bad, like <i>really</i> bad from the user experience point of view.
         <Flex w='100%' justify='center' my='40px'>
           <Zoom>
@@ -76,7 +76,7 @@ export default function Software() {
           processes quite a lot. That's far from ideal.
         </Text>
         <Text mt='25px'>
-          There are three solutions to this problem. First is to avoid it completely by replacing ISR with SSR. Not a what you would prefer right?
+          There are three solutions to this problem. First is to avoid it completely by replacing ISR with SSR. Not a what you would prefer, right?
           Second is using <ExternalLink href='https://www.vercel.com'>Vercel</ExternalLink> to host your project and let them scale your application.
           Not an option either?
           Then enter <ExternalLink href='https://github.com/next-boost/next-boost'>Next Boost</ExternalLink> a community library
@@ -89,14 +89,14 @@ export default function Software() {
           with a cluster of Next.js servers. It will be a single-source-of-pages for all the nodes. 
         </Text>
         <Text mt='25px'>
-          Sadly this solution is not without downsides either. It complicates your tech stack
+          Sadly, this solution is not without downsides either. It complicates your tech stack
           and adds a new operational and maintenance cost factor.
-          More importantly, the maintainer doesn't seem to be very active so you might need to fork and customize the package
+          More importantly, the maintainer doesn't seem to be very active, so you might need to fork and customize the package
           if its current capabilities doesn't suit your project.
         </Text>
         <Text mt='25px'>
           <ExternalLink href='https://github.com/dunglas/react-esi'>React ESI</ExternalLink> (standing for Edge Side Includes)
-          could also be a solution but it's practically abandoned. That's such a shame I think this approach had great potential.
+          could also be a solution, but it's practically abandoned. That's such a shame, I think this approach had great potential.
         </Text>
       </Paragraph>
       <Paragraph minorNext id='project-standards'>
@@ -132,7 +132,7 @@ export default function Software() {
             <ListItem>
               <ExternalLink href='https://www.joshwcomeau.com/react/file-structure/'>
                 Delightful React File/Directory Structure
-              </ExternalLink> a guide from <i>Josh W. Comeau</i> to a little bit unconventional, but highly efficent React folder structure.
+              </ExternalLink> a guide from <i>Josh W. Comeau</i> to a little bit unconventional, but highly efficient React folder structure.
             </ListItem>
             <ListItem>
               <ExternalLink href='https://epicreact.dev/'>
@@ -189,25 +189,25 @@ export default function Software() {
           As far as I know Adam Wathan was the first to tackle this publicly through an
           article describing 4 solutions: <ExternalLink href='https://adamwathan.me/2019/10/17/persistent-layout-patterns-in-nextjs/'>
             Persistent Layout Patterns in Next.js
-          </ExternalLink> since then the official docs also inclues <ExternalLink href='https://nextjs.org/docs/basic-features/layouts#single-shared-layout-with-custom-app'>
+          </ExternalLink> since then the official docs also includes <ExternalLink href='https://nextjs.org/docs/basic-features/layouts#single-shared-layout-with-custom-app'>
             solution #4
           </ExternalLink>. It's a best practice when designing a Next.js application to identify the layout components shared between
           different pages and implement this pattern.
         </Text>
       </Paragraph>
       <Paragraph updateStyle>
-        <b>Note</b>: There's a mindblowing update coming to Next.js introduced in the <ExternalLink href='https://nextjs.org/blog/layouts-rfc'>
+        <b>Note</b>: There's a mind-blowing update coming to Next.js introduced in the <ExternalLink href='https://nextjs.org/blog/layouts-rfc'>
           Layouts RFC
         </ExternalLink> that will drastically reimagine how a Next application is structured including the layout parts. I will be updating this post
-        to incorporate these changes but as of now, this section containst the up-to-date methods.
+        to incorporate these changes but as of now, this section contains the up-to-date methods.
       </Paragraph>
       <Paragraph minorNext id='frontend-performance' mt='20px'>
         <b>Frontend performance optimization</b>: I found two <ExternalLink href='https://papyrus.so/@PapyrusBlog/posts/how-we-reduced-next.js-page-size-by-3.5x-and-achieved-a-98-lighthouse-score'>
           hands-down
         </ExternalLink> <ExternalLink href='https://medium.com/ne-digital/how-to-reduce-next-js-bundle-size-68f7ac70c375'>
           articles
-        </ExternalLink> discussing how to improve the frontend performance of a Next.js application. Very little is specific to the framework though.
-        All of the optimizations are revolving around minimizing the bundle size. I recommend reading the posts for the details.
+        </ExternalLink> discussing how to improve the frontend performance of a Next.js application. Very little is specific to the framework, though.
+        All the optimizations are revolving around minimizing the bundle size. I recommend reading the posts for the details.
         I will only sum up the tools and methods that you can apply. Let's start with the tools:
         <PostList minor>
           <>
@@ -234,13 +234,13 @@ export default function Software() {
                 bundle-wizard
               </ExternalLink> - A nifty little 🧙‍♂️ to visualize how much code from a module is actually used during rendering (called coverage).
               It offers a Regex based filtering tool to narrow the map to only the packages you are interested in.
-              It also offers and interactive mode where you can manually control a live browser environment to get to the app state that you want to analyze.
-              Very handy for apps behind authentication for example.
+              It also offers and interactive mode where you can manually control a live browser environment to get to the app state you want to analyze.
+              Very handy for apps behind authentication, for example.
             </ListItem>
             <ListItem>
               <ExternalLink href='https://medium.com/ne-digital/how-to-reduce-next-js-bundle-size-68f7ac70c375#c926'>
                 Chrome DevTools Coverage
-              </ExternalLink> - Can do the same coverage analysis. Less fancy but can display the source files with per-line usage stats.
+              </ExternalLink> - Can do the same coverage analysis. Less fancy, but can display the source files with per-line usage stats.
             </ListItem>
             <ListItem>
               To help yourself being mindful about the consequences of your actions over bundles size you can
@@ -254,7 +254,7 @@ export default function Software() {
             </ListItem>
           </>
         </PostList>
-        OK, these are useful to analyze the potential sources of redundant code in the bundles. Now how do we remove them? Here's the list, extended with
+        OK, these are useful for analyzing the potential sources of redundant code in the bundles. Now, how do we remove them? Here's the list, extended with
         further optimization methods:
         <PostList minor noMb>
           <>
@@ -305,7 +305,7 @@ export default function Software() {
             <ListItem>
               Further minimize the bundle size by using library specific <ExternalLink href='https://github.com/GoogleChromeLabs/webpack-libs-optimizations'>
                 webpack optimizations
-              </ExternalLink>. This is provided by GoogleChromLabs but relies heavily on specific <i>babel</i> plugins which
+              </ExternalLink>. This is provided by GoogleChromLabs but relies heavily on specific <i>babel</i> plugins, which
               is a problem after the upgrade to SWC. Depending on the importance of performance optimization for your
               project you might still want consider applying these by falling back to babel exclusively for the production build.
             </ListItem>
@@ -314,7 +314,7 @@ export default function Software() {
         <Text mt='25px'>
           Another nice trick is to <ExternalLink href='https://www.learnnext.blog/blogs/using-preact-with-nextjs-application'>
             swap out
-          </ExternalLink> React with Preact at build time. If you don't utilize the unsupported features of React this method
+          </ExternalLink> React with Preact at build time. If you don't utilize the unsupported features of React, this method
           can give you massive size and performance gains.
         </Text>
         <Text mt='25px'>
@@ -365,7 +365,7 @@ export default function Software() {
                   Improving Web Page Performance at DoorDash Through Server-Side Rendering with Next.JS 
                 </ExternalLink> Documentary of a highly professional, incremental migration from CRA to Next.js without downtime.
                 The approach is interesting with coexisting codebases in the same
-                monorepo for avoid the need to develop new features in both the old and the new versions.
+                monorepo to avoid the need for developing new features in both the old and the new versions.
                 It describes how they use different design and architectural-patterns to increase the efficiency of the process.
               </ListItem>
               <ListItem>
@@ -379,22 +379,22 @@ export default function Software() {
           </PostList>
         </Text>
         <Text mt='25px'>
-          In case of incremental adoption you will most likely go on a page by page basis.
+          In case of incremental adoption, you will most likely go on a page by page basis.
           This means you will have to deliver a complete view of the application
           with each step. Then it's necessary to recreate the shared layout components in Next.js like a topbar or footer.
           Things can get complicated here.
         </Text>
         <Text mt='25px'>
-          If you have state in these components that were updated client side it can't be done that way anymore.
-          As the users navigate between the legacy and the rewritten parts of the applications both need to have access to that data.
-          If it can be moved server side and fetched on render things are easy.
-          However if it's truly client side state, then <i>"there are a few ways we can do this, and the choice is yours"</i>
+          If you have state in these components that were updated client-side, it can't be done that way anymore.
+          As the users navigate between the legacy and the rewritten parts of the applications, both need to have access to that data.
+          If it can be moved server side and fetched on render, things are easy.
+          However, if it's truly client side state, then <i>"there are a few ways we can do this, and the choice is yours"</i>
         </Text>
         <PostList minor>
           <>
             <ListItem>
               Use a persistent state management library,
-              like Rexud with <ExternalLink href='https://github.com/rt2zz/redux-persist'>redux-persist</ExternalLink> or
+              like Redux with <ExternalLink href='https://github.com/rt2zz/redux-persist'>redux-persist</ExternalLink> or
               Zustand with this <ExternalLink href='https://blog.devgenius.io/managing-persistent-states-in-nextjs-with-zustand-e6feea1a2d36'>technique</ExternalLink>.
             </ListItem>
             <ListItem>
@@ -409,7 +409,7 @@ export default function Software() {
         most fitting solution for your project architecture and organization.
       </Paragraph>
       <Paragraph minorNext id='design-checklist'>
-        <b>Design checklist</b>: As a summary of this stage here's a checklist of the things to keep in mind when designing Next.js web- sites or apps:
+        <b>Design checklist</b>: As a summary of this stage, here's a checklist of the things to keep in mind when designing Next.js web- sites or apps:
         <Quote>
           <>
             <PostList minor noMb mt='0px'>
@@ -428,7 +428,7 @@ export default function Software() {
                   Ensure you can deliver the expected i18n URL structure of the app with the router limitations/workarounds
                 </ListItem>
                 <ListItem>
-                  Validate if there will be redirecting from a public to an internal URL that it won't lead to complications
+                  Validate if there will be redirection from a public URL to an internal one and that it won't lead to complications
                 </ListItem>
                 <ListItem>
                   Be mindful of bundle sizes and optimize them when its important for your business case
@@ -438,7 +438,7 @@ export default function Software() {
                 </ListItem>
                 <ListItem>
                   When doing incremental adoption look for client side state living in shared layout components and
-                  pland how to keep them in sync
+                  plan how to keep them in sync
                 </ListItem>
               </>
             </PostList> 
