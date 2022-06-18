@@ -83,7 +83,7 @@ export const IMG_DATA = {
   },
   remixVsNext: {
     preview: {
-      src: '/img/blog/remixVsNext.jpg',
+      src: '/img/blog/remix-vs-next-preview.jpg',
       alt: ""
     },
     article: {
