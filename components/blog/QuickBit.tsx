@@ -68,7 +68,7 @@ export const QuickBit = ({ description, title, link, date }) => {
           {description}
         </Text>
         <Text fontStyle='italic' textAlign='end' w='100%' fontSize='sm' color='black'>
-          On: {date.toLocaleDateString()}
+          On: {date.published.toLocaleDateString()}
         </Text>
       </LinkBox >
     </StyledBox>

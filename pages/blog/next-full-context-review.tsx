@@ -23,12 +23,12 @@ const postSEO = {
     description: "An in-depth, technical and business-impact analysis of the framework",
     site_name: 'Full Context Development Blog',
     type: 'article',
-    images: [
+        images: [
       {
-        url: 'https://www.fullcontextdevelopment.com/img/blog/hotlink-ok/social/next-review.png',
+        url: 'https://www.fullcontextdevelopment.com/img/blog/hotlink-ok/social/next-social.jpg',
         width: 1600,
         height: 900,
-        alt: 'Next.js - Full Context Review',
+        alt: 'Remix - Full Context Review',
         type: 'image/png',
       },
     ],

@@ -11,17 +11,21 @@ export const POST_TAGS = {
 export const POST_VIEWS = {
   launch: 0.15,
   remix: 5.7,
-  delightful: 0.068,
+  delightful: 0.1,
   next: 0,
   remixVsNext: 0,
 }
 
-export const QUICK_BIT_DATES = {
-  eastToWest: new Date('2022-05-26T00:01:01Z'),
-  endOfInternet: new Date('2022-05-26T00:01:01Z'),
-  taboo: new Date('2022-05-26T00:01:01Z'),
-  remixDirtySecret: new Date('2022-05-26T00:01:01Z'),
-  future: new Date('2022-05-26T00:01:01Z'),
+export const QB_VIEWS = {
+  interviewTaboo: 0,
+}
+
+export const QB_DATES = {
+  eastToWest: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
+  endOfInternet: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
+  interviewTaboo: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
+  remixDirtySecret: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
+  future: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
 }
 
 export const POST_DATES = {
@@ -30,7 +34,7 @@ export const POST_DATES = {
   notCode: { published: new Date('2022-02-18T00:01:01Z'), lastUpdated: null},
   remix: { published: new Date('2022-03-13T00:01:01Z'), lastUpdated: new Date('2022-03-18T00:01:01Z')},
   delightful: { published: new Date('2022-03-17T00:01:01Z'), lastUpdated: null},
-  next: { published: new Date('2022-03-24T00:01:01Z'), lastUpdated: null},
+  next: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
   remixVsNext: { published: new Date('2022-03-26T00:01:01Z'), lastUpdated: null},
 }
 

@@ -15,7 +15,7 @@ interface BlogAuthorProps {
 export const BlogAuthor: React.FC<BlogAuthorProps> = (props) => {
   const imgDataUri = `data:image/svg+xml;base64,${props.svg}`
   return (
-    <HStack marginTop='2' spacing='2' display='flex' alignItems='center'>
+    <HStack marginTop='2' spacing='2' display='flex' alignItems='center' flexWrap='wrap'>
       <Image
         borderRadius='full'
         boxSize='40px'

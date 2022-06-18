@@ -5,7 +5,7 @@ import {
 } from '@chakra-ui/react'
 import { BlogPost } from 'components/blog/BlogPost'
 import { QuickBit } from 'components/blog/QuickBit'
-import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS, QUICK_BIT_DATES } from 'constants/blogPosts'
+import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS, QB_DATES } from 'constants/blogPosts'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 import fs from 'fs'
 import { getBase64Svg } from 'lib/server/getBase64Svg'
@@ -25,12 +25,23 @@ const blogSEO = {
   }
 }
 
-const marginTops = ['64px !important', '64px !important', '100px !important', '91px !important']
+const marginTops = ['94px !important', '94px !important', '100px !important', '91px !important']
 
 const layoutDir: any = {
   base: 'column-reverse',
   lg: 'row'
 }
+
+const headerDir: any = {
+  base: 'column',
+  lg: 'row'
+}
+
+const headerH: any = {
+  base: 'auto',
+  lg: '100px'
+}
+
 const quickBitDir: any = {
   base: 'row',
   lg: 'column'
@@ -56,6 +67,36 @@ const contentMinW: any = {
   lg: 'max(65%, calc(100% - 500px))'
 }
 
+const qbOverflow: any = {
+  base: 'scroll',
+  lg: 'visible'
+}
+
+const headerQbMt: any = {
+  base: '15px',
+  lg: '0'
+}
+
+const headerQbFs: any = {
+  base: '1.3rem',
+  lg: '36px'
+}
+
+const headerQbFontStyle: any = {
+  base: 'italic',
+  lg: 'normal'
+}
+
+const blogJustify: any = {
+  base: 'center',
+  lg: 'flex-start'
+}
+
+const blogPl: any = {
+  base: '0',
+  lg: '5.5%'
+}
+
 const ArticleList = ({ encodedSvgs }) => {
   const { setBgView } = useContext(BackgroundContext)
 
@@ -65,9 +106,33 @@ const ArticleList = ({ encodedSvgs }) => {
 
   return (
     <Flex  wrap='wrap' w='100%'>
-      <Flex flexDirection={layoutDir} w='100%' mt={marginTops} h='100px' align='center'>
-        <Heading as='h1' w='100%' minW='max(65%, calc(100% - 500px))' maxW='60ch' display='flex' alignItems='center' pl='5.5%'>Full Context Development Blog</Heading>
-        <Heading as='h1' w='100%' maxW='500px' display='flex' alignItems='center' justifyContent='center'>Quick Bits</Heading>
+      <Flex flexDirection={headerDir} w='100%' mt={marginTops} h={headerH} align='center'>
+        <Heading
+          as='h1'
+          w='100%'
+          minW='max(65%, calc(100% - 500px))'
+          maxW='60ch'
+          display='flex'
+          alignItems='center'
+          justifyContent={blogJustify}
+          pl={blogPl}
+          textAlign='center'
+        >
+          Full Context Development Blog
+        </Heading>
+        <Heading
+          as='h1'
+          w='100%'
+          maxW='500px'
+          display='flex' 
+          alignItems='center' 
+          justifyContent='center'
+          mt={headerQbMt} 
+          fontSize={headerQbFs}
+          fontStyle={headerQbFontStyle}
+          >
+            Quick Bits
+          </Heading>
       </Flex>
       <Flex flexDirection={layoutDir} w='100%'>
         <Container w='100%' minW={contentMinW} minH='100vh' m='0' p='0 4% 0 4%'>
@@ -93,7 +158,7 @@ const ArticleList = ({ encodedSvgs }) => {
             title='Next.js - Full Context Review'
             description="
               The highly requested review of Next.js, the currently reigning king of React metaframeworks. Let's see
-              why it is the rightful holder if this title and find out when and why you might actually not want to use it.
+              why it is the rightful holder of this title and find out when and why you might actually not want to use it.
               "
             link='/blog/next-full-context-review'
             tags={POST_TAGS.next}
@@ -199,31 +264,31 @@ const ArticleList = ({ encodedSvgs }) => {
             views={POST_VIEWS.launch}
           />
         </Container>
-        <Flex w={quickBitW} my={qbMx} maxW={quickBitMaxW} flexDirection={quickBitDir} align='center' overflow='scroll'>
+        <Flex w={quickBitW} my={qbMx} maxW={quickBitMaxW} flexDirection={quickBitDir} align='center' overflow={qbOverflow}>
           <QuickBit
-            date={QUICK_BIT_DATES.taboo}
+            date={QB_DATES.interviewTaboo}
             title='Breaking a Taboo: Software Engineering Interviews Are Only Good For...'
             description='I have done a month of full time interviewing and came to an interesting realization.'
-            link='/quick-bits/software-engineering-interview-taboo'
+            link='/qb/software-engineering-interviews-are-only-good-for'
           />
           <QuickBit
-            date={QUICK_BIT_DATES.eastToWest}
+            date={QB_DATES.eastToWest}
             title='From Eastern Europe to The West as a Software Engineer'
-            description='Cultural differences I noticed as a Hungarian while applying to western jobs, including a little bit of my life story.'
-            link='/quick-bits/applying-to-western-european-software-companies-from-eastern-europe'
+            description='Cultural differences I noticed as a Hungarian while applying to western jobs adn a little bit of my life story.'
+            link='/qb/from-eastern-europe-to-the-west-as-a-software-engineer'
           />
           <QuickBit
-            date={QUICK_BIT_DATES.future}
+            date={QB_DATES.future}
             title='The Future of Full Context Software Development in 2022'
             description="Lots of things changed during the last few months, here's how they affect the future of the product."
-            link='/quick-bits/the-future-of-full-context-software-development-2022'
+            link='/qb/the-future-of-full-context-software-development-2022'
           />
-          <QuickBit
-            date={QUICK_BIT_DATES.remixDirtySecret}
+          {/* <QuickBit
+            date={QB_DATES.remixDirtySecret}
             title='The Dirty Little Secret Of Remix Run'
             description="While working on my review I realized there's something the authors are trying to hide from you."
             link='/quick-bits/remix-cant-spa'
-          />
+          /> */}
         </Flex>
       </Flex>
     </Flex>

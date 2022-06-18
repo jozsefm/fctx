@@ -185,7 +185,7 @@ export default function NextjsAtAGlance({ scores, total }) {
         <Quote bg='#f8f8f8'>
           Next.js is a no-brainer choice for any web project in 2022. It drastically improves developer productivity, while its other contributions
           are also significant, impactful benefits in their own right. There are, however, certain
-          situations where it's not the optimal choice. (More details are in the Conclusion part.)
+          situations where it's not the optimal choice. (More details are in the Conclusions part.)
         </Quote>
       </Flex>
       <Flex w={chartW} h='250px' mx='auto'>
