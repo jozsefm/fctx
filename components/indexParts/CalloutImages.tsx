@@ -9,7 +9,7 @@ import { MobileContext } from 'contexts/MobileProvider'
 const featuresMaxW = { base: '100%', lg: '1200px' }
 const featuresMb = { base: '-60px', md: '260px' }
 const subHeadFs = { base: '18px', md: '24px' }
-const subHeadMb = { base: '70px', md: '170px' }
+const subHeadMb = { base: '130px', md: '170px' }
 const mainHeadMb = { base: '50px', md: '200px' }
 const mainHeadFs = { base: '2.5rem', md: '60px' }
 const mainHeadLh = { base: '2.7rem', md: '68px' }
@@ -68,12 +68,12 @@ const getImageTransform = (current, active, isMobile, isBase) => {
     }
     if (active === 1) {
       return isMobile
-        ? `scale(${!isBase ? 0.93 : 1.15}) translate(10px, -100px)`
+        ? `scale(${!isBase ? 0.93 : 1.15}) translate(0px, -100px)`
         : `scale(1)`
     }
     if (active === 2) {
       return isMobile
-        ? `scale(${!isBase ? 0.93 : 1.15}) translate(10px, 100px)`
+        ? `scale(${!isBase ? 0.93 : 1.15}) translate(0px, 100px)`
         : `scale(1) translate(-40px, 0px)`
     }
   }
@@ -200,7 +200,7 @@ export default function HelpToImages() {
                   ? <>
                     <Flex mb='20px' pos='absolute' bottom={imgDescBgBottom} w={imgDescBgW} h={imgDescBgH} bg='#06060663' borderRadius='8px' backdropFilter='blur(3px)' data-atropos-offset="0"/>
                     <Text mb='20px' pos='absolute' bottom={imgDescTextBottom} w={imgDescTextW} h={imgDescTextH} pt='12px' pl='12px' pr='8px' color='white' data-atropos-offset="0" fontSize={imgDescTextFs} textAlign='start' textShadow='0 0 3px #5686ff'>
-                      After learning how to design scalable and maintable code the next step is to make sure
+                      After learning how to design scalable and maintainable code the next step is to make sure
                       that our decisions are in-line with the <b>real</b> needs of our projects. You will learn to identify those needs and to choose
                       tech stacks and software architecture that <b>satisfy</b> both the customers and the stakeholders.
                     </Text>
