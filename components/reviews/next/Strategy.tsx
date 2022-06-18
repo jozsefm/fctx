@@ -58,7 +58,7 @@ export default function Strategy() {
               width="600px"
             />
           </Zoom>
-          <chakra.figcaption display='flex' flexWrap='wrap' fontSize='0.7rem' mt='15px' color='#666'>
+          <chakra.figcaption display='flex' flexWrap='wrap' justifyContent='center' fontSize='0.7rem' mt='15px' color='#666'>
             <Link rel="license" target='_blank' href="http://creativecommons.org/licenses/by-sa/4.0/">
               <Img alt="Creative Commons License" borderWidth='0' src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png" />
             </Link>
