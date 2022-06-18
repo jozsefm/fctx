@@ -1,12 +1,10 @@
 import {
-  Link,
-  Flex,
-  Text,
-  Image
+  Flex, Image, Link, Text
 } from '@chakra-ui/react'
 import NextLink from 'next/link'
 
 const posts = [
+  { title: 'Next.js - Full Context Review', link: '/blog/next-full-context-review', img: '/img/blog/nextPreview.jpg' },
   { title: 'Is It Really That Delightful? - Full Context Analysis', link: '/blog/is-it-really-delightful-full-context-analysis', img: '/img/blog/delightful-preview.jpg' },
   { title: 'Remix - Full Context Review', link: '/blog/remix-full-context-review', img: '/img/blog/remixReview.jpg' },
   { title: 'Solo Launching An Online Product', link: '/blog/solo-launching-online-product', img: '/img/blog/launching.jpg' },
