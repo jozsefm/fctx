@@ -60,9 +60,8 @@ export default function InterviewTaboo() {
           adds to the discrepancy between the skills required for getting employed and the skills required to actually do the job.
         </Paragraph>
         <Paragraph minorNext>
-          <b>Takeaway</b>: It would be nice to somehow radically change the way we hire for jobs. Until then learn how to act but also don't act too much.
-          We all need an income, but please don't sell yourself to get a
-          position where the real you and the person-at-the-interview are so far apart that you can't fake it till you make it, at least.
+          <b>Takeaway</b>: It would be nice to somehow radically change the way we interview for jobs. Until then learn how to act to get hired.
+          My advice is to don't stop acting afterwards! Emulate good behavior until it becomes the real you.
         </Paragraph>
         <PostFooter />
       </>
