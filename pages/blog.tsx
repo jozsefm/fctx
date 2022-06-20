@@ -274,7 +274,7 @@ const ArticleList = ({ encodedSvgs }) => {
           <QuickBit
             date={QB_DATES.eastToWest}
             title='From Eastern Europe to The West as a Software Engineer'
-            description='Cultural differences I noticed as a Hungarian while applying to western jobs adn a little bit of my life story.'
+            description='Cultural differences I noticed as a Hungarian while applying to western jobs and a little bit of my life story.'
             link='/qb/from-eastern-europe-to-the-west-as-a-software-engineer'
           />
           <QuickBit
