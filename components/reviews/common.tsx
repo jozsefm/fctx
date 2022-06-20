@@ -103,12 +103,12 @@ const scoreLineW: any = {
 }
 
 
-export const SubScore = ({ data }) => {
+export const SubScore = ({ data, first = false, second = false, name = null, minorMb = false }) => {
   return (
-    <Flex direction={subscoreDir} fontFamily='Inter,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif' mb='80px' mt='10px' w={scoreW} p='35px 20px 0 20px' pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' sx={colGap} mx='auto'>
-      <Text as='h4' pos='absolute' pl='10px' top='0' left='0' right='0' fontWeight='400' fontSize='1.05rem' color='#2246c7' lineHeight='38px' bg='#cbdaff'><ChakraImage w='24px' h='24px' src='/img/blog/review/score.svg' display='inline-block' mr='10px' pos='relative' top='5px' />
+    <Flex direction={subscoreDir} fontFamily='Inter,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif' mb={minorMb ? '30px' : '80px'} mt='10px' w={scoreW} p='35px 20px 0 20px' pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' sx={colGap} mx='auto'>
+      <Text as='h4' pos='absolute' pl='10px' top='0' left='0' right='0' fontWeight='400' fontSize='1.05rem' color='#2246c7' lineHeight='38px' bg='#cbdaff'><ChakraImage w='24px' h='24px' src={first ? '/img/blog/review/first-place.svg' : second ? '/img/blog/review/second-place.svg' : '/img/blog/review/score.svg'} display='inline-block' mr='10px' pos='relative' top='5px' />
         {data.stage
-          ? `STAGE ${data.stage}. SCORES`
+          ? name ? `${name} SCORES` : `STAGE ${data.stage}. SCORES`
           : 'IMPACT SCORE'}
       </Text>
       {data.results.map((result, i) => { // index is fine as this is a static list

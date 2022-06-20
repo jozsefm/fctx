@@ -111,18 +111,12 @@ export const stage3score = {
       type: 'BO',
       scores: [
         {
-          value: -50,
-          own: true,
-          desc: "Impossible to create real, SPA style, dynamic, client-side navigation with the built-in router"
-        },
-        {
           value: -200,
           own: true,
           desc: 'The need to custom build your app can rule out Next for low-complexity projects where time-to-market is top priority'
         },
-        
       ],
-      total: -250
+      total: -200
     },
     {
       type: 'PR',
@@ -132,9 +126,14 @@ export const stage3score = {
           own: true,
           desc: 'A number of community packages help with faster development speed'
         },
+        {
+          value: -50,
+          own: true,
+          desc: "Impossible to create real, SPA style, dynamic, client-side navigation using only the built-in router"
+        },
         
       ],
-      total: 100
+      total: 50
     },
     {
       type: 'CO',

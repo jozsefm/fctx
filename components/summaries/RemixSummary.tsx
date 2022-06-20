@@ -1,12 +1,7 @@
-import { Flex, Image as ChakraImage, Text, Box } from '@chakra-ui/react'
+import { Box, Flex, Image as ChakraImage, Text } from '@chakra-ui/react'
 import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend,
+  BarElement, CategoryScale, Chart as ChartJS, Legend, LinearScale, Title,
+  Tooltip
 } from 'chart.js'
 import { Quote } from 'components/blog/PostElements'
 import { useMemo } from 'react'
@@ -88,7 +83,7 @@ const chartW: any = {
   md: '100%'
 }
 
-export default function RemixAtAGlance({ scores, total }) {
+export default function RemixAtAGlance({ scores, total, noSummary = false, scaleMax = 0 }) {
   const { data, options } = useMemo(() => {
     const chartData = scores.reduce((acc, curr) => {
       const data = {}
@@ -131,6 +126,15 @@ export default function RemixAtAGlance({ scores, total }) {
       interaction: {
         mode: 'index' as const,
         intersect: false,
+      }
+    }
+
+    if (scaleMax) {
+      const anyOptions = options as any;
+      anyOptions.scale = {
+        y: {
+          max: scaleMax
+        }
       }
     }
     
@@ -186,13 +190,13 @@ export default function RemixAtAGlance({ scores, total }) {
           )
         })}
       </Flex>
-      <Flex w='100%'>
+      {!noSummary && <Flex w='100%'>
         <Quote bg='#f8f8f8'>
           Remix is an insanely powerful productivity booster. Its other contributions pale in comparison, but don't let this
           fool you. Those are significant, impactful benefits in their own right. You, however, have to carefully
           consider the characteristics of your project. The strengths of Remix can't shine everywhere.
         </Quote>
-      </Flex>
+      </Flex>}
       <Flex w={chartW} h='250px' mx='auto'>
         <Bar options={options} data={data} />
       </Flex>

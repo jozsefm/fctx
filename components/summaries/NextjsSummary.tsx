@@ -83,7 +83,7 @@ const chartW: any = {
   md: '100%'
 }
 
-export default function NextjsAtAGlance({ scores, total }) {
+export default function NextjsAtAGlance({ scores, total, noSummary = false }) {
   const { data, options } = useMemo(() => {
     const chartData = scores.reduce((acc, curr) => {
       const data = {}
@@ -181,13 +181,13 @@ export default function NextjsAtAGlance({ scores, total }) {
           )
         })}
       </Flex>
-      <Flex w='100%'>
+      {!noSummary && <Flex w='100%'>
         <Quote bg='#f8f8f8'>
           Next.js is a no-brainer choice for any web project in 2022. It drastically improves developer productivity, while its other contributions
           are also significant, impactful benefits in their own right. There are, however, certain
           situations where it's not the optimal choice. (More details are in the Conclusions part.)
         </Quote>
-      </Flex>
+      </Flex>}
       <Flex w={chartW} h='250px' mx='auto'>
         <Bar options={options} data={data} />
       </Flex>
