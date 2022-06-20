@@ -1,10 +1,10 @@
-import { getLogger } from 'lib/server/logger'
+import { handleNewsletterConfirmRequest } from 'lib/api/newsletter/handleNewsletterConfirmRequest'
 import { handleNewsletterSubscribeRequest } from 'lib/api/newsletter/handleNewsletterSubscribeRequest'
 import { handleNewsletterUnsubscribeRequest } from 'lib/api/newsletter/handleNewsletterUnsubscribeRequest'
-import { handleNewsletterConfirmRequest } from 'lib/api/newsletter/handleNewsletterConfirmRequest'
-import { getServerFingerprint } from 'lib/server/serverFingerprint'
-import { checkRateLimit } from 'lib/server/rateLimiter'
 import isAuthorized from 'lib/server/devAuthorizer'
+import { getLogger } from 'lib/server/logger'
+import { checkRateLimit } from 'lib/server/rateLimiter'
+import { getServerFingerprint } from 'lib/server/serverFingerprint'
 
 const actionTypes = ['subscribe', 'confirmSubscribe', 'unsubscribe']
 const allowedMethods = ['POST']
@@ -46,6 +46,38 @@ export default async (req, res) => {
 
   const serverFingerPrint = getServerFingerprint(req.headers)
 
+  // Handle these actions before sessionId and deviceId checks as they might come from new devices
+  // never logged in from the website
+
+  if (action === 'confirmSubscribe') {
+    const { allow } = await checkRateLimit({
+      id: serverFingerPrint,
+      type: 'confirmSubscribe',
+      ...rateLimitConfig
+    })
+  
+    if (!allow) {
+      return res.status(400).json({ message: '027 -- Ratelimit exceeded' })
+    }
+    
+    const { status, message } = await handleNewsletterConfirmRequest(req, logger)
+    return res.status(status).json({ message })
+  }
+
+  if (action === 'unsubscribe') {
+    const { allow } = await checkRateLimit({
+      id: serverFingerPrint,
+      type: 'unsubscribe',
+      ...rateLimitConfig
+    })
+  
+    if (!allow) {
+      return res.status(400).json({ message: '027 -- Ratelimit exceeded' })
+    }
+    const { status, message } = await handleNewsletterUnsubscribeRequest(req, logger)
+    return res.status(status).json({ message })
+  }
+
   if (!sessionId) {
     await logger.send({ message: `Access attempt without sessionId`, severity: 'ATTACK' })
     return res.end()
@@ -70,35 +102,6 @@ export default async (req, res) => {
     }
     
     const { status, message } = await handleNewsletterSubscribeRequest(req, logger)
-    return res.status(status).json({ message })
-  }
-
-  if (action === 'confirmSubscribe') {
-    const { allow } = await checkRateLimit({
-      id,
-      type: 'confirmSubscribe',
-      ...rateLimitConfig
-    })
-  
-    if (!allow) {
-      return res.status(400).json({ message: '027 -- Ratelimit exceeded' })
-    }
-    
-    const { status, message } = await handleNewsletterConfirmRequest(req, logger)
-    return res.status(status).json({ message })
-  }
-
-  if (action === 'unsubscribe') {
-    const { allow } = await checkRateLimit({
-      id,
-      type: 'unsubscribe',
-      ...rateLimitConfig
-    })
-  
-    if (!allow) {
-      return res.status(400).json({ message: '027 -- Ratelimit exceeded' })
-    }
-    const { status, message } = await handleNewsletterUnsubscribeRequest(req, logger)
     return res.status(status).json({ message })
   }
 
