@@ -103,10 +103,10 @@ const scoreLineW: any = {
 }
 
 
-export const SubScore = ({ data, first = false, second = false, name = null, minorMb = false }) => {
+export const SubScore = ({ data, first = false, second = false, name = null, minorMb = false, tie = false }) => {
   return (
     <Flex direction={subscoreDir} fontFamily='Inter,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,sans-serif' mb={minorMb ? '30px' : '80px'} mt='10px' w={scoreW} p='35px 20px 0 20px' pos='relative' fontSize='0.9rem' bg='#f8f8f8' wrap='wrap' sx={colGap} mx='auto'>
-      <Text as='h4' pos='absolute' pl='10px' top='0' left='0' right='0' fontWeight='400' fontSize='1.05rem' color='#2246c7' lineHeight='38px' bg='#cbdaff'><ChakraImage w='24px' h='24px' src={first ? '/img/blog/review/first-place.svg' : second ? '/img/blog/review/second-place.svg' : '/img/blog/review/score.svg'} display='inline-block' mr='10px' pos='relative' top='5px' />
+      <Text as='h4' pos='absolute' pl='10px' top='0' left='0' right='0' fontWeight='400' fontSize='1.05rem' color='#2246c7' lineHeight='38px' bg='#cbdaff'><ChakraImage w='24px' h='24px' src={first ? '/img/blog/review/first-place.svg' : second ? '/img/blog/review/second-place.svg' : tie? '/img/blog/review/tie4.svg' : '/img/blog/review/score.svg'} display='inline-block' mr='10px' pos='relative' top='5px' />
         {data.stage
           ? name ? `${name} SCORES` : `STAGE ${data.stage}. SCORES`
           : 'IMPACT SCORE'}
@@ -467,7 +467,7 @@ export const FeedbackDescription = () => {
       <Paragraph mb='10px' mt='10px' ml='5px' borderLeft='3px solid #dddddd' pl='15px !important'>
         The final phase is about collecting technical and user feedback about the usage of the product.
         The goal is to turn these into actionable insights, learning the best ways to extend or improve the solution.
-        The developer concerns are about how well can we collect and process these data.
+        We are interested in how well the tools support collecting and processing these data.
         <Text fontSize='0.9rem' fontStyle='italic'>
           Learn more details here: <InternalLink href='/code-to-money-roadmap#feedback' newTab>Code to Money Roadmap - Stage 10</InternalLink>
         </Text>

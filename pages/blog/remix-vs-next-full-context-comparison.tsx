@@ -1,12 +1,12 @@
-import { Flex, Image as ChakraImage, Img } from '@chakra-ui/react'
+import { Flex, Image as ChakraImage, Img, Text } from '@chakra-ui/react'
 import { Paragraph, PostFooter, PostHeading } from 'components/blog/PostElements'
 import { PostLayout } from 'components/blog/PostLayout'
-import { BusinessIdeaDescription, DeliveryDescription, DesignDescription, FeedbackDescription, ImageContribution, ImageWrapper, ImplementationDescription, InternalLink, OperationDescription, OrganizationDescription, ProductDescription, SoftwareDescription, StrategyDescription, SubScore } from 'components/reviews/common'
+import { BusinessIdeaDescription, DeliveryDescription, DesignDescription, ExternalLink, FeedbackDescription, ImageContribution, ImageWrapper, ImplementationDescription, InternalLink, OperationDescription, OrganizationDescription, ProductDescription, SoftwareDescription, StrategyDescription, SubScore } from 'components/reviews/common'
 import NextjsAtAGlance from 'components/summaries/NextjsSummary'
 import RemixAtAGlance from 'components/summaries/RemixSummary'
 import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts'
-import { finalNextJsStats, nextjsScores, stage1score as nxStage1, stage2score as nxStage2, stage3score as nxStage3, stage4score as nxStage4 } from 'constants/scores/next'
-import { finalRemixStats, remixScores, stage1score as remStage1, stage2score as remStage2, stage3score as remStage3, stage4score as remStage4 } from 'constants/scores/remix'
+import { finalNextJsStats, nextjsScores, stage10score as nxStage10, stage1score as nxStage1, stage2score as nxStage2, stage3score as nxStage3, stage4score as nxStage4, stage5score as nxStage5, stage6score as nxStage6, stage7score as nxStage7, stage8score as nxStage8, stage9score as nxStage9 } from 'constants/scores/next'
+import { finalRemixStats, remixScores, stage10score as remStage10, stage1score as remStage1, stage2score as remStage2, stage3score as remStage3, stage4score as remStage4, stage5score as remStage5, stage6score as remStage6, stage7score as remStage7, stage8score as remStage8, stage9score as remStage9 } from 'constants/scores/remix'
 import { NextSeo } from 'next-seo'
 import Image from 'next/image'
 import Zoom from 'react-medium-image-zoom'
@@ -55,14 +55,21 @@ export default function RemixVsNext() {
         <Paragraph minorNext>
           Comparing Remix with Next might be old at this point, but I can assure you, it has never been done this way before.
           I did a <b>full context</b> review of each previously so this article will show you, without all the unnecessary detials, how they compare from the
-          Full Context™ perspective. That highlights the difference in the <b>real-life</b> outcomes of using the frameworks. Here are the high level summaries:
+          Full Context™ perspective. That highlights the differences in the <b>real-life</b> outcomes of using the frameworks.
+          No <i>(heavy)</i> developer jargon here! I'm talking about the things that <b>really matter</b> if your focus is product success instead
+          of technical nirvana.
+          Here are the high level summaries:
           (If you need an introduction to what all these numbers are, read it <InternalLink newTab href='/blog/next-full-context-review/#review'>here</InternalLink>.)
         </Paragraph>
         <NextjsAtAGlance scores={nextjsScores} total={finalNextJsStats} noSummary />
         <Flex w='100%' h='40px'></Flex>
         <RemixAtAGlance scores={remixScores} total={finalRemixStats} scaleMax={4500} noSummary />
-
-        <PostHeading id='idea' mt='60px'>
+        <Paragraph minorNext mt='40px'>
+          The summaries show that Next.js remains king 👑 but the real situation is more complicated.
+          Let's dive in and find the places where Remix has an <b>edge</b> over Next.
+          We will follow the standard, 10 stage analysis based on the <ExternalLink href='/code-to-money-roadmap'>Code To Money Roadmap</ExternalLink>.
+        </Paragraph>
+        <PostHeading id='idea' >
           Stage 1: Business Idea
         </PostHeading>
         <ImageWrapper>
@@ -75,17 +82,9 @@ export default function RemixVsNext() {
         <BusinessIdeaDescription />
         <Paragraph minorNext>
           From the perspective of support for business opportunities <b>Next.js wins</b> 🏆 by a huge margin.
-          Take a look at the capability range images below the tables to see why. It coveres a much wider area with higher level of technical fit.
-          The most significant difference between the two frameworks is the inability of Remix to support Level 3 complexity projects.
-          Why? You can check out my extended answer in the <InternalLink newTab href='/blog/remix-full-context-review#product'>review</InternalLink> but here's the gist of it:
-          Remix can't mix <i>(pun intended)</i> with client-side state management libraries. <i>Technically</i>, you can use them together but in that case
-          all the nice capabilities of Remix are flushed down the drain. So in practice you won't build the next Excel Online with Remix.
-          If you check out the <InternalLink newTab href='next-full-context-review#idea'>web complexity distribution</InternalLink> it's clear that
-          there's still plenty of fish in the web-sea for the framework to serve and if your project is in the upper part of the Level 1
-          or in the Level 2 complexity category then the match is far from decided yet.
+          Take a look at the capability range images below to see why. It coveres a much wider area with higher level of technical fit.
+          As a consequence if you are unsure about the final complexity of a project Next.js is the safer bet.
         </Paragraph>
-        <SubScore data={nxStage1} first name='NEXT.JS' minorMb/>
-        <SubScore data={remStage1} second name='REMIX' minorMb />
         <Flex w='100%' justify='center' mb='40px'>
           <Zoom>
             <Img
@@ -106,7 +105,26 @@ export default function RemixVsNext() {
             />
           </Zoom>
         </Flex>
-        
+        <Paragraph minorNext>
+          The most significant difference between the two frameworks is the inability of Remix to support Level 3 complexity projects.
+          Why? You can check out my extended answer in the <InternalLink newTab href='/blog/remix-full-context-review#product'>review</InternalLink> but here's the gist of it:
+          Remix can't mix <i>(pun intended)</i> with client-side state management libraries. <i>Technically</i>, you can use them together but in that case
+          all the nice capabilities of Remix are flushed down the drain. So in practice you won't build the next Excel Online with Remix.
+          <Text mt='25px'>
+            If you check out the <InternalLink newTab href='next-full-context-review#idea'>web complexity distribution</InternalLink> <i>
+              (please scroll down until you see a bell curve)
+            </i> it's clear that
+            there's still plenty of fish in the web-sea for Remix to compete for and if your project is in the upper part of the Level 1
+            or somewhere in the Level 2 complexity category then the match is far from over yet.
+          </Text>
+          <Text mt='25px'>
+            Relevant only to a much smaller group of projects but Remix's support to work with zero JS can tilt the scale in its favor.
+            Similarly the excellent AMP support of Next can appeal to another set of developers.
+          </Text>
+        </Paragraph>
+        <SubScore data={nxStage1} first name='NEXT.JS' minorMb/>
+        <SubScore data={remStage1} second name='REMIX' minorMb />
+
         <PostHeading id='strategy'>
           Stage 2: Business Vision & Mission & Strategy
         </PostHeading>
@@ -118,6 +136,22 @@ export default function RemixVsNext() {
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/photos/people' target='_blank'>People photo created by tirachardz - www.freepik.com</a></ImageContribution>
         <StrategyDescription />
+        <Paragraph minorNext>
+          This stage delivers another win for <b>Next.js</b> but the situation is not one-sided. Remix has some strong points here.
+          Let's put aside the fact that the strengths of Remix are not best suited for operating in a small geographical location. Both frameworks
+          can serve the whole spectrum of the <InternalLink newTab href='/blog/next-full-context-review#strategy'>userbase scale</InternalLink>.
+          <Text mt='25px'>
+            There are two real differentiators between the frameworks. For Remix it's the special focus on network resiliency that makes it a good fit for projects
+            targeting locations with low-quality internet access. For Next.js it's maturity. Thanks to its age and adoption level it's a much more established tool
+            along with its entire ecosystem. In financially uncertain times like we live through nowadays that makes it a way less risky choice for organizations
+            where that matters.
+          </Text>
+          <Text mt='25px'>
+            Both frameworks are aligned with different strategic goals. If you aim to <b>reduce costs</b> then <b>Next.js</b> is your best bet.
+            On the other hand if you want to <b>increase revenue</b> then <b>Remix</b> has a few unique cards up its sleeve.
+            I would say for <b>time-to-market</b> they are located in roughly the same category.
+          </Text>
+        </Paragraph>
         <SubScore data={nxStage2} first name='NEXT.JS' minorMb/>
         <SubScore data={remStage2} second name='REMIX' minorMb/>
 
@@ -160,6 +194,8 @@ export default function RemixVsNext() {
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@themephotos?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Theme Photos</a> on <a href="https://unsplash.com/s/photos/design?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
         <DesignDescription />
+        <SubScore data={nxStage5} first name='NEXT.JS' minorMb/>
+        <SubScore data={remStage5} second name='REMIX' minorMb/>
 
         <PostHeading id='software'>
           Stage 6: Software Design
@@ -172,6 +208,8 @@ export default function RemixVsNext() {
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/photos/methodology' target='_blank'>Methodology photo created by rawpixel.com - www.freepik.com</a></ImageContribution>
         <SoftwareDescription />
+        <SubScore data={nxStage6} first name='NEXT.JS' minorMb/>
+        <SubScore data={remStage6} second name='REMIX' minorMb/>
 
         <PostHeading id='implementation'>
           Stage 7: Implementation & QA
@@ -184,6 +222,8 @@ export default function RemixVsNext() {
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@israelandrxde?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Israel Andrade</a> on <a href="https://unsplash.com/?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
         <ImplementationDescription />
+        <SubScore data={nxStage7} first name='NEXT.JS' minorMb/>
+        <SubScore data={remStage7} second name='REMIX' minorMb/>
 
         <PostHeading id='delivery'>
           Stage 8: Delivery
@@ -196,6 +236,8 @@ export default function RemixVsNext() {
         </ImageWrapper>
         <ImageContribution><a href='https://pixabay.com/illustrations/monitor-binary-binary-system-1307227/' target='_blank'>Binary System image from pixabay.com</a></ImageContribution>
         <DeliveryDescription />
+        <SubScore data={remStage8} first name='REMIX' minorMb/>
+        <SubScore data={nxStage8} second name='NEXT.JS' minorMb/>
 
         <PostHeading id='operation'>
           Stage 9: Operation
@@ -208,6 +250,8 @@ export default function RemixVsNext() {
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/vectors/internet' target='_blank'>Internet vector created by macrovector - www.freepik.com</a></ImageContribution>
         <OperationDescription />
+        <SubScore data={remStage9} first name='REMIX' minorMb/>
+        <SubScore data={nxStage9} second name='NEXT.JS' minorMb/>
 
         <PostHeading id='feedback'>
           Stage 10: Feedback
@@ -220,6 +264,8 @@ export default function RemixVsNext() {
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/vectors/label' target='_blank'>Label vector created by freepik - www.freepik.com</a></ImageContribution>
         <FeedbackDescription />
+        <SubScore data={remStage10} tie name='REMIX' minorMb/>
+        <SubScore data={nxStage10} tie name='NEXT.JS' minorMb/>
 
         <PostFooter />
       </>

@@ -57,9 +57,9 @@ export const stage2score = {
           desc: "Can't shine on projects targeting local business"
         },
         {
-          value: 200,
+          value: 400,
           own: true,
-          desc: "OK for national level projects"
+          desc: "Quite good for national level projects"
         },
         {
           value: 500,
@@ -82,7 +82,7 @@ export const stage2score = {
           desc: 'Optimal in low connection quality areas'
         },
       ],
-      total: 1000
+      total: 1200
     },
     {
       type: 'CX',
@@ -106,7 +106,7 @@ export const stage2score = {
         {
           value: -200,
           own: true,
-          desc: 'Early adoption is risky for projects looking for long-term cost reductions'
+          desc: 'Early adoption is risky on projects looking for long-term cost reductions'
         },
       ],
       total: -200

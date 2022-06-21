@@ -227,12 +227,12 @@ export const stage5score = {
           desc: 'With the right skills and processes, some tools can enable your designers to contribute to development'
         },
         {
-          value: 100,
+          value: 50,
           own: true,
           desc: 'Framer Handshake & URL Imports'
         }
       ],
-      total: 600
+      total: 550
     },
     {
       type: 'CO',
