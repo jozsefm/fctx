@@ -54,7 +54,7 @@ export default function RemixVsNext() {
         </PostHeading>
         <Paragraph minorNext>
           Comparing Remix with Next might be old at this point, but I can assure you, it has never been done this way before.
-          I did a <b>full context</b> review of each previously so this article will show you, without all the unnecessary detials, how they compare from the
+          I did a <b>full context</b> review of each previously so this article will show you, without all the unnecessary details, how they compare from the
           Full Context™ perspective. That highlights the differences in the <b>real-life</b> outcomes of using the frameworks.
           No <i>(heavy)</i> developer jargon here! I'm talking about the things that <b>really matter</b> if your focus is product success instead
           of technical nirvana.
@@ -137,7 +137,7 @@ export default function RemixVsNext() {
         <ImageContribution><a href='https://www.freepik.com/photos/people' target='_blank'>People photo created by tirachardz - www.freepik.com</a></ImageContribution>
         <StrategyDescription />
         <Paragraph minorNext>
-          This stage delivers another win for <b>Next.js</b> but the situation is not one-sided. Remix has some strong points here.
+          This stage delivers another <b>win for Next.js</b> but the situation is not one-sided. Remix has some strong points here.
           Let's put aside the fact that the strengths of Remix are not best suited for operating in a small geographical location. Both frameworks
           can serve the whole spectrum of the <InternalLink newTab href='/blog/next-full-context-review#strategy'>userbase scale</InternalLink>.
           <Text mt='25px'>
@@ -166,6 +166,17 @@ export default function RemixVsNext() {
         </ImageWrapper>
         <ImageContribution><a href='https://www.freepik.com/vectors/infographic' target='_blank'>Infographic vector created by freepik - www.freepik.com</a></ImageContribution>
         <ProductDescription />
+        <Paragraph minorNext>
+          This is the first stage where <b>Remix beats Next.js</b>! The reasons for the king's defeat are its limitations in terms of product possibilities.
+          While SSR can become costly for both frameworks, Next.js has the additional problem of hitting a build time and cost wall with SSG. ISR and
+          on-demand ISR can alleviate the build time part but the cost factor remains and has to be accounted for.
+          <Text mt='25px'>
+            
+          </Text>
+          <Text mt='25px'>
+            
+          </Text>
+        </Paragraph>
         <SubScore data={remStage3} first name='REMIX' minorMb/>
         <SubScore data={nxStage3} second name='NEXT.JS' minorMb/>
 

@@ -148,6 +148,17 @@ export const stage3score = {
         },
       ],
       total: 300
+    },
+    {
+      type: 'CO',
+      scores: [
+        {
+          value: -50,
+          own: true,
+          desc: 'SSR can become more costly than static content or pure SPAs'
+        },
+      ],
+      total: -50
     }
   ]
 }

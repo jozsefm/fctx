@@ -1,8 +1,8 @@
 import { Flex, Image as ChakraImage } from '@chakra-ui/react'
 import { Paragraph, Quote } from 'components/blog/PostElements'
-import Image from 'next/image'
-import { stage3score} from 'constants/scores/remix'
 import { Code, ExternalLink, ImageContribution, ImageWrapper, SubScore } from 'components/reviews/common'
+import { stage3score } from 'constants/scores/remix'
+import Image from 'next/image'
 
 export default function Product() {
   return (
@@ -54,6 +54,10 @@ export default function Product() {
         to get data from a loader without browser navigation. The real pain is that it's a hook. You can only use it inside React components
         which might make it really awkward or even impossible to use the framework provided loaders/actions from Redux action creators/middleware
         or anything that lives outside of the component world.
+      </Paragraph>
+      <Paragraph minorNext>
+        Another aspect that can constraint your adoption or roadmap is the server only nature of Remix. Operating a server will incur costs that
+        static sites or real SPA-s could avoid.
       </Paragraph>
       <SubScore data={stage3score}/>
     </>
