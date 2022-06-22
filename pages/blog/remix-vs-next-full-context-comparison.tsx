@@ -137,12 +137,13 @@ export default function RemixVsNext() {
         <ImageContribution><a href='https://www.freepik.com/photos/people' target='_blank'>People photo created by tirachardz - www.freepik.com</a></ImageContribution>
         <StrategyDescription />
         <Paragraph minorNext>
-          This stage delivers another <b>win for Next.js</b> but the situation is not one-sided. Remix has some strong points here.
-          Let's put aside the fact that the strengths of Remix are not best suited for operating in a small geographical location. Both frameworks
+          This stage delivers another <b>win for Next.js</b> 🥇 but the situation is not one-sided. Remix has some strong points here.
+          If we put aside the fact that the strengths of Remix are not best suited for operating in a small geographical location then both frameworks
           can serve the whole spectrum of the <InternalLink newTab href='/blog/next-full-context-review#strategy'>userbase scale</InternalLink>.
           <Text mt='25px'>
-            There are two real differentiators between the frameworks. For Remix it's the special focus on network resiliency that makes it a good fit for projects
-            targeting locations with low-quality internet access. For Next.js it's maturity. Thanks to its age and adoption level it's a much more established tool
+            There are two real differentiators between them. For Remix it's the special focus on network resiliency that makes it a good fit for projects
+            targeting locations with low-quality internet access. This is enabled by its great fit for Edge Hosting and minimized payloads on subsequent navigations.
+            For Next.js it's maturity. Thanks to its age and adoption level it's a much more established tool
             along with its entire ecosystem. In financially uncertain times like we live through nowadays that makes it a way less risky choice for organizations
             where that matters.
           </Text>
@@ -167,14 +168,25 @@ export default function RemixVsNext() {
         <ImageContribution><a href='https://www.freepik.com/vectors/infographic' target='_blank'>Infographic vector created by freepik - www.freepik.com</a></ImageContribution>
         <ProductDescription />
         <Paragraph minorNext>
-          This is the first stage where <b>Remix beats Next.js</b>! The reasons for the king's defeat are its limitations in terms of product possibilities.
+          This is the first stage where <b>Remix beats Next.js</b>! 🥊 The reasons for the defeat are Next's limitations in terms of product possibilities.
           While SSR can become costly for both frameworks, Next.js has the additional problem of hitting a build time and cost wall with SSG. ISR and
-          on-demand ISR can alleviate the build time part but the cost factor remains and has to be accounted for.
+          on-demand ISR can alleviate the build time part but the cost factor remains and they create additional complexity around
+          caching, revalidation timing or integrations.
           <Text mt='25px'>
-            
+            Besides this, the capabilities of the built-in router is what can interfere with your product development.
+            Delivering dynamic, client-side navigation is not possible without trade-offs and hacky solutions.
+            Multi-tenant applications and localized routing also have some serious issues to keep an eye on.
           </Text>
           <Text mt='25px'>
-            
+            Remix doesn't suffer from these limitations. Allowing you more options in terms of domain setup and localization,
+            while offering a simpler data freshness architecture leading to better maintainability. <i>(I just made up this term to refer to decisions abour rendering
+              strategy, caching and revalidation.)</i>
+          </Text>
+          <Text mt='25px'>
+            In terms of roadmap planning, development speeds are comparable.
+            Next currently have an advantage for long term delivery performance thanks to the wider selection of community resources
+            and support, while Remix has an edge at the intial phases of a project thanks to the "Stacks" capability
+            of its CLI. The clonable examples that Next.js provides are useful but inferior to what Remix delivers.
           </Text>
         </Paragraph>
         <SubScore data={remStage3} first name='REMIX' minorMb/>
@@ -191,8 +203,25 @@ export default function RemixVsNext() {
         </ImageWrapper>
         <ImageContribution>Photo by <a href="https://unsplash.com/@hugorrocha?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Hugo Rocha</a> on <a href="https://unsplash.com/s/photos/sticky?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText" target='_blank'>Unsplash</a></ImageContribution>
         <OrganizationDescription />
-        <SubScore data={remStage4} first name='REMIX' minorMb/>
-        <SubScore data={nxStage4} second name='NEXT.JS' minorMb/>
+        <Paragraph minorNext>
+          Practically speaking the frameworks are in a tie here, but to give Remix its due by the numbers, <b>Remix comes out on top</b> 💪 at this stage as well!
+          Why do I say it's a tie? The moral raising effects of adopting a new technology might be temporary. If we discount that from Remix, both
+          frameworks have the same impact. But I won't discount it, the maturity benefits of Next just as well might be temporary but this is a comparison
+          in June 2022 and these effect apply right now.
+          <Text mt='25px'>
+            There are two main differences affecting the performance of the frameworks at this stage.
+            What puts Remix ahead by a huge margin are the powerful built-in tools it offers to speed up full stack development.
+            Next.js has some nice capabilities in this area as well but Remix clearly innovated beyond that.
+            These translate into improved developer productivity, and the way I see this, as long as your project fits into the
+            categories well supported by Remix, you will ship features <i>(sometimes considerably)</i> faster with it.
+          </Text>
+          <Text mt='25px'>
+            On the flip side, Remix didn't really prove itself yet to be scalable at massive organizations like Next.js.
+            As a less mature tool it's no wonder and is likely to change in the future.
+          </Text>
+        </Paragraph>
+        <SubScore data={remStage4} first name='REMIX' minorMb />
+        <SubScore data={nxStage4} second name='NEXT.JS' minorMb />
 
         <PostHeading id='design'>
           Stage 5: Product Design

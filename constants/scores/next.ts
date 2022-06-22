@@ -91,7 +91,7 @@ export const stage2score = {
         {
           value: 200,
           own: true,
-          desc: "It's a safe bet for projects looking for long-term cost reductions"
+          desc: "The indusrty wide adoption makes it a safe bet for projects looking for long-term cost reductions"
         },
         {
           value: 200,
@@ -185,7 +185,7 @@ export const stage4score = {
         {
           value: 100,
           own: true,
-          desc: "Many best practices are built-in or enforced, leading to shorter ramp-up times for internal project switching"
+          desc: "Many best practices are built-in or enforced, leading to shorter ramp-up times for newcomers and internal project switching"
         },
       ],
       total: 1100
@@ -229,7 +229,7 @@ export const stage5score = {
         {
           value: 50,
           own: true,
-          desc: 'Framer Handshake & URL Imports'
+          desc: 'Framer Handshake & URL Imports are especially good techniques to increase the utilization of designers'
         }
       ],
       total: 550

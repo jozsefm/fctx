@@ -185,12 +185,12 @@ export const stage4score = {
           desc: "If you struggle with process quality, don't adopt a tool that has no battle tested best practices"
         },
         {
-          value: 50,
+          value: 100,
           own: true,
           desc: 'A fresh start levels the playing field and opens up opportunities to keep more employees happy'
         },
       ],
-      total: 1050
+      total: 1100
     },
     {
       type: 'UT',
