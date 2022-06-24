@@ -266,6 +266,12 @@ const ArticleList = ({ encodedSvgs }) => {
         </Container>
         <Flex w={quickBitW} my={qbMx} maxW={quickBitMaxW} flexDirection={quickBitDir} align='center' overflow={qbOverflow}>
           <QuickBit
+            date={QB_DATES.saveMoneyOnVercel}
+            title='How To Save Money On Vercel Hosting'
+            description='Learn 2 techniques to cut your bills to 1/10 of the default'
+            link='/qb/how-to-save-money-on-vercel-hosting'
+          />
+          <QuickBit
             date={QB_DATES.interviewTaboo}
             title='Breaking a Taboo: Software Engineering Interviews Are Only Good For...'
             description='I have done a month of full time interviewing and came to an interesting realization.'

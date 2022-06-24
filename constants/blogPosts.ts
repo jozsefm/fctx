@@ -12,7 +12,7 @@ export const POST_VIEWS = {
   launch: 0.15,
   remix: 5.7,
   delightful: 0.1,
-  next: 3,
+  next: 3.7,
   remixVsNext: 0,
 }
 
@@ -25,7 +25,8 @@ export const QB_DATES = {
   endOfInternet: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
   interviewTaboo: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
   remixDirtySecret: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
-  future: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
+  future: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null },
+  saveMoneyOnVercel: { published: new Date('2022-06-24T00:01:01Z'), lastUpdated: null},
 }
 
 export const POST_DATES = {
