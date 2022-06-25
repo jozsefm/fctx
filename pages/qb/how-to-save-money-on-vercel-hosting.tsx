@@ -1,7 +1,11 @@
+import { Img } from '@chakra-ui/image'
+import { Flex } from '@chakra-ui/layout'
 import { Paragraph, PostFooter } from 'components/blog/PostElements'
 import { QbLayout } from 'components/qb/QbLayout'
 import { QB_DATES } from 'constants/blogPosts'
 import { NextSeo } from 'next-seo'
+import Zoom from 'react-medium-image-zoom'
+import 'react-medium-image-zoom/dist/styles.css'
 
 const postSEO = {
   title: "How To Save Money On Vercel Hosting",
@@ -25,6 +29,11 @@ const postSEO = {
   }
 }
 
+const imgWidth: any = {
+  base: '90%',
+  md: '700px'
+}
+
 export default function SaveOnVercel() {
   return (
     <QbLayout
@@ -46,7 +55,24 @@ export default function SaveOnVercel() {
         </Paragraph>
         <Paragraph minorNext>
           <b>The two main sources of cost at Vercel</b>. Before i jump to the solution let's define the problem properly.
-          Vercel charges pay-as-you-go fees for resurce usage exceeding their fair-use range. Namely for bandwith and serverless function execution.
+          Vercel charges hefty pay-as-you-go fees for resurce usage exceeding their fair-use range. Namely for bandwith and serverless function execution.
+        </Paragraph>
+        <Flex w='100%' justify='center' mb='40px'>
+          <Zoom>
+            <Img
+              borderRadius='lg'
+              alt="Pay as you go pricing of Vercel"
+              src="/img/qb/vercel/combined.jpg"
+              width={imgWidth}
+            />
+          </Zoom>
+        </Flex>
+        <Paragraph minorNext>
+          This means you have to pay <b>$400</b> each time the project consumes the same ammount of resources as included in the the fair use limit.
+          Now on to the solution.
+        </Paragraph>
+        <Paragraph minorNext>
+          <b>How to save on serverless function execution</b>: You only need to care about this if you deploy any custom APIs or use SSR in your hosted project.
         </Paragraph>
         <PostFooter />
       </>
