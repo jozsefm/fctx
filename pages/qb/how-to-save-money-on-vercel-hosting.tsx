@@ -37,13 +37,17 @@ export default function SaveOnVercel() {
         <Paragraph minorNext>
           <b>Vercel is a fantastic product!</b> It makes deploying frontend and full stack applications to production a breeze.
           But it can easily outgrow the fair-use limits of both the free &amp; pro tiers. That's when you start to see prices skyrocketing.
-          Is there anything you can do besides going around asking for cheaper alternatives? 
+          Is there anything you can do to tame the beast of billing or are we all destined to migrate to AWS if we are not a big enterprise?
         </Paragraph>
         <Paragraph minorNext>
-          The answer is a definitive yes! Here I will show you two techniques that can potentially reduce your costs to 1/10 of what you would
-          pay by default.
+          Well the final answer will depend on your scale but there are some tricks that might keep your head above the water!
+          Here I will show you two techniques that can potentially reduce your costs to 1/10 of what you would
+          pay by default. Both are free and requires little effort from your side to implement.
         </Paragraph>
-        
+        <Paragraph minorNext>
+          <b>The two main sources of cost at Vercel</b>. Before i jump to the solution let's define the problem properly.
+          Vercel charges pay-as-you-go fees for resurce usage exceeding their fair-use range. Namely for bandwith and serverless function execution.
+        </Paragraph>
         <PostFooter />
       </>
     </QbLayout>
