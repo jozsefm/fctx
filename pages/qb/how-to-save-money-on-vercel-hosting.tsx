@@ -44,18 +44,19 @@ export default function SaveOnVercel() {
       <NextSeo {...postSEO} />
       <>
         <Paragraph minorNext>
-          <b>Vercel is a fantastic product!</b> It makes deploying frontend and full stack applications to production a breeze.
-          But it can easily outgrow the fair-use limits of both the free &amp; pro tiers. That's when you start to see prices skyrocketing.
+          <b>Vercel is a fantastic tool!</b> It makes deploying frontend and full stack applications to production a breeze.
+          But most non-hobby projects can easily outgrow the fair-use limits of both the free &amp; pro tiers. That's when you start to see prices skyrocketing.
           Is there anything you can do to tame the beast of billing or are we all destined to migrate to AWS if we are not a big enterprise?
         </Paragraph>
         <Paragraph minorNext>
-          Well the final answer will depend on your scale but there are some tricks that might keep your head above the water!
-          Here I will show you two techniques that can potentially reduce your costs to 1/10 of what you would
+          Well, the final answer will depend on the product's scale but there are some tricks that can help to keep your head above the water!
+          Here I will show you 2 techniques that can potentially reduce the costs to 1/10 of what you would
           pay by default. Both are free and requires little effort from your side to implement.
         </Paragraph>
         <Paragraph minorNext>
           <b>The two main sources of cost at Vercel</b>. Before i jump to the solution let's define the problem properly.
-          Vercel charges hefty pay-as-you-go fees for resurce usage exceeding their fair-use range. Namely for bandwith and serverless function execution.
+          Vercel charges hefty pay-as-you-go fees for resurce usage exceeding their fair-use range.
+          Namely for bandwith and serverless function execution:
         </Paragraph>
         <Flex w='100%' justify='center' mb='40px'>
           <Zoom>
@@ -68,11 +69,13 @@ export default function SaveOnVercel() {
           </Zoom>
         </Flex>
         <Paragraph minorNext>
-          This means you have to pay <b>$400</b> each time the project consumes the same ammount of resources as included in the the fair use limit.
-          Now on to the solution.
+          This means you have to pay <b>$400</b> each time the project consumes the same ammount of resources as included in the the fair use limits.
+          
         </Paragraph>
         <Paragraph minorNext>
           <b>How to save on serverless function execution</b>: You only need to care about this if you deploy any custom APIs or use SSR in your hosted project.
+          Why SSR? Rendering those pages in the cloud gets billed though this category. My advice is based on my experience running a Next.js project on
+          Vercel but it should apply directly to all other supported frameworks.
         </Paragraph>
         <PostFooter />
       </>
