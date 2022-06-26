@@ -37,9 +37,9 @@ export default function EastToWest() {
         <Paragraph minorNext>
           <b>I was born in a little town</b> in the post-soviet, <i>(actually soviet at that time)</i> Central/Eastern European country of Hungary.
           I had loving, bright and quite poor parents. <i>(Nearly everybody was poor back then around here.)</i> I actually remember
-          when the closest city was renamed from "Lenin city" to something Hungary related. <i>(I was around 4)</i>
-          Until I wrote the Full Context Software Development book and did serious research into how software businesses work,
-          I had no idea just how deeply affected is the work culture of my entire country by our not-so-distant past. 
+          when the closest city was renamed from "Lenin city" to something Hungarian. <i>(I was around 4)</i> Until
+          I wrote the Full Context Software Development book and did serious research into how software businesses work,
+          I had no idea just how deeply affected the work culture of my entire country is by our not-so-distant past. 
         </Paragraph>
         <Paragraph minorNext>
           Applying to and interviewing at a lot of Western European companies was the trigger for this
