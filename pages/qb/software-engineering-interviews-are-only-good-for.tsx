@@ -32,6 +32,7 @@ export default function InterviewTaboo() {
       title='Breaking a Taboo: Software Engineering Interviews Are Only Good For ...'
       publishDate={QB_DATES.interviewTaboo.published}
       updateDate={QB_DATES.interviewTaboo.lastUpdated}
+      completed={true}
     >
       <NextSeo {...postSEO} />
       <>

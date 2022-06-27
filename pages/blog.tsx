@@ -266,16 +266,24 @@ const ArticleList = ({ encodedSvgs }) => {
         </Container>
         <Flex w={quickBitW} my={qbMx} maxW={quickBitMaxW} flexDirection={quickBitDir} align='center' overflow={qbOverflow}>
           <QuickBit
+            date={QB_DATES.leetHarmful}
+            title='Leetcode Considered Harmful'
+            description="I'm going to show you an unseen downside of using leet code tasks for interviewing software engineers"
+            link='/qb/leetcode-considered-harmful'
+          />
+          <QuickBit
             date={QB_DATES.interviewTaboo}
             title='Breaking a Taboo: Software Engineering Interviews Are Only Good For...'
             description='I have done a month of full time interviewing and came to an interesting realization.'
             link='/qb/software-engineering-interviews-are-only-good-for'
+            completed
           />
           <QuickBit
             date={QB_DATES.eastToWest}
             title='From Eastern Europe to The West as a Software Engineer'
             description='Cultural differences I noticed as a Hungarian while applying to western jobs and a little bit of my life story.'
             link='/qb/from-eastern-europe-to-the-west-as-a-software-engineer'
+            completed
           />
           <QuickBit
             date={QB_DATES.future}

@@ -32,6 +32,7 @@ export default function FutureOfFullContext() {
       title='The Future of Full Context Software Development in 2022'
       publishDate={QB_DATES.future.published}
       updateDate={QB_DATES.future.lastUpdated}
+      completed={false}
     >
       <NextSeo {...postSEO} />
       <>

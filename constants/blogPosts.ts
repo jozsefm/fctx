@@ -25,6 +25,7 @@ export const QB_DATES = {
   endOfInternet: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
   interviewTaboo: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
   remixDirtySecret: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
+  leetHarmful: { published: new Date('2022-06-29T00:01:01Z'), lastUpdated: null},
   future: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
 }
 

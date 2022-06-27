@@ -31,6 +31,7 @@ export default function EastToWest() {
       title='From Eastern Europe to The West as a Software Engineer'
       publishDate={QB_DATES.eastToWest.published}
       updateDate={QB_DATES.eastToWest.lastUpdated}
+      completed={true}
     >
       <NextSeo {...postSEO} />
       <>
