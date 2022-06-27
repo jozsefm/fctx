@@ -9,12 +9,12 @@ import 'react-medium-image-zoom/dist/styles.css'
 
 const postSEO = {
   title: "Leetcode Considered Harmful",
-  description: "Using an industry wide perspective I will show you the unseen downsides of using leet code for interviewing software engineers",
+  description: "Using an industry wide perspective I will show you the unseen downsides of using leetcode for interviewing software engineers",
   canonical: 'https://www.fullcontextdevelopment.com/qb/leetcode-considered-harmful',
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com/qb/leetcode-considered-harmful',
     title: 'Leetcode Considered Harmful',
-    description: "Using an industry wide perspective I will show you the unseen downsides of using leet code for interviewing software engineers",
+    description: "Using an industry wide perspective I will show you the unseen downsides of using leetcode for interviewing software engineers",
     site_name: 'Full Context Development Quick Bits',
     type: 'article',
     images: [
