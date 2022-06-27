@@ -51,7 +51,7 @@ export default function LeetCodeHarmful() {
       <>
         <Paragraph minorNext>
           <b>LC = TC</b>. There's this saying
-          in <ExternalLink href='https://www.reddit.com/r/cscareerquestions/'>r/cscareerquestions</ExternalLink> subreddit that
+          in the <ExternalLink href='https://www.reddit.com/r/cscareerquestions/'>r/cscareerquestions</ExternalLink> subreddit that
           your leetcode skills are directly correlated with the total compensation you will earn. It's of course an exaggeration,
           but shows really well how important this topic is for many-many software engineers. There's a lot of debate going on about if
           this is a good way to do interviewing or not. Many pros and cons were covered by others, much better than I could do,
