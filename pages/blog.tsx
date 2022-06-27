@@ -268,7 +268,7 @@ const ArticleList = ({ encodedSvgs }) => {
           <QuickBit
             date={QB_DATES.leetHarmful}
             title='Leetcode Considered Harmful'
-            description="I'm going to show you an unseen downside of using leet code tasks for interviewing software engineers"
+            description="I'm going to show you an unseen downside of using leetcode tasks for interviewing software engineers"
             link='/qb/leetcode-considered-harmful'
           />
           <QuickBit
