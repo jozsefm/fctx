@@ -12,7 +12,7 @@ export const POST_VIEWS = {
   launch: 0.15,
   remix: 5.7,
   delightful: 0.1,
-  next: 3,
+  next: 4.4,
   remixVsNext: 0,
 }
 
