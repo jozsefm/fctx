@@ -27,6 +27,7 @@ export const QB_DATES = {
   remixDirtySecret: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
   leetHarmful: { published: new Date('2022-06-28T00:01:01Z'), lastUpdated: null},
   future: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
+  fullctxIntreview: { published: new Date('2022-06-29T00:01:01Z'), lastUpdated: null},
 }
 
 export const POST_DATES = {

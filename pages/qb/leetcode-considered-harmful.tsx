@@ -2,10 +2,9 @@ import { Img } from '@chakra-ui/image'
 import { Flex, Link } from '@chakra-ui/layout'
 import { Paragraph, PostFooter, Quote } from 'components/blog/PostElements'
 import { QbLayout } from 'components/qb/QbLayout'
-import { ExternalLink } from 'components/reviews/common'
+import { ExternalLink, InternalLink } from 'components/reviews/common'
 import { QB_DATES } from 'constants/blogPosts'
 import { NextSeo } from 'next-seo'
-import 'react-medium-image-zoom/dist/styles.css'
 
 const postSEO = {
   title: "Leetcode Considered Harmful",
@@ -83,11 +82,11 @@ export default function LeetCodeHarmful() {
           In the case of Theranos, Elizabeth was a college drop-out who claimed to invent technology that the whole pharma industry failed to
           develop before her. That's possible in the real of software but for classical sciences, the world doesn't work this way.
           So he started digging, and the rest is history. Now how all this applies to leetcode? You might think I will say the claim that it
-          selects the best candidates is false, but that's not my point. Let's take a look at leetcode from the highest level possible
-          and examine its influence over the tech industry at large.
+          selects the best candidates is false, but that's not my point. Instead, following John's example, I will inspect
+          the influence of leetcode over the tech industry at large, and show you a previously overlooked consequence of using it.
         </Paragraph>
         <Paragraph minorNext>
-          <b>The unknown issue of leetcode</b>. Because the top tier, dream companies, where every developer wants to work at use this interviewing method,
+          <b>An unknown issue with leetcode</b>. Because the top tier, dream companies, where every developer wants to work at use this interviewing method,
           many programmers spend considerable effort and money on acquiring leetcode skills. There's an abundance of YouTubers, paid courses and
           books covering how to ace the leetcode interview. What do you think results from this in the grand scheme of things? A bad incentive.
         </Paragraph>
@@ -96,35 +95,55 @@ export default function LeetCodeHarmful() {
         </Quote>
         <Paragraph minorNext>
           Most ambitious software engineers are incentivized to learn skills they won't ever use for actually getting their jobs done!
-          What a waste of energy and resources. How much better professionals would we all become (or how quickly would we get there) if interviews
-          were about real life skills? Even worse is the missed opportunity I want to emphasize with this article.
-          Top tech companies, through their interviewing methods, have a way to influence the mentality and skill set of the whole industry.
-          They could incentivize us to learn how to best write software that solves real-life problems, creates value for the
-          companies and the customers while making the best impact on society that code can deliver.
+          Truth to be told, even if we disregard the fact that they can get you hired, mastering leetcode is not completely without merit.
+          However, I would still argue that they are far from being the highest ROI training activities a software engineer can choose.
+        </Paragraph>
+        <Paragraph minorNext>  
+          How much better professionals would we all become <i>(or how much faster would we get there)</i> if interviews
+          were about skills applicable in our job?
+          But this is still not the main point! Even worse is a missed opportunity we so far failed to recognize.
+          <b>Top tech companies, through their interviewing methods, have a way to influence the mentality and skill set of the whole industry.</b> That's
+          a tremendous amount of power and responsibility! What are the outcomes of their current approach?
         </Paragraph>
         <Paragraph minorNext>
-          But no, what we need to know, according to the best software companies in the world, are algorithms and data structures.
-          And because the dream job is a few LC interviews away, everybody is raving about solving LC hard On Reddit and Blindr all day, every day.
-          Many entrepreneurs and companies have invested heavily in teaching these skills, so there's financial incentive as well to keep this trend up.
+          They could incentivize us to learn how to write software that solves real-life problems, creates value for the
+          companies and the customers while making the best impact on society that code can deliver. Yet, according to the top software companies in the world,
+          what we need to be measured by is our knowledge of algorithms and data structures. And again, I'm not saying that this doesn't work as a candidate filter.
+          It obviously does for them.
         </Paragraph>
         <Paragraph minorNext>
+          But because the dream job is a few leetcode interviews away, everybody is raving about solving LC hard On Reddit and Blindr all day, every day.
+          Aren't there any other skills we developers have that would bring more value and benefits for everybody, if they were in the center of our attention
+          instead of graph traversal and hash maps?
+        </Paragraph>
+        <Paragraph updateStyle>  
+          In response to the plethora of comments on HN and Reddit criticising the fact that I'm not offering better alternatives,
+          I want to emphasize this post is a problem statement. I actually have a few <i>(untested)</i> ideas about improving the situation,
+          that I will cover in a <InternalLink newTab href='/qb/the-full-context-interview-method'>
+            future post
+          </InternalLink>. <i>(Keep an eye on it if you are interested or want more things to hate on)</i>
+        </Paragraph>
+        <Paragraph minorNext mt='25px'>
           <b>What's the conclusion</b>? In my perspective, the real goal of any software product, and in turn every software developer, is to solve human problems.
-          I believe it would be a wonderful change if Big Tech aka M(<i>formerly F</i>)AANG and the Fortune 500 companies would look for ways how to test if
+          I believe it would be a wonderful change if M(<i>formerly F</i>)AANG and the Fortune 500 companies would look for ways how to test if
           a developer is capable of delivering the best solutions to the real-life problems their users face instead of the O(1) solution to
           binary tree maximum path sum.
         </Paragraph>
         <Paragraph minorNext>
-          <b>A call to action</b>. Even if you disagree with me about the goal of interviewing, I believe it's time to rethink the way we conduct
-          interviews as an industry. Not because what we currently do isn't working, but because it has huge unattended influence over the mindset of software engineers.
-          What do you think? Are there other skills that, if interviewed for, would make developer more productive and help in creating better software
-          for everyone? Thinking about this effect of industry wide hiring practices is something I not encountered before.
+          <b>A call to action</b>. Even if you disagree with me about the details, I believe it's time to revisit the way we conduct
+          interviews as an industry. Not because what we currently do isn't working, but because companies have a powerful tool at their disposal,
+          in the form of the used interviewing method, to shape the mind and skill set of the whole industry.
+          Do we utilize it for the best effect possible?
+          What's your opinion?
+          Thinking about this effect of industry wide hiring practices is something I have not encountered before.
           Let's start a discussion! <i>#interviewimpact</i>
         </Paragraph>
         <Paragraph minorNext>
           <b>A big thank you for my sponsors</b>. I made a poor attempt with my <ExternalLink href='/book'>book</ExternalLink> in
           exploring all the tools and techniques, available only for software engineers
-          to improve the impact of software in solving real-life problems, but it didn't take off at all,
-          so I want to thank the awesome sponsors of this article:
+          to create software that's better at solving real-life problems and delivering value. But it didn't take off at all, <i>
+          (and you are better off not buying it too...)
+          </i> so I want to thank the awesome sponsors of this article:
         </Paragraph>
         <Flex direction={imgDir} justify='space-between' w='100%' mb='35px'>
           <Link href='https://leetcode.com' target='_blank'><Img src='/img/qb/leetcode/leetcode.png' borderRadius='6px' m='0 auto'/></Link>
