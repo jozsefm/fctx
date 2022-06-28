@@ -133,7 +133,7 @@ export default function LeetCodeHarmful() {
           <b>A call to action</b>. Even if you disagree with me about the details, I believe it's time to revisit the way we conduct
           interviews as an industry. Not because what we currently do isn't working, but because companies have a powerful tool at their disposal,
           in the form of the used interviewing method, to shape the mind and skill set of the whole industry.
-          Do we utilize it for the best effects possible?
+          Do we utilize it for the best effect possible?
           What's your opinion?
           Thinking about this aspect of industry wide hiring practices is something I have not encountered before.
           Let's start a discussion! <i>#interviewimpact</i>
