@@ -29,9 +29,9 @@ const postSEO = {
   }
 }
 
-const imgWidth: any = {
-  base: '80%',
-  md: '50%'
+const imgMt: any = {
+  base: '35px',
+  md: '0'
 }
 
 const imgDir: any = {
@@ -127,8 +127,8 @@ export default function LeetCodeHarmful() {
           so I want to thank the awesome sponsors of this article:
         </Paragraph>
         <Flex direction={imgDir} justify='space-between' w='100%' mb='35px'>
-          <Link href='https://leetcode.com' target='_blank'><Img src='/img/qb/leetcode/leetcode.png' borderRadius='6px'/></Link>
-          <Link href='https://www.techseries.dev' target='_blank'><Img src='/img/qb/leetcode/techinterview.png' borderRadius='6px'/></Link>
+          <Link href='https://leetcode.com' target='_blank'><Img src='/img/qb/leetcode/leetcode.png' borderRadius='6px' m='0 auto'/></Link>
+          <Link href='https://www.techseries.dev' target='_blank'><Img src='/img/qb/leetcode/techinterview.png' borderRadius='6px' m='0 auto' mt={imgMt}/></Link>
         </Flex>
         <Paragraph minorNext>
           Without your support, I wouldn't have been able to create this post! If you want to ace those leetcode interviews at your dream company,

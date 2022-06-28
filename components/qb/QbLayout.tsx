@@ -8,9 +8,11 @@ import { BsQuestionCircle } from 'react-icons/bs'
 
 const metaPublishJustify = { base: 'center' }
 const metaOtherJustify = { base: 'center' }
+const articleJustify = { base: 'center', md: 'flex-start' }
 const metaWrapJustify = { base: 'center', md: 'space-between' }
 const metaWrapMb = { base: '20px', md: '50px' }
 const metaRowDir: any = { base: 'column'}
+const metaOtherDir: any = { base: 'column', md: 'row'}
 const metaOtherMt: any = { base: '5px', md: '40px' }
 
 const marginTops = ['104px !important', '104px !important', '140px !important', '140px !important']
@@ -54,10 +56,11 @@ export const QbLayout = ({ title, publishDate, completed, updateDate = null, chi
           <Flex
             justify={metaOtherJustify}
             mt={metaOtherMt}
+            direction={metaOtherDir}
           >
             <Flex
               w='100%'
-              justify='flex-start'
+              justify={articleJustify}
               color='gray'
               align='center'
               fontSize='.9rem'
