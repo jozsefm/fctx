@@ -23,8 +23,7 @@ const StyledBox = styled(Box)`
 `
 
 const qbJustify = {
-  base: 'center',
-  lg: 'flex-start'
+  base: 'space-between',
 }
 
 const qbAlign = {
@@ -52,8 +51,9 @@ export const QuickBit = ({ description, title, link, date, completed = false }) 
         border='1px solid #e9e9e9'
         borderLeftColor='#5686ff'
         borderLeftWidth='5px'
+        minH='180px'
       >
-        <Heading marginBottom='1' lineHeight='1.2' size='md' textAlign='start'>
+        <Heading marginBottom='1' lineHeight='1.2' size='md' textAlign='start' w='100%'>
           <LinkOverlay textDecoration='none' _hover={linkHoverStyle} href={link} color='black'>
             {title}
           </LinkOverlay>

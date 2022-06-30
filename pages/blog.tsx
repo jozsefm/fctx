@@ -52,13 +52,18 @@ const quickBitW: any = {
   lg: '35%'
 }
 
+const quickBitH: any = {
+  base: '215px',
+  lg: 'auto'
+}
+
 const quickBitMaxW: any = {
   base: '100%',
   lg: '500px'
 }
 
 const qbMx: any = {
-  base: '40px',
+  base: '30px',
   lg: '0'
 }
 
@@ -264,7 +269,7 @@ const ArticleList = ({ encodedSvgs }) => {
             views={POST_VIEWS.launch}
           />
         </Container>
-        <Flex w={quickBitW} my={qbMx} maxW={quickBitMaxW} flexDirection={quickBitDir} align='center' overflow={qbOverflow}>
+        <Flex w={quickBitW} my={qbMx} maxW={quickBitMaxW} flexDirection={quickBitDir} align='center' overflow={qbOverflow} h={quickBitH}>
           <QuickBit
             date={QB_DATES.leetHarmful}
             title='Leetcode Considered Harmful'
