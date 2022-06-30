@@ -1,15 +1,16 @@
-import { Flex, Text, Box, SkeletonText } from '@chakra-ui/react'
-import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts'
-import { PostLayout } from 'components/blog/PostLayout'
+import { Box, Flex, SkeletonText, Text } from '@chakra-ui/react'
 import { BlogToC, Paragraph, PostFooter, PostHeading } from 'components/blog/PostElements'
-import { NextSeo } from 'next-seo'
-import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { MobileContext } from 'contexts/MobileProvider'
-import RemixAtAGlance from 'components/summaries/RemixSummary'
-import { finalRemixStats, remixScores } from 'constants/scores/remix'
-import dynamic from 'next/dynamic'
+import { PostLayout } from 'components/blog/PostLayout'
+import RelatedContent from 'components/blog/RelatedContent'
 import { InternalLink } from 'components/reviews/common'
+import RemixAtAGlance from 'components/summaries/RemixSummary'
+import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts'
+import { finalRemixStats, remixScores } from 'constants/scores/remix'
 import { BlogTOCContext } from 'contexts/BlogTOCProvider'
+import { MobileContext } from 'contexts/MobileProvider'
+import { NextSeo } from 'next-seo'
+import dynamic from 'next/dynamic'
+import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
 
 const postSEO = {
   title: "Remix - Full Context Review",
@@ -32,6 +33,21 @@ const postSEO = {
     ],
   }
 }
+
+const relatedContent = [
+  {
+    url: '/blog/next-full-context-review',
+    title: 'Next.js Full Context Review',
+    type: 'blog',
+    date: POST_DATES.next
+  },
+  {
+    url: '/blog/is-it-really-delightful-full-context-analysis',
+    title: 'Is It Really That Delightful? - Full Context Analysis',
+    type: 'blog',
+    date: POST_DATES.delightful
+  }
+]
 
 const sfItems = [{name: 'Migration', href: '#migration'}]
 const implItems = [
@@ -515,6 +531,7 @@ const RemixReview = () => {
           Conclusions
         </PostHeading>
         {Conclusions}
+        <RelatedContent suggestions={relatedContent} mt='10px'/>
         <PostFooter />
       </>
     </PostLayout>

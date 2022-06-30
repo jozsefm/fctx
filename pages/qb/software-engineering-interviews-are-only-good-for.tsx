@@ -1,7 +1,7 @@
 import { Paragraph, PostFooter } from 'components/blog/PostElements'
 import { QbLayout } from 'components/qb/QbLayout'
 import { ExternalLink } from 'components/reviews/common'
-import { QB_DATES } from 'constants/blogPosts'
+import { QB_DATES, QB_STATUSES } from 'constants/blogPosts'
 import { NextSeo } from 'next-seo'
 
 const postSEO = {
@@ -32,14 +32,14 @@ export default function InterviewTaboo() {
       title='Breaking a Taboo: Software Engineering Interviews Are Only Good For ...'
       publishDate={QB_DATES.interviewTaboo.published}
       updateDate={QB_DATES.interviewTaboo.lastUpdated}
-      completed={true}
+      completed={QB_STATUSES.interviewTaboo}
     >
       <NextSeo {...postSEO} />
       <>
         <Paragraph minorNext>
-          <b>Measuring how much you have prepared for them.</b> What's the implication?
-          The same as in the case of the university system. It teaches you how to pass exams, not <i>(necessarily)</i> how do work in your chosen profession.
-          This applies to the case of programmer interviews. They measure your skills of interviewing, not how well you will work. 
+          <b>Measuring how much you have prepared for them.</b> It's very similar to the way the university system works.
+          There you learn how to pass exams, not <i>(necessarily)</i> how to do work in your chosen profession.
+          Programmer interviews have the same effect. They measure your skills of interviewing, not <i>(necessarily)</i> how well you will work. 
         </Paragraph>
         <Paragraph minorNext>
           And what are those interviewing skills? Well, it depends on the type of interview you are taking, but in general it has more to do with communication,

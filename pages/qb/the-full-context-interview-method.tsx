@@ -1,6 +1,6 @@
 import { Paragraph, PostFooter } from 'components/blog/PostElements'
 import { QbLayout } from 'components/qb/QbLayout'
-import { QB_DATES } from 'constants/blogPosts'
+import { QB_DATES, QB_STATUSES } from 'constants/blogPosts'
 import { NextSeo } from 'next-seo'
 
 const postSEO = {
@@ -25,23 +25,13 @@ const postSEO = {
   }
 }
 
-const imgMt: any = {
-  base: '35px',
-  md: '0'
-}
-
-const imgDir: any = {
-  base: 'column',
-  md: 'row'
-}
-
 export default function TheFullContextInterview() {
   return (
     <QbLayout
       title='The Full Context Interview Method'
       publishDate={QB_DATES.fullctxIntreview.published}
       updateDate={QB_DATES.fullctxIntreview.lastUpdated}
-      completed={false}
+      completed={QB_STATUSES.fullctxIntreview}
     >
       <NextSeo {...postSEO} />
       <>

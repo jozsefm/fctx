@@ -1,9 +1,10 @@
 import { Img } from '@chakra-ui/image'
 import { Flex, Link } from '@chakra-ui/layout'
 import { Paragraph, PostFooter, Quote } from 'components/blog/PostElements'
+import RelatedContent from 'components/blog/RelatedContent'
 import { QbLayout } from 'components/qb/QbLayout'
 import { ExternalLink, InternalLink } from 'components/reviews/common'
-import { QB_DATES } from 'constants/blogPosts'
+import { QB_DATES, QB_STATUSES } from 'constants/blogPosts'
 import { NextSeo } from 'next-seo'
 
 const postSEO = {
@@ -28,6 +29,21 @@ const postSEO = {
   }
 }
 
+const relatedContent = [
+  {
+    url: '/qb/software-engineering-interviews-are-only-good-for',
+    title: 'Breaking a Taboo: Software Engineering Interviews Are Only Good For...',
+    type: 'qb',
+    date: QB_DATES.interviewTaboo
+  },
+  {
+    url: '/qb/from-eastern-europe-to-the-west-as-a-software-engineer',
+    title: 'From Eastern Europe to The West as a Software Engineer',
+    type: 'qb',
+    date: QB_DATES.eastToWest
+  }
+]
+
 const imgMt: any = {
   base: '35px',
   md: '0'
@@ -44,7 +60,7 @@ export default function LeetCodeHarmful() {
       title='Leetcode Considered Harmful'
       publishDate={QB_DATES.leetHarmful.published}
       updateDate={QB_DATES.leetHarmful.lastUpdated}
-      completed={false}
+      completed={QB_STATUSES.leetHarmful}
     >
       <NextSeo {...postSEO} />
       <>
@@ -157,6 +173,7 @@ export default function LeetCodeHarmful() {
           <i>(Please LeetCode and The TechLead don't sue me, this is a joke. You both have fantastic products! The article is aimed to critique the
           industry trends, not individuals or companies and expresses my own opinion.)</i>
         </Paragraph>
+        <RelatedContent suggestions={relatedContent} />
         <PostFooter />
       </>
     </QbLayout>

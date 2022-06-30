@@ -175,7 +175,7 @@ export const PostFooter = () => {
           crossOrigin="anonymous"
           async
         />
-        <Text fontFamily='Gerogia, serif' fontStyle='italic' mb='60px' fontSize='1.4rem' textAlign='center'>If you want to get notified when similar content is coming out</Text>
+        <Text fontFamily='Gerogia, serif' fontStyle='italic' mb='30px' fontWeight='bold' fontSize='1.4rem' textAlign='center'>If you want to get notified when similar content is coming out</Text>
         <NewsletterSubscribe />
         <Button onClick={onToggle} mt='50px' leftIcon={<ChatIcon />} id='comment-section'>Show Comments</Button>
         <CommentWrapper>

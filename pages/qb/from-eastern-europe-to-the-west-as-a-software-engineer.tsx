@@ -1,6 +1,6 @@
 import { Paragraph, PostFooter } from 'components/blog/PostElements'
 import { QbLayout } from 'components/qb/QbLayout'
-import { QB_DATES } from 'constants/blogPosts'
+import { QB_DATES, QB_STATUSES } from 'constants/blogPosts'
 import { NextSeo } from 'next-seo'
 
 const postSEO = {
@@ -31,7 +31,7 @@ export default function EastToWest() {
       title='From Eastern Europe to The West as a Software Engineer'
       publishDate={QB_DATES.eastToWest.published}
       updateDate={QB_DATES.eastToWest.lastUpdated}
-      completed={true}
+      completed={QB_STATUSES.eastToWest}
     >
       <NextSeo {...postSEO} />
       <>

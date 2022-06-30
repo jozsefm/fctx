@@ -1,6 +1,7 @@
 import { Box, Flex, Img, ListItem, SkeletonText, Text } from '@chakra-ui/react'
 import { BlogToC, Paragraph, PostFooter, PostHeading, PostList, Quote } from 'components/blog/PostElements'
 import { PostLayout } from 'components/blog/PostLayout'
+import RelatedContent from 'components/blog/RelatedContent'
 import { Code, ExternalLink, InternalLink } from 'components/reviews/common'
 import NextjsAtAGlance from 'components/summaries/NextjsSummary'
 import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts'
@@ -34,6 +35,21 @@ const postSEO = {
     ],
   }
 }
+
+const relatedContent = [
+  {
+    url: '/blog/remix-full-context-review',
+    title: 'Remix Full Context Review',
+    type: 'blog',
+    date: POST_DATES.remix
+  },
+  {
+    url: '/blog/is-it-really-delightful-full-context-analysis',
+    title: 'Is It Really That Delightful? - Full Context Analysis',
+    type: 'blog',
+    date: POST_DATES.delightful
+  }
+]
 
 const busOpSubs = [
   {
@@ -653,6 +669,7 @@ export default function NextReview() {
           Conclusions
         </PostHeading>
         {Conclusions}
+        <RelatedContent suggestions={relatedContent} mt='10px'/>
         <PostFooter />
       </>
     </PostLayout>

@@ -20,6 +20,16 @@ export const QB_VIEWS = {
   interviewTaboo: 0,
 }
 
+export const QB_STATUSES = {
+  eastToWest: true,
+  endOfInternet: false,
+  interviewTaboo: true,
+  remixDirtySecret: false,
+  leetHarmful: true,
+  future: false,
+  fullctxIntreview:false,
+}
+
 export const QB_DATES = {
   eastToWest: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
   endOfInternet: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
