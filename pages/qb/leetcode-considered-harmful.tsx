@@ -96,10 +96,11 @@ export default function LeetCodeHarmful() {
           <b>How is this related to leetcode</b>? John's method is based on taking a very high level overview of the situation so no specific
           detail can deceive your judgement.
           In the case of Theranos, Elizabeth was a college drop-out who claimed to invent technology that the whole pharma industry failed to
-          develop before her. That's possible in the real of software but for classical sciences, the world doesn't work this way.
-          So he started digging, and the rest is history. Now how all this applies to leetcode? You might think I will say the claim that it
-          selects the best candidates is false, but that's not my point. Instead, following John's example, I will inspect
-          the influence of leetcode over the tech industry at large, and show you a previously overlooked consequence of using it.
+          develop before her. That's possible in the realm of software but for classical sciences, the world doesn't work this way.
+          So he started digging, and the rest is history. Now, how all this applies to leetcode? You might suspect I will talk about
+          how it doesn't work, but that's not what I'm concerned with. Instead, following John's example, I will take a high level look
+          on the influence of leetcode. What's the widest possible scope to use here? The whole software development industry.
+          That level allowes us to find something, what I beleive is a previously overlooked consequence of using it.
         </Paragraph>
         <Paragraph minorNext>
           <b>An unknown issue with leetcode</b>. Because the top tier, dream companies, where every developer wants to work at use this interviewing method,
