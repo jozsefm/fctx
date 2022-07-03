@@ -12,7 +12,7 @@ export const POST_VIEWS = {
   launch: 0.15,
   remix: 5.7,
   delightful: 0.1,
-  next: 0,
+  next: 4.4,
   remixVsNext: 0,
 }
 
@@ -20,12 +20,24 @@ export const QB_VIEWS = {
   interviewTaboo: 0,
 }
 
+export const QB_STATUSES = {
+  eastToWest: true,
+  endOfInternet: false,
+  interviewTaboo: true,
+  remixDirtySecret: false,
+  leetHarmful: true,
+  future: false,
+  fullctxIntreview:false,
+}
+
 export const QB_DATES = {
   eastToWest: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
   endOfInternet: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
   interviewTaboo: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
   remixDirtySecret: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
+  leetHarmful: { published: new Date('2022-06-28T00:01:01Z'), lastUpdated: null},
   future: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
+  fullctxIntreview: { published: new Date('2022-06-29T00:01:01Z'), lastUpdated: null},
 }
 
 export const POST_DATES = {

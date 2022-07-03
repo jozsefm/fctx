@@ -1,16 +1,10 @@
-import { FormEvent, ChangeEvent, useState, useCallback } from 'react'
-import {
-  Stack,
-  FormControl,
-  Input,
-  Button,
-  useColorModeValue,
-  Heading,
-  Text,
-  Container,
-} from '@chakra-ui/react'
 import { CheckIcon } from '@chakra-ui/icons'
+import {
+  Button, Container, FormControl, Heading, Input, Stack, Text, useColorModeValue
+} from '@chakra-ui/react'
 import { newsletterAction } from 'lib/services/newsletterClientService'
+import { ChangeEvent, FormEvent, useCallback, useState } from 'react'
+import { ExternalLink } from './reviews/common'
 
 export function NewsletterSubscribe() {
   const [email, setEmail] = useState('')
@@ -99,6 +93,17 @@ export function NewsletterSubscribe() {
             ? 'You have subscribed! 🎉 Please use the confirmation email we sent.'
             : "You won't receive any spam and you can unsubscribe any time! ✌️"
         }
+      </Text>
+      <Text
+        mt={1}
+        fontSize='xs'
+        textAlign={'center'}
+        color={error ? 'red.500' : 'gray.500'}>
+        <i>I need to say this, sorry:</i> By subscribing you accept the standard <ExternalLink href='/legal/tos'>
+          Terms and Conditions
+        </ExternalLink> and <ExternalLink href='/legal/privacy'>
+          Privacy Policy
+        </ExternalLink> of the site.
       </Text>
     </Container>
   )

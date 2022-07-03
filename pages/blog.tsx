@@ -5,7 +5,7 @@ import {
 } from '@chakra-ui/react'
 import { BlogPost } from 'components/blog/BlogPost'
 import { QuickBit } from 'components/blog/QuickBit'
-import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS, QB_DATES } from 'constants/blogPosts'
+import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS, QB_DATES, QB_STATUSES } from 'constants/blogPosts'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 import fs from 'fs'
 import { getBase64Svg } from 'lib/server/getBase64Svg'
@@ -52,13 +52,18 @@ const quickBitW: any = {
   lg: '35%'
 }
 
+const quickBitH: any = {
+  base: '215px',
+  lg: 'auto'
+}
+
 const quickBitMaxW: any = {
   base: '100%',
   lg: '500px'
 }
 
 const qbMx: any = {
-  base: '40px',
+  base: '30px',
   lg: '0'
 }
 
@@ -264,24 +269,34 @@ const ArticleList = ({ encodedSvgs }) => {
             views={POST_VIEWS.launch}
           />
         </Container>
-        <Flex w={quickBitW} my={qbMx} maxW={quickBitMaxW} flexDirection={quickBitDir} align='center' overflow={qbOverflow}>
+        <Flex w={quickBitW} my={qbMx} maxW={quickBitMaxW} flexDirection={quickBitDir} align='center' overflow={qbOverflow} h={quickBitH}>
+          <QuickBit
+            date={QB_DATES.leetHarmful}
+            title='Leetcode Considered Harmful'
+            description="I'm going to show you an unseen downside of using leetcode tasks for interviewing software engineers"
+            link='/qb/leetcode-considered-harmful'
+            completed={QB_STATUSES.leetHarmful}
+          />
           <QuickBit
             date={QB_DATES.interviewTaboo}
             title='Breaking a Taboo: Software Engineering Interviews Are Only Good For...'
             description='I have done a month of full time interviewing and came to an interesting realization.'
             link='/qb/software-engineering-interviews-are-only-good-for'
+            completed={QB_STATUSES.interviewTaboo}
           />
           <QuickBit
             date={QB_DATES.eastToWest}
             title='From Eastern Europe to The West as a Software Engineer'
-            description='Cultural differences I noticed as a Hungarian while applying to western jobs adn a little bit of my life story.'
+            description='Cultural differences I noticed as a Hungarian while applying to western jobs and a little bit of my life story.'
             link='/qb/from-eastern-europe-to-the-west-as-a-software-engineer'
+            completed={QB_STATUSES.eastToWest}
           />
           <QuickBit
             date={QB_DATES.future}
             title='The Future of Full Context Software Development in 2022'
             description="Lots of things changed during the last few months, here's how they affect the future of the product."
             link='/qb/the-future-of-full-context-software-development-2022'
+            completed={QB_STATUSES.future}
           />
           {/* <QuickBit
             date={QB_DATES.remixDirtySecret}

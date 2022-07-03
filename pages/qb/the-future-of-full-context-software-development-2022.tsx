@@ -1,7 +1,7 @@
 import { Paragraph, PostFooter } from 'components/blog/PostElements'
 import { QbLayout } from 'components/qb/QbLayout'
 import { ExternalLink } from 'components/reviews/common'
-import { QB_DATES } from 'constants/blogPosts'
+import { QB_DATES, QB_STATUSES } from 'constants/blogPosts'
 import { NextSeo } from 'next-seo'
 
 const postSEO = {
@@ -32,6 +32,7 @@ export default function FutureOfFullContext() {
       title='The Future of Full Context Software Development in 2022'
       publishDate={QB_DATES.future.published}
       updateDate={QB_DATES.future.lastUpdated}
+      completed={QB_STATUSES.future}
     >
       <NextSeo {...postSEO} />
       <>

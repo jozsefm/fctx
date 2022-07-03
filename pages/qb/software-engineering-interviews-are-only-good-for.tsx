@@ -1,7 +1,7 @@
 import { Paragraph, PostFooter } from 'components/blog/PostElements'
 import { QbLayout } from 'components/qb/QbLayout'
 import { ExternalLink } from 'components/reviews/common'
-import { QB_DATES } from 'constants/blogPosts'
+import { QB_DATES, QB_STATUSES } from 'constants/blogPosts'
 import { NextSeo } from 'next-seo'
 
 const postSEO = {
@@ -32,26 +32,27 @@ export default function InterviewTaboo() {
       title='Breaking a Taboo: Software Engineering Interviews Are Only Good For ...'
       publishDate={QB_DATES.interviewTaboo.published}
       updateDate={QB_DATES.interviewTaboo.lastUpdated}
+      completed={QB_STATUSES.interviewTaboo}
     >
       <NextSeo {...postSEO} />
       <>
         <Paragraph minorNext>
-          <b>Measuring how much you have prepared for them.</b> What's the implication?
-          It's the same as in the case of the university system. It teaches you how to pass exams, not <i>(necessarily)</i> how do work in your chosen profession.
-          This translates directly to the case of programmer interviews. They measure your skills of interviewing, not how well you will work. 
+          <b>Measuring how much you have prepared for them.</b> It's very similar to the way the university system works.
+          There you learn how to pass exams, not <i>(necessarily)</i> how to do work in your chosen profession.
+          Programmer interviews have the same effect. They measure your skills of interviewing, not <i>(necessarily)</i> how well you will work. 
         </Paragraph>
         <Paragraph minorNext>
-          And what are those interviewing skills? Well, it depends on the type of interview you are taking, but in general it has a lot to do with communication,
-          confidence, sales &amp; marketing. Technical knowledge is important but often the "other" skills are what
-          will determine the outcome.
+          And what are those interviewing skills? Well, it depends on the type of interview you are taking, but in general it has more to do with communication,
+          confidence, sales &amp; marketing than we usually think. Technical knowledge is important but often the "other" skills are what
+          will determine the outcome. <i>(Or at least, set you apart.)</i>
         </Paragraph>
         <Paragraph minorNext>
-          In the recent months, I did more than a couple of interviews as a candidate. <i>(~ 20 to be more precise.)</i> It was not for the first time in my 8 years of working as an SWE
-          but now I spent some time to seriously contemplate what does it require to be successful at them. 
+          In the recent months, I did more than a couple of interviews as a candidate. <i>(~ 20 to be more precise.)</i> It was not for the first time
+          in my 8 years of working as an SWE but now I spent some time to seriously contemplate what does it require to be successful at them. 
         </Paragraph>
         <Paragraph minorNext>
           And my final conclusion was that you simply have to show what they want to see. You have to know how to find out what a company is looking for
-          and then to emulate that. And usually they are simply looking for a person who they like, even when the process is structured. 
+          and figure out how to emulate that with everything you do. Usually they are simply looking for a person who they like, yes even when the process is structured. 
         </Paragraph>
         <Paragraph minorNext>
           What does that mean? What we all know: <ExternalLink href='https://stackoverflow.blog/2022/05/23/the-science-of-interviewing-developers/'>
@@ -60,9 +61,11 @@ export default function InterviewTaboo() {
           adds to the discrepancy between the skills required for getting employed and the skills required to actually do the job.
         </Paragraph>
         <Paragraph minorNext>
-          <b>Takeaway</b>: It would be nice to somehow radically change the way we hire for jobs. Until then learn how to act but also don't act too much.
-          We all need an income, but please don't sell yourself to get a
-          position where the real you and the person-at-the-interview are so far apart that you can't fake it till you make it, at least.
+          <b>Takeaway</b>: It would be nice to somehow radically change the way we interview for jobs. <i>
+            (Here are some <ExternalLink href='https://fev.al/posts/leet-code'>related ideas</ExternalLink> for starters.)
+          </i> Until then learn how to act if that's what you need to do to get hired. Show what the company wants to see.
+          My advice is to don't stop acting afterwards! Emulate good behavior until it becomes the real you. This way interviewing
+          can <i>(and do)</i> act as an industry wide incentive for positive attitude. 
         </Paragraph>
         <PostFooter />
       </>

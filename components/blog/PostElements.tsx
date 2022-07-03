@@ -129,9 +129,9 @@ export const PostHeading = ({children, as = 'h2', display = null, id = null, max
   )
 }
 
-export const Quote = ({children, bg = 'white', borderColor = '#343434a6', noMb = false, smallM = false}: {children: React.ReactChild, borderColor?: string, bg?: string, noMb?: boolean, smallM?: boolean}) => {
+export const Quote = ({children, bg = 'white', borderColor = '#343434a6', noMb = false, noMt = false, smallM = false}: {children: React.ReactChild, borderColor?: string, bg?: string, noMb?: boolean, noMt?: boolean, smallM?: boolean}) => {
   return (
-    <Flex justify='flex-start' bg={bg} m={smallM ? '10px 0' : noMb ? '35px 0 0 0' : '35px 0 35px 0'} ml='2.5%' pos='relative'>
+    <Flex justify='flex-start' bg={bg} m={noMt ? '0 0 35px 0' : smallM ? '10px 0' : noMb ? '35px 0 0 0' : '35px 0 35px 0'} ml='2.5%' pos='relative'>
       <Flex w='10px' borderLeft='3px solid' borderColor={borderColor} mr='10px'></Flex>
       <Flex w='calc(100% - 10px)' py='15px' pr='15px'>
         <Text fontSize={quoteFs} lineHeight='1.2' fontFamily='ui-sans-serif' fontStyle='italic'>{children}</Text>
@@ -175,7 +175,7 @@ export const PostFooter = () => {
           crossOrigin="anonymous"
           async
         />
-        <Text fontFamily='Gerogia, serif' fontStyle='italic' mb='60px' fontSize='1.4rem' textAlign='center'>If you want to get notified when similar content is coming out</Text>
+        <Text fontFamily='Gerogia, serif' fontStyle='italic' mb='30px' fontWeight='bold' fontSize='1.4rem' textAlign='center'>If you want to get notified when similar content is coming out</Text>
         <NewsletterSubscribe />
         <Button onClick={onToggle} mt='50px' leftIcon={<ChatIcon />} id='comment-section'>Show Comments</Button>
         <CommentWrapper>
