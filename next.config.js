@@ -7,8 +7,5 @@ module.exports = {
 
     return config;
   },
-  swcMinify: true,
-  compiler: {
-    emotion: true,
-  }
+  swcMinify: true
 }

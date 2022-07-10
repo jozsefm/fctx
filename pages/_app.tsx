@@ -1,6 +1,4 @@
 import { ChakraProvider, theme } from '@chakra-ui/react';
-import createCache from '@emotion/cache';
-import { CacheProvider } from '@emotion/react';
 import BookLayout from 'components/BookLayout';
 import LocalSession from 'components/LocalSession';
 import SiteLayout from 'components/SiteLayout';
@@ -18,8 +16,6 @@ import Script from 'next/script';
 import { useMemo } from 'react';
 import 'styles/global.css';
 import 'styles/notion.css';
-
-const cache = createCache({ key: 'next' })
 
 const SEO = {
   openGraph: {
@@ -53,30 +49,28 @@ function FullContextDevelopment({ Component, pageProps }) {
         <meta name="viewport" content="viewport-fit=cover, initial-scale=1.0, width=device-width" />
       </Head>
         <Script defer data-domain="fullcontextdevelopment.com" data-api="/scripts/api/event" src="/scripts/js/ps.js" />
-      <DefaultSeo {...SEO} />
-      <CacheProvider value={cache}>
-        <ChakraProvider theme={theme}>
-          <UserProvider>
-            <CaptchaProvider>
-              <MobileProvider>
-                <BackgroundProvider>
-                  <NavigationProvider>
-                    <HeaderProvider>
-                      <BlogTOCProvider>
-                        <LocalSession>
-                          <Layout>
-                            <Component {...pageProps} />
-                          </Layout>
-                        </LocalSession>
-                      </BlogTOCProvider>
-                    </HeaderProvider>
-                  </NavigationProvider>
-                </BackgroundProvider>
-              </MobileProvider>
-            </CaptchaProvider>
-          </UserProvider>
-        </ChakraProvider>
-      </CacheProvider>
+      <DefaultSeo {...SEO}/>
+      <ChakraProvider theme={theme}>
+        <UserProvider>
+          <CaptchaProvider>
+            <MobileProvider>
+              <BackgroundProvider>
+                <NavigationProvider>
+                  <HeaderProvider>
+                    <BlogTOCProvider>
+                      <LocalSession>
+                        <Layout>
+                          <Component {...pageProps} />
+                        </Layout>
+                      </LocalSession>
+                    </BlogTOCProvider>
+                  </HeaderProvider>
+                </NavigationProvider>
+              </BackgroundProvider>
+            </MobileProvider>
+          </CaptchaProvider>
+        </UserProvider>
+      </ChakraProvider>
     </>
   )
 }
