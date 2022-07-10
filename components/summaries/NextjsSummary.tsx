@@ -83,13 +83,18 @@ const chartW: any = {
   md: '100%'
 }
 
-export default function NextjsAtAGlance({ scores, total, noSummary = false }) {
+export default function NextjsAtAGlance({ scores, total, own = false, noSummary = false, scaleMax = 0}) {
   const { data, options } = useMemo(() => {
     const chartData = scores.reduce((acc, curr) => {
       const data = {}
     
       curr.results.forEach(result => {
-        data[result.type] = result.total
+        data[result.type] = own ? result.scores.reduce((acc, curr) => {
+          if (curr.own) {
+            acc += curr.value 
+          }
+          return acc
+        }, 0) : result.total
       })
     
       types.forEach((type) => {
@@ -126,6 +131,15 @@ export default function NextjsAtAGlance({ scores, total, noSummary = false }) {
       interaction: {
         mode: 'index' as const,
         intersect: false,
+      }
+    }
+
+    if (scaleMax) {
+      const anyOptions = options as any;
+      anyOptions.scale = {
+        y: {
+          max: scaleMax
+        }
       }
     }
     
@@ -168,15 +182,15 @@ export default function NextjsAtAGlance({ scores, total, noSummary = false }) {
       <Box id='glance' position='relative' top='-90px' as='span'></Box>
       <Text as='p' textAlign='start' fontWeight='700' lineHeight='1.05' mb='15px' w='100%' display='flex' alignItems='center' justifyContent='center' flexWrap='wrap' sx={headerSx}>
         <ChakraImage w={imgS} h={imgS} src='/img/blog/review/glance.svg' display='inline-block' mr='15px' />
-        <Text w={glanceW} fontSize={headlineFs} textTransform='uppercase'>Next.js in numbers:</Text>
-        <Text w={totalW} fontSize={totalFs} textTransform='uppercase' textAlign={totalTA} pb={pb} borderBottom={totalBB} minW='308px'>Total Impact: {total.finalScore}</Text>
+        <Text w={glanceW} fontSize={headlineFs} textTransform='uppercase'>Next.js{noSummary ? null : ' in numbers:'}</Text>
+        <Text w={totalW} fontSize={totalFs} textTransform='uppercase' textAlign={totalTA} pb={pb} borderBottom={totalBB} minW='308px'>{own? 'Own' : 'Total'} Impact: {total[own? 'ownFinalScore' : 'finalScore']}</Text>
       </Text>
       <Flex w='100%' mt='5px' direction='row' wrap='wrap' justify='center' sx={scoresSx}>
         {types.map(type => {
           return (
             <Flex w='calc(100% / 5.5)' minW='94px' align='center' justify='center' key={type}>
               <ChakraImage w='40px' h='40px' src={`/img/blog/review/${type.toLocaleLowerCase()}-currency.svg`} />
-              <Text ml='6px' fontWeight='bold'>{total[type].total}</Text>
+              <Text ml='6px' fontWeight='bold'>{total[type][own ? 'ownTotal' : 'total']}</Text>
             </Flex>
           )
         })}

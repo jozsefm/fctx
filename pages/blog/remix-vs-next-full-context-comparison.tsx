@@ -54,20 +54,66 @@ export default function RemixVsNext() {
         </PostHeading>
         <Paragraph minorNext>
           Comparing Remix with Next might be old at this point, but I can assure you, it has never been done this way before.
-          I did a <b>full context</b> review of each previously so this article will show you, without all the unnecessary details, how they compare from the
-          Full Context™ perspective. That highlights the differences in the <b>real-life</b> outcomes of using the frameworks.
-          No <i>(heavy)</i> developer jargon here! I'm talking about the things that <b>really matter</b> if your focus is product success instead
-          of technical nirvana.
-          Here are the high level summaries:
-          (If you need an introduction to what all these numbers are, read it <InternalLink newTab href='/blog/next-full-context-review/#review'>here</InternalLink>.)
+          Why? Because instead of obsessing over technical details as usual <i>(e.g.: comparing how you can do the same everday tasks
+            in both frameworks, with the simplest of possible examples)</i> I will shine a search light
+          on the <b>things that really matter</b> when your goal is maximizing the chances
+          of <b>product success</b> instead of attaining technical nirvana.
         </Paragraph>
+        <Paragraph minorNext>
+          We all know <ExternalLink href='/blog/remix-full-context-review'>
+            Remix Run
+          </ExternalLink> <i>-the new hip kid on the block-</i> and <ExternalLink href='/blog/next-full-context-review'>
+            Next.js 
+          </ExternalLink> <i>-the old guard-</i> well. If you don't, the links will take you to my reviews about them.
+          What we might don't know well enough is ourselves, specifically our developer brains.
+          That can become dangerous because they tend to lead us astray when looking at shiny, new <s>toys</s> tools.
+          Let's be honest here, we all have a part that loves to ride that <i><b>hype train</b></i>.
+          When the next <u>ground-</u><u>breaking</u> technology lands in our news feed,
+          we all want to go, pick it up and brag about adopting it. <i>
+            (At least a bit, somewhere, deep-down. OK, but... sometimes? Am I the only one this messed up?)
+          </i> Remix perfectly hit this chord for many people in the frontend community.
+        </Paragraph>
+        <Paragraph minorNext>
+          In my experience, this makes the hardest thing that any developer might have to do, even harder.
+          Which is exactly what I talked about at the beginning, translating technical details into business outcomes
+          and making programming decision based on financial goals.
+          What I want to give everybody through this comparison is no-nonsense, practical advice for making
+          a ROI based decision between these frameworks for <b>a given project</b>. Let's dive in.
+        </Paragraph>
+        <Paragraph minorNext updateStyle>
+          <b>The Full Context System</b>: I have a few special techniques up my sleeves to help with that based on this <InternalLink newTab href='/book'>book</InternalLink> I wrote.
+          We will use them here to show the influence of the frameworks
+          over the 4 pillars of business value: <b>Increasing</b> &amp; <b>Protecting <u>Revenue</u></b> and <b>Avoiding</b> &amp; <b>Reducing <u>Costs</u></b>.
+          It's possible to connect the technical details of any technology to these outcomes through the 5 core
+          impact factors: <b>Business Opportunities</b>, <b>Customer Experience</b>, <b>Productivity</b>, <b>Utilization</b> and <b>Direct Costs</b>.
+          To hook all these up into a nice system we can use <b>Impact Points</b> to measure these effects and follow the <InternalLink newTab href='/code-to-money-roadmap'>Code To Money Roadmap</InternalLink> to
+          not miss out anything with relevant influence. The end result of doing that looks like this:
+
+        </Paragraph>
+        <Flex w='100%' h='25px'></Flex>
         <NextjsAtAGlance scores={nextjsScores} total={finalNextJsStats} noSummary />
         <Flex w='100%' h='40px'></Flex>
         <RemixAtAGlance scores={remixScores} total={finalRemixStats} scaleMax={4500} noSummary />
-        <Paragraph minorNext mt='40px'>
-          The summaries show that Next.js remains king 👑 but the real situation is more complicated.
-          Let's dive in and find the places where Remix has an <b>edge</b> over Next.
-          We will follow the standard, 10 stage analysis based on the <ExternalLink href='/code-to-money-roadmap'>Code To Money Roadmap</ExternalLink>.
+        <Paragraph minorNext mt='40px' mb='40px'>
+          <i>(*Data is based on the previous reviews, the higher number is always better)</i> <br />
+          These 2 charts show the combined total impact of each framework.
+          Accordingly, Remix falls behind Next by <b>~15.1%</b> in impact value. <i>
+            If all this doesn't make sense, there
+          </i>However we can do better.
+          There's a separation between <i>own</i> values and <i>environment</i> values in the scoring. If we narrow down the
+          data to the <i>own</i> points, which exclude the influence of the platform and ecosystem tools available to be used with the frameworks,
+          we will see their innate differences more clearly.
+        </Paragraph>
+        <NextjsAtAGlance scores={nextjsScores} total={finalNextJsStats} scaleMax={4500} noSummary own />
+        <Flex w='100%' h='40px'></Flex>
+        <RemixAtAGlance scores={remixScores} total={finalRemixStats} scaleMax={4500} noSummary own />
+        <Paragraph minorNext mt='40px' mb='40px'>
+          The bare bones impact of the frameworks shows an even larger difference. Remix is behind Next.js widened to a whooping <b>-31.8%</b>!
+          Is that surpsising to you? There's a very good reason for each point given, I will later explain all this much better, but if you are in doubt
+          you can always check the reviews themselves.
+          Now we could conclude that Next.js remains king 👑 and end the article but the real situation is more complicated.
+          Let's not stop here and find the places where Remix has an <b>edge</b> over Next. There are a number of
+          legitimate cases where it simply is the better choice, and a tad more, solid cases where it's not.
         </Paragraph>
         <PostHeading id='idea' >
           Stage 1: Business Idea
