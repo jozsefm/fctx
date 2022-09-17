@@ -1,6 +1,6 @@
-import { Flex, Text, Box } from '@chakra-ui/react'
-import Image from 'next/image'
+import { Box, Flex, Text } from '@chakra-ui/react'
 import { NewsletterCard } from 'components/NewsletterCard'
+import Image from 'next/image'
 
 const introTextFs = { base: '1rem', md: '16px' }
 const colDir: any = {

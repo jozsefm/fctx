@@ -1,10 +1,10 @@
-import { useContext, useMemo, useState } from 'react'
-import { Flex, Text, Image } from '@chakra-ui/react'
+import { Flex, Image, Text } from '@chakra-ui/react'
 import styled from '@emotion/styled'
-import { darkTextColor } from 'constants/styles/commonStyles'
-import Atropos from 'atropos/react'
 import 'atropos/css/min'
+import Atropos from 'atropos/react'
+import { darkTextColor } from 'constants/styles/commonStyles'
 import { MobileContext } from 'contexts/MobileProvider'
+import { useContext, useMemo, useState } from 'react'
 
 const featuresMaxW = { base: '100%', lg: '1200px' }
 const featuresMb = { base: '-60px', md: '260px' }
@@ -113,7 +113,7 @@ const getImageTransform = (current, active, isMobile, isBase) => {
   }
 }
 
-const subHeadText = `It used to be hard for software egnineers to go beyond code. Well, not anymore!`
+const subHeadText = `It used to be hard for software engineers to go beyond code. Well, not anymore!`
 
 export default function HelpToImages() {
   const { isBase, isMobile } = useContext(MobileContext)
