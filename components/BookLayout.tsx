@@ -1,47 +1,32 @@
-import { useMemo, useRef, memo, useEffect, useState, cloneElement, useCallback, useContext } from 'react'
-import debounce from 'lodash-es/debounce'
+import { ChevronDownIcon, ChevronUpIcon } from '@chakra-ui/icons'
 import {
-  Flex,
-  Button,
-  Icon,
-  Table,
-  Tr,
-  Th,
-  Td,
-  Text,
-  Box,
-  Tag,
   AlertDialog,
-  AlertDialogBody,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogContent,
-  AlertDialogOverlay,
-  useDisclosure,
-  AlertDialogCloseButton,
-  Textarea,
+  AlertDialogBody, AlertDialogCloseButton, AlertDialogContent, AlertDialogFooter,
+  AlertDialogHeader, AlertDialogOverlay, Box, Button, Flex, Icon,
+  Table, Td,
+  Text, Textarea, Th, Tr, useDisclosure
 } from '@chakra-ui/react'
-import { IoSunnyOutline, IoMoonSharp } from 'react-icons/io5'
+import { css, Global } from '@emotion/react'
+import styled from '@emotion/styled'
+import { ErrorBoundary } from 'components/ErrorBoundary'
+import { navConfig } from 'constants/pageIds'
+import { MobileContext } from 'contexts/MobileProvider'
+import { noBg, noOutline } from 'elements/Button'
+import useClickOutside from 'hooks/useClickOutside'
+import { sendAnswer } from 'lib/services/feedbackClientService'
+import debounce from 'lodash-es/debounce'
+import Head from 'next/head'
+import NextLink from 'next/link'
+import { useRouter } from 'next/router'
+import { Scrollbars } from 'rc-scrollbars'
+import { cloneElement, memo, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { FaBook, FaBookReader } from 'react-icons/fa'
 import { HiSpeakerphone } from 'react-icons/hi'
-import { ChevronDownIcon, ChevronUpIcon } from '@chakra-ui/icons'
-import NextLink from 'next/link'
-import Header from './Header'
-import styled from '@emotion/styled'
-import { Global, css } from '@emotion/react'
-import { Scrollbars } from 'rc-scrollbars'
-import { useRouter } from 'next/router'
-import useDarkMode from 'use-dark-mode'
-import { freeUrls, navConfig } from 'constants/pageIds'
-import { noBg, noOutline } from 'elements/Button'
-import { MobileContext } from 'contexts/MobileProvider'
-import useClickOutside from 'hooks/useClickOutside'
-import { UserContext } from 'contexts/UserProvider'
-import { ErrorBoundary } from 'components/ErrorBoundary'
-import { Feedback } from './Feedback'
-import { sendAnswer } from 'lib/services/feedbackClientService'
+import { IoMoonSharp, IoSunnyOutline } from 'react-icons/io5'
 import { MdOutlineFormatSize, MdOutlineRestartAlt } from 'react-icons/md'
-import Head from 'next/head'
+import useDarkMode from 'use-dark-mode'
+import { Feedback } from './Feedback'
+import Header from './Header'
 
 let lastScroll = Date.now()
 let manualContentNavigation = false
@@ -339,7 +324,6 @@ const TOCLineWrapper = ({ children, isGroup }) => {
   
 const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: (string) => void, setReadMode: any }) => {
   const { isMobile } = useContext(MobileContext)
-  const { user } = useContext(UserContext)
 
   return (
     <Table size='sm' w='100%' mb='20px' mt='10px'>
@@ -389,19 +373,6 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
                       </Box>
                     </TOCLink>
                   </NextLink>
-                  {!user.loggedIn && entry.free && (
-                    <Tag
-                      colorScheme='green'
-                      boxShadow='md'
-                      fontSize='0.8rem'
-                      minH='1.1rem'
-                      paddingInlineStart='var(--chakra-space-1)'
-                      paddingInlineEnd='var(--chakra-space-1)'
-                      pos='absolute'
-                      top={entry.path === 'intro' ? '7px' : '12px'}
-                      right='35px'
-                    >Free</Tag>
-                  )}
                   {isCurrent && hasSub && (
                     <Box
                       pos='absolute'
@@ -440,7 +411,6 @@ export default function BookLayout({children}) {
     setCloseToc(!contains)
   }, [])
   const { targetRef, toggleRef, setup } = useClickOutside(signalTocClose, '#page-wrapper')
-  const { user } = useContext(UserContext)
   
   // the adding of the customNotionHeader to the top of the page on initial render creates a layout shift
   // I made it unnoticable by toggling a class that adds a top margin, for some reason it was only
@@ -489,11 +459,6 @@ export default function BookLayout({children}) {
       }
     }
   }, [chapter]) 
-
-  const lockedContent = useMemo(() => {
-    let page = (router.asPath as string).replace('/book/', '').split('#')[0]
-    return user.loggedIn ? false : !freeUrls.includes(page)
-  }, [router.asPath, user])
 
   let route = ''
   if (process.browser) {
@@ -623,32 +588,6 @@ export default function BookLayout({children}) {
 
   }, [TOC, router])
 
-  // This effect can't be merged with the previous, in fact it got split, because
-  // the user dependency makes it run twice on page loads when logged in and
-  // the first effect would render the customNotionTopBar twice messing it up.
-  useEffect(() => {
-    const handleRouteChangeComplete = (url) => {
-      if (url.startsWith('/book')) {
-        let page = url.replace('/book/', '')
-        // the topBar is part of the notionContent if navigating from such a page
-        // we need to put it back to the standard layout to be able to display it on the continue page
-        // otherwise it would simply be gone from the DOM with the notion content.
-        if (!user.loggedIn && !freeUrls.includes(page)) {
-          const parent = contentRef.current
-          const customTopBar = customNotionTopBarRef.current
-          customTopBar?.parentNode?.removeChild(customTopBar)
-          parent?.parentNode?.appendChild(customTopBar)
-  
-        }
-      }
-    }
-    router.events.on('routeChangeComplete', handleRouteChangeComplete)
-
-    return () => {
-      router.events.off('routeChangeComplete', handleRouteChangeComplete)
-    }
-  }, [router, user])
-
   // this is also a workaround, for some reason both the sun and moon icons were displayed on initial render no matter how
   // I tried to use binary logic like darkMode.value ? ... : ... or {darkMode.value && ...} {!darkMode.value && ...} to only render one
   useEffect(() => {
@@ -739,21 +678,17 @@ export default function BookLayout({children}) {
           w='100%'
           id='content'
           className={router.asPath !== '/book' && isMobile && keepPosition ? 'position-keeper' : null}
-          pos={router.asPath !== '/book' && lockedContent ? 'absolute' : null}
-          top={router.asPath !== '/book' && lockedContent ? '0' : null}
-          pt={router.asPath !== '/book' && lockedContent ? '20vh' : null}
-          pl={router.asPath !== '/book' && lockedContent && !readMode && isLarge ? '255px' : null}
         >
           {propsChildren} 
         </Box>
 
-        <Flex align='center' justify='center' ref={customNotionTopBarRef} className={(lockedContent ? 'locked ' : '') + 'buttons'} display={router.asPath === '/book' ? 'none !important' : 'flex'}>
+        <Flex align='center' justify='center' ref={customNotionTopBarRef} className={'buttons'} display={router.asPath === '/book' ? 'none !important' : 'flex'}>
           <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={onIncreaseFontSize} maxH='56px' >
             <Icon as={fontSizeScale === 5 ? MdOutlineRestartAlt : MdOutlineFormatSize} transform={fontSizeScale === 5 ? 'scale(1.2)' : null}w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
           </Button>
-          {!lockedContent && <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={onOpen} ref={feedbackRef}>
+          <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={onOpen} ref={feedbackRef}>
             <Icon as={HiSpeakerphone} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
-          </Button>}
+          </Button>
           <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleReadMode} ref={toggleRef}>
             {readMode || (isMobile && firstToggle)
               ? <Icon as={FaBookReader} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
@@ -793,7 +728,7 @@ export default function BookLayout({children}) {
           <AlertDialogHeader>FEEDBACK</AlertDialogHeader>
           <AlertDialogCloseButton />
           <AlertDialogBody>
-            <Feedback chapter={chapter} loggedIn={user.loggedIn} />
+            <Feedback chapter={chapter} loggedIn={true} />
           </AlertDialogBody>
           <AlertDialogFooter />
         </AlertDialogContent>

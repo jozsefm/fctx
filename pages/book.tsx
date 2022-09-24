@@ -93,7 +93,6 @@ export default function BookOverview() {
         <ChapterOverview
           swap
           config={navConfig[1]}
-          isFree
           restricted={restricted}
           description={`The introduction explains what are the industy wide problems the book aims to tackle, why are they worth solving
           and how can all this benefit You. Of course there's some personal introduction and you will read about how the author came up with this whole idea.`}
@@ -107,7 +106,6 @@ export default function BookOverview() {
         <ChapterOverview
           swap
           config={navConfig[2]}
-          isFree
           restricted={restricted}
           description={`The book starts off with asking then answering some of the most fundamental questions about our work. Questions we usually don't even think about,
           concerning the very nature of software and development itself. Why? Because the answers will define the core philosophy of Full Context Development.`}
@@ -120,7 +118,6 @@ export default function BookOverview() {
         />
         <ChapterOverview
           config={navConfig[3]}
-          isFree
           restricted={restricted}
           description={`This chapter defines the conceptual, high-level framework we will use to evaluate technology choices.
           It starts with business value and arrives at all the tools we have to influence it.

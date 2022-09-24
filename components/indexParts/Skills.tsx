@@ -371,7 +371,7 @@ export default function BelowFold2() {
             _focus={AlternateStartStyle}
             leftIcon={<Icon as={IoBookOutline} fontSize='1.8rem' />}
           >
-            <Link href='/book' as={NextLink} passHref><Text as='a' h='100%' w='100%' pl='30px !important' fontSize='md'>Free Chapters</Text></Link>
+            <Link href='/book' as={NextLink} passHref><Text as='a' h='100%' w='100%' pl='30px !important' fontSize='md'>Book (for free)</Text></Link>
           </LinkButton>
           <Text textAlign='center' fontSize='1.1rem' color='#000000' lineHeight='40px' w='100%' minW='24px'>
             &nbsp;

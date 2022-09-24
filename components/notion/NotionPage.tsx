@@ -1,23 +1,18 @@
-import Link from 'next/link'
-import dynamic from 'next/dynamic'
 import cs from 'classnames'
-import { useSearchParam } from 'react-use'
-import { NotionRenderer } from 'react-notion-x' // core notion renderer
-
-// utils
-import { getBlockTitle } from 'notion-utils'
-import { mapPageUrl } from 'lib/notion/map-page-url'
-import { mapNotionImageUrl } from 'lib/notion/map-image-url'
-import * as types from 'lib/notion/types'
-import * as config from 'lib/notion/config'
-
-// components
 import { ContinueReading } from 'components/Continue'
-import { Footer } from './Footer'
 import Head from 'components/Head'
-
-import styles from './styles.module.css'
+import * as config from 'lib/notion/config'
+import { mapNotionImageUrl } from 'lib/notion/map-image-url'
+import { mapPageUrl } from 'lib/notion/map-page-url'
+import * as types from 'lib/notion/types'
+import dynamic from 'next/dynamic'
+import Link from 'next/link'
+import { getBlockTitle } from 'notion-utils'
 import { useCallback } from 'react'
+import { NotionRenderer } from 'react-notion-x' // core notion renderer
+import { useSearchParam } from 'react-use'
+import { Footer } from './Footer'
+import styles from './styles.module.css'
 
 const Collection = dynamic(() =>
   import('react-notion-x').then((notion) => notion.Collection),
@@ -56,7 +51,7 @@ export const NotionPage: React.FC<types.PageProps> = ({
   const keys = Object.keys(recordMap?.block || {})
   const block = recordMap?.block?.[keys[0]]?.value
 
-  // to enable redirecting on not found pages otherwise it throw an error and died here
+  // to enable redirecting on not found pages otherwise it throws an error and dies here
   if (!block || !recordMap) {
     return null
   }
