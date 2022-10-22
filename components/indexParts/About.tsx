@@ -117,14 +117,15 @@ export default function BelowFold6() {
             About Early Access
           </Text>
           <Text textAlign='start' fontSize={introTextFs} lineHeight='22px' mb='15px' w={introDetailW} maxW={earlyTextMaxW} minW='292px' p='0 20px' >
-            I'm not done yet. The material is roughly 60% ready and I'm still rethinking parts of it.
-            The detailed progress is shown on the Book Overview page.
+            I'm not done yet. The material is only 60% ready, but I wanted to release the book as I believe it already holds immense value.
+            You can check the detailed progress on the Book Overview page.
             Every major idea is included and the whole system of Full Context Development is built up in the version accessible today.
             What's missing is filling in a varying number of holes in the covered topics, or polishing some rough edges.
-            Still, I wanted to release the book as I believe it already holds immense value. If you are interested you can follow along as I finish
+            If you are interested you can follow along as I finish
             and refine the material or even give some feedback and influence how the final version will turn out to be.
-            This a learning journey for me as well, expect changes in already "finished" parts as I iterate based on new knowledge.
+            This is a learning journey for me as well, expect changes in already "finished" parts as I iterate based on new knowledge.
             You can also subscribe to the newletter to stay up to date with my progress and read interesting ideas about related topics.
+            However recently I had to scale back working on the material due to life circumstances so please forgive me for not delivering much. 
           </Text>
         </Flex>
       </Flex>

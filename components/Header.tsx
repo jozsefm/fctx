@@ -1,4 +1,4 @@
-import { ChevronRightIcon, CloseIcon, HamburgerIcon } from '@chakra-ui/icons'
+import { ChevronRightIcon, CloseIcon, HamburgerIcon, Icon } from '@chakra-ui/icons'
 import {
   Box, Button, Divider, Flex, Link, Menu, MenuGroup, MenuItem, MenuList, Text
 } from '@chakra-ui/react'
@@ -10,6 +10,7 @@ import { NavigationContext } from 'contexts/NavigationProvider'
 import NextLink from 'next/link'
 import { useRouter } from 'next/router'
 import { forwardRef, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { BsGithub } from 'react-icons/bs'
 import { unselectable } from 'styles/util'
 import Logo from './Logo'
 
@@ -91,7 +92,7 @@ const MenuWithoutSession = ({ isMobile, atTop, bookView }) => (
     <HeaderMenuItem to='/book'><Text as='a'>{isMobile && <ChevronRightIcon />}Book</Text></HeaderMenuItem>
     <HeaderMenuItem to='/code-to-money-roadmap'><Text as='a'>{isMobile && <ChevronRightIcon />}Code to Money</Text></HeaderMenuItem>
     <HeaderMenuItem to='/blog'><Text as='a'>{isMobile && <ChevronRightIcon />}Blog</Text></HeaderMenuItem>
-    <HeaderMenuItem to='https://discord.com/channels/720263958262710332' skipStyle>
+    <HeaderMenuItem to='https://discord.gg/x2mj54HU' skipStyle>
       <Text pos='relative' as='a' target='_blank'>
         {isMobile && <ChevronRightIcon pos='absolute' top='0' />}
         <Text
@@ -107,6 +108,7 @@ const MenuWithoutSession = ({ isMobile, atTop, bookView }) => (
         ></Text>
       </Text>
     </HeaderMenuItem>
+    <HeaderMenuItem to={'https://github.com/jozsefm/fullctxdev'}><Text as='a' display='flex' target='_blank'>{isMobile && <ChevronRightIcon />}<Icon as={BsGithub} mr='8px' fontSize='20px' /> GitHub</Text></HeaderMenuItem>
     {!isMobile && !bookView && (<>
       <HeaderMenuItem to={'/book'} isLast>
         <Button
@@ -118,7 +120,7 @@ const MenuWithoutSession = ({ isMobile, atTop, bookView }) => (
           colorScheme='blue'
           bg='rgb(86, 134, 255)'
         >
-          {'Check the book'}
+          {"Read for free"}
         </Button>
       </HeaderMenuItem>
     </>)}

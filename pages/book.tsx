@@ -123,7 +123,7 @@ export default function BookOverview() {
           It starts with business value and arrives at all the tools we have to influence it.
           It finishes with a structural overview of the main ideas of Full Context Development.`}
           time={`${Math.ceil( 4229 / 300)} min`}
-          date='Dec. 10, 2021'
+          date='Oct. 22, 2022'
           version='1st revision'
           progress='100'
           enjoy='70'
@@ -146,7 +146,7 @@ export default function BookOverview() {
           description={`This chapter teaches what's relevant for a software engineer about the components of customer experience 
           so we can later discuss our influence over this area and evaluate our technical decisions from the perspective of our users.`}
           time={`${Math.ceil( 2962 / 300)} min`}
-          date='Dec. 10, 2021'
+          date='Mar. 18, 2022'
           version='Initial Draft'
           progress='100'
           enjoy='60'
@@ -158,9 +158,9 @@ export default function BookOverview() {
           in this regard and summarizes all the ways the different technical attributes affect it. It also connects everything discussed
           in the previous 2 chapters with this topic to offer a systemic overview of our influence over the users.`}
           time={`${Math.ceil( 4541 / 300)} min`}
-          date='Dec. 10, 2021'
+          date='Mar. 18, 2022'
           version='Initial Draft'
-          progress='40'
+          progress='42'
           enjoy='85'
           theop='75'
         />

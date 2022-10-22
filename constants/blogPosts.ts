@@ -10,9 +10,9 @@ export const POST_TAGS = {
 
 export const POST_VIEWS = {
   launch: 0.15,
-  remix: 5.7,
+  remix: 6.4,
   delightful: 0.1,
-  next: 4.4,
+  next: 5.8,
   remixVsNext: 0,
 }
 

@@ -1,10 +1,10 @@
-import { Flex, List, ListIcon, ListItem, Text, useColorModeValue, Box, Center, Stack, Link, Image } from '@chakra-ui/react'
 import { CheckIcon } from '@chakra-ui/icons'
+import { Box, Center, Flex, Image, Link, List, ListIcon, ListItem, Stack, Text, useColorModeValue } from '@chakra-ui/react'
 import styled from '@emotion/styled'
-import { motion, useMotionValue } from 'framer-motion'
-import { Ref, useCallback, useEffect, useRef, useState } from 'react'
 import { LinkButton } from 'elements/Button'
+import { motion, useMotionValue } from 'framer-motion'
 import NextLink from 'next/link'
+import { Ref, useCallback, useEffect, useRef, useState } from 'react'
 
 const personalFeatures = ['Lifetime Online Access', 'Community Membership', 'Direct Customer Support', 'All Future Updates']
 const organizationFeatures = ['Everything in Personal', 'Better Price Per Account', 'Hassle Free Management', 'Easy Invitation']
@@ -21,22 +21,9 @@ export default function BelowFold5() {
           <Text textAlign='center' fontSize='2rem' color='gray.800' fontWeight='700' lineHeight='1.1' mb='15px'>
             Pricing
           </Text>
-          <Text textAlign='center' fontSize='1.5rem' color='blue.500' fontWeight='700' lineHeight='1.1' mb='25px' w='82%' fontStyle='italic' >
-            ~50% Early Access Discount until everything is ready
+          <Text textAlign='center' fontSize='1.5rem' color='blue.500' fontWeight='700' lineHeight='1.1' mb='25px' w='82%' maxW='900px' fontStyle='italic' >
+            The Full Context Software Development book used to cost money but now all content is completely free and open source!
           </Text>
-          <DragSlider>
-            <Card
-              key='personal'
-              title='Personal'
-              features={personalFeatures}
-              first
-            />
-            <Card
-              key='team'
-              title='Team'
-              features={organizationFeatures}
-            />
-          </DragSlider>
         </Flex>
       </Flex>
     </>
