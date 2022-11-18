@@ -1,9 +1,9 @@
 import { ChatIcon } from '@chakra-ui/icons'
 import { Box, Button, Collapse, Flex, Icon, ListIcon, ListItem, OrderedList, Text, TextProps, UnorderedList, useDisclosure } from '@chakra-ui/react'
 import styled from '@emotion/styled'
+import Giscus from '@giscus/react'
 import { NewsletterSubscribe } from 'components/NewsletterSubscribe'
 import { ulMr } from 'components/reviews/common'
-import Script from 'next/script'
 import Scrollbars from 'rc-scrollbars'
 import React from 'react'
 import { createPortal } from 'react-dom'
@@ -157,23 +157,22 @@ export const PostList = ({ children, minor = false, noMb = false, ...rest }) => 
 
 export const PostFooter = () => {
   const { isOpen, onToggle } = useDisclosure()
+
   return (
     <>
       <Box w='100%' direction='column' align='center' mt='20px' p={footerP}>
-        <Script
-          src="https://giscus.app/client.js"
-          data-repo="jozsefm/fullcontextdevelopment-blog-comments"
-          data-repo-id="R_kgDOHPsPsw"
-          data-category="Announcements"
-          data-category-id="DIC_kwDOHPsPs84COztP"
-          data-mapping="title"
-          data-reactions-enabled="1"
-          data-emit-metadata="0"
-          data-input-position="top"
-          data-theme="light"
-          data-lang="en"
-          crossOrigin="anonymous"
-          async
+        <Giscus
+          id="comments"
+          repo="jozsefm/fullcontextdevelopment-blog-comments"
+          repoId="R_kgDOHPsPsw"
+          category="Announcements"
+          categoryId="DIC_kwDOHPsPs84COztP"
+          mapping="title"
+          reactionsEnabled="1"
+          emitMetadata="0"
+          inputPosition="top"
+          theme="light"
+          lang="en"
         />
         <Text fontFamily='Gerogia, serif' fontStyle='italic' mb='30px' fontWeight='bold' fontSize='1.4rem' textAlign='center'>If you want to get notified when similar content is coming out</Text>
         <NewsletterSubscribe />
