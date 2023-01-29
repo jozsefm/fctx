@@ -1,46 +1,30 @@
-import { useState, useCallback, SetStateAction, Dispatch, useEffect, useContext, forwardRef, useMemo } from 'react'
-import NextLink from 'next/link'
-import {
-  Box,
-  Flex,
-  Text,
-  Button,
-  Link,
-  Icon,
-  Modal,
-  ModalOverlay,
-  ModalContent,
-  useDisclosure,
-  Menu,
-  MenuButton,
-  MenuItem,
-  MenuGroup,
-  MenuDivider,
-  MenuList,
-  Divider,
-} from '@chakra-ui/react'
 import { ChevronRightIcon, CloseIcon, HamburgerIcon } from '@chakra-ui/icons'
-import { BsPersonCircle } from 'react-icons/bs'
-import { IoLogOutOutline, IoPersonOutline } from 'react-icons/io5'
+import {
+  Box, Button, Divider, Flex, Icon, Link, Menu,
+  MenuButton, MenuDivider, MenuGroup, MenuItem, MenuList, Modal, ModalContent, ModalOverlay, Text, useDisclosure
+} from '@chakra-ui/react'
 import styled from '@emotion/styled'
-import Logo from './Logo'
-import { unselectable } from 'styles/util'
-import LogInModalContent from './modal/LogInContent'
-import ForgotModalContent from './modal/ForgotContent'
 import { ModalViews } from 'constants/singInModal'
-import { CaptchaModalContent } from './modal/CaptchaContent'
-import { CaptchaSuccess as ReminderCaptchaSuccess } from './success/reminder/CaptchaSuccess'
-import { UserContext } from 'contexts/UserProvider'
-import { logout } from 'lib/services/sessionClientService'
-import { statusMap } from 'lib/services/sessionResponseHelper'
-import { useRouter } from 'next/router'
+import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { HeaderContext } from 'contexts/HeaderProvider'
 import { MobileContext } from 'contexts/MobileProvider'
 import { NavigationContext } from 'contexts/NavigationProvider'
-import { BackgroundContext } from 'contexts/BackgroundProvider'
+import { UserContext } from 'contexts/UserProvider'
+import { logout } from 'lib/services/sessionClientService'
+import { statusMap } from 'lib/services/sessionResponseHelper'
+import NextLink from 'next/link'
+import { useRouter } from 'next/router'
+import { Dispatch, forwardRef, SetStateAction, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { BsPersonCircle } from 'react-icons/bs'
 import { HiOutlineLogin } from 'react-icons/hi'
-import { FiUserPlus } from 'react-icons/fi'
+import { IoLogOutOutline, IoPersonOutline } from 'react-icons/io5'
 import { RiShoppingCartLine } from 'react-icons/ri'
+import { unselectable } from 'styles/util'
+import Logo from './Logo'
+import { CaptchaModalContent } from './modal/CaptchaContent'
+import ForgotModalContent from './modal/ForgotContent'
+import LogInModalContent from './modal/LogInContent'
+import { CaptchaSuccess as ReminderCaptchaSuccess } from './success/reminder/CaptchaSuccess'
 
 const getSuccessMessage = action => {
   switch (action) {

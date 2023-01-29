@@ -12,7 +12,7 @@ export const POST_VIEWS = {
   launch: 0.15,
   remix: 5.7,
   delightful: 0.1,
-  next: 4.4,
+  next: 5.2,
   remixVsNext: 0,
 }
 
@@ -47,7 +47,7 @@ export const POST_DATES = {
   remix: { published: new Date('2022-03-13T00:01:01Z'), lastUpdated: new Date('2022-03-18T00:01:01Z')},
   delightful: { published: new Date('2022-03-17T00:01:01Z'), lastUpdated: null},
   next: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
-  remixVsNext: { published: new Date('2022-03-26T00:01:01Z'), lastUpdated: null},
+  remixVsNext: { published: new Date('2023-01-29T00:01:01Z'), lastUpdated: null},
 }
 
 export const IMG_DATA = {

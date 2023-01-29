@@ -14,20 +14,20 @@ import 'react-medium-image-zoom/dist/styles.css'
 
 const postSEO = {
   title: "Remix vs Next.js - Full Context Comparison",
-  description: "",
+  description: "Comparing the Remix and Next.js React frameworks. A practical, in-depth analysis",
   canonical: 'https://www.fullcontextdevelopment.com/blog/remix-vs-next-full-context-comparison',
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com/blog/remix-vs-next-full-context-comparison',
-    title: '',
-    description: "",
+    title: 'Remix vs Next.js - Full Context Comparison',
+    description: "The final showdown between the two giants of React metaframeworks",
     site_name: 'Full Context Development Blog',
     type: 'article',
     images: [
       {
-        url: '',
+        url: 'https://www.fullcontextdevelopment.com/img/blog/hotlink-ok/social/remix-vs-next-social.jpg',
         width: 1600,
         height: 900,
-        alt: '',
+        alt: 'Remix vs Next.js - Full Context Comparison',
         type: 'image/jpeg',
       },
     ],
@@ -52,6 +52,12 @@ export default function RemixVsNext() {
         <PostHeading id='start'>
           The clash of titans starts right now!
         </PostHeading>
+        <Paragraph minorNext updateStyle>
+          <b>WIP Comparison!</b> I'm releasing this review based on community request, but it's not ready and won't be fully for a while. 😓 Another honest disclaimer:
+          this is based on my two previous review that are a bit outdated by now so take it for what it's worth. Nonetheless I'm sure there are quite a lot of useful
+          and informative things in there to enjoy.
+
+        </Paragraph>
         <Paragraph minorNext>
           Comparing Remix with Next might be old at this point, but I can assure you, it has never been done this way before.
           Why? Because instead of obsessing over technical details as usual <i>(e.g.: comparing how you can do the same everday tasks
@@ -98,9 +104,9 @@ export default function RemixVsNext() {
           <i>(*Data is based on the previous reviews, the higher number is always better)</i> <br />
           These 2 charts show the combined total impact of each framework.
           Accordingly, Remix falls behind Next by <b>~15.1%</b> in impact value. <i>
-            If all this doesn't make sense, there
-          </i>However we can do better.
-          There's a separation between <i>own</i> values and <i>environment</i> values in the scoring. If we narrow down the
+            If all this doesn't make sense, you can find a nice summary of the system under the "READ FIRST" section of the <InternalLink newTab href='/code-to-money-roadmap'>Code To Money Roadmap</InternalLink>
+          </i> However we can do better.
+          There's a separation between a framework's <i>own</i> scores and its <i>environment's</i> values. If we narrow down the
           data to the <i>own</i> points, which exclude the influence of the platform and ecosystem tools available to be used with the frameworks,
           we will see their innate differences more clearly.
         </Paragraph>
@@ -108,7 +114,7 @@ export default function RemixVsNext() {
         <Flex w='100%' h='40px'></Flex>
         <RemixAtAGlance scores={remixScores} total={finalRemixStats} scaleMax={4500} noSummary own />
         <Paragraph minorNext mt='40px' mb='40px'>
-          The bare bones impact of the frameworks shows an even larger difference. Remix is behind Next.js widened to a whooping <b>-31.8%</b>!
+          The bare bones impact of the frameworks shows an even larger difference. Remix is behind Next.js by a whooping <b>-31.8%</b>!
           Is that surpsising to you? There's a very good reason for each point given, I will later explain all this much better, but if you are in doubt
           you can always check the reviews themselves.
           Now we could conclude that Next.js remains king 👑 and end the article but the real situation is more complicated.
@@ -161,7 +167,7 @@ export default function RemixVsNext() {
               (please scroll down until you see a bell curve)
             </i> it's clear that
             there's still plenty of fish in the web-sea for Remix to compete for and if your project is in the upper part of the Level 1
-            or somewhere in the Level 2 complexity category then the match is far from over yet.
+            or somewhere in the Level 2 complexity categories then the match is far from over yet.
           </Text>
           <Text mt='25px'>
             Relevant only to a much smaller group of projects but Remix's support to work with zero JS can tilt the scale in its favor.

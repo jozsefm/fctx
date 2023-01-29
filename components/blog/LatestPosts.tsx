@@ -4,6 +4,7 @@ import {
 import NextLink from 'next/link'
 
 const posts = [
+  { title: 'Remix vs Next.js - Full Context Comparison', link: '/blog/remix-vs-next-full-context-comparison', img: '/img/blog/remix-vs-next-preview.jpg' },
   { title: 'Next.js - Full Context Review', link: '/blog/next-full-context-review', img: '/img/blog/nextPreview.jpg' },
   { title: 'Is It Really That Delightful? - Full Context Analysis', link: '/blog/is-it-really-delightful-full-context-analysis', img: '/img/blog/delightful-preview.jpg' },
   { title: 'Remix - Full Context Review', link: '/blog/remix-full-context-review', img: '/img/blog/remixReview.jpg' },
