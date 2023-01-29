@@ -40,7 +40,7 @@ const WaveContainer = styled(FilteringFlex)`
 const desktopDisplay = { base: 'none', md: 'flex'}
 const mobileDisplay = { base: 'flex', md: 'none'}
 
-export default function TopBackground({ top = '220px', height = '379px', mHeight='290px' }) { // defaults are for index page
+export default function TopBackground({ top = '220px', height = '379px', mHeight='305px' }) { // defaults are for index page
   return (
     <>
       <WaveContainer top={top} height={height} display={desktopDisplay}>

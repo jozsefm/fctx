@@ -1,7 +1,5 @@
-import { Flex, Text, Progress, RangeSlider, RangeSliderTrack, RangeSliderFilledTrack, RangeSliderThumb, Box } from '@chakra-ui/react'
 import { TimeIcon } from '@chakra-ui/icons'
-import { RiInputCursorMove } from 'react-icons/ri'
-import { BsCursorText } from 'react-icons/bs'
+import { Box, Flex, Progress, RangeSlider, RangeSliderFilledTrack, RangeSliderThumb, RangeSliderTrack, Text } from '@chakra-ui/react'
 
 const lookupColor = number => {
   if (number < 20) return 'red'

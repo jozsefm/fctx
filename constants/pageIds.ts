@@ -25,7 +25,7 @@ export const navConfig = [
   { type: 'group', title: 'Table of Contents' },
   { type: 'element', path: 'intro', emoji: '📣', title: 'Introduction', sub: 'Words from the author', alt: "Don't skip it!", free: true },
   { type: 'element', path: 'chapter-1', title: 'Chapter 1', emoji: '👩‍💻', sub: 'Redefine Software Development', alt: 'Discovering The Axioms', free: true },
-  { type: 'element', path: 'chapter-2', title: 'Chapter 2', emoji: '⚰️', sub: 'R.I.P. Car & CPU-B', alt: 'Defining Business Value', free: true },
+  { type: 'element', path: 'chapter-2', title: 'Chapter 2', emoji: '⚰️', sub: 'R.I.P. Car & CPU-DB', alt: 'Defining Business Value', free: true },
   { type: 'element', path: 'chapter-3', title: 'Chapter 3', emoji: '📈', sub: 'The Big Boring', alt: 'Influencing Business Value' },
   { type: 'element', path: 'chapter-4', title: 'Chapter 4', emoji: '🤓', sub: 'Debugging The User', alt: 'Defining User Value' },
   { type: 'element', path: 'chapter-5', title: 'Chapter 5', emoji: '📦', sub: "Productception", alt: 'Users & Development' },

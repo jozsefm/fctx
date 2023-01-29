@@ -196,7 +196,7 @@ export default function Index() {
           color='#81d1e8'
           zIndex='1'
         >
-          EARLY ACCESS
+          - NOW FREE AND OPEN SOURCE -
         </Text>
         <Flex h={spacerHeights} mt={spacerMts} justify='center' align='flex-start' zIndex='1'></Flex>
         <Box
@@ -217,7 +217,7 @@ export default function Index() {
               as='h2'
               letterSpacing='-0.5px'
             >
-              You mastered coding, landed the dream job, but to proceed further you are expected to <u>deliver <b>value</b> and create <b>impact</b></u>. <br /> Nobody taught you how to do that. <br /> Until now! Learn to:
+              You mastered coding, landed the dream job, but to proceed further you are expected to <u>deliver <b>value</b> and demonstrate <b>impact</b></u>. <br /> If nobody taught you how to do that, <br /> here you can learn to:
             </Text>
             <Fade direction='left' delay={100} triggerOnce className='fader'>
               <Flex w='100%' mb='50px' pos='relative'>
