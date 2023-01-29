@@ -16,7 +16,7 @@ const StyledBox = styled(Box)`
   &:last-of-type {
     margin-bottom: 100px;
   }
-`
+` 
 
 export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, title, link, date, svg, authorSvg, views, imgBorder = null }) => {
   const imgDataUri = `data:image/svg+xml;base64,${svg}`
@@ -60,10 +60,10 @@ export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, t
               alt={imageAlt}
               objectFit='cover'
             />
-            <Text color='gray.400' mt='5px' fontSize='0.9rem' textAlign='center'>
+          </Link>
+          <Text color='gray.400' mt='5px' fontSize='0.9rem' textAlign='center'>
               {attribution}
             </Text>
-          </Link>
         </Box>
         <Box zIndex='1' width='100%' position='absolute' height='100%'>
           <Box

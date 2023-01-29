@@ -27,6 +27,7 @@ const SimpleMenuItem = (props) => {
     <Text
       mb={mbs}
       mr={mrs}
+      as='span'
       display='block'
       onClick={onClick}
       fontSize={menuTextFontSizes}

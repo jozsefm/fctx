@@ -1,8 +1,8 @@
 Arguments: 
-  C:\Program Files\nodejs\node.exe C:\Users\joco-\.node\corepack\yarn\1.22.15\bin\yarn.js
+  C:\Program Files\nodejs\node.exe C:\Users\joco-\.node\corepack\yarn\1.22.15\bin\yarn.js add @react/jsx-runtime
 
 PATH: 
-  C:\Python310\Scripts\;C:\Python310\;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\ProgramData\chocolatey\bin;C:\Users\joco-\AppData\Local\Microsoft\WindowsApps;C:\Users\joco-\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\joco-\AppData\Roaming\npm
+  C:\Users\joco-\bin;C:\Program Files\Git\mingw64\bin;C:\Program Files\Git\usr\local\bin;C:\Program Files\Git\usr\bin;C:\Program Files\Git\usr\bin;C:\Program Files\Git\mingw64\bin;C:\Program Files\Git\usr\bin;C:\Users\joco-\bin;C:\Python310\Scripts;C:\Python310;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0;C:\WINDOWS\System32\OpenSSH;C:\Program Files\nodejs;C:\ProgramData\chocolatey\bin;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\Git\cmd;C:\Users\joco-\AppData\Local\Microsoft\WindowsApps;C:\Users\joco-\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\joco-\AppData\Roaming\npm;C:\Program Files\Git\usr\bin\vendor_perl;C:\Program Files\Git\usr\bin\core_perl
 
 Yarn version: 
   1.22.15
@@ -14,7 +14,17 @@ Platform:
   win32 x64
 
 Trace: 
-  Error: EACCES: permission denied, lstat 'C:\work\ctx\node_modules\sharp\vendor\include\png.h'
+  Error: https://registry.yarnpkg.com/@react%2fjsx-runtime: Not found
+      at params.callback [as _callback] (C:\Users\joco-\.node\corepack\yarn\1.22.15\lib\cli.js:66140:18)
+      at self.callback (C:\Users\joco-\.node\corepack\yarn\1.22.15\lib\cli.js:140885:22)
+      at Request.emit (node:events:527:28)
+      at Request.<anonymous> (C:\Users\joco-\.node\corepack\yarn\1.22.15\lib\cli.js:141857:10)
+      at Request.emit (node:events:527:28)
+      at IncomingMessage.<anonymous> (C:\Users\joco-\.node\corepack\yarn\1.22.15\lib\cli.js:141779:12)
+      at Object.onceWrapper (node:events:641:28)
+      at IncomingMessage.emit (node:events:539:35)
+      at endReadableNT (node:internal/streams/readable:1344:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:82:21)
 
 npm manifest: 
   {
@@ -23,7 +33,7 @@ npm manifest:
     "description": "Course site",
     "main": "index.js",
     "scripts": {
-      "dev": "NODE_OPTIONS=--max_old_space_size=2048 next",
+      "dev": "next",
       "build": "next build",
       "start": "next start",
       "gen-prev": "node ./scripts/sqip.js",
@@ -39,6 +49,7 @@ npm manifest:
       "@emotion/react": "^11.0.0",
       "@emotion/styled": "^11.0.0",
       "@fingerprintjs/fingerprintjs": "^3.3.0",
+      "@giscus/react": "^2.2.3",
       "@sapphire/async-queue": "^1.1.4",
       "@sapphire/snowflake": "^1.3.5",
       "@supabase/supabase-js": "^1.22.6",
@@ -2566,6 +2577,13 @@ Lockfile:
     dependencies:
       tslib "^2.0.1"
   
+  "@giscus/react@^2.2.3":
+    version "2.2.3"
+    resolved "https://registry.yarnpkg.com/@giscus/react/-/react-2.2.3.tgz#adf6f886e8359d3e7086835c27ccf3143846c654"
+    integrity sha512-zsu+ADvxR12PyGZBYMFxYfSQL1eefq/Wkh5g0Eg75BWBiaIT8jSFss4l0Xb2BLQpNAjZ5bzLfJcirz/dPQOkGQ==
+    dependencies:
+      giscus "^1.2.3"
+  
   "@hapi/b64@5.x.x":
     version "5.0.0"
     resolved "https://registry.yarnpkg.com/@hapi/b64/-/b64-5.0.0.tgz#b8210cbd72f4774985e78569b77e97498d24277d"
@@ -2859,6 +2877,11 @@ Lockfile:
     integrity sha512-7RDfxQ2C/rarNG9iso5vmnKQbcvlQjBIlF/p7/uYj72WeZgVCB+5t1fFBKJSU4WhniHX4jUMijK+wYGE3Y3bGw==
     dependencies:
       core-js "^2.5.7"
+  
+  "@lit/reactive-element@^1.3.0", "@lit/reactive-element@^1.4.0":
+    version "1.4.2"
+    resolved "https://registry.yarnpkg.com/@lit/reactive-element/-/reactive-element-1.4.2.tgz#65d659e89d1a7e2f4f2b547182aef0a224f4adb7"
+    integrity sha512-VMOxsWh/QDwrxPsgkSQnuZ+8mfNy1OTjzzUdLBvvZtpahwPTHTeVZ51RZRqO4xfKVrR+btIPA8D01IL3xeG66w==
   
   "@matejmazur/react-katex@^3.1.3":
     version "3.1.3"
@@ -3276,6 +3299,11 @@ Lockfile:
     version "0.16.2"
     resolved "https://registry.yarnpkg.com/@types/scheduler/-/scheduler-0.16.2.tgz#1a62f89525723dde24ba1b01b092bf5df8ad4d39"
     integrity sha512-hppQEBDmlwhFAXKJX2KnWLYu5yMfi91yazPb2l+lbJiwW+wdo1gNeRA+3RgNSO39WYX2euey41KEwnqesU2Jew==
+  
+  "@types/trusted-types@^2.0.2":
+    version "2.0.2"
+    resolved "https://registry.yarnpkg.com/@types/trusted-types/-/trusted-types-2.0.2.tgz#fc25ad9943bcac11cceb8168db4f275e0e72e756"
+    integrity sha512-F5DIZ36YVLE+PN+Zwws4kJogq47hNgX3Nx6WyDJ3kcplxyke3XIzB8uK5n/Lpm1HBsbGzd6nmGehL8cPekP+Tg==
   
   "@types/warning@^3.0.0":
     version "3.0.0"
@@ -5023,6 +5051,13 @@ Lockfile:
     dependencies:
       assert-plus "^1.0.0"
   
+  giscus@^1.2.3:
+    version "1.2.3"
+    resolved "https://registry.yarnpkg.com/giscus/-/giscus-1.2.3.tgz#33e5015b1ea5a9c7647ebddc3722ce033f1f781e"
+    integrity sha512-1sYu6B3cUzPVZHH93f1DX5PJHf5ak2bPp8N1xZrAPxqccN7C/R6r93usllmCVESJ8cvnyYUaNVyXzOYz9B6OxQ==
+    dependencies:
+      lit "^2.4.1"
+  
   github-from-package@0.0.0:
     version "0.0.0"
     resolved "https://registry.yarnpkg.com/github-from-package/-/github-from-package-0.0.0.tgz#97fb5d96bfde8973313f20e8288ef9a167fa64ce"
@@ -5584,6 +5619,30 @@ Lockfile:
     version "1.1.6"
     resolved "https://registry.yarnpkg.com/lines-and-columns/-/lines-and-columns-1.1.6.tgz#1c00c743b433cd0a4e80758f7b64a57440d9ff00"
     integrity sha1-HADHQ7QzzQpOgHWPe2SldEDZ/wA=
+  
+  lit-element@^3.2.0:
+    version "3.2.2"
+    resolved "https://registry.yarnpkg.com/lit-element/-/lit-element-3.2.2.tgz#d148ab6bf4c53a33f707a5168e087725499e5f2b"
+    integrity sha512-6ZgxBR9KNroqKb6+htkyBwD90XGRiqKDHVrW/Eh0EZ+l+iC+u+v+w3/BA5NGi4nizAVHGYvQBHUDuSmLjPp7NQ==
+    dependencies:
+      "@lit/reactive-element" "^1.3.0"
+      lit-html "^2.2.0"
+  
+  lit-html@^2.2.0, lit-html@^2.4.0:
+    version "2.4.0"
+    resolved "https://registry.yarnpkg.com/lit-html/-/lit-html-2.4.0.tgz#b510430f39a56ec959167ed1187241a4e3ab1574"
+    integrity sha512-G6qXu4JNUpY6aaF2VMfaszhO9hlWw0hOTRFDmuMheg/nDYGB+2RztUSOyrzALAbr8Nh0Y7qjhYkReh3rPnplVg==
+    dependencies:
+      "@types/trusted-types" "^2.0.2"
+  
+  lit@^2.4.1:
+    version "2.4.1"
+    resolved "https://registry.yarnpkg.com/lit/-/lit-2.4.1.tgz#21251ac14eb1ec8ca7cd15c9ac3564359809f7b5"
+    integrity sha512-qohSgLiyN1cFnJG26dIiY03S4F49857A0AHQfnS0zYtnUVnD2MFvx+UT52rtXsIuNFQrnUupX+zyGSATlk1f/A==
+    dependencies:
+      "@lit/reactive-element" "^1.4.0"
+      lit-element "^3.2.0"
+      lit-html "^2.4.0"
   
   load-bmfont@^1.3.1, load-bmfont@^1.4.0:
     version "1.4.1"

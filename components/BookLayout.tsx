@@ -3,8 +3,7 @@ import {
   AlertDialog,
   AlertDialogBody, AlertDialogCloseButton, AlertDialogContent, AlertDialogFooter,
   AlertDialogHeader, AlertDialogOverlay, Box, Button, Flex, Icon,
-  Table, Td,
-  Text, Textarea, Th, Tr, useDisclosure
+  Table, Tbody, Text, Textarea, Tr, useDisclosure
 } from '@chakra-ui/react'
 import { css, Global } from '@emotion/react'
 import styled from '@emotion/styled'
@@ -313,21 +312,27 @@ const TOCLink = styled.a`
 const TOCLineWrapper = ({ children, isGroup }) => {
   if (isGroup) {
     return (
-      <Th paddingInlineStart='10px' color='black'>{children}</Th>
+      <Box paddingInlineStart='10px' color='black'>{children}</Box>
     )
   } else {
     return (
-      <Td paddingInlineEnd='0' p='10px'>{children}</Td>
+      <Box paddingInlineEnd='0' p='10px'>{children}</Box>
     )
   }
 } 
   
 const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: (string) => void, setReadMode: any }) => {
   const { isMobile } = useContext(MobileContext)
+  const [domLoaded, setDomLoaded] = useState(false)
+
+  useEffect(() => {
+    setDomLoaded(true)
+  }, [])
 
   return (
     <Table size='sm' w='100%' mb='20px' mt='10px'>
-      <Flex as='button'>{ }</Flex>
+      <Tbody>
+      <Flex as='tr'>{ }</Flex>
       {navConfig.map((entry) => {
         const path = `/book/${entry.path}`
         const isGroup = entry.type === 'group'
@@ -359,8 +364,8 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
         }, [isCurrent, isMobile])
         
         return (
-          <Tr key={entry.title} {...rowClass} ref={rowRef}>
-            <Box ml='0.5vw' pos='relative' {...titleClickHandler}>
+          <Tr key={entry.title} {...rowClass} ref={rowRef} display={'flex'} flexDir={'column'}>
+            <Box ml='0.5vw' pos='relative' {...titleClickHandler} as={'td'}>
               <TOCLineWrapper isGroup={isGroup}>{isGroup ? entry.title : (
                 <>
                   <NextLink passHref href={path}>
@@ -373,7 +378,7 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
                       </Box>
                     </TOCLink>
                   </NextLink>
-                  {isCurrent && hasSub && (
+                  {domLoaded && isCurrent && hasSub && (
                     <Box
                       pos='absolute'
                       right='10px'
@@ -387,6 +392,7 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
             </Box>
           </Tr>)
       })}
+      </Tbody>
     </Table>
   )
 })

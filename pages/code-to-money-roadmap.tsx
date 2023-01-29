@@ -441,7 +441,7 @@ export default function CodeToMoneyTool() {
               Reduce costs.
               Those are your only goals.
             </Quote>
-            <Text>
+            <Text as='div'>
               I spent my last 2 years with identifying the exact ways how we can do just that. (Insipred by other reasons.)
               I wanted to share the gist of it with everyone for free. This <b>"Code To Money Roadmap"</b> contains the essence of my book <InternalLink newTab href='/'>Full Context Software Development</InternalLink> to
               help every software engineer with:
@@ -897,7 +897,7 @@ export default function CodeToMoneyTool() {
                     The code should be written in a way that supports the following
                     points through implementing the right quality attributes:
                   </Text>
-                  <Text w='100%' mt='20px' fontWeight='500'>
+                  <Text as='div' w='100%' mt='20px' fontWeight='500'>
                     <chakra.ul pl='20px'>
                       <li>The product is aligned with the user needs and preferences.</li>
                       <li>It's engaging and useful.</li>
@@ -1134,7 +1134,7 @@ export const QaList = ({ types }) => {
   }, [types])
 
   return <Flex direction='column' align='flex-start' justify='center' bg='white' p='5px 20px 20px 20px' border='1px solid #e8e8e8' borderRadius='md' w={qaListW} minH='125px' mb='20px'>
-    <Scrollbars autoHeight autoHide>
+    <Scrollbars autoHeight autoHide universal>
       <Flex w='100%'>
         {types.map((type, i, arr) => {
           return <Text
@@ -1347,7 +1347,7 @@ export const CurrencyList = ({ types, updateScore = null }) => {
   }, [types, activeType, labelStates])
 
   return <Flex direction='column' align='flex-start' justify='center' bg='white' p='10px 20px 20px 20px' border='1px solid #e8e8e8' borderRadius='md' w={currListW} minH='125px'>
-    <Scrollbars autoHeight autoHide>
+    <Scrollbars autoHeight autoHide universal>
       <Flex w='auto' userSelect='none'>
         {types.map(({ type, code, color }, i, arr) => {
           return <Text
@@ -1490,7 +1490,7 @@ const TotalScore = ({ scores, ...rest }) => {
   }, [])
 
   return <Flex
-    as={expanded ? 'div' : 'button'}
+    as={'div'}
     onClick={!expanded? onTrigger : null}
     direction='column'
     justify='center'
@@ -1511,10 +1511,10 @@ const TotalScore = ({ scores, ...rest }) => {
               <Flex w='20%'>
                 <ChakraImage src={`/img/blog/review/${code}-currency.svg`} />
               </Flex>
-              <Flex w='50%' justify='flex-start' aling='center'>
+              <Flex w='50%' justify='flex-start' align='center'>
                 <Text display='flex' alignItems='center'>{name}</Text>
               </Flex>
-              <Flex w='30%' justify='flex-end' aling='center'>
+              <Flex w='30%' justify='flex-end' align='center'>
                 <Text display='flex' alignItems='center'>{score}</Text>
               </Flex>
             </Flex>

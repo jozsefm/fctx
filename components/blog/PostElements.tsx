@@ -161,25 +161,26 @@ export const PostFooter = () => {
   return (
     <>
       <Box w='100%' direction='column' align='center' mt='20px' p={footerP}>
-        <Giscus
-          id="comments"
-          repo="jozsefm/fullcontextdevelopment-blog-comments"
-          repoId="R_kgDOHPsPsw"
-          category="Announcements"
-          categoryId="DIC_kwDOHPsPs84COztP"
-          mapping="title"
-          reactionsEnabled="1"
-          emitMetadata="0"
-          inputPosition="top"
-          theme="light"
-          lang="en"
-        />
         <Text fontFamily='Gerogia, serif' fontStyle='italic' mb='30px' fontWeight='bold' fontSize='1.4rem' textAlign='center'>If you want to get notified when similar content is coming out</Text>
         <NewsletterSubscribe />
         <Button onClick={onToggle} mt='50px' leftIcon={<ChatIcon />} id='comment-section'>Show Comments</Button>
         <CommentWrapper>
           <Collapse in={isOpen} animateOpacity className='comment-collapse'>
-            <Box className="giscus" minW='100%' maxW='900px' w={commentW} m='25px auto 100px auto'/>
+            <Box className="giscus" minW='100%' maxW='900px' w={commentW} m='25px auto 100px auto'>
+              <Giscus
+                id="comments"
+                repo="jozsefm/fullcontextdevelopment-blog-comments"
+                repoId="R_kgDOHPsPsw"
+                category="Announcements"
+                categoryId="DIC_kwDOHPsPs84COztP"
+                mapping="title"
+                reactionsEnabled="1"
+                emitMetadata="0"
+                inputPosition="top"
+                theme="light"
+                lang="en"
+              />
+            </Box>
           </Collapse>
         </CommentWrapper>
       </Box>

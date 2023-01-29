@@ -37,7 +37,7 @@ export const ChapterStats = ({time, date, version, progress, enjoy, theop}) => {
           <Text as='span' color='#525252' fontSize='0.8rem' fontWeight='bold'>PROGRESS:</Text>
           <Flex direction='column' color='#888' mt='6px' w='100%'>
             <Text fontSize='0.8rem' lineHeight='1.3rem' mr='10px'>Version: {version}</Text>
-            <Text fontSize='0.8rem' lineHeight='1.3rem'>
+            <Text fontSize='0.8rem' lineHeight='1.3rem' as={'div'}>
               Done:
               <Progress bg='#cdcdcd' w='49%' display='inline-block' value={progress} size="xs" colorScheme={lookupColor(progress)} mx='5px' pos='relative' top='-1px' />
               {progress}%
@@ -55,7 +55,7 @@ export const ChapterStats = ({time, date, version, progress, enjoy, theop}) => {
         </Flex>
         <Flex direction='column' w='50%'>
           <Flex direction='column' color='#888' mt='28px' w='100%'>
-            <Text fontSize='0.8rem' lineHeight='1.3rem'>
+            <Text fontSize='0.8rem' lineHeight='1.3rem' as={'div'}>
               ☠️
               {/* <Progress bg='#cdcdcd' w='65%' display='inline-block' value={enjoy} size="xs" colorScheme={lookupColor(enjoy)} mx={scaleMx} pos='relative' top='-1px' /> */}
               <RangeSlider isDisabled={true} aria-label={["min", "max"]} defaultValue={[enjoy < 50 ? enjoy : 50, enjoy >= 50 ? enjoy: 50]} w='65%' mx={scaleMx} colorScheme={lookupRangeColor(enjoy)} >
@@ -71,7 +71,7 @@ export const ChapterStats = ({time, date, version, progress, enjoy, theop}) => {
               </RangeSlider>
               😀
             </Text>
-            <Text fontSize='0.8rem' lineHeight='1.3rem'>
+            <Text fontSize='0.8rem' lineHeight='1.3rem' as={'div'}>
               🎓
               {/* <Progress bg='#cdcdcd' w='65%' display='inline-block' value={theop} size="xs" colorScheme={lookupColor(theop)} mx={scaleMx} pos='relative' top='-1px' /> */}
               <RangeSlider isDisabled={true} aria-label={["min", "max"]} defaultValue={[theop < 50 ? theop : 50, theop >= 50 ? theop: 50]} w='65%' mx={scaleMx} colorScheme={lookupRangeColor(theop)} >

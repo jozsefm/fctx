@@ -143,7 +143,7 @@ export default function Software() {
           </>
         </PostList>
       </Paragraph>
-      <Paragraph minorNext id='rendering-mode'>
+      <Paragraph minorNext id='rendering-mode' as={'div'}>
         <b>Choosing a rendering mode</b>: One of the main questions that frequently comes up when working with Next.js is the
         decision about which rendering strategy to use for a page. I found two <ExternalLink href='https://theodorusclarence.com/blog/nextjs-fetch-usecase'>
           insightful

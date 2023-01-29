@@ -118,7 +118,7 @@ export const SubScore = ({ data }) => {
               <ChakraImage w='40px' h='40px' src={`/img/blog/review/${result.type.toLocaleLowerCase()}-currency.svg`}/>
             </Flex>
             <Flex direction='column' w='100%'>
-                <Flex direction='row' h='100%'vb >
+                <Flex direction='row' h='100%'>
                   <Flex direction='column' w='100%' borderBottom='1px solid rgb(55, 65, 81)' pb='10px'>
                     <Flex mb='6px'>
                       <Text fontWeight='800' pt='10px'>{stageNameMap[result.type]}</Text>
@@ -222,28 +222,28 @@ export const Summary = ({ recoms }) => {
             <Flex mb='6px'>
               <Text fontWeight='800' fontSize='1rem' pt='18px'>RECOMMENDED FOR:</Text>
             </Flex>
-            <Flex W='100%' align='center' mt='15px' justify='space-between'>
+            <Flex w='100%' align='center' mt='15px' justify='space-between'>
               <Flex w='100%' align='center'>
                 <ChakraImage w='40px' h='40px' src={recoms[0].src} mr='10px'/>
                 <Text fontWeight='600' fontSize='.8rem'>{recoms[0].desc()}</Text>
               </Flex>
               <ChakraImage w='25px' h='25px' src={`/img/blog/remix/final/check.svg`} ml='15px' />
             </Flex>
-            <Flex W='100%' align='center' mt='15px' justify='space-between'>
+            <Flex w='100%' align='center' mt='15px' justify='space-between'>
               <Flex w='100%' align='center'>
                 <ChakraImage w='40px' h='40px' src={recoms[1].src} mr='10px'/>
                 <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>{recoms[1].desc()}</Text>
               </Flex>
               <ChakraImage w='25px' h='25px' src={`/img/blog/remix/final/check.svg`} ml='15px' />
             </Flex>
-            <Flex W='100%' align='center' mt='15px' justify='space-between'>
+            <Flex w='100%' align='center' mt='15px' justify='space-between'>
               <Flex w='100%' align='center'>
                 <ChakraImage w='40px' h='40px' src={recoms[2].src} mr='10px'/>
                 <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>{recoms[2].desc()}</Text>
               </Flex>
               <ChakraImage w='25px' h='25px' src={`/img/blog/remix/final/check.svg`} ml='15px' />
             </Flex>
-            <Flex W='100%' align='center' mt='15px' justify='space-between'>
+            <Flex w='100%' align='center' mt='15px' justify='space-between'>
               <Flex w='100%' align='center'>    
                 <ChakraImage w='40px' h='40px' src={recoms[3].src} mr='10px'/>
                 <Text fontWeight='600' fontSize='.8rem' lineHeight='1rem'>{recoms[3].desc()}</Text>
