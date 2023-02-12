@@ -213,7 +213,7 @@ export default function Impact() {
       <BusinessImpact />
       <Flex w='95%' px='20px' mx='auto'>
         <Quote>
-          <Text>
+          <Text as='span' display='block'>
             Of course, this is still not the complete picture, but an overview of the most important mechanisms. If you are interested
             in understanding the elements and connections of the graph in detail, you can find it covered in <InternalLink href='/book'>
               Chapter 3

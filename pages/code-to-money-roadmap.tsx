@@ -6,7 +6,7 @@ import { NextSeo } from 'next-seo'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import Scrollbars from 'rc-scrollbars'
-import { cloneElement, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { cloneElement, forwardRef, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AiOutlineCode } from 'react-icons/ai'
 import { BiMinus, BiPlus } from 'react-icons/bi'
 import { BsCheck2Square, BsInfoCircle, BsListCheck } from 'react-icons/bs'
@@ -128,6 +128,10 @@ export const revCostMb: any = {
 }
 
 const infoIcon = () => <Icon as={BsInfoCircle} mr='10px' color='#50a35e' />
+const VscAddIcon = forwardRef((props, ref) => <Icon as={VscAdd} {...props} />)
+const VscCheckIcon = forwardRef((props, ref) => <Icon as={VscCheck} {...props} />)
+const VscTrashIcon = forwardRef((props, ref) => <Icon as={VscTrash} {...props} />)
+const FiEditIcon = forwardRef((props, ref) => <Icon as={FiEdit} {...props} />)
 
 export const mapToCheckList = (Point, i, arr) => {
   const [show, setShow] = useState(false)
@@ -239,7 +243,7 @@ export default function CodeToMoneyTool() {
       },
     )
 
-    setStrategy(({...props}) => <Strategy {...props}/>)
+    setStrategy((props = {}) => <Strategy {...props}/>)
 
     const OrgProc = dynamic(
       () => import('../components/codetomoney/OrgProc'),
@@ -1162,7 +1166,7 @@ export const QaList = ({ types }) => {
       return (<Flex key={type} w='100%' direction='column' display={type === activeType? 'flex' : 'none'}>
         <Flex mt='10px' mb='10px' minW='100%'>
           <Input placeholder={`Add the involved ${type}`} size='sm' ref={inputRefs[type]} onKeyDown={onEnters[type]} textOverflow='ellipsis' />
-          <Button size='sm' p='10px' as={VscAdd} ml='20px' onClick={onAdds[type]} _hover={btnHoverStyle}></Button>
+          <Button size='sm' p='10px' as={VscAddIcon} ml='20px' onClick={onAdds[type]} _hover={btnHoverStyle} />
         </Flex>
         {lists[type].map((text) => {
           return <QaItem key={text} text={text} onRemove={() => {
@@ -1219,8 +1223,8 @@ const QaItem = ({ text, onRemove }) => {
     <Flex display={editing ? 'flex' : 'none'} w='100%'>
       <Input w='calc(100% - 84px)' size='sm' ref={inputRef} onKeyDown={onEnter} />
       <Flex w='84px'>
-        <Button size='sm' p='8px' as={VscCheck} ml='10px' onClick={onAdd} _hover={btnHoverStyle}></Button>
-        <Button size='sm' p='8px' as={VscTrash} ml='10px' onClick={onRemove} _hover={btnHoverStyle}></Button>
+        <Button size='sm' p='8px' as={VscCheckIcon} ml='10px' onClick={onAdd} _hover={btnHoverStyle}></Button>
+        <Button size='sm' p='8px' as={VscTrashIcon} ml='10px' onClick={onRemove} _hover={btnHoverStyle}></Button>
       </Flex>
     </Flex>
     <Flex display={!editing ? 'flex' : 'none'} w='100%'>
@@ -1231,8 +1235,8 @@ const QaItem = ({ text, onRemove }) => {
         {ownText}
       </Text>
       <Flex w='84px'>
-        <Button size='sm' p='8px' as={FiEdit} ml='10px' onClick={onEdit} _hover={btnHoverStyle}></Button>
-        <Button size='sm' p='8px' as={VscTrash} ml='10px' onClick={onRemove} _hover={btnHoverStyle}></Button>
+        <Button size='sm' p='8px' as={FiEditIcon} ml='10px' onClick={onEdit} _hover={btnHoverStyle}></Button>
+        <Button size='sm' p='8px' as={VscTrashIcon} ml='10px' onClick={onRemove} _hover={btnHoverStyle}></Button>
       </Flex>
     </Flex>
   </Flex>
@@ -1442,8 +1446,8 @@ const CurrencyItem = ({ text, total, onRemove, updateScore, type }) => {
     <Flex display={editing ? 'flex' : 'none'} w='100%'>
       <Input w='calc(100% - 84px)' size='sm' ref={inputRef} onKeyDown={onEnter} />
       <Flex w='84px'>
-        <Button size='sm' p='8px' as={VscCheck} ml='10px' onClick={onAdd} _hover={btnHoverStyle}></Button>
-        <Button size='sm' p='8px' as={VscTrash} ml='10px' onClick={onRemove} _hover={btnHoverStyle}></Button>
+        <Button size='sm' p='8px' as={VscCheckIcon} ml='10px' onClick={onAdd} _hover={btnHoverStyle}></Button>
+        <Button size='sm' p='8px' as={VscTrashIcon} ml='10px' onClick={onRemove} _hover={btnHoverStyle}></Button>
       </Flex>
     </Flex>
     <Flex display={editing ? 'flex' : 'none'} w='100%' mt='10px' direction='column'>
@@ -1460,8 +1464,8 @@ const CurrencyItem = ({ text, total, onRemove, updateScore, type }) => {
         {ownText}
       </Text>
       <Flex w='84px'>
-        <Button size='sm' p='8px' as={FiEdit} ml='10px' onClick={onEdit} _hover={btnHoverStyle}></Button>
-        <Button size='sm' p='8px' as={VscTrash} ml='10px' onClick={onRemove} _hover={btnHoverStyle}></Button>
+        <Button size='sm' p='8px' as={FiEditIcon} ml='10px' onClick={onEdit} _hover={btnHoverStyle}></Button>
+        <Button size='sm' p='8px' as={VscTrashIcon} ml='10px' onClick={onRemove} _hover={btnHoverStyle}></Button>
       </Flex>
     </Flex>
   </Flex>

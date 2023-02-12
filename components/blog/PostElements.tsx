@@ -112,7 +112,7 @@ export const Paragraph = ({children, display = null, maximalW, minorNext, fullSi
   return (
     <FixCssBug display={display} update={update || updateStyle} fullSize={fullSize}>
       {id ? <Box id={id} position='relative' top='-90px'/> : null}
-      <Text textAlign='start' fontSize={paragraphFs} color='#111' lineHeight={paragraphLh} mb={update || updateStyle ? '8px': minorNext ? '32px' : '48px'} w={maximalW ? '100%' : textW90} p={textP20} mx='auto' mt={update || updateStyle ? '8px' : null} _before={update ? getUpdate(update) : null} position={update || updateStyle ? 'relative' : null} {...rest}>{children}</Text>
+      <Text as='div' textAlign='start' fontSize={paragraphFs} color='#111' lineHeight={paragraphLh} mb={update || updateStyle ? '8px': minorNext ? '32px' : '48px'} w={maximalW ? '100%' : textW90} p={textP20} mx='auto' mt={update || updateStyle ? '8px' : null} _before={update ? getUpdate(update) : null} position={update || updateStyle ? 'relative' : null} {...rest}>{children}</Text>
     </FixCssBug>
   )
 }
@@ -134,7 +134,7 @@ export const Quote = ({children, bg = 'white', borderColor = '#343434a6', noMb =
     <Flex justify='flex-start' bg={bg} m={noMt ? '0 0 35px 0' : smallM ? '10px 0' : noMb ? '35px 0 0 0' : '35px 0 35px 0'} ml='2.5%' pos='relative'>
       <Flex w='10px' borderLeft='3px solid' borderColor={borderColor} mr='10px'></Flex>
       <Flex w='calc(100% - 10px)' py='15px' pr='15px'>
-        <Text fontSize={quoteFs} lineHeight='1.2' fontFamily='ui-sans-serif' fontStyle='italic'>{children}</Text>
+        <Text fontSize={quoteFs} lineHeight='1.2' fontFamily='ui-sans-serif' fontStyle='italic' as='div'>{children}</Text>
       </Flex>
     </Flex>
   )
@@ -160,7 +160,7 @@ export const PostFooter = () => {
 
   return (
     <>
-      <Box w='100%' direction='column' align='center' mt='20px' p={footerP}>
+      <Flex w='100%' direction='column' align='center' mt='20px' p={footerP}>
         <Text fontFamily='Gerogia, serif' fontStyle='italic' mb='30px' fontWeight='bold' fontSize='1.4rem' textAlign='center'>If you want to get notified when similar content is coming out</Text>
         <NewsletterSubscribe />
         <Button onClick={onToggle} mt='50px' leftIcon={<ChatIcon />} id='comment-section'>Show Comments</Button>
@@ -183,7 +183,7 @@ export const PostFooter = () => {
             </Box>
           </Collapse>
         </CommentWrapper>
-      </Box>
+      </Flex>
     </>
   )
 }
@@ -235,7 +235,7 @@ export const BlogToC = ({ tocTarget, toggelOnNav, tocItems }) => {
   return (
     <ToC target={tocTarget}>
       <Text textAlign='start' fontSize='1.2rem' ml='28px' mb='15px' w='85%'>TABLE OF CONTENTS</Text>
-      <Flex directon='column' overflowY='hidden' overflowX='hidden' p='25px 15px' w={tocW} border={tocBorder} borderRadius='md' minH='82vh'>
+      <Flex direction='column' overflowY='hidden' overflowX='hidden' p='25px 15px' w={tocW} border={tocBorder} borderRadius='md' minH='82vh'>
         <Scrollbars universal autoHide>
           <OrderedList fontSize={tocFs} spacing={3} color='#000' w='95%' listStyleType='none'>
             {tocItems ? tocItems.map(( { href, name, subItems = null }) => {
@@ -255,7 +255,7 @@ export const DescToggle = ({ children, ...rest }) => {
     <Text as='button' onClick={onToggle} w='100%'>
       <Text fontSize={'0.85rem'} display='flex' alignItems='center' justifyContent={'flex-start'} w='195px' textAlign='start' pl='5px' pr='25px' py='1px' bg='#ddd' borderRadius='lg' pos='relative'>
         <b>Toggle short description</b>
-        <Text fontSize='1rem' fontStyle='italic' display='inlin-block' pos='absolute' right='6px' top='2px'>{isOpen  ? <Icon as={HiEyeOff} /> : <Icon as={HiEye} />}</Text>
+        <Text fontSize='1rem' fontStyle='italic' display='inlin-block' pos='absolute' right='6px' top='2px' as='span'>{isOpen  ? <Icon as={HiEyeOff} /> : <Icon as={HiEye} />}</Text>
       </Text>
     </Text>
     <Collapse in={isOpen} animateOpacity>

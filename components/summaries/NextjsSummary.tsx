@@ -168,8 +168,8 @@ export default function NextjsAtAGlance({ scores, total }) {
       <Box id='glance' position='relative' top='-90px' as='span'></Box>
       <Text as='p' textAlign='start' fontWeight='700' lineHeight='1.05' mb='15px' w='100%' display='flex' alignItems='center' justifyContent='center' flexWrap='wrap' sx={headerSx}>
         <ChakraImage w={imgS} h={imgS} src='/img/blog/review/glance.svg' display='inline-block' mr='15px' />
-        <Text w={glanceW} fontSize={headlineFs} textTransform='uppercase'>Next.js in numbers:</Text>
-        <Text w={totalW} fontSize={totalFs} textTransform='uppercase' textAlign={totalTA} pb={pb} borderBottom={totalBB} minW='308px'>Total Impact: {total.finalScore}</Text>
+        <Text as='span' display='block' w={glanceW} fontSize={headlineFs} textTransform='uppercase'>Next.js in numbers:</Text>
+        <Text as='span' display='block' w={totalW} fontSize={totalFs} textTransform='uppercase' textAlign={totalTA} pb={pb} borderBottom={totalBB} minW='308px'>Total Impact: {total.finalScore}</Text>
       </Text>
       <Flex w='100%' mt='5px' direction='row' wrap='wrap' justify='center' sx={scoresSx}>
         {types.map(type => {

@@ -216,7 +216,7 @@ export default function Implementation() {
         </ExternalLink> but to be honest, I don't see it having great appeal even though its usage is steadily <ExternalLink href='https://www.npmtrends.com/styled-jsx'>
           growing
         </ExternalLink>.
-        <Text mt='25px'>
+        <Text mt='25px'  as='div'>
           If you use CSS modules, one of the really powerful features of Next.js is its style optimization that you get for free. <i>
             (While obviously losing a huge degree of control over this aspect.)
           </i> Let's quote the <ExternalLink href='https://nextjs.org/docs/basic-features/built-in-css-support#adding-component-level-css'>docs</ExternalLink>:

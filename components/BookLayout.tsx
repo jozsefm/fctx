@@ -342,7 +342,7 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
         const [expanded, setExpanded] = useState(true)
         const rowRef = useRef()
         addRef(rowRef)
-        const rowClass = isCurrent ? expanded ? { className: 'active' } : { className: 'active collapsed' } : null
+        const rowClass = domLoaded && isCurrent ? expanded ? { className: 'active' } : { className: 'active collapsed' } : null
         
         const titleClickHandler = isCurrent ? {
           onClick: (event) => {
@@ -391,7 +391,8 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
               )}</TOCLineWrapper>
             </Box>
           </Tr>)
-      })}
+        })
+      }
       </Tbody>
     </Table>
   )

@@ -476,7 +476,6 @@ export default function NextReview() {
       <NextSeo {...postSEO} />
       <>
         <BlogToC tocTarget={tocTarget} toggelOnNav={toggelOnNav} tocItems={nextToCItems} />
-        {/* <RemixAtAGlance scores={remixScores} total={finalRemixStats} /> */}
         <PostHeading id='about'>
           What else is left to be written about Next.js?
         </PostHeading>

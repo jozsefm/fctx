@@ -337,7 +337,7 @@ export default function Software() {
         </ExternalLink> and <ExternalLink href='https://nextjs.org/docs/migrating/from-react-router'>
           React Router
         </ExternalLink>. And here are the most useful community resources I found:
-        <Text mt='25px'>
+        <Text mt='25px' as='div'>
           <PostList minor noMb mt='0px'>
             <>
               <ListItem>
@@ -408,7 +408,7 @@ export default function Software() {
         When you are planning a migration to Next.js investigate if you would face this kind of situation and identify the
         most fitting solution for your project architecture and organization.
       </Paragraph>
-      <Paragraph minorNext id='design-checklist'>
+      <Paragraph minorNext id='design-checklist' as='div'>
         <b>Design checklist</b>: As a summary of this stage, here's a checklist of the things to keep in mind when designing Next.js web- sites or apps:
         <Quote>
           <>

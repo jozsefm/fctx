@@ -20,7 +20,7 @@ export const ulMr: any = {
 }
 
 export const Code = ({children, ...rest}) => {
-  return <Box display='inline-block' bg='#ebebeb' color='#e30000' px='0.3rem' borderRadius='md' border='1px solid rgba(212,212,212,1)' {...rest}>
+  return <Box display='inline-block' as='span' bg='#ebebeb' color='#e30000' px='0.3rem' borderRadius='md' border='1px solid rgba(212,212,212,1)' {...rest}>
     <code>{children}</code>
   </Box>
 }
@@ -324,7 +324,7 @@ export const BusinessIdeaDescription = () => {
         What are the necessary features and software qualities our product should have in order to deliver
         the best solution out there? <i>(Problem focus.)</i> How well can the tech we analyse support them?
         We will identify the technical capabilities of the tools that determine their general fit for purpose.
-        <Text fontSize='0.9rem' fontStyle='italic'>
+        <Text fontSize='0.9rem' fontStyle='italic' as='span' display='block'>
           Learn more details here: <InternalLink href='/code-to-money-roadmap#idea' newTab>Code to Money Roadmap - Stage 1</InternalLink>
         </Text>
       </Paragraph>
@@ -342,7 +342,7 @@ export const StrategyDescription = () => {
         Knowing that we can infer the necessary technical properties to reach and satisfy them. <i>(Customer satisfaction focus.)</i> Other
         usual components of IT strategy are specific goals to increase revenue or decrease costs.
         Here, we are looking for the high-level technical factors that can influence all of these.
-        <Text fontSize='0.9rem' fontStyle='italic'>
+        <Text fontSize='0.9rem' fontStyle='italic' as='span' display='block'>
           Learn more details here: <InternalLink href='/code-to-money-roadmap#strategy' newTab>Code to Money Roadmap - Stage 2</InternalLink>
         </Text>
       </Paragraph>
@@ -357,7 +357,7 @@ export const ProductDescription = () => {
         This stage is about researching and defining the high-level goals of product development and the strategic/feature roadmap.
         From the developer perspective, we are interested in finding the technology properties that might constraint what kind of features
         are efficient to implement. On a project, we also want to make sure the roadmap takes these into account.
-        <Text fontSize='0.9rem' fontStyle='italic'>
+        <Text fontSize='0.9rem' fontStyle='italic' as='span' display='block'>
           Learn more details here: <InternalLink href='/code-to-money-roadmap#product' newTab>Code to Money Roadmap - Stage 3</InternalLink>
         </Text>
       </Paragraph>
@@ -374,7 +374,7 @@ export const OrganizationDescription = () => {
         Our technical interest is to find the properties of the tools that influence these functions. <i>(Process focus)</i> There
         are 2 main components of process performance, the achievable level of control and the amount of generated wastes.
         All of this will turn into improved productivity and utilization and increased profits and reduced costs in the end.
-        <Text fontSize='0.9rem' fontStyle='italic'>
+        <Text fontSize='0.9rem' fontStyle='italic' as='span' display='block'>
           Learn more details here: <InternalLink href='/code-to-money-roadmap#orgproc' newTab>Code to Money Roadmap - Stage 4</InternalLink>
         </Text>
       </Paragraph>
@@ -390,7 +390,7 @@ export const DesignDescription = () => {
         The output of this step can include: UI / Visual design, Interaction design, Information architecture and more.
         There really are just 2 related technical concerns of software development. First is tech stack integration with the design tools.
         Second is options to buy vs. build.
-        <Text fontSize='0.9rem' fontStyle='italic'>
+        <Text fontSize='0.9rem' fontStyle='italic' as='span' display='block'>
           Learn more details here: <InternalLink href='/code-to-money-roadmap#design' newTab>Code to Money Roadmap - Stage 5</InternalLink>
         </Text>
       </Paragraph>
@@ -406,7 +406,7 @@ export const SoftwareDescription = () => {
         Here we are defining the system design, software architecture, project structure, including the tools
         used for testing, CI/CD and observability. We are primarily interested in finding the influence of a technology over the efficiency of designing
         and working with the code base.
-        <Text fontSize='0.9rem' fontStyle='italic'>
+        <Text fontSize='0.9rem' fontStyle='italic' as='span' display='block'>
           Learn more details here: <InternalLink href='/code-to-money-roadmap#software' newTab>Code to Money Roadmap - Stage 6</InternalLink>
         </Text>
       </Paragraph>
@@ -421,7 +421,7 @@ export const ImplementationDescription = () => {
         This is the stage programmers are the most familiar with. It is about writing and testing the software solution.
         We are interested in how the different aspects of working with a tool influence the overall
         development efficiency.
-        <Text fontSize='0.9rem' fontStyle='italic'>
+        <Text fontSize='0.9rem' fontStyle='italic' as='span' display='block'>
           Learn more details here: <InternalLink href='/code-to-money-roadmap#implementation' newTab>Code to Money Roadmap - Stage 7</InternalLink>
         </Text>
       </Paragraph>
@@ -438,7 +438,7 @@ export const DeliveryDescription = () => {
         or digital product (accessible through app or web-stores) and the list goes on. For evaluation, we are interested in any technical property
         that can influence the quality of the release process, meaning its speed, failure-rate and how easy it is to recover from a
         failure.
-        <Text fontSize='0.9rem' fontStyle='italic'>
+        <Text fontSize='0.9rem' fontStyle='italic' as='span' display='block'>
           Learn more details here: <InternalLink href='/code-to-money-roadmap#delivery' newTab>Code to Money Roadmap - Stage 8</InternalLink>
         </Text>
       </Paragraph>
@@ -453,7 +453,7 @@ export const OperationDescription = () => {
         This stage is about keeping the product functional for the end users, monitoring its characteristics,
         detecting and reacting to issues, and offering customer support. We are interested in finding any technical property
         that influences how well you can perform these activities.
-        <Text fontSize='0.9rem' fontStyle='italic'>
+        <Text fontSize='0.9rem' fontStyle='italic' as='span' display='block'>
           Learn more details here: <InternalLink href='/code-to-money-roadmap#operation' newTab>Code to Money Roadmap - Stage 9</InternalLink>
         </Text>
       </Paragraph>
@@ -468,7 +468,7 @@ export const FeedbackDescription = () => {
         The final phase is about collecting technical and user feedback about the usage of the product.
         The goal is to turn these into actionable insights, learning the best ways to extend or improve the solution.
         The developer concerns are about how well can we collect and process these data.
-        <Text fontSize='0.9rem' fontStyle='italic'>
+        <Text fontSize='0.9rem' fontStyle='italic' as='span' display='block'>
           Learn more details here: <InternalLink href='/code-to-money-roadmap#feedback' newTab>Code to Money Roadmap - Stage 10</InternalLink>
         </Text>
       </Paragraph>

@@ -54,12 +54,12 @@ export const footerConfig = navConfig.reduce((acc, curr, idx, nav) => {
       current: curr.path,
       prev: prev ? {
         title: prev.sub || prev.title,
-        link: prev.path,
+        link: '/book/' + prev.path,
         type: prev.path.split('-')[0]
       } : null,
       next: next ? {
         title: next.sub,
-        link: next.path,
+        link: '/book/' + next.path,
         type: next.path.split('-')[0]
       } : null
     }
@@ -74,7 +74,7 @@ export const footerConfig = navConfig.reduce((acc, curr, idx, nav) => {
       config.prev.message = 'Read the last chapter'
     }
 
-    if (config.prev?.link === 'intro') {
+    if (config.prev?.link === '/book/intro') {
       config.prev.type = 'chapter'
     }
 

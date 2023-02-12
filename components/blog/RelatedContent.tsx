@@ -52,7 +52,8 @@ export default function RelatedContent({ suggestions, ...rest }) {
     </Text>
     <Flex direction={rowDir} sx={gap} align='center' justify='center'>
       {suggestions.map(({url, title, type, date}) => {
-        return <LinkBox 
+        return <LinkBox
+          key={url}
           display='flex'
           flexDirection='column'
           maxWidth='350px'

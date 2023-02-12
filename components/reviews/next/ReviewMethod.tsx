@@ -154,7 +154,7 @@ export default function ReviewMethod() {
                 <Text as='span' fontSize='1rem' fontWeight='400' ml='10px' pos='relative' top='-2px'>(3/4)</Text>
               </Text>
               <Text w='100%' textAlign='center' fontSize={'1rem'} mt='10px' fontWeight='500'>HOW DOES IT WORK? - 2</Text>
-              <Text w='100%' textAlign='start' fontSize={'1rem'} mt='15px' px='10px'>
+              <Text w='100%' textAlign='start' fontSize={'1rem'} mt='15px' px='10px' as='div'>
                 <b>Impact points</b>: An exponential scale of 1, 10, 100, 1000 that signifies the relative impact of some technical property over
                 the elements of the Financial API. Here is the baseline for each value:
                 <PostList noMb mt='15px' pl='0'>
@@ -191,7 +191,7 @@ export default function ReviewMethod() {
                 <Text as='span' fontSize='1rem' fontWeight='400' ml='10px' pos='relative' top='-2px'>(4/4)</Text>
               </Text>
               <Text w='100%' textAlign='center' fontSize={'1rem'} mt='10px' fontWeight='500'>WHAT'S THE RESULT?</Text>
-              <Text w='100%' textAlign='start' fontSize={'1rem'} mt='15px' px='10px'>
+              <Text w='100%' textAlign='start' fontSize={'1rem'} mt='15px' px='10px'  as='div'>
                 <PostList noMb mt='15px' pl='0'>
                   <>
                     <ListItem>

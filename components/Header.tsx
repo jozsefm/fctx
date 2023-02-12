@@ -27,10 +27,11 @@ const SimpleMenuItem = (props) => {
     <Text
       mb={mbs}
       mr={mrs}
-      as='span'
+      as='div'
       display='block'
       onClick={onClick}
       fontSize={menuTextFontSizes}
+    _hover={{cursor: 'pointer'}}
       {...rest}
     >{noNav ? children : <Link href={to} as={NextLink} passHref>{children}</Link>}
     </Text>

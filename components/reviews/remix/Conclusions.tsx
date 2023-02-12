@@ -1,10 +1,10 @@
-import { ListItem, Flex, Text, Img, Button, UnorderedList, Icon, Tooltip } from '@chakra-ui/react'
+import { Button, Flex, Icon, Img, ListItem, Text, Tooltip, UnorderedList } from '@chakra-ui/react'
 import { Paragraph, Quote } from 'components/blog/PostElements'
 import { ExternalLink, ulMr } from 'components/reviews/common'
+import { useCallback, useRef, useState } from 'react'
+import { FiShare2 } from 'react-icons/fi'
 import Zoom from 'react-medium-image-zoom'
 import 'react-medium-image-zoom/dist/styles.css'
-import { FiShare2 } from 'react-icons/fi'
-import { useCallback, useRef, useState } from 'react'
 
 const endMb = {
   base: '25px'
@@ -26,7 +26,7 @@ export default function Conclusions() {
   }, [])
   return (
     <>
-      <Paragraph minorNext>
+      <Paragraph minorNext as='div'>
         In summary, Remix is the perfect productivity and customer experience booster for applications targeting a global audience
         where site loading speeds are business critical and the user interactions involve data directly
         represented in a database or ephemeral in nature.

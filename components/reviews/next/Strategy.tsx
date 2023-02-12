@@ -80,7 +80,7 @@ export default function Strategy() {
           />
         </Zoom>
       </Flex>
-      <Paragraph minorNext>
+      <Paragraph minorNext as='div'>
         Thanks to the standalone Node.js server, you can easily deploy your application to a cheap hosting provider to support
         the small, local business use-case. Containerizing enables you to scale your application to meet higher demands and the
         serverless options help you in reaching even a global audience while keeping the operational burden low.

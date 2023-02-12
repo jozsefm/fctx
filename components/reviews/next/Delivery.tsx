@@ -98,7 +98,7 @@ export default function Delivery() {
               <Text mt='10px'>
                 Using it with Next.js is frictionless, their CLI even integrates with local development to emulate some of their features on your machine.
               </Text>
-              <Text mt='10px'>
+              <Text mt='10px' as='div'>
                 <Box id='save-money-on-vercel' position='relative' top='-90px'/>
                 <b>Here are a few tips for fellow Vercel users to reduce usage costs by nearly 10x:</b> Let's start with minimizing the costs of the API handler serverless functions.
                 First of all what are the factors influencing their bill? Its usage is measured in gigabyte-hours so obviously 2 things. The running time of the handler and the memory it used. The first part is
