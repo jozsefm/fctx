@@ -94,7 +94,7 @@ const MenuWithoutSession = ({ isMobile, atTop, bookView }) => (
     <HeaderMenuItem to='/book'><Text as='a'>{isMobile && <ChevronRightIcon />}Book</Text></HeaderMenuItem>
     <HeaderMenuItem to='/code-to-money-roadmap'><Text as='a'>{isMobile && <ChevronRightIcon />}Code to Money</Text></HeaderMenuItem>
     <HeaderMenuItem to='/blog'><Text as='a'>{isMobile && <ChevronRightIcon />}Blog</Text></HeaderMenuItem>
-    <HeaderMenuItem to='https://discord.gg/x2mj54HU' skipStyle>
+    <HeaderMenuItem to='https://discord.gg/UmX5bUbB2Q' skipStyle>
       <Text pos='relative' as='a' target='_blank'>
         {isMobile && <ChevronRightIcon pos='absolute' top='0' />}
         <Text

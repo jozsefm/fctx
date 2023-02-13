@@ -330,7 +330,7 @@ const NavTable = memo(({ route, addRef, setReadMode }: { route: string, addRef: 
   }, [])
 
   return (
-    <Table size='sm' w='100%' mb='20px' mt='10px'>
+    <Table w='100%' mb='20px' mt='10px'>
       <Tbody>
       <Flex as='tr'>{ }</Flex>
       {navConfig.map((entry) => {
