@@ -311,8 +311,9 @@ const TOCLink = styled.a`
 
 const TOCLineWrapper = ({ children, isGroup }) => {
   if (isGroup) {
+    const darkMode = useDarkMode()
     return (
-      <Box paddingInlineStart='10px' color='black'>{children}</Box>
+      <Box paddingInlineStart='10px' color={darkMode.value ? 'white': 'black'}>{children}</Box>
     )
   } else {
     return (
