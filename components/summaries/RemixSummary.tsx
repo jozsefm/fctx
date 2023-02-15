@@ -134,13 +134,18 @@ export default function RemixAtAGlance({ scores, total,  own = false, noSummary 
       }
     }
 
-    if (scaleMax) {
-      const anyOptions = options as any;
-      anyOptions.scale = {
-        y: {
-          max: scaleMax
+    const anyOptions = options as any;
+    anyOptions.scale = {
+      y: {
+        ticks: {
+          callback: (val: string) => `${this.getLabelForValue(Number(val))}%`
         }
       }
+    }
+
+    if (scaleMax) {
+      const anyOptions = options as any;
+      anyOptions.scale.y.max = scaleMax
     }
     
     const data = {
