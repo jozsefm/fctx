@@ -12,7 +12,7 @@ export const POST_VIEWS = {
   launch: 0.15,
   remix: 6.4,
   delightful: 0.1,
-  next: 5.8,
+  next: 5.2,
   remixVsNext: 0,
 };
 
@@ -59,26 +59,14 @@ export const QB_DATES = {
 };
 
 export const POST_DATES = {
-  launch: {
-    published: new Date("2021-12-09T00:01:01Z"),
-    lastUpdated: new Date("2022-03-16T00:01:01Z"),
-  },
-  why: { published: new Date("2021-12-09T00:01:01Z"), lastUpdated: null },
-  notCode: { published: new Date("2022-02-18T00:01:01Z"), lastUpdated: null },
-  remix: {
-    published: new Date("2022-03-13T00:01:01Z"),
-    lastUpdated: new Date("2022-03-18T00:01:01Z"),
-  },
-  delightful: {
-    published: new Date("2022-03-17T00:01:01Z"),
-    lastUpdated: null,
-  },
-  next: { published: new Date("2022-06-18T00:01:01Z"), lastUpdated: null },
-  remixVsNext: {
-    published: new Date("2022-03-26T00:01:01Z"),
-    lastUpdated: null,
-  },
-};
+  launch: { published: new Date('2021-12-09T00:01:01Z'), lastUpdated: new Date('2022-03-16T00:01:01Z')},
+  why: { published: new Date('2021-12-09T00:01:01Z'), lastUpdated: null},
+  notCode: { published: new Date('2022-02-18T00:01:01Z'), lastUpdated: null},
+  remix: { published: new Date('2022-03-13T00:01:01Z'), lastUpdated: new Date('2022-03-18T00:01:01Z')},
+  delightful: { published: new Date('2022-03-17T00:01:01Z'), lastUpdated: null},
+  next: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
+  remixVsNext: { published: new Date('2023-01-29T00:01:01Z'), lastUpdated: null},
+}
 
 export const IMG_DATA = {
   launch: {
@@ -125,8 +113,8 @@ export const IMG_DATA = {
   },
   remixVsNext: {
     preview: {
-      src: "/img/blog/remixVsNext.jpg",
-      alt: "",
+      src: '/img/blog/remix-vs-next-preview.jpg',
+      alt: ""
     },
     article: {
       src: "/img/blog/remix-vs-next-cover.jpg",

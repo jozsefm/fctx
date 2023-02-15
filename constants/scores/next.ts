@@ -91,7 +91,7 @@ export const stage2score = {
         {
           value: 200,
           own: true,
-          desc: "It's a safe bet for projects looking for long-term cost reductions"
+          desc: "The indusrty wide adoption makes it a safe bet for projects looking for long-term cost reductions"
         },
         {
           value: 200,
@@ -111,18 +111,12 @@ export const stage3score = {
       type: 'BO',
       scores: [
         {
-          value: -50,
-          own: true,
-          desc: "Impossible to create real, SPA style, dynamic, client-side navigation with the built-in router"
-        },
-        {
           value: -200,
           own: true,
           desc: 'The need to custom build your app can rule out Next for low-complexity projects where time-to-market is top priority'
         },
-        
       ],
-      total: -250
+      total: -200
     },
     {
       type: 'PR',
@@ -132,9 +126,14 @@ export const stage3score = {
           own: true,
           desc: 'A number of community packages help with faster development speed'
         },
+        {
+          value: -50,
+          own: true,
+          desc: "Impossible to create real, SPA style, dynamic, client-side navigation using only the built-in router"
+        },
         
       ],
-      total: 100
+      total: 50
     },
     {
       type: 'CO',
@@ -186,7 +185,7 @@ export const stage4score = {
         {
           value: 100,
           own: true,
-          desc: "Many best practices are built-in or enforced, leading to shorter ramp-up times for internal project switching"
+          desc: "Many best practices are built-in or enforced, leading to shorter ramp-up times for newcomers and internal project switching"
         },
       ],
       total: 1100
@@ -228,12 +227,12 @@ export const stage5score = {
           desc: 'With the right skills and processes, some tools can enable your designers to contribute to development'
         },
         {
-          value: 100,
+          value: 50,
           own: true,
-          desc: 'Framer Handshake & URL Imports'
+          desc: 'Framer Handshake & URL Imports are especially good techniques to increase the utilization of designers'
         }
       ],
-      total: 600
+      total: 550
     },
     {
       type: 'CO',

@@ -1,6 +1,7 @@
-import { ChevronRightIcon, CloseIcon, HamburgerIcon, Icon } from '@chakra-ui/icons'
+import { ChevronRightIcon, CloseIcon, HamburgerIcon } from '@chakra-ui/icons'
 import {
-  Box, Button, Divider, Flex, Link, Menu, MenuGroup, MenuItem, MenuList, Text
+  Box, Button, Divider, Flex, Icon, Link, Menu,
+  MenuGroup, MenuItem, MenuList, Text
 } from '@chakra-ui/react'
 import styled from '@emotion/styled'
 import { BackgroundContext } from 'contexts/BackgroundProvider'

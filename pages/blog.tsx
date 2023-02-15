@@ -142,7 +142,7 @@ const ArticleList = ({ encodedSvgs }) => {
       <Flex flexDirection={layoutDir} w='100%'>
         <Container w='100%' minW={contentMinW} minH='100vh' m='0' p='0 4% 0 4%'>
           <NextSeo {...blogSEO} />
-          {/* <BlogPost
+          <BlogPost
             attribution={null}
             title='Remix vs Next - Who Is The King Of React Frameworks?'
             description="
@@ -153,11 +153,11 @@ const ArticleList = ({ encodedSvgs }) => {
             tags={POST_TAGS.remixVsNext}
             imageSrc={IMG_DATA.remixVsNext.preview.src}
             imageAlt={IMG_DATA.remixVsNext.preview.alt}
-            svg={encodedSvgs.remixReview}
+            svg={encodedSvgs.remixVsNextPreview}
             authorSvg={encodedSvgs.author}
             date={POST_DATES.remixVsNext.published}
             views={POST_VIEWS.remixVsNext}
-          /> */}
+          />
           <BlogPost
             attribution={null}
             title='Next.js - Full Context Review'

@@ -57,9 +57,9 @@ export const stage2score = {
           desc: "Can't shine on projects targeting local business"
         },
         {
-          value: 200,
+          value: 400,
           own: true,
-          desc: "OK for national level projects"
+          desc: "Quite good for national level projects"
         },
         {
           value: 500,
@@ -82,7 +82,7 @@ export const stage2score = {
           desc: 'Optimal in low connection quality areas'
         },
       ],
-      total: 1000
+      total: 1200
     },
     {
       type: 'CX',
@@ -106,10 +106,59 @@ export const stage2score = {
         {
           value: -200,
           own: true,
-          desc: 'Early adoption is risky for projects looking for long-term cost reductions'
+          desc: 'Early adoption is risky on projects looking for long-term cost reductions'
         },
       ],
       total: -200
+    }
+  ]
+}
+
+export const stage3score = {
+  stage: 3,
+  results: [
+    {
+      type: 'BO',
+      scores: [
+        {
+          value: -200,
+          own: true,
+          desc: 'The need to custom build your app can rule out Remix for low-complexity projects where time-to-market is top priority'
+        },
+      ],
+      total: -200
+    },
+    {
+      type: 'PR',
+      scores: [
+        {
+          value: 300,
+          own: true,
+          desc: 'Offers efficient built-in tools and conventions to work with primarily backend/DB data that help with time-to-market'
+        },
+        {
+          value: 100,
+          own: true,
+          desc: 'Lots of love and premade stuff from the community (including stacks)'
+        },
+        {
+          value: -100,
+          own: true,
+          desc: 'Troublesome to integrate with complex, client-side only data processing'
+        },
+      ],
+      total: 300
+    },
+    {
+      type: 'CO',
+      scores: [
+        {
+          value: -50,
+          own: true,
+          desc: 'SSR can become more costly than static content or pure SPAs'
+        },
+      ],
+      total: -50
     }
   ]
 }
@@ -121,14 +170,14 @@ export const stage4score = {
       type: 'PR',
       scores: [
         {
-          value: 500,
+          value: 600,
           own: true,
           desc: 'The variety of deployment targets offers an option for most projects that can fit into their processes'
         },
         {
-          value: 50,
+          value: 500,
           own: true,
-          desc: 'A fresh start levels the playing field and opens up opportunities to keep more employees happy'
+          desc: "A match made in heaven for efficient fullstack development => improved developer productivity"
         },
         {
           value: -100,
@@ -136,12 +185,12 @@ export const stage4score = {
           desc: "If you struggle with process quality, don't adopt a tool that has no battle tested best practices"
         },
         {
-          value: 500,
+          value: 100,
           own: true,
-          desc: "A match made in heaven for efficient fullstack development => improved developer productivity"
+          desc: 'A fresh start levels the playing field and opens up opportunities to keep more employees happy'
         },
       ],
-      total: 950
+      total: 1100
     },
     {
       type: 'UT',
@@ -154,28 +203,6 @@ export const stage4score = {
       ],
       total: 1500
     },
-  ]
-}
-
-export const stage3score = {
-  stage: 3,
-  results: [
-    {
-      type: 'PR',
-      scores: [
-        {
-          value: 300,
-          own: true,
-          desc: 'Offers efficient tools and convention to work with primarily backend/DB data'
-        },
-        {
-          value: -200,
-          own: true,
-          desc: 'Troublesome to integrate with complex, client-side only data processing'
-        },
-      ],
-      total: 100
-    }
   ]
 }
 
