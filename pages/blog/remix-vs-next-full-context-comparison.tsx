@@ -8,7 +8,7 @@ import { IMG_DATA, POST_DATES, POST_TAGS, POST_VIEWS } from 'constants/blogPosts
 import { finalNextJsStats, nextjsScores, stage10score as nxStage10, stage1score as nxStage1, stage2score as nxStage2, stage3score as nxStage3, stage4score as nxStage4, stage5score as nxStage5, stage6score as nxStage6, stage7score as nxStage7, stage8score as nxStage8, stage9score as nxStage9 } from 'constants/scores/next'
 import { finalRemixStats, remixScores, stage10score as remStage10, stage1score as remStage1, stage2score as remStage2, stage3score as remStage3, stage4score as remStage4, stage5score as remStage5, stage6score as remStage6, stage7score as remStage7, stage8score as remStage8, stage9score as remStage9 } from 'constants/scores/remix'
 import { NextSeo } from 'next-seo'
-import Image from 'next/image'
+import Image from 'next/legacy/image'
 import Zoom from 'react-medium-image-zoom'
 import 'react-medium-image-zoom/dist/styles.css'
 

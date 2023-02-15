@@ -40,7 +40,7 @@
     "js-cookie": "^2.2.1",
     "lodash-es": "^4.17.21",
     "nanoid": "^3.1.25",
-    "next": "^12.3.2",
+    "next": "v12.3.2-canary.43",
     "next-iron-session": "^4.2.0",
     "next-seo": "5.2.0",
     "node-fetch": "^2.6.1",

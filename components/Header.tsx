@@ -26,13 +26,13 @@ const SimpleMenuItem = (props) => {
 
   return (
     <Text
-      mb={mbs}
+      mb={mbs}  
       mr={mrs}
       as='div'
       display='block'
       onClick={onClick}
       fontSize={menuTextFontSizes}
-    _hover={{cursor: 'pointer'}}
+      _hover={{cursor: 'pointer'}}
       {...rest}
     >{noNav ? children : <Link href={to} as={NextLink} passHref>{children}</Link>}
     </Text>
@@ -91,7 +91,7 @@ const MenuWithoutSession = ({ isMobile, atTop, bookView }) => (
       </Flex>
       <Divider mb='4' borderColor='#adb7bb' opacity='1'/>
     </>)}
-    <HeaderMenuItem to='/'><Text as='a'>{isMobile && <ChevronRightIcon />}Home</Text></HeaderMenuItem>
+    <HeaderMenuItem to='/'><Text as='span'>{isMobile && <ChevronRightIcon />}Home</Text></HeaderMenuItem>
     <HeaderMenuItem to='/book'><Text as='a'>{isMobile && <ChevronRightIcon />}Book</Text></HeaderMenuItem>
     <HeaderMenuItem to='/code-to-money-roadmap'><Text as='a'>{isMobile && <ChevronRightIcon />}Code to Money</Text></HeaderMenuItem>
     <HeaderMenuItem to='/blog'><Text as='a'>{isMobile && <ChevronRightIcon />}Blog</Text></HeaderMenuItem>
