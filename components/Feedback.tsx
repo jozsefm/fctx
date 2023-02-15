@@ -1,19 +1,16 @@
-import { Ref, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  Flex,
-  Icon,
-  Text,
-  Textarea,
-  Link,
-  SlideFade,
-  Button
+  Button, Flex,
+  Icon, Link,
+  SlideFade, Text,
+  Textarea
 } from '@chakra-ui/react'
+import { getLocalDarkMode } from 'lib/client/localStorage'
+import { sendMessage, sendRating } from 'lib/services/feedbackClientService'
 import NextLink from 'next/link'
+import { Ref, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { FaReddit } from 'react-icons/fa'
 import { IoLogoTwitter } from 'react-icons/io'
-import { sendMessage, sendRating } from 'lib/services/feedbackClientService'
 import { RiMailSendFill } from 'react-icons/ri'
-import { getLocalDarkMode } from 'lib/client/localStorage'
 import useDarkMode from 'use-dark-mode'
 
 const onFaceHover = {
@@ -144,7 +141,7 @@ export const Feedback = ({ chapter, loggedIn = false, footer = false }) => {
           </Text>
         </Flex>
       </SlideFade>}
-      {!footer && <Flex direction='column' align='center' justifý='center' maxW='390px' m='20px auto 0 auto'>
+      {!footer && <Flex direction='column' align='center' justify='center' maxW='390px' m='20px auto 0 auto'>
         <Text textAlign='center' mb='15px'>We can talk at other places too:</Text>
         <Flex pos='relative' left='8px'>
           {loggedIn && <Link

@@ -40,7 +40,7 @@ export function NewsletterSubscribe() {
       boxShadow={'xl'}
       rounded={'lg'}
       p={6}
-      direction={'column'}>
+      flexDirection={'column'}>
       <Heading
         as={'h2'}
         fontSize={{ base: 'xl', sm: '2xl' }}
