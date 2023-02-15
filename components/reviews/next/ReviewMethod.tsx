@@ -55,8 +55,8 @@ export default function ReviewMethod() {
     <Flex direction='column' w='100%'>
       <Paragraph minorNext>
         Long-time, returning readers of the blog <i>(I only published one review so far...)</i> might be bored to read another intro to my method so I
-        packed it up into a more compact format and also leave out the explanations from the rest of the article. Instead, I put the descriptions behind
-        toggles, so newcomers can find them while not getting in the way of the returning readers.
+        packed it up into a more compact format and also left out the explanations from the rest of the article. Instead, I put the descriptions behind
+        toggles, so anyone can find them while not getting in the way of the returning readers.
       </Paragraph>
       <Flex w={sliderWrapW} mx={sliderWrapMx} sx={sliderWrapSx} boxShadow='xl' border='1px solid #e0e0e0' borderRadius='md' bg={'#f9f9f9'}>
         <Swiper

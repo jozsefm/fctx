@@ -690,19 +690,19 @@ export default function BookLayout({children}) {
         </Box>
 
         <Flex align='center' justify='center' ref={customNotionTopBarRef} className={'buttons'} display={router.asPath === '/book' ? 'none !important' : 'flex'}>
-          <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={onIncreaseFontSize} maxH='56px' >
+          <Button variant={'ghost'} _hover={noBg} _active={noBg} _focus={noOutline} onClick={onIncreaseFontSize} maxH='56px' >
             <Icon as={fontSizeScale === 5 ? MdOutlineRestartAlt : MdOutlineFormatSize} transform={fontSizeScale === 5 ? 'scale(1.2)' : null}w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
           </Button>
-          <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={onOpen} ref={feedbackRef}>
+          <Button variant={'ghost'} _hover={noBg} _active={noBg} _focus={noOutline} onClick={onOpen} ref={feedbackRef}>
             <Icon as={HiSpeakerphone} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
           </Button>
-          <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleReadMode} ref={toggleRef}>
+          <Button variant={'ghost'} _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleReadMode} ref={toggleRef}>
             {readMode || (isMobile && firstToggle)
               ? <Icon as={FaBookReader} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
               : <Icon as={FaBook} w='1.5rem' h='1.5rem' color='rgb(128, 128, 128)' />
             }
           </Button>
-          <Button variant='ghost' _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleDarkMode}>
+          <Button variant={'ghost'} _hover={noBg} _active={noBg} _focus={noOutline} onClick={toggleDarkMode}>
             {darkModeDetected
               ? darkMode.value
               ? <Icon as={IoSunnyOutline} w='1.5rem' h='1.5rem' color='gray' />
