@@ -144,7 +144,6 @@ export default function RemixAtAGlance({ scores, total,  own = false, noSummary 
     }
 
     if (scaleMax) {
-      const anyOptions = options as any;
       anyOptions.scale.y.max = scaleMax
     }
     
@@ -179,7 +178,7 @@ export default function RemixAtAGlance({ scores, total,  own = false, noSummary 
       ],
     }
 
-    return { data, options }
+    return { data, options: anyOptions }
   }, [])
 
   return (<>
