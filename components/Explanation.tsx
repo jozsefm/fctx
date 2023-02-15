@@ -1,14 +1,10 @@
 
-import { useCallback, useState } from 'react'
 import {
-  Popover,
-  PopoverTrigger,
-  PopoverContent,
-  PopoverHeader,
-  Text,
-  PopoverBody,
-  PopoverCloseButton
+  Popover, PopoverBody,
+  PopoverCloseButton, PopoverContent,
+  PopoverHeader, PopoverTrigger, Text
 } from '@chakra-ui/react'
+import { useCallback, useState } from 'react'
 
 // It uses the render function pattern so I can encapsulate the popover state inside
 // the individual popover components instead of the parent component.
@@ -33,10 +29,10 @@ export const Explanation = ({ children, explanation }) => {
       </PopoverTrigger>
       <PopoverContent color='gray.600' bg='#f2f2f2' borderColor='gray.400' maxW='400px'>
         <PopoverCloseButton />
-        <PopoverHeader fontWeight='bold' border='0' d='flex' alignItems='center' justifyContent='space-between'>
+        <PopoverHeader fontWeight='bold' border='0' display='flex' alignItems='center' justifyContent='space-between'>
           <Text fontSize='1rem' textAlign='center' >How does it work?</Text>
         </PopoverHeader>
-        <PopoverBody border='0' d='flex' alignItems='center'>
+        <PopoverBody border='0' display='flex' alignItems='center'>
           <Text>{explanation}</Text>
         </PopoverBody>
          

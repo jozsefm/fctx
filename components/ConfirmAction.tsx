@@ -1,15 +1,9 @@
 
-import { useCallback, useRef, useState } from 'react'
 import {
-  Popover,
-  PopoverTrigger,
-  PopoverContent,
-  PopoverHeader,
-  Button,
-  Text,
-  PopoverBody,
-  Flex
+  Button, Flex, Popover, PopoverBody, PopoverContent,
+  PopoverHeader, PopoverTrigger, Text
 } from '@chakra-ui/react'
+import { useCallback, useRef, useState } from 'react'
 import FocusLock from 'react-focus-lock'
 
 // It uses the render function pattern so I can encapsulate the popover state inside
@@ -43,10 +37,10 @@ export const ConfirmAction = ({ children, clickHandler, action, longText }: {chi
         <FocusLock returnFocus persistentFocus={false}>
           {longText
             ? <>
-              <PopoverHeader fontWeight='bold' border='0' d='flex' alignItems='center' justifyContent='space-between'>
+              <PopoverHeader fontWeight='bold' border='0' display='flex' alignItems='center' justifyContent='space-between'>
                 <Text fontSize='0.8rem' textAlign='center'>{action}</Text>
               </PopoverHeader>
-              <PopoverBody fontWeight='bold' border='0' d='flex' alignItems='center' justifyContent='space-between'>
+              <PopoverBody fontWeight='bold' border='0' display='flex' alignItems='center' justifyContent='space-between'>
                 <Flex w='100%' justifyContent='space-around'>
                   <Button size='sm' colorScheme='green' onClick={onAction}>Yes</Button>
                   <Text>Do You want to continue?</Text>
@@ -54,7 +48,7 @@ export const ConfirmAction = ({ children, clickHandler, action, longText }: {chi
                 </Flex>
               </PopoverBody>
             </> : <>
-              <PopoverHeader fontWeight='bold' border='0' d='flex' alignItems='center' justifyContent='space-between'>
+              <PopoverHeader fontWeight='bold' border='0' display='flex' alignItems='center' justifyContent='space-between'>
                 <Button size='sm' colorScheme='green' onClick={onAction}>Yes</Button>
                 <Text>{action ? action + '?' : 'Are You sure?'}</Text>
                 <Button size='sm' colorScheme='blue' ref={initialFocusRef} onClick={close}>No</Button>
