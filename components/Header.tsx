@@ -29,12 +29,11 @@ const SimpleMenuItem = (props) => {
       mb={mbs}  
       mr={mrs}
       as='div'
-      display='block'
       onClick={onClick}
       fontSize={menuTextFontSizes}
       _hover={{cursor: 'pointer'}}
       {...rest}
-    >{noNav ? children : <Link href={to} as={NextLink} passHref>{children}</Link>}
+    >{noNav ? children : <NextLink href={to} passHref>{children}</NextLink>}
     </Text>
   )
 }
@@ -92,11 +91,11 @@ const MenuWithoutSession = ({ isMobile, atTop, bookView }) => (
       <Divider mb='4' borderColor='#adb7bb' opacity='1'/>
     </>)}
     <HeaderMenuItem to='/'><Text as='span'>{isMobile && <ChevronRightIcon />}Home</Text></HeaderMenuItem>
-    <HeaderMenuItem to='/book'><Text as='a'>{isMobile && <ChevronRightIcon />}Book</Text></HeaderMenuItem>
-    <HeaderMenuItem to='/code-to-money-roadmap'><Text as='a'>{isMobile && <ChevronRightIcon />}Code to Money</Text></HeaderMenuItem>
-    <HeaderMenuItem to='/blog'><Text as='a'>{isMobile && <ChevronRightIcon />}Blog</Text></HeaderMenuItem>
-    <HeaderMenuItem to='https://discord.gg/UmX5bUbB2Q' skipStyle>
-      <Text pos='relative' as='a' target='_blank'>
+    <HeaderMenuItem to='/book'><Text as='span'>{isMobile && <ChevronRightIcon />}Book</Text></HeaderMenuItem>
+    <HeaderMenuItem to='/code-to-money-roadmap'><Text as='span'>{isMobile && <ChevronRightIcon />}Code to Money</Text></HeaderMenuItem>
+    <HeaderMenuItem to='/blog'><Text as='span'>{isMobile && <ChevronRightIcon />}Blog</Text></HeaderMenuItem>
+    <HeaderMenuItem to='https://discord.gg/UmX5bUbB2Q' target='_blank' skipStyle>
+      <Text pos='relative' as='span'>
         {isMobile && <ChevronRightIcon pos='absolute' top='0' />}
         <Text
           ml={isMobile ? '12px' : null}
@@ -111,7 +110,7 @@ const MenuWithoutSession = ({ isMobile, atTop, bookView }) => (
         ></Text>
       </Text>
     </HeaderMenuItem>
-    <HeaderMenuItem to={'https://github.com/jozsefm/fullctxsoftware'}><Text as='a' display='flex' target='_blank'>{isMobile && <ChevronRightIcon />}<Icon as={BsGithub} mr='8px' fontSize='20px' /> GitHub</Text></HeaderMenuItem>
+    <HeaderMenuItem to={'https://github.com/jozsefm/fullctxsoftware'} target='_blank'><Text as='span' display='flex'>{isMobile && <ChevronRightIcon />}<Icon as={BsGithub} mr='8px' fontSize='20px' /> GitHub</Text></HeaderMenuItem>
     {!isMobile && !bookView && (<>
       <HeaderMenuItem to={'/book'} isLast>
         <Button
@@ -300,12 +299,12 @@ const Header = (props) => {
               <Divider mb='4' borderColor='#adb7bb' opacity='1'/>
               <NextLink href='/faq' passHref>
                 <Link display='flex' justifyContent='flex-start' alignItems='center' onClick={toggleMenu} mb='4'>
-                  <Text as='a' fontStyle='italic'>{isMobile && <ChevronRightIcon />}FAQ</Text>
+                  <Text as='span' fontStyle='italic'>{isMobile && <ChevronRightIcon />}FAQ</Text>
                 </Link>
               </NextLink>
               <NextLink href='/support' passHref>
                 <Link display='flex' justifyContent='flex-start' alignItems='center' onClick={toggleMenu}>
-                  <Text as='a' fontStyle='italic'>{isMobile && <ChevronRightIcon />}Support</Text>
+                  <Text as='span' fontStyle='italic'>{isMobile && <ChevronRightIcon />}Support</Text>
                 </Link>
               </NextLink>
             </Flex>

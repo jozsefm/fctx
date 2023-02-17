@@ -1,8 +1,8 @@
-import { ListItem, Flex, UnorderedList, Image as ChakraImage } from '@chakra-ui/react'
+import { Flex, Image as ChakraImage, ListItem } from '@chakra-ui/react'
 import { Paragraph, PostList } from 'components/blog/PostElements'
-import Image from 'next/image'
+import { Code, ExternalLink, ImageContribution, ImageWrapper, SubScore } from 'components/reviews/common'
 import { stage6score } from 'constants/scores/remix'
-import { Code, ExternalLink, ImageContribution, ImageWrapper, SubScore, ulMr } from 'components/reviews/common'
+import Image from 'next/legacy/image'
 import { remixUpdates } from './updates'
 
 export default function Software() {

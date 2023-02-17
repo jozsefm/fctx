@@ -371,7 +371,7 @@ export default function BelowFold2() {
             _focus={AlternateStartStyle}
             leftIcon={<Icon as={IoBookOutline} fontSize='1.8rem' />}
           >
-            <Link href='/book' as={NextLink} passHref><Text as='a' h='100%' w='100%' pl='30px !important' fontSize='md'>Book (for free)</Text></Link>
+            <Link href='/book' as={NextLink} passHref><Text as='span' h='100%' w='100%' pl='30px !important' fontSize='md'>Book (for free)</Text></Link>
           </LinkButton>
           <Text textAlign='center' fontSize='1.1rem' color='#000000' lineHeight='40px' w='100%' minW='24px'>
             &nbsp;
@@ -394,7 +394,7 @@ export default function BelowFold2() {
             _active={AlternateActiveStyle}
             leftIcon={<Icon as={IoMapOutline} fontSize='1.8rem' />}
           >
-            <Link href='/code-to-money-roadmap' as={NextLink} passHref><Text as='a' h='100%' w='100%' pl='30px !important' fontSize='md'>Roadmap</Text></Link>
+            <Link href='/code-to-money-roadmap' as={NextLink} passHref><Text as='span' h='100%' w='100%' pl='30px !important' fontSize='md'>Roadmap</Text></Link>
           </LinkButton>
         </Flex>
         <Flex w='100%' maxW='1200px' direction='column' mt='' justify='center' align='center' mb='110px'>

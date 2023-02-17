@@ -67,7 +67,7 @@ export default function RelatedContent({ suggestions, ...rest }) {
           h='124px'
         >
           <LinkOverlay as={NextLink} textDecoration='none' _hover={linkHoverStyle} href={url} color='black'>
-            <Flex as='a' _hover={contentLinkHoverStyle} direction='column' justify='space-between' height='100%'>
+            <Flex _hover={contentLinkHoverStyle} direction='column' justify='space-between' height='100%'>
               <Heading marginBottom='1' lineHeight='1.2' size='md' textAlign='start'>
                   {title}
               </Heading>

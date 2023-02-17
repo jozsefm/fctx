@@ -30,9 +30,9 @@ export const InternalLink = ({children, href, newTab = false, color='rgb(86, 134
     href={href}
     as={NextLink}
     passHref
+    target={newTab ? '_blank' : null}
   ><Text
-      as='a'
-      target={newTab ? '_blank' : null}
+      as='span'
       color={color}
       _hover={linkHoverStyle}
       transition={linkTransition}

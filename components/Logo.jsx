@@ -1,7 +1,7 @@
-import Image from 'next/image'
-import { Flex, Text, Icon, Box, LinkBox, LinkOverlay } from '@chakra-ui/react'
-import { useContext } from 'react'
+import { Box, LinkBox, LinkOverlay, Text } from '@chakra-ui/react'
 import { MobileContext } from 'contexts/MobileProvider'
+import Image from 'next/legacy/image'
+import { useContext } from 'react'
 // import Svg from 'public/img/fullctx-round.svg'
 
 const logoWidths = { sm: '300px' }

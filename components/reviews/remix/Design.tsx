@@ -1,8 +1,8 @@
 import { Flex, Image as ChakraImage } from '@chakra-ui/react'
 import { Paragraph, Quote } from 'components/blog/PostElements'
-import Image from 'next/image'
-import { stage5score } from 'constants/scores/remix'
 import { ExternalLink, ImageContribution, ImageWrapper, SubScore } from 'components/reviews/common'
+import { stage5score } from 'constants/scores/remix'
+import Image from 'next/legacy/image'
 import { remixUpdates } from './updates'
 
 export default function Design() {

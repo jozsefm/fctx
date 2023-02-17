@@ -1,8 +1,8 @@
 import { Flex, Image as ChakraImage } from '@chakra-ui/react'
 import { Paragraph } from 'components/blog/PostElements'
-import Image from 'next/image'
-import { stage4score } from 'constants/scores/remix'
 import { ExternalLink, ImageContribution, ImageWrapper, SubScore } from 'components/reviews/common'
+import { stage4score } from 'constants/scores/remix'
+import Image from 'next/legacy/image'
 
 export default function OrgProc() {
   return (

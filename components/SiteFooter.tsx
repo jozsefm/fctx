@@ -1,11 +1,11 @@
-import { Flex, Icon, Text, Link } from '@chakra-ui/react'
+import { Flex, Icon, Link, Text } from '@chakra-ui/react'
+import { FlexGrid } from 'components/FlexGrid'
 import { footerHeight, footerTop } from 'constants/footer'
+import NextLink from 'next/link'
 import { BiSupport } from 'react-icons/bi'
 import { FaReddit } from 'react-icons/fa'
-import { IoLogoTwitter, IoLogoYoutube } from 'react-icons/io'
+import { IoLogoTwitter } from 'react-icons/io'
 import { RiQuestionAnswerLine } from 'react-icons/ri'
-import { FlexGrid } from 'components/FlexGrid'
-import NextLink from 'next/link'
 
 const wrapperDirection = ['column', 'column', 'row'] as any
 const footerSectionsHeight = ['100%', '100%', footerHeight[2], footerHeight[3]]
@@ -43,19 +43,19 @@ export const SiteFooter = () => {
           <Text fontSize='1.25rem'>Find me on</Text>
           <Flex w='100%' flexDir='row' justifyContent='center' mt={midMT} mb={midMb} fontSize='0.8rem'>
             {/* <Link href='https://www.youtube.com/channel/UCjcvSZktdzlQPvSk-gIPiMw' as={NextLink} passHref mb='10px'>
-              <Text as='a' fontSize='1rem' display='flex' alignItems='center' target='_blank'>
+              <Text as='span' fontSize='1rem' display='flex' alignItems='center' target='_blank'>
                 <Text fontSize='1.25rem'>YouTube</Text>
                 <Icon as={IoLogoYoutube} color='#FF0000' fontSize='1.75rem' mr='15px' ml='5px' filter='saturate(70%)' />
               </Text>
             </Link> */}
-            <Link href='https://twitter.com/fullctxdev' as={NextLink} passHref mb='10px'>
-              <Text as='a' fontSize='1rem' display='flex' alignItems='center' target='_blank'>
+            <Link href='https://twitter.com/fullctxdev' as={NextLink} passHref mb='10px' target='_blank'>
+              <Text as='span' fontSize='1rem' display='flex' alignItems='center'>
                 <Text fontSize='1.25rem'>Twitter</Text>
                 <Icon as={IoLogoTwitter} color='rgb(29, 161, 242)' fontSize='1.75rem' mr='15px' ml='5px' filter='saturate(70%)' />
               </Text>
             </Link>
-            <Link href='https://www.reddit.com/r/fullcontextdev' as={NextLink} passHref mb='10px'>
-              <Text as='a' fontSize='1rem' display='flex' alignItems='center' target='_blank'>
+            <Link href='https://www.reddit.com/r/fullcontextdev' as={NextLink} passHref mb='10px' target='_blank'>
+              <Text as='span' fontSize='1rem' display='flex' alignItems='center'>
                 <Text fontSize='1.25rem'>Reddit</Text>
                 <Icon as={FaReddit} color='#FF4500' fontSize='1.75rem' mr='15px' ml='5px' filter='saturate(70%)' />
               </Text>
@@ -63,20 +63,20 @@ export const SiteFooter = () => {
           </Flex>
         </Flex>
         <FlexGrid w='100%' mb='12px' fontSize='0.8rem' p={linksP} align='center' textAlign='center' gap='10'>
-          <Link href={'/legal/tos'} as={NextLink} passHref><Text as='a'>Terms of Service</Text></Link>
+          <Link href={'/legal/tos'} as={NextLink} passHref><Text as='span'>Terms of Service</Text></Link>
           <Text>|</Text>
-          <Link href={'/legal/privacy'} as={NextLink} passHref><Text as='a'>Privacy Policy</Text></Link>
+          <Link href={'/legal/privacy'} as={NextLink} passHref><Text as='span'>Privacy Policy</Text></Link>
           <Text>|</Text>
-          <Link href={'/legal'} as={NextLink} passHref><Text as='a'>Other Legal</Text></Link>
+          <Link href={'/legal'} as={NextLink} passHref><Text as='span'>Other Legal</Text></Link>
         </FlexGrid>
       </Flex>
       <Flex w={footerSectionWidth3} h={footerSectionsHeight} direction='column' justify='center' align='center'>
         <Flex w='auto' direction='column' justify='center' align={thirdColAlign} color='#515151' lineHeight='1.75rem' sx={footerSx}>
           <Flex mb='10px'>
-            <Link href={'/faq'} as={NextLink} passHref mb='10px'><Text as='a' fontSize='1rem'><Icon as={RiQuestionAnswerLine} fontSize='1.75rem' mr='5px' />FAQ</Text></Link>
+            <Link href={'/faq'} as={NextLink} passHref mb='10px'><Text as='span' fontSize='1rem'><Icon as={RiQuestionAnswerLine} fontSize='1.75rem' mr='5px' />FAQ</Text></Link>
           </Flex>
           <Flex>
-            <Link href={'/support'} as={NextLink} passHref mb='10px'><Text as='a' fontSize='1rem'><Icon as={BiSupport} fontSize='1.75rem' mr='5px' />CONTACT SUPPORT</Text></Link>
+            <Link href={'/support'} as={NextLink} passHref mb='10px'><Text as='span' fontSize='1rem'><Icon as={BiSupport} fontSize='1.75rem' mr='5px' />CONTACT SUPPORT</Text></Link>
           </Flex>
         </Flex>
       </Flex>

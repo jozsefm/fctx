@@ -2,7 +2,7 @@ import { chakra, Flex, Image as ChakraImage, Img, Link, Text } from '@chakra-ui/
 import { Paragraph } from 'components/blog/PostElements'
 import { BusinessIdeaDescription, Code, ExternalLink, ImageContribution, ImageWrapper, linkHoverStyle, linkTransition, SubScore } from 'components/reviews/common'
 import { stage1score } from 'constants/scores/next'
-import Image from 'next/image'
+import Image from 'next/legacy/image'
 import Zoom from 'react-medium-image-zoom'
 import 'react-medium-image-zoom/dist/styles.css'
 
@@ -10,7 +10,7 @@ export default function BusinessIdea() {
   return (
     <>
       <ImageWrapper>
-        <Image priority layout='fill' width='auto' src='/img/blog/remix/idea2.jpg' objectFit='cover' objectPosition='0 57%' alt='Blurred out image of glass-front skyscrapers towering over the viewer'/>
+        <Image priority layout='fill' src='/img/blog/remix/idea2.jpg' objectFit='cover' objectPosition='0 57%' alt='Blurred out image of glass-front skyscrapers towering over the viewer'/>
         <Flex pos='relative' zIndex='2' margin='0 auto' align='center'>
           <ChakraImage className='svg' width='90px' height='90px' src='/img/blog/remix/idea.svg' alt='Drawing of a man in business suite with a lightbulb over the head to represent a business idea.' />
         </Flex>

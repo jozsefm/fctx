@@ -2,7 +2,7 @@ import { Flex, Image as ChakraImage } from '@chakra-ui/react'
 import { Paragraph } from 'components/blog/PostElements'
 import { ExternalLink, FeedbackDescription, ImageContribution, ImageWrapper, SubScore } from 'components/reviews/common'
 import { stage10score } from 'constants/scores/next'
-import Image from 'next/image'
+import Image from 'next/legacy/image'
 
 export default function Feedback() {
   return (

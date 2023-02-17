@@ -2,7 +2,7 @@ import { Flex, Image as ChakraImage, ListItem, Text } from '@chakra-ui/react'
 import { Paragraph, PostList, Quote } from 'components/blog/PostElements'
 import { Code, ExternalLink, ImageContribution, ImageWrapper, ImplementationDescription, InternalLink, SubScore } from 'components/reviews/common'
 import { stage7score } from 'constants/scores/next'
-import Image from 'next/image'
+import Image from 'next/legacy/image'
 
 export default function Implementation() {
   return (
@@ -95,7 +95,7 @@ export default function Implementation() {
       <Paragraph minorNext id='builtin-features'>
         <b>Built-in features</b>: What kind of pre-made functionalities does Next.js provide to help speeding up development?
         On the framework level, you have support for optimizing image delivery
-        with <ExternalLink href='https://nextjs.org/docs/api-reference/next/image'>next/image</ExternalLink> and for optimizing
+        with <ExternalLink href='https://nextjs.org/docs/api-reference/next/legacy/image'>next/legacy/image</ExternalLink> and for optimizing
         script loading behavior through <ExternalLink href='https://nextjs.org/docs/api-reference/next/script'>next/script</ExternalLink>.
         We already mentioned that you can easily build AMP pages
         using the <ExternalLink href='https://nextjs.org/docs/advanced-features/amp-support/introduction'>next/amp</ExternalLink> module.

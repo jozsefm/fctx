@@ -2,7 +2,7 @@ import { Flex, Image as ChakraImage } from '@chakra-ui/react'
 import { Paragraph, Quote } from 'components/blog/PostElements'
 import { Code, ExternalLink, ImageContribution, ImageWrapper, SubScore } from 'components/reviews/common'
 import { stage3score } from 'constants/scores/remix'
-import Image from 'next/image'
+import Image from 'next/legacy/image'
 
 export default function Product() {
   return (

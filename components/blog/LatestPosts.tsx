@@ -44,7 +44,7 @@ export const LatestPosts = ({ ...props }) => {
         {posts.map(({ title, link, img }) => (
           <Flex mb='12px' key={link}>
             <Link href={link} as={NextLink} passHref>
-              <Text as='a' lineHeight='1.1rem' fontSize='0.9rem'>
+              <Text as='span' lineHeight='1.1rem' fontSize='0.9rem'>
                 <Flex align='flex-start'>
                   <Flex p='0.2rem' bg='#32b997' borderRadius='lg' maxW='62px' w='100%' mr='5px' align='center' justify='center' >
                     <Image borderRadius='md' w='calc(32px * 1.7)' h='calc(18px * 1.7)' src={img} pos='relative' left='-0.5px'/>

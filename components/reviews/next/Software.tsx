@@ -2,7 +2,7 @@ import { chakra, Flex, Image as ChakraImage, Img, Link, ListItem, Text } from '@
 import { Paragraph, PostList, Quote } from 'components/blog/PostElements'
 import { Code, ExternalLink, ImageContribution, ImageWrapper, linkHoverStyle, linkTransition, SoftwareDescription, SubScore } from 'components/reviews/common'
 import { stage6score } from 'constants/scores/next'
-import Image from 'next/image'
+import Image from 'next/legacy/image'
 import Zoom from 'react-medium-image-zoom'
 import 'react-medium-image-zoom/dist/styles.css'
 

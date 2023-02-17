@@ -1,38 +1,15 @@
-import { Ref, useCallback, useRef, useState } from 'react'
-import styled from '@emotion/styled'
 import {
-  ModalContent,
-  ModalHeader,
-  ModalFooter,
-  ModalBody,
-  ModalCloseButton,
-  HStack,
-  VStack,
-  Text,
-  Heading,
-  FormControl,
-  InputGroup,
-  InputLeftElement,
-  Icon,
-  Input,
-  FormErrorMessage,
-  Button,
-  RadioGroup,
-  Radio,
-  Stack,
-  Flex,
-  useBreakpointValue,
-  Box,
-  Tooltip
+    Button, Flex, FormControl, FormErrorMessage, Heading, HStack, Icon,
+    Input, InputGroup,
+    InputLeftElement, ModalBody,
+    ModalCloseButton, ModalFooter, ModalHeader, Text, VStack
 } from '@chakra-ui/react'
-import Image from 'next/image'
-import { BsAt, BsBuilding } from 'react-icons/bs'
+import { TextButtonsActiveStyles, TextButtonsFocusStyles, TextButtonsHoverStyles } from 'elements/Button'
+import Image from 'next/legacy/image'
+import { Ref, useCallback, useRef } from 'react'
+import { BsAt } from 'react-icons/bs'
 import { ModalViews } from '../../constants/singInModal'
 import { useEmailValidation } from '../../hooks/useEmailValidation'
-import { AdminCheckbox } from 'elements/AdminCheckbox'
-import { VscOrganization } from 'react-icons/vsc'
-import { InfoOutlineIcon } from '@chakra-ui/icons'
-import { TextButtonsActiveStyles, TextButtonsFocusStyles, TextButtonsHoverStyles } from 'elements/Button'
 
 const SendButtonHoverStyles = {
   bg: [

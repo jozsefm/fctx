@@ -2,7 +2,7 @@ import { Box, Flex, Image as ChakraImage, ListItem, Text } from '@chakra-ui/reac
 import { Paragraph, PostList, Quote } from 'components/blog/PostElements'
 import { DeliveryDescription, ExternalLink, ImageContribution, ImageWrapper, SubScore } from 'components/reviews/common'
 import { stage8score } from 'constants/scores/next'
-import Image from 'next/image'
+import Image from 'next/legacy/image'
 
 export default function Delivery() {
   return (

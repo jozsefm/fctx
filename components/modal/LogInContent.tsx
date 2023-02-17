@@ -1,38 +1,24 @@
-import styled from '@emotion/styled'
-import {
-  ModalHeader,
-  ModalFooter,
-  ModalBody,
-  ModalCloseButton,
-  HStack,
-  VStack,
-  Text,
-  Heading,
-  FormControl,
-  InputGroup,
-  InputLeftElement,
-  Icon,
-  Input,
-  FormErrorMessage,
-  Button,
-  Box,
-  Tooltip,
-  useBreakpointValue,
-  Flex,
-} from '@chakra-ui/react'
-import Image from 'next/image'
 import { InfoOutlineIcon } from '@chakra-ui/icons'
-import { Ref, useCallback, useRef, useState, useContext, useEffect } from 'react'
+import {
+    Box, Button, Flex, FormControl, FormErrorMessage, Heading, HStack, Icon,
+    Input, InputGroup,
+    InputLeftElement, ModalBody,
+    ModalCloseButton, ModalFooter, ModalHeader, Text, Tooltip,
+    useBreakpointValue, VStack
+} from '@chakra-ui/react'
+import styled from '@emotion/styled'
 import { ModalViews } from 'constants/singInModal'
-import { login } from 'lib/services/sessionClientService'
 import { UserContext } from 'contexts/UserProvider'
-import { SESSION_ERROR, statusMap } from 'lib/services/sessionResponseHelper'
 import { AdminCheckbox } from 'elements/AdminCheckbox'
 import { TextButtonsActiveStyles, TextButtonsFocusStyles, TextButtonsHoverStyles } from 'elements/Button'
-import { useRouter } from 'next/router'
-import { HiLink } from 'react-icons/hi'
-import { FiCheckCircle } from 'react-icons/fi'
 import { deleteHash, getHash, storeHash } from 'lib/client/localStorage'
+import { login } from 'lib/services/sessionClientService'
+import { SESSION_ERROR, statusMap } from 'lib/services/sessionResponseHelper'
+import Image from 'next/legacy/image'
+import { useRouter } from 'next/router'
+import { Ref, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { FiCheckCircle } from 'react-icons/fi'
+import { HiLink } from 'react-icons/hi'
 
 const SendButtonHoverStyles = {
   bg: [
