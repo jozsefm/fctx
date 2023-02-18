@@ -1,11 +1,11 @@
-import { PageProps } from 'lib/notion/types'
-import { ChevronRightIcon, ChevronLeftIcon } from '@chakra-ui/icons'
+import { ChevronLeftIcon, ChevronRightIcon } from '@chakra-ui/icons'
+import { Flex } from '@chakra-ui/react'
 import styled from '@emotion/styled'
+import { Feedback } from 'components/Feedback'
+import { MobileContext } from 'contexts/MobileProvider'
+import { PageProps } from 'lib/notion/types'
 import NextLink from 'next/link'
 import { useContext } from 'react'
-import { MobileContext } from 'contexts/MobileProvider'
-import { Feedback } from 'components/Feedback'
-import { Flex } from '@chakra-ui/react'
 
 const StyledFooter = styled.footer`
   width: var(--notion-max-width);
@@ -20,7 +20,7 @@ const StyledFooter = styled.footer`
   }
 `
 
-const NavigationBox: any = styled.a`
+const NavigationBox: any = styled.span`
   padding: ${({ pd }: {pd: string}) => pd};
   border-radius: 10px;
   display: flex;

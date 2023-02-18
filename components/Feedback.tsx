@@ -154,14 +154,14 @@ export const Feedback = ({ chapter, loggedIn = false, footer = false }) => {
             display='inline-block'
             mr='10px'
           ></Link>}
-          <Link href='https://twitter.com/fullctxdev' as={NextLink} passHref mb='10px'>
-            <Text as='a' fontSize='1rem' display='flex' alignItems='center' target='_blank' minW='99px'>
+          <Link href='https://twitter.com/fullctxdev' as={NextLink} target='_blank' passHref mb='10px'>
+            <Text as='span' fontSize='1rem' display='flex' alignItems='center'  minW='99px'>
               <Icon as={IoLogoTwitter} color='rgb(29, 161, 242)' fontSize='1.5rem' mr='5px' ml='5px' filter='saturate(70%)' />
               <Text fontSize='1rem' mr='10px'>Twitter</Text>
             </Text>
           </Link>
-          <Link href='https://www.reddit.com/r/fullcontextdev' as={NextLink} passHref mb='10px'>
-            <Text as='a' fontSize='1rem' display='flex' alignItems='center' target='_blank' minW='99px'>
+          <Link href='https://www.reddit.com/r/fullcontextdev' as={NextLink} target='_blank' passHref mb='10px'>
+            <Text as='span' fontSize='1rem' display='flex' alignItems='center' minW='99px'>
               <Icon as={FaReddit} color='#FF4500' fontSize='1.5rem' mr='5px' ml='5px' filter='saturate(70%)' />
               <Text fontSize='1rem' mr='10px'>Reddit</Text>
             </Text>

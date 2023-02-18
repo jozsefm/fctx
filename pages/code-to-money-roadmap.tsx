@@ -232,7 +232,7 @@ export default function CodeToMoneyTool() {
       },
     )
 
-    setImpact(({...props}) => <Impact {...props} />)
+    setImpact((props) => <Impact {...(props ? props : {})} />)
 
     const Strategy = dynamic(
       () => import('../components/codetomoney/Strategy'),
@@ -243,7 +243,7 @@ export default function CodeToMoneyTool() {
       },
     )
 
-    setStrategy((props = {}) => <Strategy {...props}/>)
+    setStrategy((props = {}) => <Strategy {...(props ? props : {})}/>)
 
     const OrgProc = dynamic(
       () => import('../components/codetomoney/OrgProc'),

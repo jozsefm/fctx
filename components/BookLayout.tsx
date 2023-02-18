@@ -301,7 +301,7 @@ const AsideWrapper = styled.div`
   }
 `
 
-const TOCLink = styled.a`
+const TOCLink = styled.span`
   display: inline-block;
   width: 230px;
   &:focus, &:active {
