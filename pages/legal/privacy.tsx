@@ -623,7 +623,7 @@ export default function PrivacyPolicy() {
           <UnorderedList m='0' mb='20px' p='0 10px 0 20px' w={textW90}>
             <ListItem>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
-                Derék utca 77. 3./7., 4031, Debrecen, Hajdú-Bihar Megye, Hungary
+                Füredi út 71/B. 10./43., 4027, Debrecen, Hajdú-Bihar Megye, Hungary
               </Text>
             </ListItem>
           </UnorderedList>

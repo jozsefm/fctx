@@ -35,7 +35,7 @@ export const SiteFooter = () => {
   >
     <Flex flexDirection={wrapperDirection} w='100%' h='100%'>
       <Flex w={footerSectionWidth1} h={footerSectionsHeight} flexDir='column' justifyContent='center' alignItems='center' color='#515151' textAlign='center'>
-        <Text>© 2021 - 2022 All Rights Reserved</Text>
+        <Text>© 2021 - 2023 All Rights Reserved</Text>
         <Text>József Miskolczy</Text>
       </Flex>
       <Flex w={footerSectionWidth2} h={footerSectionsHeight} flexDir='column' justifyContent='space-evenly' color='#515151'>
