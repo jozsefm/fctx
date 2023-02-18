@@ -1,8 +1,8 @@
-import { Flex, Text, Icon, Link } from '@chakra-ui/react'
-import Head from 'components/Head'
-import { ImDrawer } from 'react-icons/im'
 import { ExternalLinkIcon } from '@chakra-ui/icons'
+import { Flex, Icon, Link, Text } from '@chakra-ui/react'
+import Head from 'components/Head'
 import NextLink from 'next/link'
+import { ImDrawer } from 'react-icons/im'
 
 const titleM = { base: '60px auto 25px auto' }
 const sloganFontSize = { base: '1.2rem', md: '1.5rem' }
@@ -54,7 +54,7 @@ export default function Legal() {
 
         <Flex maxW='620px' direction='column' align='center' mb='100px'>
           <Link href='/legal/tos' passHref as={NextLink}>
-            <Text as='a' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='10px' w={textW80} minW='265px' pos='relative'>
+            <Text as='span' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='10px' w={textW80} minW='265px' pos='relative'>
               Terms of Service <ExternalLinkIcon pos='relative' top='-2px'/>
             </Text>
           </Link>
@@ -62,7 +62,7 @@ export default function Legal() {
             The general terms and conditions that form our legal relationship with the users of our services.
           </Text>
           <Link href='/legal/privacy' passHref as={NextLink}>
-            <Text as='a' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='10px' w={textW80} minW='265px' pos='relative'>
+            <Text as='span' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='10px' w={textW80} minW='265px' pos='relative'>
               Privacy Policy <ExternalLinkIcon pos='relative' top='-2px'/>
             </Text>
           </Link>
@@ -70,7 +70,7 @@ export default function Legal() {
             This document describes our practicies of handling your perpsonal data that you provide while using our services.
           </Text>
           <Link href='/legal/data' passHref as={NextLink}>
-            <Text as='a' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='10px' w={textW80} minW='265px' pos='relative'>
+            <Text as='span' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='10px' w={textW80} minW='265px' pos='relative'>
               Data Protection Agreement <ExternalLinkIcon pos='relative' top='-2px'/>
             </Text>
           </Link>
@@ -79,7 +79,7 @@ export default function Legal() {
             I take to protect your information and provide you the rigths ensured by these laws.
           </Text>
           <Link href='/legal/subprocessors' passHref as={NextLink}>
-            <Text as='a' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='10px' w={textW80} minW='265px' pos='relative'>
+            <Text as='span' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='10px' w={textW80} minW='265px' pos='relative'>
               Subprocessors & Cookies <ExternalLinkIcon pos='relative' top='-2px'/>
             </Text>
           </Link>
@@ -88,7 +88,7 @@ export default function Legal() {
             I also describe our use of cookies.
           </Text>
           <Link href='/legal/ccpa' passHref as={NextLink}>
-            <Text as='a' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='10px' w={textW80} minW='265px' pos='relative'>
+            <Text as='span' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='10px' w={textW80} minW='265px' pos='relative'>
               Notice about the California Consumer Privacy Act <ExternalLinkIcon pos='relative' top='-2px'/>
             </Text>
           </Link>

@@ -1,8 +1,6 @@
 import {
-  Box,
-  Link,
-  Text,
-  Flex
+  Box, Flex, Link,
+  Text
 } from '@chakra-ui/react'
 import NextLink from 'next/link'
 import { useCallback, useState } from 'react'
@@ -13,9 +11,10 @@ export const CustomLink = ({ children, to = '', target = null, b = null, h = nul
   const onLeave = useCallback(() => setHovering(false), [])
 
   return (!button
-    ? <Link href={to} as={NextLink} passHref>
-        <Flex target={target} as='a' cursor='pointer' pos='relative' display='inline-flex' onMouseEnter={onEnter} onMouseLeave={onLeave} {...rest}>
+    ? <Link href={to} as={NextLink} passHref target={target}>
+        <Flex as='span' cursor='pointer' pos='relative' display='inline-flex' onMouseEnter={onEnter} onMouseLeave={onLeave} {...rest}>
           <Box
+            as='span'
             pos='absolute'
             display='inline-block'
             bottom={`${b ? b : '15'}%`}
@@ -26,7 +25,7 @@ export const CustomLink = ({ children, to = '', target = null, b = null, h = nul
             opacity='0.4'
             transition='height 150ms ease-in-out'
           />
-          <Text color={color}>{children}</Text>
+          <Text as='span' display='block' color={color}>{children}</Text>
         </Flex>
       </Link>
     : 

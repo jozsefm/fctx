@@ -1,8 +1,8 @@
-import { Flex, Text, Icon, Divider, OrderedList, ListItem, UnorderedList } from '@chakra-ui/react'
-import Head from 'components/Head'
-import { CustomLink } from 'components/CustomLink'
-import { MdVerifiedUser } from 'react-icons/md'
+import { Divider, Flex, Icon, ListItem, OrderedList, Text, UnorderedList } from '@chakra-ui/react'
 import styled from '@emotion/styled'
+import { CustomLink } from 'components/CustomLink'
+import Head from 'components/Head'
+import { MdVerifiedUser } from 'react-icons/md'
 
 const secondaryHeaderFs = { base: '1.1rem', md: '18px' }
 const titleM = { base: '30px auto 25px auto', md: '60px auto 25px auto' }
@@ -80,7 +80,7 @@ export default function PrivacyPolicy() {
 
         <Flex maxW='680px' direction='column' align='center' mb='100px'>
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='info-collection' pos='absolute' top='-80px'/>
+            <Flex as='span' id='info-collection' pos='absolute' top='-80px'/>
             What information Full Context Development collects
           </Text>
           <Divider mb='30px' borderColor='gray'/>
@@ -104,7 +104,7 @@ export default function PrivacyPolicy() {
           <OrderedList m='0' mb='50px' p='0 10px 0 20px' w={textW90}>
             <ListItem>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
-                <Flex id='reg-info' pos='absolute' top='-80px'/>
+                <Flex as='span' id='reg-info' pos='absolute' top='-80px'/>
                 Registration information
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
@@ -117,7 +117,7 @@ export default function PrivacyPolicy() {
             </ListItem>
             <ListItem>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
-                <Flex id='payment-info' pos='absolute' top='-80px'/>
+                <Flex as='span' id='payment-info' pos='absolute' top='-80px'/>
                 Payment information
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
@@ -130,7 +130,7 @@ export default function PrivacyPolicy() {
             </ListItem>
             <ListItem>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
-                <Flex id='profile-info' pos='absolute' top='-80px'/>
+                <Flex as='span' id='profile-info' pos='absolute' top='-80px'/>
                 Profile information
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px'>
@@ -148,7 +148,7 @@ export default function PrivacyPolicy() {
           <OrderedList m='0' mb='50px' p='0 10px 0 20px' w={textW90}>
             <ListItem>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
-                <Flex id='transaction-info' pos='absolute' top='-80px'/>
+                <Flex as='span' id='transaction-info' pos='absolute' top='-80px'/>
                 Transactional information
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
@@ -158,7 +158,7 @@ export default function PrivacyPolicy() {
             </ListItem>
             <ListItem>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
-                <Flex id='usage-info' pos='absolute' top='-80px'/>
+                <Flex as='span' id='usage-info' pos='absolute' top='-80px'/>
                 Usage information
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
@@ -171,7 +171,7 @@ export default function PrivacyPolicy() {
             </ListItem>
             <ListItem>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
-                <Flex id='cookie-info' pos='absolute' top='-80px'/>
+                <Flex as='span' id='cookie-info' pos='absolute' top='-80px'/>
                 Cookies
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
@@ -181,7 +181,7 @@ export default function PrivacyPolicy() {
             </ListItem>
             <ListItem>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
-                <Flex id='device-info' pos='absolute' top='-80px'/>
+                <Flex as='span' id='device-info' pos='absolute' top='-80px'/>
                 Device information
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
@@ -193,7 +193,7 @@ export default function PrivacyPolicy() {
           </OrderedList>
 
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='not-collect' pos='absolute' top='-80px'/>
+            <Flex as='span' id='not-collect' pos='absolute' top='-80px'/>
             What information Full Context Development does not collect
           </Text>
           <Divider mb='30px' borderColor='gray'/>
@@ -219,7 +219,7 @@ export default function PrivacyPolicy() {
           </Text>
 
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='use' pos='absolute' top='-80px'/>
+            <Flex as='span' id='use' pos='absolute' top='-80px'/>
             How Full Context Development uses your information
           </Text>
           <Divider mb='30px' borderColor='gray'/>
@@ -352,7 +352,7 @@ export default function PrivacyPolicy() {
           </UnorderedList>
 
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='share' pos='absolute' top='-80px'/>
+            <Flex as='span' id='share' pos='absolute' top='-80px'/>
             How we share the information we collect
           </Text>
           <Divider mb='30px' borderColor='gray'/>
@@ -427,7 +427,7 @@ export default function PrivacyPolicy() {
           </Text>
 
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='other' pos='absolute' top='-80px'/>
+            <Flex as='span' id='other' pos='absolute' top='-80px'/>
             Other important information
           </Text>
           <Divider mb='30px' borderColor='gray'/>
@@ -469,7 +469,7 @@ export default function PrivacyPolicy() {
           </Text>
 
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='other' pos='absolute' top='-80px'/>
+            <Flex as='span' id='other' pos='absolute' top='-80px'/>
             How you can access and control the information we collect
           </Text>
           <Divider mb='30px' borderColor='gray'/>
@@ -518,7 +518,7 @@ export default function PrivacyPolicy() {
           </Text>
 
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='cookie-tracking' pos='absolute' top='-80px'/>
+            <Flex as='span' id='cookie-tracking' pos='absolute' top='-80px'/>
             Our use of cookies and tracking
           </Text>
           <Divider mb='30px' borderColor='gray'/>
@@ -561,7 +561,7 @@ export default function PrivacyPolicy() {
           </Text>
 
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='security' pos='absolute' top='-80px'/>
+            <Flex as='span' id='security' pos='absolute' top='-80px'/>
             How Full Context Development secures your information
           </Text>
           <Divider mb='30px' borderColor='gray'/>
@@ -608,7 +608,7 @@ export default function PrivacyPolicy() {
           </Text>
 
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='global' pos='absolute' top='-80px'/>
+            <Flex as='span' id='global' pos='absolute' top='-80px'/>
             Full Context Development's global privacy practices
           </Text>
           <Divider mb='30px' borderColor='gray'/>
@@ -667,7 +667,7 @@ export default function PrivacyPolicy() {
           </UnorderedList>
 
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='communication' pos='absolute' top='-80px'/>
+            <Flex as='span' id='communication' pos='absolute' top='-80px'/>
             How we communicate with you
           </Text>
           <Divider mb='30px' borderColor='gray'/>
@@ -691,7 +691,7 @@ export default function PrivacyPolicy() {
           </Text>
 
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='resolving' pos='absolute' top='-80px'/>
+            <Flex as='span' id='resolving' pos='absolute' top='-80px'/>
             Resolving complaints
           </Text>
           <Divider mb='30px' borderColor='gray'/>
@@ -711,7 +711,7 @@ export default function PrivacyPolicy() {
           </Text>
 
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='changes' pos='absolute' top='-80px'/>
+            <Flex as='span' id='changes' pos='absolute' top='-80px'/>
             Changes to our Privacy Statement
           </Text>
           <Divider mb='30px' borderColor='gray'/>
@@ -725,7 +725,7 @@ export default function PrivacyPolicy() {
           </Text>
 
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='license' pos='absolute' top='-80px'/>
+            <Flex as='span' id='license' pos='absolute' top='-80px'/>
             License
           </Text>
           <Divider mb='30px' borderColor='gray'/>
@@ -735,7 +735,7 @@ export default function PrivacyPolicy() {
           </Text>
           
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='license' pos='absolute' top='-80px'/>
+            <Flex as='span' id='license' pos='absolute' top='-80px'/>
             Contacting Full Context Development
           </Text>
           <Divider mb='30px' borderColor='gray'/>

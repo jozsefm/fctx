@@ -1,7 +1,7 @@
-import { Flex, Text, Icon, Divider, OrderedList, ListItem, UnorderedList } from '@chakra-ui/react'
+import { Divider, Flex, Icon, ListItem, OrderedList, Text, UnorderedList } from '@chakra-ui/react'
+import { CustomLink } from 'components/CustomLink'
 import Head from 'components/Head'
 import { CgFileDocument } from 'react-icons/cg'
-import { CustomLink } from 'components/CustomLink'
 
 const titleM = { base: '30px auto 25px auto', md: '60px auto 25px auto' }
 const sloganFontSize = { base: '1.2rem', md: '1.5rem' }
@@ -68,7 +68,7 @@ export default function TOS() {
         </Flex>
 
         <Flex maxW='680px' direction='column' align='center' mb='100px'>
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+          <Text as='div' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='definitions' pos='absolute' top='-80px'/>
             A. Definitions
           </Text>
@@ -147,7 +147,7 @@ export default function TOS() {
             </ListItem>
           </OrderedList>
 
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+          <Text as='div' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='account' pos='absolute' top='-80px'/>
             B. Account Terms
           </Text>
@@ -286,7 +286,7 @@ export default function TOS() {
             </ListItem>
           </OrderedList>
 
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+          <Text as='div' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='acceptable' pos='absolute' top='-80px'/>
             C. Acceptable Use
           </Text>
@@ -523,7 +523,7 @@ export default function TOS() {
             </ListItem>
           </OrderedList>
 
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+          <Text as='div' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='user-generated-content' pos='absolute' top='-80px'/>
             D. User-Generated Content
           </Text>
@@ -631,7 +631,7 @@ export default function TOS() {
             </ListItem>
           </OrderedList>
 
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+          <Text as='div' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='intellectual' pos='absolute' top='-80px'/>
             E. Intellectual Property Notice
           </Text>
@@ -673,7 +673,7 @@ export default function TOS() {
             </ListItem>
           </OrderedList>
 
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+          <Text as='div' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='purchase' pos='absolute' top='-80px'/>
             F. Purchase
           </Text>
@@ -746,7 +746,7 @@ export default function TOS() {
             </ListItem>
           </OrderedList>
 
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+          <Text as='div' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='cancelation' pos='absolute' top='-80px'/>
             G. Cancellation and Termination
           </Text>
@@ -814,7 +814,7 @@ export default function TOS() {
             </ListItem>
           </OrderedList>
 
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+          <Text as='div' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='disclaimer' pos='absolute' top='-80px'/>
             H. Disclaimer of Warranties
           </Text>
@@ -847,7 +847,7 @@ export default function TOS() {
             content or other material obtained from the Service.
           </Text>
 
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+          <Text as='div' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='liability' pos='absolute' top='-80px'/>
             I. Limitation of Liability
           </Text>
@@ -917,7 +917,7 @@ export default function TOS() {
             We will have no liability for any failure or delay due to matters beyond our reasonable control.
           </Text>
 
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+          <Text as='div' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='indemnification' pos='absolute' top='-80px'/>
             J. Release and Indemnification
           </Text>
@@ -948,7 +948,7 @@ export default function TOS() {
             and (3) provides to you all reasonable assistance, at your expense.
           </Text>
 
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+          <Text as='div' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='change' pos='absolute' top='-80px'/>
             K. Changes to These Terms
           </Text>
@@ -992,7 +992,7 @@ export default function TOS() {
             </ListItem>
           </OrderedList>
 
-          <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
+          <Text as='div' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
             <Flex id='misc' pos='absolute' top='-80px'/>
             L. Miscellaneous
           </Text>

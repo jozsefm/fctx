@@ -73,10 +73,10 @@ export const SiteFooter = () => {
       <Flex w={footerSectionWidth3} h={footerSectionsHeight} direction='column' justify='center' align='center'>
         <Flex w='auto' direction='column' justify='center' align={thirdColAlign} color='#515151' lineHeight='1.75rem' sx={footerSx}>
           <Flex mb='10px'>
-            <Link href={'/faq'} as={NextLink} passHref mb='10px'><Text as='span' fontSize='1rem'><Icon as={RiQuestionAnswerLine} fontSize='1.75rem' mr='5px' />FAQ</Text></Link>
+            <Link href={'/faq'} as={NextLink} passHref mb='10px'><Text as='span' display='flex' fontSize='1rem'><Icon as={RiQuestionAnswerLine} fontSize='1.75rem' mr='5px' />FAQ</Text></Link>
           </Flex>
           <Flex>
-            <Link href={'/support'} as={NextLink} passHref mb='10px'><Text as='span' fontSize='1rem'><Icon as={BiSupport} fontSize='1.75rem' mr='5px' />CONTACT SUPPORT</Text></Link>
+            <Link href={'/support'} as={NextLink} passHref mb='10px'><Text as='span' display='flex' fontSize='1rem'><Icon as={BiSupport} fontSize='1.75rem' mr='5px' />CONTACT SUPPORT</Text></Link>
           </Flex>
         </Flex>
       </Flex>

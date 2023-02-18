@@ -1,10 +1,9 @@
-import { Flex, Text, Icon, Divider, OrderedList, ListItem, UnorderedList, Table, Thead, Tr, Th, Td, Tbody } from '@chakra-ui/react'
-import Head from 'components/Head'
-import { CustomLink } from 'components/CustomLink'
+import { Divider, Flex, Icon, ListItem, OrderedList, Table, Tbody, Td, Text, Th, Thead, Tr, UnorderedList } from '@chakra-ui/react'
 import styled from '@emotion/styled'
+import { CustomLink } from 'components/CustomLink'
+import Head from 'components/Head'
 import { RiChatPrivateLine } from 'react-icons/ri'
 
-const secondaryHeaderFs = { base: '1.1rem', md: '18px' }
 const titleM = { base: '30px auto 25px auto', md: '60px auto 25px auto' }
 const sloganFontSize = { base: '1.2rem', md: '1.5rem' }
 const textW80 = { base: '80%', md: '100%' }
@@ -353,7 +352,7 @@ export default function CCPA() {
         </Flex>
 
         <Text maxW='680px' textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-          <Flex id='license' pos='absolute' top='-80px'/>
+          <Flex as='span' id='license' pos='absolute' top='-80px'/>
           License
         </Text>
         <Divider maxW='680px' mb='30px' borderColor='gray'/>

@@ -1,9 +1,8 @@
-import { Flex, Text, Icon, Divider, OrderedList, ListItem } from '@chakra-ui/react'
-import Head from 'components/Head'
-import { CustomLink } from 'components/CustomLink'
-import { AiOutlineDatabase } from 'react-icons/ai'
-import { css } from '@emotion/react'
+import { Divider, Flex, Icon, ListItem, OrderedList, Text } from '@chakra-ui/react'
 import styled from '@emotion/styled'
+import { CustomLink } from 'components/CustomLink'
+import Head from 'components/Head'
+import { AiOutlineDatabase } from 'react-icons/ai'
 
 const titleM = { base: '30px auto 25px auto', md: '60px auto 25px auto' }
 const sloganFontSize = { base: '1.2rem', md: '1.5rem' }
@@ -77,7 +76,7 @@ export default function DataProtectionAgreement() {
 
         <Flex maxW='680px' direction='column' align='center' mb='100px'>
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='intro' pos='absolute' top='-80px'/>
+            <Flex as='span' id='intro' pos='absolute' top='-80px'/>
             INTRODUCTION
           </Text>
           <Divider mb='30px' borderColor='gray'/>
@@ -95,7 +94,7 @@ export default function DataProtectionAgreement() {
           </Text>
 
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='not-collect' pos='absolute' top='-80px'/>
+            <Flex as='span' id='not-collect' pos='absolute' top='-80px'/>
             FULL CONTEXT DEVELOPMENT DATA PROTECTION
           </Text>
           <Divider mb='30px' borderColor='gray'/>
@@ -103,7 +102,7 @@ export default function DataProtectionAgreement() {
           <OrderedList m='0' mb='50px' p='0 10px 0 20px' w={textW90}>
             <ListItem>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
-                <Flex id='definitions' pos='absolute' top='-80px'/>
+                <Flex as='span' id='definitions' pos='absolute' top='-80px'/>
                 Definitions
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
@@ -158,11 +157,11 @@ export default function DataProtectionAgreement() {
             </ListItem>
             <ListItem>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
-                <Flex id='compliance' pos='absolute' top='-80px'/>
+                <Flex as='span' id='compliance' pos='absolute' top='-80px'/>
                 Status and Compliance.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='data-processing' pos='absolute' top='-80px'/>
+                <Flex as='span' id='data-processing' pos='absolute' top='-80px'/>
                 2.1 Data Processing
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
@@ -175,7 +174,7 @@ export default function DataProtectionAgreement() {
                 subprocessors may process data outside of the European Union.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='data-controllers' pos='absolute' top='-80px'/>
+                <Flex as='span' id='data-controllers' pos='absolute' top='-80px'/>
                 2.2 Data Controllers
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
@@ -183,7 +182,7 @@ export default function DataProtectionAgreement() {
                 Customer is a Controller only for the Customer Personal Data it transfers directly to Full Context Development.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='compliance' pos='absolute' top='-80px'/>
+                <Flex as='span' id='compliance' pos='absolute' top='-80px'/>
                 2.3 Full Context Development Compliance; Data Transfers
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
@@ -196,18 +195,18 @@ export default function DataProtectionAgreement() {
             </ListItem>
             <ListItem>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
-                <Flex id='data-protection' pos='absolute' top='-80px'/>
+                <Flex as='span' id='data-protection' pos='absolute' top='-80px'/>
                 Data Protection.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='data-processing' pos='absolute' top='-80px'/>
+                <Flex as='span' id='data-processing' pos='absolute' top='-80px'/>
                 3.1 Data Processing
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
                 Full Context Development will process and communicate the Protected Data only for Permitted Purposes, unless the Parties agree in writing to an expanded purpose.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='data-quality' pos='absolute' top='-80px'/>
+                <Flex as='span' id='data-quality' pos='absolute' top='-80px'/>
                 3.2 Data Quality and Proportionality.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
@@ -219,7 +218,7 @@ export default function DataProtectionAgreement() {
                 upload Sensitive Data to the Service, Customer must comply with Article 9 of the GDPR, or equivalent provisions in the Applicable Data Protection Laws.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='retention' pos='absolute' top='-80px'/>
+                <Flex as='span' id='retention' pos='absolute' top='-80px'/>
                 3.3 Data Retention and Deletion.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
@@ -231,7 +230,7 @@ export default function DataProtectionAgreement() {
                 in the Applicable Data Protection Laws and no other purpose, and Customer Personal Data remains protected by the Applicable Data Protection Laws.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='processing' pos='absolute' top='-80px'/>
+                <Flex as='span' id='processing' pos='absolute' top='-80px'/>
                 3.4 Data Processing.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
@@ -258,11 +257,11 @@ export default function DataProtectionAgreement() {
             </ListItem>
             <ListItem>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
-                <Flex id='security-audit' pos='absolute' top='-80px'/>
+                <Flex as='span' id='security-audit' pos='absolute' top='-80px'/>
                 Security and Audit Obligations.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='tech-org' pos='absolute' top='-80px'/>
+                <Flex as='span' id='tech-org' pos='absolute' top='-80px'/>
                 4.1 Technical and Organizational Security Measures.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
@@ -274,14 +273,14 @@ export default function DataProtectionAgreement() {
                 safeguards throughout the duration of the Agreement.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='response' pos='absolute' top='-80px'/>
+                <Flex as='span' id='response' pos='absolute' top='-80px'/>
                 4.2 Incident Response and Breach Notification.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
                 Full Context Development will comply with Applicable Data Protection Laws.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='personell' pos='absolute' top='-80px'/>
+                <Flex as='span' id='personell' pos='absolute' top='-80px'/>
                 4.3 Full Context Development Personnel.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
@@ -294,7 +293,7 @@ export default function DataProtectionAgreement() {
                 appropriate safeguards as described in Article 46 of the GDPR and such transfers and safeguards will be documented according to Article 30(2) of the GDPR.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='records' pos='absolute' top='-80px'/>
+                <Flex as='span' id='records' pos='absolute' top='-80px'/>
                 4.4 Records.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
@@ -309,7 +308,7 @@ export default function DataProtectionAgreement() {
                 appropriate safeguards as described in Article 46 of the GDPR and such transfers and safeguards will be documented according to Article 30(2) of the GDPR.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='assistance' pos='absolute' top='-80px'/>
+                <Flex as='span' id='assistance' pos='absolute' top='-80px'/>
                 4.5 Assistance.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
@@ -320,11 +319,11 @@ export default function DataProtectionAgreement() {
             </ListItem>
             <ListItem>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
-                <Flex id='security-audit' pos='absolute' top='-80px'/>
+                <Flex as='span' id='security-audit' pos='absolute' top='-80px'/>
                 Use and Disclosure of Protected Data.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='marketing' pos='absolute' top='-80px'/>
+                <Flex as='span' id='marketing' pos='absolute' top='-80px'/>
                 5.1 No Use in Marketing.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
@@ -332,7 +331,7 @@ export default function DataProtectionAgreement() {
                 to any third party except as part of a merger or acquisition.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='privacy-policy' pos='absolute' top='-80px'/>
+                <Flex as='span' id='privacy-policy' pos='absolute' top='-80px'/>
                 5.2 Full Context Development Privacy Policy.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
@@ -343,11 +342,11 @@ export default function DataProtectionAgreement() {
             </ListItem>
             <ListItem>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
-                <Flex id='subpocessing' pos='absolute' top='-80px'/>
+                <Flex as='span' id='subpocessing' pos='absolute' top='-80px'/>
                   Subprocessing and Onward Transfer.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='data-protection' pos='absolute' top='-80px'/>
+                <Flex as='span' id='data-protection' pos='absolute' top='-80px'/>
                 6.1 Protection of Data.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
@@ -358,7 +357,7 @@ export default function DataProtectionAgreement() {
                 security, and privacy protection as is required of Full Context Development by this DPA and the Applicable Data Protection Laws.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='response' pos='absolute' top='-80px'/>
+                <Flex as='span' id='response' pos='absolute' top='-80px'/>
                 6.2 Acceptance of Full Context Development Subprocessors.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
@@ -367,7 +366,7 @@ export default function DataProtectionAgreement() {
                 Full Context Development may continue to use those subprocessors currently engaged as of the Effective Date of this Addendum.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='response' pos='absolute' top='-80px'/>
+                <Flex as='span' id='response' pos='absolute' top='-80px'/>
                 6.3 General Consent for Onward Subprocessing.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px'>
@@ -385,7 +384,7 @@ export default function DataProtectionAgreement() {
                 processing the Customer Personal Data for any other purpose.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='response' pos='absolute' top='-80px'/>
+                <Flex as='span' id='response' pos='absolute' top='-80px'/>
                 6.4 Disclosure of Subprocessor Agreements.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
@@ -400,7 +399,7 @@ export default function DataProtectionAgreement() {
                 will provide all information it reasonably can in connection with its subprocessing agreements.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='response' pos='absolute' top='-80px'/>
+                <Flex as='span' id='response' pos='absolute' top='-80px'/>
                 6.5 Objection to Subprocessors.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
@@ -416,11 +415,11 @@ export default function DataProtectionAgreement() {
             </ListItem>
             <ListItem>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
-                <Flex id='subpocessing' pos='absolute' top='-80px'/>
+                <Flex as='span' id='subpocessing' pos='absolute' top='-80px'/>
                 Termination.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='data-protection' pos='absolute' top='-80px'/>
+                <Flex as='span' id='data-protection' pos='absolute' top='-80px'/>
                 7.1 Suspension.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
@@ -429,7 +428,7 @@ export default function DataProtectionAgreement() {
                 of Customer Personal Data on Customer's behalf until the breach is repaired or the Agreement is terminated.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='data-protection' pos='absolute' top='-80px'/>
+                <Flex as='span' id='data-protection' pos='absolute' top='-80px'/>
                 7.2 Termination with Cause.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
@@ -452,14 +451,14 @@ export default function DataProtectionAgreement() {
                 e. Customer objects to a subprocessor pursuant to Section 6.5, and Full Context Development has not been able to provide an alternative solution within ninety days.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='data-protection' pos='absolute' top='-80px'/>
+                <Flex as='span' id='data-protection' pos='absolute' top='-80px'/>
                 7.3 Breach.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
                 Failure to comply with the material provisions of this Addendum is considered a material breach under the Agreement.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='data-protection' pos='absolute' top='-80px'/>
+                <Flex as='span' id='data-protection' pos='absolute' top='-80px'/>
                 7.4 Failure to perform.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
@@ -468,7 +467,7 @@ export default function DataProtectionAgreement() {
                 or if the Parties cannot reach an agreement, the Parties may terminate the Agreement after thirty days.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='data-protection' pos='absolute' top='-80px'/>
+                <Flex as='span' id='data-protection' pos='absolute' top='-80px'/>
                 7.5 Notification.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
@@ -476,7 +475,7 @@ export default function DataProtectionAgreement() {
                 Full Context Development will notify Customer in writing immediately.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='data-protection' pos='absolute' top='-80px'/>
+                <Flex as='span' id='data-protection' pos='absolute' top='-80px'/>
                 7.6 Modifications.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
@@ -484,7 +483,7 @@ export default function DataProtectionAgreement() {
                 with thirty days' notice to Customer.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='data-protection' pos='absolute' top='-80px'/>
+                <Flex as='span' id='data-protection' pos='absolute' top='-80px'/>
                 7.7 Termination Requirements.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
@@ -503,11 +502,11 @@ export default function DataProtectionAgreement() {
             </ListItem>
             <ListItem>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='10px' fontWeight='bold' pos='relative'>
-                <Flex id='subpocessing' pos='absolute' top='-80px'/>
+                <Flex as='span' id='subpocessing' pos='absolute' top='-80px'/>
                 Liability for Data Processing.
               </Text>
               <Text textAlign='start' fontSize={introTextFs} color='rgb(55, 65, 81)' lineHeight='26px' pos='relative'>
-                <Flex id='data-protection' pos='absolute' top='-80px'/>
+                <Flex as='span' id='data-protection' pos='absolute' top='-80px'/>
                 8.1 Limitations.
               </Text>
               <Text textAlign='start' fontSize={listFs} color='rgb(55, 65, 81)' lineHeight='26px' mb='20px'>
@@ -519,7 +518,7 @@ export default function DataProtectionAgreement() {
           </OrderedList>
 
           <Text textAlign='start' fontSize={introHeaderFs} color='black' fontWeight='700' lineHeight='1.05' mb='15px' w={textW80} minW='265px' pos='relative'>
-            <Flex id='license' pos='absolute' top='-80px'/>
+            <Flex as='span' id='license' pos='absolute' top='-80px'/>
             License
           </Text>
           <Divider mb='30px' borderColor='gray'/>
