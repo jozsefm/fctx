@@ -181,7 +181,7 @@ export default function Index() {
           bg='linear-gradient(-70deg,#a2facf,#64acff)'
           bgClip='text'
           className='heading-text'
-          zIndex='1'
+          zIndex='2'
         >
           Full Context Software Development
         </Heading>
@@ -194,11 +194,11 @@ export default function Index() {
           fontWeight='700'
           textDecoration='none'
           color='#81d1e8'
-          zIndex='1'
+          zIndex='2'
         >
           - NOW FREE AND OPEN SOURCE -
         </Text>
-        <Flex h={spacerHeights} mt={spacerMts} justify='center' align='flex-start' zIndex='1'></Flex>
+        <Flex h={spacerHeights} mt={spacerMts} justify='center' align='flex-start' zIndex='2'></Flex>
         <Box
           m={introWrapM}
           w={introWrapW}
