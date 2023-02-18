@@ -110,9 +110,9 @@ const MenuWithoutSession = ({ isMobile, atTop, bookView }) => (
         ></Text>
       </Text>
     </HeaderMenuItem>
-    <HeaderMenuItem to={'https://github.com/jozsefm/fullctxsoftware'} target='_blank'><Text as='span' display='flex'>{isMobile && <ChevronRightIcon />}<Icon as={BsGithub} mr='8px' fontSize='20px' /> GitHub</Text></HeaderMenuItem>
+    <HeaderMenuItem to={'https://github.com/jozsefm/fullctxsoftware'} target='_blank' skipStyle><Text as='span' display='flex'>{isMobile && <ChevronRightIcon />}<Icon as={BsGithub} mr='8px' fontSize='20px' /> GitHub</Text></HeaderMenuItem>
     {!isMobile && !bookView && (<>
-      <HeaderMenuItem to={'/book'} isLast>
+      <HeaderMenuItem to={'/book'} skipStyle isLast>
         <Button
           fontSize={menuTextFontSizes}
           size={isMobile ? 'md' : 'sm'}
