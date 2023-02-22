@@ -4,7 +4,7 @@ const { resolve } = require('path')
 ;(async () => {
   try {
     await sqip({
-      input: resolve(__dirname, '../public/img/blog/remix-vs-next-cover.jpg'),
+      input: resolve(__dirname, '../public/img/blog/darksideofnext-preview.jpg'),
       output: resolve(__dirname, '../preview/blog/'),
       plugins: [
         {

@@ -6,6 +6,7 @@ export const POST_TAGS = {
   delightful: ["#full context analysis", "#code quality", "#productivity"],
   next: ["#full context review", "#next.js", "#frontend"],
   remixVsNext: ["#full context comparison", "#next.js", "#remix"],
+  nextDarkSide: ["#secrets", "#next.js", "#frontend"],
 };
 
 export const POST_VIEWS = {
@@ -14,6 +15,7 @@ export const POST_VIEWS = {
   delightful: 0.1,
   next: 5.2,
   remixVsNext: 0,
+  nextDarkSide: 1.6,
 };
 
 export const QB_VIEWS = {
@@ -66,6 +68,7 @@ export const POST_DATES = {
   delightful: { published: new Date('2022-03-17T00:01:01Z'), lastUpdated: null},
   next: { published: new Date('2022-06-18T00:01:01Z'), lastUpdated: null},
   remixVsNext: { published: new Date('2023-01-29T00:01:01Z'), lastUpdated: null},
+  nextDarkSide: { published: new Date('2023-02-19T00:01:01Z'), lastUpdated: null},
 }
 
 export const IMG_DATA = {
@@ -119,6 +122,12 @@ export const IMG_DATA = {
     article: {
       src: "/img/blog/remix-vs-next-cover.jpg",
       alt: "",
+    },
+  },
+  nextDarkSide: {
+    preview: {
+      src: '/img/blog/darksideofnextPreview.jpg',
+      alt: ""
     },
   },
 };

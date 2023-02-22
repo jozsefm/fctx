@@ -18,7 +18,7 @@ const StyledBox = styled(Box)`
   }
 ` 
 
-export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, title, link, date, svg, authorSvg, views, imgBorder = null }) => {
+export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, title, link, date, svg, authorSvg, views, imgBorder = null, external = false }) => {
   const imgDataUri = `data:image/svg+xml;base64,${svg}`
   const [imgLoaded, setImgLoaded] = useState(false)
   const onImgLoaded = useCallback(() => {
@@ -45,7 +45,7 @@ export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, t
           marginTop='5%'
           overflow='hidden'
         >
-          <Link textDecoration='none' _hover={{ textDecoration: 'none' }} _focus={{ outline: 'none' }} href={link} overflow='hidden'>
+          <Link textDecoration='none' _hover={{ textDecoration: 'none' }} _focus={{ outline: 'none' }} href={link} overflow='hidden' target={external ? '_blank' : null}>
             <Image
               w='100%'
               maxH='335px'
@@ -85,7 +85,7 @@ export const BlogPost = ({ attribution, description, imageAlt, imageSrc, tags, t
         marginTop={{ base: '3', sm: '0' }}>
         <BlogTags tags={tags} />
         <Heading marginTop='1' lineHeight='1.2'>
-          <LinkOverlay textDecoration='none' _hover={{ textDecoration: 'none' }} href={link}>
+          <LinkOverlay textDecoration='none' _hover={{ textDecoration: 'none' }} href={link} target={external ? '_blank' : null}>
             {title}
           </LinkOverlay>
         </Heading>

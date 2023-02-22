@@ -144,6 +144,23 @@ const ArticleList = ({ encodedSvgs }) => {
           <NextSeo {...blogSEO} />
           <BlogPost
             attribution={null}
+            title='The Dark Side of Next.js - And How to Tacke It'
+            description="
+              On Dev.to - Next.js is my favorite frontend framework but it has some downsides that nobody talks about.
+              This is my attempt to help you learn about them and the fixes available.
+              "
+            link='https://dev.to/fullctxdev/the-dark-side-of-nextjs-39ae'
+            external
+            tags={POST_TAGS.nextDarkSide}
+            imageSrc={IMG_DATA.nextDarkSide.preview.src}
+            imageAlt={IMG_DATA.nextDarkSide.preview.alt}
+            svg={encodedSvgs.nextDarkSidePreview}
+            authorSvg={encodedSvgs.author}
+            date={POST_DATES.nextDarkSide.published}
+            views={POST_VIEWS.nextDarkSide}
+          />
+          <BlogPost
+            attribution={null}
             title='Remix vs Next - Who Is The King Of React Frameworks?'
             description="
               The only Remix vs Next comparison you ever needed. Let's see how does the battle for the throne of React metaframeworks

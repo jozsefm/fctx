@@ -1,5 +1,5 @@
 import { Box, Flex, Text } from '@chakra-ui/react'
-import { NewsletterCard } from 'components/NewsletterCard'
+import { NewsletterSubscribe } from 'components/NewsletterSubscribe'
 import Image from 'next/legacy/image'
 
 const introTextFs = { base: '1rem', md: '16px' }
@@ -129,8 +129,8 @@ export default function BelowFold6() {
           </Text>
         </Flex>
       </Flex>
-      <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='15px 0 15px 0' bg='#fff' id='newsletter'>
-        <NewsletterCard />
+      <Flex direction='column' w='100%' overflow='hidden' justify='center' align='center' p='30px 0 70px 0' bg='#fff' id='newsletter'>
+        <NewsletterSubscribe />
       </Flex>
     </>
   )
