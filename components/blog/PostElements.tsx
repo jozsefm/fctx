@@ -161,7 +161,7 @@ export const PostFooter = () => {
   return (
     <>
       <Flex w='100%' direction='column' align='center' mt='20px' p={footerP}>
-        <Text fontFamily='Gerogia, serif' maxW='500px' fontStyle='italic' mb='15px' fontWeight='bold' fontSize='1.4rem' textAlign='center'>Get new posts like this straight to your inbox by subsribing to my newsletter</Text>
+        <Text fontFamily='Gerogia, serif' maxW='500px' fontStyle='italic' mb='15px' fontWeight='bold' fontSize='1.4rem' textAlign='center'>Get new posts like this straight to your inbox by subscribing to my newsletter</Text>
         <NewsletterSubscribe />
         <Button onClick={onToggle} mt='50px' leftIcon={<ChatIcon />} id='comment-section'>Show Comments</Button>
         <CommentWrapper>
