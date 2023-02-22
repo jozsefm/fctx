@@ -75,7 +75,7 @@ export default function LeetCodeHarmful() {
         <Quote smallM noMt>
           <>
             <b>What is leetcode?</b> If you are not familiar with the term, leetcode is a type of coding task,
-            widely used by the word's largest software companies during live interviews that's exploring a candidate's knowledge of elementary computer science concepts:
+            widely used by the world's largest software companies during live interviews that's exploring a candidate's knowledge of elementary computer science concepts:
             algorithms, data-structures and complexity analysis. This is in stark contrast with the regular job of most developers, where this knowledge
             is, at best, marginally relevant.
             
