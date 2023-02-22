@@ -154,7 +154,7 @@ const ArticleList = ({ encodedSvgs }) => {
             tags={POST_TAGS.nextDarkSide}
             imageSrc={IMG_DATA.nextDarkSide.preview.src}
             imageAlt={IMG_DATA.nextDarkSide.preview.alt}
-            svg={encodedSvgs.nextDarkSidePreview}
+            svg={encodedSvgs.darksideofnextPreview}
             authorSvg={encodedSvgs.author}
             date={POST_DATES.nextDarkSide.published}
             views={POST_VIEWS.nextDarkSide}
