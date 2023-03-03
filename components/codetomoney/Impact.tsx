@@ -1,6 +1,6 @@
 import { Flex } from '@chakra-ui/react'
-import { useCallback, useEffect, useState } from 'react'
 import Script from 'next/script'
+import { useCallback, useEffect, useState } from 'react'
 
 const chartOverflowY: any = {
   base: 'scroll',

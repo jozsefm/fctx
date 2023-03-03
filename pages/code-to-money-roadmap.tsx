@@ -930,6 +930,7 @@ export default function CodeToMoneyTool() {
                 Stage 10: Feedback
               </PostHeading>
               {feedbackWithScoreUpdater}
+              <PostHeading id='business-impact' mt={stageMt} maximalW visibility='hidden'>{null}</PostHeading>
               {impactWithScore}
               <Heading
                 maxW='1000px'
