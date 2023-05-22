@@ -1,6 +1,6 @@
 import { ChevronRightIcon, CloseIcon, HamburgerIcon } from '@chakra-ui/icons'
 import {
-  Box, Button, Divider, Flex, Icon, Link, Menu,
+  Box, Button, Divider, Flex, Link, Menu,
   MenuGroup, MenuItem, MenuList, Text
 } from '@chakra-ui/react'
 import styled from '@emotion/styled'
@@ -11,7 +11,6 @@ import { NavigationContext } from 'contexts/NavigationProvider'
 import NextLink from 'next/link'
 import { useRouter } from 'next/router'
 import { forwardRef, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { BsGithub } from 'react-icons/bs'
 import { unselectable } from 'styles/util'
 import Logo from './Logo'
 
@@ -110,7 +109,7 @@ const MenuWithoutSession = ({ isMobile, atTop, bookView }) => (
         ></Text>
       </Text>
     </HeaderMenuItem>
-    <HeaderMenuItem to={'https://github.com/jozsefm/fullctxsoftware'} target='_blank' skipStyle><Text as='span' display='flex'>{isMobile && <ChevronRightIcon />}<Icon as={BsGithub} mr='8px' fontSize='20px' /> GitHub</Text></HeaderMenuItem>
+    
     {!isMobile && !bookView && (<>
       <HeaderMenuItem to={'/book'} skipStyle isLast>
         <Button
