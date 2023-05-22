@@ -1,68 +1,40 @@
-import { useState, useCallback, useRef, Ref, useEffect, useContext } from 'react'
-import { motion } from 'framer-motion'
-import {
-  FormControl,
-  FormLabel,
-  FormErrorMessage,
-  FormHelperText,
-  Input,
-  InputGroup,
-  InputRightElement,
-  Button,
-  Stack,
-  Text,
-  Heading,
-  Box,
-  Link,
-  Container,
-  Checkbox,
-  Flex,
-  RadioGroup,
-  Radio,
-  Icon,
-  NumberInput,
-  NumberInputField,
-  NumberInputStepper,
-  NumberIncrementStepper,
-  NumberDecrementStepper,
-  useBreakpointValue,
-  List,
-  ListItem,
-  ListIcon,
-  HStack,
-  Progress,
-  Image,
-  Skeleton,
-  ScaleFade,
-  useToast,
-  VStack,
-} from '@chakra-ui/react'
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from '@chakra-ui/icons'
-import { IoPersonOutline, IoShieldCheckmarkOutline } from 'react-icons/io5'
-import { VscOrganization } from 'react-icons/vsc'
-import { GoCreditCard } from 'react-icons/go'
-import { IoMdLogIn } from 'react-icons/io'
+import {
+  Box, Button, Checkbox, Container, Flex, FormControl, FormErrorMessage,
+  FormHelperText, FormLabel, Heading, HStack, Icon, Image, Input,
+  InputGroup,
+  InputRightElement, Link, List, ListIcon, ListItem, NumberDecrementStepper, NumberIncrementStepper, NumberInput,
+  NumberInputField,
+  NumberInputStepper, Progress, Radio, RadioGroup, ScaleFade, Skeleton, Stack,
+  Text, useBreakpointValue, useToast,
+  VStack
+} from '@chakra-ui/react'
 import styled from '@emotion/styled'
-import NextLink from 'next/link'
+import { CustomLink } from 'components/CustomLink'
 import Head from 'components/Head'
-import { unselectable } from 'styles/util'
-import { useEmailValidation } from 'hooks/useEmailValidation'
+import TopBackground from 'components/TopBackground'
+import { BackgroundContext } from 'contexts/BackgroundProvider'
+import { UserContext } from 'contexts/UserProvider'
 import { noBg } from 'elements/Button'
 import { inputPlaceholderStyles } from 'elements/Input'
-import { MdCheckCircle } from 'react-icons/md'
-import { FaBook, FaRegCircle, FaRegDotCircle } from 'react-icons/fa'
-import { GiCheckMark } from 'react-icons/gi'
-import { FiShoppingCart } from 'react-icons/fi'
-import { IoMdCheckmarkCircleOutline } from 'react-icons/io'
-import { checkAccountData, clientSignup } from 'lib/services/signupClientService'
+import { motion } from 'framer-motion'
+import { useEmailValidation } from 'hooks/useEmailValidation'
 import { login } from 'lib/services/sessionClientService'
 import { statusMap } from 'lib/services/sessionResponseHelper'
-import { UserContext } from 'contexts/UserProvider'
+import { checkAccountData, clientSignup } from 'lib/services/signupClientService'
+import NextLink from 'next/link'
 import { useRouter } from 'next/router'
-import { BackgroundContext } from 'contexts/BackgroundProvider'
-import { CustomLink } from 'components/CustomLink'
+import { Ref, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { CgSun } from 'react-icons/cg'
-import TopBackground from 'components/TopBackground'
+import { FaBook, FaRegCircle, FaRegDotCircle } from 'react-icons/fa'
+import { FiShoppingCart } from 'react-icons/fi'
+import { GiCheckMark } from 'react-icons/gi'
+import { GoCreditCard } from 'react-icons/go'
+import { IoMdCheckmarkCircleOutline, IoMdLogIn } from 'react-icons/io'
+import { IoPersonOutline, IoShieldCheckmarkOutline } from 'react-icons/io5'
+import { MdCheckCircle } from 'react-icons/md'
+import { VscOrganization } from 'react-icons/vsc'
+import { unselectable } from 'styles/util'
 
 const SignupButton = styled(Button)`
   min-width: 100px;
@@ -569,7 +541,7 @@ export default function Signup() {
   
   return (
     <Box w='100%' mb={!isMobile ? '120px' : null} minH={mobileStep === 0 ? '525px' : mobileStep === 3 ? '770px' : '570px'} mt={isMobile && currentPage !== 3 ? mobileMarginTops : marginTops}>
-      <Head title='Signup • Full Context Development'></Head>
+      <Head title='Signup • Epic Web Performance'></Head>
       <TopBackground top='266px' height='425px' mHeight={mobileBackgroundHeight[bgView]}/>
       {isMobile && currentPage !== 3 && <Flex w='100%' h={!cartOpen ? '60px' : accountType === 'team' ? '260px' : '220px'} align='flex-start' justify='space-between' pos='fixed' top={marginTopsNotAtTop} transition='top 0.5s ease-in-out, height 0.2s ease-out' zIndex='2' bg='#215dcce6' p='18px 20px 0 20px' backdropFilter='blur(3px)' wrap='wrap'>
         <Flex w={mobileStep === 3 ? '60%' : '90%'} align='center'>
@@ -767,9 +739,9 @@ export default function Signup() {
                         mt='40px'
                         fontWeight='600'
                         fontFamily='Rubik, Helvetica Neue, Helvetica, Arial, sans-serif'
-                      >Full Context Development</Text>
+                      >Epic Web Performance</Text>
                     </>
-                    : 'Full Context Development'
+                    : 'Epic Web Performance'
                 }</Heading>
                 <Heading as="h2" size='2xl' fontSize={sloganFontSizes} mt={subTextMarginTs} color={isMobile ? 'rgb(105, 113, 132)' : 'rgb(53, 61, 77)'} textAlign='center' fontStyle='italic' pl={sloganPl} w={sloganW}>Master the road from code to money</Heading>
                 {isMobile && <Flex direction='column' pos='absolute' bottom='50px'>
@@ -894,7 +866,7 @@ export default function Signup() {
             {!isMobile && <Flex w={secondColWidths} h='100%' order={flexOrders} zIndex='1' direction='column' justify='center' align='flex-start' pl='50px' pr='20px'>
               <Box>
                 <Heading as="h1" size="lg" mt={brandMt} color='rgb(53, 61, 77)' fontSize={brandFs} textAlign={headingTextAligns}>
-                  Full Context Development
+                  Epic Web Performance
                 </Heading>
                 <Heading as="h2" size='2xl' fontSize={sloganFontSizes} mt={subTextMarginTs} color={isMobile ? 'rgb(105, 113, 132)' : 'rgb(53, 61, 77)'} textAlign='center' fontStyle='italic' pl={sloganPl} w={sloganW}>Master the road from code to money</Heading>
                 </Box>
@@ -942,7 +914,7 @@ export default function Signup() {
             <Text color='white' mt='30px' fontSize='1.2rem'>The payment was successful</Text>
             <ScaleFade in={revealWelcome} initialScale={0.7}>
               <Flex direction='column' align='center' mt={isMobile ? '120px' : null}>
-                {!isMobile && <Text color='#585e75' mt={welcomeMt} mb='50px' fontSize={welcomeFs} fontWeight='600' maxW='1000px' textAlign='center' lineHeight='3rem' p='0 20px'>Welcome to the <Text as='span' whiteSpace='nowrap'>Full Context Development</Text> community!</Text>}
+                {!isMobile && <Text color='#585e75' mt={welcomeMt} mb='50px' fontSize={welcomeFs} fontWeight='600' maxW='1000px' textAlign='center' lineHeight='3rem' p='0 20px'>Welcome to the <Text as='span' whiteSpace='nowrap'>Epic Web Performance</Text> community!</Text>}
                 {isGenerating && <Text color='#585e75' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>Your account is being generated.</Text>}
                 <Text color='#585e75' fontSize='1.1rem' maxW='700px' w='90%' textAlign='center' fontWeight='600'>{isGenerating ? 'Once done ' : null}You can log in automatically using the button below.</Text>
                 {generationError === 5

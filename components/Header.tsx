@@ -1,18 +1,40 @@
+import {
+  useDisclosure
+} from '@chakra-ui/hooks'
 import { ChevronRightIcon, CloseIcon, HamburgerIcon } from '@chakra-ui/icons'
 import {
-  Box, Button, Divider, Flex, Link, Menu,
-  MenuGroup, MenuItem, MenuList, Text
+  Box, Button, Divider, Flex, Icon, Link, Menu, MenuButton, MenuDivider, MenuGroup, MenuItem, MenuList, Modal, ModalContent, ModalOverlay, Text
 } from '@chakra-ui/react'
 import styled from '@emotion/styled'
+import { ModalViews } from 'constants/singInModal'
 import { BackgroundContext } from 'contexts/BackgroundProvider'
 import { HeaderContext } from 'contexts/HeaderProvider'
 import { MobileContext } from 'contexts/MobileProvider'
 import { NavigationContext } from 'contexts/NavigationProvider'
+import { UserContext } from 'contexts/UserProvider'
+import { logout } from 'lib/services/sessionClientService'
+import { statusMap } from 'lib/services/sessionResponseHelper'
 import NextLink from 'next/link'
 import { useRouter } from 'next/router'
-import { forwardRef, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { Dispatch, forwardRef, SetStateAction, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { BsPersonCircle } from 'react-icons/bs'
+import { HiOutlineLogin } from 'react-icons/hi'
+import { IoLogOutOutline, IoPersonOutline } from 'react-icons/io5'
+import { RiShoppingCartLine } from 'react-icons/ri'
 import { unselectable } from 'styles/util'
 import Logo from './Logo'
+import { CaptchaModalContent } from './modal/CaptchaContent'
+import ForgotModalContent from './modal/ForgotContent'
+import LogInModalContent from './modal/LogInContent'
+import { CaptchaSuccess as ReminderCaptchaSuccess } from './success/reminder/CaptchaSuccess'
+
+const getSuccessMessage = action => {
+  switch (action) {
+    case 'RESET': {
+      return ReminderCaptchaSuccess
+    }
+  }
+}
 
 const menuTextFontSizes = ['1.05rem', '1.05rem', '1rem']
 
@@ -36,6 +58,17 @@ const SimpleMenuItem = (props) => {
     </Text>
   )
 }
+
+const StyledSimpleMenuItem = styled(SimpleMenuItem)`
+  a {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    padding: 3px 0 0 38px;
+  }
+`
 
 const FilteringSimpleMenuItem = ({ skipStyle, ...restProps }: {skipStyle?: boolean, [key: string] : any}) => <SimpleMenuItem {...restProps} />
 
@@ -81,7 +114,28 @@ const MenuFlexContainer = styled(FilteringFlex)`
   ${({ fontStyles }) => fontStyles}
 `
 
-const MenuWithoutSession = ({ isMobile, atTop, bookView }) => (
+const StyledModalContent = styled(ModalContent)`
+  background-color: #EEE;
+`
+
+const modalWidths = ['95%']
+
+const SignInButtonHoverStyles = {
+  bg: 'blue.600',
+  borderColor: 'blue.600',
+  transition: 'none'
+}
+
+const SignInButtonScrolledHoverStyles = {
+  bg: 'blue.500',
+  borderColor: 'blue.500',
+  color: 'white',
+  transition: 'none'
+}
+
+type ModalViewValues = keyof typeof ModalViews
+
+const MenuWithoutSession = ({ isMobile, atTop, bookView, showMenu, onOpen, isCheckBookPath }) => (
   <>
     {isMobile && (<>
       <Flex fontSize='0.9rem' align='center' mb='1' wrap='wrap' color='#adb7bb'>
@@ -91,8 +145,8 @@ const MenuWithoutSession = ({ isMobile, atTop, bookView }) => (
     </>)}
     <HeaderMenuItem to='/'><Text as='span'>{isMobile && <ChevronRightIcon />}Home</Text></HeaderMenuItem>
     <HeaderMenuItem to='/book'><Text as='span'>{isMobile && <ChevronRightIcon />}Book</Text></HeaderMenuItem>
-    <HeaderMenuItem to='/code-to-money-roadmap'><Text as='span'>{isMobile && <ChevronRightIcon />}Code to Money</Text></HeaderMenuItem>
-    <HeaderMenuItem to='/blog'><Text as='span'>{isMobile && <ChevronRightIcon />}Blog</Text></HeaderMenuItem>
+    <HeaderMenuItem to='/pricing'><Text as='span'>{isMobile && <ChevronRightIcon />}Pricing</Text></HeaderMenuItem>
+    {/* <HeaderMenuItem to='/blog'><Text as='span'>{isMobile && <ChevronRightIcon />}Blog</Text></HeaderMenuItem> */}
     <HeaderMenuItem to='https://discord.gg/UmX5bUbB2Q' target='_blank' skipStyle>
       <Text pos='relative' as='span'>
         {isMobile && <ChevronRightIcon pos='absolute' top='0' />}
@@ -111,7 +165,24 @@ const MenuWithoutSession = ({ isMobile, atTop, bookView }) => (
     </HeaderMenuItem>
     
     {!isMobile && !bookView && (<>
-      <HeaderMenuItem to={'/book'} skipStyle isLast>
+      <HeaderMenuItem skipStyle noNav>
+        <Button
+          fontSize={menuTextFontSizes}
+          size={isMobile ? 'md' : 'sm'}
+          variant='outline'
+          rounded='md'
+          fontWeight='400'
+          color={bookView ? 'white' : (isMobile && showMenu) ? 'white' : !atTop ? 'rgb(55, 65, 81)' : 'white'}
+          borderColor={bookView ? 'white' : (isMobile && showMenu) ? 'white' : !atTop ? 'rgb(55, 65, 81)' : 'white'}
+          onClick={onOpen}
+          _hover={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
+          _active={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
+          transition='none'
+        >
+          Log In <Icon as={BsPersonCircle} w={isMobile ? '1.4rem' : '1.2rem'} h={isMobile ? '1.4rem' : '1.2rem'} ml='5px' />
+        </Button>
+      </HeaderMenuItem>
+      <HeaderMenuItem to={isCheckBookPath ? '/' : '/signup'} skipStyle isLast>
         <Button
           fontSize={menuTextFontSizes}
           size={isMobile ? 'md' : 'sm'}
@@ -121,13 +192,74 @@ const MenuWithoutSession = ({ isMobile, atTop, bookView }) => (
           colorScheme='blue'
           bg='rgb(86, 134, 255)'
         >
-          {"Read for free"}
+          {isCheckBookPath ? 'Check the book' : 'Buy the book'}
         </Button>
       </HeaderMenuItem>
     </>)}
     {!isMobile && <HeaderMenuItem noNav skipStyle>
       <Menu placement='bottom-start'>
         <MenuList color='black'>
+          <MenuGroup title="Help">
+            <MenuItem fontStyle='italic'>Support</MenuItem>
+            <MenuItem fontStyle='italic'>FAQ</MenuItem>
+          </MenuGroup>
+        </MenuList>
+      </Menu>
+    </HeaderMenuItem>}
+  </>
+)
+
+const MenuWithSession = ({onLogout, user, isMobile, atTop, showMenu, bookView, isOnStickyPage }) => (
+  <>
+    {isMobile && (<>
+      <Flex fontSize='0.9rem' align='center' mb='1' wrap='wrap' color='#adb7bb'>
+        PAGES
+      </Flex>
+      <Divider mb='4' borderColor='#adb7bb' opacity='1'/>
+    </>)}
+    <HeaderMenuItem to='/home'><Text as='span'>{isMobile && <ChevronRightIcon />}Home</Text></HeaderMenuItem>
+    <HeaderMenuItem to='/book'><Text as='span'>{isMobile && <ChevronRightIcon />}Book</Text></HeaderMenuItem>
+    {/* <HeaderMenuItem to='/blog'><Text as='span'>{isMobile && <ChevronRightIcon />}Blog</Text></HeaderMenuItem> */}
+    <HeaderMenuItem to='https://discord.gg/UmX5bUbB2Q' target='_blank' skipStyle>
+      <Text pos='relative' as='span'>
+        {isMobile && <ChevronRightIcon pos='absolute' top='0' />}
+        <Text
+          ml={isMobile ? '12px' : null}
+          bg={`url(/img/discord${isMobile || atTop || bookView ? '' : '-dark'}.svg) 50% no-repeat`}
+          w='99px'
+          h='27px'
+          backgroundSize='88px 27px'
+          display='inline-block'
+          color='white'
+          pos='relative'
+          top='5px'
+        ></Text>
+      </Text>
+    </HeaderMenuItem>
+    {!isMobile && <HeaderMenuItem noNav skipStyle>
+      <Menu placement='bottom-start'>
+        <MenuButton
+          as={Button}
+          fontSize={menuTextFontSizes}
+          fontWeight='500'
+          size={isMobile ? 'md' : 'sm'}
+          variant='outline'
+          rounded='md'
+          color={bookView ? 'white' : (isMobile && showMenu) ? 'white' : isOnStickyPage && user.loggedIn ? 'white' : !atTop ? 'black' : 'white'}
+          borderColor={bookView ? 'white' : (isMobile && showMenu) ? 'white' : isOnStickyPage && user.loggedIn ? 'white' : !atTop ? 'black' : 'white'}
+          _hover={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
+          _active={atTop ? SignInButtonHoverStyles : SignInButtonScrolledHoverStyles}
+          transition='none'
+        >
+          <Icon as={BsPersonCircle} w='1.2rem' h='1.2rem' mr='5px' />
+          User
+        </MenuButton>
+        <MenuList color='black'>
+          <MenuGroup title="Account">
+            <MenuItem as='div' pos='relative'><Icon as={IoPersonOutline} w='1.2rem' h='1.2rem' mr='5px' /><StyledSimpleMenuItem to='/account'> My Profile</StyledSimpleMenuItem></MenuItem>
+            <MenuItem onClick={onLogout}><Icon as={IoLogOutOutline} w='1.2rem' h='1.2rem' mr='5px' /> Sign Out</MenuItem>
+          </MenuGroup>
+          <MenuDivider />
           <MenuGroup title="Help">
             <MenuItem fontStyle='italic'>Support</MenuItem>
             <MenuItem fontStyle='italic'>FAQ</MenuItem>
@@ -175,7 +307,12 @@ const innerW = { base: '100%', md: 'auto'}
 
 const Header = (props) => {
   const { background, padding, fontStyles, bookView, atTop } = props
-  const [ showMenu, setShowMenu ] = useState(false)
+  const { user, setLoggedOut } = useContext(UserContext)
+  const [showMenu, setShowMenu] = useState(false)
+    const [ email, setEmail ] = useState('')
+  const [ action, setAction ] = useState('')
+  const [ modalContent, setModalContent ] : [ModalViewValues, Dispatch<SetStateAction<ModalViewValues>>] = useState(ModalViews.SIGNIN_VIEW as ModalViewValues)
+  const { isOpen, onOpen, onClose } = useDisclosure()
   const router = useRouter()
   const { isMobile, isMedium } = useContext(MobileContext)
   const { isNavigating, setIsNavigating } = useContext(NavigationContext)
@@ -185,6 +322,10 @@ const Header = (props) => {
   
   const isOnStickyPage = useMemo(() => {
     return router.pathname === '/'
+  }, [router.pathname])
+
+  const isCheckBookPath = useMemo(() => {
+    return router.pathname.startsWith('/blog') || router.pathname.startsWith('/code-to-money-roadmap')
   }, [router.pathname])
   
   const toggleMenu = useCallback(() => {
@@ -218,9 +359,54 @@ const Header = (props) => {
     }
   }, [router])
 
+  const onLogout = useCallback(async () => {
+    const result = await logout()
+    if (result.status === statusMap.LOGGEDOUT) {
+      setLoggedOut()
+    } else if (result.status === statusMap.ERROR) {
+      // TODO show error toast
+    }
+  }, [])
+
+  const onModalClose = useCallback(() => {
+    setModalContent(ModalViews.SIGNIN_VIEW)
+    onClose()
+  }, [onClose])
+
+  useEffect(() => {
+    isOpen && setModalContent(ModalViews.SIGNIN_VIEW)
+  }, [isOpen])
+
+  useEffect(() => {
+    if (modalContent !== 'CAPTCHA_VIEW') {
+      setAction('')
+      setEmail('')
+    }
+  }, [modalContent])
+
+  const setModalContentOnNavigation = useCallback((view: ModalViewValues, email?: string, action?: string) => {
+    if (email) {
+      setEmail(email)
+    }
+    if (action) {
+      setAction(action)
+    }
+    setModalContent(view)
+  }, [])
+
+  const getCaptchaData = useCallback(() => {
+    const data = { action, email }
+    return data
+  }, [email, action])
+
   const menuState = useMemo(() => {
-    return getMenuState({isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage, bgView})
-  }, [isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage, bgView])
+    return getMenuState({isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage, bgView, user})
+  }, [isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage, bgView, user])
+
+  const onMobileLogin = useCallback(() => {
+    toggleMenu()
+    onOpen()
+  }, [onOpen, toggleMenu])
 
   const PageList = useMemo(() => {
     return isMobile
@@ -261,10 +447,53 @@ const Header = (props) => {
           showMenu={showMenu}
           bookView={bookView}
         />
+        {isMobile && !user.loggedIn && isOnStickyPage && !atTop && !showMenu && <Flex
+          borderRadius='50%'
+          h='30px'
+          w='30px'
+          bg='blue.500'
+          align='center'
+          justify='center'
+          pos='relative'
+          top='2px'
+        >
+          <NextLink href='/signup' passHref>
+            <Link display='flex'>
+              <Icon as={RiShoppingCartLine} color='white' fontSize='1.1rem' />
+            </Link>
+          </NextLink>
+        </Flex>}
         <Box display={menuToggleDisplays} onClick={toggleMenu} color={menuState.mc}>
           {showMenu ? <CloseIcon w={6} h={6} /> : <HamburgerIcon w={6} h={6} />}
         </Box>
       </Flex>
+      {isMobile && user.loggedIn && showMenu && (
+        <Flex
+          w='100%'
+          fontSize='1.05rem'
+          mb={{ base: 4, md: 0 }}
+          mt='25px'
+          borderRadius='3px'
+          justify='flex-end'
+          align='flex-start'
+          direction='column'
+          color='white'
+        >
+          <Flex fontSize='0.9rem' align='center' mb='1' wrap='wrap' color='#adb7bb' justify='space-between' w='100%'>
+            <Text>ACCOUNT</Text>
+            <Text maxW='200px' whiteSpace='nowrap' overflow='hidden' textOverflow='ellipsis'>Logged in</Text>
+          </Flex>
+          <Divider mb='4' borderColor='#adb7bb' opacity='1'/>
+          <NextLink href='/account' passHref>
+            <Link display='flex' justifyContent='flex-start' mb='4' alignItems='center' onClick={toggleMenu}>
+              <Icon as={IoPersonOutline} w='1.2rem' h='1.2rem' mr='5px' /> Profile
+            </Link>
+          </NextLink>
+          <Flex as='button' justifyContent='flex-start' alignItems='center' onClick={onLogout}>
+            <Icon as={IoLogOutOutline} w='1.2rem' h='1.2rem' mr='5px' /> Log out
+          </Flex>
+        </Flex>
+      )}
       <PageList>
         <>
           <Box display={menuContainerDispalys} flexBasis={menuContainerFlexBasis} w={isMobile && showMenu ? '100%' : null}>
@@ -277,10 +506,39 @@ const Header = (props) => {
               fontFamily='Rubik, Helvetica Neue, Helvetica, Arial, sans-serif;'
               fontWeight='400'
             >
-              <MenuWithoutSession isMobile={isMobile} atTop={atTop} bookView={bookView}/>
+              {!user.loggedIn
+                ? <MenuWithoutSession onOpen={onOpen} isMobile={isMobile} atTop={atTop} showMenu={showMenu} bookView={bookView} isCheckBookPath={isCheckBookPath}/>
+                : <MenuWithSession onLogout={onLogout} user={user} isMobile={isMobile} atTop={atTop} showMenu={showMenu} bookView={bookView} isOnStickyPage={isOnStickyPage}/>
+              }
             </MenuFlexContainer>
           </Box>
-          {isMobile && showMenu && (
+          {isMobile && !user.loggedIn && showMenu && (
+            <Flex
+              w='100%'
+              fontSize='1.05rem'
+              mb={{ base: 4, md: 0 }}
+              mt='25px'
+              borderRadius='3px'
+              justify='flex-end'
+              align='flex-start'
+              direction='column'
+              color='white'
+            >
+              <Flex fontSize='0.9rem' align='center' mb='1' wrap='wrap' color='#adb7bb' justify='space-between' w='100%'>
+                <Text>ACTIONS</Text>
+              </Flex>
+              <Divider mb='4' borderColor='#adb7bb' opacity='1'/>
+              <Flex as='button' justifyContent='flex-start' alignItems='center' onClick={onMobileLogin} border='1px solid white' borderRadius='4px' p='2px 10px' w='115px'  mb='4' >
+                <Icon as={HiOutlineLogin} w='1.2rem' h='1.2rem' mr='5px' /> Log in
+              </Flex>
+              <NextLink href='/signup' passHref>
+                <Link display='flex' justifyContent='flex-start' alignItems='center' onClick={toggleMenu} border='1px solid' borderColor='rgb(86, 134, 255)' bg='rgb(86, 134, 255)' borderRadius='4px' p='2px 10px' w='150px'>
+                  <Icon as={RiShoppingCartLine} w='1.2rem' h='1.2rem' mr='5px' /> Buy the book
+                </Link>
+              </NextLink>
+            </Flex>
+          )}
+          {isMobile && user.loggedIn && showMenu && (
             <Flex
               w='100%'
               fontSize='1.05rem'
@@ -310,6 +568,15 @@ const Header = (props) => {
           )}
         </>
       </PageList>
+      {/* @ts-ignore */}
+      <Modal isOpen={isOpen} onClose={onClose} isCentered size={modalContent === ModalViews.CAPTCHA_VIEW ? 'xl' : 'sm'} preserveScrollBarGap='false'>
+        <ModalOverlay />
+        <StyledModalContent w={modalWidths}>
+          {(modalContent === ModalViews.SIGNIN_VIEW) && <LogInModalContent onNavigation={setModalContent} onModalClose={onModalClose}/>}
+          {(modalContent === ModalViews.FORGOT_VIEW) && <ForgotModalContent onNavigation={setModalContentOnNavigation} />}
+          {(modalContent === ModalViews.CAPTCHA_VIEW) && <CaptchaModalContent isOpen={isOpen} handleClose={onClose} getCaptchaData={getCaptchaData} successMessage={getSuccessMessage(action)} />}
+        </StyledModalContent>
+      </Modal>
     </FilteringFlex>
   )
 }
@@ -324,14 +591,14 @@ function getTransition(isNavigating, isMobile) {
   return 'padding 0.6s ease-out'
 }
 
-function getMenuState({ isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage, bgView }) {
+function getMenuState({ isMobile, showMenu, padding, atTop, isMedium, bookView, background, isOnStickyPage, bgView, user }) {
   atTop = isMobile ? !isOnStickyPage ? false : atTop : atTop
   return {
     h: isMobile && showMenu ? '100%' : null,
-    p: showMenu ? 8 : padding || (atTop ? isMedium ? 4 : 8 : isMedium ? 1 : 4),
-    bgc: (showMenu ? 'black' : bookView ? background : atTop ? bgView === 'blogPost' && !isMobile ? '#0000008f' : background : bgView === 'blogPost' && !isMobile ? '#ffffffd4' : 'white') + ' !important',
-    c: bookView ? 'white' : (isMobile && showMenu) || atTop ? 'white' : 'rgb(55, 65, 81)',
-    ls: isMobile && !showMenu && atTop ? '33px' : null,
-    mc: bookView ? 'white' : atTop || showMenu ? 'white' : 'rgb(55, 65, 81)'
+    p: isOnStickyPage && user.loggedIn ? (isMedium ? 4 : 8) : showMenu ? 8 : padding || (atTop ? isMedium ? 4 : 8 : isMedium ? 1 : 4),
+    bgc: isOnStickyPage && user.loggedIn ? 'black' : (showMenu ? 'black' : bookView ? background : atTop ? bgView === 'blogPost' && !isMobile ? '#0000008f' : background : bgView === 'blogPost' && !isMobile ? '#ffffffd4' : 'white') + ' !important',
+    c: isOnStickyPage && user.loggedIn ? 'white' : bookView ? 'white' : (isMobile && showMenu) || atTop ? 'white' : 'rgb(55, 65, 81)',
+    ls: isMobile && (isOnStickyPage && user.loggedIn) ? null : isMobile && !showMenu && atTop ? '33px' : null,
+    mc: bookView ? 'white' : atTop || showMenu || (isMobile && isOnStickyPage && user.loggedIn) ? 'white' : 'rgb(55, 65, 81)'
   }
 }

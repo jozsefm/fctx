@@ -1,8 +1,8 @@
 import {
-    Button, Flex, FormControl, FormErrorMessage, Heading, HStack, Icon,
-    Input, InputGroup,
-    InputLeftElement, ModalBody,
-    ModalCloseButton, ModalFooter, ModalHeader, Text, VStack
+  Button, Flex, FormControl, FormErrorMessage, Heading, HStack, Icon,
+  Input, InputGroup,
+  InputLeftElement, ModalBody,
+  ModalCloseButton, ModalFooter, ModalHeader, Text, VStack
 } from '@chakra-ui/react'
 import { TextButtonsActiveStyles, TextButtonsFocusStyles, TextButtonsHoverStyles } from 'elements/Button'
 import Image from 'next/legacy/image'
@@ -52,7 +52,7 @@ const ForgotModalContent = ({onNavigation}) => {
             height={22}
             priority
           />
-           <Text fontWeight='500' fontFamily='Rubik, Helvetica Neue, Helvetica, Arial, sans-serif;' letterSpacing='-.015em'>Full Context Development</Text>
+           <Text fontWeight='500' fontFamily='Rubik, Helvetica Neue, Helvetica, Arial, sans-serif;' letterSpacing='-.015em'>Epic Web Performance</Text>
         </HStack>
       </ModalHeader>
 
@@ -61,7 +61,7 @@ const ForgotModalContent = ({onNavigation}) => {
           <Flex alignItems='center' mb='10px'>
             <Heading as='h3' size='sm' mr='10px'>LOST ACCESS LINK</Heading>
           </Flex>
-          <Text fontSize='.81rem' textAlign='center'>Request a new one to your registered email address.</Text>
+          <Text fontSize='.81rem' textAlign='center'>Request a new one for your registered email address.</Text>
           <FormControl id="email" isRequired isInvalid={!isEmailValid}>
             <InputGroup mb='20px' mt='10px' mx='auto' maxW='300px'>
               <InputLeftElement

@@ -1,10 +1,10 @@
 import { InfoOutlineIcon } from '@chakra-ui/icons'
 import {
-    Box, Button, Flex, FormControl, FormErrorMessage, Heading, HStack, Icon,
-    Input, InputGroup,
-    InputLeftElement, ModalBody,
-    ModalCloseButton, ModalFooter, ModalHeader, Text, Tooltip,
-    useBreakpointValue, VStack
+  Box, Button, Flex, FormControl, FormErrorMessage, Heading, HStack, Icon,
+  Input, InputGroup,
+  InputLeftElement, ModalBody,
+  ModalCloseButton, ModalFooter, ModalHeader, Text, Tooltip,
+  useBreakpointValue, VStack
 } from '@chakra-ui/react'
 import styled from '@emotion/styled'
 import { ModalViews } from 'constants/singInModal'
@@ -143,7 +143,7 @@ const LogInModalContent = ({ onNavigation, onModalClose }) => {
             height={22}
             priority
           />
-          <Text fontWeight='500' fontFamily='Rubik, Helvetica Neue, Helvetica, Arial, sans-serif;' letterSpacing='-.015em'>Full Context Development</Text>
+          <Text fontWeight='500' fontFamily='Rubik, Helvetica Neue, Helvetica, Arial, sans-serif;' letterSpacing='-.015em'>Epic Web Performance</Text>
         </HStack>
       </ModalHeader>
 

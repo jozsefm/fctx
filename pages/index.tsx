@@ -37,13 +37,13 @@ const PageWrapper = styled(Flex)`
 `
 
 const indexSEO = {
-  title: "Full Context Development - The Next Level of Programming",
-  description: `Master the highest-level of technical decision making. A practical guide to hack profits as a software engineer.`,
+  title: "Epic Web Performance - With React and Next.js",
+  description: `Master the web performance with React and Next.js: How to scale your frontend from 0 to 1 million users`,
   canonical: 'https://www.fullcontextdevelopment.com',
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com',
-    title: 'Full Context Development - The Next Level of Programming',
-    description: "Learn to write code that makes money - the software engineer's guide to hack profits.",
+    title: 'Epic Web Performance - With React and Next.js',
+    description: "Learn how to tune React and Next.js applications for ultra high web performance",
   },
 }
 
@@ -183,7 +183,7 @@ export default function Index() {
           className='heading-text'
           zIndex='2'
         >
-          Full Context Software Development
+          Epic Web Performance With React and Next.js
         </Heading>
         <Text
           mt={earlyAccessMt}
@@ -196,7 +196,7 @@ export default function Index() {
           color='#81d1e8'
           zIndex='2'
         >
-          - NOW FREE AND OPEN SOURCE -
+          How to scale your frontend from 0 to 1 million users
         </Text>
         <Flex h={spacerHeights} mt={spacerMts} justify='center' align='flex-start' zIndex='2'></Flex>
         <Box

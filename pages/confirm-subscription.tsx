@@ -1,15 +1,12 @@
-import {useState, useEffect} from 'react'
 import {
-  Text,
-  Heading,
-  Link,
-  Flex,
-  Spinner
+  Flex, Heading,
+  Link, Spinner, Text
 } from '@chakra-ui/react'
 import styled from '@emotion/styled'
+import { CustomLink } from 'components/CustomLink'
 import Head from 'components/Head'
 import { newsletterAction } from 'lib/services/newsletterClientService'
-import { CustomLink } from 'components/CustomLink'
+import { useEffect, useState } from 'react'
 
 const errorMessages = {
   1: {
@@ -64,7 +61,7 @@ export default function ConfirmSubscription() {
 
   return (
     <>
-      <Head title={`Confirm Subscription • Full Context Development`} />
+      <Head title={`Confirm Subscription • Epic Web Performance`} />
       <Heading as="h1" size="lg" color='black' mb={['40px', '60px']} mt={marginTops} textAlign='center'>
         {loading ? 'CONFIRMING NEWSLETTER SUBSCRIPTION' : error ? 'CONFIRMING FAILED 😓' : 'SUBSCRIPTION CONFIRMED ✔️'}
       </Heading>

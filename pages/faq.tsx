@@ -1,4 +1,4 @@
-import { Flex, Text, Icon } from '@chakra-ui/react'
+import { Flex, Icon, Text } from '@chakra-ui/react'
 import { CustomLink } from 'components/CustomLink'
 import Head from 'components/Head'
 import { RiQuestionAnswerLine } from 'react-icons/ri'
@@ -17,7 +17,7 @@ const marginTops = ['74px !important', '74px !important', '100px !important', '9
 export default function FAQ() {
   return (
     <>
-      <Head title='Support • Full Context Development'/>
+      <Head title='Support • Epic Web Performance'/>
       <Flex
         h='auto'
         w='100%'
