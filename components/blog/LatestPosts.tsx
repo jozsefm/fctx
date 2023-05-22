@@ -4,11 +4,12 @@ import {
 import NextLink from 'next/link'
 
 const posts = [
+  { title: 'The Forgotten Value of Frontend Bundlers', link: '/blog/the-forgotten-value-of-bundlers', img: '/img/blog/bundlers-preview.jpg' },
+  { title: 'The Dark Side of Next.js - And How to Tacke It', link: 'https://dev.to/fullctxdev/the-dark-side-of-nextjs-39ae', img: '/img/blog/darksideofnextPreview.jpg' },
   { title: 'Remix vs Next.js - Full Context Comparison', link: '/blog/remix-vs-next-full-context-comparison', img: '/img/blog/remix-vs-next-preview.jpg' },
   { title: 'Next.js - Full Context Review', link: '/blog/next-full-context-review', img: '/img/blog/nextPreview.jpg' },
-  { title: 'Is It Really That Delightful? - Full Context Analysis', link: '/blog/is-it-really-delightful-full-context-analysis', img: '/img/blog/delightful-preview.jpg' },
   { title: 'Remix - Full Context Review', link: '/blog/remix-full-context-review', img: '/img/blog/remixReview.jpg' },
-  { title: 'Solo Launching An Online Product', link: '/blog/solo-launching-online-product', img: '/img/blog/launching.jpg' },
+  { title: 'Is It Really That Delightful? - Full Context Analysis', link: '/blog/is-it-really-delightful-full-context-analysis', img: '/img/blog/delightful-preview.jpg' },
   // { title: 'What is Full Context Development and why do you need it?', link: '/blog/what-is-full-context-development' }
 ]
 

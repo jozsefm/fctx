@@ -143,6 +143,26 @@ const ArticleList = ({ encodedSvgs }) => {
         <Container w='100%' minW={contentMinW} minH='100vh' m='0' p='0 4% 0 4%'>
           <NextSeo {...blogSEO} />
           <BlogPost
+            attribution={<>
+              Photo by <a target='_blank' href="https://unsplash.com/@depthcontroller?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Nadjib BR</a> on <a target='_blank' href="https://unsplash.com/photos/51Ms-0PbCHo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+  
+            </>}
+            title='The Forgotten Value of Frontend Bundlers'
+            description="
+              There's a recent trend among frontend tools of going bundler free or bundlerless. The main motivation for all of them
+              is speed of development. While there's definitely a gain in that area, they are bound to repeat the
+              problems of the past about organizational scalability and general pain inflicted on the developers.
+              "
+            link='/blog/the-forgotten-value-of-bundlers'
+            tags={POST_TAGS.bundlers}
+            imageSrc={IMG_DATA.bundlers.preview.src}
+            imageAlt={IMG_DATA.bundlers.preview.alt}
+            svg={encodedSvgs.bundlersCover}
+            authorSvg={encodedSvgs.author}
+            date={POST_DATES.bundlers.published}
+            views={POST_VIEWS.bundlers}
+          />
+          <BlogPost
             attribution={null}
             title='The Dark Side of Next.js - And How to Tacke It'
             description="
