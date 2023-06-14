@@ -196,7 +196,7 @@ export default function Index() {
           color='#81d1e8'
           zIndex='2'
         >
-          - NOW FREE AND OPEN SOURCE -
+          - NOW FREE FOR EVERYONE -
         </Text>
         <Flex h={spacerHeights} mt={spacerMts} justify='center' align='flex-start' zIndex='2'></Flex>
         <Box

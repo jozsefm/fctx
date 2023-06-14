@@ -144,7 +144,7 @@ const ArticleList = ({ encodedSvgs }) => {
           <NextSeo {...blogSEO} />
           <BlogPost
             attribution={null}
-            title='The Dark Side of Next.js - And How to Tacke It'
+            title='The Dark Side of Next.js - And How to Tackle It'
             description="
               On Dev.to - Next.js is my favorite frontend framework but it has some downsides that nobody talks about.
               This is my attempt to help you learn about them and the fixes available.
