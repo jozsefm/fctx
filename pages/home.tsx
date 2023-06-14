@@ -1,13 +1,13 @@
-import { Flex, Text, Icon, Heading } from '@chakra-ui/react'
+import { Flex, Heading, Icon, Text } from '@chakra-ui/react'
 import styled from '@emotion/styled'
-import withSession, { SSRHandlerWithSession } from 'lib/server/withSession'
-import { getSession } from 'lib/db/getSession'
-import { HiBookOpen } from 'react-icons/hi'
 import { News } from 'components/News'
+import { UserContext } from 'contexts/UserProvider'
+import { getSession } from 'lib/db/getSession'
+import withSession, { SSRHandlerWithSession } from 'lib/server/withSession'
+import { heartbeat } from 'lib/services/sessionClientService'
 import { NextSeo } from 'next-seo'
 import { useContext, useEffect } from 'react'
-import { heartbeat } from 'lib/services/sessionClientService'
-import { UserContext } from 'contexts/UserProvider'
+import { HiBookOpen } from 'react-icons/hi'
 
 export const getServerSideProps = withSession(async function (props) {
   const { req, res } = props
@@ -55,12 +55,12 @@ const headingLh = ['2.8rem', '3.1rem', '68px', '83px']
 
 const homeSEO = {
   title: "User Homepage • Full Context Development",
-  description: "The homepage of Full Context Software Development",
-  canonical: 'https://www.fullcontextdevelopment.com/home',
+  description: "The homepage of Full Context Development",
+  canonical: 'https://www.epicfrontend.dev/home',
   openGraph: {
-    url: 'https://www.fullcontextdevelopment.com',
+    url: 'https://www.epicfrontend.dev',
     title: 'User Homepage • Full Context Development',
-    description: "Learn to write code that makes money - the software engineer's guide to hack profits.",
+    description: "Learn how to tune React and Next.js applications for ultra high web performance",
   },
 }
 

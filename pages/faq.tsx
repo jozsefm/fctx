@@ -1,4 +1,4 @@
-import { Flex, Text, Icon } from '@chakra-ui/react'
+import { Flex, Icon, Text } from '@chakra-ui/react'
 import { CustomLink } from 'components/CustomLink'
 import Head from 'components/Head'
 import { RiQuestionAnswerLine } from 'react-icons/ri'

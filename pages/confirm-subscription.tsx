@@ -1,15 +1,12 @@
-import {useState, useEffect} from 'react'
 import {
-  Text,
-  Heading,
-  Link,
-  Flex,
-  Spinner
+  Flex, Heading,
+  Link, Spinner, Text
 } from '@chakra-ui/react'
 import styled from '@emotion/styled'
+import { CustomLink } from 'components/CustomLink'
 import Head from 'components/Head'
 import { newsletterAction } from 'lib/services/newsletterClientService'
-import { CustomLink } from 'components/CustomLink'
+import { useEffect, useState } from 'react'
 
 const errorMessages = {
   1: {

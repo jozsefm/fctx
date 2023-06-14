@@ -1,68 +1,40 @@
-import { useState, useCallback, useRef, Ref, useEffect, useContext } from 'react'
-import { motion } from 'framer-motion'
-import {
-  FormControl,
-  FormLabel,
-  FormErrorMessage,
-  FormHelperText,
-  Input,
-  InputGroup,
-  InputRightElement,
-  Button,
-  Stack,
-  Text,
-  Heading,
-  Box,
-  Link,
-  Container,
-  Checkbox,
-  Flex,
-  RadioGroup,
-  Radio,
-  Icon,
-  NumberInput,
-  NumberInputField,
-  NumberInputStepper,
-  NumberIncrementStepper,
-  NumberDecrementStepper,
-  useBreakpointValue,
-  List,
-  ListItem,
-  ListIcon,
-  HStack,
-  Progress,
-  Image,
-  Skeleton,
-  ScaleFade,
-  useToast,
-  VStack,
-} from '@chakra-ui/react'
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from '@chakra-ui/icons'
-import { IoPersonOutline, IoShieldCheckmarkOutline } from 'react-icons/io5'
-import { VscOrganization } from 'react-icons/vsc'
-import { GoCreditCard } from 'react-icons/go'
-import { IoMdLogIn } from 'react-icons/io'
+import {
+    Box, Button, Checkbox, Container, Flex, FormControl, FormErrorMessage,
+    FormHelperText, FormLabel, Heading, HStack, Icon, Image, Input,
+    InputGroup,
+    InputRightElement, Link, List, ListIcon, ListItem, NumberDecrementStepper, NumberIncrementStepper, NumberInput,
+    NumberInputField,
+    NumberInputStepper, Progress, Radio, RadioGroup, ScaleFade, Skeleton, Stack,
+    Text, useBreakpointValue, useToast,
+    VStack
+} from '@chakra-ui/react'
 import styled from '@emotion/styled'
-import NextLink from 'next/link'
+import { CustomLink } from 'components/CustomLink'
 import Head from 'components/Head'
-import { unselectable } from 'styles/util'
-import { useEmailValidation } from 'hooks/useEmailValidation'
+import TopBackground from 'components/TopBackground'
+import { BackgroundContext } from 'contexts/BackgroundProvider'
+import { UserContext } from 'contexts/UserProvider'
 import { noBg } from 'elements/Button'
 import { inputPlaceholderStyles } from 'elements/Input'
-import { MdCheckCircle } from 'react-icons/md'
-import { FaBook, FaRegCircle, FaRegDotCircle } from 'react-icons/fa'
-import { GiCheckMark } from 'react-icons/gi'
-import { FiShoppingCart } from 'react-icons/fi'
-import { IoMdCheckmarkCircleOutline } from 'react-icons/io'
-import { checkAccountData, clientSignup } from 'lib/services/signupClientService'
+import { motion } from 'framer-motion'
+import { useEmailValidation } from 'hooks/useEmailValidation'
 import { login } from 'lib/services/sessionClientService'
 import { statusMap } from 'lib/services/sessionResponseHelper'
-import { UserContext } from 'contexts/UserProvider'
+import { checkAccountData, clientSignup } from 'lib/services/signupClientService'
+import NextLink from 'next/link'
 import { useRouter } from 'next/router'
-import { BackgroundContext } from 'contexts/BackgroundProvider'
-import { CustomLink } from 'components/CustomLink'
+import { Ref, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { CgSun } from 'react-icons/cg'
-import TopBackground from 'components/TopBackground'
+import { FaBook, FaRegCircle, FaRegDotCircle } from 'react-icons/fa'
+import { FiShoppingCart } from 'react-icons/fi'
+import { GiCheckMark } from 'react-icons/gi'
+import { GoCreditCard } from 'react-icons/go'
+import { IoMdCheckmarkCircleOutline, IoMdLogIn } from 'react-icons/io'
+import { IoPersonOutline, IoShieldCheckmarkOutline } from 'react-icons/io5'
+import { MdCheckCircle } from 'react-icons/md'
+import { VscOrganization } from 'react-icons/vsc'
+import { unselectable } from 'styles/util'
 
 const SignupButton = styled(Button)`
   min-width: 100px;
