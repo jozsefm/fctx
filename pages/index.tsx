@@ -37,13 +37,13 @@ const PageWrapper = styled(Flex)`
 `
 
 const indexSEO = {
-  title: "Full Context Development - With React and Next.js",
-  description: `Master the web performance with React and Next.js: How to scale your frontend from 0 to 1 million users`,
+  title: "Full Context Development - The Next Level of Programming",
+  description: `Master the highest-level of technical decision making. A practical guide to hack profits as a software engineer.`,
   canonical: 'https://www.fullcontextdevelopment.com',
   openGraph: {
     url: 'https://www.fullcontextdevelopment.com',
-    title: 'Full Context Development - With React and Next.js',
-    description: "Learn how to tune React and Next.js applications for ultra high web performance",
+    title: 'Full Context Development - The Next Level of Programming',
+    description: "Learn to write code that makes money - the software engineer's guide to hack profits.",
   },
 }
 
